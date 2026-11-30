@@ -28,6 +28,7 @@ public sealed partial class OverviewPage : Page
             RefreshStatus();
             RefreshToday();
             RefreshPowerPlans();
+            RefreshTips();
         };
         Unloaded += (_, _) =>
         {
@@ -36,6 +37,43 @@ public sealed partial class OverviewPage : Page
             AppServices.ChargeStateChanged -= RefreshStatus;
             AppServices.SupportChanged -= RefreshStatus;
         };
+    }
+
+    private TipRecord? _tip;
+
+    // Reads the last 7 days of samples and the settings off the UI thread, then asks the picker for today's one tip.
+    private async void RefreshTips()
+    {
+        try
+        {
+            TipRecord? tip = await Task.Run(() => TipsView.Current(AppServices.Tips, AppServices.History, AppServices.Settings.Load(), DateTimeOffset.UtcNow));
+            _tip = tip;
+            bool off = AppServices.Tips.Load().Mode == TipsMode.Off;
+            TipsCard.Visibility = off ? Visibility.Collapsed : Visibility.Visible;
+            TipText.Text = tip is null ? Strings.Get("TipsEmptyText") : TipsView.Sentence(tip);
+            TipButtons.Visibility = tip is null ? Visibility.Collapsed : Visibility.Visible;
+        }
+        catch (Exception) { TipsCard.Visibility = Visibility.Collapsed; }
+    }
+
+    private void OnTipShow(object sender, RoutedEventArgs e) => ResolveTip(TipStatus.Opened, false, openPage: true);
+    private void OnTipNotNow(object sender, RoutedEventArgs e) => ResolveTip(TipStatus.NotNow, false, openPage: false);
+    private void OnTipDismiss(object sender, RoutedEventArgs e) => ResolveTip(TipStatus.Dismissed, true, openPage: false);
+    private void OnTipsAll(object sender, RoutedEventArgs e) => Frame?.Navigate(typeof(TipsPage));
+
+    // Show me only opens the app's own screen; nothing is changed until the person acts there.
+    private void ResolveTip(TipStatus status, bool turnFamilyOff, bool openPage)
+    {
+        if (_tip is not { } tip) return;
+        DateTimeOffset now = DateTimeOffset.UtcNow;
+        AppServices.Tips.Update(s =>
+        {
+            TipRecord? r = s.History.LastOrDefault(x => x.Family == tip.Family && x.ShownUtc == tip.ShownUtc);
+            if (r is not null) TipsPicker.Resolve(s, r, status, now, turnFamilyOff);
+        });
+        string page = tip.TargetPage;
+        RefreshTips();
+        if (openPage) App.Instance?.OpenPage(page);
     }
 
     private int? _limit;

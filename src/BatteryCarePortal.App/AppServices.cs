@@ -40,6 +40,9 @@ internal static class AppServices
 
     public static BatterySettingsStore Settings { get; } = new(StateFolder);
 
+    /// <summary>Smart tips state (tips.json): mode, switched-off families, last shown tips.</summary>
+    public static TipsStore Tips { get; } = new(StateFolder);
+
     /// <summary>Beta opt-in from the settings file; another owner from the Power Plan Manager check (never in test mode).</summary>
     public static WriteGateContext Gate { get; } = new()
     {

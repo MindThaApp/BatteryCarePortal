@@ -1,0 +1,43 @@
+<Page
+    x:Class="BatteryCarePortal.Pages.TipsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer>
+        <StackPanel x:Name="Column" Padding="32,24" Spacing="16" MaxWidth="720">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <Button x:Name="BackButton" x:Uid="TipsBack" Click="OnBack">
+                    <FontIcon Glyph="&#xE72B;" FontSize="14" />
+                </Button>
+                <TextBlock x:Uid="TitleTips" Style="{StaticResource TitleTextBlockStyle}" VerticalAlignment="Center" />
+            </StackPanel>
+
+            <Border Padding="20" CornerRadius="{ThemeResource BcpCardRadius}"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                <StackPanel Spacing="8">
+                    <TextBlock x:Uid="TipsFamiliesTitle" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <ToggleSwitch x:Name="FullChargeSwitch" x:Uid="TipsFamilyFullCharge" Toggled="OnFamilyToggled" />
+                    <ToggleSwitch x:Name="HeatSwitch" x:Uid="TipsFamilyHeat" Toggled="OnFamilyToggled" />
+                    <ToggleSwitch x:Name="DeepSwitch" x:Uid="TipsFamilyDeepDischarge" Toggled="OnFamilyToggled" />
+                </StackPanel>
+            </Border>
+
+            <Border Padding="20" CornerRadius="{ThemeResource BcpCardRadius}"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                <StackPanel Spacing="12">
+                    <TextBlock x:Uid="TipsRecentTitle" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <TextBlock x:Name="EmptyText" x:Uid="TipsEmptyPage" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <StackPanel x:Name="List" Spacing="12" />
+                    <Button x:Name="ClearButton" x:Uid="TipsClear" Click="OnClear" HorizontalAlignment="Left">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE74D;" FontSize="14" />
+                            <TextBlock x:Uid="TipsClearLabel" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

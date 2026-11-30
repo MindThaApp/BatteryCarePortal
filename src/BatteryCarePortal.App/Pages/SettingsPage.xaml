@@ -160,6 +160,24 @@
                     <HyperlinkButton x:Uid="SettingsCrashWhatsSent" Padding="0" HorizontalAlignment="Left" Click="OnPrivacy" />
                 </StackPanel>
             </Border>
+            <Border Padding="20" CornerRadius="{ThemeResource BcpCardRadius}"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                <StackPanel Spacing="8">
+                    <TextBlock x:Uid="SettingsTipsTitle" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <ComboBox x:Name="TipsModeCombo" x:Uid="SettingsTipsMode" MinWidth="200" SelectionChanged="OnTipsModeChanged">
+                        <ComboBoxItem x:Uid="SettingsTipsModeOff" Tag="0" />
+                        <ComboBoxItem x:Uid="SettingsTipsModeBasic" Tag="1" />
+                    </ComboBox>
+                    <TextBlock x:Uid="SettingsTipsNote" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <Button x:Uid="SettingsTipsOpen" Click="OnTipsOpen" HorizontalAlignment="Left">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE82F;" FontSize="14" />
+                            <TextBlock x:Uid="SettingsTipsOpenLabel" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Border>
             <HyperlinkButton x:Name="WelcomeLink" x:Uid="SettingsWelcomeAgain" Click="OnShowWelcome" />
 
             <Border Padding="20" CornerRadius="{ThemeResource BcpCardRadius}"

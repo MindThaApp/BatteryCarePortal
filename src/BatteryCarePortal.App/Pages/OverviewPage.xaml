@@ -25,6 +25,38 @@
                 </StackPanel>
             </Border>
 
+            <Border x:Name="TipsCard" Padding="20" CornerRadius="{ThemeResource BcpCardRadius}"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                <StackPanel Spacing="8">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE82F;" FontSize="18" />
+                        <TextBlock x:Uid="TipsCardTitle" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    </StackPanel>
+                    <TextBlock x:Name="TipText" TextWrapping="Wrap" />
+                    <StackPanel x:Name="TipButtons" Orientation="Horizontal" Spacing="8">
+                        <Button x:Name="TipShowButton" x:Uid="TipShow" Click="OnTipShow" Style="{StaticResource AccentButtonStyle}">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE8A7;" FontSize="14" />
+                                <TextBlock x:Uid="TipShowLabel" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="TipNotNowButton" x:Uid="TipNotNow" Click="OnTipNotNow">
+                            <FontIcon Glyph="&#xE121;" FontSize="14" />
+                        </Button>
+                        <Button x:Name="TipDismissButton" x:Uid="TipDismiss" Click="OnTipDismiss">
+                            <FontIcon Glyph="&#xE711;" FontSize="14" />
+                        </Button>
+                    </StackPanel>
+                    <Button x:Name="TipsAllButton" x:Uid="TipsAll" Click="OnTipsAll" HorizontalAlignment="Left">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE8FD;" FontSize="14" />
+                            <TextBlock x:Uid="TipsAllLabel" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Border>
+
             <Border Padding="20" CornerRadius="{ThemeResource BcpCardRadius}"
                     Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">

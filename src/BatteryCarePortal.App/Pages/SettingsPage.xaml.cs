@@ -87,8 +87,18 @@ public sealed partial class SettingsPage : Page
         NotifyTopUpSwitch.IsOn = settings.NotifyTopUpFinished;
         CrashSwitch.IsOn = settings.SendCrashReports;
         ShowAppearance(settings.Appearance);
+        TipsModeCombo.SelectedIndex = AppServices.Tips.Load().Mode == Portal.Core.Battery.TipsMode.Off ? 0 : 1;
         _updating = false;
     }
+
+    private void OnTipsModeChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_updating || TipsModeCombo.SelectedIndex < 0) return;
+        var mode = TipsModeCombo.SelectedIndex == 0 ? Portal.Core.Battery.TipsMode.Off : Portal.Core.Battery.TipsMode.Basic;
+        AppServices.Tips.Update(s => s.Mode = mode);
+    }
+
+    private void OnTipsOpen(object sender, RoutedEventArgs e) => Frame?.Navigate(typeof(TipsPage));
 
     private void ShowAppearance(Portal.Core.Theming.AppearanceSettings a)
     {
