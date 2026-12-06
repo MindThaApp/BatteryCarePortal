@@ -389,4 +389,10 @@
   <data name="TrayHeatHot" xml:space="preserve"><value>Too warm</value></data>
   <data name="TrayHealthCycles" xml:space="preserve"><value>{0} charge cycles</value></data>
   <data name="TrayShowTile" xml:space="preserve"><value>Show {0}</value></data>
+  <data name="ChargeLimitSlider_AutomationName" xml:space="preserve">
+    <value>charge limit slider</value>
+  </data>
+  <data name="HealthChart_AutomationName" xml:space="preserve">
+    <value>health chart</value>
+  </data>
 </root>
