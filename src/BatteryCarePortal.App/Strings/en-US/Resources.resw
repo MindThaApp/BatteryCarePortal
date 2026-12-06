@@ -389,4 +389,7 @@
   <data name="TrayHeatHot" xml:space="preserve"><value>Too warm</value></data>
   <data name="TrayHealthCycles" xml:space="preserve"><value>{0} charge cycles</value></data>
   <data name="TrayShowTile" xml:space="preserve"><value>Show {0}</value></data>
+  <data name="Shortcut_RefreshBatteryHealth_Tooltip" xml:space="preserve">
+    <value>Refresh battery health (F5)</value>
+  </data>
 </root>
