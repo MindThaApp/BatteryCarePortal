@@ -9,11 +9,9 @@
   xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10"
   xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
   IgnorableNamespaces="uap uap5 rescap com desktop">
-
-  <!-- Name and Publisher are placeholders until the Store reservation exists; replace with the values Partner Center shows. -->
   <Identity
     Name="34458MindtheApp.BatteryCarePortal"
-    Publisher="CN=PLACEHOLDER-STORE-PUBLISHER-ID"
+    Publisher="CN=FE63C3BB-418B-484C-852F-E7985F260BC3"
     Version="0.4.0.0" />
 
   <Properties>
