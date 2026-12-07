@@ -481,5 +481,10 @@
     <value>Settings reset</value>
   <data name="Shortcut_RefreshBatteryHealth_Tooltip" xml:space="preserve">
     <value>Refresh battery health (F5)</value>
+  <data name="ChargeLimitSlider_AutomationName" xml:space="preserve">
+    <value>charge limit slider</value>
+  </data>
+  <data name="HealthChart_AutomationName" xml:space="preserve">
+    <value>health chart</value>
   </data>
 </root>
