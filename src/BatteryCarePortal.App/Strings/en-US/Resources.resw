@@ -400,5 +400,22 @@
   </data>
   <data name="HealthChart_Tooltip" xml:space="preserve">
     <value>View battery capacity history over time</value>
+  <data name="Settings_DefaultChargeLimit_Description" xml:space="preserve">
+    <value>Target maximum charge percentage.</value>
+  </data>
+  <data name="Settings_DefaultChargeLimit_DisplayName" xml:space="preserve">
+    <value>Default charge limit (%)</value>
+  </data>
+  <data name="Settings_EnableChargeLimit_Description" xml:space="preserve">
+    <value>Cap maximum battery charge level on supported hardware.</value>
+  </data>
+  <data name="Settings_EnableChargeLimit_DisplayName" xml:space="preserve">
+    <value>Enable charge limit</value>
+  </data>
+  <data name="Settings_LowBatteryLevel_Description" xml:space="preserve">
+    <value>Percentage threshold for low battery alerts.</value>
+  </data>
+  <data name="Settings_LowBatteryLevel_DisplayName" xml:space="preserve">
+    <value>Low battery warning (%)</value>
   </data>
 </root>
