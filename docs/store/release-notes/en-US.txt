@@ -1,0 +1,4 @@
+- Expanded full localisation across 25 languages
+- Added tooltips and screen-reader labels for interactive controls
+- Improved keyboard shortcut documentation and navigation
+- General stability and performance improvements

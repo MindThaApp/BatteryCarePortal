@@ -1,0 +1,4 @@
+- Pelokalan penuh diperluas ke 25 bahasa
+- Menambahkan tooltip dan label pembaca layar untuk kontrol interaktif
+- Peningkatan dokumentasi pintasan keyboard dan navigasi
+- Peningkatan stabilitas dan performa secara umum

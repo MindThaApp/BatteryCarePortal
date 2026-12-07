@@ -1,0 +1,4 @@
+- Udvidet fuld lokalisering på 25 sprog
+- Tilføjet værktøjstip og skærmlæseretiketter til interaktive kontrolelementer
+- Forbedret dokumentation af tastaturgenveje og navigation
+- Generelle stabilitets- og ydeevneforbedringer

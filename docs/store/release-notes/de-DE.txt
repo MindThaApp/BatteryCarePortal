@@ -1,0 +1,4 @@
+- Vollständige Lokalisierung auf 25 Sprachen erweitert
+- Tooltips und Screenreader-Beschriftungen für interaktive Steuerelemente hinzugefügt
+- Verbesserte Dokumentation der Tastaturkürzel und Navigation
+- Allgemeine Stabilitäts- und Leistungsverbesserungen

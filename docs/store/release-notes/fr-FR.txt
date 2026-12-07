@@ -1,0 +1,4 @@
+- Localisation complète étendue à 25 langues
+- Ajout d'infobulles et d'étiquettes de lecteur d'écran pour les commandes interactives
+- Amélioration de la documentation des raccourcis clavier et de la navigation
+- Améliorations générales de stabilité et de performances

@@ -1,0 +1,4 @@
+- Laajennettu täysi lokalisointi 25 kielelle
+- Lisätty työkaluvihjeet ja ruudunlukijan selitteet interaktiivisille säätimille
+- Parannettu pikanäppäinten ohjeistusta ja navigointia
+- Yleisiä vakauden ja suorituskyvyn parannuksia

@@ -1,0 +1,4 @@
+- Rozšířená plná lokalizace do 25 jazyků
+- Přidány popisky a štítky pro čtečky obrazovky u ovládacích prvků
+- Vylepšená dokumentace klávesových zkratek a navigace
+- Obecná vylepšení stability a výkonu

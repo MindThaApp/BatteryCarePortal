@@ -1,0 +1,4 @@
+- Volledige lokalisatie uitgebreid naar 25 talen
+- Tooltips en schermlezerlabels toegevoegd voor interactieve bedieningselementen
+- Verbeterde documentatie van sneltoetsen en navigatie
+- Algemene stabiliteits- en prestatieverbeteringen

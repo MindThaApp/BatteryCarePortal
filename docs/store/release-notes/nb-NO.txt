@@ -1,0 +1,4 @@
+- Utvidet full lokalisering til 25 språk
+- Lagt til verktøytips og skjermleseretiketter for interaktive kontroller
+- Forbedret dokumentasjon av hurtigtaster og navigasjon
+- Generelle stabilitets- og ytelsesforbedringer

@@ -1,0 +1,4 @@
+- Utökad fullständig lokalisering till 25 språk
+- Lade till verktygstips och skärmläsaretiketter för interaktiva kontroller
+- Förbättrad dokumentation av kortkommandon och navigering
+- Allmänna stabilitets- och prestandaförbättringar

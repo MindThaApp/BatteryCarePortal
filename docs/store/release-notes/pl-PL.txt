@@ -1,0 +1,4 @@
+- Rozszerzono pełną lokalizację do 25 języków
+- Dodano podpowiedzi i etykiety czytników ekranu dla elementów sterujących
+- Ulepszono dokumentację skrótów klawiszowych i nawigację
+- Ogólne poprawki stabilności i wydajności

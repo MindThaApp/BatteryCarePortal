@@ -1,0 +1,4 @@
+- Localização completa alargada a 25 idiomas
+- Adicionadas descrições e etiquetas de leitor de ecrã para controlos interativos
+- Documentação melhorada de atalhos de teclado e navegação
+- Melhorias gerais de estabilidade e desempenho

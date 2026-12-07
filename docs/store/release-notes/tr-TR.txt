@@ -1,0 +1,4 @@
+- 25 dile tam yerelleştirme genişletildi
+- Etkileşimli denetimler için araç ipuçları ve ekran okuyucu etiketleri eklendi
+- Klavye kısayol belgeleri ve gezinme iyileştirildi
+- Genel kararlılık ve performans iyileştirmeleri

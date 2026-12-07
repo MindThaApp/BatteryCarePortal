@@ -1,0 +1,4 @@
+- Mở rộng bản địa hóa đầy đủ sang 25 ngôn ngữ
+- Thêm chú giải công cụ và nhãn trình đọc màn hình cho các nút điều khiển
+- Cải thiện tài liệu phím tắt và điều hướng
+- Cải thiện độ ổn định và hiệu năng tổng thể
