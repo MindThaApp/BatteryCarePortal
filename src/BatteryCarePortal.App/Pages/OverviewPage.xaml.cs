@@ -69,7 +69,7 @@ public sealed partial class OverviewPage : Page
                 string pct = e.Percent is int p ? BatteryFormat.Percent(p, format: "0") : BatteryFormat.None;
                 return $"{e.Time:t}  {string.Format(Strings.Get("Today" + e.Kind), pct)}";
             }).ToList();
-            TodayEmpty.Text = Strings.Get("OverviewTodayEmpty");
+            TodayEmpty.Content ??= BatteryCarePortal.Controls.EmptyState.Create("\uE9D9", Strings.Get("OverviewTodayEmptyTitle"), Strings.Get("OverviewTodayEmpty"), Strings.Get("OverviewTodayEmptyAction"), () => ((App)Application.Current).OpenPage("History"));
             TodayEmpty.Visibility = events.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         }
         catch (Exception) { }
