@@ -94,7 +94,9 @@
   <data name="ChargeStatusOff" xml:space="preserve"><value>Charge limit is off. Your laptop charges to 100%.</value></data>
   <data name="OverviewLimitTick" xml:space="preserve"><value>Limit {0}%</value></data>
   <data name="OverviewTodayTitle.Text" xml:space="preserve"><value>Today</value></data>
-  <data name="OverviewTodayEmpty" xml:space="preserve"><value>Nothing to show yet today.</value></data>
+  <data name="OverviewTodayEmptyTitle" xml:space="preserve"><value>A quiet day so far</value></data>
+  <data name="OverviewTodayEmpty" xml:space="preserve"><value>Charging, plugging in and low-battery moments will show up here as they happen.</value></data>
+  <data name="OverviewTodayEmptyAction" xml:space="preserve"><value>See history</value></data>
   <data name="TodayUnplugged" xml:space="preserve"><value>Unplugged at {0}</value></data>
   <data name="TodayPluggedIn" xml:space="preserve"><value>Plugged in at {0}</value></data>
   <data name="TodayChargingStarted" xml:space="preserve"><value>Charging started at {0}</value></data>

@@ -30,7 +30,7 @@
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                 <StackPanel Spacing="8">
                     <TextBlock x:Uid="OverviewTodayTitle" Style="{StaticResource SubtitleTextBlockStyle}" />
-                    <TextBlock x:Name="TodayEmpty" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <ContentControl x:Name="TodayEmpty" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Visibility="Collapsed" />
                     <ItemsControl x:Name="TodayList" />
                 </StackPanel>
             </Border>
