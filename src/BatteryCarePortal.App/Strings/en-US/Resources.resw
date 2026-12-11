@@ -554,4 +554,7 @@
   <data name="SettingsCrashWhatsSent.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>See what is sent</value></data>
   <data name="SettingsCrashWhatsSent.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Shows what a crash report contains.</value></data>
 
+  <data name="WhatsNewCloseTip" xml:space="preserve"><value>Close this window</value></data>
+  <data name="WhatsNewCloseHelp" xml:space="preserve"><value>Closes the what is new window.</value></data>
+  <data name="WhatsNewShowMeTip" xml:space="preserve"><value>Open {0}</value></data>
 </root>
