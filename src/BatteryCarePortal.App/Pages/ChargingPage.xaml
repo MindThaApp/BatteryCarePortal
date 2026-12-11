@@ -1,4 +1,4 @@
-<Page
+﻿<Page
     x:Class="BatteryCarePortal.Pages.ChargingPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
@@ -10,8 +10,8 @@
             <InfoBar x:Name="NoticeInfo" IsOpen="False" IsClosable="False" Severity="Warning">
                 <InfoBar.Content>
                     <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,12">
-                        <Button x:Name="NoticePrimaryButton" Click="OnNoticePrimary" />
-                        <Button x:Name="NoticeSecondaryButton" Click="OnNoticeSecondary" />
+                        <Button x:Name="NoticePrimaryButton" x:Uid="ChargeNoticePrimaryBtn" Click="OnNoticePrimary" />
+                        <Button x:Name="NoticeSecondaryButton" x:Uid="ChargeNoticeSecondaryBtn" Click="OnNoticeSecondary" />
                     </StackPanel>
                 </InfoBar.Content>
             </InfoBar>

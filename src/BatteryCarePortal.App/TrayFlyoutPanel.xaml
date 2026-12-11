@@ -1,4 +1,4 @@
-<UserControl
+﻿<UserControl
     x:Class="BatteryCarePortal.TrayFlyoutPanel"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
@@ -63,8 +63,8 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <Button x:Name="OpenButton" HorizontalAlignment="Stretch" Click="OnOpen" />
-                <Button x:Name="EditButton" Grid.Column="1" HorizontalAlignment="Stretch" Click="OnEditToggle" />
+                <Button x:Name="OpenButton" x:Uid="TrayOpenAppBtn" HorizontalAlignment="Stretch" Click="OnOpen" />
+                <Button x:Name="EditButton" x:Uid="TrayEditWidgetsBtn" Grid.Column="1" HorizontalAlignment="Stretch" Click="OnEditToggle" />
             </Grid>
         </Grid>
     </Grid>

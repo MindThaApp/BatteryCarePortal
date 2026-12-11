@@ -918,6 +918,8 @@ internal sealed class FlowRiver : Grid
             _button.IsTabStop = clickable;
             _plain.Visibility = clickable ? Visibility.Collapsed : Visibility.Visible;
             AutomationProperties.SetName(_button, name);
+            ToolTipService.SetToolTip(_button, tip);
+            AutomationProperties.SetHelpText(_button, tip);
             AutomationProperties.SetName(_plain, name);
             if (tip != _tip)
             {

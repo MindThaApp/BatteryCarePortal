@@ -21,6 +21,8 @@ internal sealed class WhatsNewWindow : Window
         foreach (WhatsNewCard card in release.Cards) cards.Children.Add(BuildCard(card));
 
         var close = new Button { Content = Strings.Get("WhatsNewClose"), Style = (Style)Application.Current.Resources["AccentButtonStyle"], HorizontalAlignment = HorizontalAlignment.Right };
+        Microsoft.UI.Xaml.Controls.ToolTipService.SetToolTip(close, Strings.Get("WhatsNewCloseTip"));
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(close, Strings.Get("WhatsNewCloseHelp"));
         close.Click += (_, _) => Close();
 
         var layout = new Grid { Padding = new Thickness(24), RowSpacing = 12 };
@@ -58,6 +60,9 @@ internal sealed class WhatsNewWindow : Window
         {
             var show = new HyperlinkButton { Content = Strings.Get("WhatsNewShowMe"), Padding = new Thickness(0) };
             Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(show, string.Format(Strings.Get("WhatsNewShowMeNamed"), card.Title));
+            var showTip = string.Format(Strings.Get("WhatsNewShowMeTip"), card.Title);
+            Microsoft.UI.Xaml.Controls.ToolTipService.SetToolTip(show, showTip);
+            Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(show, showTip);
             show.Click += (_, _) => App.Instance?.OpenPage(card.Page);
             body.Children.Add(show);
         }
