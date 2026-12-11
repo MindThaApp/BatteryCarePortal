@@ -1,4 +1,4 @@
-<Page
+﻿<Page
     x:Class="BatteryCarePortal.Pages.SettingsPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
@@ -170,15 +170,15 @@
                     <TextBlock x:Name="AboutName" Style="{StaticResource BodyStrongTextBlockStyle}" />
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <TextBlock x:Name="AboutVersion" VerticalAlignment="Center" IsTextSelectionEnabled="True" />
-                        <Button x:Name="CopyVersionButton" Click="OnCopyVersion" />
+                        <Button x:Name="CopyVersionButton" x:Uid="SettingsCopyVersionBtn" Click="OnCopyVersion" />
                     </StackPanel>
                     <TextBlock x:Name="AboutLicence" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <Button x:Name="WhatsNewButton" Click="OnWhatsNew" />
-                        <Button x:Name="FeedbackButton" Click="OnFeedback" />
-                        <Button x:Name="EmailButton" Click="OnEmail" />
-                        <Button x:Name="PrivacyButton" Click="OnPrivacy" />
-                        <Button x:Name="DataFolderButton" Click="OnOpenDataFolder" />
+                        <Button x:Name="WhatsNewButton" x:Uid="SettingsWhatsNewBtn" Click="OnWhatsNew" />
+                        <Button x:Name="FeedbackButton" x:Uid="SettingsFeedbackBtn" Click="OnFeedback" />
+                        <Button x:Name="EmailButton" x:Uid="SettingsEmailBtn" Click="OnEmail" />
+                        <Button x:Name="PrivacyButton" x:Uid="SettingsPrivacyBtn" Click="OnPrivacy" />
+                        <Button x:Name="DataFolderButton" x:Uid="SettingsDataFolderBtn" Click="OnOpenDataFolder" />
                     </StackPanel>
                 </StackPanel>
             </Border>
