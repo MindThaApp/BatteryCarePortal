@@ -1,0 +1,5 @@
+<Project>
+  <PropertyGroup Condition="'$(PersonalBuild)' == 'true'">
+    <DefineConstants>$(DefineConstants);PERSONAL_BUILD</DefineConstants>
+  </PropertyGroup>
+</Project>
