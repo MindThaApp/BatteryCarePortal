@@ -5,14 +5,13 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Shapes;
 using Portal.Core.Battery;
-using Windows.UI;
 
 namespace BatteryCarePortal.Pages;
 
 public sealed partial class HeatProtectionPage : Page
 {
     private readonly DispatcherQueue _dispatcher = DispatcherQueue.GetForCurrentThread();
-    private HeatProtectionModel? _model;
+    private HeatProtectionPageStateModel? _pageState;
 
     public HeatProtectionPage()
     {
@@ -47,32 +46,76 @@ public sealed partial class HeatProtectionPage : Page
         {
             BatterySnapshot battery = AppServices.Battery.Current;
             ChargeLimitCapabilities? caps = AppServices.Charge?.Capabilities;
+            bool supportCheckPending = AppServices.Support is null;
             HeatProtectionSettings heat = await Task.Run(() => AppServices.Settings.LoadLastGood().HeatProtection);
-            Show(HeatProtectionModel.Build(battery, heat, caps), battery.IsSimulated, heat.EndTopUpWhenHot);
+            HeatProtectionPageStateModel state = HeatProtectionPageStateModel.Build(battery, heat, caps, supportCheckPending);
+            Show(state, battery.IsSimulated, heat.EndTopUpWhenHot);
         }
         catch (Exception) { }
     }
 
-    private void Show(HeatProtectionModel m, bool simulated, bool endTopUpWhenHot)
+    private void Show(HeatProtectionPageStateModel state, bool simulated, bool endTopUpWhenHot)
     {
-        _model = m;
+        _pageState = state;
+        HeatProtectionModel m = state.Model;
+
+        SimulatedChip.Visibility = simulated ? Visibility.Visible : Visibility.Collapsed;
+        StateStatusText.Text = Strings.Get(state.StatusKey);
+
+        if (state.PrimaryAction != HeatProtectionPrimaryAction.None && state.PrimaryActionLabelKey is not null)
+        {
+            string label = Strings.Get(state.PrimaryActionLabelKey);
+            string help = state.PrimaryActionHelpKey is not null ? Strings.Get(state.PrimaryActionHelpKey) : label;
+            PrimaryActionButton.Content = label;
+            ToolTipService.SetToolTip(PrimaryActionButton, help);
+            AutomationProperties.SetName(PrimaryActionButton, label);
+            AutomationProperties.SetHelpText(PrimaryActionButton, help);
+            PrimaryActionButton.Visibility = Visibility.Visible;
+        }
+        else
+        {
+            PrimaryActionButton.Visibility = Visibility.Collapsed;
+        }
+
         _updatingSwitch = true;
         EndTopUpSwitch.IsOn = endTopUpWhenHot;
         _updatingSwitch = false;
-        EndTopUpSwitch.Visibility = m.Behaviour is HeatBehaviour.PausesCharging or HeatBehaviour.EndsTopUp ? Visibility.Visible : Visibility.Collapsed;
-        SimulatedChip.Visibility = simulated ? Visibility.Visible : Visibility.Collapsed;
-        ThresholdValue.Text = BatteryFormat.Temperature(m.ThresholdC);
-        LessButton.IsEnabled = m.ThresholdC > HeatProtectionModel.MinThresholdC;
-        MoreButton.IsEnabled = m.ThresholdC < HeatProtectionModel.MaxThresholdC;
-
-        if (m.Behaviour == HeatBehaviour.NoReading)
+        EndTopUpSwitch.Visibility = state.ShowEndTopUpSwitch ? Visibility.Visible : Visibility.Collapsed;
+        EndTopUpSwitch.IsEnabled = state.CanToggleEndTopUp;
+        if (state.EndTopUpDisabledReasonKey is not null)
         {
-            NowText.Text = Strings.Get("HeatNoReading");
-            Scale.Visibility = ThresholdRow.Visibility = NotActiveText.Visibility = WhatCard.Visibility = Visibility.Collapsed;
+            string reason = Strings.Get(state.EndTopUpDisabledReasonKey);
+            ToolTipService.SetToolTip(EndTopUpSwitch, reason);
+            AutomationProperties.SetHelpText(EndTopUpSwitch, reason);
+        }
+        else
+        {
+            ToolTipService.SetToolTip(EndTopUpSwitch, null);
+            AutomationProperties.SetHelpText(EndTopUpSwitch, string.Empty);
+        }
+
+        ThresholdValue.Text = BatteryFormat.Temperature(m.ThresholdC);
+        LessButton.IsEnabled = state.CanDecreaseThreshold;
+        ToolTipService.SetToolTip(LessButton, state.DecreaseDisabledReasonKey is not null
+            ? Strings.Get(state.DecreaseDisabledReasonKey)
+            : Strings.Get("HeatLess.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"));
+        MoreButton.IsEnabled = state.CanIncreaseThreshold;
+        ToolTipService.SetToolTip(MoreButton, state.IncreaseDisabledReasonKey is not null
+            ? Strings.Get(state.IncreaseDisabledReasonKey)
+            : Strings.Get("HeatMore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"));
+
+        Scale.Visibility = state.ShowScale ? Visibility.Visible : Visibility.Collapsed;
+        ThresholdRow.Visibility = state.ShowThresholdControls ? Visibility.Visible : Visibility.Collapsed;
+        WhatCard.Visibility = state.ShowWhatCard ? Visibility.Visible : Visibility.Collapsed;
+        NotActiveText.Visibility = state.ShowWhatCard ? Visibility.Visible : Visibility.Collapsed;
+
+        if (!state.ShowScale)
+        {
+            NowText.Visibility = Visibility.Collapsed;
             return;
         }
 
-        Scale.Visibility = ThresholdRow.Visibility = NotActiveText.Visibility = WhatCard.Visibility = Visibility.Visible;
+        NowText.Visibility = Visibility.Visible;
         NowText.Text = string.Format(Strings.Get("HeatNow"), BatteryFormat.Temperature(m.TemperatureC),
             BatteryFormat.Temperature(m.ThresholdC), BatteryFormat.Temperature(m.ResumeC));
         WhatText.Text = m.Behaviour switch
@@ -84,6 +127,31 @@ public sealed partial class HeatProtectionPage : Page
         DrawScale();
     }
 
+    private async void OnPrimaryAction(object sender, RoutedEventArgs e)
+    {
+        if (_pageState is null) return;
+        switch (_pageState.PrimaryAction)
+        {
+            case HeatProtectionPrimaryAction.RefreshReading:
+                try
+                {
+                    await Task.Run(() => AppServices.Battery.Refresh());
+                    await AppServices.CheckDeviceAsync();
+                }
+                catch (Exception) { }
+                Refresh();
+                break;
+            case HeatProtectionPrimaryAction.OpenCharging:
+                App.Instance?.Window?.ShowPage("Charging");
+                break;
+            case HeatProtectionPrimaryAction.EnableEndTopUp:
+                try { await Task.Run(() => AppServices.Settings.Update(s => s.HeatProtection.EndTopUpWhenHot = true)); }
+                catch (Exception) { }
+                Refresh();
+                break;
+        }
+    }
+
     private bool _updatingSwitch;
 
     // Only the saved setting changes here; nothing is sent to the charge limit controller.
@@ -93,6 +161,7 @@ public sealed partial class HeatProtectionPage : Page
         bool on = EndTopUpSwitch.IsOn;
         try { await Task.Run(() => AppServices.Settings.Update(s => s.HeatProtection.EndTopUpWhenHot = on)); }
         catch (Exception) { }
+        Refresh();
     }
 
     // Only the threshold in the settings file changes here; nothing is sent to the charge limit controller.
@@ -101,8 +170,8 @@ public sealed partial class HeatProtectionPage : Page
 
     private async Task StepAsync(int step)
     {
-        if (_model is null) return;
-        double next = HeatProtectionModel.StepThreshold(_model.ThresholdC, step);
+        if (_pageState is null) return;
+        double next = HeatProtectionModel.StepThreshold(_pageState.Model.ThresholdC, step);
         try { await Task.Run(() => AppServices.Settings.Update(s => s.HeatProtection.MaxTempC = next)); }
         catch (Exception) { }
         Refresh();
@@ -111,7 +180,7 @@ public sealed partial class HeatProtectionPage : Page
     private void DrawScale()
     {
         Scale.Children.Clear();
-        HeatProtectionModel? m = _model;
+        HeatProtectionModel? m = _pageState?.Model;
         double w = Scale.ActualWidth;
         if (m is null || m.TemperatureC is null || w < 100) return;
 

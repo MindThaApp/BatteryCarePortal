@@ -559,4 +559,25 @@
   <data name="WhatsNewCloseTip" xml:space="preserve"><value>Close this window</value></data>
   <data name="WhatsNewCloseHelp" xml:space="preserve"><value>Closes the what is new window.</value></data>
   <data name="WhatsNewShowMeTip" xml:space="preserve"><value>Open {0}</value></data>
+
+  <data name="HeatStateNoBattery" xml:space="preserve"><value>No battery is detected on this device, so heat protection is not available.</value></data>
+  <data name="HeatStateNoSensor" xml:space="preserve"><value>This laptop does not report battery temperature, so heat protection is not available here.</value></data>
+  <data name="HeatStateCheckingSupport" xml:space="preserve"><value>Checking whether this laptop supports charge-limit control for heat protection…</value></data>
+  <data name="HeatStateMonitorOnly" xml:space="preserve"><value>This laptop does not support changing the charge limit, so heat protection can only show temperature and remind you.</value></data>
+  <data name="HeatStateHotActive" xml:space="preserve"><value>Battery is above your heat threshold; active top-ups will end early until it cools down.</value></data>
+  <data name="HeatStateHotSwitchOff" xml:space="preserve"><value>Battery is above your heat threshold, but ending top-ups early is turned off.</value></data>
+  <data name="HeatStateReadyOn" xml:space="preserve"><value>Heat protection is ready and watching battery temperature.</value></data>
+  <data name="HeatStateReadyOff" xml:space="preserve"><value>Battery temperature is available, but ending top-ups early is turned off.</value></data>
+  <data name="HeatActionCheckAgain" xml:space="preserve"><value>Check again</value></data>
+  <data name="HeatActionCheckAgainHelp" xml:space="preserve"><value>Re-reads battery sensors and device support.</value></data>
+  <data name="HeatActionOpenCharging" xml:space="preserve"><value>Open Charging</value></data>
+  <data name="HeatActionOpenChargingHelp" xml:space="preserve"><value>Opens the Charging page to review device support.</value></data>
+  <data name="HeatActionEnableEndTopUp" xml:space="preserve"><value>Turn on protection</value></data>
+  <data name="HeatActionEnableEndTopUpHelp" xml:space="preserve"><value>Enables ending top-ups early when the battery is warm.</value></data>
+  <data name="HeatDisabledNoBattery" xml:space="preserve"><value>Unavailable because no battery is detected.</value></data>
+  <data name="HeatDisabledNoSensor" xml:space="preserve"><value>Unavailable because this laptop does not report battery temperature.</value></data>
+  <data name="HeatDisabledCheckingSupport" xml:space="preserve"><value>Waiting for the device support check to finish.</value></data>
+  <data name="HeatDisabledMonitorOnly" xml:space="preserve"><value>Unavailable because this laptop does not support changing the charge limit.</value></data>
+  <data name="HeatThresholdAtMin" xml:space="preserve"><value>Already at the minimum threshold (30 °C).</value></data>
+  <data name="HeatThresholdAtMax" xml:space="preserve"><value>Already at the maximum threshold (60 °C).</value></data>
 </root>
