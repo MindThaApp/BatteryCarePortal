@@ -3,6 +3,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using BatteryCarePortal.Pages;
+using Portal.Core.Battery;
 using WinRT.Interop;
 
 namespace BatteryCarePortal;
@@ -28,33 +29,32 @@ public sealed partial class MainWindow : Window
         InitializeComponent();
         try { AppAppearance.Attach(this, Root, AppServices.Settings.Load().Appearance); } catch (Exception) { }
         AddNavigationShortcuts();
-        bool simulated = Portal.Core.Battery.BatteryEnvironment.IsFakeBatteryEnabled;
-        Title = simulated ? Strings.Get("AppName") + " - " + Strings.Get("WindowTitleSimulated") : Strings.Get("AppName");
-        SimulatedBadge.Visibility = simulated ? Visibility.Visible : Visibility.Collapsed;
+        BatterySettings stored = AppServices.Settings.Load();
+        MainWindowLaunchState launch = MainWindowStateModel.ComputeLaunch(
+            new MainWindowLaunchInput(stored, AppVersion.Short, BatteryEnvironment.IsFakeBatteryEnabled));
+        string? simulatedSuffix = launch.TitleSuffixResourceKey is null ? null : Strings.Get(launch.TitleSuffixResourceKey);
+        Title = MainWindowStateModel.FormatTitle(Strings.Get("AppName"), simulatedSuffix, launch.ShowSimulatedBadge);
+        SimulatedBadge.Visibility = launch.ShowSimulatedBadge ? Visibility.Visible : Visibility.Collapsed;
         AppWindow.Resize(new Windows.Graphics.SizeInt32(1000, 700));
         // Closing the window keeps the app in the tray; Quit in the tray menu exits.
         AppWindow.Closing += (_, e) =>
         {
-            if (App.Instance?.IsExiting == true) return;
+            MainWindowCloseDecision close = MainWindowStateModel.ComputeClose(App.Instance?.IsExiting == true);
+            if (!close.CancelClose) return;
             e.Cancel = true;
-            AppWindow.Hide();
+            if (close.HideWindow) AppWindow.Hide();
         };
         Nav.SelectedItem = Nav.MenuItems[0];
-        Portal.Core.Battery.BatterySettings stored = AppServices.Settings.Load();
-        bool welcome = Portal.Core.Battery.FirstRunLogic.ShouldShow(stored);
         // One screen at launch: the welcome on a new install, else What's new after an update (opened when the window is first shown).
-        _whatsNewPending = Portal.Core.Battery.WhatsNewLogic.ShouldShow(stored.WhatsNewSeenVersion, AppVersion.Short, welcome);
-        if (welcome)
-        {
-            MarkWhatsNewSeen();
-            ShowWelcome();
-        }
+        _whatsNewPending = launch.WhatsNewPending;
+        if (launch.ShouldMarkWhatsNewSeenOnLaunch) MarkWhatsNewSeen();
+        if (launch.ShouldShowWelcomeOnLaunch) ShowWelcome();
     }
 
     private static void MarkWhatsNewSeen()
     {
         string version = AppVersion.Short;
-        if (version.Length == 0) return;
+        if (!MainWindowStateModel.CanMarkWhatsNewSeen(version)) return;
         try { AppServices.Settings.Update(s => s.WhatsNewSeenVersion = version); }
         catch (Exception) { }
     }
@@ -75,72 +75,83 @@ public sealed partial class MainWindow : Window
                 Nav.SelectedItem = item;
             };
             Root.KeyboardAccelerators.Add(accelerator);
-            ToolTipService.SetToolTip(item, $"{item.Content} ({shortcut})");
+            ToolTipService.SetToolTip(item, MainWindowStateModel.FormatNavigationTooltip(item.Content?.ToString(), shortcut));
         }
 
-        for (int i = 0; i < Nav.MenuItems.Count && i < 5; i++)
-            if (Nav.MenuItems[i] is NavigationViewItem item)
-                Add(Windows.System.VirtualKey.Number1 + i, item, $"Ctrl+{i + 1}");
+        for (int i = 0; i < Nav.MenuItems.Count && i < MainWindowStateModel.MaxPrimaryShortcuts; i++)
+            if (Nav.MenuItems[i] is NavigationViewItem item && MainWindowStateModel.ShortcutForPrimaryIndex(i) is { } shortcut)
+                Add(Windows.System.VirtualKey.Number1 + i, item, shortcut);
         if (Nav.FooterMenuItems.OfType<NavigationViewItem>().FirstOrDefault() is { } settings)
-            Add(comma, settings, "Ctrl+,");
+            Add(comma, settings, MainWindowStateModel.SettingsShortcut);
     }
 
     /// <summary>Opens the welcome window once the device check has finished. The main window stays usable.</summary>
     public void ShowWelcome()
     {
         _whatsNewPending = false;
-        if (_welcome is not null)
+        switch (MainWindowStateModel.ResolveWelcomeAction(_welcome is not null, AppServices.Support is not null))
         {
-            TestMode.Present(_welcome);
-            return;
+            case MainWindowWelcomeAction.FocusExisting:
+                if (_welcome is not null) TestMode.Present(_welcome);
+                return;
+            case MainWindowWelcomeAction.WaitForSupport:
+                void Ready()
+                {
+                    AppServices.SupportChanged -= Ready;
+                    DispatcherQueue.TryEnqueue(ShowWelcome);
+                }
+                AppServices.SupportChanged += Ready;
+                return;
+            case MainWindowWelcomeAction.CreateAndShow:
+                _welcome = new WelcomeWindow(this);
+                _welcome.Closed += (_, _) => _welcome = null;
+                TestMode.Present(_welcome);
+                return;
         }
-        if (AppServices.Support is null)
-        {
-            void Ready()
-            {
-                AppServices.SupportChanged -= Ready;
-                DispatcherQueue.TryEnqueue(ShowWelcome);
-            }
-            AppServices.SupportChanged += Ready;
-            return;
-        }
-        _welcome = new WelcomeWindow(this);
-        _welcome.Closed += (_, _) => _welcome = null;
-        TestMode.Present(_welcome);
     }
 
     public void ShowAndActivate()
     {
-        if (TestMode.Quiet)
+        bool quiet = TestMode.Quiet;
+        bool movedToSecondary = quiet && TestMode.MoveToSecondary(this);
+        bool isMinimized = !quiet && AppWindow.Presenter is OverlappedPresenter { State: OverlappedPresenterState.Minimized };
+        MainWindowActivateDecision decision = MainWindowStateModel.ComputeActivate(
+            quiet,
+            movedToSecondary,
+            isMinimized,
+            _whatsNewPending,
+            AppVersion.Short);
+
+        if (!decision.ShouldShowWindow) return;
+
+        if (quiet)
         {
-            if (!TestMode.MoveToSecondary(this)) return;
             AppWindow.Show(false);
         }
         else
         {
             AppWindow.Show();
-            if (AppWindow.Presenter is OverlappedPresenter { State: OverlappedPresenterState.Minimized } presenter)
+            if (decision.ShouldRestoreWindow && AppWindow.Presenter is OverlappedPresenter presenter)
                 presenter.Restore();
-            Activate();
+            if (decision.ShouldActivateWindow) Activate();
         }
-        if (_whatsNewPending)
-        {
-            _whatsNewPending = false;
-            MarkWhatsNewSeen();
-            DispatcherQueue.TryEnqueue(ShowWhatsNew);
-        }
+
+        _whatsNewPending = decision.NextWhatsNewPending;
+        if (decision.ShouldMarkWhatsNewSeen) MarkWhatsNewSeen();
+        if (decision.ShouldShowWhatsNew) DispatcherQueue.TryEnqueue(ShowWhatsNew);
     }
 
     public void ShowPage(string tag)
     {
         ShowAndActivate();
-        if (Nav.MenuItems.Concat(Nav.FooterMenuItems).OfType<NavigationViewItem>().FirstOrDefault(i => (i.Tag as string) == tag) is { } item)
+        if (MainWindowStateModel.ResolvePageTag(tag) is not { } resolved) return;
+        if (Nav.MenuItems.Concat(Nav.FooterMenuItems).OfType<NavigationViewItem>().FirstOrDefault(i => (i.Tag as string) == resolved) is { } item)
             Nav.SelectedItem = item;
     }
 
     private void OnSelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
     {
-        if (args.SelectedItemContainer?.Tag is string tag && PageTypes.TryGetValue(tag, out Type? page))
+        if (MainWindowStateModel.ResolvePageTag(args.SelectedItemContainer?.Tag as string) is { } tag && PageTypes.TryGetValue(tag, out Type? page))
             ContentFrame.Navigate(page);
     }
 }
