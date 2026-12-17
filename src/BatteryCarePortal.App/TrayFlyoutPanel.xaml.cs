@@ -5,6 +5,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Portal.Core.Battery;
+using Portal.Core.Services;
 using Portal.Core.Theming;
 using Portal.Core.Tray;
 using VirtualKey = Windows.System.VirtualKey;
@@ -39,8 +40,8 @@ public sealed partial class TrayFlyoutPanel : UserControl
     private readonly Button _stopTopUpButton = new() { HorizontalAlignment = HorizontalAlignment.Stretch };
     private readonly DispatcherQueueTimer _timer;
     private TrayTileLayout _layout = TrayTileLayout.Default();
+    private readonly VisualFirstRunner _runner = new();
     private bool _shown;
-    private bool _busy;
     private bool _updating;
     private bool _gateAllowed;
     private int _refreshing;
@@ -470,7 +471,7 @@ public sealed partial class TrayFlyoutPanel : UserControl
     // Stop top-up does not need the gate: the controller answers, and a refusal is shown.
     private void UpdateEnabled()
     {
-        bool idle = !_busy && AppServices.Charge is { IsBusy: false };
+        bool idle = !_runner.IsBusy && AppServices.Charge is { IsBusy: false };
         _limitSwitch.IsEnabled = _topUpButton.IsEnabled = idle && _gateAllowed;
         _stopTopUpButton.IsEnabled = idle;
     }
@@ -479,13 +480,20 @@ public sealed partial class TrayFlyoutPanel : UserControl
 
     private void OnLimitToggled(object sender, RoutedEventArgs e)
     {
-        if (_updating || _busy) return;
+        if (_updating || _runner.IsBusy) return;
         bool on = _limitSwitch.IsOn;
-        Run(async controller =>
-        {
-            int? value = ChargeLimitChoice.PreferredValue(controller.Capabilities, controller.ReadState(), controller.LoadIntent());
-            return await controller.SetLimitAsync(on, value);
-        });
+        Run(
+            async controller =>
+            {
+                int? value = ChargeLimitChoice.PreferredValue(controller.Capabilities, controller.ReadState(), controller.LoadIntent());
+                return await controller.SetLimitAsync(on, value);
+            },
+            rollback: () =>
+            {
+                _updating = true;
+                _limitSwitch.IsOn = !on;
+                _updating = false;
+            });
     }
 
     /// <summary>The tray icon menu's Charge limit item: flips the limit with the same controller call as the switch.</summary>
@@ -505,34 +513,46 @@ public sealed partial class TrayFlyoutPanel : UserControl
     private void OnStopTopUp(object sender, RoutedEventArgs e) => Run(c => c.EndTopUpAsync());
 
     // Same controller methods as the Charging page; one change at a time.
-    private async void Run(Func<ChargeLimitController, Task<ChargeActionResult>> action)
+    private async void Run(Func<ChargeLimitController, Task<ChargeActionResult>> action, Action? rollback = null)
     {
-        if (_busy || AppServices.Charge is not { } controller) return;
-        _busy = true;
-        _failedText.Visibility = Visibility.Collapsed;
-        _busyRing.IsActive = true;
-        UpdateEnabled();
+        if (_runner.IsBusy || AppServices.Charge is not { } controller) return;
         try
         {
-            ChargeActionResult result = await Task.Run(() => action(controller));
-            if (result.Succeeded) AppServices.ClearReapplyNotice();
-            ShowFailure(ChargeResultNotices.For(result) switch
+            VisualCommandOutcome<bool, ChargeActionResult> outcome = await _runner.ExecuteAsync(
+                previousState: false,
+                optimisticState: true,
+                applyVisual: _ =>
+                {
+                    _failedText.Visibility = Visibility.Collapsed;
+                    _busyRing.IsActive = true;
+                    UpdateEnabled();
+                },
+                workAsync: () => Task.Run(() => action(controller)),
+                isSuccess: r => r.Succeeded,
+                rollbackVisual: _ => rollback?.Invoke());
+
+            if (outcome.WasBusy) return;
+
+            if (outcome.Error is not null)
             {
-                ChargeResultNotice.None => null,
-                ChargeResultNotice.Busy => Strings.Get("FlyoutBusy"),
-                ChargeResultNotice.Refused => ChargeStatusView.RefusalText(result.Refusal, result.Message),
-                ChargeResultNotice.Message => result.Message,
-                ChargeResultNotice.NotChanged => Strings.Get("FlyoutLimitFailed"),
-                _ => Strings.Get("FlyoutMayHaveChanged"),
-            });
-        }
-        catch (Exception)
-        {
-            ShowFailure(Strings.Get("FlyoutMayHaveChanged"));
+                ShowFailure(Strings.Get("FlyoutMayHaveChanged"));
+            }
+            else if (outcome.Result is { } result)
+            {
+                if (result.Succeeded) AppServices.ClearReapplyNotice();
+                ShowFailure(ChargeResultNotices.For(result) switch
+                {
+                    ChargeResultNotice.None => null,
+                    ChargeResultNotice.Busy => Strings.Get("FlyoutBusy"),
+                    ChargeResultNotice.Refused => ChargeStatusView.RefusalText(result.Refusal, result.Message),
+                    ChargeResultNotice.Message => result.Message,
+                    ChargeResultNotice.NotChanged => Strings.Get("FlyoutLimitFailed"),
+                    _ => Strings.Get("FlyoutMayHaveChanged"),
+                });
+            }
         }
         finally
         {
-            _busy = false;
             _busyRing.IsActive = false;
             UpdateEnabled();
             AppServices.NotifyChargeChanged();
