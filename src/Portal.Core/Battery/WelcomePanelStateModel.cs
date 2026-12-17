@@ -1,0 +1,220 @@
+namespace Portal.Core.Battery;
+
+/// <summary>
+/// Which card is shown on step 2 of the welcome flow.
+/// </summary>
+public enum WelcomeLimitMode
+{
+    /// <summary>The device supports a charge limit and the user can turn it on.</summary>
+    Offered,
+
+    /// <summary>Power Plan Manager currently owns charging, so the note card is shown instead.</summary>
+    PowerPlanManagerNote,
+
+    /// <summary>Charge limit is not available on this device; the unavailable card is shown.</summary>
+    Unavailable,
+}
+
+/// <summary>
+/// Platform-neutral projection of Windows StartupTaskState for the welcome flow.
+/// </summary>
+public enum WelcomeStartupState
+{
+    Unavailable,
+    Disabled,
+    DisabledByUser,
+    DisabledByPolicy,
+    Enabled,
+    EnabledByPolicy,
+}
+
+/// <summary>
+/// Snapshot of inputs that determine the welcome panel's visible controls and enabled states.
+/// </summary>
+public sealed record WelcomePanelInput(
+    FirstRunPlan Plan,
+    int StepIndex,
+    bool IsBusy,
+    bool LimitApplied,
+    int? PreferredLimit,
+    WelcomeStartupState StartupState,
+    bool HasChargeController);
+
+/// <summary>
+/// Derived state for step 2 (charge limit).
+/// </summary>
+public sealed record WelcomeLimitSectionState(
+    WelcomeLimitMode Mode,
+    string HeadingResourceKey,
+    string BodyResourceKey,
+    bool ShowLimitPanel,
+    bool ShowPpmPanel,
+    bool ShowUnavailablePanel,
+    bool ShowPreferredLimit,
+    int? PreferredLimit,
+    bool ShowActionButton,
+    bool ActionButtonEnabled,
+    bool ShowBusyRing,
+    bool ShowLimitDoneBanner);
+
+/// <summary>
+/// Derived state for step 3 (startup and notifications).
+/// </summary>
+public sealed record WelcomeStartupSectionState(
+    bool ShowStartupAndNotifyPanels,
+    WelcomeStartupState StartupState,
+    bool StartupIsOn,
+    bool StartupIsBlocked,
+    bool StartupSwitchEnabled,
+    bool ShowStartupBlockedDetail,
+    string? StartupDetailResourceKey);
+
+/// <summary>
+/// Result of computing the footer button layout for the available width.
+/// </summary>
+public readonly record struct WelcomeFooterLayout(bool Stack, bool LeftVertical);
+
+/// <summary>
+/// Result of attempting to advance from the current welcome step.
+/// </summary>
+public readonly record struct WelcomeStepTransition(int StepIndex, bool ShouldFinish);
+
+/// <summary>
+/// Complete, immutable UI state for the welcome panel.
+/// </summary>
+public sealed record WelcomePanelState(
+    int StepIndex,
+    int StepNumber,
+    int TotalSteps,
+    bool IsFirstStep,
+    bool IsLastStep,
+    bool ShowBackButton,
+    bool ShowSkipButton,
+    bool ShowRecommendedButton,
+    string NextButtonResourceKey,
+    bool BackButtonEnabled,
+    bool NextButtonEnabled,
+    bool SkipButtonEnabled,
+    bool RecommendedButtonEnabled,
+    WelcomeLimitSectionState LimitSection,
+    WelcomeStartupSectionState StartupSection);
+
+/// <summary>
+/// Pure state model for <c>WelcomePanel</c>: computes step visibility, footer buttons,
+/// charge-limit card mode, startup-switch availability, and layout decisions from explicit inputs.
+/// </summary>
+public static class WelcomePanelStateModel
+{
+    public const int PageCount = 3;
+    public const double CompactHeroTextFactorThreshold = 1.25;
+    public const double CompactHeroHeightThreshold = 280.0;
+    public const double MoreCueScrollThreshold = 4.0;
+
+    public static WelcomePanelState Evaluate(WelcomePanelInput input)
+    {
+        ArgumentNullException.ThrowIfNull(input);
+        ArgumentNullException.ThrowIfNull(input.Plan);
+
+        int stepIndex = Math.Clamp(input.StepIndex, 0, PageCount - 1);
+        bool isFirst = stepIndex == 0;
+        bool isLast = stepIndex == PageCount - 1;
+        bool busy = input.IsBusy;
+
+        bool offersLimit = input.Plan.OffersChargeLimit;
+        bool hasPpmNote = input.Plan.Steps.Contains(FirstRunStep.PowerPlanManagerNote);
+
+        WelcomeLimitMode limitMode = offersLimit
+            ? WelcomeLimitMode.Offered
+            : hasPpmNote
+                ? WelcomeLimitMode.PowerPlanManagerNote
+                : WelcomeLimitMode.Unavailable;
+
+        bool showLimitPanel = limitMode == WelcomeLimitMode.Offered;
+        bool showActionButton = showLimitPanel && !input.LimitApplied;
+
+        var limitSection = new WelcomeLimitSectionState(
+            Mode: limitMode,
+            HeadingResourceKey: offersLimit ? "WelcomeLimitTitle" : "WelcomeLimitTitleOff",
+            BodyResourceKey: offersLimit ? "WelcomeLimitBody" : "WelcomeLimitBodyOff",
+            ShowLimitPanel: showLimitPanel,
+            ShowPpmPanel: limitMode == WelcomeLimitMode.PowerPlanManagerNote,
+            ShowUnavailablePanel: limitMode == WelcomeLimitMode.Unavailable,
+            ShowPreferredLimit: showLimitPanel && input.PreferredLimit is not null,
+            PreferredLimit: showLimitPanel ? input.PreferredLimit : null,
+            ShowActionButton: showActionButton,
+            ActionButtonEnabled: showActionButton && !busy && input.HasChargeController,
+            ShowBusyRing: busy,
+            ShowLimitDoneBanner: showLimitPanel && input.LimitApplied);
+
+        bool startupOffered = input.Plan.Steps.Contains(FirstRunStep.StartWithWindows);
+        bool startupIsOn = IsStartupEnabled(input.StartupState);
+        bool startupIsBlocked = IsStartupBlocked(input.StartupState);
+        bool startupSwitchEnabled = startupOffered && !startupIsBlocked && input.StartupState != WelcomeStartupState.Unavailable;
+
+        var startupSection = new WelcomeStartupSectionState(
+            ShowStartupAndNotifyPanels: startupOffered,
+            StartupState: input.StartupState,
+            StartupIsOn: startupIsOn,
+            StartupIsBlocked: startupIsBlocked,
+            StartupSwitchEnabled: startupSwitchEnabled,
+            ShowStartupBlockedDetail: startupOffered && startupIsBlocked,
+            StartupDetailResourceKey: startupIsBlocked ? "FirstRunStartupBlocked" : null);
+
+        return new WelcomePanelState(
+            StepIndex: stepIndex,
+            StepNumber: stepIndex + 1,
+            TotalSteps: PageCount,
+            IsFirstStep: isFirst,
+            IsLastStep: isLast,
+            ShowBackButton: !isFirst,
+            ShowSkipButton: !isLast,
+            ShowRecommendedButton: !isLast,
+            NextButtonResourceKey: isLast ? "FirstRunDone" : "FirstRunNext",
+            BackButtonEnabled: !busy && !isFirst,
+            NextButtonEnabled: !busy,
+            SkipButtonEnabled: !busy,
+            RecommendedButtonEnabled: !busy,
+            LimitSection: limitSection,
+            StartupSection: startupSection);
+    }
+
+    public static bool IsStartupEnabled(WelcomeStartupState state) =>
+        state is WelcomeStartupState.Enabled or WelcomeStartupState.EnabledByPolicy;
+
+    public static bool IsStartupBlocked(WelcomeStartupState state) =>
+        state is WelcomeStartupState.DisabledByUser or WelcomeStartupState.DisabledByPolicy;
+
+    public static WelcomeStepTransition StepNext(int currentIndex, bool isBusy)
+    {
+        int clamped = Math.Clamp(currentIndex, 0, PageCount - 1);
+        if (isBusy) return new WelcomeStepTransition(clamped, ShouldFinish: false);
+        if (clamped == PageCount - 1) return new WelcomeStepTransition(clamped, ShouldFinish: true);
+        return new WelcomeStepTransition(clamped + 1, ShouldFinish: false);
+    }
+
+    public static int StepBack(int currentIndex, bool isBusy)
+    {
+        int clamped = Math.Clamp(currentIndex, 0, PageCount - 1);
+        if (isBusy || clamped == 0) return clamped;
+        return clamped - 1;
+    }
+
+    public static bool CanStartLimitAction(bool isBusy, bool hasChargeController, bool limitApplied) =>
+        !isBusy && hasChargeController && !limitApplied;
+
+    public static bool CanToggleStartupOn(bool isLoading, bool switchIsOn, bool switchIsEnabled, WelcomeStartupState currentState) =>
+        !isLoading && switchIsOn && switchIsEnabled && !IsStartupEnabled(currentState);
+
+    public static bool IsCompactHero(double effectiveTextFactor, double pagesActualHeight) =>
+        effectiveTextFactor > CompactHeroTextFactorThreshold || pagesActualHeight < CompactHeroHeightThreshold;
+
+    public static bool ShouldShowMoreCue(double scrollableHeight, double verticalOffset) =>
+        scrollableHeight - verticalOffset > MoreCueScrollThreshold;
+
+    public static WelcomeFooterLayout ComputeFooterLayout(double availableWidth, double leftWidth, double rightWidth, double columnSpacing)
+    {
+        bool stack = leftWidth + rightWidth + columnSpacing > availableWidth;
+        bool leftVertical = stack && leftWidth > availableWidth;
+        return new WelcomeFooterLayout(stack, leftVertical);
+    }
+}

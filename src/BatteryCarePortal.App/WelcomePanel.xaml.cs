@@ -22,7 +22,7 @@ namespace BatteryCarePortal;
 public sealed partial class WelcomePanel : UserControl
 {
     private const string StartupTaskId = "BatteryCarePortalStartup";
-    private const int PageCount = 3;
+    private const int PageCount = WelcomePanelStateModel.PageCount;
     private const float SlideDistance = 24f;
 
     private FirstRunPlan _plan = new(FirstRunNextAction.NothingToDo, Array.Empty<FirstRunStep>());
@@ -150,42 +150,60 @@ public sealed partial class WelcomePanel : UserControl
         Show();
     }
 
+    private static WelcomeStartupState MapStartupState(StartupTaskState? state) => state switch
+    {
+        StartupTaskState.Disabled => WelcomeStartupState.Disabled,
+        StartupTaskState.DisabledByUser => WelcomeStartupState.DisabledByUser,
+        StartupTaskState.DisabledByPolicy => WelcomeStartupState.DisabledByPolicy,
+        StartupTaskState.Enabled => WelcomeStartupState.Enabled,
+        StartupTaskState.EnabledByPolicy => WelcomeStartupState.EnabledByPolicy,
+        _ => WelcomeStartupState.Unavailable,
+    };
+
+    private WelcomePanelState EvaluateState() => WelcomePanelStateModel.Evaluate(new WelcomePanelInput(
+        Plan: _plan,
+        StepIndex: _index,
+        IsBusy: _busy,
+        LimitApplied: _limitDone,
+        PreferredLimit: _preferredLimit,
+        StartupState: MapStartupState(_startupState),
+        HasChargeController: AppServices.Charge is not null));
+
     private async Task LoadStartupStateAsync()
     {
         try { _startupState = (await StartupTask.GetAsync(StartupTaskId)).State; }
         catch (Exception) { _startupState = null; }
         // Already on: show it as on; the page never turns it off.
-        StartupSwitch.IsOn = _startupState is StartupTaskState.Enabled or StartupTaskState.EnabledByPolicy;
+        StartupSwitch.IsOn = WelcomePanelStateModel.IsStartupEnabled(MapStartupState(_startupState));
     }
 
     private void Show()
     {
-        bool last = _index == PageCount - 1;
-        BackButton.Visibility = _index > 0 ? Visibility.Visible : Visibility.Collapsed;
-        NextButton.Content = Strings.Get(last ? "FirstRunDone" : "FirstRunNext");
-        SkipButton.Visibility = RecommendedButton.Visibility = last ? Visibility.Collapsed : Visibility.Visible;
+        WelcomePanelState state = EvaluateState();
+        _index = state.StepIndex;
+        BackButton.Visibility = state.ShowBackButton ? Visibility.Visible : Visibility.Collapsed;
+        NextButton.Content = Strings.Get(state.NextButtonResourceKey);
+        SkipButton.Visibility = state.ShowSkipButton ? Visibility.Visible : Visibility.Collapsed;
+        RecommendedButton.Visibility = state.ShowRecommendedButton ? Visibility.Visible : Visibility.Collapsed;
 
-        bool offers = _plan.OffersChargeLimit;
-        bool ppmNote = _plan.Steps.Contains(FirstRunStep.PowerPlanManagerNote);
-        LimitHeading.Text = Strings.Get(offers ? "WelcomeLimitTitle" : "WelcomeLimitTitleOff");
-        LimitBody.Text = Strings.Get(offers ? "WelcomeLimitBody" : "WelcomeLimitBodyOff");
-        LimitPanel.Visibility = offers ? Visibility.Visible : Visibility.Collapsed;
-        PpmPanel.Visibility = ppmNote ? Visibility.Visible : Visibility.Collapsed;
-        UnavailablePanel.Visibility = !offers && !ppmNote ? Visibility.Visible : Visibility.Collapsed;
-        bool hasValue = _preferredLimit is not null;
-        LimitValue.Text = hasValue ? string.Format(Strings.Get("WelcomeLimitValue"), _preferredLimit) : string.Empty;
-        LimitValue.Visibility = LimitValueCaption.Visibility = hasValue ? Visibility.Visible : Visibility.Collapsed;
-        ActionButton.Visibility = _limitDone ? Visibility.Collapsed : Visibility.Visible;
-        if (_limitDone) ShowResult(InfoBarSeverity.Success, Strings.Get("FirstRunLimitDone"));
+        WelcomeLimitSectionState limit = state.LimitSection;
+        LimitHeading.Text = Strings.Get(limit.HeadingResourceKey);
+        LimitBody.Text = Strings.Get(limit.BodyResourceKey);
+        LimitPanel.Visibility = limit.ShowLimitPanel ? Visibility.Visible : Visibility.Collapsed;
+        PpmPanel.Visibility = limit.ShowPpmPanel ? Visibility.Visible : Visibility.Collapsed;
+        UnavailablePanel.Visibility = limit.ShowUnavailablePanel ? Visibility.Visible : Visibility.Collapsed;
+        LimitValue.Text = limit.ShowPreferredLimit ? string.Format(Strings.Get("WelcomeLimitValue"), limit.PreferredLimit) : string.Empty;
+        LimitValue.Visibility = LimitValueCaption.Visibility = limit.ShowPreferredLimit ? Visibility.Visible : Visibility.Collapsed;
+        ActionButton.Visibility = limit.ShowActionButton ? Visibility.Visible : Visibility.Collapsed;
+        if (limit.ShowLimitDoneBanner) ShowResult(InfoBarSeverity.Success, Strings.Get("FirstRunLimitDone"));
 
-        bool startupOffered = _plan.Steps.Contains(FirstRunStep.StartWithWindows);
-        StartupPanel.Visibility = NotifyPanel.Visibility = startupOffered ? Visibility.Visible : Visibility.Collapsed;
-        bool blocked = _startupState is StartupTaskState.DisabledByUser or StartupTaskState.DisabledByPolicy;
-        StartupSwitch.IsEnabled = !blocked && _startupState is not null;
-        StartupDetail.Text = blocked ? Strings.Get("FirstRunStartupBlocked") : string.Empty;
-        StartupDetail.Visibility = blocked ? Visibility.Visible : Visibility.Collapsed;
+        WelcomeStartupSectionState startup = state.StartupSection;
+        StartupPanel.Visibility = NotifyPanel.Visibility = startup.ShowStartupAndNotifyPanels ? Visibility.Visible : Visibility.Collapsed;
+        StartupSwitch.IsEnabled = startup.StartupSwitchEnabled;
+        StartupDetail.Text = startup.StartupDetailResourceKey is not null ? Strings.Get(startup.StartupDetailResourceKey) : string.Empty;
+        StartupDetail.Visibility = startup.ShowStartupBlockedDetail ? Visibility.Visible : Visibility.Collapsed;
         UpdateDots();
-        UpdateEnabled();
+        ApplyEnabled(state);
         int previous = _visiblePage;
         _visiblePage = _index;
         SwitchPages(previous, _index);
@@ -309,7 +327,7 @@ public sealed partial class WelcomePanel : UserControl
     // With large text or a short content area the hero shrinks to a thin strip so the words get the room.
     private void UpdateHeroMode()
     {
-        bool compact = EffectiveTextFactor(CaptureTextFactor) > 1.25 || Pages.ActualHeight < 280;
+        bool compact = WelcomePanelStateModel.IsCompactHero(EffectiveTextFactor(CaptureTextFactor), Pages.ActualHeight);
         double height = compact ? 56 : 104;
         Hero0.MinHeight = Hero1.MinHeight = Hero2.MinHeight = height;
         RingHost.Height = 88;
@@ -322,7 +340,7 @@ public sealed partial class WelcomePanel : UserControl
     {
         if (_visiblePage < 0) return;
         ScrollViewer page = _pages[_visiblePage];
-        bool more = page.ScrollableHeight - page.VerticalOffset > 4;
+        bool more = WelcomePanelStateModel.ShouldShowMoreCue(page.ScrollableHeight, page.VerticalOffset);
         MoreCue.Visibility = more ? Visibility.Visible : Visibility.Collapsed;
     }
     // Screenshot runs only: scale the text of the open step through the same walker the Text size setting uses.
@@ -360,17 +378,27 @@ public sealed partial class WelcomePanel : UserControl
             return;
         }
         _footerSignature = signature;
-        bool stack = left + right + Footer.ColumnSpacing > available;
+        WelcomeFooterLayout layout = WelcomePanelStateModel.ComputeFooterLayout(available, left, right, Footer.ColumnSpacing);
+        bool stack = layout.Stack;
         Grid.SetColumn(FooterLeft, 0);
         Grid.SetColumnSpan(FooterLeft, stack ? 3 : 1);
         Grid.SetRow(FooterLeft, stack ? 1 : 0);
         Grid.SetRow(FooterRight, 0);
         Grid.SetColumn(FooterRight, stack ? 0 : 2);
         Grid.SetColumnSpan(FooterRight, stack ? 3 : 1);
-        _leftVertical = stack && left > available;
+        _leftVertical = layout.LeftVertical;
         if (_leftVertical) FooterLeft.Orientation = Orientation.Vertical;
     }
-    private void UpdateEnabled() => BackButton.IsEnabled = NextButton.IsEnabled = SkipButton.IsEnabled = RecommendedButton.IsEnabled = ActionButton.IsEnabled = !_busy;
+    private void ApplyEnabled(WelcomePanelState state)
+    {
+        BackButton.IsEnabled = state.BackButtonEnabled;
+        NextButton.IsEnabled = state.NextButtonEnabled;
+        SkipButton.IsEnabled = state.SkipButtonEnabled;
+        RecommendedButton.IsEnabled = state.RecommendedButtonEnabled;
+        ActionButton.IsEnabled = state.LimitSection.ActionButtonEnabled;
+    }
+
+    private void UpdateEnabled() => ApplyEnabled(EvaluateState());
 
     private void ShowResult(InfoBarSeverity severity, string message)
     {
@@ -388,7 +416,8 @@ public sealed partial class WelcomePanel : UserControl
     // The only place the first-run flow can start a firmware change: user pressed the button, the controller gates and reads back.
     private async void OnAction(object sender, RoutedEventArgs e)
     {
-        if (_busy || AppServices.Charge is not { } controller) return;
+        if (!WelcomePanelStateModel.CanStartLimitAction(_busy, AppServices.Charge is not null, _limitDone)
+            || AppServices.Charge is not { } controller) return;
         _busy = true;
         BusyRing.IsActive = true;
         UpdateEnabled();
@@ -429,16 +458,18 @@ public sealed partial class WelcomePanel : UserControl
 
     private void OnNext(object sender, RoutedEventArgs e)
     {
-        if (_busy) return;
-        if (_index == PageCount - 1) { Finished?.Invoke(); return; }
-        _index++;
+        WelcomeStepTransition transition = WelcomePanelStateModel.StepNext(_index, _busy);
+        if (transition.ShouldFinish) { Finished?.Invoke(); return; }
+        if (transition.StepIndex == _index) return;
+        _index = transition.StepIndex;
         Show();
     }
 
     private void OnBack(object sender, RoutedEventArgs e)
     {
-        if (_busy || _index == 0) return;
-        _index--;
+        int next = WelcomePanelStateModel.StepBack(_index, _busy);
+        if (next == _index) return;
+        _index = next;
         Show();
     }
 
@@ -467,9 +498,7 @@ public sealed partial class WelcomePanel : UserControl
     // Only an explicit switch on opts in; an already-on task is left alone.
     private async void OnStartupToggled(object sender, RoutedEventArgs e)
     {
-        if (_loading || !StartupSwitch.IsOn) return;
-        bool wasOn = _startupState is StartupTaskState.Enabled or StartupTaskState.EnabledByPolicy;
-        if (wasOn || !StartupSwitch.IsEnabled) return;
+        if (!WelcomePanelStateModel.CanToggleStartupOn(_loading, StartupSwitch.IsOn, StartupSwitch.IsEnabled, MapStartupState(_startupState))) return;
         PrefsInfo.IsOpen = false;
         try
         {
