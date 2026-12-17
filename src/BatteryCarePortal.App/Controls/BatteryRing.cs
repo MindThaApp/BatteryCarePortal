@@ -24,9 +24,7 @@ public sealed class BatteryRing : UserControl
     private readonly Line _glyphTick = new() { StrokeThickness = 2, Visibility = Visibility.Collapsed };
     private readonly TextBlock _text = new() { HorizontalAlignment = HorizontalAlignment.Center, FontSize = 20 };
 
-    private int? _percent;
-    private int? _limit;
-    private bool _charging;
+    private BatteryRingInput _input = new(null, null, false);
 
     public BatteryRing()
     {
@@ -66,9 +64,7 @@ public sealed class BatteryRing : UserControl
 
     public void Set(int? percent, int? limit, bool charging)
     {
-        _percent = percent;
-        _limit = limit is int l && l < 100 ? l : null;
-        _charging = charging;
+        _input = new BatteryRingInput(percent, limit, charging);
         Redraw();
     }
 
@@ -82,18 +78,26 @@ public sealed class BatteryRing : UserControl
 
     private void Redraw()
     {
+        BatteryRingState ring = BatteryRingStateModel.Evaluate(
+            _input,
+            limit => string.Format(Strings.Get("OverviewLimitTick"), limit));
+
         Brush neutral = ThemeBrush("ControlStrongStrokeColorDefaultBrush", new SolidColorBrush(Windows.UI.Color.FromArgb(0x66, 0x80, 0x80, 0x80)));
         Brush text = ThemeBrush("TextFillColorPrimaryBrush", new SolidColorBrush(Windows.UI.Color.FromArgb(0xFF, 0x80, 0x80, 0x80)));
-        Brush state = _percent is <= 20 && !_charging ? ThemeBrush("SystemFillColorCriticalBrush", neutral)
-            : _charging ? ThemeBrush("SystemFillColorSuccessBrush", neutral)
-            : ThemeBrush("AccentFillColorDefaultBrush", neutral);
+        Brush state = ring.Tone switch
+        {
+            BatteryRingTone.Low => ThemeBrush("SystemFillColorCriticalBrush", neutral),
+            BatteryRingTone.Charging => ThemeBrush("SystemFillColorSuccessBrush", neutral),
+            BatteryRingTone.Normal => ThemeBrush("AccentFillColorDefaultBrush", neutral),
+            _ => neutral,
+        };
 
         _track.Stroke = ThemeBrush("ControlStrokeColorDefaultBrush", neutral);
         _track.Data = Arc(99.99);
         _level.Stroke = state;
-        _level.Data = _percent is int p && p > 0 ? Arc(BatteryRingMath.ArcPercent(p)) : null;
+        _level.Data = ring.LevelArcPercent is double arc ? Arc(arc) : null;
 
-        if (_limit is int limit)
+        if (ring.EffectiveLimitPercent is int limit)
         {
             (double x1, double y1) = BatteryRingMath.PointAt(Size / 2, Size / 2, Radius - Stroke, limit);
             (double x2, double y2) = BatteryRingMath.PointAt(Size / 2, Size / 2, Radius + Stroke / 2 + 2, limit);
@@ -109,10 +113,10 @@ public sealed class BatteryRing : UserControl
         _glyphBody.Stroke = text;
         _glyphCap.Fill = text;
         _glyphFill.Fill = state;
-        _glyphFill.Width = _percent is int q ? 34.0 * Math.Clamp(q, 0, 100) / 100.0 : 0;
-        if (_limit is int gl)
+        _glyphFill.Width = 34.0 * ring.GlyphFillFraction;
+        if (ring.GlyphLimitFraction is double gl)
         {
-            double x = 3 + 34.0 * gl / 100.0;
+            double x = 3 + 34.0 * gl;
             _glyphTick.X1 = _glyphTick.X2 = x;
             _glyphTick.Y1 = -2; _glyphTick.Y2 = 22;
             _glyphTick.Stroke = text;
@@ -124,10 +128,9 @@ public sealed class BatteryRing : UserControl
         }
 
         _text.Foreground = text;
-        _text.Text = _percent is int pct ? BatteryFormat.Percent(pct, format: "0") : BatteryFormat.None;
-        string name = _text.Text + (_limit is int lim ? ", " + string.Format(Strings.Get("OverviewLimitTick"), lim) : string.Empty);
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(this, name);
-        ToolTipService.SetToolTip(this, _limit is null ? null : string.Format(Strings.Get("OverviewLimitTick"), _limit));
+        _text.Text = ring.PercentText;
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(this, ring.AccessibleName);
+        ToolTipService.SetToolTip(this, ring.ToolTip);
     }
 
     private static Geometry Arc(double percent)
