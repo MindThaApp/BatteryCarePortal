@@ -13,14 +13,24 @@ internal sealed class WhatsNewWindow : Window
     private const int WidthDip = 520;
     private const int HeightDip = 600;
 
-    private WhatsNewWindow(Window owner, WhatsNewRelease release)
+    private WhatsNewWindow(Window owner, WhatsNewWindowViewState state)
     {
         AppIcon.Apply(this);
         Title = Strings.Get("WhatsNewTitle");
         var cards = new StackPanel { Spacing = 8 };
-        foreach (WhatsNewCard card in release.Cards) cards.Children.Add(BuildCard(card));
+        if (state.ShowCardsList)
+        {
+            foreach (WhatsNewCardState card in state.Cards) cards.Children.Add(BuildCard(card));
+        }
 
-        var close = new Button { Content = Strings.Get("WhatsNewClose"), Style = (Style)Application.Current.Resources["AccentButtonStyle"], HorizontalAlignment = HorizontalAlignment.Right };
+        var close = new Button
+        {
+            Content = Strings.Get("WhatsNewClose"),
+            Style = (Style)Application.Current.Resources["AccentButtonStyle"],
+            HorizontalAlignment = HorizontalAlignment.Right,
+            Visibility = state.ShowCloseButton ? Visibility.Visible : Visibility.Collapsed,
+            IsEnabled = state.CanClose,
+        };
         Microsoft.UI.Xaml.Controls.ToolTipService.SetToolTip(close, Strings.Get("WhatsNewCloseTip"));
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(close, Strings.Get("WhatsNewCloseHelp"));
         close.Click += (_, _) => Close();
@@ -31,7 +41,7 @@ internal sealed class WhatsNewWindow : Window
         layout.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Auto) });
         layout.Children.Add(new TextBlock
         {
-            Text = string.Format(Strings.Get("WhatsNewHeading"), release.Version),
+            Text = string.Format(Strings.Get("WhatsNewHeading"), state.DisplayVersion),
             Style = (Style)Application.Current.Resources["TitleTextBlockStyle"],
             TextWrapping = TextWrapping.Wrap,
         });
@@ -41,9 +51,12 @@ internal sealed class WhatsNewWindow : Window
         Grid.SetRow(close, 2);
         layout.Children.Add(close);
 
-        var escape = new KeyboardAccelerator { Key = Windows.System.VirtualKey.Escape };
-        escape.Invoked += (_, args) => { args.Handled = true; Close(); };
-        layout.KeyboardAccelerators.Add(escape);
+        if (state.CanDismissWithEscape)
+        {
+            var escape = new KeyboardAccelerator { Key = Windows.System.VirtualKey.Escape };
+            escape.Invoked += (_, args) => { args.Handled = true; Close(); };
+            layout.KeyboardAccelerators.Add(escape);
+        }
 
         Content = layout;
         AppAppearance.AttachExtra(this, layout);
@@ -51,19 +64,24 @@ internal sealed class WhatsNewWindow : Window
         WindowPlacement.CenterOn(this, owner, WidthDip, HeightDip);
     }
 
-    private static Border BuildCard(WhatsNewCard card)
+    private static Border BuildCard(WhatsNewCardState card)
     {
         var body = new StackPanel { Spacing = 4 };
         body.Children.Add(new TextBlock { Text = card.Title, Style = (Style)Application.Current.Resources["BodyStrongTextBlockStyle"], TextWrapping = TextWrapping.Wrap });
         body.Children.Add(new TextBlock { Text = card.Text, TextWrapping = TextWrapping.Wrap });
-        if (card.Page.Length > 0)
+        if (card.ShowNavigateLink)
         {
-            var show = new HyperlinkButton { Content = Strings.Get("WhatsNewShowMe"), Padding = new Thickness(0) };
+            var show = new HyperlinkButton
+            {
+                Content = Strings.Get("WhatsNewShowMe"),
+                Padding = new Thickness(0),
+                IsEnabled = card.CanNavigate,
+            };
             Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(show, string.Format(Strings.Get("WhatsNewShowMeNamed"), card.Title));
             var showTip = string.Format(Strings.Get("WhatsNewShowMeTip"), card.Title);
             Microsoft.UI.Xaml.Controls.ToolTipService.SetToolTip(show, showTip);
             Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(show, showTip);
-            show.Click += (_, _) => App.Instance?.OpenPage(card.Page);
+            show.Click += (_, _) => App.Instance?.OpenPage(card.TargetPage);
             body.Children.Add(show);
         }
         return new Border
@@ -93,8 +111,15 @@ internal sealed class WhatsNewWindow : Window
     /// <summary>Opens the window for this version. False when the release has no highlights file.</summary>
     public static bool TryShow(Window owner, string version)
     {
-        if (Load(version) is not { } release) return false;
-        new WhatsNewWindow(owner, release).Activate();
+        WhatsNewWindowViewState state = WhatsNewWindowStateModel.Evaluate(new WhatsNewWindowInput(
+            Release: Load(version),
+            IsManualOpen: true,
+            WelcomeThisLaunch: false,
+            LastSeenVersion: null,
+            CurrentVersion: version,
+            CanNavigateToPages: App.Instance is not null));
+        if (!state.CanShowWindow) return false;
+        new WhatsNewWindow(owner, state).Activate();
         return true;
     }
 }
