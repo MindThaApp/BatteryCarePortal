@@ -35,6 +35,8 @@ internal sealed class HistoryChartView : Grid
     private readonly Canvas _plot = new() { Height = PlotHeight, Background = new SolidColorBrush(Windows.UI.Color.FromArgb(1, 0, 0, 0)) };
     private readonly TextBlock _start = new(), _middle = new() { HorizontalAlignment = HorizontalAlignment.Center }, _end = new() { HorizontalAlignment = HorizontalAlignment.Right };
     private ChartData? _data;
+    private IReadOnlyList<IReadOnlyList<HistoryChartPlotPoint>>? _coreLines;
+    private double? _hoverPointerX;
 
     public HistoryChartView()
     {
@@ -64,19 +66,51 @@ internal sealed class HistoryChartView : Grid
 
         _plot.SizeChanged += (_, _) => Draw();
         _plot.PointerMoved += OnPointerMoved;
-        _plot.PointerExited += (_, _) => _hover.Text = _data?.Summary ?? "";
+        _plot.PointerExited += (_, _) =>
+        {
+            _hoverPointerX = null;
+            _hover.Text = EvaluateState().HoverText;
+        };
         ActualThemeChanged += (_, _) => Draw();
     }
 
     public void SetData(ChartData data)
     {
         _data = data;
-        _start.Text = data.StartLabel;
-        _middle.Text = data.MiddleLabel;
-        _end.Text = data.EndLabel;
-        _hover.Text = data.Summary;
-        AutomationProperties.SetName(_plot, data.Summary);
+        _hoverPointerX = null;
+        _coreLines = data.Lines
+            .Select(line => (IReadOnlyList<HistoryChartPlotPoint>)line
+                .Select(p => new HistoryChartPlotPoint(p.X, p.Value, p.Hover))
+                .ToList())
+            .ToList();
+
+        HistoryChartViewState state = EvaluateState();
+        _start.Text = state.StartLabel;
+        _middle.Text = state.MiddleLabel;
+        _end.Text = state.EndLabel;
+        _hover.Text = state.HoverText;
+        AutomationProperties.SetName(_plot, state.AccessibleName);
         Draw();
+    }
+
+    private HistoryChartViewState EvaluateState()
+    {
+        if (_data is not { } d || _coreLines is null)
+            return HistoryChartViewStateModel.Evaluate(null);
+
+        return HistoryChartViewStateModel.Evaluate(new HistoryChartInput(
+            Lines: _coreLines,
+            Scale: d.Scale,
+            YTicks: d.YTicks,
+            FormatTick: d.FormatTick,
+            StartLabel: d.StartLabel,
+            MiddleLabel: d.MiddleLabel,
+            EndLabel: d.EndLabel,
+            Summary: d.Summary,
+            PlotWidth: _plot.ActualWidth,
+            PlotHeight: PlotHeight,
+            VerticalInset: HistoryChartViewStateModel.DefaultVerticalInset,
+            HoverPointerX: _hoverPointerX));
     }
 
     private void Place(UIElement element, int row, int column)
@@ -92,44 +126,38 @@ internal sealed class HistoryChartView : Grid
     {
         _plot.Children.Clear();
         _labels.Children.Clear();
-        double w = _plot.ActualWidth;
-        if (_data is not { } d || w < 40) return;
+        HistoryChartViewState state = EvaluateState();
+        if (!state.CanRender) return;
 
+        double w = _plot.ActualWidth;
         Brush grid = ThemeResources.Brush(this, "ControlStrongStrokeColorDefaultBrush");
         Brush accent = ThemeResources.Brush(this, "AccentFillColorDefaultBrush");
         Brush text = Secondary();
-        const double inset = 8;
-        double h = PlotHeight - 2 * inset;
-        double Y(double value) => inset + h * (1 - d.Scale.Fraction(value));
 
-        foreach (double tick in d.YTicks)
+        foreach (HistoryChartTick tick in state.Ticks)
         {
-            double y = Y(tick);
-            _plot.Children.Add(new Line { X1 = 0, X2 = w, Y1 = y, Y2 = y, Stroke = grid, StrokeThickness = 1, Opacity = 0.4 });
-            var label = new TextBlock { Text = d.FormatTick(tick), Foreground = text, Width = TickLabelWidth - 6, TextAlignment = TextAlignment.Right, FontSize = 12 };
+            _plot.Children.Add(new Line { X1 = 0, X2 = w, Y1 = tick.Y, Y2 = tick.Y, Stroke = grid, StrokeThickness = 1, Opacity = 0.4 });
+            var label = new TextBlock { Text = tick.Label, Foreground = text, Width = TickLabelWidth - 6, TextAlignment = TextAlignment.Right, FontSize = 12 };
             label.Measure(new Windows.Foundation.Size(double.PositiveInfinity, double.PositiveInfinity));
-            Canvas.SetTop(label, y - label.DesiredSize.Height / 2);
+            Canvas.SetTop(label, tick.Y - label.DesiredSize.Height / 2);
             _labels.Children.Add(label);
         }
 
-        double baseline = Y(Math.Clamp(0, d.Scale.Low, d.Scale.High));
-        foreach (IReadOnlyList<PlotPoint> line in d.Lines)
+        foreach (HistoryChartSeriesGeometry series in state.Series)
         {
-            if (line.Count == 0) continue;
-            if (line.Count == 1)
+            if (series.IsSinglePoint)
             {
+                HistoryChartPoint2D pt = series.Points[0];
                 var dot = new Ellipse { Width = 6, Height = 6, Fill = accent };
-                Canvas.SetLeft(dot, line[0].X * w - 3);
-                Canvas.SetTop(dot, Y(line[0].Value) - 3);
+                Canvas.SetLeft(dot, pt.X - 3);
+                Canvas.SetTop(dot, pt.Y - 3);
                 _plot.Children.Add(dot);
                 continue;
             }
             var points = new PointCollection();
-            foreach (PlotPoint p in line) points.Add(new Windows.Foundation.Point(p.X * w, Y(p.Value)));
+            foreach (HistoryChartPoint2D p in series.Points) points.Add(new Windows.Foundation.Point(p.X, p.Y));
             var area = new PointCollection();
-            area.Add(new Windows.Foundation.Point(line[0].X * w, baseline));
-            foreach (Windows.Foundation.Point p in points) area.Add(p);
-            area.Add(new Windows.Foundation.Point(line[^1].X * w, baseline));
+            foreach (HistoryChartPoint2D p in series.AreaPoints) area.Add(new Windows.Foundation.Point(p.X, p.Y));
             _plot.Children.Add(new Polygon { Points = area, Fill = accent, Opacity = 0.15 });
             _plot.Children.Add(new Polyline { Points = points, Stroke = accent, StrokeThickness = 2, StrokeLineJoin = PenLineJoin.Round });
         }
@@ -137,16 +165,8 @@ internal sealed class HistoryChartView : Grid
 
     private void OnPointerMoved(object sender, PointerRoutedEventArgs e)
     {
-        if (_data is not { } d || _plot.ActualWidth < 40) return;
-        double x = e.GetCurrentPoint(_plot).Position.X / _plot.ActualWidth;
-        PlotPoint? best = null;
-        double distance = double.MaxValue;
-        foreach (IReadOnlyList<PlotPoint> line in d.Lines)
-            foreach (PlotPoint p in line)
-            {
-                double dist = Math.Abs(p.X - x);
-                if (dist < distance) { distance = dist; best = p; }
-            }
-        if (best is not null) _hover.Text = best.Hover;
+        _hoverPointerX = e.GetCurrentPoint(_plot).Position.X;
+        HistoryChartViewState state = EvaluateState();
+        if (state.HoveredPoint is not null) _hover.Text = state.HoverText;
     }
 }
