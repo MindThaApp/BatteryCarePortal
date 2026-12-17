@@ -20,6 +20,7 @@ public sealed partial class HistoryPage : Page
     private readonly Card _health = new("HistoryHealthTitle");
     private readonly IReadOnlyList<HistoryRange> _ranges = HistoryShaping.AvailableRanges(FeatureTiers.HistoryWindowDays(hasPro: false));
     private HistoryRange _range = HistoryRange.Day;
+    private HistoryPrimaryAction _primaryAction = HistoryPrimaryAction.None;
     private bool _building;
     private int _version;
 
@@ -57,12 +58,58 @@ public sealed partial class HistoryPage : Page
         _ = RefreshAsync();
     }
 
+    private void OnPrimaryActionClick(object sender, RoutedEventArgs e)
+    {
+        if (_primaryAction is HistoryPrimaryAction.RefreshHistory or HistoryPrimaryAction.RetryLoad)
+            _ = RefreshAsync();
+    }
+
+    private void ApplyState(HistoryPageStateModel state)
+    {
+        _primaryAction = state.PrimaryAction;
+        SimulatedChip.Visibility = state.ShowSimulatedBadge ? Visibility.Visible : Visibility.Collapsed;
+        RangeButtons.Visibility = state.ShowRangeSelector ? Visibility.Visible : Visibility.Collapsed;
+        RangeButtons.IsEnabled = state.CanChangeRange;
+        ToolTipService.SetToolTip(RangeButtons, state.RangeDisabledReasonKey is string rKey ? Strings.Get(rKey) : null);
+
+        Cards.Visibility = state.ShowCards ? Visibility.Visible : Visibility.Collapsed;
+
+        NoteText.Text = state.State == HistoryPageState.PartialWindow && state.FirstSampleTime is DateTimeOffset first
+            ? string.Format(Strings.Get(state.StatusKey), first.ToLocalTime().ToString("g", CultureInfo.CurrentCulture))
+            : Strings.Get(state.StatusKey);
+        NoteText.Visibility = NoteText.Text.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
+
+        if (state.PrimaryAction != HistoryPrimaryAction.None && state.PrimaryActionLabelKey is string labelKey)
+        {
+            PrimaryActionButton.Content = Strings.Get(labelKey);
+            string? help = state.PrimaryActionHelpKey is string helpKey ? Strings.Get(helpKey) : null;
+            ToolTipService.SetToolTip(PrimaryActionButton, help);
+            AutomationProperties.SetHelpText(PrimaryActionButton, help ?? "");
+            PrimaryActionButton.Visibility = Visibility.Visible;
+        }
+        else
+        {
+            PrimaryActionButton.Visibility = Visibility.Collapsed;
+        }
+    }
+
     private async Task RefreshAsync()
     {
+        int version = ++_version;
+        HistoryRange range = _range;
+        ApplyState(HistoryPageStateModel.Build(
+            selectedRange: range,
+            availableRangeCount: _ranges.Count,
+            isLoading: true,
+            readFailed: false,
+            isSimulatedEntries: false,
+            isSimulatedHealth: false,
+            levelHasData: false,
+            wattsHasData: false,
+            healthHasData: false));
+
         try
         {
-            int version = ++_version;
-            HistoryRange range = _range;
             DateTimeOffset now = DateTimeOffset.UtcNow;
             TimeSpan span = HistoryShaping.Span(range);
             bool fake = BatteryEnvironment.IsFakeBatteryEnabled;
@@ -77,21 +124,46 @@ public sealed partial class HistoryPage : Page
                 entries = HistoryShaping.SimulatedEntries(now, span, range == HistoryRange.Day ? TimeSpan.FromMinutes(5) : TimeSpan.FromMinutes(30));
             if (simulatedHealth) healthPoints = HistoryShaping.SimulatedHealth(DateOnly.FromDateTime(DateTime.Now));
 
-            SimulatedChip.Visibility = simulatedEntries || simulatedHealth ? Visibility.Visible : Visibility.Collapsed;
             HistorySeries levelSeries = HistoryShaping.Build(entries, range, now, HistoryShaping.Level);
             HistorySeries wattsSeries = HistoryShaping.Build(entries, range, now, HistoryShaping.Watts);
+            HealthTrendModel healthModel = HealthTrendModel.Build(healthPoints);
 
-            NoteText.Text = simulatedEntries ? Strings.Get("HistorySimulatedNote")
-                : entries.Count > 0 && HistoryShaping.StartedInsideWindow(entries.Min(e => e.Time), levelSeries.From, levelSeries.BucketSize)
-                    ? string.Format(Strings.Get("HistoryStartedNote"), entries.Min(e => e.Time).ToLocalTime().ToString("g", CultureInfo.CurrentCulture))
-                    : "";
-            NoteText.Visibility = NoteText.Text.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
+            DateTimeOffset? firstSample = entries.Count > 0 ? entries.Min(e => e.Time) : null;
+            bool startedInside = firstSample is DateTimeOffset first &&
+                HistoryShaping.StartedInsideWindow(first, levelSeries.From, levelSeries.BucketSize);
 
+            HistoryPageStateModel state = HistoryPageStateModel.Build(
+                selectedRange: range,
+                availableRangeCount: _ranges.Count,
+                isLoading: false,
+                readFailed: false,
+                isSimulatedEntries: simulatedEntries,
+                isSimulatedHealth: simulatedHealth,
+                levelHasData: levelSeries.HasData,
+                wattsHasData: wattsSeries.HasData,
+                healthHasData: healthModel.HasData,
+                startedInsideWindow: startedInside,
+                firstSampleTime: firstSample);
+
+            ApplyState(state);
             ShowLevel(levelSeries);
             ShowWatts(wattsSeries, levelSeries.HasData);
-            ShowHealth(HealthTrendModel.Build(healthPoints));
+            ShowHealth(healthModel);
         }
-        catch (Exception) { }
+        catch (Exception)
+        {
+            if (version != _version) return;
+            ApplyState(HistoryPageStateModel.Build(
+                selectedRange: range,
+                availableRangeCount: _ranges.Count,
+                isLoading: false,
+                readFailed: true,
+                isSimulatedEntries: false,
+                isSimulatedHealth: false,
+                levelHasData: false,
+                wattsHasData: false,
+                healthHasData: false));
+        }
     }
 
     private static string RangeName(HistoryRange r) => Strings.Get(RangeKey(r)).ToLowerInvariant();
