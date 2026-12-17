@@ -43,6 +43,7 @@ public sealed partial class TrayFlyoutPanel : UserControl
     private bool _busy;
     private bool _updating;
     private bool _gateAllowed;
+    private TrayFlyoutStateModel? _stateModel;
     private int _refreshing;
     private bool _again;
 
@@ -362,46 +363,60 @@ public sealed partial class TrayFlyoutPanel : UserControl
             HeaderText.Text = HeaderFor(s, view, state, support, stateWord);
 
             bool showLimit = s.Present && controller is not null && state is not null && ReferenceEquals(controller, AppServices.Charge);
+            bool canStart = showLimit && view?.CanStartTopUp == true;
+            bool canStop = showLimit && view?.CanStopTopUp == true;
+            bool heatShown = s.Present && heat is { SwitchOffered: true };
+            _gateAllowed = gate?.Allowed == true;
 
-            _tiles[TrayTileLayout.Battery].Available = s.Present;
+            TrayFlyoutStateModel model = TrayFlyoutStateModel.Build(
+                battery: s,
+                support: support,
+                hasChargeControl: showLimit,
+                currentLimit: state?.Limit,
+                gateAllowed: _gateAllowed,
+                canStartTopUp: canStart,
+                canStopTopUp: canStop,
+                heatSwitchOffered: heatShown,
+                isEditing: IsEditing,
+                isBusy: busy);
+            _stateModel = model;
+
+            _tiles[TrayTileLayout.Battery].Available = model.ShowBatteryTile;
             SetTile(TrayTileLayout.Battery, percentText, stateWord, s.IsCharging);
 
-            _tiles[TrayTileLayout.Limit].Available = showLimit;
-            if (showLimit)
+            _tiles[TrayTileLayout.Limit].Available = model.ShowLimitTile;
+            if (model.ShowLimitTile)
             {
-                _gateAllowed = gate?.Allowed == true;
                 int? limit = state!.Limit;
                 bool on = limit is int l && l < 100;
                 _updating = true;
                 _limitSwitch.IsOn = on;
                 _updating = false;
-                _busyRing.IsActive = _busy;
+                _busyRing.IsActive = model.ShowBusyIndicator;
                 SetTile(TrayTileLayout.Limit, on ? BatteryFormat.Percent(limit!.Value, format: "0") : Strings.Get("TrayValueOff"),
                     on ? string.Format(Strings.Get("FlyoutLimitOn"), limit) : Strings.Get("FlyoutLimitOff"), on);
             }
 
-            bool canStart = showLimit && view?.CanStartTopUp == true, canStop = showLimit && view?.CanStopTopUp == true;
-            _tiles[TrayTileLayout.TopUp].Available = canStart || canStop;
-            _topUpButton.Visibility = canStart ? Visibility.Visible : Visibility.Collapsed;
-            _stopTopUpButton.Visibility = canStop ? Visibility.Visible : Visibility.Collapsed;
-            SetTile(TrayTileLayout.TopUp, Strings.Get(canStop ? "TrayTopUpRunning" : "TrayTopUpReady"),
-                canStop && view is not null ? view.Sentence : string.Empty, canStop);
+            _tiles[TrayTileLayout.TopUp].Available = model.ShowTopUpTile;
+            _topUpButton.Visibility = model.ShowTopUpButton ? Visibility.Visible : Visibility.Collapsed;
+            _stopTopUpButton.Visibility = model.ShowStopTopUpButton ? Visibility.Visible : Visibility.Collapsed;
+            SetTile(TrayTileLayout.TopUp, Strings.Get(model.ShowStopTopUpButton ? "TrayTopUpRunning" : "TrayTopUpReady"),
+                model.ShowStopTopUpButton && view is not null ? view.Sentence : string.Empty, model.ShowStopTopUpButton);
 
-            bool heatShown = s.Present && heat is { SwitchOffered: true };
-            _tiles[TrayTileLayout.Heat].Available = heatShown;
-            if (heatShown)
+            _tiles[TrayTileLayout.Heat].Available = model.ShowHeatTile;
+            if (model.ShowHeatTile)
             {
                 string temp = heat!.TemperatureC is double t ? $"{t:0} °C" : BatteryFormat.None;
                 SetTile(TrayTileLayout.Heat, temp,
                     Strings.Get(heat.Zone == HeatZone.Hot ? "TrayHeatHot" : heatOn ? "TrayHeatOn" : "TrayHeatOff"), heatOn);
             }
 
-            _tiles[TrayTileLayout.Health].Available = s.Present && s.HealthPercent is not null;
+            _tiles[TrayTileLayout.Health].Available = model.ShowHealthTile;
             if (s.HealthPercent is double h)
                 SetTile(TrayTileLayout.Health, BatteryFormat.Percent((int)Math.Round(h), format: "0"),
                     s.CycleCount is int cycles ? string.Format(Strings.Get("TrayHealthCycles"), cycles) : string.Empty, false);
 
-            UpdateEnabled();
+            ApplyStateModel(model);
             string key = string.Concat(_tiles.Values.Select(t => t.Available ? '1' : '0'));
             if (key != _availKey)
             {
@@ -467,10 +482,36 @@ public sealed partial class TrayFlyoutPanel : UserControl
         catch (Exception) { return Windows.UI.Color.FromArgb(255, 0, 120, 212); }
     }
 
+    private void ApplyStateModel(TrayFlyoutStateModel model)
+    {
+        _limitSwitch.IsEnabled = model.CanToggleLimit;
+        SetDisabledReason(_limitSwitch, model.LimitDisabledReasonKey);
+        _topUpButton.IsEnabled = model.CanStartTopUp;
+        SetDisabledReason(_topUpButton, model.StartTopUpDisabledReasonKey);
+        _stopTopUpButton.IsEnabled = model.CanStopTopUp;
+        SetDisabledReason(_stopTopUpButton, model.StopTopUpDisabledReasonKey);
+        EditButton.IsEnabled = model.CanEditWidgets;
+        SetDisabledReason(EditButton, model.EditWidgetsDisabledReasonKey);
+        OpenButton.IsEnabled = model.CanOpenApp;
+    }
+
+    private static void SetDisabledReason(FrameworkElement control, string? reasonKey)
+    {
+        ToolTipService.SetToolTip(control, reasonKey is null ? null : Strings.Get(reasonKey));
+    }
+
     // Stop top-up does not need the gate: the controller answers, and a refusal is shown.
     private void UpdateEnabled()
     {
         bool idle = !_busy && AppServices.Charge is { IsBusy: false };
+        if (_stateModel is { } model && !idle)
+        {
+            _limitSwitch.IsEnabled = false;
+            _topUpButton.IsEnabled = false;
+            _stopTopUpButton.IsEnabled = false;
+            EditButton.IsEnabled = false;
+            return;
+        }
         _limitSwitch.IsEnabled = _topUpButton.IsEnabled = idle && _gateAllowed;
         _stopTopUpButton.IsEnabled = idle;
     }

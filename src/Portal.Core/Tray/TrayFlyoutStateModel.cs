@@ -1,0 +1,283 @@
+using Portal.Core.Battery;
+
+namespace Portal.Core.Tray;
+
+/// <summary>Explicit state for the tray flyout panel.</summary>
+public enum TrayFlyoutState
+{
+    NoBattery,
+    CheckingSupport,
+    EditingWidgets,
+    Busy,
+    MonitorOnly,
+    WriteGated,
+    TopUpRunning,
+    LimitOn,
+    LimitOff,
+}
+
+/// <summary>Single primary action offered by the tray flyout for the current state.</summary>
+public enum TrayFlyoutPrimaryAction
+{
+    None,
+    OpenApp,
+    DoneEditing,
+    ToggleLimit,
+    StopTopUp,
+}
+
+/// <summary>
+/// Pure, unit-tested state model for <c>TrayFlyoutPanel</c>.
+/// Each state has one honest status key naming the real cause, at most one primary action,
+/// and explicit tile visibility and control enablement flags with disabled-reason keys.
+/// </summary>
+public sealed record TrayFlyoutStateModel(
+    TrayFlyoutState State,
+    string StatusKey,
+    TrayFlyoutPrimaryAction PrimaryAction,
+    string? PrimaryActionLabelKey,
+    bool ShowBatteryTile,
+    bool ShowLimitTile,
+    bool ShowTopUpTile,
+    bool ShowHeatTile,
+    bool ShowHealthTile,
+    bool ShowTopUpButton,
+    bool ShowStopTopUpButton,
+    bool CanToggleLimit,
+    string? LimitDisabledReasonKey,
+    bool CanStartTopUp,
+    string? StartTopUpDisabledReasonKey,
+    bool CanStopTopUp,
+    string? StopTopUpDisabledReasonKey,
+    bool CanEditWidgets,
+    string? EditWidgetsDisabledReasonKey,
+    bool CanOpenApp,
+    bool ShowBusyIndicator)
+{
+    public static TrayFlyoutStateModel Build(
+        BatterySnapshot battery,
+        DeviceSupport? support,
+        bool hasChargeControl,
+        int? currentLimit,
+        bool gateAllowed,
+        bool canStartTopUp,
+        bool canStopTopUp,
+        bool heatSwitchOffered,
+        bool isEditing = false,
+        bool isBusy = false)
+    {
+        if (!battery.Present)
+        {
+            return new TrayFlyoutStateModel(
+                State: TrayFlyoutState.NoBattery,
+                StatusKey: "TrayFlyoutStatusNoBattery",
+                PrimaryAction: TrayFlyoutPrimaryAction.OpenApp,
+                PrimaryActionLabelKey: "TrayOpenApp",
+                ShowBatteryTile: false,
+                ShowLimitTile: false,
+                ShowTopUpTile: false,
+                ShowHeatTile: false,
+                ShowHealthTile: false,
+                ShowTopUpButton: false,
+                ShowStopTopUpButton: false,
+                CanToggleLimit: false,
+                LimitDisabledReasonKey: "TrayFlyoutDisabledNoBattery",
+                CanStartTopUp: false,
+                StartTopUpDisabledReasonKey: "TrayFlyoutDisabledNoBattery",
+                CanStopTopUp: false,
+                StopTopUpDisabledReasonKey: "TrayFlyoutDisabledNoBattery",
+                CanEditWidgets: false,
+                EditWidgetsDisabledReasonKey: "TrayFlyoutDisabledNoBattery",
+                CanOpenApp: true,
+                ShowBusyIndicator: false);
+        }
+
+        bool showLimit = hasChargeControl;
+        bool showTopUpStart = showLimit && canStartTopUp;
+        bool showTopUpStop = showLimit && canStopTopUp;
+        bool showTopUpTile = showTopUpStart || showTopUpStop;
+        bool showHeat = heatSwitchOffered;
+        bool showHealth = battery.HealthPercent is not null;
+
+        if (support is null)
+        {
+            return new TrayFlyoutStateModel(
+                State: TrayFlyoutState.CheckingSupport,
+                StatusKey: "TrayFlyoutStatusChecking",
+                PrimaryAction: TrayFlyoutPrimaryAction.None,
+                PrimaryActionLabelKey: null,
+                ShowBatteryTile: true,
+                ShowLimitTile: false,
+                ShowTopUpTile: false,
+                ShowHeatTile: showHeat,
+                ShowHealthTile: showHealth,
+                ShowTopUpButton: false,
+                ShowStopTopUpButton: false,
+                CanToggleLimit: false,
+                LimitDisabledReasonKey: "TrayFlyoutDisabledChecking",
+                CanStartTopUp: false,
+                StartTopUpDisabledReasonKey: "TrayFlyoutDisabledChecking",
+                CanStopTopUp: false,
+                StopTopUpDisabledReasonKey: "TrayFlyoutDisabledChecking",
+                CanEditWidgets: true,
+                EditWidgetsDisabledReasonKey: null,
+                CanOpenApp: true,
+                ShowBusyIndicator: false);
+        }
+
+        if (isEditing)
+        {
+            return new TrayFlyoutStateModel(
+                State: TrayFlyoutState.EditingWidgets,
+                StatusKey: "TrayFlyoutStatusEditing",
+                PrimaryAction: TrayFlyoutPrimaryAction.DoneEditing,
+                PrimaryActionLabelKey: "TrayDoneEditing",
+                ShowBatteryTile: true,
+                ShowLimitTile: showLimit,
+                ShowTopUpTile: showTopUpTile,
+                ShowHeatTile: showHeat,
+                ShowHealthTile: showHealth,
+                ShowTopUpButton: showTopUpStart,
+                ShowStopTopUpButton: showTopUpStop,
+                CanToggleLimit: false,
+                LimitDisabledReasonKey: "TrayFlyoutDisabledEditing",
+                CanStartTopUp: false,
+                StartTopUpDisabledReasonKey: "TrayFlyoutDisabledEditing",
+                CanStopTopUp: false,
+                StopTopUpDisabledReasonKey: "TrayFlyoutDisabledEditing",
+                CanEditWidgets: true,
+                EditWidgetsDisabledReasonKey: null,
+                CanOpenApp: true,
+                ShowBusyIndicator: false);
+        }
+
+        if (isBusy)
+        {
+            return new TrayFlyoutStateModel(
+                State: TrayFlyoutState.Busy,
+                StatusKey: "TrayFlyoutStatusBusy",
+                PrimaryAction: TrayFlyoutPrimaryAction.None,
+                PrimaryActionLabelKey: null,
+                ShowBatteryTile: true,
+                ShowLimitTile: showLimit,
+                ShowTopUpTile: showTopUpTile,
+                ShowHeatTile: showHeat,
+                ShowHealthTile: showHealth,
+                ShowTopUpButton: showTopUpStart,
+                ShowStopTopUpButton: showTopUpStop,
+                CanToggleLimit: false,
+                LimitDisabledReasonKey: "TrayFlyoutDisabledBusy",
+                CanStartTopUp: false,
+                StartTopUpDisabledReasonKey: "TrayFlyoutDisabledBusy",
+                CanStopTopUp: false,
+                StopTopUpDisabledReasonKey: "TrayFlyoutDisabledBusy",
+                CanEditWidgets: false,
+                EditWidgetsDisabledReasonKey: "TrayFlyoutDisabledBusy",
+                CanOpenApp: true,
+                ShowBusyIndicator: true);
+        }
+
+        if (!showLimit)
+        {
+            return new TrayFlyoutStateModel(
+                State: TrayFlyoutState.MonitorOnly,
+                StatusKey: "TrayFlyoutStatusMonitorOnly",
+                PrimaryAction: TrayFlyoutPrimaryAction.OpenApp,
+                PrimaryActionLabelKey: "TrayOpenApp",
+                ShowBatteryTile: true,
+                ShowLimitTile: false,
+                ShowTopUpTile: false,
+                ShowHeatTile: showHeat,
+                ShowHealthTile: showHealth,
+                ShowTopUpButton: false,
+                ShowStopTopUpButton: false,
+                CanToggleLimit: false,
+                LimitDisabledReasonKey: "TrayFlyoutDisabledMonitorOnly",
+                CanStartTopUp: false,
+                StartTopUpDisabledReasonKey: "TrayFlyoutDisabledMonitorOnly",
+                CanStopTopUp: false,
+                StopTopUpDisabledReasonKey: "TrayFlyoutDisabledMonitorOnly",
+                CanEditWidgets: true,
+                EditWidgetsDisabledReasonKey: null,
+                CanOpenApp: true,
+                ShowBusyIndicator: false);
+        }
+
+        if (showTopUpStop)
+        {
+            // Stop top-up does not require the write gate; limit and start-top-up still do.
+            return new TrayFlyoutStateModel(
+                State: TrayFlyoutState.TopUpRunning,
+                StatusKey: "TrayFlyoutStatusTopUpRunning",
+                PrimaryAction: TrayFlyoutPrimaryAction.StopTopUp,
+                PrimaryActionLabelKey: "FlyoutStopTopUp",
+                ShowBatteryTile: true,
+                ShowLimitTile: true,
+                ShowTopUpTile: true,
+                ShowHeatTile: showHeat,
+                ShowHealthTile: showHealth,
+                ShowTopUpButton: showTopUpStart,
+                ShowStopTopUpButton: true,
+                CanToggleLimit: gateAllowed,
+                LimitDisabledReasonKey: gateAllowed ? null : "TrayFlyoutDisabledWriteGated",
+                CanStartTopUp: showTopUpStart && gateAllowed,
+                StartTopUpDisabledReasonKey: showTopUpStart && !gateAllowed ? "TrayFlyoutDisabledWriteGated" : null,
+                CanStopTopUp: true,
+                StopTopUpDisabledReasonKey: null,
+                CanEditWidgets: true,
+                EditWidgetsDisabledReasonKey: null,
+                CanOpenApp: true,
+                ShowBusyIndicator: false);
+        }
+
+        if (!gateAllowed)
+        {
+            return new TrayFlyoutStateModel(
+                State: TrayFlyoutState.WriteGated,
+                StatusKey: "TrayFlyoutStatusWriteGated",
+                PrimaryAction: TrayFlyoutPrimaryAction.OpenApp,
+                PrimaryActionLabelKey: "TrayOpenApp",
+                ShowBatteryTile: true,
+                ShowLimitTile: true,
+                ShowTopUpTile: showTopUpTile,
+                ShowHeatTile: showHeat,
+                ShowHealthTile: showHealth,
+                ShowTopUpButton: showTopUpStart,
+                ShowStopTopUpButton: false,
+                CanToggleLimit: false,
+                LimitDisabledReasonKey: "TrayFlyoutDisabledWriteGated",
+                CanStartTopUp: false,
+                StartTopUpDisabledReasonKey: "TrayFlyoutDisabledWriteGated",
+                CanStopTopUp: false,
+                StopTopUpDisabledReasonKey: "TrayFlyoutDisabledWriteGated",
+                CanEditWidgets: true,
+                EditWidgetsDisabledReasonKey: null,
+                CanOpenApp: true,
+                ShowBusyIndicator: false);
+        }
+
+        bool limitOn = currentLimit is int limit && limit < 100;
+        return new TrayFlyoutStateModel(
+            State: limitOn ? TrayFlyoutState.LimitOn : TrayFlyoutState.LimitOff,
+            StatusKey: limitOn ? "TrayFlyoutStatusLimitOn" : "TrayFlyoutStatusLimitOff",
+            PrimaryAction: TrayFlyoutPrimaryAction.ToggleLimit,
+            PrimaryActionLabelKey: "FlyoutLimitTitle",
+            ShowBatteryTile: true,
+            ShowLimitTile: true,
+            ShowTopUpTile: showTopUpTile,
+            ShowHeatTile: showHeat,
+            ShowHealthTile: showHealth,
+            ShowTopUpButton: showTopUpStart,
+            ShowStopTopUpButton: false,
+            CanToggleLimit: true,
+            LimitDisabledReasonKey: null,
+            CanStartTopUp: showTopUpStart,
+            StartTopUpDisabledReasonKey: null,
+            CanStopTopUp: false,
+            StopTopUpDisabledReasonKey: null,
+            CanEditWidgets: true,
+            EditWidgetsDisabledReasonKey: null,
+            CanOpenApp: true,
+            ShowBusyIndicator: false);
+    }
+}

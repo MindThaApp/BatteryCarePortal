@@ -559,4 +559,20 @@
   <data name="WhatsNewCloseTip" xml:space="preserve"><value>Close this window</value></data>
   <data name="WhatsNewCloseHelp" xml:space="preserve"><value>Closes the what is new window.</value></data>
   <data name="WhatsNewShowMeTip" xml:space="preserve"><value>Open {0}</value></data>
+
+  <data name="TrayFlyoutStatusNoBattery" xml:space="preserve"><value>No battery detected on this PC.</value></data>
+  <data name="TrayFlyoutStatusChecking" xml:space="preserve"><value>Checking battery and charge-limit support…</value></data>
+  <data name="TrayFlyoutStatusEditing" xml:space="preserve"><value>Editing tray widgets. Toggle visibility or reorder with Ctrl+Up/Down.</value></data>
+  <data name="TrayFlyoutStatusBusy" xml:space="preserve"><value>Applying charge-limit change…</value></data>
+  <data name="TrayFlyoutStatusMonitorOnly" xml:space="preserve"><value>Monitoring only. Charge-limit control is not available on this device.</value></data>
+  <data name="TrayFlyoutStatusWriteGated" xml:space="preserve"><value>Charge-limit changes are currently gated. Open the app to check permissions.</value></data>
+  <data name="TrayFlyoutStatusTopUpRunning" xml:space="preserve"><value>Top-up to 100% is running.</value></data>
+  <data name="TrayFlyoutStatusLimitOn" xml:space="preserve"><value>Charge limit is active.</value></data>
+  <data name="TrayFlyoutStatusLimitOff" xml:space="preserve"><value>Charge limit is off; battery charges to 100%.</value></data>
+  <data name="TrayFlyoutDisabledNoBattery" xml:space="preserve"><value>Unavailable because no battery is detected.</value></data>
+  <data name="TrayFlyoutDisabledChecking" xml:space="preserve"><value>Wait for device support check to finish.</value></data>
+  <data name="TrayFlyoutDisabledEditing" xml:space="preserve"><value>Finish editing widgets before changing charge controls.</value></data>
+  <data name="TrayFlyoutDisabledBusy" xml:space="preserve"><value>Another charge-limit change is in progress.</value></data>
+  <data name="TrayFlyoutDisabledMonitorOnly" xml:space="preserve"><value>Charge-limit control is not available on this device.</value></data>
+  <data name="TrayFlyoutDisabledWriteGated" xml:space="preserve"><value>Charge-limit writes are gated. Open the app to check permissions.</value></data>
 </root>
