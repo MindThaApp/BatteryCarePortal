@@ -1,5 +1,6 @@
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Portal.Core.Battery;
 using Windows.ApplicationModel.DataTransfer;
@@ -39,6 +40,7 @@ public sealed partial class OverviewPage : Page
     }
 
     private int? _limit;
+    private OverviewPrimaryAction _primaryAction = OverviewPrimaryAction.None;
     private readonly BatteryCarePortal.Controls.BatteryRing Ring = new();
 
     // Reads firmware state and the intent file off the UI thread; the sentence covers every engine state.
@@ -102,25 +104,30 @@ public sealed partial class OverviewPage : Page
 
     private void RefreshSupport()
     {
+        BatterySnapshot battery = AppServices.Battery.Current;
         DeviceSupport? support = AppServices.Support;
-        CopyButton.IsEnabled = SaveButton.IsEnabled = CheckAgainButton.IsEnabled = !_busy;
+        OverviewPageStateModel model = OverviewPageStateModel.Build(battery, support, _ppm, _busy);
+        _primaryAction = model.PrimaryAction;
+
+        BatteryCard.Visibility = model.ShowBatteryCard ? Visibility.Visible : Visibility.Collapsed;
+        StateText.Text = Strings.Get(model.StatusKey);
+        SentenceText.Text = support is null
+            ? Strings.Get(model.SentenceKey)
+            : string.Format(Strings.Get(model.SentenceKey), Brand(support.Device));
+
         if (support is null)
         {
-            StateText.Text = Strings.Get("SupportChecking");
-            SentenceText.Text = Strings.Get("SupportCheckingNote");
             DeviceText.Text = string.Empty;
-            LimitText.Visibility = Visibility.Collapsed;
-            return;
+            DeviceText.Visibility = Visibility.Collapsed;
+        }
+        else
+        {
+            DeviceText.Text = DeviceNameText.Join(support.Device.Manufacturer, support.Device.Family.Length > 0 ? support.Device.Family : support.Device.Model);
+            DeviceText.Visibility = DeviceText.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
         }
 
-        string key = support.State.ToString();
-        StateText.Text = Strings.Get("SupportState" + key);
-        SentenceText.Text = string.Format(Strings.Get(support.BetaActive ? "SupportTextOnTestListBeta" : "SupportText" + key), Brand(support.Device));
-        DeviceText.Text = DeviceNameText.Join(support.Device.Manufacturer, support.Device.Family.Length > 0 ? support.Device.Family : support.Device.Model);
-        DeviceText.Visibility = DeviceText.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
-
         // Read only here: changes happen on the Charging page.
-        if (support.ChargeLimitAvailable && support.CurrentLimit is int limit)
+        if (model.ShowLimitText && support?.CurrentLimit is int limit)
         {
             LimitText.Text = limit >= 100 ? Strings.Get("SupportLimitNone") : string.Format(Strings.Get("SupportLimitValue"), limit);
             LimitText.Visibility = Visibility.Visible;
@@ -128,6 +135,78 @@ public sealed partial class OverviewPage : Page
         else
         {
             LimitText.Visibility = Visibility.Collapsed;
+        }
+
+        ApplyPrimaryAction(model);
+        ApplySupportButton(
+            CheckAgainButton,
+            visible: model.PrimaryAction != OverviewPrimaryAction.CheckAgain,
+            enabled: model.CanCheckAgain,
+            defaultTip: Strings.Get("OverviewActionCheckAgainHelp"),
+            disabledReasonKey: model.CheckAgainDisabledReasonKey);
+        ApplySupportButton(
+            CopyButton,
+            visible: model.PrimaryAction != OverviewPrimaryAction.CopyReport,
+            enabled: model.CanCopyReport,
+            defaultTip: Strings.Get("OverviewActionCopyReportHelp"),
+            disabledReasonKey: model.CopyReportDisabledReasonKey);
+        ApplySupportButton(
+            SaveButton,
+            visible: true,
+            enabled: model.CanSaveReport,
+            defaultTip: Strings.Get("OverviewActionSaveReportHelp"),
+            disabledReasonKey: model.SaveReportDisabledReasonKey);
+
+        PpmStatusText.Text = Strings.Get(model.PpmStatusKey);
+        PpmOpenButton.Visibility = model.ShowPpmOpen ? Visibility.Visible : Visibility.Collapsed;
+        PpmGetButton.Visibility = model.ShowPpmGet ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void ApplyPrimaryAction(OverviewPageStateModel model)
+    {
+        if (model.PrimaryAction == OverviewPrimaryAction.None || model.PrimaryActionLabelKey is null)
+        {
+            PrimaryActionButton.Visibility = Visibility.Collapsed;
+            return;
+        }
+
+        PrimaryActionButton.Visibility = Visibility.Visible;
+        PrimaryActionButton.Content = Strings.Get(model.PrimaryActionLabelKey);
+        PrimaryActionButton.IsEnabled = model.CanRunPrimaryAction;
+        string tip = !model.CanRunPrimaryAction && model.PrimaryActionDisabledReasonKey is string reasonKey
+            ? Strings.Get(reasonKey)
+            : model.PrimaryActionHelpKey is string helpKey
+                ? Strings.Get(helpKey)
+                : string.Empty;
+        ToolTipService.SetToolTip(PrimaryActionButton, tip.Length > 0 ? tip : null);
+        AutomationProperties.SetHelpText(PrimaryActionButton, tip);
+    }
+
+    private static void ApplySupportButton(Button button, bool visible, bool enabled, string defaultTip, string? disabledReasonKey)
+    {
+        button.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
+        button.IsEnabled = enabled;
+        string tip = !enabled && disabledReasonKey is string reasonKey ? Strings.Get(reasonKey) : defaultTip;
+        ToolTipService.SetToolTip(button, tip.Length > 0 ? tip : null);
+        AutomationProperties.SetHelpText(button, tip);
+    }
+
+    private void OnPrimaryAction(object sender, RoutedEventArgs e)
+    {
+        switch (_primaryAction)
+        {
+            case OverviewPrimaryAction.OpenCharging:
+                ((App)Application.Current).OpenPage("Charging");
+                break;
+            case OverviewPrimaryAction.OpenSettings:
+                ((App)Application.Current).OpenPage("Settings");
+                break;
+            case OverviewPrimaryAction.CheckAgain:
+                OnCheckAgain(sender, e);
+                break;
+            case OverviewPrimaryAction.CopyReport:
+                OnCopyReport(sender, e);
+                break;
         }
     }
 
@@ -196,9 +275,7 @@ public sealed partial class OverviewPage : Page
         try
         {
             _ppm = await Task.Run(AppServices.ResolvePowerPlanManager);
-            bool installed = _ppm.AppsFolderTarget is not null;
-            PpmOpenButton.Visibility = installed ? Visibility.Visible : Visibility.Collapsed;
-            PpmGetButton.Visibility = installed ? Visibility.Collapsed : Visibility.Visible;
+            RefreshSupport();
         }
         catch (Exception) { }
     }
@@ -234,7 +311,7 @@ public sealed partial class OverviewPage : Page
     private void SetBusy(bool busy)
     {
         _busy = busy;
-        CopyButton.IsEnabled = SaveButton.IsEnabled = CheckAgainButton.IsEnabled = !busy;
+        RefreshSupport();
     }
 
     private void ShowInfo(InfoBarSeverity severity, string message)

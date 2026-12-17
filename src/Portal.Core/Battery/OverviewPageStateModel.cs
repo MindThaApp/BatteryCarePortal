@@ -1,0 +1,273 @@
+namespace Portal.Core.Battery;
+
+/// <summary>Explicit Controls-rule state for the Overview page.</summary>
+public enum OverviewPageState
+{
+    NoBattery,
+    CheckingSupport,
+    Supported,
+    BetaActive,
+    OnTestList,
+    OneStepMissing,
+    MonitorMode,
+}
+
+/// <summary>Single primary action offered by the Overview page for the current state.</summary>
+public enum OverviewPrimaryAction
+{
+    None,
+    OpenCharging,
+    OpenSettings,
+    CheckAgain,
+    CopyReport,
+}
+
+/// <summary>Explicit state for the Power Plan Manager card on the Overview page.</summary>
+public enum OverviewPpmState
+{
+    Checking,
+    Installed,
+    NotInstalled,
+}
+
+/// <summary>
+/// Unit-tested state model for the Overview page.
+/// Every state has one honest status key naming the real cause, at most one primary action,
+/// and explicit visibility/enabled flags with disabled-reason keys for every control.
+/// </summary>
+public sealed record OverviewPageStateModel(
+    OverviewPageState State,
+    string StatusKey,
+    string SentenceKey,
+    bool ShowBatteryCard,
+    bool ShowLimitText,
+    OverviewPrimaryAction PrimaryAction,
+    string? PrimaryActionLabelKey,
+    string? PrimaryActionHelpKey,
+    bool CanRunPrimaryAction,
+    string? PrimaryActionDisabledReasonKey,
+    bool CanCheckAgain,
+    string? CheckAgainDisabledReasonKey,
+    bool CanCopyReport,
+    string? CopyReportDisabledReasonKey,
+    bool CanSaveReport,
+    string? SaveReportDisabledReasonKey,
+    OverviewPpmState PpmState,
+    string PpmStatusKey,
+    bool ShowPpmOpen,
+    bool ShowPpmGet)
+{
+    public static OverviewPageStateModel Build(
+        BatterySnapshot battery,
+        DeviceSupport? support,
+        PowerPlanManagerLaunch? ppm,
+        bool isBusy = false)
+    {
+        (OverviewPpmState ppmState, string ppmStatusKey, bool showPpmOpen, bool showPpmGet) = BuildPpm(ppm);
+
+        if (!battery.Present || support?.State == DeviceSupportState.NoBattery)
+        {
+            return Create(
+                state: OverviewPageState.NoBattery,
+                statusKey: "SupportStateNoBattery",
+                sentenceKey: "SupportTextNoBattery",
+                showBatteryCard: false,
+                showLimitText: false,
+                primaryAction: OverviewPrimaryAction.CheckAgain,
+                primaryActionLabelKey: "OverviewActionCheckAgain",
+                primaryActionHelpKey: "OverviewActionCheckAgainHelp",
+                canCheckAgain: !isBusy,
+                canCopyReport: !isBusy,
+                canSaveReport: !isBusy,
+                disabledReasonKey: isBusy ? "OverviewDisabledBusy" : null,
+                ppmState: ppmState,
+                ppmStatusKey: ppmStatusKey,
+                showPpmOpen: showPpmOpen,
+                showPpmGet: showPpmGet);
+        }
+
+        if (support is null)
+        {
+            return Create(
+                state: OverviewPageState.CheckingSupport,
+                statusKey: "SupportChecking",
+                sentenceKey: "SupportCheckingNote",
+                showBatteryCard: true,
+                showLimitText: false,
+                primaryAction: OverviewPrimaryAction.None,
+                primaryActionLabelKey: null,
+                primaryActionHelpKey: null,
+                canCheckAgain: false,
+                canCopyReport: false,
+                canSaveReport: false,
+                disabledReasonKey: "OverviewDisabledChecking",
+                ppmState: ppmState,
+                ppmStatusKey: ppmStatusKey,
+                showPpmOpen: showPpmOpen,
+                showPpmGet: showPpmGet);
+        }
+
+        bool showLimit = support.ChargeLimitAvailable && support.CurrentLimit is not null;
+        string? busyReason = isBusy ? "OverviewDisabledBusy" : null;
+
+        if (support.State == DeviceSupportState.Supported)
+        {
+            return Create(
+                state: OverviewPageState.Supported,
+                statusKey: "SupportStateSupported",
+                sentenceKey: "SupportTextSupported",
+                showBatteryCard: true,
+                showLimitText: showLimit,
+                primaryAction: OverviewPrimaryAction.OpenCharging,
+                primaryActionLabelKey: "OverviewActionOpenCharging",
+                primaryActionHelpKey: "OverviewActionOpenChargingHelp",
+                canCheckAgain: !isBusy,
+                canCopyReport: !isBusy,
+                canSaveReport: !isBusy,
+                disabledReasonKey: busyReason,
+                ppmState: ppmState,
+                ppmStatusKey: ppmStatusKey,
+                showPpmOpen: showPpmOpen,
+                showPpmGet: showPpmGet);
+        }
+
+        if (support.BetaActive)
+        {
+            return Create(
+                state: OverviewPageState.BetaActive,
+                statusKey: "OverviewStateBetaActive",
+                sentenceKey: "SupportTextOnTestListBeta",
+                showBatteryCard: true,
+                showLimitText: showLimit,
+                primaryAction: OverviewPrimaryAction.OpenCharging,
+                primaryActionLabelKey: "OverviewActionOpenCharging",
+                primaryActionHelpKey: "OverviewActionOpenChargingHelp",
+                canCheckAgain: !isBusy,
+                canCopyReport: !isBusy,
+                canSaveReport: !isBusy,
+                disabledReasonKey: busyReason,
+                ppmState: ppmState,
+                ppmStatusKey: ppmStatusKey,
+                showPpmOpen: showPpmOpen,
+                showPpmGet: showPpmGet);
+        }
+
+        if (support.State == DeviceSupportState.OnTestList)
+        {
+            return Create(
+                state: OverviewPageState.OnTestList,
+                statusKey: "SupportStateOnTestList",
+                sentenceKey: "SupportTextOnTestList",
+                showBatteryCard: true,
+                showLimitText: false,
+                primaryAction: OverviewPrimaryAction.OpenSettings,
+                primaryActionLabelKey: "OverviewActionEnableBeta",
+                primaryActionHelpKey: "OverviewActionEnableBetaHelp",
+                canCheckAgain: !isBusy,
+                canCopyReport: !isBusy,
+                canSaveReport: !isBusy,
+                disabledReasonKey: busyReason,
+                ppmState: ppmState,
+                ppmStatusKey: ppmStatusKey,
+                showPpmOpen: showPpmOpen,
+                showPpmGet: showPpmGet);
+        }
+
+        if (support.State == DeviceSupportState.OneStepMissing)
+        {
+            return Create(
+                state: OverviewPageState.OneStepMissing,
+                statusKey: "SupportStateOneStepMissing",
+                sentenceKey: "SupportTextOneStepMissing",
+                showBatteryCard: true,
+                showLimitText: false,
+                primaryAction: OverviewPrimaryAction.CheckAgain,
+                primaryActionLabelKey: "OverviewActionCheckAgain",
+                primaryActionHelpKey: "OverviewActionCheckAgainHelp",
+                canCheckAgain: !isBusy,
+                canCopyReport: !isBusy,
+                canSaveReport: !isBusy,
+                disabledReasonKey: busyReason,
+                ppmState: ppmState,
+                ppmStatusKey: ppmStatusKey,
+                showPpmOpen: showPpmOpen,
+                showPpmGet: showPpmGet);
+        }
+
+        return Create(
+            state: OverviewPageState.MonitorMode,
+            statusKey: "SupportStateMonitorMode",
+            sentenceKey: "SupportTextMonitorMode",
+            showBatteryCard: true,
+            showLimitText: false,
+            primaryAction: OverviewPrimaryAction.CopyReport,
+            primaryActionLabelKey: "OverviewActionCopyReport",
+            primaryActionHelpKey: "OverviewActionCopyReportHelp",
+            canCheckAgain: !isBusy,
+            canCopyReport: !isBusy,
+            canSaveReport: !isBusy,
+            disabledReasonKey: busyReason,
+            ppmState: ppmState,
+            ppmStatusKey: ppmStatusKey,
+            showPpmOpen: showPpmOpen,
+            showPpmGet: showPpmGet);
+    }
+
+    private static (OverviewPpmState State, string StatusKey, bool ShowOpen, bool ShowGet) BuildPpm(PowerPlanManagerLaunch? ppm)
+    {
+        if (ppm is null)
+            return (OverviewPpmState.Checking, "OverviewPpmChecking", false, false);
+        if (ppm.AppsFolderTarget is not null)
+            return (OverviewPpmState.Installed, "OverviewPpmInstalled", true, false);
+        return (OverviewPpmState.NotInstalled, "OverviewPpmNotInstalled", false, true);
+    }
+
+    private static OverviewPageStateModel Create(
+        OverviewPageState state,
+        string statusKey,
+        string sentenceKey,
+        bool showBatteryCard,
+        bool showLimitText,
+        OverviewPrimaryAction primaryAction,
+        string? primaryActionLabelKey,
+        string? primaryActionHelpKey,
+        bool canCheckAgain,
+        bool canCopyReport,
+        bool canSaveReport,
+        string? disabledReasonKey,
+        OverviewPpmState ppmState,
+        string ppmStatusKey,
+        bool showPpmOpen,
+        bool showPpmGet)
+    {
+        bool primaryBlocked = primaryAction switch
+        {
+            OverviewPrimaryAction.None => true,
+            OverviewPrimaryAction.CheckAgain => !canCheckAgain,
+            OverviewPrimaryAction.CopyReport => !canCopyReport,
+            _ => false,
+        };
+
+        return new OverviewPageStateModel(
+            State: state,
+            StatusKey: statusKey,
+            SentenceKey: sentenceKey,
+            ShowBatteryCard: showBatteryCard,
+            ShowLimitText: showLimitText,
+            PrimaryAction: primaryAction,
+            PrimaryActionLabelKey: primaryActionLabelKey,
+            PrimaryActionHelpKey: primaryActionHelpKey,
+            CanRunPrimaryAction: !primaryBlocked,
+            PrimaryActionDisabledReasonKey: primaryAction != OverviewPrimaryAction.None && primaryBlocked ? disabledReasonKey : null,
+            CanCheckAgain: canCheckAgain,
+            CheckAgainDisabledReasonKey: canCheckAgain ? null : disabledReasonKey,
+            CanCopyReport: canCopyReport,
+            CopyReportDisabledReasonKey: canCopyReport ? null : disabledReasonKey,
+            CanSaveReport: canSaveReport,
+            SaveReportDisabledReasonKey: canSaveReport ? null : disabledReasonKey,
+            PpmState: ppmState,
+            PpmStatusKey: ppmStatusKey,
+            ShowPpmOpen: showPpmOpen,
+            ShowPpmGet: showPpmGet);
+    }
+}
