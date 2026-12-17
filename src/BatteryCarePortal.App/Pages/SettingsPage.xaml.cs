@@ -1,5 +1,7 @@
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
+using Portal.Core.Battery;
 
 namespace BatteryCarePortal.Pages;
 
@@ -7,6 +9,11 @@ public sealed partial class SettingsPage : Page
 {
     private bool _updating;
     private bool _busy;
+    private bool _isDefaultAppearance = true;
+    private bool _betaOptIn;
+    private string? _loadError;
+    private string? _saveError;
+    private SettingsPageStateModel? _stateModel;
 
     public SettingsPage()
     {
@@ -79,15 +86,102 @@ public sealed partial class SettingsPage : Page
     private void ShowStoredValue()
     {
         _updating = true;
-        Portal.Core.Battery.BatterySettings settings = AppServices.Settings.Load();
-        BetaSwitch.IsOn = settings.BetaOtherBrandsOptIn;
-        NotifyLimitSwitch.IsOn = settings.NotifyWhenLimitReached;
-        NotifyPlugInSwitch.IsOn = settings.NotifyPlugIn;
-        NotifyPlugInSwitch.Header = string.Format(Strings.Get("SettingsNotifyPlugIn"), settings.LowReminderPercent);
-        NotifyTopUpSwitch.IsOn = settings.NotifyTopUpFinished;
-        CrashSwitch.IsOn = settings.SendCrashReports;
-        ShowAppearance(settings.Appearance);
-        _updating = false;
+        try
+        {
+            BatterySettings settings = AppServices.Settings.Load();
+            _loadError = null;
+            _betaOptIn = settings.BetaOtherBrandsOptIn;
+            _isDefaultAppearance = settings.Appearance.IsDefault;
+            BetaSwitch.IsOn = settings.BetaOtherBrandsOptIn;
+            NotifyLimitSwitch.IsOn = settings.NotifyWhenLimitReached;
+            NotifyPlugInSwitch.IsOn = settings.NotifyPlugIn;
+            NotifyPlugInSwitch.Header = string.Format(Strings.Get("SettingsNotifyPlugIn"), settings.LowReminderPercent);
+            NotifyTopUpSwitch.IsOn = settings.NotifyTopUpFinished;
+            CrashSwitch.IsOn = settings.SendCrashReports;
+            ShowAppearance(settings.Appearance);
+        }
+        catch (Exception ex)
+        {
+            _loadError = ex.Message;
+        }
+        finally
+        {
+            _updating = false;
+        }
+
+        ApplyStateModel();
+    }
+
+    private void ApplyStateModel()
+    {
+        bool betaActive = AppServices.Support is { BetaActive: true };
+        bool hasSavedOriginals = AppServices.Charge is { HasSavedOriginals: true };
+
+        SettingsPageStateModel model = SettingsPageStateModel.Build(
+            isBusy: _busy,
+            isDefaultAppearance: _isDefaultAppearance,
+            betaOptIn: _betaOptIn,
+            betaActive: betaActive,
+            hasSavedOriginals: hasSavedOriginals,
+            loadError: _loadError,
+            saveError: _saveError);
+        _stateModel = model;
+
+        ApplyControlState(ThemeCombo, model.CanEditAppearance, model.AppearanceDisabledReasonKey);
+        ApplyControlState(AccentCombo, model.CanEditAppearance, model.AppearanceDisabledReasonKey);
+        ApplyControlState(MaterialCombo, model.CanEditAppearance, model.AppearanceDisabledReasonKey);
+        ApplyControlState(CornersCombo, model.CanEditAppearance, model.AppearanceDisabledReasonKey);
+        ApplyControlState(DensityCombo, model.CanEditAppearance, model.AppearanceDisabledReasonKey);
+        ApplyControlState(MotionCombo, model.CanEditAppearance, model.AppearanceDisabledReasonKey);
+        ApplyControlState(TextSizeCombo, model.CanEditAppearance, model.AppearanceDisabledReasonKey);
+        ApplyControlState(ResetAppearanceButton, model.CanResetAppearance, model.ResetAppearanceDisabledReasonKey);
+        ApplyControlState(NotifyLimitSwitch, model.CanEditNotifications, model.NotificationsDisabledReasonKey);
+        ApplyControlState(NotifyPlugInSwitch, model.CanEditNotifications, model.NotificationsDisabledReasonKey);
+        ApplyControlState(NotifyTopUpSwitch, model.CanEditNotifications, model.NotificationsDisabledReasonKey);
+        ApplyControlState(BetaSwitch, model.CanToggleBeta, model.BetaDisabledReasonKey);
+        ApplyControlState(CrashSwitch, model.CanEditCrashReporting, model.CrashReportingDisabledReasonKey);
+
+        StatusInfo.Severity = model.StatusSeverity switch
+        {
+            SettingsStatusSeverity.Error => InfoBarSeverity.Error,
+            SettingsStatusSeverity.Warning => InfoBarSeverity.Warning,
+            _ => InfoBarSeverity.Informational,
+        };
+        string statusText = Strings.Get(model.StatusKey);
+        StatusInfo.Message = model.ErrorDetail is { Length: > 0 } detail
+            ? string.Format(statusText, detail)
+            : statusText;
+
+        if (model.PrimaryAction == SettingsPrimaryAction.ReloadSettings && model.PrimaryActionLabelKey is not null)
+        {
+            var actionButton = new Button
+            {
+                Content = Strings.Get(model.PrimaryActionLabelKey),
+                IsEnabled = model.CanRunPrimaryAction,
+            };
+            if (model.PrimaryActionHelpKey is not null)
+                AutomationProperties.SetHelpText(actionButton, Strings.Get(model.PrimaryActionHelpKey));
+            if (model.PrimaryActionDisabledReasonKey is not null)
+                ToolTipService.SetToolTip(actionButton, Strings.Get(model.PrimaryActionDisabledReasonKey));
+            actionButton.Click += (_, _) =>
+            {
+                _saveError = null;
+                ShowStoredValue();
+            };
+            StatusInfo.ActionButton = actionButton;
+        }
+        else
+        {
+            StatusInfo.ActionButton = null;
+        }
+
+        StatusInfo.IsOpen = model.ShowStatusBanner;
+    }
+
+    private static void ApplyControlState(Control control, bool isEnabled, string? disabledReasonKey)
+    {
+        control.IsEnabled = isEnabled;
+        ToolTipService.SetToolTip(control, !isEnabled && disabledReasonKey is not null ? Strings.Get(disabledReasonKey) : null);
     }
 
     private void ShowAppearance(Portal.Core.Theming.AppearanceSettings a)
@@ -126,17 +220,18 @@ public sealed partial class SettingsPage : Page
     {
         try
         {
-            Portal.Core.Battery.BatterySettings saved = AppServices.Settings.Update(s => change(s.Appearance));
+            BatterySettings saved = AppServices.Settings.Update(s => change(s.Appearance));
+            _saveError = null;
+            _isDefaultAppearance = saved.Appearance.IsDefault;
             AppAppearance.Apply(saved.Appearance);
             _updating = true;
             try { ShowAppearance(saved.Appearance); } finally { _updating = false; }
+            ApplyStateModel();
         }
         catch (Exception ex)
         {
-            StatusInfo.Severity = InfoBarSeverity.Error;
-            StatusInfo.Message = string.Format(Strings.Get("SettingsAppearanceFailed"), ex.Message);
-            StatusInfo.IsOpen = true;
-            try { ShowStoredValue(); } catch (Exception) { }
+            _saveError = ex.Message;
+            ShowStoredValue();
         }
     }
 
@@ -154,13 +249,13 @@ public sealed partial class SettingsPage : Page
                 s.NotifyPlugIn = plugIn;
                 s.NotifyTopUpFinished = topUp;
             });
+            _saveError = null;
+            ApplyStateModel();
         }
         catch (Exception ex)
         {
-            StatusInfo.Severity = InfoBarSeverity.Error;
-            StatusInfo.Message = string.Format(Strings.Get("SettingsNotifyFailed"), ex.Message);
-            StatusInfo.IsOpen = true;
-            try { ShowStoredValue(); } catch (Exception) { }
+            _saveError = ex.Message;
+            ShowStoredValue();
         }
     }
 
@@ -172,13 +267,13 @@ public sealed partial class SettingsPage : Page
         {
             AppServices.Settings.Update(s => s.SendCrashReports = on);
             CrashReporting.Apply(on);
+            _saveError = null;
+            ApplyStateModel();
         }
         catch (Exception ex)
         {
-            StatusInfo.Severity = InfoBarSeverity.Error;
-            StatusInfo.Message = string.Format(Strings.Get("SettingsNotifyFailed"), ex.Message);
-            StatusInfo.IsOpen = true;
-            try { ShowStoredValue(); } catch (Exception) { }
+            _saveError = ex.Message;
+            ShowStoredValue();
         }
     }
 
@@ -189,8 +284,8 @@ public sealed partial class SettingsPage : Page
         if (_updating || _busy) return;
         bool on = BetaSwitch.IsOn;
         _busy = true;
-        BetaSwitch.IsEnabled = false;
-        StatusInfo.IsOpen = false;
+        _saveError = null;
+        ApplyStateModel();
         try
         {
             bool confirmed = await ConfirmAsync(on);
@@ -200,15 +295,12 @@ public sealed partial class SettingsPage : Page
         }
         catch (Exception ex)
         {
-            StatusInfo.Severity = InfoBarSeverity.Error;
-            StatusInfo.Message = string.Format(Strings.Get("SettingsBetaFailed"), ex.Message);
-            StatusInfo.IsOpen = true;
+            _saveError = ex.Message;
         }
         finally
         {
             _busy = false;
-            BetaSwitch.IsEnabled = true;
-            try { ShowStoredValue(); } catch (Exception) { }
+            ShowStoredValue();
         }
     }
 
