@@ -19,6 +19,7 @@
             <InfoBar x:Name="StatusInfo" IsOpen="False" IsClosable="True" />
 
             <TextBlock x:Name="UnavailableText" TextWrapping="Wrap" Visibility="Collapsed" />
+            <Button x:Name="PrimaryActionButton" Style="{StaticResource AccentButtonStyle}" Visibility="Collapsed" Click="OnPrimaryAction" />
 
             <Border x:Name="LimitCard" Padding="20" CornerRadius="{ThemeResource BcpCardRadius}" Visibility="Collapsed"
                     Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"

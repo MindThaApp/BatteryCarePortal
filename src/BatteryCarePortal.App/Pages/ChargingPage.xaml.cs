@@ -1,4 +1,5 @@
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Portal.Core.Battery;
 
@@ -10,9 +11,10 @@ public sealed partial class ChargingPage : Page
 
     private bool _busy;
     private bool _updating;
-    private bool _gateAllowed;
     private Notice _notice;
     private ChargeActionStatus? _lastAction;
+    private ChargingPageStateInput _lastInput = new() { SupportChecked = false };
+    private ChargingPageStateView _stateView = ChargingPageStateModel.Resolve(new ChargingPageStateInput { SupportChecked = false });
 
     public ChargingPage()
     {
@@ -52,7 +54,19 @@ public sealed partial class ChargingPage : Page
         ChargeLimitController? controller = AppServices.Charge;
         if (support is null || controller is null)
         {
-            ShowUnavailable(support is null ? Strings.Get("SupportCheckingNote") : (await Task.Run(() => ChargeStatusView.Build(null, false))).Sentence);
+            var input = new ChargingPageStateInput
+            {
+                SupportChecked = support is not null,
+                Support = support?.State ?? DeviceSupportState.Supported,
+                HasController = false,
+                BetaOptIn = support?.BetaOptIn ?? false,
+                Busy = _busy,
+            };
+            _lastInput = input;
+            string? sentence = support is null ? null : (await Task.Run(() => ChargeStatusView.Build(null, false))).Sentence;
+            ApplyStateView(ChargingPageStateModel.Resolve(input), sentence);
+            _notice = Notice.None;
+            NoticeInfo.IsOpen = false;
             return;
         }
 
@@ -62,23 +76,33 @@ public sealed partial class ChargingPage : Page
                 ChargeStatusView.Build(_lastAction, busy)));
         if (!ReferenceEquals(controller, AppServices.Charge)) return;
 
-        LimitCard.Visibility = RestoreCard.Visibility = Visibility.Visible;
-        ResetPanel.Visibility = intentState == IntentFileState.Unusable ? Visibility.Visible : Visibility.Collapsed;
-        _gateAllowed = gate.Allowed;
-        UnavailableText.Text = view.Sentence;
-        UnavailableText.Visibility = Visibility.Visible;
-        BetaChip.Visibility = gate.Decision == WriteGateDecision.BetaOptIn ? Visibility.Visible : Visibility.Collapsed;
+        bool limitIsOn = state.Limit is int l && l < 100;
+        var stateInput = new ChargingPageStateInput
+        {
+            SupportChecked = true,
+            Support = support.State,
+            HasController = true,
+            BetaOptIn = support.BetaOptIn,
+            Busy = busy,
+            Refusal = gate.Allowed ? WriteRefusal.None : gate.Refusal,
+            IntentState = intentState,
+            LimitIsOn = limitIsOn,
+            CanStartTopUp = view.CanStartTopUp,
+            CanStopTopUp = view.CanStopTopUp,
+        };
+        _lastInput = stateInput;
+        ChargingPageStateView sv = ChargingPageStateModel.Resolve(stateInput);
 
+        BetaChip.Visibility = gate.Decision == WriteGateDecision.BetaOptIn ? Visibility.Visible : Visibility.Collapsed;
         ConfigureCapabilities(controller.Capabilities, state, intent);
         ShowState(controller.Capabilities, state);
         ShowNotice(intent);
         ShowTopUp(view);
-        UpdateEnabled();
+        ApplyStateView(sv, view.Sentence);
     }
 
     private void ShowTopUp(ChargeStatusView view)
     {
-        TopUpCard.Visibility = view.CanStartTopUp || view.CanStopTopUp ? Visibility.Visible : Visibility.Collapsed;
         TopUpButton.Visibility = view.CanStartTopUp ? Visibility.Visible : Visibility.Collapsed;
         StopTopUpButton.Visibility = view.CanStopTopUp ? Visibility.Visible : Visibility.Collapsed;
         TopUpText.Text = view.CanStopTopUp
@@ -86,13 +110,32 @@ public sealed partial class ChargingPage : Page
             : string.Format(Strings.Get("ChargeTopUpText"), (int)TopUpPolicy.MaxDuration.TotalHours);
     }
 
-    private void ShowUnavailable(string message)
+    private void ApplyStateView(ChargingPageStateView sv, string? sentenceOverride = null)
     {
-        UnavailableText.Text = message;
+        _stateView = sv;
+        UnavailableText.Text = sentenceOverride ?? Strings.Get(sv.StatusKey);
         UnavailableText.Visibility = Visibility.Visible;
-        LimitCard.Visibility = RestoreCard.Visibility = TopUpCard.Visibility = Visibility.Collapsed;
-        _notice = Notice.None;
-        NoticeInfo.IsOpen = false;
+
+        if (sv.PrimaryAction != ChargingPrimaryAction.None && sv.PrimaryActionLabelKey is { } labelKey)
+        {
+            PrimaryActionButton.Content = Strings.Get(labelKey);
+            string? tip = sv.PrimaryActionTooltipKey is { } tipKey ? Strings.Get(tipKey) : null;
+            ToolTipService.SetToolTip(PrimaryActionButton, tip);
+            AutomationProperties.SetHelpText(PrimaryActionButton, tip ?? string.Empty);
+            PrimaryActionButton.IsEnabled = sv.PrimaryAction != ChargingPrimaryAction.ResetAppState || sv.CanResetState;
+            PrimaryActionButton.Visibility = Visibility.Visible;
+        }
+        else
+        {
+            PrimaryActionButton.Visibility = Visibility.Collapsed;
+        }
+
+        LimitCard.Visibility = sv.ShowLimitCard ? Visibility.Visible : Visibility.Collapsed;
+        TopUpCard.Visibility = sv.ShowTopUpCard ? Visibility.Visible : Visibility.Collapsed;
+        RestoreCard.Visibility = sv.ShowRestoreCard ? Visibility.Visible : Visibility.Collapsed;
+        ResetPanel.Visibility = sv.ShowResetPanel ? Visibility.Visible : Visibility.Collapsed;
+
+        UpdateEnabled();
     }
 
     // The value control appears only when the firmware takes a value; conservation mode is on/off at a fixed level.
@@ -218,6 +261,28 @@ public sealed partial class ChargingPage : Page
     private async void OnResetState(object sender, RoutedEventArgs e) =>
         await Guarded(() => RunAsync(c => Task.FromResult(c.ResetAppState())));
 
+    private async void OnPrimaryAction(object sender, RoutedEventArgs e) => await Guarded(async () =>
+    {
+        switch (_stateView.PrimaryAction)
+        {
+            case ChargingPrimaryAction.CheckAgain:
+                await AppServices.CheckDeviceAsync();
+                break;
+            case ChargingPrimaryAction.OpenSettings:
+                App.Instance?.OpenPage("Settings");
+                break;
+            case ChargingPrimaryAction.OpenPowerPlanManager:
+                PowerPlanManagerLaunch ppm = await Task.Run(AppServices.ResolvePowerPlanManager);
+                bool launched = ppm.ProtocolUri is { } protocol && await Windows.System.Launcher.LaunchUriAsync(new Uri(protocol));
+                if (!launched && ppm.AppsFolderTarget is { } target)
+                    System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe", "shell:AppsFolder\\" + target) { UseShellExecute = true });
+                break;
+            case ChargingPrimaryAction.ResetAppState:
+                await RunAsync(c => Task.FromResult(c.ResetAppState()));
+                break;
+        }
+    });
+
     private async void OnNoticePrimary(object sender, RoutedEventArgs e) => await Guarded(async () =>
     {
         ChargeLimitController? controller = AppServices.Charge;
@@ -305,24 +370,37 @@ public sealed partial class ChargingPage : Page
     {
         _busy = busy;
         BusyRing.IsActive = busy;
-        if (busy) UnavailableText.Text = ChargeStatusView.SentenceFor(ChargeStatusKind.Writing);
-        UpdateEnabled();
+        _lastInput = _lastInput with { Busy = busy };
+        ApplyStateView(ChargingPageStateModel.Resolve(_lastInput), busy ? ChargeStatusView.SentenceFor(ChargeStatusKind.Writing) : null);
+    }
+
+    private static void SetControlState(Control control, bool enabled, string? disabledReasonKey)
+    {
+        control.IsEnabled = enabled;
+        if (!enabled && disabledReasonKey is { } key)
+        {
+            string reason = Strings.Get(key);
+            ToolTipService.SetToolTip(control, reason);
+            AutomationProperties.SetHelpText(control, reason);
+        }
+        else
+        {
+            ToolTipService.SetToolTip(control, null);
+        }
     }
 
     private void UpdateEnabled()
     {
-        // Any write in the app (flyout, unattended re-apply) holds the controller busy, not only this page's own.
-        bool idle = !_busy && AppServices.Charge is { IsBusy: false };
-        bool canWrite = idle && _gateAllowed;
-        LimitSwitch.IsEnabled = canWrite;
-        ApplyValueButton.IsEnabled = canWrite && LimitSwitch.IsOn;
-        ValueSlider.IsEnabled = ValueCombo.IsEnabled = canWrite;
-        RestoreButton.IsEnabled = canWrite;
-        ResetStateButton.IsEnabled = idle;
-        NoticePrimaryButton.IsEnabled = canWrite;
-        NoticeSecondaryButton.IsEnabled = idle;
-        TopUpButton.IsEnabled = canWrite;
-        // Stop top-up does not need the gate: the controller answers, and a refusal is shown.
-        StopTopUpButton.IsEnabled = idle;
+        ChargingPageStateView sv = _stateView;
+        SetControlState(LimitSwitch, sv.CanToggleLimit, sv.ControlsDisabledReasonKey);
+        SetControlState(ValueSlider, sv.CanEditValue, sv.ControlsDisabledReasonKey);
+        SetControlState(ValueCombo, sv.CanEditValue, sv.ControlsDisabledReasonKey);
+        SetControlState(ApplyValueButton, sv.CanApplyValue, sv.ApplyDisabledReasonKey ?? sv.ControlsDisabledReasonKey);
+        SetControlState(RestoreButton, sv.CanRestore, sv.ControlsDisabledReasonKey);
+        SetControlState(ResetStateButton, sv.CanResetState, sv.ControlsDisabledReasonKey);
+        SetControlState(NoticePrimaryButton, sv.CanNoticePrimary, sv.ControlsDisabledReasonKey);
+        SetControlState(NoticeSecondaryButton, sv.CanNoticeSecondary, sv.ControlsDisabledReasonKey);
+        SetControlState(TopUpButton, sv.CanStartTopUp, sv.ControlsDisabledReasonKey);
+        SetControlState(StopTopUpButton, sv.CanStopTopUp, sv.ControlsDisabledReasonKey);
     }
 }
