@@ -23,45 +23,55 @@ internal sealed record ChargeStatusView(ChargeStatusKind Kind, int? Limit)
     {
         DeviceSupport? support = AppServices.Support;
         ChargeLimitController? controller = AppServices.Charge;
-        if (support is null) return new ChargeStatusView(ChargeStatusKind.Unreadable, null);
 
-        if (controller is null)
+        ChargeStatusViewInput input;
+        if (support is null)
         {
-            return new ChargeStatusView(ChargeStatusSentence.Resolve(new ChargeStatusInput
+            input = new ChargeStatusViewInput { HasSupport = false };
+        }
+        else if (controller is null)
+        {
+            input = new ChargeStatusViewInput
             {
-                Support = support.State,
+                HasSupport = true,
+                SupportState = support.State,
                 BetaOptIn = support.BetaOptIn,
-            }), support.CurrentLimit);
+                SupportCurrentLimit = support.CurrentLimit,
+                HasController = false,
+            };
+        }
+        else
+        {
+            ChargeLimitState state = controller.ReadState();
+            WriteGateResult gate = controller.EvaluateGate();
+            ChargeIntent? intent = controller.LoadIntent();
+            input = new ChargeStatusViewInput
+            {
+                HasSupport = true,
+                SupportState = support.State,
+                BetaOptIn = support.BetaOptIn,
+                SupportCurrentLimit = support.CurrentLimit,
+                HasController = true,
+                Busy = busy,
+                LastAction = lastAction,
+                GateAllowed = gate.Allowed,
+                GateRefusal = gate.Refusal,
+                IntentState = controller.IntentState,
+                Intent = intent,
+                LastReapplyStatus = AppServices.LastReapply?.Status,
+                FirmwareLimit = state.Limit,
+                BatteryPercent = AppServices.Battery.Current.Percent,
+                TopUpSupported = controller.TopUpSupported,
+                HasPro = false,
+            };
         }
 
-        ChargeLimitState state = controller.ReadState();
-        WriteGateResult gate = controller.EvaluateGate();
-        IntentFileState intentState = controller.IntentState;
-        ChargeIntent? intent = controller.LoadIntent();
-        bool managed = intent is { Managed: true, LimitOn: true };
-        var input = new ChargeStatusInput
+        ChargeStatusViewState viewState = ChargeStatusViewStateModel.Evaluate(input);
+        return new ChargeStatusView(viewState.Kind, viewState.Limit)
         {
-            Support = support.State,
-            HasController = true,
-            BetaOptIn = support.BetaOptIn,
-            Busy = busy,
-            LastAction = lastAction,
-            Refusal = gate.Allowed ? WriteRefusal.None : gate.Refusal,
-            IntentState = intentState,
-            ManagedLimitOn = managed,
-            NeedsReapply = intent?.NeedsReapply ?? false,
-            ReapplyFailed = intent?.ReapplyFailed ?? false,
-            TopUpActive = intent?.TopUpActive ?? false,
-            LastReapply = intent is { Managed: true } ? AppServices.LastReapply?.Status : null,
-            Limit = state.Limit,
-        };
-        bool topUpOffered = gate.Allowed && Portal.Core.Services.FeatureTiers.IsAvailable(Portal.Core.Services.PortalFeature.TopUp, hasPro: false);
-        return new ChargeStatusView(ChargeStatusSentence.Resolve(input), state.Limit)
-        {
-            Intent = intent,
-            CanStartTopUp = topUpOffered &&
-                TopUpPolicy.CanStart(intent, state.Limit, AppServices.Battery.Current.Percent, controller.TopUpSupported),
-            CanStopTopUp = TopUpPolicy.CanStop(intent),
+            Intent = viewState.Intent,
+            CanStartTopUp = viewState.CanStartTopUp,
+            CanStopTopUp = viewState.CanStopTopUp,
         };
     }
 
@@ -75,13 +85,6 @@ internal sealed record ChargeStatusView(ChargeStatusKind Kind, int? Limit)
     public bool CanStopTopUp { get; init; }
 
     /// <summary>The user-facing text for a write-gate refusal.</summary>
-    public static string RefusalText(WriteRefusal refusal, string fallback) => refusal switch
-    {
-        WriteRefusal.OtherOwner => Strings.Get("ChargeStatusPpmOwns"),
-        WriteRefusal.OtherOwnerUnconfirmed => Strings.Get("ChargeStatusPpmUnconfirmed"),
-        WriteRefusal.BetaOff => Strings.Get("ChargeStatusBetaOff"),
-        WriteRefusal.NoReadBack => Strings.Get("ChargeStatusNotVerified"),
-        WriteRefusal.NotDetected => Strings.Get("ChargeStatusNotDetected"),
-        _ => fallback,
-    };
+    public static string RefusalText(WriteRefusal refusal, string fallback) =>
+        ChargeStatusViewStateModel.RefusalResourceKey(refusal) is string key ? Strings.Get(key) : fallback;
 }
