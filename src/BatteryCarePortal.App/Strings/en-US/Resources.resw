@@ -633,4 +633,18 @@
   <data name="HistoryDisabledLoading" xml:space="preserve"><value>Wait until the history finishes loading.</value></data>
   <data name="HistoryDisabledReadError" xml:space="preserve"><value>Retry loading history before changing the range.</value></data>
   <data name="HistoryDisabledSingleRange" xml:space="preserve"><value>Only one time range is available.</value></data>
+  <data name="SettingsStateLoadFailed" xml:space="preserve"><value>Could not load saved settings: {0}</value></data>
+  <data name="SettingsStateCheckingDevice" xml:space="preserve"><value>Checking device support. Settings are paused until this finishes.</value></data>
+  <data name="SettingsStateSaveFailed" xml:space="preserve"><value>Could not save your change: {0}</value></data>
+  <data name="SettingsStateBetaActiveWithChanges" xml:space="preserve"><value>Experimental brand support is active with saved device changes. Turning it off will restore the original values.</value></data>
+  <data name="SettingsStateBetaActive" xml:space="preserve"><value>Experimental brand support is enabled.</value></data>
+  <data name="SettingsStateCustomized" xml:space="preserve"><value>Custom appearance settings are active.</value></data>
+  <data name="SettingsStateReady" xml:space="preserve"><value>Settings are saved automatically.</value></data>
+  <data name="SettingsActionReload" xml:space="preserve"><value>Reload settings</value></data>
+  <data name="SettingsActionReloadHelp" xml:space="preserve"><value>Reloads the stored settings from disk.</value></data>
+  <data name="SettingsActionResetAppearance" xml:space="preserve"><value>Reset appearance</value></data>
+  <data name="SettingsActionResetAppearanceHelp" xml:space="preserve"><value>Restores the default theme, accent, and layout settings.</value></data>
+  <data name="SettingsDisabledBusy" xml:space="preserve"><value>Wait for the current device check to finish.</value></data>
+  <data name="SettingsDisabledLoadFailed" xml:space="preserve"><value>Reload settings before changing this option.</value></data>
+  <data name="SettingsDisabledAlreadyDefault" xml:space="preserve"><value>Appearance is already set to the defaults.</value></data>
 </root>
