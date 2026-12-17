@@ -559,4 +559,14 @@
   <data name="WhatsNewCloseTip" xml:space="preserve"><value>Close this window</value></data>
   <data name="WhatsNewCloseHelp" xml:space="preserve"><value>Closes the what is new window.</value></data>
   <data name="WhatsNewShowMeTip" xml:space="preserve"><value>Open {0}</value></data>
+  <data name="ChargeActionCheckAgain" xml:space="preserve"><value>Check again</value></data>
+  <data name="ChargeActionCheckAgainTip" xml:space="preserve"><value>Runs the read-only hardware check again.</value></data>
+  <data name="ChargeActionOpenSettings" xml:space="preserve"><value>Open Settings</value></data>
+  <data name="ChargeActionOpenSettingsTip" xml:space="preserve"><value>Opens Settings where you can opt into beta testing for this laptop.</value></data>
+  <data name="ChargeActionOpenPpm" xml:space="preserve"><value>Open Power Plan Manager</value></data>
+  <data name="ChargeActionOpenPpmTip" xml:space="preserve"><value>Opens Power Plan Manager so you can check or turn off its charge control.</value></data>
+  <data name="ChargeActionResetState" xml:space="preserve"><value>Reset app state</value></data>
+  <data name="ChargeActionResetStateTip" xml:space="preserve"><value>Renames the unusable saved state file; nothing is deleted.</value></data>
+  <data name="ChargeDisabledBusy" xml:space="preserve"><value>A charge-limit change is already in progress.</value></data>
+  <data name="ChargeDisabledLimitOff" xml:space="preserve"><value>Turn on the charge limit first to apply a target.</value></data>
 </root>
