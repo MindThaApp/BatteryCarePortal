@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Portal.Core.Battery;
+using Portal.Core.Services;
 
 namespace BatteryCarePortal.Pages;
 
@@ -8,7 +9,7 @@ public sealed partial class ChargingPage : Page
 {
     private enum Notice { None, NeedsReapply, ChangedElsewhere }
 
-    private bool _busy;
+    private readonly VisualFirstRunner _runner = new();
     private bool _updating;
     private bool _gateAllowed;
     private Notice _notice;
@@ -56,7 +57,7 @@ public sealed partial class ChargingPage : Page
             return;
         }
 
-        bool busy = _busy || controller.IsBusy;
+        bool busy = _runner.IsBusy || controller.IsBusy;
         (ChargeLimitState state, WriteGateResult gate, ChargeIntent? intent, IntentFileState intentState, ChargeStatusView view) =
             await Task.Run(() => (controller.ReadState(), controller.EvaluateGate(), controller.LoadIntent(), controller.IntentState,
                 ChargeStatusView.Build(_lastAction, busy)));
@@ -181,10 +182,17 @@ public sealed partial class ChargingPage : Page
 
     private async void OnLimitToggled(object sender, RoutedEventArgs e) => await Guarded(async () =>
     {
-        if (_updating || _busy) return;
+        if (_updating || _runner.IsBusy) return;
         bool on = LimitSwitch.IsOn;
         int? value = CurrentValue();
-        await RunAsync(c => c.SetLimitAsync(on, value));
+        await RunAsync(
+            c => c.SetLimitAsync(on, value),
+            rollback: () =>
+            {
+                _updating = true;
+                LimitSwitch.IsOn = !on;
+                _updating = false;
+            });
     });
 
     private async void OnApplyValue(object sender, RoutedEventArgs e) => await Guarded(async () =>
@@ -195,7 +203,7 @@ public sealed partial class ChargingPage : Page
 
     private async void OnRestore(object sender, RoutedEventArgs e) => await Guarded(async () =>
     {
-        if (_busy) return;
+        if (_runner.IsBusy) return;
         var dialog = new ContentDialog
         {
             XamlRoot = XamlRoot,
@@ -220,34 +228,52 @@ public sealed partial class ChargingPage : Page
 
     private async void OnNoticePrimary(object sender, RoutedEventArgs e) => await Guarded(async () =>
     {
-        ChargeLimitController? controller = AppServices.Charge;
-        ChargeIntent? saved = controller is null ? null : await Task.Run(controller.LoadIntent);
-        int? value = saved is { LimitOn: true } intent ? intent.Limit : CurrentValue();
-        await RunAsync(c => c.SetLimitAsync(true, value));
+        int? fallback = CurrentValue();
+        await RunAsync(c =>
+        {
+            ChargeIntent? saved = c.LoadIntent();
+            int? value = saved is { LimitOn: true } intent ? intent.Limit : fallback;
+            return c.SetLimitAsync(true, value);
+        });
     });
 
     private async void OnNoticeSecondary(object sender, RoutedEventArgs e) =>
         await Guarded(() => RunAsync(c => Task.FromResult(c.KeepFirmwareValue())));
 
-    /// <summary>One change at a time: the controls stay disabled until the write and its read-back finish.</summary>
-    private async Task RunAsync(Func<ChargeLimitController, Task<ChargeActionResult>> action)
+    /// <summary>One change at a time: visual busy feedback appears before work starts, and failed toggles roll back immediately.</summary>
+    private async Task RunAsync(Func<ChargeLimitController, Task<ChargeActionResult>> action, Action? rollback = null)
     {
-        if (_busy || AppServices.Charge is not { } controller) return;
-        SetBusy(true);
+        if (_runner.IsBusy || AppServices.Charge is not { } controller) return;
         try
         {
-            ChargeActionResult result = await Task.Run(() => action(controller));
-            ShowResult(result);
-            _lastAction = result.Status;
-            if (result.Succeeded) AppServices.ClearReapplyNotice();
-        }
-        catch (Exception ex)
-        {
-            ShowStatus(InfoBarSeverity.Error, string.Format(Strings.Get("ChargeResultFailed"), ex.Message));
+            VisualCommandOutcome<bool, ChargeActionResult> outcome = await _runner.ExecuteAsync(
+                previousState: false,
+                optimisticState: true,
+                applyVisual: _ =>
+                {
+                    StatusInfo.IsOpen = false;
+                    SetBusyVisual(true);
+                },
+                workAsync: () => Task.Run(() => action(controller)),
+                isSuccess: r => r.Succeeded,
+                rollbackVisual: _ => rollback?.Invoke());
+
+            if (outcome.WasBusy) return;
+
+            if (outcome.Error is { } ex)
+            {
+                ShowStatus(InfoBarSeverity.Error, string.Format(Strings.Get("ChargeResultFailed"), ex.Message));
+            }
+            else if (outcome.Result is { } result)
+            {
+                ShowResult(result);
+                _lastAction = result.Status;
+                if (result.Succeeded) AppServices.ClearReapplyNotice();
+            }
         }
         finally
         {
-            SetBusy(false);
+            SetBusyVisual(false);
             // Refreshes this page (subscribed while loaded), the flyout, the Overview page and the tray.
             AppServices.NotifyChargeChanged();
         }
@@ -301,9 +327,8 @@ public sealed partial class ChargingPage : Page
         StatusInfo.IsOpen = true;
     }
 
-    private void SetBusy(bool busy)
+    private void SetBusyVisual(bool busy)
     {
-        _busy = busy;
         BusyRing.IsActive = busy;
         if (busy) UnavailableText.Text = ChargeStatusView.SentenceFor(ChargeStatusKind.Writing);
         UpdateEnabled();
@@ -312,7 +337,7 @@ public sealed partial class ChargingPage : Page
     private void UpdateEnabled()
     {
         // Any write in the app (flyout, unattended re-apply) holds the controller busy, not only this page's own.
-        bool idle = !_busy && AppServices.Charge is { IsBusy: false };
+        bool idle = !_runner.IsBusy && AppServices.Charge is { IsBusy: false };
         bool canWrite = idle && _gateAllowed;
         LimitSwitch.IsEnabled = canWrite;
         ApplyValueButton.IsEnabled = canWrite && LimitSwitch.IsOn;

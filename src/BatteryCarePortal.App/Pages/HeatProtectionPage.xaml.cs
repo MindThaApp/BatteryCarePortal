@@ -5,6 +5,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Shapes;
 using Portal.Core.Battery;
+using Portal.Core.Services;
 using Windows.UI;
 
 namespace BatteryCarePortal.Pages;
@@ -12,6 +13,7 @@ namespace BatteryCarePortal.Pages;
 public sealed partial class HeatProtectionPage : Page
 {
     private readonly DispatcherQueue _dispatcher = DispatcherQueue.GetForCurrentThread();
+    private readonly VisualFirstRunner _runner = new();
     private HeatProtectionModel? _model;
 
     public HeatProtectionPage()
@@ -96,8 +98,17 @@ public sealed partial class HeatProtectionPage : Page
     {
         if (_updatingSwitch) return;
         bool on = EndTopUpSwitch.IsOn;
-        try { await Task.Run(() => AppServices.Settings.Update(s => s.HeatProtection.EndTopUpWhenHot = on)); }
-        catch (Exception) { }
+        await _runner.ExecuteAsync(
+            previousState: !on,
+            optimisticState: on,
+            applyVisual: _ => { },
+            workAsync: () => Task.Run(() => AppServices.Settings.Update(s => s.HeatProtection.EndTopUpWhenHot = on)),
+            rollbackVisual: previous =>
+            {
+                _updatingSwitch = true;
+                EndTopUpSwitch.IsOn = previous;
+                _updatingSwitch = false;
+            });
     }
 
     // Only the threshold in the settings file changes here; nothing is sent to the charge limit controller.
@@ -107,9 +118,26 @@ public sealed partial class HeatProtectionPage : Page
     private async Task StepAsync(int step)
     {
         if (_model is null) return;
-        double next = HeatProtectionModel.StepThreshold(_model.ThresholdC, step);
-        try { await Task.Run(() => AppServices.Settings.Update(s => s.HeatProtection.MaxTempC = next)); }
-        catch (Exception) { }
+        double previous = _model.ThresholdC;
+        double next = HeatProtectionModel.StepThreshold(previous, step);
+        if (Math.Abs(next - previous) < 0.001) return;
+
+        BatterySnapshot battery = AppServices.Battery.Current;
+        ChargeLimitCapabilities? caps = AppServices.Charge?.Capabilities;
+        bool endTopUp = EndTopUpSwitch.IsOn;
+
+        await _runner.ExecuteAsync(
+            previousState: previous,
+            optimisticState: next,
+            applyVisual: value => Show(
+                HeatProtectionModel.Build(battery, new HeatProtectionSettings { MaxTempC = value, EndTopUpWhenHot = endTopUp }, caps),
+                battery.IsSimulated,
+                endTopUp),
+            workAsync: () => Task.Run(() => AppServices.Settings.Update(s => s.HeatProtection.MaxTempC = next)),
+            rollbackVisual: value => Show(
+                HeatProtectionModel.Build(battery, new HeatProtectionSettings { MaxTempC = value, EndTopUpWhenHot = endTopUp }, caps),
+                battery.IsSimulated,
+                endTopUp));
         Refresh();
     }
 
