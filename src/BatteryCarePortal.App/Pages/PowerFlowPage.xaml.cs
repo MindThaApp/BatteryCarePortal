@@ -1,5 +1,6 @@
 ﻿using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Portal.Core.Battery;
 using Portal.Core.UI.Controls;
@@ -10,6 +11,7 @@ public sealed partial class PowerFlowPage : Page
 {
     private readonly DispatcherQueue _dispatcher = DispatcherQueue.GetForCurrentThread();
     private readonly PowerFlowView _flow = new();
+    private PowerFlowPrimaryAction _primaryAction = PowerFlowPrimaryAction.None;
 
     public PowerFlowPage()
     {
@@ -33,29 +35,74 @@ public sealed partial class PowerFlowPage : Page
         try
         {
             BatterySnapshot battery = AppServices.Battery.Current;
-            LaptopPowerModel model = LaptopPowerModelBuilder.Build(battery);
-            _flow.Update(model.Flow);
-            SimulatedChip.Visibility = battery.IsSimulated ? Visibility.Visible : Visibility.Collapsed;
-            StateText.Text = Strings.Get(model.State switch
+            PowerFlowPageStateModel state = PowerFlowPageStateModel.Build(battery);
+            _primaryAction = state.PrimaryAction;
+
+            FlowHost.Visibility = state.ShowFlowDiagram ? Visibility.Visible : Visibility.Collapsed;
+            LegendText.Visibility = state.ShowLegend ? Visibility.Visible : Visibility.Collapsed;
+            if (state.ShowFlowDiagram)
             {
-                LaptopPowerState.Charging => "PFStateCharging",
-                LaptopPowerState.PluggedIn => "PFStatePluggedIn",
-                LaptopPowerState.OnBattery => "PFStateOnBattery",
-                _ => "PFStateNoBattery",
-            });
-            SummaryText.Text = Sentence(model);
+                _flow.Update(state.Model.Flow);
+            }
+
+            SimulatedChip.Visibility = state.ShowSimulatedBadge ? Visibility.Visible : Visibility.Collapsed;
+            StateText.Text = Strings.Get(state.StatusKey);
+            SummaryText.Text = Sentence(state);
+
+            if (state.PrimaryAction != PowerFlowPrimaryAction.None && state.PrimaryActionLabelKey is not null)
+            {
+                PrimaryActionButton.Visibility = Visibility.Visible;
+                PrimaryActionButton.Content = Strings.Get(state.PrimaryActionLabelKey);
+                PrimaryActionButton.IsEnabled = state.CanRunPrimaryAction;
+                string? tipKey = state.CanRunPrimaryAction
+                    ? state.PrimaryActionHelpKey
+                    : state.PrimaryActionDisabledReasonKey;
+                string tip = tipKey is not null ? Strings.Get(tipKey) : string.Empty;
+                ToolTipService.SetToolTip(PrimaryActionButton, string.IsNullOrEmpty(tip) ? null : tip);
+                AutomationProperties.SetHelpText(PrimaryActionButton, tip);
+            }
+            else
+            {
+                PrimaryActionButton.Visibility = Visibility.Collapsed;
+            }
         }
         catch (Exception) { }
     }
 
-    // The same data as the picture in words; a value the laptop does not report is said so, never filled in.
-    private static string Sentence(LaptopPowerModel m)
+    private void OnPrimaryActionClick(object sender, RoutedEventArgs e)
     {
+        switch (_primaryAction)
+        {
+            case PowerFlowPrimaryAction.RefreshReading:
+                Refresh();
+                break;
+            case PowerFlowPrimaryAction.OpenCharging:
+                Frame?.Navigate(typeof(ChargingPage));
+                break;
+            case PowerFlowPrimaryAction.OpenHistory:
+                Frame?.Navigate(typeof(HistoryPage));
+                break;
+            case PowerFlowPrimaryAction.OpenSettings:
+                Frame?.Navigate(typeof(SettingsPage));
+                break;
+        }
+    }
+
+    // The same data as the picture in words; a value the laptop does not report is said so, never filled in.
+    private static string Sentence(PowerFlowPageStateModel state)
+    {
+        LaptopPowerModel m = state.Model;
+        switch (state.State)
+        {
+            case PowerFlowPageState.NoBattery:
+            case PowerFlowPageState.Simulated:
+            case PowerFlowPageState.TelemetryUnavailable:
+                return Strings.Get(state.SummaryKey);
+        }
+
         var parts = new List<string>();
         switch (m.State)
         {
-            case LaptopPowerState.NoBattery:
-                return Strings.Get("PFLineNoBattery");
             case LaptopPowerState.Charging:
                 parts.Add(m.BatteryNotReported
                     ? Strings.Get("PFBatteryNotReported")

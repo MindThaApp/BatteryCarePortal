@@ -182,6 +182,19 @@
   <data name="PFSystemNotReported" xml:space="preserve"><value>Power to the laptop is not reported by this laptop.</value></data>
   <data name="PFBatteryNotReported" xml:space="preserve"><value>The battery does not report its power.</value></data>
   <data name="PFTimeLeft" xml:space="preserve"><value>{0} left on battery.</value></data>
+  <data name="PFStateSimulated" xml:space="preserve"><value>Simulated power flow</value></data>
+  <data name="PFLineSimulated" xml:space="preserve"><value>Showing simulated battery readings. Turn off simulation in Settings to see live hardware telemetry.</value></data>
+  <data name="PFStateTelemetryUnavailable" xml:space="preserve"><value>Power readings unavailable</value></data>
+  <data name="PFLineTelemetryUnavailable" xml:space="preserve"><value>This laptop reports a battery, but neither battery nor system power is reported by the hardware.</value></data>
+  <data name="PFActionRefresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="PFActionRefreshHelp" xml:space="preserve"><value>Re-read the current battery and power flow telemetry.</value></data>
+  <data name="PFActionOpenCharging" xml:space="preserve"><value>Charging settings</value></data>
+  <data name="PFActionOpenChargingHelp" xml:space="preserve"><value>Open the Charging page to adjust charge limits.</value></data>
+  <data name="PFActionOpenHistory" xml:space="preserve"><value>View history</value></data>
+  <data name="PFActionOpenHistoryHelp" xml:space="preserve"><value>Open the History page to review recent battery usage.</value></data>
+  <data name="PFActionOpenSettings" xml:space="preserve"><value>Open settings</value></data>
+  <data name="PFActionOpenSettingsHelp" xml:space="preserve"><value>Open Settings to manage simulation and telemetry options.</value></data>
+  <data name="PFDisabledBusy" xml:space="preserve"><value>Wait for the current reading to finish.</value></data>
   <data name="HeatSwitchHeader" xml:space="preserve"><value>Go easy on charging when the battery is hot</value></data>
   <data name="HeatNow" xml:space="preserve"><value>Battery now {0} · acts above {1} · back to normal at {2}</value></data>
   <data name="HeatNoReading" xml:space="preserve"><value>This laptop does not report battery temperature, so heat protection is not available here.</value></data>
