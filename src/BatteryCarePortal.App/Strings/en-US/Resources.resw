@@ -559,4 +559,19 @@
   <data name="WhatsNewCloseTip" xml:space="preserve"><value>Close this window</value></data>
   <data name="WhatsNewCloseHelp" xml:space="preserve"><value>Closes the what is new window.</value></data>
   <data name="WhatsNewShowMeTip" xml:space="preserve"><value>Open {0}</value></data>
+
+  <data name="HistoryStateLoading" xml:space="preserve"><value>Reading recorded battery history…</value></data>
+  <data name="HistoryStateReadError" xml:space="preserve"><value>Could not read the recorded battery history.</value></data>
+  <data name="HistoryStateSimulated" xml:space="preserve"><value>Showing simulated battery history for preview.</value></data>
+  <data name="HistoryStateNoData" xml:space="preserve"><value>No battery history recorded for this time range yet.</value></data>
+  <data name="HistoryStateHealthOnly" xml:space="preserve"><value>No recent charge samples for this range, showing recorded health points.</value></data>
+  <data name="HistoryStatePartialWindow" xml:space="preserve"><value>Recording started at {0}.</value></data>
+  <data name="HistoryStateReady" xml:space="preserve"><value>Showing recorded battery history.</value></data>
+  <data name="HistoryActionRefresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="HistoryActionRefreshHelp" xml:space="preserve"><value>Re-reads the recorded battery history.</value></data>
+  <data name="HistoryActionRetry" xml:space="preserve"><value>Try again</value></data>
+  <data name="HistoryActionRetryHelp" xml:space="preserve"><value>Retries reading the recorded battery history.</value></data>
+  <data name="HistoryDisabledLoading" xml:space="preserve"><value>Wait until the history finishes loading.</value></data>
+  <data name="HistoryDisabledReadError" xml:space="preserve"><value>Retry loading history before changing the range.</value></data>
+  <data name="HistoryDisabledSingleRange" xml:space="preserve"><value>Only one time range is available.</value></data>
 </root>
