@@ -558,6 +558,21 @@
 
   <data name="WhatsNewCloseTip" xml:space="preserve"><value>Close this window</value></data>
   <data name="WhatsNewCloseHelp" xml:space="preserve"><value>Closes the what is new window.</value></data>
+  <data name="OverviewStateBetaActive" xml:space="preserve"><value>Beta charge limit active</value></data>
+  <data name="OverviewActionOpenCharging" xml:space="preserve"><value>Open Charging</value></data>
+  <data name="OverviewActionOpenChargingHelp" xml:space="preserve"><value>Opens the Charging page to set or adjust your charge limit.</value></data>
+  <data name="OverviewActionEnableBeta" xml:space="preserve"><value>Open Settings</value></data>
+  <data name="OverviewActionEnableBetaHelp" xml:space="preserve"><value>Opens Settings where you can opt into beta charge-limit testing.</value></data>
+  <data name="OverviewActionCheckAgain" xml:space="preserve"><value>Check again</value></data>
+  <data name="OverviewActionCheckAgainHelp" xml:space="preserve"><value>Runs the read-only device support check again.</value></data>
+  <data name="OverviewActionCopyReport" xml:space="preserve"><value>Copy diagnostics report</value></data>
+  <data name="OverviewActionCopyReportHelp" xml:space="preserve"><value>Copies the read-only diagnostics report to the clipboard.</value></data>
+  <data name="OverviewActionSaveReportHelp" xml:space="preserve"><value>Saves the read-only diagnostics report to a new file.</value></data>
+  <data name="OverviewDisabledChecking" xml:space="preserve"><value>Wait for the device support check to finish.</value></data>
+  <data name="OverviewDisabledBusy" xml:space="preserve"><value>Wait for the current action to finish.</value></data>
+  <data name="OverviewPpmChecking" xml:space="preserve"><value>Checking whether Power Plan Manager is installed…</value></data>
+  <data name="OverviewPpmInstalled" xml:space="preserve"><value>Power Plan Manager is installed on this PC.</value></data>
+  <data name="OverviewPpmNotInstalled" xml:space="preserve"><value>Power Plan Manager is not installed yet.</value></data>
   <data name="WhatsNewShowMeTip" xml:space="preserve"><value>Open {0}</value></data>
   <data name="ChargeActionCheckAgain" xml:space="preserve"><value>Check again</value></data>
   <data name="ChargeActionCheckAgainTip" xml:space="preserve"><value>Runs the read-only hardware check again.</value></data>
