@@ -31,15 +31,9 @@
                             <TextBlock x:Name="ThresholdRange" Style="{StaticResource CaptionTextBlockStyle}"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         </StackPanel>
-                        <Button x:Name="LessButton" x:Uid="HeatLess" Content="−" Click="OnLess" MinWidth="40"
-                                ToolTipService.ToolTip="Decrease temperature threshold"
-                                AutomationProperties.Name="Decrease temperature threshold"
-                                AutomationProperties.HelpText="Decrease the heat protection temperature threshold" />
+                        <Button x:Name="LessButton" x:Uid="HeatLess" Content="−" Click="OnLess" MinWidth="40" />
                         <TextBlock x:Name="ThresholdValue" VerticalAlignment="Center" MinWidth="56" TextAlignment="Center" />
-                        <Button x:Name="MoreButton" x:Uid="HeatMore" Content="+" Click="OnMore" MinWidth="40"
-                                ToolTipService.ToolTip="Increase temperature threshold"
-                                AutomationProperties.Name="Increase temperature threshold"
-                                AutomationProperties.HelpText="Increase the heat protection temperature threshold" />
+                        <Button x:Name="MoreButton" x:Uid="HeatMore" Content="+" Click="OnMore" MinWidth="40" />
                     </StackPanel>
                 </StackPanel>
             </Border>

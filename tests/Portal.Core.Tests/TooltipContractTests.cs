@@ -9,7 +9,7 @@ public sealed class TooltipContractTests
     private static readonly XNamespace XNs = "http://schemas.microsoft.com/winfx/2006/xaml";
 
     [Fact]
-    public void HeatProtectionPage_threshold_buttons_define_tooltips_and_uia_metadata()
+    public void HeatProtectionPage_threshold_buttons_take_tooltips_and_uia_text_from_resources()
     {
         var root = FindRepoRoot();
         var xamlPath = Path.Combine(root, "src", "BatteryCarePortal.App", "Pages", "HeatProtectionPage.xaml");
@@ -21,9 +21,10 @@ public sealed class TooltipContractTests
                 .Single(b => b.Attribute(XNs + "Name")?.Value == name);
 
             Assert.Equal(uid, button.Attribute(XNs + "Uid")?.Value);
-            Assert.False(string.IsNullOrWhiteSpace(button.Attribute("ToolTipService.ToolTip")?.Value));
-            Assert.False(string.IsNullOrWhiteSpace(button.Attribute("AutomationProperties.Name")?.Value));
-            Assert.False(string.IsNullOrWhiteSpace(button.Attribute("AutomationProperties.HelpText")?.Value));
+            // Text comes from the x:Uid resources (checked per locale below); no hard-coded English in the XAML.
+            Assert.Null(button.Attribute("ToolTipService.ToolTip"));
+            Assert.Null(button.Attribute("AutomationProperties.Name"));
+            Assert.Null(button.Attribute("AutomationProperties.HelpText"));
         }
     }
 
