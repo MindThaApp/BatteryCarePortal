@@ -56,7 +56,7 @@ internal sealed class HistoryChartView : Grid
         foreach (TextBlock t in new[] { _start, _middle, _end })
         {
             t.Style = (Style)Application.Current.Resources["CaptionTextBlockStyle"];
-            t.Foreground = Secondary();
+            ThemeResources.Bind(t, TextBlock.ForegroundProperty, "TextFillColorSecondaryBrush");
         }
         SetColumn(_start, 0); SetColumn(_middle, 1); SetColumn(_end, 2);
         axis.Children.Add(_start); axis.Children.Add(_middle); axis.Children.Add(_end);
@@ -66,6 +66,11 @@ internal sealed class HistoryChartView : Grid
         _plot.PointerMoved += OnPointerMoved;
         _plot.PointerExited += (_, _) => _hover.Text = _data?.Summary ?? "";
         ActualThemeChanged += (_, _) => Draw();
+        var access = new Windows.UI.ViewManagement.AccessibilitySettings();
+        Windows.Foundation.TypedEventHandler<Windows.UI.ViewManagement.AccessibilitySettings, object> onContrast =
+            (_, _) => DispatcherQueue?.TryEnqueue(Draw);
+        Loaded += (_, _) => { try { access.HighContrastChanged += onContrast; } catch (System.Runtime.InteropServices.COMException) { } };
+        Unloaded += (_, _) => { try { access.HighContrastChanged -= onContrast; } catch (System.Runtime.InteropServices.COMException) { } };
     }
 
     public void SetData(ChartData data)

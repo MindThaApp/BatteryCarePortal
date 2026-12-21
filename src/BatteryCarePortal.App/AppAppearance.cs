@@ -64,6 +64,12 @@ internal static class AppAppearance
         ApplyMaterial(window, highContrast ? MaterialChoice.Solid : settings.Material);
     }
 
+    private static readonly Windows.UI.ViewManagement.AccessibilitySettings Access = new();
+    private static bool _contrastHooked;
+
+    /// <summary>True when the app's effective theme is dark (used before elements enter the visual tree).</summary>
+    internal static bool IsDarkTheme => IsDark();
+
     /// <summary>Remembers the window and applies the settings before it is shown.</summary>
     public static void Attach(Window window, FrameworkElement root, AppearanceSettings settings)
     {
@@ -71,6 +77,15 @@ internal static class AppAppearance
         _root = root;
         HookTextSize(root);
         root.ActualThemeChanged += (_, _) => { if (!_flipping && _current.Accent != AccentChoice.Windows) Apply(_current); };
+        if (!_contrastHooked)
+        {
+            try
+            {
+                Access.HighContrastChanged += (_, _) => root.DispatcherQueue?.TryEnqueue(() => Apply(_current));
+                _contrastHooked = true;
+            }
+            catch (System.Runtime.InteropServices.COMException) { }
+        }
         Apply(settings, refresh: false);
     }
 
@@ -272,13 +287,14 @@ internal static class AppAppearance
         _flipping = true;
         try
         {
+            ElementTheme opposite = IsDark() ? ElementTheme.Light : ElementTheme.Dark;
             ElementTheme wanted = _root.RequestedTheme;
-            _root.RequestedTheme = wanted == ElementTheme.Dark ? ElementTheme.Light : ElementTheme.Dark;
+            _root.RequestedTheme = opposite;
             _root.RequestedTheme = wanted;
             foreach ((Window _, FrameworkElement r) in Extras.ToArray())
             {
                 ElementTheme w = r.RequestedTheme;
-                r.RequestedTheme = w == ElementTheme.Dark ? ElementTheme.Light : ElementTheme.Dark;
+                r.RequestedTheme = opposite;
                 r.RequestedTheme = w;
             }
         }

@@ -106,6 +106,12 @@ public sealed partial class TrayFlyoutPanel : UserControl
         EditButton.Content = Strings.Get("TrayEditWidgets");
         AutomationProperties.SetName(EditButton, Strings.Get("TrayEditWidgets"));
         KeyDown += OnPanelKeyDown;
+        ActualThemeChanged += (_, _) => { if (IsShown) Refresh(); };
+        var access = new Windows.UI.ViewManagement.AccessibilitySettings();
+        Windows.Foundation.TypedEventHandler<Windows.UI.ViewManagement.AccessibilitySettings, object> onContrast =
+            (_, _) => DispatcherQueue?.TryEnqueue(() => { if (IsShown) Refresh(); });
+        Loaded += (_, _) => { try { access.HighContrastChanged += onContrast; } catch (System.Runtime.InteropServices.COMException) { } };
+        Unloaded += (_, _) => { try { access.HighContrastChanged -= onContrast; } catch (System.Runtime.InteropServices.COMException) { } };
 
         AppServices.Battery.SnapshotChanged += (_, _) => DispatcherQueue.TryEnqueue(RefreshIfShown);
         AppServices.SupportChanged += RefreshIfShown;
@@ -446,25 +452,25 @@ public sealed partial class TrayFlyoutPanel : UserControl
         AutomationProperties.SetName(t.Host, caption.Length > 0 ? $"{t.TitleText}, {value}, {caption}" : $"{t.TitleText}, {value}");
         if (selected)
         {
-            Windows.UI.Color accent = AccentColor();
-            t.Card.Background = new SolidColorBrush(accent) { Opacity = 0.18 };
-            t.Card.BorderBrush = new SolidColorBrush(accent);
+            Brush accentBrush = Controls.ThemeResources.Brush(t.Card, "AccentFillColorDefaultBrush");
+            if (Controls.ThemeResources.IsHighContrast)
+            {
+                t.Card.ClearValue(Border.BackgroundProperty);
+                t.Card.BorderBrush = accentBrush;
+            }
+            else
+            {
+                t.Card.Background = accentBrush is SolidColorBrush sb
+                    ? new SolidColorBrush(sb.Color) { Opacity = 0.18 }
+                    : accentBrush;
+                t.Card.BorderBrush = accentBrush;
+            }
         }
         else
         {
             t.Card.ClearValue(Border.BackgroundProperty);
             t.Card.ClearValue(Border.BorderBrushProperty);
         }
-    }
-
-    private static Windows.UI.Color AccentColor()
-    {
-        try
-        {
-            if (Application.Current.Resources.TryGetValue("SystemAccentColor", out object? v) && v is Windows.UI.Color c) return c;
-            return new Windows.UI.ViewManagement.UISettings().GetColorValue(Windows.UI.ViewManagement.UIColorType.Accent);
-        }
-        catch (Exception) { return Windows.UI.Color.FromArgb(255, 0, 120, 212); }
     }
 
     // Stop top-up does not need the gate: the controller answers, and a refusal is shown.
