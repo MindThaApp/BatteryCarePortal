@@ -26,14 +26,19 @@ public sealed partial class HeatProtectionPage : Page
         NotActiveText.Text = Strings.Get("HeatNotActive");
         Scale.SizeChanged += (_, _) => DrawScale();
         ActualThemeChanged += (_, _) => DrawScale();
+        var access = new Windows.UI.ViewManagement.AccessibilitySettings();
+        Windows.Foundation.TypedEventHandler<Windows.UI.ViewManagement.AccessibilitySettings, object> onContrast =
+            (_, _) => _dispatcher.TryEnqueue(DrawScale);
         Loaded += (_, _) =>
         {
+            try { access.HighContrastChanged += onContrast; } catch (System.Runtime.InteropServices.COMException) { }
             AppServices.Battery.SnapshotChanged += OnSnapshotChanged;
             AppServices.SupportChanged += Refresh;
             Refresh();
         };
         Unloaded += (_, _) =>
         {
+            try { access.HighContrastChanged -= onContrast; } catch (System.Runtime.InteropServices.COMException) { }
             AppServices.Battery.SnapshotChanged -= OnSnapshotChanged;
             AppServices.SupportChanged -= Refresh;
         };
@@ -115,8 +120,8 @@ public sealed partial class HeatProtectionPage : Page
         double w = Scale.ActualWidth;
         if (m is null || m.TemperatureC is null || w < 100) return;
 
-        var hot = (Brush)Resources["HeatHotBrush"];
-        var hotSoft = (Brush)Resources["HeatHotSoftBrush"];
+        Brush hot = BatteryCarePortal.Controls.ThemeResources.Brush(this, "SystemFillColorCautionBrush");
+        Brush hotSoft = BatteryCarePortal.Controls.ThemeResources.Brush(this, "SystemFillColorCautionBackgroundBrush");
         Brush accent = BatteryCarePortal.Controls.ThemeResources.Brush(this, "AccentFillColorDefaultBrush");
         Brush track = BatteryCarePortal.Controls.ThemeResources.Brush(this, "ControlStrongStrokeColorDefaultBrush");
         Brush text = BatteryCarePortal.Controls.ThemeResources.Brush(this, "TextFillColorSecondaryBrush");

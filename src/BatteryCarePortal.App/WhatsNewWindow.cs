@@ -66,15 +66,16 @@ internal sealed class WhatsNewWindow : Window
             show.Click += (_, _) => App.Instance?.OpenPage(card.Page);
             body.Children.Add(show);
         }
-        return new Border
+        var cardBorder = new Border
         {
             Padding = new Thickness(16, 12, 16, 12),
             CornerRadius = (CornerRadius)Application.Current.Resources["BcpCardRadius"],
             BorderThickness = new Thickness(1),
-            Background = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["CardBackgroundFillColorDefaultBrush"],
-            BorderBrush = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["CardStrokeColorDefaultBrush"],
             Child = body,
         };
+        Controls.ThemeResources.Bind(cardBorder, Border.BackgroundProperty, "CardBackgroundFillColorDefaultBrush");
+        Controls.ThemeResources.Bind(cardBorder, Border.BorderBrushProperty, "CardStrokeColorDefaultBrush");
+        return cardBorder;
     }
 
     /// <summary>The release highlights for a version (major.minor.build), read from the embedded file; null when there is none.</summary>

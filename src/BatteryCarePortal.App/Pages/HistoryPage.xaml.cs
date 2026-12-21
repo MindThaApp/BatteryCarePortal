@@ -194,7 +194,7 @@ public sealed partial class HistoryPage : Page
     {
         private readonly HistoryChartView _chart = new();
         private readonly TextBlock _message = new() { TextWrapping = TextWrapping.Wrap };
-        private readonly TextBlock _note = new() { TextWrapping = TextWrapping.Wrap, Style = (Style)Application.Current.Resources["CaptionTextBlockStyle"], Foreground = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["TextFillColorSecondaryBrush"] };
+        private readonly TextBlock _note = new() { TextWrapping = TextWrapping.Wrap, Style = (Style)Application.Current.Resources["CaptionTextBlockStyle"] };
         private readonly ToggleButton _toggle = new();
         private readonly ContentControl _table = new() { HorizontalContentAlignment = HorizontalAlignment.Stretch, Visibility = Visibility.Collapsed };
         private Func<UIElement>? _buildTable;
@@ -210,15 +210,17 @@ public sealed partial class HistoryPage : Page
             stack.Children.Add(_toggle);
             stack.Children.Add(_note);
             _toggle.Click += (_, _) => Apply();
-            Root = new Border
+            ThemeResources.Bind(_note, TextBlock.ForegroundProperty, "TextFillColorSecondaryBrush");
+            var root = new Border
             {
                 Padding = new Thickness(20),
                 CornerRadius = new CornerRadius(8),
                 BorderThickness = new Thickness(1),
-                Background = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["CardBackgroundFillColorDefaultBrush"],
-                BorderBrush = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["CardStrokeColorDefaultBrush"],
                 Child = stack,
             };
+            ThemeResources.Bind(root, Border.BackgroundProperty, "CardBackgroundFillColorDefaultBrush");
+            ThemeResources.Bind(root, Border.BorderBrushProperty, "CardStrokeColorDefaultBrush");
+            Root = root;
         }
 
         public Border Root { get; }
