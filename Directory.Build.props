@@ -1,5 +1,73 @@
 <Project>
+  <PropertyGroup>
+    <Deterministic>true</Deterministic>
+    <EnableSourceLink>false</EnableSourceLink>
+    <EmbedUntrackedSources>false</EmbedUntrackedSources>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+
+    <!-- Release / PublishRelease builds emit no external PDBs (embedded symbols with PathMap); Debug keeps PDBs (with PathMap scrubbing local paths). -->
+    <NoPdb Condition="'$(NoPdb)' == '' and ('$(Configuration)' == 'Release' or '$(PublishRelease)' == 'true')">true</NoPdb>
+    <NoPdb Condition="'$(NoPdb)' == ''">false</NoPdb>
+
+    <!-- Keep local build paths out of the shipped binaries (PDB paths, caller-file strings), whatever the casing of the checkout path. -->
+    <_RepoRootDir>$([MSBuild]::EnsureTrailingSlash('$(MSBuildThisFileDirectory)'))</_RepoRootDir>
+    <_RepoRootDirLower>$([System.String]::new('$(_RepoRootDir)').ToLowerInvariant())</_RepoRootDirLower>
+    <_UserProfileDir Condition="'$(USERPROFILE)' != ''">$([MSBuild]::EnsureTrailingSlash('$(USERPROFILE)'))</_UserProfileDir>
+    <_UserProfileDirLower Condition="'$(_UserProfileDir)' != ''">$([System.String]::new('$(_UserProfileDir)').ToLowerInvariant())</_UserProfileDirLower>
+    <_UserNuGetDir Condition="'$(_UserProfileDir)' != ''">$(_UserProfileDir).nuget\packages\</_UserNuGetDir>
+    <_UserNuGetDirLower Condition="'$(_UserProfileDirLower)' != ''">$(_UserProfileDirLower).nuget\packages\</_UserNuGetDirLower>
+    <_NuGetPackagesEnv Condition="'$(NUGET_PACKAGES)' != ''">$([MSBuild]::EnsureTrailingSlash('$(NUGET_PACKAGES)'))</_NuGetPackagesEnv>
+    <_NuGetPackagesEnvLower Condition="'$(_NuGetPackagesEnv)' != ''">$([System.String]::new('$(_NuGetPackagesEnv)').ToLowerInvariant())</_NuGetPackagesEnvLower>
+    <_LocalAppDataDir Condition="'$(LOCALAPPDATA)' != ''">$([MSBuild]::EnsureTrailingSlash('$(LOCALAPPDATA)'))</_LocalAppDataDir>
+    <_LocalAppDataDirLower Condition="'$(_LocalAppDataDir)' != ''">$([System.String]::new('$(_LocalAppDataDir)').ToLowerInvariant())</_LocalAppDataDirLower>
+
+    <_PathMapRepo>$(_RepoRootDir)=/_/</_PathMapRepo>
+    <_PathMapRepo Condition="'$(_RepoRootDirLower)' != '$(_RepoRootDir)'">$(_PathMapRepo),$(_RepoRootDirLower)=/_/</_PathMapRepo>
+
+    <!-- Other tools (the XAML compiler) record the same files with a different casing of the drive letter / "Dev" folder
+         than the casing the build was launched from. PathMap is case-sensitive and the generic drive rule below leaves the
+         repo-relative remainder in place, so map the repo root under every casing of that prefix (real and lower-case remainder). -->
+    <_RepoRootTail Condition="$(_RepoRootDir.Length) &gt; 7 and '$(_RepoRootDir.Substring(1, 6))' == ':\dev\'">$(_RepoRootDir.Substring(7))</_RepoRootTail>
+    <_RepoRootTailLower Condition="'$(_RepoRootTail)' != ''">$(_RepoRootTail.ToLowerInvariant())</_RepoRootTailLower>
+    <_RepoDriveUpper Condition="'$(_RepoRootTail)' != ''">$(_RepoRootDir.Substring(0, 1).ToUpperInvariant())</_RepoDriveUpper>
+    <_RepoDriveLower Condition="'$(_RepoRootTail)' != ''">$(_RepoRootDir.Substring(0, 1).ToLowerInvariant())</_RepoDriveLower>
+    <_RepoRootCasings Condition="'$(_RepoRootTail)' != ''">$(_RepoDriveUpper):\Dev\$(_RepoRootTail)=/_/,$(_RepoDriveUpper):\dev\$(_RepoRootTail)=/_/,$(_RepoDriveUpper):\DEV\$(_RepoRootTail)=/_/,$(_RepoDriveLower):\Dev\$(_RepoRootTail)=/_/,$(_RepoDriveLower):\dev\$(_RepoRootTail)=/_/,$(_RepoDriveLower):\DEV\$(_RepoRootTail)=/_/</_RepoRootCasings>
+    <_RepoRootCasings Condition="'$(_RepoRootTail)' != '' and '$(_RepoRootTailLower)' != '$(_RepoRootTail)'">$(_RepoRootCasings),$(_RepoDriveUpper):\Dev\$(_RepoRootTailLower)=/_/,$(_RepoDriveUpper):\dev\$(_RepoRootTailLower)=/_/,$(_RepoDriveUpper):\DEV\$(_RepoRootTailLower)=/_/,$(_RepoDriveLower):\Dev\$(_RepoRootTailLower)=/_/,$(_RepoDriveLower):\dev\$(_RepoRootTailLower)=/_/,$(_RepoDriveLower):\DEV\$(_RepoRootTailLower)=/_/</_RepoRootCasings>
+    <_PathMapRepo Condition="'$(_RepoRootCasings)' != ''">$(_RepoRootCasings)</_PathMapRepo>
+    <_PathMapRepo Condition="'$(_RepoRootCasings)' != '' and !$(_RepoRootCasings.Contains('$(_RepoRootDir)=/_/'))">$(_PathMapRepo),$(_RepoRootDir)=/_/</_PathMapRepo>
+
+    <_PathMapNuGet Condition="'$(_NuGetPackagesEnv)' != ''">$(_NuGetPackagesEnv)=/_n/</_PathMapNuGet>
+    <_PathMapNuGet Condition="'$(_NuGetPackagesEnvLower)' != '' and '$(_NuGetPackagesEnvLower)' != '$(_NuGetPackagesEnv)'">$(_PathMapNuGet),$(_NuGetPackagesEnvLower)=/_n/</_PathMapNuGet>
+    <_PathMapNuGet Condition="'$(_UserNuGetDir)' != '' and '$(_PathMapNuGet)' != ''">$(_PathMapNuGet),$(_UserNuGetDir)=/_n/</_PathMapNuGet>
+    <_PathMapNuGet Condition="'$(_UserNuGetDir)' != '' and '$(_PathMapNuGet)' == ''">$(_UserNuGetDir)=/_n/</_PathMapNuGet>
+    <_PathMapNuGet Condition="'$(_UserNuGetDirLower)' != '' and '$(_UserNuGetDirLower)' != '$(_UserNuGetDir)'">$(_PathMapNuGet),$(_UserNuGetDirLower)=/_n/</_PathMapNuGet>
+
+    <_PathMapLocal Condition="'$(_LocalAppDataDir)' != ''">$(_LocalAppDataDir)=/_l/</_PathMapLocal>
+    <_PathMapLocal Condition="'$(_LocalAppDataDirLower)' != '' and '$(_LocalAppDataDirLower)' != '$(_LocalAppDataDir)'">$(_PathMapLocal),$(_LocalAppDataDirLower)=/_l/</_PathMapLocal>
+
+    <_PathMapUser Condition="'$(_UserProfileDir)' != ''">$(_UserProfileDir)=/_u/</_PathMapUser>
+    <_PathMapUser Condition="'$(_UserProfileDirLower)' != '' and '$(_UserProfileDirLower)' != '$(_UserProfileDir)'">$(_PathMapUser),$(_UserProfileDirLower)=/_u/</_PathMapUser>
+
+    <_PathMapDev>C:\Dev\=/_d/,C:\dev\=/_d/,c:\dev\=/_d/,C:\DEV\=/_d/,c:\Dev\=/_d/</_PathMapDev>
+
+    <PathMap>$(_PathMapRepo)</PathMap>
+    <PathMap Condition="'$(_PathMapNuGet)' != ''">$(PathMap),$(_PathMapNuGet)</PathMap>
+    <PathMap Condition="'$(_PathMapLocal)' != ''">$(PathMap),$(_PathMapLocal)</PathMap>
+    <PathMap Condition="'$(_PathMapUser)' != ''">$(PathMap),$(_PathMapUser)</PathMap>
+    <PathMap>$(PathMap),$(_PathMapDev)</PathMap>
+  </PropertyGroup>
+
   <PropertyGroup Condition="'$(PersonalBuild)' == 'true'">
     <DefineConstants>$(DefineConstants);PERSONAL_BUILD</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(NoPdb)' == 'true'">
+    <DebugType>embedded</DebugType>
+    <DebugSymbols>true</DebugSymbols>
+    <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
+    <CopyOutputSymbolsToOutputDirectory>false</CopyOutputSymbolsToOutputDirectory>
+    <AllowedReferenceRelatedFileExtensions>.xml</AllowedReferenceRelatedFileExtensions>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <EmbedUntrackedSources>false</EmbedUntrackedSources>
   </PropertyGroup>
 </Project>
