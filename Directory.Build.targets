@@ -1,0 +1,46 @@
+<Project>
+  <!-- Companion of the PathMap block in Directory.Build.props. The checkout may be opened as e.g. all-lower-case while other
+       tools (the XAML compiler, an earlier build) recorded its files with the on-disk casing. PathMap keys are case-sensitive,
+       so also map the repo root spelled exactly as the file system spells it. -->
+  <UsingTask TaskName="BcpCanonicalCasePath" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Input ParameterType="System.String" Required="true" />
+      <Output ParameterType="System.String" Output="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.IO" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        Output = "";
+        try
+        {
+            var root = Path.GetPathRoot(Input);
+            var current = root;
+            var ok = !string.IsNullOrEmpty(root);
+            foreach (var seg in Input.Substring(root.Length).Split(new[] { '\\', '/' }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                if (!ok) break;
+                var found = new DirectoryInfo(current).GetFileSystemInfos(seg);
+                if (found.Length == 0) { ok = false; break; }
+                current = Path.Combine(current, found[0].Name);
+            }
+            if (ok) Output = current;
+        }
+        catch (Exception)
+        {
+            Output = "";
+        }
+      ]]></Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="_BcpPathMapOnDiskCasing" BeforeTargets="CoreCompile" Condition="'$(_RepoRootTail)' != ''">
+    <BcpCanonicalCasePath Input="$(_RepoRootDir)">
+      <Output TaskParameter="Output" PropertyName="_RepoRootOnDisk" />
+    </BcpCanonicalCasePath>
+    <PropertyGroup Condition="'$(_RepoRootOnDisk)' != '' and $(_RepoRootOnDisk.Length) &gt; 7">
+      <_OnDiskTail>$([MSBuild]::EnsureTrailingSlash('$(_RepoRootOnDisk.Substring(7))'))</_OnDiskTail>
+      <_OnDiskKnown Condition="$([System.String]::Equals('$(_OnDiskTail)', '$(_RepoRootTail)', System.StringComparison.Ordinal)) or $([System.String]::Equals('$(_OnDiskTail)', '$(_RepoRootTailLower)', System.StringComparison.Ordinal))">true</_OnDiskKnown>
+      <PathMap Condition="'$(_OnDiskKnown)' != 'true'">$(PathMap),$(_RepoDriveUpper):\Dev\$(_OnDiskTail)=/_/,$(_RepoDriveUpper):\dev\$(_OnDiskTail)=/_/,$(_RepoDriveUpper):\DEV\$(_OnDiskTail)=/_/,$(_RepoDriveLower):\Dev\$(_OnDiskTail)=/_/,$(_RepoDriveLower):\dev\$(_OnDiskTail)=/_/,$(_RepoDriveLower):\DEV\$(_OnDiskTail)=/_/</PathMap>
+    </PropertyGroup>
+  </Target>
+</Project>

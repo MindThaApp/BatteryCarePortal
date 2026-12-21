@@ -36,7 +36,29 @@
   <Target Name="BcpDropSentryAttributes" AfterTargets="WriteSentryAttributes" BeforeTargets="CoreCompile">
     <ItemGroup>
       <Compile Remove="$(IntermediateOutputPath)$(SentryAttributesFile)" />
+      <Compile Remove="$(IntermediateOutputPath)Sentry.Attributes.cs" />
     </ItemGroup>
+  </Target>
+  <Target Name="_ScrubSentryProjectDirectoryAttribute" AfterTargets="WriteSentryAttributes" BeforeTargets="CoreCompile" Condition="'$(NoPdb)' == 'true'">
+    <ItemGroup>
+      <Compile Remove="$(IntermediateOutputPath)$(SentryAttributesFile)" />
+      <Compile Remove="$(IntermediateOutputPath)Sentry.Attributes.cs" />
+      <FileWrites Remove="$(IntermediateOutputPath)$(SentryAttributesFile)" />
+    </ItemGroup>
+    <Delete Files="$(IntermediateOutputPath)$(SentryAttributesFile)" Condition="Exists('$(IntermediateOutputPath)$(SentryAttributesFile)')" />
+  </Target>
+  <Target Name="_StripReleaseAppxSymbols" AfterTargets="_ComputeAppxPackagePayload" BeforeTargets="_GenerateAppxPackageRecipe;_GenerateAppxPackageFile" Condition="'$(NoPdb)' == 'true'">
+    <ItemGroup>
+      <AppxPackagePayload Remove="@(AppxPackagePayload)" Condition="'%(AppxPackagePayload.Extension)' == '.pdb'" />
+      <AppxUploadPackagePayload Remove="@(AppxUploadPackagePayload)" Condition="'%(AppxUploadPackagePayload.Extension)' == '.pdb'" />
+    </ItemGroup>
+  </Target>
+  <Target Name="_StripReleaseOutputSymbols" AfterTargets="Build;Publish" Condition="'$(NoPdb)' == 'true'">
+    <ItemGroup>
+      <_StrayPdbFiles Include="$(OutDir)**\*.pdb" Condition="'$(OutDir)' != '' and Exists('$(OutDir)')" />
+      <_StrayPdbFiles Include="$(PublishDir)**\*.pdb" Condition="'$(PublishDir)' != '' and Exists('$(PublishDir)')" />
+    </ItemGroup>
+    <Delete Files="@(_StrayPdbFiles)" />
   </Target>
 
   <!-- The repository is public: the DSN is not committed. It is read at build time from secrets\sentry-dsn.txt (git-ignored) and
