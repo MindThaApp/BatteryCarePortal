@@ -148,6 +148,31 @@ public sealed class ChargeClickHangTests : IDisposable
         Assert.Null(_controller.LoadIntent());
     }
 
+    /// <summary>
+    /// Red before the fix (a click was good for 5 seconds): a cold first read of the laptop (WMI or ACPI) can take a few
+    /// seconds, and the time counts from the click to the start of the write, so an honest click was dropped.
+    /// </summary>
+    [Theory]
+    [InlineData(Entry.TrayMenu)]
+    [InlineData(Entry.TraySwitch)]
+    [InlineData(Entry.Welcome)]
+    public async Task A_click_whose_first_read_takes_seven_seconds_still_writes(Entry entry)
+    {
+        Assert.Equal(TimeSpan.FromSeconds(10), ChargeWriteLock.ClickValidFor);
+        bool once = false;
+        _battery.Backend.StateReadStarted += () =>
+        {
+            if (once) return;
+            once = true;
+            _time.Now += TimeSpan.FromSeconds(7);   // a cold first read
+        };
+
+        ChargeActionResult result = await Click(entry).WaitAsync(Wait);
+
+        Assert.True(result.Succeeded, result.Message);
+        Assert.Equal(1, Volatile.Read(ref _writesStarted));
+    }
+
     [Fact]
     public async Task A_numbered_change_of_the_Charging_page_that_waited_too_long_is_dropped_too()
     {

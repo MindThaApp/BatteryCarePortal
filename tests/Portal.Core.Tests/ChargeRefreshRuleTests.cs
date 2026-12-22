@@ -21,24 +21,55 @@ public sealed class ChargeRefreshRuleTests
     }
 
     private readonly ManualTime _time = new();
-    private TimeSpan? _lockAge;
+    private TimeSpan? _age;
+    private long _lockChanges;
     private readonly List<ChargeChangeView> _presented = new();
     private readonly List<(int Reads, ChargeChangeView View)> _applied = new();
     private readonly List<TaskCompletionSource<int>> _reads = new();
     private readonly ChargeChangeSequence _sequence;
 
+    /// <summary>Called on every apply, after it is recorded.</summary>
+    private Action? _onApply;
+
     public ChargeRefreshRuleTests() =>
-        _sequence = new ChargeChangeSequence(new ChargeChangeTracker(_time), () => _lockAge, _presented.Add);
+        _sequence = new ChargeChangeSequence(new ChargeChangeTracker(_time), () => _lockAge, () => Interlocked.Read(ref _lockChanges), _presented.Add);
+
+    /// <summary>The fake write lock's age, null when free: a take and a release count, as on the real lock.</summary>
+    private TimeSpan? _lockAge
+    {
+        get => _age;
+        set
+        {
+            if ((_age is null) != (value is null)) Interlocked.Increment(ref _lockChanges);
+            _age = value;
+        }
+    }
 
     /// <summary>A refresh whose read waits until the test answers it; the number of the read is what it "reads".</summary>
     private Task<bool> Refresh() => _sequence.RefreshAsync(() =>
     {
         var read = new TaskCompletionSource<int>(TaskCreationOptions.RunContinuationsAsynchronously);
-        _reads.Add(read);
+        lock (_reads) _reads.Add(read);
         return read.Task;
-    }, (reads, view) => _applied.Add((reads, view)));
+    }, (reads, view) =>
+    {
+        lock (_applied) _applied.Add((reads, view));
+        _onApply?.Invoke();
+    });
 
-    private void Answer(int index) => _reads[index].SetResult(index);
+    private void Answer(int index)
+    {
+        lock (_reads) _reads[index].SetResult(index);
+    }
+
+    private int ReadCount { get { lock (_reads) return _reads.Count; } }
+
+    private int AppliedCount { get { lock (_applied) return _applied.Count; } }
+
+    private static async Task Until(Func<bool> condition)
+    {
+        for (int i = 0; i < 200 && !condition(); i++) await Task.Delay(10);
+    }
 
     public static TheoryData<double?> LockAges() => new()
     {
@@ -80,15 +111,126 @@ public sealed class ChargeRefreshRuleTests
         Assert.Single(_reads);
 
         Answer(0);
-        for (int i = 0; i < 50 && _reads.Count < 2; i++) await Task.Delay(10);
-        Assert.Equal(2, _reads.Count);
-        Assert.Empty(_applied);   // the first reads are older than the requests that came meanwhile
+        await Until(() => ReadCount >= 2);
+        Assert.Equal(2, ReadCount);
+        // Nothing wrote during the first read, so it is applied; the requests that came meanwhile read once more.
+        Assert.Equal(0, Assert.Single(_applied).Reads);
 
         Answer(1);
         await first.WaitAsync(TimeSpan.FromSeconds(5));
-        Assert.Equal(1, Assert.Single(_applied).Reads);
-        Assert.Equal(2, _reads.Count);
+        Assert.Equal(new[] { 0, 1 }, _applied.Select(a => a.Reads));
+        Assert.Equal(2, ReadCount);
         Assert.True(second.IsCompleted && third.IsCompleted);
+    }
+
+    /// <summary>
+    /// Red before the fix: with reads of 2 s and a request every second, every read that came back was thrown away because
+    /// a newer request was waiting, so the page never showed a reading.
+    /// </summary>
+    [Fact]
+    public async Task With_slow_reads_and_a_request_every_second_each_read_is_applied()
+    {
+        Task<bool> first = Refresh();               // t = 0 s: read 0 starts
+        for (int i = 0; i < 5; i++)
+        {
+            _time.Now += TimeSpan.FromSeconds(1);
+            _ = Refresh();                          // t = 1 s: a request while read i runs
+            _time.Now += TimeSpan.FromSeconds(1);
+            Answer(i);                              // t = 2 s: read i comes back
+            await Until(() => ReadCount >= i + 2);
+            Assert.Equal(i + 2, ReadCount);         // the request made exactly one more read
+            Assert.Equal(i + 1, AppliedCount);      // and read i was applied
+        }
+        Answer(5);
+        await first.WaitAsync(TimeSpan.FromSeconds(5));
+        Assert.Equal(Enumerable.Range(0, 6), _applied.Select(a => a.Reads));
+    }
+
+    /// <summary>
+    /// Red before the fix (it applied a finished read whenever no request was waiting). Mutation red: compare nothing, or
+    /// take the count from the delivered lock event instead of at once. A write that took the lock during the read, whether
+    /// it let go before the read came back or still holds it, makes the read older than the write's end.
+    /// </summary>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task A_read_during_which_a_write_took_the_lock_is_not_applied(bool writeEndsBeforeTheReadComesBack)
+    {
+        Task<bool> refresh = Refresh();
+        _lockAge = TimeSpan.Zero;                   // a write from another surface takes the lock
+        if (writeEndsBeforeTheReadComesBack) _lockAge = null;
+        Answer(0);
+        await refresh.WaitAsync(TimeSpan.FromSeconds(5));
+        Assert.Empty(_applied);
+
+        // The lock's release asks for a refresh (delivered on the page's thread): that read is applied.
+        _lockAge = null;
+        Task<bool> again = Refresh();
+        Answer(1);
+        await again.WaitAsync(TimeSpan.FromSeconds(5));
+        Assert.Equal(1, Assert.Single(_applied).Reads);
+    }
+
+    /// <summary>Guard: a write that starts after a read was applied shows "Changing" through the next evaluation.</summary>
+    [Fact]
+    public async Task A_write_after_the_apply_shows_busy_through_evaluate()
+    {
+        Task<bool> refresh = Refresh();
+        Answer(0);
+        await refresh.WaitAsync(TimeSpan.FromSeconds(5));
+        Assert.False(Assert.Single(_applied).View.Busy);
+
+        _lockAge = TimeSpan.Zero;
+        Assert.True(_sequence.Evaluate().Busy);
+    }
+
+    /// <summary>
+    /// Red before the fix: a read that started while a second write held the lock ended "not answered" of the first write
+    /// that hung, so once the second write let go the page offered its controls with a reading from during that write.
+    /// Mutation red: call ReadCameBack for every applied read.
+    /// </summary>
+    [Fact]
+    public async Task Only_a_read_that_started_with_the_lock_free_ends_not_answered()
+    {
+        _lockAge = ChargeChangeTracker.Timeout + TimeSpan.FromSeconds(1);
+        Assert.True(_sequence.Evaluate().NotAnswered);
+        _lockAge = null;                            // the hung write let go
+        _lockAge = TimeSpan.Zero;                   // another write takes the lock at once
+
+        Task<bool> refresh = Refresh();             // the read starts while that write holds the lock
+        Answer(0);
+        await refresh.WaitAsync(TimeSpan.FromSeconds(5));
+        Assert.True(Assert.Single(_applied).View.Busy);
+
+        _lockAge = null;
+        Assert.True(_sequence.Evaluate().NotAnswered);
+
+        Task<bool> after = Refresh();
+        Answer(1);
+        await after.WaitAsync(TimeSpan.FromSeconds(5));
+        Assert.False(_applied[^1].View.NotAnswered);
+        Assert.False(_sequence.Evaluate().NotAnswered);
+    }
+
+    /// <summary>Red before the fix: a refresh asked for while a read was being applied (the apply notifies a view) was lost. Mutation red: no check after the apply.</summary>
+    [Fact]
+    public async Task A_refresh_asked_for_during_the_apply_reads_once_more()
+    {
+        bool once = false;
+        _onApply = () =>
+        {
+            if (once) return;
+            once = true;
+            _ = Refresh();
+        };
+
+        Task<bool> refresh = Refresh();
+        Answer(0);
+        await Until(() => ReadCount >= 2);
+        Assert.Equal(2, ReadCount);
+        Answer(1);
+        await refresh.WaitAsync(TimeSpan.FromSeconds(5));
+        Assert.Equal(new[] { 0, 1 }, _applied.Select(a => a.Reads));
     }
 
     /// <summary>

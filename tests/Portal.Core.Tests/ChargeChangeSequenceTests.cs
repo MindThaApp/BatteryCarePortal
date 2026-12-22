@@ -69,13 +69,21 @@ public sealed class ChargeChangeSequenceTests
 
     private readonly ManualDispatcher _ui = new();
     private readonly ManualTime _time = new();
-    private bool _lockHeld;
+    private bool _held;
+    private long _lockChanges;
     private readonly ChargeChangeSequence _sequence;
     private readonly Page _page;
 
+    /// <summary>The fake write lock: every take and release counts, as on the real lock.</summary>
+    private bool _lockHeld
+    {
+        get => _held;
+        set { if (_held != value) _lockChanges++; _held = value; }
+    }
+
     public ChargeChangeSequenceTests()
     {
-        _sequence = new ChargeChangeSequence(new ChargeChangeTracker(_time), () => _lockHeld ? TimeSpan.Zero : null);
+        _sequence = new ChargeChangeSequence(new ChargeChangeTracker(_time), () => _lockHeld ? TimeSpan.Zero : null, () => _lockChanges);
         _page = new Page(_sequence);
     }
 
@@ -128,10 +136,13 @@ public sealed class ChargeChangeSequenceTests
         _page.Reads[0].SetResult("lock released");
         _ui.RunAll();
 
-        var (reads, view) = Assert.Single(_page.Applied);
-        Assert.Equal("after change", reads);
-        Assert.False(view.Busy);
-        Assert.Equal(ChargeChangeOutcome.Result, view.Outcome);
+        // Both reads started after the write let go, so both may show; the newer one is applied last.
+        Assert.Equal("after change", _page.Applied[^1].Reads);
+        Assert.All(_page.Applied, a =>
+        {
+            Assert.False(a.View.Busy);
+            Assert.Equal(ChargeChangeOutcome.Result, a.View.Outcome);
+        });
     }
 
     /// <summary>Mutation: views asked to read again before the change is finished. A read that answers at once then shows "Changing" for good.</summary>

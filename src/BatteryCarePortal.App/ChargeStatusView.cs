@@ -5,6 +5,9 @@ namespace BatteryCarePortal;
 /// <summary>The status sentence and the read-back limit for the Overview and Charging pages. Reads only.</summary>
 internal sealed record ChargeStatusView(ChargeStatusKind Kind, int? Limit)
 {
+    /// <summary>The limit the controller read from the laptop in this read (100 when off); null without a controller.</summary>
+    public int? FirmwareLimit { get; init; }
+
     /// <summary>The app's intent, read with the state; the Top up controls use it.</summary>
     public ChargeIntent? Intent { get; init; }
 
@@ -79,6 +82,7 @@ internal sealed record ChargeStatusView(ChargeStatusKind Kind, int? Limit)
         ChargeStatusViewState viewState = ChargeStatusViewStateModel.Evaluate(input);
         return new ChargeStatusView(viewState.Kind, viewState.Limit)
         {
+            FirmwareLimit = input.FirmwareLimit,
             Intent = viewState.Intent,
             SavedStateUsable = viewState.SavedStateUsable,
             RestoreUsable = viewState.RestoreUsable,

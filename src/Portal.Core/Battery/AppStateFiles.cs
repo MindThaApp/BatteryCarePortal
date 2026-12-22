@@ -33,17 +33,43 @@ public sealed class ChargeWriteLock
     /// <summary>
     /// How long a click is good for: a numbered change whose write could not start within this time of its click (the
     /// laptop's reads hung, or another write held the laptop) writes nothing, so a limit is never written long after the click.
+    /// It counts from the click to the start of the write, which includes the reads under the lock; a cold first WMI or
+    /// ACPI read can take a few seconds, so this leaves room for one.
     /// </summary>
-    public static readonly TimeSpan ClickValidFor = TimeSpan.FromSeconds(5);
+    public static readonly TimeSpan ClickValidFor = TimeSpan.FromSeconds(10);
 
     private readonly SemaphoreSlim _semaphore = new(1, 1);
     private readonly TimeProvider _time;
     private long _issued;
     private long _takenAt;
+    private long _changes;
 
     public ChargeWriteLock(TimeProvider? time = null) => _time = time ?? TimeProvider.System;
 
     public bool IsHeld => _semaphore.CurrentCount == 0;
+
+    /// <summary>
+    /// Counts every take and every release, on the thread that takes or releases (not delivered later like
+    /// <see cref="HeldChanged"/>): a take counts after the lock is held, a release before it is free. A read whose count is
+    /// the same at its start and end, with the lock free at both, ran while nothing wrote.
+    /// </summary>
+    public long Changes => Interlocked.Read(ref _changes);
+
+    /// <summary>Call right before a read of the laptop; ask the result when the read has come back.</summary>
+    public ChargeReadWindow BeginRead()
+    {
+        long changes = Changes;
+        return new ChargeReadWindow(this, changes, IsHeld);
+    }
+
+    /// <summary>How long ago the newest numbered change was clicked (monotonic clock), or null before the first click.</summary>
+    public TimeSpan? SinceNewestClick
+    {
+        get
+        {
+            lock (_issueGate) return _issued == 0 ? null : _time.GetElapsedTime(_issuedAt);
+        }
+    }
 
     /// <summary>
     /// How long the lock has been held, measured from when the write took it (monotonic clock), or null when it is free.
@@ -113,11 +139,17 @@ public sealed class ChargeWriteLock
     }
 
     // GetTimestamp is never 0 on a real clock; 0 means "not written yet".
-    private void Taken() => Interlocked.Exchange(ref _takenAt, Math.Max(1, _time.GetTimestamp()));
+    private void Taken()
+    {
+        Interlocked.Increment(ref _changes);
+        Interlocked.Exchange(ref _takenAt, Math.Max(1, _time.GetTimestamp()));
+    }
 
     public void Exit()
     {
         Interlocked.Exchange(ref _takenAt, 0);
+        // Counted before the lock is free, so a reader that sees it free also sees the count.
+        Interlocked.Increment(ref _changes);
         _semaphore.Release();
         RaiseHeldChanged(false);
     }
@@ -126,6 +158,41 @@ public sealed class ChargeWriteLock
     {
         try { HeldChanged?.Invoke(held); }
         catch (Exception) { }
+    }
+}
+
+/// <summary>
+/// One read of the laptop, marked against the write lock at its start (<see cref="ChargeWriteLock.BeginRead"/>).
+/// </summary>
+public readonly struct ChargeReadWindow
+{
+    private readonly ChargeWriteLock? _lock;
+    private readonly long _changes;
+
+    internal ChargeReadWindow(ChargeWriteLock writeLock, long changes, bool heldAtStart)
+    {
+        _lock = writeLock;
+        _changes = changes;
+        HeldAtStart = heldAtStart;
+    }
+
+    /// <summary>A write held the laptop when the read started.</summary>
+    public bool HeldAtStart { get; }
+
+    /// <summary>A write holds the laptop now.</summary>
+    public bool HeldNow => _lock?.IsHeld == true;
+
+    /// <summary>
+    /// Call when the read has come back: true when the lock was free when it started and is free now, and no write took or
+    /// released it meanwhile, so the read is newer than every write's end.
+    /// </summary>
+    public bool RanWhileNothingWrote()
+    {
+        if (_lock is null || HeldAtStart) return false;
+        // Held state first, then the count: a write that took the lock after the start either still holds it, or its
+        // release counted before the lock was free.
+        if (_lock.IsHeld) return false;
+        return _lock.Changes == _changes;
     }
 }
 

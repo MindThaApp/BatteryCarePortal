@@ -4,6 +4,7 @@ using H.NotifyIcon.Core;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Input;
 using Microsoft.Windows.AppLifecycle;
 using Portal.Core.Battery;
 using Portal.Core.Services;
@@ -17,7 +18,11 @@ public partial class App : Application
     private Icon? _trayGlyph;
     private MainWindow? _mainWindow;
     private TrayFlyoutWindow? _flyout;
-    private ToggleMenuFlyoutItem? _limitItem;
+    // The menu holds one of the two: the checked one while the item shows on.
+    private MenuFlyout? _trayMenu;
+    private ToggleMenuFlyoutItem? _limitItemOn;
+    private ToggleMenuFlyoutItem? _limitItemOff;
+    private bool _limitItemShowsOn;
     private bool _exiting;
     private bool _limitOffNoticeShown;
 
@@ -121,14 +126,18 @@ public partial class App : Application
     private void CreateTrayIcon()
     {
         var menu = new MenuFlyout();
-        _limitItem = new ToggleMenuFlyoutItem { Text = Strings.Get("FlyoutLimitTitle"), IsEnabled = false };
-        // Aims at the opposite of what the item showed when the user clicked it (the toggle item flips its own check first).
-        _limitItem.Click += (_, _) => _flyout?.ToggleLimit(sawOn: _limitShownOn);
-        var open = new MenuFlyoutItem { Text = Strings.Get("TrayOpenApp") };
-        open.Click += (_, _) => ShowMainWindow();
-        var quit = new MenuFlyoutItem { Text = Strings.Get("TrayExit") };
-        quit.Click += (_, _) => ExitApplication();
-        menu.Items.Add(_limitItem);
+        // The tray library copies these items into a native menu each time it opens (PopupMenu mode) and runs only an item's
+        // Command, never its Click event.
+        // The open menu keeps the check mark it was drawn with, also when a read changes the state behind it: a checked and
+        // an unchecked item, one of them in the menu, each aim at the opposite of the check mark the user saw.
+        _limitItemOn = LimitItem(sawOn: true);
+        _limitItemOff = LimitItem(sawOn: false);
+        _trayMenu = menu;
+        _limitItemShowsOn = false;
+        var open = new MenuFlyoutItem { Text = Strings.Get("TrayOpenApp"), Command = MenuCommand(ShowMainWindow) };
+        // After the menu's own message has been handled: exiting removes the tray icon that is showing the menu.
+        var quit = new MenuFlyoutItem { Text = Strings.Get("TrayExit"), Command = MenuCommand(() => _mainWindow?.DispatcherQueue.TryEnqueue(ExitApplication)) };
+        menu.Items.Add(_limitItemOff);
         menu.Items.Add(new MenuFlyoutSeparator());
         menu.Items.Add(open);
         menu.Items.Add(quit);
@@ -160,6 +169,45 @@ public partial class App : Application
         }
     }
 
+    private static XamlUICommand MenuCommand(Action action)
+    {
+        var command = new XamlUICommand();
+        command.ExecuteRequested += (_, _) => action();
+        return command;
+    }
+
+    private ToggleMenuFlyoutItem LimitItem(bool sawOn) => new()
+    {
+        Text = Strings.Get("FlyoutLimitTitle"),
+        IsChecked = sawOn,
+        IsEnabled = false,
+        Command = MenuCommand(() => OnLimitItemClicked(sawOn)),
+    };
+
+    // Off from the click until a read after the click's write came back, so it never offers a click on an old reading.
+    private async void OnLimitItemClicked(bool sawOn)
+    {
+        ShowLimitItem(_limitItemState.Clicked());
+        try { if (_flyout is not null) await _flyout.ToggleLimit(sawOn: sawOn); }
+        catch (Exception) { }
+        finally
+        {
+            _limitItemState.ClickEnded();
+            UpdateTray();
+        }
+    }
+
+    // The check mark is the one of the tray's last status read that ran while nothing wrote.
+    private void ShowLimitItem(bool enabled)
+    {
+        if (_trayMenu is null || _limitItemOn is null || _limitItemOff is null) return;
+        _limitItemOn.IsEnabled = enabled;
+        _limitItemOff.IsEnabled = enabled;
+        if (_limitItemShowsOn == _limitItemState.ShownOn) return;
+        _limitItemShowsOn = _limitItemState.ShownOn;
+        _trayMenu.Items[0] = _limitItemShowsOn ? _limitItemOn : _limitItemOff;
+    }
+
     // The user fixes it from the Charging page; the app never raises an administrator prompt by itself. The text names the
     // cause (limit off, saved settings missing or damaged, in use, or from a newer version) and never a button.
     private void ShowLimitOffNotification(ReapplyNotice notice)
@@ -174,34 +222,42 @@ public partial class App : Application
         catch (Exception) { }
     }
 
-    // Level from the battery reader; the tick is the read-only charge limit, drawn only when the device has one set.
+    // Level from the battery reader; the tick is the charge limit the tray's own status read found (the device check's
+    // reading only until that first read), drawn only when the device has one set.
+    // Drawn every time from UpdateTray (the taskbar's light or dark theme may have changed), otherwise only when the
+    // level or the tick changed.
+    private void ShowGlyph(bool always)
+    {
+        if (_exiting || _trayIcon is null) return;
+        BatterySnapshot snapshot = AppServices.Battery.Current;
+        int? limit = AppServices.Support is { ChargeLimitAvailable: true } support ? _limitItemState.ShownLimit ?? support.CurrentLimit : null;
+        if (!always && snapshot.Percent == _glyphPercent && limit == _glyphLimit) return;
+        Icon glyph = BatteryTrayIconRenderer.Render(snapshot.Percent ?? 0, limit, 32, lightTaskbar: TaskbarIsLight());
+        Icon? old = _trayGlyph;
+        _trayGlyph = glyph;
+        _glyphPercent = snapshot.Percent;
+        _glyphLimit = limit;
+        _trayIcon.Icon = glyph;
+        old?.Dispose();
+    }
+
+    private int? _glyphPercent;
+    private int? _glyphLimit;
+
     private void UpdateTray()
     {
         if (_exiting || _trayIcon is null) return;
         BatterySnapshot snapshot = AppServices.Battery.Current;
-        int? limit = AppServices.Support is { ChargeLimitAvailable: true } support ? support.CurrentLimit : null;
-        Icon glyph = BatteryTrayIconRenderer.Render(snapshot.Percent ?? 0, limit, 32, lightTaskbar: TaskbarIsLight());
-        Icon? old = _trayGlyph;
-        _trayGlyph = glyph;
-        _trayIcon.Icon = glyph;
-        old?.Dispose();
+        ShowGlyph(always: true);
         string quick = !snapshot.Present || snapshot.Percent is not int percent
             ? Strings.Get("AppName")
             : string.Format(Strings.Get(snapshot.IsCharging ? "TrayTipCharging" : "TrayTipLevel"), percent);
         _trayIcon.ToolTipText = quick;
-        if (_limitItem is not null)
-        {
-            // Off while a write holds the laptop (also one that has not answered) and until a read came back after it.
-            _limitItemState.Writing(AppServices.Charge?.IsBusy == true);
-            _limitItem.IsEnabled = _limitItemState.Capabilities(AppServices.Charge is not null, AppServices.Support is { ChargeLimitAvailable: true });
-            _limitShownOn = limit is int active && active < 100;
-            _limitItem.IsChecked = _limitShownOn;
-        }
+        // Off while a write holds the laptop (also one that has not answered) and until a read came back after it.
+        _limitItemState.Writing(AppServices.Charge?.IsBusy == true);
+        ShowLimitItem(_limitItemState.Capabilities(AppServices.Charge is not null, AppServices.Support is { ChargeLimitAvailable: true }));
         _ = UpdateTooltipAsync();
     }
-
-    // What the Charge limit item shows now; a click aims at the opposite.
-    private bool _limitShownOn;
 
     // One status read at a time: a laptop whose reads hang ties up one thread, not one per battery change.
     private readonly Portal.Core.Services.SingleFlight _tooltipFlight = new();
@@ -220,16 +276,21 @@ public partial class App : Application
     private async Task ReadTooltipAsync()
     {
         BatterySnapshot snapshot = AppServices.Battery.Current;
-        if (snapshot.Percent is not int percent || !snapshot.Present || AppServices.Support is null) return;
-        bool busy = AppServices.Charge?.IsBusy == true;
+        if (AppServices.Support is null) return;
+        ChargeLimitController? controller = AppServices.Charge;
+        bool busy = controller?.IsBusy == true;
+        // Taken right before the read: only a read that ran while nothing wrote (counted at once on the lock, not by the
+        // delivered event) sets the check mark and turns the item on again; the lock's release asks for one more.
+        ChargeReadWindow? read = controller?.BeginRead();
         ChargeStatusView view = await Task.Run(() => ChargeStatusView.Build(null, busy));
         if (_exiting || _trayIcon is null) return;
-        bool busyNow = AppServices.Charge?.IsBusy == true;
-        // Only a read that ran while nothing wrote counts as the read after a write; the lock's release asks for one more.
-        bool enabled = busyNow ? _limitItemState.Writing(lockHeld: true)
-            : busy ? _limitItemState.SavedState(view.SavedStateUsable)
-            : _limitItemState.ReadCameBack(view.SavedStateUsable);
-        if (_limitItem is not null) _limitItem.IsEnabled = enabled;
+        if (read is ChargeReadWindow window)
+        {
+            // A new controller from a device check during the read was swapped in under the same lock, so that read does not count.
+            ShowLimitItem(_limitItemState.StatusRead(window, view.SavedStateUsable, view.FirmwareLimit));
+            ShowGlyph(always: false);
+        }
+        if (snapshot.Percent is not int percent || !snapshot.Present) return;
         string tip = string.Format(Strings.Get("TrayTipSentence"), percent, view.Sentence);
         _trayIcon.ToolTipText = tip.Length <= 127 ? tip : tip[..126] + "…"; // the tray tooltip holds 127 characters
     }

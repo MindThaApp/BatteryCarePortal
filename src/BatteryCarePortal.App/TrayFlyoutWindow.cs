@@ -94,7 +94,7 @@ public sealed class TrayFlyoutWindow : Window
         catch (Exception) { return false; }
     }
 
-    public void ToggleLimit(bool sawOn) => _panel.ToggleLimitFromMenu(sawOn);
+    public Task ToggleLimit(bool sawOn) => _panel.ToggleLimitFromMenu(sawOn);
 
     public void Toggle()
     {

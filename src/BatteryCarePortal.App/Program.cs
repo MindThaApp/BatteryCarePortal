@@ -166,7 +166,10 @@ internal static class AppComposition
             ? $"limit {_providers.Start.Limit?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "default"}, readable {_providers.Start.LimitReadable}, Power Plan Manager {_providers.Start.PowerPlanManagerManagesCharging}, write answer {_providers.Start.WriteAnswer}, hang ends after {(_providers.Start.HangEndsAfter is TimeSpan hang ? hang.TotalSeconds.ToString(System.Globalization.CultureInfo.InvariantCulture) + " s" : "never")}"
             : "none or not used, defaults"));
         // Counted in the log so a check can see that a step wrote nothing (for example Check again while not answered).
-        if (IsCheckRun) FakeBattery.Shared.Backend.LimitWriteStarted += n => Log($"simulated limit write {n} started");
+        // With the time from the newest click to the write's start (the reads under the lock included), the time a click
+        // is good for (ChargeWriteLock.ClickValidFor) is checked against.
+        if (IsCheckRun) FakeBattery.Shared.Backend.LimitWriteStarted += n => Log($"simulated limit write {n} started, " +
+            (ChargeWriteLock.Process.SinceNewestClick is TimeSpan since ? $"{since.TotalMilliseconds:0} ms after the newest click" : "no click yet"));
         return VerifyProviders("start");
     }
 

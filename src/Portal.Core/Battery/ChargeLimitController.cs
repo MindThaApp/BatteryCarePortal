@@ -104,6 +104,12 @@ public sealed class ChargeLimitController
     /// <summary>How long the current write has held the write lock (from when it took it), or null when nothing writes.</summary>
     public TimeSpan? WriteLockHeldFor => _writeLock.HeldFor;
 
+    /// <summary>The write lock's take and release count (<see cref="ChargeWriteLock.Changes"/>).</summary>
+    public long WriteLockChanges => _writeLock.Changes;
+
+    /// <summary>Call right before a status read; the result says whether a write ran during it (<see cref="ChargeWriteLock.BeginRead"/>).</summary>
+    public ChargeReadWindow BeginRead() => _writeLock.BeginRead();
+
     /// <summary>Numbers a user change on the click; pass the number to the action so an older change never writes after a newer one.</summary>
     public long IssueChange() => _writeLock.IssueChange();
 
@@ -596,6 +602,10 @@ public sealed class ChargeLimitController
     private async Task<ChargeActionResult> WriteLimitAsync(int limit, bool allowPrompt, CancellationToken cancellationToken)
     {
         var request = new ChargeLimitRequest { Limit = limit, AllowElevationPrompt = allowPrompt };
+        // For a hardware session: the real time from the click to the write's start (reads under the lock included),
+        // checked against ChargeWriteLock.ClickValidFor.
+        if (_writeLock.SinceNewestClick is TimeSpan since)
+            System.Diagnostics.Debug.WriteLine($"BatteryCarePortal: limit write starts {since.TotalMilliseconds:0} ms after the newest click (a click is good for {ChargeWriteLock.ClickValidFor.TotalSeconds:0} s)");
         BackendWriteResult result = await Backend.ApplyAsync(request, cancellationToken).ConfigureAwait(false);
         return Verify(result, state => ReadBackVerifier.Compare(request, state));
     }

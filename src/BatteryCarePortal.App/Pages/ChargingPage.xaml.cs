@@ -32,7 +32,8 @@ public sealed partial class ChargingPage : Page
     {
         // Every refresh (a write started anywhere, the lock's release, the recheck timer, Check again, opening the page)
         // shows "Changing" or "not answered" before its reads while the lock is held: the reads may hang too.
-        _sequence = new ChargeChangeSequence(_change, () => AppServices.Charge?.WriteLockHeldFor, ShowChangeBeforeReads);
+        _sequence = new ChargeChangeSequence(_change, () => AppServices.Charge?.WriteLockHeldFor,
+            () => AppServices.Charge?.WriteLockChanges ?? ChargeWriteLock.Process.Changes, ShowChangeBeforeReads);
         InitializeComponent();
         // An error in the result bar can be copied whole (the bar's own text cannot be selected).
         Controls.ErrorCopy.Attach(StatusInfo);

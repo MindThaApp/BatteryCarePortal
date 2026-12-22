@@ -67,11 +67,12 @@ public sealed class CheckRunSurfaceStateTests
     [Fact]
     public void Tray_limit_item_is_enabled_again_when_the_saved_state_recovers()
     {
+        var writeLock = new ChargeWriteLock();
         var item = new TrayLimitItemState();
-        Assert.True(item.Capabilities(hasController: true, limitAvailable: true));
-        Assert.False(item.SavedState(usable: false));
+        item.Capabilities(hasController: true, limitAvailable: true);
+        Assert.False(item.StatusRead(writeLock.BeginRead(), savedStateUsable: false, firmwareLimit: 80));
         // Recovery alone (no battery or support change) enables it again.
-        Assert.True(item.SavedState(usable: true));
+        Assert.True(item.StatusRead(writeLock.BeginRead(), savedStateUsable: true, firmwareLimit: 80));
     }
 
     [Theory]
@@ -82,7 +83,7 @@ public sealed class CheckRunSurfaceStateTests
     {
         var item = new TrayLimitItemState();
         item.Capabilities(hasController, available);
-        Assert.False(item.SavedState(usable));
+        Assert.False(item.StatusRead(new ChargeWriteLock().BeginRead(), usable, firmwareLimit: 80));
         Assert.False(item.IsEnabled);
     }
 
@@ -91,7 +92,7 @@ public sealed class CheckRunSurfaceStateTests
     {
         string source = ReadApp("App.xaml.cs");
         Assert.DoesNotContain("_limitItem.IsEnabled = false", source, StringComparison.Ordinal);
-        Assert.Contains("_limitItemState.SavedState(", source, StringComparison.Ordinal);
+        Assert.Contains("_limitItemState.StatusRead(", source, StringComparison.Ordinal);
         Assert.Contains("_limitItemState.Capabilities(", source, StringComparison.Ordinal);
     }
 

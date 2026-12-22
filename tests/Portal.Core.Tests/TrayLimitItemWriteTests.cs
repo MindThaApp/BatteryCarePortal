@@ -10,10 +10,13 @@ namespace Portal.Core.Tests;
 /// </summary>
 public sealed class TrayLimitItemWriteTests
 {
-    private static TrayLimitItemState Ready()
+    private readonly ChargeWriteLock _lock = new();
+
+    private TrayLimitItemState Ready()
     {
         var item = new TrayLimitItemState();
-        Assert.True(item.Capabilities(hasController: true, limitAvailable: true));
+        item.Capabilities(hasController: true, limitAvailable: true);
+        Assert.True(item.StatusRead(_lock.BeginRead(), savedStateUsable: true, firmwareLimit: 80));
         return item;
     }
 
@@ -25,7 +28,6 @@ public sealed class TrayLimitItemWriteTests
 
         Assert.False(item.Writing(lockHeld: true));
         Assert.False(item.IsEnabled);
-        Assert.False(item.SavedState(usable: true));
     }
 
     /// <summary>Red before the fix: the hung write let go while the reads still hung, and the item came back on with the old reading.</summary>
@@ -38,7 +40,7 @@ public sealed class TrayLimitItemWriteTests
         Assert.False(item.Writing(lockHeld: false));
         Assert.False(item.Capabilities(hasController: true, limitAvailable: true));
 
-        Assert.True(item.ReadCameBack(savedStateUsable: true));
+        Assert.True(item.StatusRead(_lock.BeginRead(), savedStateUsable: true, firmwareLimit: 100));
         Assert.True(item.IsEnabled);
     }
 
@@ -49,7 +51,7 @@ public sealed class TrayLimitItemWriteTests
         item.Writing(lockHeld: true);
         item.Writing(lockHeld: false);
 
-        Assert.False(item.ReadCameBack(savedStateUsable: false));
+        Assert.False(item.StatusRead(_lock.BeginRead(), savedStateUsable: false, firmwareLimit: 80));
     }
 
     [Fact]
@@ -58,7 +60,97 @@ public sealed class TrayLimitItemWriteTests
         TrayLimitItemState item = Ready();
 
         Assert.True(item.Writing(lockHeld: false));
-        Assert.True(item.SavedState(usable: true));
+        Assert.True(item.ShownOn);
+    }
+
+    /// <summary>Red before the fix: the item was on with a check mark from the device check, before the app had read the laptop.</summary>
+    [Fact]
+    public void Before_the_first_status_read_the_item_is_off()
+    {
+        var item = new TrayLimitItemState();
+
+        Assert.False(item.Capabilities(hasController: true, limitAvailable: true));
+        Assert.False(item.ShownOn);
+        Assert.Null(item.ShownLimit);
+    }
+
+    /// <summary>
+    /// Red before the fix: a write that took and let go of the lock during the read (its events not delivered yet) left
+    /// the item on with the reading from before that write. Mutation red: drop the take and release count.
+    /// </summary>
+    [Fact]
+    public void A_read_during_which_a_write_took_and_let_go_of_the_lock_leaves_the_item_off_and_its_check_as_it_was()
+    {
+        TrayLimitItemState item = Ready();
+        ChargeReadWindow read = _lock.BeginRead();
+        Assert.True(_lock.TryEnter());
+        _lock.Exit();
+
+        Assert.False(item.StatusRead(read, savedStateUsable: true, firmwareLimit: 100));
+        Assert.True(item.ShownOn);
+        Assert.Equal(80, item.ShownLimit);
+
+        Assert.True(item.StatusRead(_lock.BeginRead(), savedStateUsable: true, firmwareLimit: 100));
+        Assert.False(item.ShownOn);
+        Assert.Equal(100, item.ShownLimit);
+    }
+
+    /// <summary>
+    /// Red before the fix: the flyout counted a read as the read after a write when only the end was idle, also one that
+    /// started while its own action was running. Mutation red: drop the start check.
+    /// </summary>
+    [Theory]
+    [InlineData(false, false, true)]
+    [InlineData(true, false, false)]
+    [InlineData(false, true, false)]
+    public void The_flyout_counts_a_read_only_when_idle_at_its_start_and_end(bool busyAtStart, bool busyNow, bool counts)
+    {
+        Assert.Equal(counts, TrayReadRule.ReadAfterWrite(busyAtStart, busyNow, _lock.BeginRead()));
+    }
+
+    [Fact]
+    public void The_flyout_does_not_count_a_read_during_which_a_write_ran()
+    {
+        ChargeReadWindow read = _lock.BeginRead();
+        Assert.True(_lock.TryEnter());
+        _lock.Exit();
+
+        Assert.False(TrayReadRule.ReadAfterWrite(busyAtStart: false, busyNow: false, read));
+    }
+
+    [Fact]
+    public void The_flyout_and_the_tray_menu_use_the_rules()
+    {
+        string root = AppContext.BaseDirectory;
+        while (!File.Exists(Path.Combine(root, "BatteryCarePortal.sln"))) root = Path.GetDirectoryName(root)!;
+        string flyout = File.ReadAllText(Path.Combine(root, "src", "BatteryCarePortal.App", "TrayFlyoutPanel.xaml.cs"));
+        string app = File.ReadAllText(Path.Combine(root, "src", "BatteryCarePortal.App", "App.xaml.cs"));
+
+        Assert.Contains("TrayReadRule.ReadAfterWrite(busy, busyNow, read)", flyout, StringComparison.Ordinal);
+        // Each of the two items carries the check mark it was drawn with; the one in the menu follows the last status read.
+        Assert.Contains("OnLimitItemClicked(sawOn)", app, StringComparison.Ordinal);
+        Assert.Contains("_limitItemShowsOn = _limitItemState.ShownOn;", app, StringComparison.Ordinal);
+        Assert.Contains("_limitItemState.Clicked()", app, StringComparison.Ordinal);
+        Assert.Contains("_limitItemState.ClickEnded()", app, StringComparison.Ordinal);
+        Assert.DoesNotContain("support ? support.CurrentLimit", app, StringComparison.Ordinal);   // the glyph's old tick source
+    }
+
+    /// <summary>
+    /// Red before the fix: every item of the tray icon's menu had a Click handler, which the tray library never raises in
+    /// PopupMenu mode (it runs the item's Command only), so Charge limit, Open and Exit did nothing.
+    /// </summary>
+    [Fact]
+    public void Every_tray_menu_item_has_a_command_because_the_native_menu_never_raises_Click()
+    {
+        string root = AppContext.BaseDirectory;
+        while (!File.Exists(Path.Combine(root, "BatteryCarePortal.sln"))) root = Path.GetDirectoryName(root)!;
+        string app = File.ReadAllText(Path.Combine(root, "src", "BatteryCarePortal.App", "App.xaml.cs"));
+
+        Assert.Contains("ContextMenuMode.PopupMenu", app, StringComparison.Ordinal);
+        Assert.DoesNotContain(".Click +=", app, StringComparison.Ordinal);
+        int items = app.Split("new MenuFlyoutItem").Length - 1 + app.Split("ToggleMenuFlyoutItem LimitItem").Length - 1;
+        Assert.Equal(3, items);
+        Assert.Equal(items, app.Split("Command = MenuCommand(").Length - 1);
     }
 
     [Fact]
