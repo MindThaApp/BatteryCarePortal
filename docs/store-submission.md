@@ -49,7 +49,7 @@ Behaviour to know when testing:
 - On a PC without a battery (or a laptop that is not supported) the app starts in monitor mode and writes nothing. On a laptop whose make has not been verified, the app writes nothing unless the user turns on beta testing in Settings.
 - Every change is read back to confirm it worked. The original firmware values are saved first and can be put back from the Charging page (Restore defaults).
 - Some makes need administrator approval to change the limit. The app then shows a standard Windows UAC prompt for a short-lived Windows PowerShell helper. The helper runs from a ProgramData folder that only SYSTEM and Administrators can write, takes its plan as data, and reports back over the app's own named pipe. Nothing is installed.
-- The charge limit is a persistent firmware setting. It stays on when the app is closed. During a top-up the limit is off for a while; if the app closes or crashes then, it puts the limit back when it closes or at the next start. If the app is uninstalled, the limit the user chose stays in the firmware; the user can put the original values back first with Restore defaults.
+- The charge limit is a persistent firmware setting. It is put back when the app is closed and after a crash. If the app is uninstalled, the limit the user chose stays in the firmware; the user can put the original values back first with Restore defaults.
 - No account is needed. Crash reports are anonymous, on by default, can be turned off in the first-run welcome or Settings > Privacy, and are described in the privacy policy.
 - To exercise the app without a laptop: the app opens in monitor mode on a desktop PC; there are no sign-in steps.
 
