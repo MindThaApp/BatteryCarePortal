@@ -59,7 +59,7 @@ foreach ($case in $cases) {
     if ($lines[-1] -ne "CONTRAST PASS") { $bad = $true }
     if ($Out) {
       New-Item -ItemType Directory -Force $Out | Out-Null
-      $fails | Set-Content (Join-Path $Out "$name-failures.txt") -Encoding UTF8
+      Set-Content (Join-Path $Out "$name-failures.txt") -Value $fails -Encoding UTF8
       $pictures = Get-ChildItem (Join-Path $root "contrast-pictures") -Filter *.png -ErrorAction SilentlyContinue
       if ($pictures) { $dir = New-Item -ItemType Directory -Force (Join-Path $Out $name); $pictures | Copy-Item -Destination $dir }
     }
