@@ -152,6 +152,7 @@ public class ChargeIntentTests : IDisposable
     public async Task Quit_is_bounded_in_time_when_the_backend_hangs()
     {
         var backend = new ChargeLimitControllerTests.BlockingBackend();
+        new OriginalStateStore(_folder).SaveIfAbsent(backend.CaptureOriginal(), _ => true);
         new ChargeIntentStore(_folder).TrySave(new ChargeIntent { BackendId = backend.Id, Managed = true, LimitOn = true, Limit = 80, TopUpActive = true });
         ChargeLimitController controller = New(backend);
 
