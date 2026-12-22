@@ -8,6 +8,12 @@ public enum ChargeStatusKind
     OneStepMissing,
     NotDetected,
     StateFileUnusable,
+    /// <summary>The saved original firmware values are damaged, or gone while the app's own limit is on.</summary>
+    OriginalsUnusable,
+    /// <summary>A saved state file cannot be read right now.</summary>
+    StateFileLocked,
+    /// <summary>A saved state file comes from a newer version of the app.</summary>
+    StateFileNewer,
     Writing,
     NeedsElevation,
     Cancelled,
@@ -26,6 +32,9 @@ public enum ChargeStatusKind
     Off,
 }
 
+/// <summary>The one action offered while a saved state file stops the app from changing the limit.</summary>
+public enum SavedStateAction { None, Reset, CheckAgain, UpdateApp }
+
 /// <summary>What the status sentence is worked out from. Plain values only, so it can be tested without hardware.</summary>
 public sealed record ChargeStatusInput
 {
@@ -38,6 +47,7 @@ public sealed record ChargeStatusInput
     public ChargeActionStatus? LastAction { get; init; }
     public WriteRefusal Refusal { get; init; } = WriteRefusal.None;
     public IntentFileState IntentState { get; init; } = IntentFileState.Ok;
+    public IntentFileState OriginalsState { get; init; } = IntentFileState.Ok;
     /// <summary>The app manages the limit and wants it on.</summary>
     public bool ManagedLimitOn { get; init; }
     public bool NeedsReapply { get; init; }
@@ -86,6 +96,14 @@ public static class ChargeStatusSentence
 
     public static string ResourceKey(ChargeStatusKind kind) => KeyPrefix + kind;
 
+    public static SavedStateAction ActionFor(ChargeStatusKind kind) => kind switch
+    {
+        ChargeStatusKind.StateFileUnusable or ChargeStatusKind.OriginalsUnusable => SavedStateAction.Reset,
+        ChargeStatusKind.StateFileLocked => SavedStateAction.CheckAgain,
+        ChargeStatusKind.StateFileNewer => SavedStateAction.UpdateApp,
+        _ => SavedStateAction.None,
+    };
+
     public static ChargeStatusKind Resolve(ChargeStatusInput i)
     {
         switch (i.Support)
@@ -102,6 +120,10 @@ public static class ChargeStatusSentence
                 : ChargeStatusKind.NotDetected;
         }
 
+        // A newer or locked file also stops the reset, so those come first.
+        if (IntentFileState.Newer == i.IntentState || IntentFileState.Newer == i.OriginalsState) return ChargeStatusKind.StateFileNewer;
+        if (IntentFileState.Locked == i.IntentState || IntentFileState.Locked == i.OriginalsState) return ChargeStatusKind.StateFileLocked;
+        if (i.OriginalsState == IntentFileState.Unusable) return ChargeStatusKind.OriginalsUnusable;
         if (i.IntentState == IntentFileState.Unusable) return ChargeStatusKind.StateFileUnusable;
         if (i.Busy) return ChargeStatusKind.Writing;
 

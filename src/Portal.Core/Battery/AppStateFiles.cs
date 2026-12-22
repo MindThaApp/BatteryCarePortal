@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 
 namespace Portal.Core.Battery;
 
@@ -62,34 +63,128 @@ public sealed class ChargeWriteLock
     }
 }
 
+/// <summary>A state file that must not be written now: locked, damaged or saved by a newer version of the app. It was left as it is.</summary>
+public sealed class StateFileProtectedException : IOException
+{
+    public StateFileProtectedException(AtomicJsonFile.ReadStatus status) : base(status switch
+    {
+        AtomicJsonFile.ReadStatus.Newer => "The saved file comes from a newer version of this app, so this version does not change it. Update the app.",
+        AtomicJsonFile.ReadStatus.Locked => "The saved file is in use by another program, so nothing was saved. Try again.",
+        _ => "The saved file is damaged, so it was not overwritten.",
+    }) => Status = status;
+
+    public AtomicJsonFile.ReadStatus Status { get; }
+}
+
 /// <summary>
 /// Reads and writes the app's own small JSON state files. A write goes to a uniquely named temp file in the same
-/// folder and then replaces the target in one move, so a crash never leaves a half-written file.
+/// folder and then replaces the target in one move, so a crash never leaves a half-written file. A file that is locked,
+/// damaged or from a newer version is never overwritten, and fields this version does not know are kept.
 /// </summary>
 public static class AtomicJsonFile
 {
+    /// <summary>The "Version" this build writes and understands. A file without the field counts as version 1.</summary>
+    public const int SupportedVersion = 1;
+
+    private const string VersionField = "Version";
     private static readonly JsonSerializerOptions Options = new() { WriteIndented = true };
 
-    public enum ReadStatus { Missing, Ok, Unreadable }
+    public enum ReadStatus
+    {
+        Missing,
+        Ok,
+        /// <summary>The file was read, but it is not the JSON this app writes.</summary>
+        Damaged,
+        /// <summary>The file exists but cannot be read now (in use, or access refused). Its content is unknown.</summary>
+        Locked,
+        /// <summary>Saved by a newer version of the app. Read-only for this version.</summary>
+        Newer,
+    }
 
-    public static ReadStatus TryRead<T>(string path, out T? value) where T : class
+    public static ReadStatus TryRead<T>(string path, out T? value) where T : class => TryRead(path, out value, out _);
+
+    /// <param name="root">The whole JSON object, unknown fields included; also set for <see cref="ReadStatus.Newer"/>.</param>
+    internal static ReadStatus TryRead<T>(string path, out T? value, out JsonObject? root) where T : class
     {
         value = null;
+        ReadStatus status = TryReadObject(path, out root);
+        if (status != ReadStatus.Ok) return status;
+        value = TryConvert<T>(root!);
+        return value is null ? ReadStatus.Damaged : ReadStatus.Ok;
+    }
+
+    /// <summary>Null when the JSON does not fit <typeparamref name="T"/>.</summary>
+    internal static T? TryConvert<T>(JsonNode? node) where T : class
+    {
+        try { return node?.Deserialize<T>(); }
+        catch (Exception ex) when (ex is JsonException or NotSupportedException or InvalidOperationException or ArgumentException) { return null; }
+    }
+
+    internal static ReadStatus TryReadObject(string path, out JsonObject? root)
+    {
+        root = null;
+        string text;
+        try { text = File.ReadAllText(path); }
+        catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException) { return ReadStatus.Missing; }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return ReadStatus.Locked; }
+
         try
         {
-            if (!File.Exists(path)) return ReadStatus.Missing;
-            value = JsonSerializer.Deserialize<T>(File.ReadAllText(path));
-            return value is null ? ReadStatus.Unreadable : ReadStatus.Ok;
+            if (JsonNode.Parse(text) is not JsonObject parsed) return ReadStatus.Damaged;
+            // Visits every field now, so a repeated name shows up here and not in the middle of a later save.
+            Visit(parsed);
+            if (parsed.ContainsKey(VersionField))
+            {
+                if (parsed[VersionField] is not JsonValue version || version.GetValueKind() != JsonValueKind.Number) return ReadStatus.Damaged;
+                double number = version.GetValue<double>();
+                if (number < 1) return ReadStatus.Damaged;
+                root = parsed;
+                if (number > SupportedVersion) return ReadStatus.Newer;
+            }
+            root = parsed;
+            return ReadStatus.Ok;
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or NotSupportedException)
+        catch (Exception ex) when (ex is JsonException or ArgumentException or InvalidOperationException or FormatException)
         {
-            value = null;
-            return ReadStatus.Unreadable;
+            root = null;
+            return ReadStatus.Damaged;
         }
     }
 
-    /// <summary>Replaces <paramref name="path"/> (an app-owned state file) atomically. Throws on I/O failure.</summary>
-    public static void Write<T>(string path, T value)
+    private static void Visit(JsonNode? node)
+    {
+        if (node is JsonObject o) foreach ((_, JsonNode? child) in o) Visit(child);
+        else if (node is JsonArray a) foreach (JsonNode? child in a) Visit(child);
+    }
+
+    /// <summary>
+    /// Replaces <paramref name="path"/> (an app-owned state file) atomically and keeps the fields it holds that
+    /// <typeparamref name="T"/> does not know. Throws on I/O failure, and <see cref="StateFileProtectedException"/> when the
+    /// existing file is locked, damaged or newer.
+    /// </summary>
+    public static void Write<T>(string path, T value) where T : class
+    {
+        ReadStatus status = TryRead<T>(path, out _, out JsonObject? current);
+        if (status is not (ReadStatus.Missing or ReadStatus.Ok)) throw new StateFileProtectedException(status);
+        JsonObject next = JsonSerializer.SerializeToNode(value)!.AsObject();
+        if (current is not null) KeepUnknownFields(current, next);
+        Replace(path, next);
+    }
+
+    /// <summary>
+    /// Copies the damaged state file at <paramref name="path"/> to a unique backup next to it (see <see cref="CopyAside"/>) and
+    /// only then replaces it. Throws, with the file untouched, when the copy fails or the file is locked or newer.
+    /// </summary>
+    internal static void ReplaceDamaged<T>(string path, T value, DateTimeOffset now) where T : class
+    {
+        ReadStatus status = TryReadObject(path, out _);
+        if (status is ReadStatus.Locked or ReadStatus.Newer) throw new StateFileProtectedException(status);
+        if (status != ReadStatus.Missing) CopyAside(path, now);
+        Replace(path, JsonSerializer.SerializeToNode(value)!.AsObject());
+    }
+
+    /// <summary>The unguarded write. Callers have checked the existing file in the same lock.</summary>
+    internal static void Replace(string path, JsonObject value)
     {
         string folder = Path.GetDirectoryName(Path.GetFullPath(path))!;
         Directory.CreateDirectory(folder);
@@ -110,17 +205,46 @@ public static class AtomicJsonFile
         }
     }
 
+    /// <summary>Every known field is always written, so a field only the old file has is one this version does not know.</summary>
+    private static void KeepUnknownFields(JsonObject from, JsonObject to)
+    {
+        foreach ((string name, JsonNode? old) in from)
+        {
+            if (!to.TryGetPropertyValue(name, out JsonNode? known)) to[name] = old?.DeepClone();
+            else if (old is JsonObject oldObject && known is JsonObject knownObject) KeepUnknownFields(oldObject, knownObject);
+        }
+    }
+
+    /// <summary>
+    /// Copies the app's own state file to a unique "&lt;name&gt;.corrupt-&lt;UTC time&gt;" next to it, checks the copy and returns
+    /// its path. The file itself stays as it is. Never overwrites. Throws on I/O failure.
+    /// </summary>
+    internal static string CopyAside(string path, DateTimeOffset now)
+    {
+        string target = AsideName(path, now);
+        File.Copy(path, target, overwrite: false);
+        if (!File.ReadAllBytes(path).AsSpan().SequenceEqual(File.ReadAllBytes(target)))
+            throw new IOException("The backup copy does not match the file, so the file was not changed.");
+        return target;
+    }
+
     /// <summary>
     /// Renames the app's own state file at <paramref name="path"/> to a unique "&lt;name&gt;.corrupt-&lt;UTC time&gt;" next to it
     /// and returns the new path. Never deletes and never overwrites: a taken name gets " (2)", " (3)" and so on. Throws on I/O failure.
     /// </summary>
     public static string RenameAside(string path, DateTimeOffset now)
     {
+        string target = AsideName(path, now);
+        // Same-folder rename; overwrite: false so a name that appeared meanwhile is never replaced.
+        File.Move(path, target, overwrite: false);
+        return target;
+    }
+
+    private static string AsideName(string path, DateTimeOffset now)
+    {
         string stem = $"{path}.corrupt-{now.UtcDateTime.ToString("yyyyMMdd'T'HHmmss'Z'", System.Globalization.CultureInfo.InvariantCulture)}";
         string target = stem;
         for (int n = 2; File.Exists(target) || Directory.Exists(target); n++) target = $"{stem} ({n})";
-        // Same-folder rename; overwrite: false so a name that appeared meanwhile is never replaced.
-        File.Move(path, target, overwrite: false);
         return target;
     }
 }
@@ -131,7 +255,7 @@ public enum OriginalCaptureResult
     Saved,
     /// <summary>Originals for this backend already existed and were kept as they are.</summary>
     AlreadyCaptured,
-    /// <summary>The originals file exists but cannot be read. It is left untouched and writes are refused.</summary>
+    /// <summary>The originals file is locked, damaged or from a newer version. It is left untouched and writes are refused.</summary>
     FileUnreadable,
     /// <summary>The captured values are incomplete (for example the firmware could not be read).</summary>
     Incomplete,
@@ -158,20 +282,17 @@ public sealed class OriginalStateStore
 
     public sealed class OriginalsFile
     {
-        public int Version { get; set; } = 1;
+        public int Version { get; set; } = AtomicJsonFile.SupportedVersion;
         public List<BackendOriginalState> Originals { get; set; } = new();
     }
 
-    /// <summary>Returns the saved originals for a backend, or null. <paramref name="unreadable"/> is true when the file exists but cannot be read.</summary>
-    public BackendOriginalState? Get(string backendId, out bool unreadable)
+    /// <summary>Returns the saved originals for a backend, or null. Null with any status but Missing or Ok means "unknown", not "none".</summary>
+    public BackendOriginalState? Get(string backendId, out AtomicJsonFile.ReadStatus status)
     {
         lock (_gate)
         {
-            AtomicJsonFile.ReadStatus status = AtomicJsonFile.TryRead(Path, out OriginalsFile? file);
-            unreadable = status == AtomicJsonFile.ReadStatus.Unreadable;
-            return status == AtomicJsonFile.ReadStatus.Ok
-                ? file!.Originals?.FirstOrDefault(o => o.BackendId == backendId)
-                : null;
+            status = Read(out OriginalsFile? file, out _);
+            return file?.Originals.FirstOrDefault(o => o.BackendId == backendId);
         }
     }
 
@@ -181,20 +302,63 @@ public sealed class OriginalStateStore
     {
         lock (_gate)
         {
-            AtomicJsonFile.ReadStatus status = AtomicJsonFile.TryRead(Path, out OriginalsFile? file);
-            if (status == AtomicJsonFile.ReadStatus.Unreadable) return OriginalCaptureResult.FileUnreadable;
-            file ??= new OriginalsFile();
-            file.Originals ??= new();
-            if (file.Originals.Any(o => o.BackendId == captured.BackendId)) return OriginalCaptureResult.AlreadyCaptured;
-            if (string.IsNullOrEmpty(captured.BackendId) || captured.Values.Count == 0 || !isComplete(captured))
-                return OriginalCaptureResult.Incomplete;
+            AtomicJsonFile.ReadStatus status = Read(out OriginalsFile? file, out JsonObject? root);
+            if (status is not (AtomicJsonFile.ReadStatus.Missing or AtomicJsonFile.ReadStatus.Ok)) return OriginalCaptureResult.FileUnreadable;
+            if (file?.Originals.Any(o => o.BackendId == captured.BackendId) == true) return OriginalCaptureResult.AlreadyCaptured;
+            if (!IsWellFormed(captured) || !isComplete(captured)) return OriginalCaptureResult.Incomplete;
 
-            file.Originals.Add(captured);
-            try { AtomicJsonFile.Write(Path, file); }
+            // Added to the JSON as it was read, so nothing already in the file is rewritten or dropped.
+            root ??= NewRoot();
+            root[nameof(OriginalsFile.Originals)]!.AsArray().Add(JsonSerializer.SerializeToNode(captured));
+            try { AtomicJsonFile.Replace(Path, root); }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return OriginalCaptureResult.WriteFailed; }
             return OriginalCaptureResult.Saved;
         }
     }
+
+    /// <summary>
+    /// When the file is damaged, or its entry for <paramref name="backendId"/> cannot be restored from: copies the file to a
+    /// unique backup first, then writes it again without the unusable part. Intact entries of other backends stay.
+    /// Returns the backup's path, or null when the file is missing or fine. Throws, with the file untouched, when the copy
+    /// fails or the file is locked or newer.
+    /// </summary>
+    public string? SetAsideIfUnusable(string backendId, Func<BackendOriginalState, bool> isComplete, DateTimeOffset now)
+    {
+        lock (_gate)
+        {
+            AtomicJsonFile.ReadStatus status = Read(out OriginalsFile? file, out JsonObject? root);
+            if (status == AtomicJsonFile.ReadStatus.Missing) return null;
+            if (status is AtomicJsonFile.ReadStatus.Locked or AtomicJsonFile.ReadStatus.Newer) throw new StateFileProtectedException(status);
+            if (status == AtomicJsonFile.ReadStatus.Ok && file!.Originals.Where(o => o.BackendId == backendId).All(isComplete)) return null;
+
+            string backup = AtomicJsonFile.CopyAside(Path, now);
+            root ??= NewRoot();
+            var kept = new JsonArray();
+            if (root[nameof(OriginalsFile.Originals)] is JsonArray entries)
+            {
+                foreach (JsonNode? entry in entries)
+                    if (AtomicJsonFile.TryConvert<BackendOriginalState>(entry) is { } o && IsWellFormed(o) && o.BackendId != backendId) kept.Add(entry!.DeepClone());
+            }
+            root[nameof(OriginalsFile.Originals)] = kept;
+            AtomicJsonFile.Replace(Path, root);
+            return backup;
+        }
+    }
+
+    /// <summary>A file whose list is missing, or that holds an entry without a backend or values, is damaged: it is never read as "no originals".</summary>
+    private AtomicJsonFile.ReadStatus Read(out OriginalsFile? file, out JsonObject? root)
+    {
+        AtomicJsonFile.ReadStatus status = AtomicJsonFile.TryRead(Path, out file, out root);
+        if (status != AtomicJsonFile.ReadStatus.Ok) return status;
+        if (root![nameof(OriginalsFile.Originals)] is JsonArray && file!.Originals.All(IsWellFormed)) return status;
+        file = null;
+        return AtomicJsonFile.ReadStatus.Damaged;
+    }
+
+    private static bool IsWellFormed(BackendOriginalState? o) =>
+        o is { BackendId.Length: > 0, Values.Count: > 0 } && o.Values.Values.All(v => v is not null);
+
+    private static JsonObject NewRoot() => JsonSerializer.SerializeToNode(new OriginalsFile())!.AsObject();
 }
 
 /// <summary>
@@ -203,7 +367,7 @@ public sealed class OriginalStateStore
 /// </summary>
 public sealed record ChargeIntent
 {
-    public int Version { get; init; } = 1;
+    public int Version { get; init; } = AtomicJsonFile.SupportedVersion;
     public string BackendId { get; init; } = string.Empty;
     /// <summary>The app set the limit and owns it. False after Restore laptop defaults.</summary>
     public bool Managed { get; init; }
@@ -239,7 +403,7 @@ public sealed class ChargeIntentStore
         lock (_gate) return AtomicJsonFile.TryRead(Path, out intent);
     }
 
-    /// <summary>False when the file could not be written.</summary>
+    /// <summary>False when the file could not be written, also because the existing one is locked, damaged or newer; it is then left as it is.</summary>
     public bool TrySave(ChargeIntent intent)
     {
         lock (_gate)
@@ -250,9 +414,10 @@ public sealed class ChargeIntentStore
     }
 
     /// <summary>
-    /// Renames the intent file to a unique "&lt;name&gt;.corrupt-&lt;timestamp&gt;" next to it when it cannot be read or
+    /// Renames the intent file to a unique "&lt;name&gt;.corrupt-&lt;timestamp&gt;" next to it when it is damaged or
     /// <paramref name="isUsable"/> rejects it. Never deletes and never overwrites: an existing name gets " (2)", " (3)" and so on.
-    /// Returns the new path, or null when the file is missing or fine. Throws on I/O failure.
+    /// Returns the new path, or null when the file is missing or fine. Throws on I/O failure, and when the file is locked or
+    /// from a newer version: nothing says that such a file is bad.
     /// </summary>
     public string? QuarantineIfUnusable(Func<ChargeIntent, bool> isUsable, DateTimeOffset now)
     {
@@ -260,6 +425,7 @@ public sealed class ChargeIntentStore
         {
             AtomicJsonFile.ReadStatus status = AtomicJsonFile.TryRead(Path, out ChargeIntent? intent);
             if (status == AtomicJsonFile.ReadStatus.Missing) return null;
+            if (status is AtomicJsonFile.ReadStatus.Locked or AtomicJsonFile.ReadStatus.Newer) throw new StateFileProtectedException(status);
             if (status == AtomicJsonFile.ReadStatus.Ok && isUsable(intent!)) return null;
             return AtomicJsonFile.RenameAside(Path, now);
         }
@@ -271,7 +437,7 @@ public sealed class BatterySettingsStore
 {
     public const string FileName = "battery-settings.json";
 
-    /// <summary>How long <see cref="Update"/> waits before reading an unreadable file a second time.</summary>
+    /// <summary>How long <see cref="Update"/> waits before reading a locked or damaged file a second time.</summary>
     public static readonly TimeSpan RetryDelay = TimeSpan.FromMilliseconds(150);
 
     private readonly object _gate;
@@ -289,12 +455,16 @@ public sealed class BatterySettingsStore
 
     public string Path { get; }
 
-    /// <summary>Never throws. A missing or unreadable file gives the defaults (beta opt-in off).</summary>
+    /// <summary>
+    /// Never throws. A missing or unreadable file gives the defaults (beta opt-in off). A file from a newer version gives the
+    /// values this version understands, with the beta opt-in off.
+    /// </summary>
     public BatterySettings Load()
     {
         lock (_gate)
         {
-            return Read(out BatterySettings? settings) == AtomicJsonFile.ReadStatus.Ok ? settings! : new BatterySettings().Normalize();
+            Read(out BatterySettings? settings);
+            return settings ?? new BatterySettings().Normalize();
         }
     }
 
@@ -310,11 +480,12 @@ public sealed class BatterySettingsStore
             {
                 AtomicJsonFile.ReadStatus.Ok => settings!,
                 AtomicJsonFile.ReadStatus.Missing => new BatterySettings().Normalize(),
-                _ => _lastGood?.Clone().Normalize() ?? Quiet(),
+                _ => settings ?? _lastGood?.Clone().Normalize() ?? Quiet(),
             };
         }
     }
 
+    /// <summary>Throws when the file cannot be written, also because the existing one is locked, damaged or newer.</summary>
     public void Save(BatterySettings settings)
     {
         lock (_gate)
@@ -325,32 +496,43 @@ public sealed class BatterySettingsStore
     }
 
     /// <summary>
-    /// Reads, changes and saves. A missing file starts from the defaults. An unreadable file is read once more after
-    /// <see cref="RetryDelay"/>; when it still cannot be read it is renamed aside to a unique "&lt;name&gt;.corrupt-&lt;time&gt;"
-    /// before the defaults are written, never overwritten. Throws when the file cannot be renamed or written.
+    /// Reads, changes and saves. A missing file starts from the defaults. A locked or damaged file is read once more after
+    /// <see cref="RetryDelay"/>. One that is still damaged is copied to a unique "&lt;name&gt;.corrupt-&lt;time&gt;" before the
+    /// defaults replace it. Throws, with the file untouched, when it is locked or newer or when it cannot be copied or written.
     /// </summary>
     public BatterySettings Update(Action<BatterySettings> change)
     {
         lock (_gate)
         {
             AtomicJsonFile.ReadStatus status = Read(out BatterySettings? settings);
-            if (status == AtomicJsonFile.ReadStatus.Unreadable)
+            if (status is AtomicJsonFile.ReadStatus.Locked or AtomicJsonFile.ReadStatus.Damaged)
             {
                 _sleep(RetryDelay);
                 status = Read(out settings);
             }
-            if (status == AtomicJsonFile.ReadStatus.Unreadable) AtomicJsonFile.RenameAside(Path, _time.GetUtcNow());
+            if (status is AtomicJsonFile.ReadStatus.Locked or AtomicJsonFile.ReadStatus.Newer) throw new StateFileProtectedException(status);
             if (status != AtomicJsonFile.ReadStatus.Ok) settings = new BatterySettings().Normalize();
 
             change(settings!);
-            Save(settings!);
+            if (status == AtomicJsonFile.ReadStatus.Damaged)
+            {
+                AtomicJsonFile.ReplaceDamaged(Path, settings!.Clone().Normalize(), _time.GetUtcNow());
+                _lastGood = settings.Clone().Normalize();
+            }
+            else Save(settings!);
             return settings!.Clone().Normalize();
         }
     }
 
+    /// <summary><paramref name="settings"/> is also set for a newer file whose values this version can read. Such a file never opts in to beta writes.</summary>
     private AtomicJsonFile.ReadStatus Read(out BatterySettings? settings)
     {
-        AtomicJsonFile.ReadStatus status = AtomicJsonFile.TryRead(Path, out settings);
+        AtomicJsonFile.ReadStatus status = AtomicJsonFile.TryRead(Path, out settings, out JsonObject? root);
+        if (status == AtomicJsonFile.ReadStatus.Newer && AtomicJsonFile.TryConvert<BatterySettings>(root) is { } newer)
+        {
+            newer.TurnOffBetaOptIn();
+            settings = newer.Normalize();
+        }
         if (status == AtomicJsonFile.ReadStatus.Ok)
         {
             settings!.Normalize();

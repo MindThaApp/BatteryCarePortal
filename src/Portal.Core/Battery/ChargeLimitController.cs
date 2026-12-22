@@ -15,7 +15,7 @@ public enum ChargeActionStatus
     NeedsElevation,
     Cancelled,
     ReadBackMismatch,
-    /// <summary>The original firmware values could not be read or saved, so nothing was written.</summary>
+    /// <summary>The original firmware values could not be read or saved, or the saved ones cannot be trusted, so nothing was written.</summary>
     OriginalsUnavailable,
     /// <summary>The app's intended-state file could not be read or written, so nothing was written.</summary>
     StateFileUnavailable,
@@ -28,12 +28,16 @@ public enum ChargeActionStatus
     StateReset,
 }
 
-/// <summary>How the saved intent file stands for this backend.</summary>
+/// <summary>How a saved state file (the intent or the original firmware values) stands for this backend.</summary>
 public enum IntentFileState
 {
     Ok,
-    /// <summary>The file cannot be read, or its values do not make sense for this backend.</summary>
+    /// <summary>The file is damaged, or its values do not make sense for this backend. For the originals also: the file is gone although the app's own limit is on.</summary>
     Unusable,
+    /// <summary>The file cannot be read now (in use, or access refused).</summary>
+    Locked,
+    /// <summary>The file was saved by a newer version of the app. This version only reads around it and never changes it.</summary>
+    Newer,
 }
 
 public enum ReapplyReason
@@ -97,7 +101,11 @@ public sealed class ChargeLimitController
             "This charge-limit interface is not checked by the write gate, so nothing was changed."),
     };
 
-    public bool HasSavedOriginals => _originals.Get(Backend.Id, out _) is not null;
+    /// <summary>The app changed this laptop's charge settings before, or cannot rule it out because the saved originals cannot be used.</summary>
+    public bool HasSavedOriginals => LoadOriginals(out BackendOriginalState? original) != IntentFileState.Ok || original is not null;
+
+    /// <summary>Whether the saved original values can be trusted. Read-only. Anything but Ok means: no firmware write and no new capture.</summary>
+    public IntentFileState OriginalsState => LoadOriginals(out _);
 
     /// <summary>The saved intent for this backend, or null (also when the file is unusable; see <see cref="IntentState"/>).</summary>
     public ChargeIntent? LoadIntent() => LoadChecked(out ChargeIntent? intent) == IntentFileState.Ok ? intent : null;
@@ -211,17 +219,17 @@ public sealed class ChargeLimitController
 
     /// <summary>
     /// User action: puts the saved original firmware values back and reads them back. May prompt for elevation.
-    /// An unusable intent file does not block it (the restore ends with the app not managing the limit, which is safe);
-    /// that file is renamed aside first, never overwritten.
+    /// A damaged intent file does not block it (the restore ends with the app not managing the limit, which is safe); that
+    /// file is renamed aside first, never overwritten. One from a newer version stays as it is. A locked one does block it:
+    /// its content is unknown and could put the app's limit back later.
     /// </summary>
     public async Task<ChargeActionResult> RestoreDefaultsAsync(CancellationToken cancellationToken = default)
     {
         if (!_writeLock.TryEnter()) return Busy();
         try
         {
-            BackendOriginalState? original = _originals.Get(Backend.Id, out bool unreadable);
-            if (unreadable)
-                return new(ChargeActionStatus.OriginalsUnavailable, "The saved original values cannot be read, so nothing was changed.") { NotAttempted = true };
+            IntentFileState originalsState = LoadOriginals(out BackendOriginalState? original);
+            if (originalsState != IntentFileState.Ok) return OriginalsUntrusted(originalsState);
             if (original is null)
                 return new(ChargeActionStatus.NothingToRestore, "The app has not changed this laptop's charge settings, so there is nothing to restore.") { NotAttempted = true };
             if (Backend.ExpectedStateAfterRestore(original) is not { } expected)
@@ -230,8 +238,10 @@ public sealed class ChargeLimitController
             WriteGateResult gate = EvaluateGate();
             if (!gate.Allowed) return Refused(gate.Refusal, gate.Message);
 
-            bool intentFileUsable = true;
-            if (LoadChecked(out ChargeIntent? previous) == IntentFileState.Unusable)
+            IntentFileState intentState = LoadChecked(out ChargeIntent? previous);
+            if (intentState == IntentFileState.Locked) return StateFileUnavailable();
+            bool intentFileUsable = intentState != IntentFileState.Newer;
+            if (intentState == IntentFileState.Unusable)
             {
                 try { _intents.QuarantineIfUnusable(IsUsable, _time.GetUtcNow()); }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { intentFileUsable = false; }
@@ -252,25 +262,54 @@ public sealed class ChargeLimitController
     }
 
     /// <summary>
-    /// User action: renames an unusable intent file to a unique "charge-intent.json.corrupt-&lt;time&gt;" so the app can
-    /// start clean. Never deletes or overwrites anything and never touches the firmware.
+    /// User action: sets damaged state files aside under a unique "&lt;name&gt;.corrupt-&lt;time&gt;" so the app can start
+    /// clean. Never deletes or overwrites a file without that backup, never changes a locked or newer file and never touches
+    /// the firmware. Damaged originals can be set aside only while the laptop reports no limit: a limit that is still on may
+    /// be the app's own, and the next capture would save it as the original.
     /// </summary>
     public ChargeActionResult ResetAppState()
     {
         if (!_writeLock.TryEnter()) return Busy();
         try
         {
-            string? moved;
-            try { moved = _intents.QuarantineIfUnusable(IsUsable, _time.GetUtcNow()); }
+            IntentFileState intentState = LoadChecked(out ChargeIntent? intent);
+            IntentFileState originalsState = LoadOriginals(out _);
+            if (intentState is IntentFileState.Locked or IntentFileState.Newer) return StateFileUnavailable();
+            if (originalsState is IntentFileState.Locked or IntentFileState.Newer) return OriginalsUntrusted(originalsState);
+            if (intentState == IntentFileState.Ok && originalsState == IntentFileState.Ok)
+                return new(ChargeActionStatus.NothingToDo, "The app's charge-limit state is fine, so nothing was changed.") { NotAttempted = true };
+
+            bool originalsLost = originalsState == IntentFileState.Unusable;
+            if (originalsLost && ReadLimitOrNull() != 100)
+            {
+                return new(ChargeActionStatus.OriginalsUnavailable,
+                    "The laptop does not report that its charge limit is off, and the app cannot tell whether that limit is its own. " +
+                    "Turn the limit off in your laptop maker's app, then reset the app state again. Nothing was changed.") { NotAttempted = true };
+            }
+
+            string? movedIntent, movedOriginals = null;
+            try
+            {
+                movedIntent = _intents.QuarantineIfUnusable(IsUsable, _time.GetUtcNow());
+                if (originalsLost)
+                {
+                    // First, so a crash in between never leaves the app managing a limit without its originals.
+                    if (intent is { Managed: true } && !_intents.TrySave(new ChargeIntent { BackendId = Backend.Id, Managed = false, UpdatedUtc = _time.GetUtcNow() }))
+                        return StateFileUnavailable();
+                    movedOriginals = _originals.SetAsideIfUnusable(Backend.Id, IsRestorable, _time.GetUtcNow());
+                }
+            }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                return new(ChargeActionStatus.Failed, $"The app's state file could not be renamed ({ex.Message}), so nothing was changed.") { NotAttempted = true };
+                return new(ChargeActionStatus.Failed, $"The app's state file could not be set aside ({ex.Message}), so your laptop's settings were not changed.") { NotAttempted = true };
             }
-            return moved is null
-                ? new(ChargeActionStatus.NothingToDo, "The app's charge-limit state is fine, so nothing was changed.") { NotAttempted = true }
-                : new(ChargeActionStatus.StateReset,
-                    $"The unreadable state file was kept as {Path.GetFileName(moved)}. The app does not manage the charge limit until you turn it on again.")
-                    { NotAttempted = true };
+
+            string[] kept = new[] { movedIntent, movedOriginals }.OfType<string>().Select(f => Path.GetFileName(f)).ToArray();
+            string message = kept.Length == 0 ? "The app starts clean."
+                : $"The damaged state file was kept as {string.Join(" and ", kept)}.";
+            message += " The app does not manage the charge limit until you turn it on again.";
+            if (originalsLost) message += " Restore laptop defaults will then put back the setting your laptop has at that moment.";
+            return new(ChargeActionStatus.StateReset, message) { NotAttempted = true };
         }
         finally { _writeLock.Exit(); }
     }
@@ -403,8 +442,10 @@ public sealed class ChargeLimitController
             }
 
             WriteGateResult gate = EvaluateGate();
+            IntentFileState originalsFile = LoadOriginalsFile(out _);
             ChargeActionResult result;
-            if (gate.Allowed)
+            if (originalsFile != IntentFileState.Ok) result = OriginalsUntrusted(originalsFile);
+            else if (gate.Allowed)
             {
                 writeStarted = true;
                 result = await WriteLimitAsync(intent.Limit, allowPrompt, cancellationToken).ConfigureAwait(false);
@@ -457,12 +498,51 @@ public sealed class ChargeLimitController
 
     private bool IsUsable(ChargeIntent intent) => intent.BackendId != Backend.Id || IsConsistent(intent);
 
+    private bool IsRestorable(BackendOriginalState original) => Backend.ExpectedStateAfterRestore(original) is not null;
+
+    private int? ReadLimitOrNull()
+    {
+        try { return Backend.GetState().Limit; }
+        catch (Exception) { return null; }
+    }
+
+    private static IntentFileState StateOf(AtomicJsonFile.ReadStatus status) => status switch
+    {
+        AtomicJsonFile.ReadStatus.Damaged => IntentFileState.Unusable,
+        AtomicJsonFile.ReadStatus.Locked => IntentFileState.Locked,
+        AtomicJsonFile.ReadStatus.Newer => IntentFileState.Newer,
+        _ => IntentFileState.Ok,
+    };
+
+    /// <summary>What the originals file itself says; a missing file or entry is Ok with no originals.</summary>
+    private IntentFileState LoadOriginalsFile(out BackendOriginalState? original)
+    {
+        original = _originals.Get(Backend.Id, out AtomicJsonFile.ReadStatus status);
+        if (original is null || IsRestorable(original)) return StateOf(status);
+        original = null;
+        return IntentFileState.Unusable;
+    }
+
+    /// <summary>
+    /// As <see cref="LoadOriginalsFile"/>, and missing originals count as lost when the app's own limit may be on: the
+    /// originals are always saved before the first write, and capturing now would save the app's limit as the original.
+    /// </summary>
+    private IntentFileState LoadOriginals(out BackendOriginalState? original)
+    {
+        IntentFileState state = LoadOriginalsFile(out original);
+        if (state != IntentFileState.Ok || original is not null) return state;
+        return LoadChecked(out ChargeIntent? intent) == IntentFileState.Unusable || intent is { Managed: true, LimitOn: true }
+            ? IntentFileState.Unusable
+            : IntentFileState.Ok;
+    }
+
     private IntentFileState LoadChecked(out ChargeIntent? intent)
     {
-        if (_intents.Load(out intent) == AtomicJsonFile.ReadStatus.Unreadable)
+        IntentFileState state = StateOf(_intents.Load(out intent));
+        if (state != IntentFileState.Ok)
         {
             intent = null;
-            return IntentFileState.Unusable;
+            return state;
         }
         if (intent is not null && intent.BackendId != Backend.Id) intent = null;
         if (intent is not null && !IsConsistent(intent))
@@ -481,9 +561,9 @@ public sealed class ChargeLimitController
     /// <summary>Captures the original values before the first write on this device. Null when it is safe to write.</summary>
     private ChargeActionResult? EnsureOriginals()
     {
-        if (_originals.Get(Backend.Id, out bool unreadable) is not null) return null;
-        if (unreadable)
-            return new(ChargeActionStatus.OriginalsUnavailable, "The saved original values cannot be read, so nothing was changed.") { NotAttempted = true };
+        IntentFileState state = LoadOriginals(out BackendOriginalState? saved);
+        if (state != IntentFileState.Ok) return OriginalsUntrusted(state);
+        if (saved is not null) return null;
 
         BackendOriginalState captured;
         try { captured = Backend.CaptureOriginal(); }
@@ -492,8 +572,7 @@ public sealed class ChargeLimitController
             return new(ChargeActionStatus.OriginalsUnavailable, $"The current firmware values could not be read ({ex.Message}), so nothing was changed.") { NotAttempted = true };
         }
 
-        OriginalCaptureResult saved = _originals.SaveIfAbsent(captured, o => Backend.ExpectedStateAfterRestore(o) is not null);
-        return saved switch
+        return _originals.SaveIfAbsent(captured, IsRestorable) switch
         {
             OriginalCaptureResult.Saved or OriginalCaptureResult.AlreadyCaptured => null,
             OriginalCaptureResult.Incomplete => new(ChargeActionStatus.OriginalsUnavailable,
@@ -532,8 +611,19 @@ public sealed class ChargeLimitController
 
     private static ChargeActionResult TopUpRefused(string message) => new(ChargeActionStatus.NothingToDo, message) { NotAttempted = true };
 
-    private static ChargeActionResult StateFileUnavailable() =>
-        new(ChargeActionStatus.StateFileUnavailable, "The app could not read or save its charge-limit state file, so nothing was changed.") { NotAttempted = true };
+    private ChargeActionResult StateFileUnavailable() => new(ChargeActionStatus.StateFileUnavailable, IntentState switch
+    {
+        IntentFileState.Locked => "The app's charge-limit state file is in use by another program, so nothing was changed. Try again.",
+        IntentFileState.Newer => "The app's charge-limit state file comes from a newer version of this app, so nothing was changed. Update the app.",
+        _ => "The app could not read or save its charge-limit state file, so nothing was changed.",
+    }) { NotAttempted = true };
+
+    private static ChargeActionResult OriginalsUntrusted(IntentFileState state) => new(ChargeActionStatus.OriginalsUnavailable, state switch
+    {
+        IntentFileState.Locked => "The file with your laptop's original charge settings is in use by another program, so nothing was changed. Try again.",
+        IntentFileState.Newer => "The file with your laptop's original charge settings comes from a newer version of this app, so nothing was changed. Update the app.",
+        _ => "The saved original charge settings of your laptop are missing or damaged, so nothing was changed.",
+    }) { NotAttempted = true };
 
     private static ChargeActionResult Refused(WriteRefusal refusal, string message) =>
         new(ChargeActionStatus.Refused, message, null, refusal) { NotAttempted = true };

@@ -81,6 +81,9 @@
   <data name="ChargeStatusMonitorMode" xml:space="preserve"><value>Monitor mode. This laptop does not offer a charge limit the app can use safely, so nothing is changed. Health, power flow and history still work.</value></data>
   <data name="ChargeStatusOneStepMissing" xml:space="preserve"><value>Your laptop supports a charge limit, but the maker's energy-management driver is not installed. Install it, then check again.</value></data>
   <data name="ChargeStatusStateFileUnusable" xml:space="preserve"><value>The app's saved charge settings can't be read, so it does not change anything. Reset the app state below to start clean. Your laptop's own setting is not touched.</value></data>
+  <data name="ChargeStatusOriginalsUnusable" xml:space="preserve"><value>The charge settings your laptop had before this app are missing or damaged in the app's saved file, so the app does not change anything. Turn the charge limit off in your laptop maker's app, then reset the app state on the Charging page.</value></data>
+  <data name="ChargeStatusStateFileLocked" xml:space="preserve"><value>Another program is using the app's saved charge settings, so the app does not change anything. Check again in a moment.</value></data>
+  <data name="ChargeStatusStateFileNewer" xml:space="preserve"><value>The app's saved charge settings come from a newer version of this app, so this version does not change them. Update the app to change your charge limit.</value></data>
   <data name="ChargeStatusWriting" xml:space="preserve"><value>Changing the charge limit and checking that your laptop took it.</value></data>
   <data name="ChargeStatusNeedsElevation" xml:space="preserve"><value>The last change needs administrator approval. Nothing was changed.</value></data>
   <data name="ChargeStatusCancelled" xml:space="preserve"><value>The administrator prompt was cancelled. Nothing was changed.</value></data>
@@ -114,6 +117,9 @@
   <data name="ChargeNoticeReapplyFailedText" xml:space="preserve"><value>The app tried to put your charge limit back, but your laptop did not take the change. The app does not try again by itself.</value></data>
   <data name="ChargeNoticePutBack" xml:space="preserve"><value>Put it back</value></data>
   <data name="ChargeResetText.Text" xml:space="preserve"><value>The app's saved charge-limit state cannot be read. Restore laptop defaults still works. To start clean, reset the app's state: the file is kept under a new name, nothing is deleted and your laptop's settings are not changed.</value></data>
+  <data name="ChargeResetOriginalsText.Text" xml:space="preserve"><value>Resetting works once your laptop reports that its charge limit is off. A damaged file is kept under a new name, nothing is deleted and your laptop's settings are not changed. Restore laptop defaults will then put back the setting your laptop has the next time you turn the limit on.</value></data>
+  <data name="ChargeCheckState.Content" xml:space="preserve"><value>Check again</value></data>
+  <data name="ChargeUpdateApp.Content" xml:space="preserve"><value>Update app</value></data>
   <data name="ChargeResetButton.Content" xml:space="preserve"><value>Reset app state</value></data>
   <data name="ChargeNoticeChangedTitle" xml:space="preserve"><value>The charge limit was changed outside this app</value></data>
   <data name="ChargeNoticeUseApp" xml:space="preserve"><value>Use the app's setting</value></data>
@@ -536,6 +542,10 @@
   <data name="ChargeTopUpStop.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ends the top-up and puts the limit back.</value></data>
   <data name="ChargeRestoreButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Restore laptop defaults</value></data>
   <data name="ChargeRestoreButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Puts back the original charge settings.</value></data>
+  <data name="ChargeCheckState.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Read the saved charge settings again</value></data>
+  <data name="ChargeCheckState.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Reads the app's saved charge settings again. Nothing is changed.</value></data>
+  <data name="ChargeUpdateApp.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Open updates in the Microsoft Store</value></data>
+  <data name="ChargeUpdateApp.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Opens the downloads and updates page of the Microsoft Store.</value></data>
   <data name="ChargeResetButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Reset saved app state</value></data>
   <data name="ChargeResetButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Renames the saved state file; nothing is deleted.</value></data>
   <data name="HeatLess.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Lowers the temperature limit by one step.</value></data>

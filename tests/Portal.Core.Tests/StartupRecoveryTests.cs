@@ -49,6 +49,7 @@ public class StartupRecoveryTests : IDisposable
     [InlineData(ChargeActionStatus.NeedsElevation, true)]
     [InlineData(ChargeActionStatus.Failed, true)]
     [InlineData(ChargeActionStatus.ReadBackMismatch, true)]
+    [InlineData(ChargeActionStatus.OriginalsUnavailable, true)]
     [InlineData(ChargeActionStatus.Applied, false)]
     [InlineData(ChargeActionStatus.ChangedElsewhere, false)]
     [InlineData(ChargeActionStatus.NothingToDo, false)]

@@ -7,6 +7,9 @@ public sealed class BatterySettings
     public const int MaxLimit = 100;
     public const int MaxSailingRange = 10;
 
+    /// <summary>The file format. Files from before this field count as version 1; a higher one is never written (see <see cref="BatterySettingsStore"/>).</summary>
+    public int Version { get; set; } = AtomicJsonFile.SupportedVersion;
+
     /// <summary>Charge care (hardware limit or software reminders at the limit) is on.</summary>
     public bool Enabled { get; set; }
 

@@ -20,5 +20,6 @@ public static class StartupRecovery
     /// notification that opens the Charging page; it never raises an administrator prompt by itself.
     /// </summary>
     public static bool NeedsUserNotice(ChargeActionResult result) =>
-        result.Status is ChargeActionStatus.NeedsElevation or ChargeActionStatus.Failed or ChargeActionStatus.ReadBackMismatch;
+        result.Status is ChargeActionStatus.NeedsElevation or ChargeActionStatus.Failed or ChargeActionStatus.ReadBackMismatch
+            or ChargeActionStatus.OriginalsUnavailable;
 }
