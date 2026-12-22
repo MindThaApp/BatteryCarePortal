@@ -14,6 +14,9 @@ internal sealed class WelcomeWindow : Window
     private const int HeightDip = 620;
     private readonly WelcomePanel _panel = new();
 
+    /// <summary>The panel, for the contrast check of a check run.</summary>
+    internal WelcomePanel PanelForCheck => _panel;
+
     public WelcomeWindow(Window owner)
     {
         AppIcon.Apply(this);

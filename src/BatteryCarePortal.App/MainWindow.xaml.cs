@@ -143,6 +143,12 @@ public sealed partial class MainWindow : Window
         if (decision.ShouldShowWhatsNew) DispatcherQueue.TryEnqueue(ShowWhatsNew);
     }
 
+    /// <summary>The open welcome window, for the contrast check of a check run.</summary>
+    internal WelcomeWindow? WelcomeForCheck => _welcome;
+
+    /// <summary>The page shown in the content frame, for the item count of the contrast check.</summary>
+    internal FrameworkElement? PageForCheck => ContentFrame.Content as FrameworkElement;
+
     public void ShowPage(string tag)
     {
         ShowAndActivate();

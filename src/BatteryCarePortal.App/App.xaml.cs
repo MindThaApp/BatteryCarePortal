@@ -6,6 +6,8 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.Windows.AppLifecycle;
 using Portal.Core.Battery;
+using Portal.Core.Services;
+using Portal.Core.Theming;
 
 namespace BatteryCarePortal;
 
@@ -24,6 +26,10 @@ public partial class App : Application
     public App()
     {
         Instance = this;
+        // Contrast check of a check run only: the process acts as if Windows used this theme, while the app's own theme
+        // setting stays on its root element. A normal start never sets it.
+        if (ContrastCheckMode.ImitatedWindowsTheme(AppComposition.Options) is { } windows)
+            RequestedTheme = windows == "dark" ? ApplicationTheme.Dark : ApplicationTheme.Light;
         InitializeComponent();
         UnhandledException += (_, e) => CrashReporting.CaptureCrash(e.Exception, "Application.UnhandledException", handled: false);
         AppDomain.CurrentDomain.UnhandledException += (_, e) => CrashReporting.CaptureCrash(e.ExceptionObject as Exception, "AppDomain.UnhandledException", handled: false);
@@ -62,6 +68,19 @@ public partial class App : Application
     {
         if (!AppComposition.IsCheckRun) return;
         AppComposition.Log("app launched; battery source in use: " + AppComposition.Providers.SnapshotSource.GetType().FullName);
+        if (ContrastCheckMode.Runs(AppComposition.Options) && _mainWindow is not null)
+        {
+            MainWindow window = _mainWindow;
+            AppearanceSettings start = AppServices.Settings.Load().Appearance;
+            window.DispatcherQueue.TryEnqueue(async () =>
+            {
+                await Task.Delay(3000);
+                await new ContrastCheck(window, start).RunAsync(AppDataPaths.Current.Root);
+                AppComposition.Log("contrast check finished");
+                ExitApplication();
+            });
+            return;
+        }
         if (AppComposition.Options.ExitAfterSeconds is not double seconds || _mainWindow is null) return;
         DispatcherQueueTimer timer = _mainWindow.DispatcherQueue.CreateTimer();
         timer.Interval = TimeSpan.FromSeconds(seconds);

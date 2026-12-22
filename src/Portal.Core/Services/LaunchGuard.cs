@@ -19,6 +19,12 @@ public sealed record LaunchOptions
 
     /// <summary>Every check-run switch that was found, for the check-run log.</summary>
     public IReadOnlyList<string> Switches { get; init; } = Array.Empty<string>();
+
+    /// <summary>--contrast-check: draw every page and judge the real pixels (see ContrastCheckMode).</summary>
+    public bool ContrastCheck { get; init; }
+
+    /// <summary>--windows-theme=light|dark: the Windows theme a check run acts as if Windows used; null for any other value.</summary>
+    public string? WindowsTheme { get; init; }
 }
 
 /// <summary>
@@ -36,7 +42,7 @@ public static class LaunchGuard
     public const int RealProviderExitCode = 3;
 
     /// <summary>Every switch meant for check runs. A new test switch must be added here so the guard sees it.</summary>
-    public static readonly IReadOnlyList<string> TestSwitches = ["--check-run", "--data-root", "--offscreen", "--exit-after"];
+    public static readonly IReadOnlyList<string> TestSwitches = ["--check-run", "--data-root", "--offscreen", "--exit-after", "--contrast-check", "--windows-theme"];
 
     /// <summary>True for any switch meant for check runs, with or without a value, so a mistyped value cannot slip past the guard.</summary>
     public static bool IsTestSwitch(string arg) =>
@@ -58,6 +64,8 @@ public static class LaunchGuard
         string? dataRoot = null;
         bool offScreen = false;
         double? exitAfter = null;
+        bool contrastCheck = false;
+        string? windowsTheme = null;
         var switches = new List<string>();
         string[] all = args.ToArray();
         // A link never starts a check run or sets a data root: its switches are ignored, whatever the link text holds.
@@ -67,6 +75,12 @@ public static class LaunchGuard
             switches.Add(a);
             if (a.StartsWith("--data-root=", StringComparison.OrdinalIgnoreCase)) dataRoot = a["--data-root=".Length..].Trim().Trim('"');
             else if (a.Equals("--offscreen", StringComparison.OrdinalIgnoreCase)) offScreen = true;
+            else if (a.Equals("--contrast-check", StringComparison.OrdinalIgnoreCase)) contrastCheck = true;
+            else if (a.StartsWith("--windows-theme=", StringComparison.OrdinalIgnoreCase))
+            {
+                string theme = a["--windows-theme=".Length..].Trim().ToLowerInvariant();
+                windowsTheme = theme is "light" or "dark" ? theme : null;
+            }
             else if (a.StartsWith("--exit-after=", StringComparison.OrdinalIgnoreCase) &&
                      double.TryParse(a["--exit-after=".Length..], NumberStyles.Float, CultureInfo.InvariantCulture, out double s) && s > 0)
                 exitAfter = s;
@@ -84,6 +98,8 @@ public static class LaunchGuard
             DataRoot = string.IsNullOrWhiteSpace(dataRoot) ? null : dataRoot,
             OffScreen = offScreen,
             ExitAfterSeconds = exitAfter,
+            ContrastCheck = contrastCheck,
+            WindowsTheme = windowsTheme,
             CheckRun = switches.Count > 0,
             Switches = switches,
         };

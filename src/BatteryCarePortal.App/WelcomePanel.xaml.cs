@@ -476,6 +476,13 @@ public sealed partial class WelcomePanel : UserControl
         Show();
     }
 
+    /// <summary>Contrast check of a check run only: shows one step without changing anything.</summary>
+    internal void ShowStepForCheck(int step)
+    {
+        _index = Math.Clamp(step, 0, PageCount - 1);
+        Show();
+    }
+
     private void OnBack(object sender, RoutedEventArgs e)
     {
         int next = WelcomePanelStateModel.StepBack(_index, _busy);
