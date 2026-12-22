@@ -85,12 +85,17 @@ public static class AccentPalette
         _ => null,
     };
 
-    /// <summary>The colour to use for accent fills and text: darkened in the light theme until it reads on white, as is, in the dark theme lightened until it reads on the dark window.</summary>
+    // The hardest surfaces accent text sits on: the lightest dark surface (a selected row, a little lighter than a card)
+    // and the darkest light one (the page; cards and white are lighter). Text that reads there reads on all of them.
+    private static readonly Rgb HardestDarkSurface = new(0x2D, 0x2D, 0x2D);
+    private static readonly Rgb HardestLightSurface = new(0xF3, 0xF3, 0xF3);
+
+    /// <summary>The colour to use for accent fills and text: in the light theme darkened, in the dark theme lightened, until it reads on every card and page surface of that theme.</summary>
     public static Rgb? Resolve(AccentChoice choice, bool darkTheme)
     {
         if (Base(choice) is not Rgb color) return null;
         return darkTheme
-            ? ColorMath.EnsureContrast(color, new Rgb(0x20, 0x20, 0x20), MinTextRatio)
-            : ColorMath.EnsureContrast(color, Rgb.White, MinTextRatio);
+            ? ColorMath.EnsureContrast(color, HardestDarkSurface, MinTextRatio)
+            : ColorMath.EnsureContrast(color, HardestLightSurface, MinTextRatio);
     }
 }
