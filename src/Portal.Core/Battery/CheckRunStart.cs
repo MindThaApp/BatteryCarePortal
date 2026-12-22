@@ -31,6 +31,12 @@ public sealed record CheckRunStart
     /// <summary>When the simulated laptop answers a limit write: "now" (default), "slow" (70 s), "never", "alternating", or "never-reads-hang" (never, and reads hang from the write on).</summary>
     public FakeWriteAnswer WriteAnswer { get; init; }
 
+    /// <summary>
+    /// For "never" and "never-reads-hang" only: the simulated laptop answers a hung limit write (and its reads) after this
+    /// time, so a check run can see what happens once a hang ends. Null: it never answers.
+    /// </summary>
+    public TimeSpan? HangEndsAfter { get; init; }
+
     /// <summary>The values came from a valid start file.</summary>
     public bool FromFile { get; init; }
 
@@ -74,12 +80,16 @@ public sealed record CheckRunStart
                 _ => null,
             };
             if (answer is null) return Default;
+            // A hang end only for the modes that hang, and only from 1 s to 1 h.
+            if (file.HangEndsAfterSeconds is int hang &&
+                (hang < 1 || hang > 3600 || answer is not (FakeWriteAnswer.Never or FakeWriteAnswer.NeverReadsHang))) return Default;
             return new CheckRunStart
             {
                 Limit = file.Limit,
                 LimitReadable = file.LimitReadable ?? true,
                 PowerPlanManagerManagesCharging = file.PowerPlanManagerManagesCharging ?? false,
                 WriteAnswer = answer.Value,
+                HangEndsAfter = file.HangEndsAfterSeconds is int seconds ? TimeSpan.FromSeconds(seconds) : null,
                 FromFile = true,
             };
         }
@@ -98,6 +108,7 @@ public sealed record CheckRunStart
         if (!LimitReadable) battery.LimitReadable = false;
         if (PowerPlanManagerManagesCharging) battery.Backend.SimulatedOtherOwner = new OtherOwnerClaim(PowerPlanManagerName, Confirmed: true);
         battery.Backend.SimulatedWriteAnswer = WriteAnswer;
+        battery.Backend.SimulatedHangEndsAfter = HangEndsAfter;
     }
 
     private static readonly JsonSerializerOptions Options = new()
@@ -115,5 +126,6 @@ public sealed record CheckRunStart
         public bool? LimitReadable { get; init; }
         public bool? PowerPlanManagerManagesCharging { get; init; }
         public string? WriteAnswer { get; init; }
+        public int? HangEndsAfterSeconds { get; init; }
     }
 }

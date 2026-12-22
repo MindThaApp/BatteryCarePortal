@@ -197,6 +197,9 @@ public sealed class FakeChargeLimitBackend : IChargeLimitBackend
     /// <summary>Check runs and tests only: when a limit write answers (see <see cref="FakeWriteAnswer"/>). At once by default.</summary>
     public FakeWriteAnswer SimulatedWriteAnswer { get; set; }
 
+    /// <summary>Check runs and tests only: for <see cref="FakeWriteAnswer.Never"/> and <see cref="FakeWriteAnswer.NeverReadsHang"/>, when a hung write answers; null for never.</summary>
+    public TimeSpan? SimulatedHangEndsAfter { get; set; }
+
     /// <summary>How long a slow write takes: longer than the page's 60 s wait, so its "not answered" state and the late answer both show.</summary>
     public static readonly TimeSpan SlowWrite = TimeSpan.FromSeconds(70);
 
@@ -290,7 +293,7 @@ public sealed class FakeChargeLimitBackend : IChargeLimitBackend
     private TimeSpan? WriteDelay(int number) => SimulatedWriteAnswer switch
     {
         FakeWriteAnswer.Slow => SlowWrite,
-        FakeWriteAnswer.Never or FakeWriteAnswer.NeverReadsHang => Timeout.InfiniteTimeSpan,
+        FakeWriteAnswer.Never or FakeWriteAnswer.NeverReadsHang => SimulatedHangEndsAfter ?? Timeout.InfiniteTimeSpan,
         FakeWriteAnswer.Alternating when number % 2 == 1 => SlowWrite,
         _ => null,
     };

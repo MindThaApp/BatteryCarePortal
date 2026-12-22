@@ -175,6 +175,9 @@ public sealed class ChargeChangeTrackerTests
         Assert.Null(waiting.Result);
 
         tracker.Finish(Applied);
+        // Not answered holds until a read of the laptop has come back after the write let go.
+        Assert.True(tracker.Evaluate(lockHeldFor: null).NotAnswered);
+        tracker.ReadCameBack();
         ChargeChangeView answered = tracker.Evaluate(lockHeldFor: null);
         Assert.False(answered.NotAnswered);
         Assert.Equal(ChargeChangeOutcome.Result, answered.Outcome);
@@ -191,6 +194,8 @@ public sealed class ChargeChangeTrackerTests
 
         time.Now += ChargeChangeTracker.Timeout;
         Assert.True(tracker.Evaluate(lockHeldFor: ChargeChangeTracker.Timeout).NotAnswered);
+        Assert.True(tracker.Evaluate(lockHeldFor: null).NotAnswered);
+        tracker.ReadCameBack();
         Assert.False(tracker.Evaluate(lockHeldFor: null).NotAnswered);
     }
 

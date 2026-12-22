@@ -122,7 +122,8 @@ public partial class App : Application
     {
         var menu = new MenuFlyout();
         _limitItem = new ToggleMenuFlyoutItem { Text = Strings.Get("FlyoutLimitTitle"), IsEnabled = false };
-        _limitItem.Click += (_, _) => _flyout?.ToggleLimit();
+        // Aims at the opposite of what the item showed when the user clicked it (the toggle item flips its own check first).
+        _limitItem.Click += (_, _) => _flyout?.ToggleLimit(sawOn: _limitShownOn);
         var open = new MenuFlyoutItem { Text = Strings.Get("TrayOpenApp") };
         open.Click += (_, _) => ShowMainWindow();
         var quit = new MenuFlyoutItem { Text = Strings.Get("TrayExit") };
@@ -190,30 +191,47 @@ public partial class App : Application
         _trayIcon.ToolTipText = quick;
         if (_limitItem is not null)
         {
+            // Off while a write holds the laptop (also one that has not answered) and until a read came back after it.
+            _limitItemState.Writing(AppServices.Charge?.IsBusy == true);
             _limitItem.IsEnabled = _limitItemState.Capabilities(AppServices.Charge is not null, AppServices.Support is { ChargeLimitAvailable: true });
-            _limitItem.IsChecked = limit is int active && active < 100;
+            _limitShownOn = limit is int active && active < 100;
+            _limitItem.IsChecked = _limitShownOn;
         }
-        _ = UpdateTooltipAsync(snapshot);
+        _ = UpdateTooltipAsync();
     }
+
+    // What the Charge limit item shows now; a click aims at the opposite.
+    private bool _limitShownOn;
+
+    // One status read at a time: a laptop whose reads hang ties up one thread, not one per battery change.
+    private readonly Portal.Core.Services.SingleFlight _tooltipFlight = new();
 
     /// <summary>The Charge limit item's state: enabled again as soon as every cause has gone (also after a saved-state recovery).</summary>
     private readonly Portal.Core.Tray.TrayLimitItemState _limitItemState = new();
 
-    // Level plus the status sentence; the sentence reads the firmware state, so it is built off the UI thread.
-    private async Task UpdateTooltipAsync(BatterySnapshot snapshot)
+    // Level plus the status sentence; the sentence reads the firmware state, so it is built off the UI thread, one read at
+    // a time (requests meanwhile make one more read, which takes the battery state as it is then).
+    private async Task UpdateTooltipAsync()
     {
-        if (snapshot.Percent is not int percent || !snapshot.Present || AppServices.Support is null) return;
-        try
-        {
-            bool busy = AppServices.Charge?.IsBusy == true;
-            ChargeStatusView view = await Task.Run(() => ChargeStatusView.Build(null, busy));
-            if (_exiting || _trayIcon is null) return;
-            bool enabled = _limitItemState.SavedState(view.SavedStateUsable);
-            if (_limitItem is not null) _limitItem.IsEnabled = enabled;
-            string tip = string.Format(Strings.Get("TrayTipSentence"), percent, view.Sentence);
-            _trayIcon.ToolTipText = tip.Length <= 127 ? tip : tip[..126] + "…"; // the tray tooltip holds 127 characters
-        }
+        try { await _tooltipFlight.RunAsync(ReadTooltipAsync); }
         catch (Exception) { }
+    }
+
+    private async Task ReadTooltipAsync()
+    {
+        BatterySnapshot snapshot = AppServices.Battery.Current;
+        if (snapshot.Percent is not int percent || !snapshot.Present || AppServices.Support is null) return;
+        bool busy = AppServices.Charge?.IsBusy == true;
+        ChargeStatusView view = await Task.Run(() => ChargeStatusView.Build(null, busy));
+        if (_exiting || _trayIcon is null) return;
+        bool busyNow = AppServices.Charge?.IsBusy == true;
+        // Only a read that ran while nothing wrote counts as the read after a write; the lock's release asks for one more.
+        bool enabled = busyNow ? _limitItemState.Writing(lockHeld: true)
+            : busy ? _limitItemState.SavedState(view.SavedStateUsable)
+            : _limitItemState.ReadCameBack(view.SavedStateUsable);
+        if (_limitItem is not null) _limitItem.IsEnabled = enabled;
+        string tip = string.Format(Strings.Get("TrayTipSentence"), percent, view.Sentence);
+        _trayIcon.ToolTipText = tip.Length <= 127 ? tip : tip[..126] + "…"; // the tray tooltip holds 127 characters
     }
 
     // The taskbar and tray follow SystemUsesLightTheme; the glyph ink has to contrast with it. Read only.

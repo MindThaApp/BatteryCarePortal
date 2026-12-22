@@ -121,6 +121,7 @@
   <data name="ChargeActionReadAgainTip" xml:space="preserve"><value>Reads your laptop again. Nothing is written.</value></data>
   <data name="OverviewMessages.Header" xml:space="preserve"><value>Recent messages</value></data>
   <data name="ChargeResultSuperseded" xml:space="preserve"><value>A newer change was made, so this one was not written. The page shows what your laptop reports now.</value></data>
+  <data name="ChargeResultClickExpired" xml:space="preserve"><value>Your laptop was not ready within {0} seconds of your click, so nothing was changed. Try again once it answers.</value></data>
   <data name="ChargeResultNotConfirmed" xml:space="preserve"><value>The change was made and checked with administrator rights, but the app could not read it back itself.</value></data>
   <data name="ChargeResultNeedsElevation" xml:space="preserve"><value>This change needs administrator approval. Nothing was changed.</value></data>
   <data name="ChargeResultCancelled" xml:space="preserve"><value>The administrator prompt was cancelled. Nothing was changed.</value></data>

@@ -71,6 +71,8 @@ public enum ChargeResultNotice
     NotChanged,
     /// <summary>A write was attempted and did not finish as expected; the limit may have changed.</summary>
     MayHaveChanged,
+    /// <summary>The click was dropped: its write could not start in time (<see cref="ChargeActionStatus.ClickExpired"/>).</summary>
+    ClickExpired,
 }
 
 public static class ChargeResultNotices
@@ -83,6 +85,7 @@ public static class ChargeResultNotices
             ChargeActionStatus.Busy => ChargeResultNotice.Busy,
             ChargeActionStatus.Refused => ChargeResultNotice.Refused,
             ChargeActionStatus.NothingToDo => ChargeResultNotice.Message,
+            ChargeActionStatus.ClickExpired => ChargeResultNotice.ClickExpired,
             _ => result.NotAttempted ? ChargeResultNotice.NotChanged : ChargeResultNotice.MayHaveChanged,
         };
     }

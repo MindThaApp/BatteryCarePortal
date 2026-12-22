@@ -100,6 +100,14 @@ public sealed class ChargeChangeTracker
         // late gets the write's real age, a short write by another surface right after this page's own timeout is
         // "Changing", and the next write starts from zero.
         if (lockHeldFor is TimeSpan age && age >= Timeout)
+        {
+            _awaitingRead = true;
+            return new ChargeChangeView(false, ChargeChangeOutcome.None, Change: CurrentChange) { NotAnswered = true };
+        }
+
+        // The write that did not answer let go of the lock, but nothing has been read since: the last reading is from
+        // before that write, so it must not offer the controls again. Stays until a read comes back (ReadCameBack).
+        if (_awaitingRead && !controllerBusy)
             return new ChargeChangeView(false, ChargeChangeOutcome.None, Change: CurrentChange) { NotAnswered = true };
 
         if (_phase == Phase.Changing || controllerBusy)
@@ -118,6 +126,11 @@ public sealed class ChargeChangeTracker
             _ => new ChargeChangeView(false, ChargeChangeOutcome.None, null, CurrentChange),
         };
     }
+
+    private bool _awaitingRead;
+
+    /// <summary>A read of the laptop came back and is about to be applied: "not answered" may end once the lock is free.</summary>
+    public void ReadCameBack() => _awaitingRead = false;
 
     /// <summary>Call when a refresh starts its reads; pass the ticket to <see cref="IsLatestRefresh"/> before applying them.</summary>
     public int BeginRefresh() => ++_refresh;

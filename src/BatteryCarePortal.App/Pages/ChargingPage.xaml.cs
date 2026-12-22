@@ -30,7 +30,9 @@ public sealed partial class ChargingPage : Page
 
     public ChargingPage()
     {
-        _sequence = new ChargeChangeSequence(_change, () => AppServices.Charge?.WriteLockHeldFor);
+        // Every refresh (a write started anywhere, the lock's release, the recheck timer, Check again, opening the page)
+        // shows "Changing" or "not answered" before its reads while the lock is held: the reads may hang too.
+        _sequence = new ChargeChangeSequence(_change, () => AppServices.Charge?.WriteLockHeldFor, ShowChangeBeforeReads);
         InitializeComponent();
         // An error in the result bar can be copied whole (the bar's own text cannot be selected).
         Controls.ErrorCopy.Attach(StatusInfo);
@@ -41,7 +43,6 @@ public sealed partial class ChargingPage : Page
             AppServices.SupportChanged += Refresh;
             AppServices.ChargeStateChanged += Refresh;
             AppServices.ChargeWriteChanged += Refresh;
-            ShowWriteOnOpen();
             Refresh();
         };
         Unloaded += (_, _) =>
@@ -53,15 +54,14 @@ public sealed partial class ChargingPage : Page
     }
 
     /// <summary>
-    /// A page opened while a write holds the lock shows "Changing" or "not answered" (timed from when the write took the
-    /// lock) at once, from what is known without reading the laptop: its reads may hang as well.
+    /// Called by the sequence before the reads of every refresh while a write holds the lock (or "not answered" waits for a
+    /// read): shows "Changing" or "not answered" (timed from when the write took the lock) from what is known without
+    /// reading the laptop. A page opened during the write has no reading yet; it starts from the device check.
     /// </summary>
-    private void ShowWriteOnOpen()
+    private void ShowChangeBeforeReads(ChargeChangeView now)
     {
         try
         {
-            ChargeChangeView now = _sequence.Evaluate();
-            if (!(now.Busy || now.NotAnswered)) return;
             if (!_lastInput.SupportChecked && AppServices.Support is { } support)
             {
                 _lastInput = new ChargingPageStateInput
@@ -78,12 +78,9 @@ public sealed partial class ChargingPage : Page
     }
 
     // Async void handlers on this page never let an exception out: it would end the app.
-    private void Refresh() => Refresh(presentFirst: false);
-
-    /// <param name="presentFirst">Show the change state at once, before the reads (the recheck timer): they may hang.</param>
-    private async void Refresh(bool presentFirst)
+    private async void Refresh()
     {
-        try { await RefreshAsync(presentFirst); }
+        try { await RefreshAsync(); }
         catch (Exception ex)
         {
             ShowError(ex);
@@ -102,16 +99,15 @@ public sealed partial class ChargingPage : Page
     private sealed record Reads(ChargeLimitState State, WriteGateResult Gate, ChargeIntent? Intent, IntentFileState IntentState,
         IntentFileState OriginalsState, ChargeStatusView View);
 
-    private async Task RefreshAsync(bool presentFirst)
+    private async Task RefreshAsync()
     {
-        Action<ChargeChangeView>? present = presentFirst ? ShowChange : null;
         DeviceSupport? support = AppServices.Support;
         ChargeLimitController? controller = AppServices.Charge;
         if (support is null || controller is null)
         {
             await _sequence.RefreshAsync(
                 async () => support is null ? null : (await Task.Run(() => ChargeStatusView.Build(null, false))).Sentence,
-                (sentence, change) => ApplyWithoutController(support, sentence, change), present);
+                (sentence, change) => ApplyWithoutController(support, sentence, change));
             return;
         }
 
@@ -125,7 +121,7 @@ public sealed partial class ChargingPage : Page
             (reads, change) =>
             {
                 if (ReferenceEquals(controller, AppServices.Charge)) ApplyReads(support, controller, reads, change);
-            }, present);
+            });
     }
 
     private void ApplyWithoutController(DeviceSupport? support, string? sentence, ChargeChangeView change)
@@ -250,7 +246,7 @@ public sealed partial class ChargingPage : Page
     }
 
     // The wait turns into "not answered" at once, before any read: reads of a laptop that does not answer may hang too.
-    private void OnRecheck(DispatcherQueueTimer sender, object args) => Refresh(presentFirst: true);
+    private void OnRecheck(DispatcherQueueTimer sender, object args) => Refresh();
 
     private void ShowTopUp(ChargeStatusView view)
     {
@@ -615,6 +611,9 @@ public sealed partial class ChargingPage : Page
                 break;
             case ChargeActionStatus.Superseded:
                 ShowStatus(InfoBarSeverity.Informational, Strings.Get("ChargeResultSuperseded"));
+                break;
+            case ChargeActionStatus.ClickExpired:
+                ShowStatus(InfoBarSeverity.Informational, string.Format(Strings.Get("ChargeResultClickExpired"), ChargeWriteLock.ClickValidFor.TotalSeconds));
                 break;
             case ChargeActionStatus.NothingToRestore:
                 ShowStatus(InfoBarSeverity.Informational, Strings.Get("ChargeResultNothingToRestore"));

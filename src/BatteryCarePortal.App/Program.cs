@@ -163,7 +163,7 @@ internal static class AppComposition
         _providers = BatteryProviders.Compose(IsCheckRun, BatteryEnvironment.IsFakeBatteryEnabled, AppDataPaths.Current.LocalAppData,
             IsCheckRun ? AppDataPaths.Current.Root : null);
         if (IsCheckRun) Log("start file: " + (_providers.Start.FromFile
-            ? $"limit {_providers.Start.Limit?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "default"}, readable {_providers.Start.LimitReadable}, Power Plan Manager {_providers.Start.PowerPlanManagerManagesCharging}, write answer {_providers.Start.WriteAnswer}"
+            ? $"limit {_providers.Start.Limit?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "default"}, readable {_providers.Start.LimitReadable}, Power Plan Manager {_providers.Start.PowerPlanManagerManagesCharging}, write answer {_providers.Start.WriteAnswer}, hang ends after {(_providers.Start.HangEndsAfter is TimeSpan hang ? hang.TotalSeconds.ToString(System.Globalization.CultureInfo.InvariantCulture) + " s" : "never")}"
             : "none or not used, defaults"));
         // Counted in the log so a check can see that a step wrote nothing (for example Check again while not answered).
         if (IsCheckRun) FakeBattery.Shared.Backend.LimitWriteStarted += n => Log($"simulated limit write {n} started");

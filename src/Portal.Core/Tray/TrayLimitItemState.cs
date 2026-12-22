@@ -10,14 +10,36 @@ public sealed class TrayLimitItemState
     private bool _savedStateUsable = true;
     private bool _hasController;
     private bool _limitAvailable;
+    private bool _lockHeld;
+    private bool _readSinceWrite = true;
 
-    public bool IsEnabled => _savedStateUsable && _hasController && _limitAvailable;
+    /// <summary>
+    /// Also off while a write holds the laptop and, after it let go, until a read came back: until then the item shows a
+    /// reading from before the write.
+    /// </summary>
+    public bool IsEnabled => _savedStateUsable && _hasController && _limitAvailable && !_lockHeld && _readSinceWrite;
 
     /// <summary>The device check or the controller changed.</summary>
     public bool Capabilities(bool hasController, bool limitAvailable)
     {
         _hasController = hasController;
         _limitAvailable = limitAvailable;
+        return IsEnabled;
+    }
+
+    /// <summary>A write took or let go of the laptop's write lock (also one that has not answered).</summary>
+    public bool Writing(bool lockHeld)
+    {
+        if (lockHeld) _readSinceWrite = false;
+        _lockHeld = lockHeld;
+        return IsEnabled;
+    }
+
+    /// <summary>A status read came back while nothing wrote: the item may follow the laptop again.</summary>
+    public bool ReadCameBack(bool savedStateUsable)
+    {
+        _savedStateUsable = savedStateUsable;
+        if (!_lockHeld) _readSinceWrite = true;
         return IsEnabled;
     }
 

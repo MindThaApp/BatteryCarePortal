@@ -87,12 +87,12 @@ public sealed class WriteLockAgeTests
     public void A_recheck_shows_not_answered_before_its_reads_even_when_the_reads_hang()
     {
         TimeSpan? age = ChargeChangeTracker.Timeout + TimeSpan.FromSeconds(1);
-        var sequence = new ChargeChangeSequence(new ChargeChangeTracker(_time), () => age);
         var shown = new List<ChargeChangeView>();
+        var sequence = new ChargeChangeSequence(new ChargeChangeTracker(_time), () => age, shown.Add);
         var applied = new List<ChargeChangeView>();
         var reads = new TaskCompletionSource<int>();
 
-        Task<bool> refresh = sequence.RefreshAsync(() => reads.Task, (_, view) => applied.Add(view), shown.Add);
+        Task<bool> refresh = sequence.RefreshAsync(() => reads.Task, (_, view) => applied.Add(view));
 
         Assert.False(refresh.IsCompleted);
         Assert.True(Assert.Single(shown).NotAnswered);
@@ -106,6 +106,30 @@ public sealed class WriteLockAgeTests
 
         Assert.True(start.FromFile);
         Assert.Equal(FakeWriteAnswer.NeverReadsHang, start.WriteAnswer);
+    }
+
+    [Fact]
+    public void The_check_run_start_file_can_end_the_hang_after_a_set_time()
+    {
+        CheckRunStart start = CheckRunStart.Parse("""{"Version":1,"WriteAnswer":"never-reads-hang","HangEndsAfterSeconds":75}""");
+
+        Assert.True(start.FromFile);
+        Assert.Equal(TimeSpan.FromSeconds(75), start.HangEndsAfter);
+        Assert.False(CheckRunStart.Parse("""{"Version":1,"WriteAnswer":"never-reads-hang","HangEndsAfterSeconds":0}""").FromFile);
+        Assert.False(CheckRunStart.Parse("""{"Version":1,"WriteAnswer":"now","HangEndsAfterSeconds":75}""").FromFile);
+    }
+
+    [Fact]
+    public async Task A_hang_with_an_end_answers_the_write_and_the_reads_after_that_time()
+    {
+        var battery = new FakeBattery();
+        battery.Backend.SimulatedWriteAnswer = FakeWriteAnswer.NeverReadsHang;
+        battery.Backend.SimulatedHangEndsAfter = TimeSpan.FromMilliseconds(300);
+
+        BackendWriteResult result = await battery.Backend.SetLimitAsync(80).WaitAsync(TimeSpan.FromSeconds(5));
+
+        Assert.True(result.Success);
+        Assert.Equal(80, battery.Backend.GetState().Limit);
     }
 
     [Fact]

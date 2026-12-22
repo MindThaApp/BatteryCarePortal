@@ -120,6 +120,8 @@ public sealed partial class TrayFlyoutPanel : UserControl
         AppServices.ChargeStateChanged += RefreshIfShown;
         AppServices.ChargeWriteChanged += () =>
         {
+            _writeEpoch++;
+            if (AppServices.Charge is { IsBusy: true }) _readSinceWrite = false;
             UpdateEnabled();
             RefreshIfShown();
         };
@@ -339,6 +341,7 @@ public sealed partial class TrayFlyoutPanel : UserControl
             DeviceSupport? support = AppServices.Support;
             ChargeLimitController? controller = AppServices.Charge;
             bool busy = _runner.IsBusy || controller?.IsBusy == true;
+            int writeEpoch = _writeEpoch;
 
             ChargeStatusView? view = null;
             ChargeLimitState? state = null;
@@ -362,7 +365,11 @@ public sealed partial class TrayFlyoutPanel : UserControl
             }
             // Refreshes run one at a time and one asked for meanwhile runs afterwards, so the last one applied started
             // after the change ended. A busy state that changed during the reads also asks for that next refresh.
-            if (busy != (_runner.IsBusy || controller?.IsBusy == true)) _again = true;
+            bool busyNow = _runner.IsBusy || controller?.IsBusy == true;
+            if (busy != busyNow) _again = true;
+            // These reads started after the last write let go and no write started or ended meanwhile: the charge
+            // controls may follow them again.
+            if (!busyNow && writeEpoch == _writeEpoch) _readSinceWrite = true;
 
             DeviceText.Text = support is null ? string.Empty : DeviceNameText.Join(support.Device.Manufacturer,
                 support.Device.Family.Length > 0 ? support.Device.Family : support.Device.Model);
@@ -429,7 +436,8 @@ public sealed partial class TrayFlyoutPanel : UserControl
                     s.CycleCount is int cycles ? string.Format(Strings.Get("TrayHealthCycles"), cycles) : string.Empty, false);
 
             ApplyStateModel(model);
-            string key = string.Concat(_tiles.Values.Select(t => t.Available ? '1' : '0'));
+            if (!_readSinceWrite) UpdateEnabled();
+            string key =string.Concat(_tiles.Values.Select(t => t.Available ? '1' : '0'));
             if (key != _availKey)
             {
                 _availKey = key;
@@ -512,20 +520,36 @@ public sealed partial class TrayFlyoutPanel : UserControl
         ToolTipService.SetToolTip(control, reasonKey is null ? null : Strings.Get(reasonKey));
     }
 
+    /// <summary>
+    /// False from the moment a write holds the laptop until a read that started after it let go has come back: until then
+    /// the tiles show a reading from before the write (also when that write never answered and the reads still hang).
+    /// </summary>
+    private bool _readSinceWrite = true;
+
+    // Counts the write lock's takes and releases (on the UI thread), so a refresh knows whether a write came during its reads.
+    private int _writeEpoch;
+
     // Stop top-up does not need the gate: the controller answers, and a refusal is shown.
     private void UpdateEnabled()
     {
         bool idle = !_runner.IsBusy && AppServices.Charge is { IsBusy: false };
-        if (_stateModel is { } model && !idle)
+        if (AppServices.Charge is { IsBusy: true }) _readSinceWrite = false;
+        if (!idle || !_readSinceWrite)
         {
+            // While a write holds the laptop, has not answered, or nothing was read since it let go: no charge control.
             _limitSwitch.IsEnabled = false;
             _topUpButton.IsEnabled = false;
             _stopTopUpButton.IsEnabled = false;
-            EditButton.IsEnabled = false;
+            if (_stateModel is not null && !idle) EditButton.IsEnabled = false;
             return;
         }
-        _limitSwitch.IsEnabled = _topUpButton.IsEnabled = idle && _gateAllowed;
-        _stopTopUpButton.IsEnabled = idle;
+        if (_stateModel is { } model)
+        {
+            ApplyStateModel(model);
+            return;
+        }
+        _limitSwitch.IsEnabled = _topUpButton.IsEnabled = _gateAllowed;
+        _stopTopUpButton.IsEnabled = true;
     }
 
     // ---- charge actions (unchanged calls) ----
@@ -534,12 +558,9 @@ public sealed partial class TrayFlyoutPanel : UserControl
     {
         if (_updating || _runner.IsBusy) return;
         bool on = _limitSwitch.IsOn;
+        // The value is read by the controller under the write lock, never here before it.
         Run(
-            async (controller, number) =>
-            {
-                int? value = ChargeLimitChoice.PreferredValue(controller.Capabilities, controller.ReadState(), controller.LoadIntent());
-                return await controller.SetLimitAsync(on, value, change: number);
-            },
+            (controller, number) => ChargeClicks.TraySwitch(controller, number, on),
             rollback: () =>
             {
                 _updating = true;
@@ -548,17 +569,11 @@ public sealed partial class TrayFlyoutPanel : UserControl
             });
     }
 
-    /// <summary>The tray icon menu's Charge limit item: flips the limit with the same controller call as the switch.</summary>
-    public void ToggleLimitFromMenu()
-    {
-        Run(async (controller, number) =>
-        {
-            ChargeLimitState current = controller.ReadState();
-            bool on = !(current.Limit is int l && l < 100);
-            int? value = ChargeLimitChoice.PreferredValue(controller.Capabilities, current, controller.LoadIntent());
-            return await controller.SetLimitAsync(on, value, change: number);
-        });
-    }
+    /// <summary>
+    /// The tray icon menu's Charge limit item: aims at the opposite of what the item showed when the user clicked it
+    /// (<paramref name="sawOn"/>), never at the opposite of a reading taken later.
+    /// </summary>
+    public void ToggleLimitFromMenu(bool sawOn) => Run((controller, number) => ChargeClicks.TrayMenu(controller, number, sawOn));
 
     private void OnTopUp(object sender, RoutedEventArgs e) => Run((c, n) => c.StartTopUpAsync(TopUpPolicy.MaxDuration, change: n));
 
@@ -601,6 +616,7 @@ public sealed partial class TrayFlyoutPanel : UserControl
                     ChargeResultNotice.Refused => ChargeStatusView.RefusalText(result.Refusal, result.Message),
                     ChargeResultNotice.Message => result.Message,
                     ChargeResultNotice.NotChanged => Strings.Get("FlyoutLimitFailed"),
+                    ChargeResultNotice.ClickExpired => string.Format(Strings.Get("ChargeResultClickExpired"), ChargeWriteLock.ClickValidFor.TotalSeconds),
                     _ => Strings.Get("FlyoutMayHaveChanged"),
                 });
             }

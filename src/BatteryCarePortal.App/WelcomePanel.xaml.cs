@@ -448,12 +448,9 @@ public sealed partial class WelcomePanel : UserControl
         try
         {
             // Numbered on the click: the controller never writes it after a newer change from any surface.
+            // The value is read by the controller under the write lock, never here before it.
             long number = controller.IssueChange();
-            ChargeActionResult result = await Task.Run(() =>
-            {
-                int? value = ChargeLimitChoice.PreferredValue(controller.Capabilities, controller.ReadState(), controller.LoadIntent());
-                return controller.SetLimitAsync(true, value, change: number);
-            });
+            ChargeActionResult result = await Task.Run(() => ChargeClicks.WelcomeTurnOn(controller, number));
             if (result.Succeeded)
             {
                 _limitDone = true;
@@ -463,7 +460,12 @@ public sealed partial class WelcomePanel : UserControl
             }
             else
             {
-                string reason = result.Status == ChargeActionStatus.Refused ? ChargeStatusView.RefusalText(result.Refusal, result.Message) : result.Message ?? string.Empty;
+                string reason = result.Status switch
+                {
+                    ChargeActionStatus.Refused => ChargeStatusView.RefusalText(result.Refusal, result.Message),
+                    ChargeActionStatus.ClickExpired => string.Format(Strings.Get("ChargeResultClickExpired"), ChargeWriteLock.ClickValidFor.TotalSeconds),
+                    _ => result.Message ?? string.Empty,
+                };
                 ShowResult(InfoBarSeverity.Warning, reason.Length > 0
                     ? string.Format(Strings.Get("FirstRunLimitNotDone"), reason)
                     : Strings.Get("FirstRunLimitNotDoneNoReason"));

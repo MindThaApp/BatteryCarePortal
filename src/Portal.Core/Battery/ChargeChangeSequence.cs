@@ -15,18 +15,22 @@ public interface IChargeChangeHost
 
 /// <summary>
 /// The order of the Charging page's change and refresh steps, without UI, so each step's place is tested:
-/// a refresh applies only when it is the newest one and reads the busy state when it applies; a change is finished before
+/// a refresh shows the change state before its reads while the lock is held, runs one read at a time, applies only the
+/// newest reads and reads the busy state when it applies; a change is finished before
 /// anything is asked to read the laptop again; only the newest change touches the page's own state.
 /// </summary>
 public sealed class ChargeChangeSequence
 {
     private readonly Func<TimeSpan?> _lockHeldFor;
+    private readonly Action<ChargeChangeView>? _present;
 
     /// <param name="lockHeldFor">How long the laptop's write lock has been held, or null when free (<see cref="ChargeWriteLock.HeldFor"/>).</param>
-    public ChargeChangeSequence(ChargeChangeTracker tracker, Func<TimeSpan?> lockHeldFor)
+    /// <param name="present">Shows the change state without reading the laptop.</param>
+    public ChargeChangeSequence(ChargeChangeTracker tracker, Func<TimeSpan?> lockHeldFor, Action<ChargeChangeView>? present = null)
     {
         Tracker = tracker;
         _lockHeldFor = lockHeldFor;
+        _present = present;
     }
 
     public ChargeChangeTracker Tracker { get; }
@@ -34,20 +38,64 @@ public sealed class ChargeChangeSequence
     /// <summary>The state to show now, with the write lock read at this moment.</summary>
     public ChargeChangeView Evaluate() => Tracker.Evaluate(_lockHeldFor());
 
+    private bool _reading;
+    private Func<Task<Action>>? _next;
+
     /// <summary>
-    /// Reads the laptop with <paramref name="read"/> (off the page's thread) and applies the reads with the change state
-    /// read after them. Returns false when a newer refresh started meanwhile; then nothing is applied.
-    /// <paramref name="presentFirst"/> (the recheck timer, Check again) gets the change state at once, before any read: the
-    /// reads of a laptop that does not answer may hang too, and "not answered" must not wait for them.
+    /// Every refresh, whoever asked for it: while the write lock is held (or "not answered" waits for a read), the change
+    /// state is shown at once, before any read, because the reads of a laptop that does not answer may hang too. Then it
+    /// reads the laptop with <paramref name="read"/> (off the page's thread) and applies the reads with the change state
+    /// read after them. One read runs at a time: a refresh asked for meanwhile is not started but makes the running one read
+    /// once more when it comes back (the reads that came back are older, so they are not applied), so a hanging laptop ties
+    /// up one thread, not one per request. Returns false for a refresh folded into the running one.
     /// </summary>
-    public async Task<bool> RefreshAsync<T>(Func<Task<T>> read, Action<T, ChargeChangeView> apply, Action<ChargeChangeView>? presentFirst = null)
+    public async Task<bool> RefreshAsync<T>(Func<Task<T>> read, Action<T, ChargeChangeView> apply)
     {
-        int ticket = Tracker.BeginRefresh();
-        presentFirst?.Invoke(Evaluate());
-        T reads = await read();
-        if (!Tracker.IsLatestRefresh(ticket)) return false;
-        apply(reads, Evaluate());
-        return true;
+        ChargeChangeView now = Evaluate();
+        if (now.Busy || now.NotAnswered) _present?.Invoke(now);
+
+        Func<Task<Action>> step = async () =>
+        {
+            T reads = await read();
+            return () => apply(reads, Evaluate());
+        };
+        if (_reading)
+        {
+            _next = step;
+            return false;
+        }
+
+        _reading = true;
+        try
+        {
+            while (true)
+            {
+                Action applyReads;
+                try { applyReads = await step(); }
+                catch (Exception) when (_next is not null)
+                {
+                    // A newer request came meanwhile: its read decides what shows.
+                    step = TakeNext();
+                    continue;
+                }
+                if (_next is not null)
+                {
+                    step = TakeNext();
+                    continue;
+                }
+                Tracker.ReadCameBack();
+                applyReads();
+                return true;
+            }
+        }
+        finally { _reading = false; }
+    }
+
+    private Func<Task<Action>> TakeNext()
+    {
+        Func<Task<Action>> next = _next!;
+        _next = null;
+        return next;
     }
 
     /// <summary>
