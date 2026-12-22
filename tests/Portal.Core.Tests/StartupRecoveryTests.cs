@@ -56,6 +56,33 @@ public class StartupRecoveryTests : IDisposable
     public void User_is_told_when_an_unattended_reapply_left_the_limit_off(ChargeActionStatus status, bool expected) =>
         Assert.Equal(expected, StartupRecovery.NeedsUserNotice(new ChargeActionResult(status, string.Empty)));
 
+    private static ChargeActionResult Untrusted(IntentFileState state) => new(ChargeActionStatus.OriginalsUnavailable, "") { SavedState = state };
+
+    [Fact]
+    public void A_notice_names_its_cause_and_never_repeats_at_every_wake()
+    {
+        var gate = new ReapplyNoticeGate();
+        Assert.Equal(ReapplyNotice.OriginalsUnusable, gate.Next(Untrusted(IntentFileState.Unusable)));
+        Assert.Equal(ReapplyNotice.None, gate.Next(Untrusted(IntentFileState.Unusable)));
+        Assert.Equal(ReapplyNotice.StateFileNewer, gate.Next(Untrusted(IntentFileState.Newer)));
+        Assert.Equal(ReapplyNotice.StateFileLocked, gate.Next(Untrusted(IntentFileState.Locked)));
+        Assert.Equal(ReapplyNotice.LimitOff, gate.Next(new(ChargeActionStatus.NeedsElevation, "")));
+        Assert.Equal(ReapplyNotice.None, gate.Next(new(ChargeActionStatus.NeedsElevation, "")));
+
+        // Solved, then broken again: that is news.
+        Assert.Equal(ReapplyNotice.None, gate.Next(new(ChargeActionStatus.AlreadySet, "")));
+        Assert.Equal(ReapplyNotice.LimitOff, gate.Next(new(ChargeActionStatus.Failed, "")));
+    }
+
+    [Fact]
+    public void A_top_up_that_could_not_end_is_told_once_and_a_retry_not_at_all()
+    {
+        var gate = new ReapplyNoticeGate();
+        Assert.Equal(ReapplyNotice.None, gate.Next(Untrusted(IntentFileState.Locked) with { WillRetry = true }));
+        Assert.Equal(ReapplyNotice.OriginalsUnusable, gate.TopUpNotEnded(Untrusted(IntentFileState.Unusable)));
+        Assert.Equal(ReapplyNotice.None, gate.Next(Untrusted(IntentFileState.Unusable)));
+    }
+
     [Fact]
     public async Task Dell_style_reapply_needs_the_user_and_never_prompts()
     {
