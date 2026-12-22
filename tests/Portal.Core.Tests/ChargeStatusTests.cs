@@ -28,9 +28,9 @@ public class ChargeStatusTests
     [Fact] public void StateFileUnusable() => Assert.Equal(ChargeStatusKind.StateFileUnusable, ChargeStatusSentence.Resolve(Ready() with { IntentState = IntentFileState.Unusable }));
 
     [Theory]
-    [InlineData(IntentFileState.Ok, IntentFileState.Unusable, ChargeStatusKind.OriginalsUnusable, ChargingPrimaryAction.ResetAppState)]
+    [InlineData(IntentFileState.Ok, IntentFileState.Unusable, ChargeStatusKind.OriginalsUnusable, ChargingPrimaryAction.TurnOffLimit)]
     [InlineData(IntentFileState.Unusable, IntentFileState.Ok, ChargeStatusKind.StateFileUnusable, ChargingPrimaryAction.ResetAppState)]
-    [InlineData(IntentFileState.Unusable, IntentFileState.Unusable, ChargeStatusKind.OriginalsUnusable, ChargingPrimaryAction.ResetAppState)]
+    [InlineData(IntentFileState.Unusable, IntentFileState.Unusable, ChargeStatusKind.OriginalsUnusable, ChargingPrimaryAction.TurnOffLimit)]
     [InlineData(IntentFileState.Ok, IntentFileState.Locked, ChargeStatusKind.StateFileLocked, ChargingPrimaryAction.ReadSavedStateAgain)]
     [InlineData(IntentFileState.Locked, IntentFileState.Unusable, ChargeStatusKind.StateFileLocked, ChargingPrimaryAction.ReadSavedStateAgain)]
     [InlineData(IntentFileState.Ok, IntentFileState.Newer, ChargeStatusKind.StateFileNewer, ChargingPrimaryAction.UpdateApp)]

@@ -12,6 +12,7 @@ public sealed partial class ChargingPage : Page
 
     private readonly VisualFirstRunner _runner = new();
     private readonly ChargeValueEditModel _valueEdit = new();
+    private readonly ChargingNoticeModel _notices = new();
     private bool _updating;
     private Notice _notice;
     private ChargeActionStatus? _lastAction;
@@ -69,6 +70,7 @@ public sealed partial class ChargingPage : Page
             ApplyStateView(ChargingPageStateModel.Resolve(input), sentence);
             ShowValueEdit(_valueEdit.Refresh(null, null, null, null));
             _notice = Notice.None;
+            _notices.Update(ChargingNoticeKind.None);
             NoticeInfo.IsOpen = false;
             return;
         }
@@ -120,7 +122,8 @@ public sealed partial class ChargingPage : Page
     private void ApplyStateView(ChargingPageStateView sv, string? sentenceOverride = null)
     {
         _stateView = sv;
-        UnavailableText.Text = sentenceOverride ?? Strings.Get(sv.StatusKey);
+        // In a saved-state guard the model's key names the exact cause and the one action shown (Turn off or reset).
+        UnavailableText.Text = sv.SavedStateBlocked ? Strings.Get(sv.StatusKey) : sentenceOverride ?? Strings.Get(sv.StatusKey);
         UnavailableText.Visibility = Visibility.Visible;
 
         if (sv.PrimaryAction != ChargingPrimaryAction.None && sv.PrimaryActionLabelKey is { } labelKey)
@@ -233,11 +236,18 @@ public sealed partial class ChargingPage : Page
         };
     }
 
+    // A notice shows once per cause: after the user closes it, a refresh or a wake does not bring it back until the
+    // cause changes (another failed re-apply, or another change made outside the app).
     private void ShowNotice(ChargeIntent? intent)
     {
-        _notice = intent is { Managed: true, LimitOn: true } && (intent.NeedsReapply || intent.ReapplyFailed) ? Notice.NeedsReapply
-            : AppServices.LastReapply?.Status == ChargeActionStatus.ChangedElsewhere && intent is { Managed: true } ? Notice.ChangedElsewhere
-            : Notice.None;
+        bool needsReapply = intent is { Managed: true, LimitOn: true } && (intent.NeedsReapply || intent.ReapplyFailed);
+        bool changedElsewhere = !needsReapply && AppServices.LastReapply?.Status == ChargeActionStatus.ChangedElsewhere && intent is { Managed: true };
+        ChargingNoticeView noticeView = needsReapply
+            ? _notices.Update(intent!.ReapplyFailed ? ChargingNoticeKind.ReapplyFailed : ChargingNoticeKind.NeedsReapply, $"{intent.UpdatedUtc:O}")
+            : changedElsewhere
+                ? _notices.Update(ChargingNoticeKind.ChangedElsewhere, AppServices.LastReapply?.Message)
+                : _notices.Update(ChargingNoticeKind.None);
+        _notice = !noticeView.IsOpen ? Notice.None : needsReapply ? Notice.NeedsReapply : Notice.ChangedElsewhere;
         switch (_notice)
         {
             case Notice.NeedsReapply:
@@ -255,6 +265,11 @@ public sealed partial class ChargingPage : Page
                 break;
         }
         NoticeInfo.IsOpen = _notice != Notice.None;
+    }
+
+    private void OnNoticeClosed(InfoBar sender, InfoBarClosedEventArgs args)
+    {
+        if (args.Reason == InfoBarCloseReason.CloseButton) _notices.Dismissed();
     }
 
     private int? CurrentValue() => AppServices.Charge?.Capabilities.Kind switch
@@ -335,6 +350,10 @@ public sealed partial class ChargingPage : Page
                 break;
             case ChargingPrimaryAction.ResetAppState:
                 await RunAsync(c => Task.FromResult(c.ResetAppState()));
+                break;
+            case ChargingPrimaryAction.TurnOffLimit:
+                // Only on this click: sets 100 %, never captures new originals and never writes a locked or newer file.
+                await RunAsync(c => c.TurnOffWithoutOriginalsAsync());
                 break;
             case ChargingPrimaryAction.ReadSavedStateAgain:
                 // Every page, the flyout and the tray read the files again. Nothing is written.

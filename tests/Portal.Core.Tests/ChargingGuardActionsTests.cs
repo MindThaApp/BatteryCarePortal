@@ -228,7 +228,7 @@ public sealed class ChargingGuardActionsTests : IDisposable
         string status = Resw("ChargeStatusOriginalsUnusableLimitOn");
         string tip = Resw("ChargeActionTurnOffTip");
         Assert.Contains("100", tip);
-        Assert.Contains("exactly", status + " " + tip, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("exact factory setting", status + " " + tip, StringComparison.OrdinalIgnoreCase);
         Assert.Equal("Turn off", Resw("ChargeActionTurnOff"));
     }
 

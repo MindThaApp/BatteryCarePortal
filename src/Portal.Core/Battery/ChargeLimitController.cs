@@ -154,8 +154,39 @@ public sealed class ChargeLimitController
         finally { _writeLock.Exit(); }
     }
 
-    /// <summary>User action while the saved originals are lost: sets the limit to 100 %.</summary>
-    public Task<ChargeActionResult> TurnOffWithoutOriginalsAsync(CancellationToken cancellationToken = default) => throw new NotImplementedException();
+    /// <summary>
+    /// User action only, never automatic: while the saved original firmware values are missing or damaged, sets the limit
+    /// to 100 % so the battery charges fully again. Without the originals the exact factory setting cannot be restored, and
+    /// no new originals are captured. Never writes while a state file is locked or from a newer version. A usable intent
+    /// file is saved as "not managed" first (and put back if the write did not happen); a damaged one is left as it is.
+    /// </summary>
+    public async Task<ChargeActionResult> TurnOffWithoutOriginalsAsync(CancellationToken cancellationToken = default)
+    {
+        if (!Capabilities.SupportsLimit)
+            return new(ChargeActionStatus.Failed, "This laptop does not support a charge limit.") { NotAttempted = true };
+        if (!_writeLock.TryEnter()) return Busy();
+        try
+        {
+            IntentFileState intentState = LoadChecked(out ChargeIntent? previous);
+            if (intentState is IntentFileState.Locked or IntentFileState.Newer) return StateFileUnavailable();
+            IntentFileState originalsState = LoadOriginals(out _);
+            if (originalsState is IntentFileState.Locked or IntentFileState.Newer) return OriginalsUntrusted(originalsState);
+            if (originalsState != IntentFileState.Unusable)
+                return new(ChargeActionStatus.NothingToDo, "The laptop's original charge settings are saved, so nothing was changed.") { NotAttempted = true };
+
+            WriteGateResult gate = EvaluateGate();
+            if (!gate.Allowed) return Refused(gate.Refusal, gate.Message);
+
+            bool intentUsable = intentState == IntentFileState.Ok;
+            if (intentUsable && !_intents.TrySave(new ChargeIntent { BackendId = Backend.Id, Managed = false, UpdatedUtc = _time.GetUtcNow() }))
+                return StateFileUnavailable();
+
+            ChargeActionResult result = await WriteLimitAsync(100, allowPrompt: true, cancellationToken).ConfigureAwait(false);
+            if (intentUsable && !WriteMayHaveHappened(result)) RevertIntent(previous);
+            return result;
+        }
+        finally { _writeLock.Exit(); }
+    }
 
     /// <summary>
     /// True when the backend writes in-process without the administrator helper, so the running app can end a top-up by

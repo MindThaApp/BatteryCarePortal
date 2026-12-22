@@ -148,16 +148,21 @@ public static class ChargingPageStateModel
         if (input.OriginalsState == IntentFileState.Unusable)
         {
             // The reset sets damaged originals aside only while the laptop reports no limit: a limit that is still on may
-            // be the app's own, and the next capture would save it as the original.
-            string? reason = input.Busy ? "ChargeDisabledBusy" : !input.LimitReportedOff ? "ChargeDisabledLimitStillOn" : null;
-            return Blocked(ChargingPageState.OriginalsUnusable, ChargeStatusSentence.ResourceKey(ChargeStatusKind.OriginalsUnusable),
-                ChargingPrimaryAction.ResetAppState, "ChargeActionResetState", "ChargeActionResetOriginalsTip") with
+            // be the app's own, and the next capture would save it as the original. Until then the one action is the
+            // user's own Turn off (limit 100 %); it is never done automatically. Limit setting and top-up stay hidden.
+            string? busyReason = input.Busy ? "ChargeDisabledBusy" : null;
+            string sentenceKey = ChargeStatusSentence.ResourceKey(ChargeStatusKind.OriginalsUnusable);
+            ChargingPageStateView view = input.LimitReportedOff
+                ? Blocked(ChargingPageState.OriginalsUnusable, sentenceKey + "LimitOff",
+                    ChargingPrimaryAction.ResetAppState, "ChargeActionResetState", "ChargeActionResetOriginalsTip") with { CanResetState = !input.Busy }
+                : Blocked(ChargingPageState.OriginalsUnusable, sentenceKey + "LimitOn",
+                    ChargingPrimaryAction.TurnOffLimit, "ChargeActionTurnOff", "ChargeActionTurnOffTip");
+            return view with
             {
                 SavedStateBlocked = true,
-                CanResetState = reason is null,
-                CanPrimaryAction = reason is null,
-                PrimaryActionDisabledReasonKey = reason,
-                ControlsDisabledReasonKey = reason,
+                CanPrimaryAction = !input.Busy,
+                PrimaryActionDisabledReasonKey = busyReason,
+                ControlsDisabledReasonKey = busyReason,
             };
         }
 
@@ -233,7 +238,8 @@ public static class ChargingPageStateModel
             CanRestore = true,
             CanStartTopUp = input.CanStartTopUp,
             CanStopTopUp = input.CanStopTopUp,
-            CanResetState = true,
+            // Usable files: the controller's reset would only answer "nothing to do", so it is not offered.
+            CanResetState = false,
             CanNoticePrimary = true,
             CanNoticeSecondary = true,
             ControlsDisabledReasonKey = null,
@@ -284,9 +290,30 @@ public readonly record struct ChargingNoticeView(ChargingNoticeKind Kind, bool I
 /// <summary>Shows a notice once per cause: it stays closed after the user closes it until the cause changes.</summary>
 public sealed class ChargingNoticeModel
 {
-    public ChargingNoticeView Update(ChargingNoticeKind kind, string? cause = null) => throw new NotImplementedException();
+    private ChargingNoticeKind _kind;
+    private string? _cause;
+    private bool _dismissed;
 
-    public void Dismissed() => throw new NotImplementedException();
+    /// <param name="cause">What identifies this occurrence (for example the time of the failed re-apply or the message): the same cause is shown once.</param>
+    public ChargingNoticeView Update(ChargingNoticeKind kind, string? cause = null)
+    {
+        bool isNew = kind != _kind || !string.Equals(cause, _cause, StringComparison.Ordinal);
+        if (isNew)
+        {
+            _kind = kind;
+            _cause = cause;
+            _dismissed = false;
+        }
+
+        bool open = kind != ChargingNoticeKind.None && !_dismissed;
+        return new ChargingNoticeView(kind, open, open && isNew);
+    }
+
+    /// <summary>The user closed the notice: it stays closed until the cause changes.</summary>
+    public void Dismissed()
+    {
+        if (_kind != ChargingNoticeKind.None) _dismissed = true;
+    }
 }
 
 /// <summary>Why an unapplied value choice was dropped.</summary>
