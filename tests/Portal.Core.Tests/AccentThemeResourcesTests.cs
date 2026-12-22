@@ -185,13 +185,13 @@ public sealed class AccentThemeResourcesTests
         Assert.DoesNotContain("ItemContainerStyle", main, StringComparison.Ordinal);
     }
 
-    // ---- title bar caption buttons follow the app theme ----------------------------------------------------------------
+    // ---- title bar caption buttons follow the bar (Windows theme) -------------------------------------------------------------
 
     [Fact]
-    public void Title_bar_buttons_follow_the_app_theme_and_stay_readable()
+    public void Title_bar_buttons_follow_the_bar_and_stay_readable()
     {
-        TitleBarButtonColors dark = TitleBarTheme.Colors(appIsDark: true, highContrast: false)!;
-        TitleBarButtonColors light = TitleBarTheme.Colors(appIsDark: false, highContrast: false)!;
+        TitleBarButtonColors dark = TitleBarTheme.Colors(barIsDark: true, highContrast: false)!;
+        TitleBarButtonColors light = TitleBarTheme.Colors(barIsDark: false, highContrast: false)!;
 
         Assert.True(Luminance(dark.Foreground) > 0.8);
         Assert.True(Luminance(light.Foreground) < 0.2);
@@ -209,15 +209,15 @@ public sealed class AccentThemeResourcesTests
     [Fact]
     public void High_contrast_leaves_the_title_bar_to_the_system()
     {
-        Assert.Null(TitleBarTheme.Colors(appIsDark: true, highContrast: true));
-        Assert.Null(TitleBarTheme.Colors(appIsDark: false, highContrast: true));
+        Assert.Null(TitleBarTheme.Colors(barIsDark: true, highContrast: true));
+        Assert.Null(TitleBarTheme.Colors(barIsDark: false, highContrast: true));
     }
 
     [Fact]
-    public void Every_window_with_a_title_bar_gets_the_app_theme_colours()
+    public void Every_window_with_a_title_bar_gets_the_bar_colours()
     {
         string source = File.ReadAllText(Path.Combine(Root, "src", "BatteryCarePortal.App", "AppAppearance.cs"));
-        Assert.Contains("TitleBarTheme.Colors(", source, StringComparison.Ordinal);
+        Assert.Contains("TitleBarTheme.ForBar(", source, StringComparison.Ordinal);
         Assert.Contains("ApplyTitleBar(_window", Method(source, "private static void Apply(AppearanceSettings settings, bool refresh)"), StringComparison.Ordinal);
         Assert.Contains("ApplyTitleBar(window", Method(source, "private static void ApplyExtra("), StringComparison.Ordinal);
     }

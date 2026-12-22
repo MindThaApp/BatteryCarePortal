@@ -178,9 +178,11 @@ internal sealed class ContrastCheck
             _failures.Add($"FAIL {_stage} window buttons: no colour set");
             return;
         }
-        double ratio = PixelContrast.Ratio((uint)(ink.R << 16 | ink.G << 8 | ink.B), Base);
+        // The glyphs sit on the system title bar, which follows the Windows theme, not on the app's page colour.
+        uint bar = TitleBarTheme.BarBackground(AppAppearance.WindowsIsDark);
+        double ratio = PixelContrast.Ratio((uint)(ink.R << 16 | ink.G << 8 | ink.B), bar);
         if (ratio < PixelContrast.TextMinimum)
-            _failures.Add(string.Create(CultureInfo.InvariantCulture, $"FAIL {_stage} window buttons #{ink.R:X2}{ink.G:X2}{ink.B:X2} on {PixelReading.Hex(Base)} {ratio:F2}"));
+            _failures.Add(string.Create(CultureInfo.InvariantCulture, $"FAIL {_stage} window buttons #{ink.R:X2}{ink.G:X2}{ink.B:X2} on bar {PixelReading.Hex(bar)} {ratio:F2}"));
     }
 
     private async Task CheckPageAsync(string page, FrameworkElement top)

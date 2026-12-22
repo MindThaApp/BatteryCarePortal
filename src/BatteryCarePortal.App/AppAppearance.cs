@@ -4,6 +4,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using System.Runtime.CompilerServices;
+using Portal.Core.Services;
 using Portal.Core.Theming;
 using Portal.Core.UI;
 using Windows.UI;
@@ -212,15 +213,17 @@ internal static class AppAppearance
         catch (Exception) { }
     }
 
-    // Caption buttons follow the app's theme, not the Windows theme, so they stay visible when the two differ.
+    // The window keeps the system title bar, which Windows draws in the Windows app theme; the caption glyphs sit on it, so
+    // they follow the Windows theme, not the app's own theme. A Windows theme change while the app runs re-applies them.
     private static void ApplyTitleBar(Window? window, bool appIsDark, bool highContrast)
     {
         if (window is null) return;
+        HookWindowsTheme();
         try
         {
             if (!Microsoft.UI.Windowing.AppWindowTitleBar.IsCustomizationSupported()) return;
             Microsoft.UI.Windowing.AppWindowTitleBar bar = window.AppWindow.TitleBar;
-            TitleBarButtonColors? colors = TitleBarTheme.Colors(appIsDark, highContrast);
+            TitleBarButtonColors? colors = TitleBarTheme.ForBar(WindowsIsDark, appIsDark, highContrast);
             static Color? C(Argb? c) => c is { } v ? Color.FromArgb(v.A, v.R, v.G, v.B) : null;
             bar.ButtonForegroundColor = C(colors?.Foreground);
             bar.ButtonHoverForegroundColor = C(colors?.HoverForeground);
@@ -235,6 +238,44 @@ internal static class AppAppearance
         {
             // Cosmetic: the system colours stay when the title bar cannot be customised.
         }
+    }
+
+    private static readonly Windows.UI.ViewManagement.UISettings WindowsColors = new();
+    private static bool _windowsThemeHooked;
+
+    /// <summary>
+    /// True when Windows uses the dark app theme, which the system title bar follows. A contrast check that imitates a
+    /// Windows theme uses that one. Read live, so a theme switch while the app runs is seen.
+    /// </summary>
+    internal static bool WindowsIsDark
+    {
+        get
+        {
+            if (ContrastCheckMode.ImitatedWindowsTheme(AppComposition.Options) is { } imitated) return imitated == "dark";
+            try
+            {
+                Color background = WindowsColors.GetColorValue(Windows.UI.ViewManagement.UIColorType.Background);
+                return background.R + background.G + background.B < 3 * 128;
+            }
+            catch (Exception) { return Application.Current.RequestedTheme == ApplicationTheme.Dark; }
+        }
+    }
+
+    // Windows theme switch (Settings > Personalisation > Colours): only the caption glyphs follow; the backdrop is not touched.
+    private static void HookWindowsTheme()
+    {
+        if (_windowsThemeHooked || _window is null) return;
+        _windowsThemeHooked = true;
+        try
+        {
+            WindowsColors.ColorValuesChanged += (_, _) => _window?.DispatcherQueue.TryEnqueue(() =>
+            {
+                bool highContrast = IsHighContrast();
+                ApplyTitleBar(_window, IsDark(), highContrast);
+                foreach ((Window w, FrameworkElement r) in Extras.ToArray()) ApplyTitleBar(w, IsDarkFor(r, _current.Theme), highContrast);
+            });
+        }
+        catch (Exception) { }
     }
 
     private static bool IsDarkFor(FrameworkElement root, ThemeChoice theme) => theme switch
