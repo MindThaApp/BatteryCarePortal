@@ -30,6 +30,12 @@ public sealed class ChargeWriteLock
 {
     public static ChargeWriteLock Process { get; } = new();
 
+    /// <summary>
+    /// How long a click is good for: a numbered change whose write could not start within this time of its click (the
+    /// laptop's reads hung, or another write held the laptop) writes nothing, so a limit is never written long after the click.
+    /// </summary>
+    public static readonly TimeSpan ClickValidFor = TimeSpan.FromSeconds(5);
+
     private readonly SemaphoreSlim _semaphore = new(1, 1);
     private readonly TimeProvider _time;
     private long _issued;
@@ -59,10 +65,34 @@ public sealed class ChargeWriteLock
     /// writes only while its number is still the newest, checked after it holds this lock, so an older change that was
     /// held up can never write after a newer one.
     /// </summary>
-    public long IssueChange() => Interlocked.Increment(ref _issued);
+    public long IssueChange()
+    {
+        lock (_issueGate)
+        {
+            _issuedAt = _time.GetTimestamp();
+            return ++_issued;
+        }
+    }
 
     /// <summary>True for an unnumbered change (unattended work) and for the newest numbered one.</summary>
-    public bool IsNewest(long? change) => change is not long number || number == Interlocked.Read(ref _issued);
+    public bool IsNewest(long? change)
+    {
+        if (change is not long number) return true;
+        lock (_issueGate) return number == _issued;
+    }
+
+    /// <summary>
+    /// True when the newest numbered change <paramref name="change"/> was clicked more than <see cref="ClickValidFor"/>
+    /// ago (monotonic clock). Never for unattended work.
+    /// </summary>
+    public bool IsExpired(long? change)
+    {
+        if (change is not long number) return false;
+        lock (_issueGate) return number == _issued && _time.GetElapsedTime(_issuedAt) > ClickValidFor;
+    }
+
+    private readonly object _issueGate = new();
+    private long _issuedAt;
 
     /// <summary>Raised with the new held state when a write starts or ends, on the thread that took or released the lock. Handlers must not block.</summary>
     public event Action<bool>? HeldChanged;

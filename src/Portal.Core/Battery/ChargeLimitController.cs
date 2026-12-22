@@ -28,6 +28,8 @@ public enum ChargeActionStatus
     Superseded,
     /// <summary>The unusable intent file was renamed aside; the app starts from a clean state.</summary>
     StateReset,
+    /// <summary>The write could not start within <see cref="ChargeWriteLock.ClickValidFor"/> of the click, so nothing was written.</summary>
+    ClickExpired,
 }
 
 /// <summary>How a saved state file (the intent or the original firmware values) stands for this backend.</summary>
@@ -152,18 +154,36 @@ public sealed class ChargeLimitController
     }
 
     /// <summary>User action: turns the limit on (at <paramref name="value"/> where the backend supports a value) or off. May prompt for elevation.</summary>
-    public async Task<ChargeActionResult> SetLimitAsync(bool on, int? value = null, CancellationToken cancellationToken = default, long? change = null)
+    public Task<ChargeActionResult> SetLimitAsync(bool on, int? value = null, CancellationToken cancellationToken = default, long? change = null) =>
+        SetLimitCoreAsync(on, value, preferredValue: false, cancellationToken, change);
+
+    /// <summary>
+    /// User action from a surface without a value control of its own (the tray switch and menu, the welcome): the value is
+    /// chosen from what the laptop reports and the saved intent (<see cref="ChargeLimitChoice.PreferredValue"/>), read only
+    /// while this call holds the write lock. So a click never waits on a read of a laptop that another write keeps busy
+    /// (it is <see cref="ChargeActionStatus.Busy"/> at once), and a read that hangs ends in
+    /// <see cref="ChargeActionStatus.ClickExpired"/>, never in a write long after the click.
+    /// </summary>
+    public Task<ChargeActionResult> SetLimitWithPreferredValueAsync(bool on, long change, CancellationToken cancellationToken = default) =>
+        SetLimitCoreAsync(on, null, preferredValue: true, cancellationToken, change);
+
+    private async Task<ChargeActionResult> SetLimitCoreAsync(bool on, int? value, bool preferredValue, CancellationToken cancellationToken, long? change)
     {
-        if (TargetLimit(on, value) is not int target)
+        if (TargetLimit(on, value) is null)
             return new(ChargeActionStatus.Failed, "This laptop does not support a charge limit.") { NotAttempted = true };
         if (!_writeLock.TryEnter()) return Busy();
         try
         {
-            if (!_writeLock.IsNewest(change)) return Superseded();
+            if (Stale(change) is { } stale) return stale;
+            if (preferredValue && on) value = ChargeLimitChoice.PreferredValue(Capabilities, Backend.GetState(), LoadIntent());
+            if (TargetLimit(on, value) is not int target)
+                return new(ChargeActionStatus.Failed, "This laptop does not support a charge limit.") { NotAttempted = true };
             WriteGateResult gate = EvaluateGate();
             if (!gate.Allowed) return Refused(gate.Refusal, gate.Message);
             if (!TryLoadIntent(out ChargeIntent? previous)) return StateFileUnavailable();
             if (EnsureOriginals() is { } failed) return failed;
+            // Checked again just before anything is written: the reads above may have hung.
+            if (Stale(change) is { } late) return late;
 
             var next = new ChargeIntent { BackendId = Backend.Id, Managed = true, LimitOn = target < 100, Limit = target, UpdatedUtc = _time.GetUtcNow() };
             if (!_intents.TrySave(next)) return StateFileUnavailable();
@@ -188,7 +208,7 @@ public sealed class ChargeLimitController
         if (!_writeLock.TryEnter()) return Busy();
         try
         {
-            if (!_writeLock.IsNewest(change)) return Superseded();
+            if (Stale(change) is { } stale) return stale;
             IntentFileState intentState = LoadChecked(out ChargeIntent? previous);
             if (intentState is IntentFileState.Locked or IntentFileState.Newer) return StateFileUnavailable();
             IntentFileState originalsState = LoadOriginals(out _);
@@ -198,6 +218,7 @@ public sealed class ChargeLimitController
 
             WriteGateResult gate = EvaluateGate();
             if (!gate.Allowed) return Refused(gate.Refusal, gate.Message);
+            if (Stale(change) is { } late) return late;
 
             bool intentUsable = intentState == IntentFileState.Ok;
             if (intentUsable && !_intents.TrySave(new ChargeIntent { BackendId = Backend.Id, Managed = false, UpdatedUtc = _time.GetUtcNow() }))
@@ -228,7 +249,7 @@ public sealed class ChargeLimitController
         if (!_writeLock.TryEnter()) return Busy();
         try
         {
-            if (!_writeLock.IsNewest(change)) return Superseded();
+            if (Stale(change) is { } stale) return stale;
             if (!TryLoadIntent(out ChargeIntent? previous)) return StateFileUnavailable();
             if (previous is not { Managed: true, LimitOn: true }) return TopUpRefused("The charge limit is not on, so there is nothing to top up.");
             if (previous.TopUpActive) return TopUpRefused("A top-up is already running.");
@@ -240,6 +261,7 @@ public sealed class ChargeLimitController
             if (state.Limit != previous.Limit)
                 return TopUpRefused("The laptop does not report the app's charge limit right now, so the top-up did not start.") with { State = state };
             if (EnsureOriginals() is { } failed) return failed;
+            if (Stale(change) is { } late) return late;
 
             DateTimeOffset now = _time.GetUtcNow();
             var next = new ChargeIntent
@@ -266,11 +288,11 @@ public sealed class ChargeLimitController
         if (!_writeLock.TryEnter()) return Busy();
         try
         {
-            if (!_writeLock.IsNewest(change)) return Superseded();
+            if (Stale(change) is { } stale) return stale;
             if (!TryLoadIntent(out ChargeIntent? intent)) return StateFileUnavailable();
             if (intent is not { Managed: true, LimitOn: true, TopUpActive: true })
                 return new(ChargeActionStatus.NothingToDo, "No top-up is running.") { NotAttempted = true };
-            return await PutSteadyLimitBackAsync(intent, allowPrompt, keepLimitSetElsewhere: !allowPrompt, cancellationToken).ConfigureAwait(false);
+            return await PutSteadyLimitBackAsync(intent, allowPrompt, keepLimitSetElsewhere: !allowPrompt, cancellationToken, change).ConfigureAwait(false);
         }
         finally { _writeLock.Exit(); }
     }
@@ -286,7 +308,7 @@ public sealed class ChargeLimitController
         if (!_writeLock.TryEnter()) return Busy();
         try
         {
-            if (!_writeLock.IsNewest(change)) return Superseded();
+            if (Stale(change) is { } stale) return stale;
             IntentFileState originalsState = LoadOriginals(out BackendOriginalState? original);
             if (originalsState != IntentFileState.Ok) return OriginalsUntrusted(originalsState);
             if (original is null)
@@ -296,6 +318,7 @@ public sealed class ChargeLimitController
 
             WriteGateResult gate = EvaluateGate();
             if (!gate.Allowed) return Refused(gate.Refusal, gate.Message);
+            if (Stale(change) is { } late) return late;
 
             IntentFileState intentState = LoadChecked(out ChargeIntent? previous);
             if (intentState == IntentFileState.Locked) return StateFileUnavailable();
@@ -331,7 +354,7 @@ public sealed class ChargeLimitController
         if (!_writeLock.TryEnter()) return Busy();
         try
         {
-            if (!_writeLock.IsNewest(change)) return Superseded();
+            if (Stale(change) is { } stale) return stale;
             IntentFileState intentState = LoadChecked(out ChargeIntent? intent);
             IntentFileState originalsState = LoadOriginals(out _);
             if (intentState is IntentFileState.Locked or IntentFileState.Newer) return StateFileUnavailable();
@@ -346,6 +369,7 @@ public sealed class ChargeLimitController
                     "The laptop does not report that its charge limit is off, and the app cannot tell whether that limit is its own. " +
                     "Turn the limit off, then reset the app state again. Nothing was changed.") { NotAttempted = true, SavedState = originalsState };
             }
+            if (Stale(change) is { } late) return late;
 
             string? movedIntent, movedOriginals = null;
             try
@@ -475,13 +499,14 @@ public sealed class ChargeLimitController
         if (!_writeLock.TryEnter()) return Busy();
         try
         {
-            if (!_writeLock.IsNewest(change)) return Superseded();
+            if (Stale(change) is { } stale) return stale;
             if (!TryLoadIntent(out _)) return StateFileUnavailable();
             ChargeLimitState state = Backend.GetState();
             if (state.Limit is not int limit) return new(ChargeActionStatus.Failed, state.Message ?? "The current value could not be read.") { NotAttempted = true };
             var intent = new ChargeIntent { BackendId = Backend.Id, Managed = true, LimitOn = limit < 100, Limit = limit, UpdatedUtc = _time.GetUtcNow() };
             if (!IsConsistent(intent))
                 return new(ChargeActionStatus.Failed, $"The laptop reports {limit} %, which the app cannot manage, so nothing was saved.", state) { NotAttempted = true };
+            if (Stale(change) is { } late) return late;
             return _intents.TrySave(intent) ? new(ChargeActionStatus.Applied, "Kept the laptop's current value.", state) : StateFileUnavailable();
         }
         finally { _writeLock.Exit(); }
@@ -492,7 +517,7 @@ public sealed class ChargeLimitController
     /// which is never retried unattended. Either way the result is a failure the user is told about.
     /// </summary>
     private async Task<ChargeActionResult> PutSteadyLimitBackAsync(ChargeIntent intent, bool allowPrompt, bool keepLimitSetElsewhere,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken, long? change = null)
     {
         // Last guard before the write: putting the limit back must turn a valid limit on, never off.
         if (!intent.LimitOn || intent.Limit >= 100 || !Capabilities.IsValidLimit(intent.Limit))
@@ -513,6 +538,8 @@ public sealed class ChargeLimitController
             // A passing lock during a top-up: the saved top-up stays as it is, so the running app or the next start ends it.
             if (originalsState == IntentFileState.Locked && intent is { TopUpActive: true, NeedsReapply: false, ReapplyFailed: false })
                 return OriginalsUntrusted(originalsState) with { WillRetry = !allowPrompt };
+            // A user's click that could not start in time leaves everything as it is (unattended work has no number).
+            if (Stale(change) is { } late) return late;
             ChargeActionResult result;
             if (!gate.Allowed) result = Refused(gate.Refusal, gate.Message);
             else if (originalsState != IntentFileState.Ok) result = OriginalsUntrusted(originalsState);
@@ -693,7 +720,18 @@ public sealed class ChargeLimitController
 
     private static ChargeActionResult Busy() => new(ChargeActionStatus.Busy, "Another change is still running.") { NotAttempted = true };
 
-    // Checked while holding the write lock: a newer change was made after this one was asked for.
+    /// <summary>
+    /// Checked while holding the write lock, first and again just before anything is written: a newer change was made
+    /// after this one was asked for, or its click is older than <see cref="ChargeWriteLock.ClickValidFor"/>. Null when it may write.
+    /// </summary>
+    private ChargeActionResult? Stale(long? change) =>
+        !_writeLock.IsNewest(change) ? Superseded()
+        : _writeLock.IsExpired(change) ? ClickExpired()
+        : null;
+
+    private static ChargeActionResult ClickExpired() => new(ChargeActionStatus.ClickExpired,
+        $"The laptop was not ready within {ChargeWriteLock.ClickValidFor.TotalSeconds:0} seconds of the click, so nothing was changed.") { NotAttempted = true };
+
     private static ChargeActionResult Superseded() => new(ChargeActionStatus.Superseded, "A newer change was made, so this older one was not written.") { NotAttempted = true };
 
     private static ChargeActionResult TopUpRefused(string message) => new(ChargeActionStatus.NothingToDo, message) { NotAttempted = true };

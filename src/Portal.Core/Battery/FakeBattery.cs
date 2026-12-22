@@ -220,8 +220,25 @@ public sealed class FakeChargeLimitBackend : IChargeLimitBackend
     /// <summary>Check runs and tests only: raised with the write's number when a limit write starts (the check-run log counts them).</summary>
     public event Action<int>? LimitWriteStarted;
 
+    /// <summary>Tests only: raised when a read of the limit starts (before it may hang).</summary>
+    public event Action? StateReadStarted;
+
+    // Cancelled by AnswerHungWrites: every limit write waiting at that moment answers.
+    private CancellationTokenSource _answerNow = new();
+
+    /// <summary>
+    /// Check runs and tests only: the laptop answers every limit write that waits now (the hang ends), and its reads answer
+    /// again. A later write waits as the mode says.
+    /// </summary>
+    public void AnswerHungWrites()
+    {
+        CancellationTokenSource answered = Interlocked.Exchange(ref _answerNow, new CancellationTokenSource());
+        answered.Cancel();
+    }
+
     public ChargeLimitState GetState()
     {
+        try { StateReadStarted?.Invoke(); } catch (Exception) { }
         if (SimulatedWriteAnswer == FakeWriteAnswer.NeverReadsHang) _readsAnswer.Wait();
         return ReadNow();
     }
@@ -259,7 +276,10 @@ public sealed class FakeChargeLimitBackend : IChargeLimitBackend
             {
                 bool readsHang = SimulatedWriteAnswer == FakeWriteAnswer.NeverReadsHang;
                 if (readsHang) _readsAnswer.Reset();
-                try { await Task.Delay(delay, cancellationToken).ConfigureAwait(false); }
+                CancellationToken answerNow = Volatile.Read(ref _answerNow).Token;
+                using var wait = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, answerNow);
+                try { await Task.Delay(delay, wait.Token).ConfigureAwait(false); }
+                catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested) { }
                 finally { if (readsHang) _readsAnswer.Set(); }
             }
         }
