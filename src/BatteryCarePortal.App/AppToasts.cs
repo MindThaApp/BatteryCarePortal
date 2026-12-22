@@ -15,9 +15,13 @@ internal static class AppToasts
     /// <summary>Raised with the page to open when the user clicks a notification (any thread).</summary>
     public static event Action<string>? PageRequested;
 
-    /// <summary>Call once at launch, before reading the activation arguments.</summary>
+    /// <summary>The notification manager is registered in this process, so a notification start's activation may be read.</summary>
+    public static bool IsRegistered => _registered;
+
+    /// <summary>Call once at launch, before reading the activation arguments. Calling it again does nothing.</summary>
     public static void Register()
     {
+        if (_registered) return;
         try
         {
             if (!AppNotificationManager.IsSupported()) return;

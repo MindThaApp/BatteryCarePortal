@@ -57,6 +57,16 @@ public partial class App : Application
         AppServices.Start();
         ScheduleCheckRunExit();
 
+        // A notification click or COM start is read only after the notification manager is registered above. A check run
+        // never registers, and a failed registration leaves it unregistered: then the activation is not read (reading it
+        // would end the process) and the window is shown.
+        if (!AppToasts.IsRegistered && !LaunchActivation.MayReadActivation(Environment.GetCommandLineArgs().Skip(1)))
+        {
+            AppComposition.Log("notification or COM start without a notification registration: activation not read, window shown");
+            ShowMainWindow();
+            return;
+        }
+
         // A login start (StartupTask) lives in the tray; a notification click opens its page; any other launch shows the window.
         AppActivationArguments activation = AppInstance.GetCurrent().GetActivatedEventArgs();
         if (AppToasts.PageFromActivation(activation) is { } page) ShowPage(page);
@@ -232,6 +242,9 @@ public partial class App : Application
             else ShowPage(page);
         });
     }
+
+    // A second copy started from a notification click or COM start did not read its activation; it only asks for the window.
+    public void ShowFromSignal() => _mainWindow?.DispatcherQueue.TryEnqueue(() => { if (!_exiting) ShowMainWindow(); });
 
     // Runs once when the user quits: puts the steady-state charge limit back if a top-up had it off (bounded in time).
     private void OnAppExiting()

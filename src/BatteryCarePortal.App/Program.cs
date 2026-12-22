@@ -48,11 +48,22 @@ public static class Program
         if (mainInstance.IsCurrent)
         {
             mainInstance.Activated += (_, e) => App.Instance?.OnRedirectedActivation(e);
+            ShowSignal.Listen(AppComposition.InstanceKey, () => App.Instance?.ShowFromSignal());
             return false;
         }
 
-        AppActivationArguments activation = AppInstance.GetCurrent().GetActivatedEventArgs();
         if (!TestMode.Quiet) AllowSetForegroundWindow(mainInstance.ProcessId);
+        // A notification click or another COM start: this short-lived copy never registers for notifications (the running
+        // copy keeps the clicks and its registration) and never reads its activation arguments, which would end it. It only
+        // asks the running copy to show its window.
+        if (!LaunchActivation.MayReadActivation(Environment.GetCommandLineArgs().Skip(1)))
+        {
+            bool signalled = ShowSignal.Raise(AppComposition.InstanceKey);
+            AppComposition.Log($"notification or COM start: asked running instance {mainInstance.ProcessId} to show its window ({(signalled ? "sent" : "no listener")}); activation not read");
+            return true;
+        }
+
+        AppActivationArguments activation = AppInstance.GetCurrent().GetActivatedEventArgs();
         AppComposition.Log($"redirected to running instance {mainInstance.ProcessId}");
         // Redirect off the STA thread; awaiting it here would block without pumping COM.
         Task.Run(() => mainInstance.RedirectActivationToAsync(activation).AsTask()).Wait();
@@ -60,6 +71,40 @@ public static class Program
     }
 
     [DllImport("user32.dll")] private static extern bool AllowSetForegroundWindow(uint processId);
+}
+
+/// <summary>
+/// "Show your window", from a second copy that may not read its activation arguments to the running copy with the same
+/// instance key. A named event in this session; it carries nothing else.
+/// </summary>
+internal static class ShowSignal
+{
+    private static EventWaitHandle? _event;
+    private static RegisteredWaitHandle? _wait;
+
+    private static string Name(string instanceKey) => @"Local\BatteryCarePortal-show-" + instanceKey;
+
+    /// <summary>First instance: calls <paramref name="show"/> (on a pool thread) each time a second copy raises the signal.</summary>
+    public static void Listen(string instanceKey, Action show)
+    {
+        try
+        {
+            _event = new EventWaitHandle(false, EventResetMode.AutoReset, Name(instanceKey));
+            _wait = ThreadPool.RegisterWaitForSingleObject(_event, (_, _) => show(), null, Timeout.Infinite, executeOnlyOnce: false);
+        }
+        catch (Exception) { }
+    }
+
+    /// <summary>Second copy: true when a running copy listens and was signalled.</summary>
+    public static bool Raise(string instanceKey)
+    {
+        try
+        {
+            if (!EventWaitHandle.TryOpenExisting(Name(instanceKey), out EventWaitHandle? handle)) return false;
+            using (handle) return handle.Set();
+        }
+        catch (Exception) { return false; }
+    }
 }
 
 /// <summary>
