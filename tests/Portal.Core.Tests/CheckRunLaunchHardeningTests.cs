@@ -72,6 +72,74 @@ public sealed class CheckRunLaunchHardeningTests : IDisposable
         Assert.NotNull(Refusal(root));
     }
 
+    // Only a drive-letter folder is accepted: device-namespace, volume and network forms can name the real data without
+    // looking like it, so they are refused outright (fail closed), whatever folder they name.
+    [Theory]
+    [InlineData(@"\\?\GLOBALROOT\Device\HarddiskVolume3\Users\someone\AppData\Local\Packages\MindtheApp.BatteryCarePortal_abc123\LocalState")]
+    [InlineData(@"\\.\GLOBALROOT\Device\HarddiskVolume3\checks\bcp")]
+    [InlineData(@"\\?\Volume{01234567-89ab-cdef-0123-456789abcdef}\Users\someone\AppData\Local\Packages\x")]
+    [InlineData(@"\\?\Volume{01234567-89ab-cdef-0123-456789abcdef}\checks\bcp")]
+    [InlineData(@"\\localhost\C$\Users\someone\AppData\Local\Packages\x")]
+    [InlineData(@"\\server\share\checks\bcp")]
+    [InlineData(@"\\?\UNC\localhost\c$\Users\someone\AppData\Local\Packages\x")]
+    [InlineData(@"\\.\UNC\server\share\checks")]
+    [InlineData(@"\??\UNC\server\share\checks")]
+    [InlineData(@"\\?\D:")]
+    public void A_data_root_that_is_not_a_drive_letter_folder_is_refused(string root)
+    {
+        Assert.NotNull(Refusal(root));
+        Assert.Null(LaunchGuard.DriveLetterPath(root));
+    }
+
+    [Theory]
+    [InlineData(@"D:\checks\bcp", @"D:\checks\bcp")]
+    [InlineData(@"\\?\D:\checks\bcp\", @"D:\checks\bcp")]
+    [InlineData(@"\\.\d:\checks", @"d:\checks")]
+    [InlineData(@"\??\D:\checks", @"D:\checks")]
+    [InlineData(@"D:/checks/bcp", @"D:\checks\bcp")]
+    public void A_drive_letter_folder_is_accepted_without_its_prefix(string root, string expected)
+    {
+        Assert.Equal(expected, LaunchGuard.DriveLetterPath(root));
+    }
+
+    [Fact]
+    public void A_folder_link_to_a_volume_is_refused()
+    {
+        // A mount of the system volume inside a test folder: the path below it could reach the real data.
+        string volume = VolumeOf(Path.GetPathRoot(Path.GetTempPath())!);
+        string mount = Junction("mnt", volume);
+        string real = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+
+        Assert.NotNull(Refusal(Path.Combine(mount, real[3..], "Packages", "x"), real, packageFolder: null));
+        Assert.NotNull(Refusal(Path.Combine(mount, "checks", "bcp"), real, packageFolder: null));
+        Assert.Null(LaunchGuard.ResolveRealPathOrNull(Path.Combine(mount, "checks")));
+    }
+
+    [Fact]
+    public void A_folder_link_loop_is_refused()
+    {
+        string a = Path.Combine(_root, "loop-a");
+        string b = Path.Combine(_root, "loop-b");
+        Directory.CreateDirectory(b);
+        Junction("loop-a", b);
+        Directory.Delete(b);
+        Junction("loop-b", a);
+
+        Assert.NotNull(Refusal(Path.Combine(a, "run"), LocalAppData, packageFolder: null));
+        Assert.Null(LaunchGuard.ResolveRealPathOrNull(Path.Combine(a, "run")));
+    }
+
+    private static string VolumeOf(string driveRoot)
+    {
+        var buffer = new System.Text.StringBuilder(64);
+        Assert.True(GetVolumeNameForVolumeMountPointW(driveRoot, buffer, (uint)buffer.Capacity));
+        return buffer.ToString();
+    }
+
+    [System.Runtime.InteropServices.DllImport("kernel32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode, SetLastError = true)]
+    [return: System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.Bool)]
+    private static extern bool GetVolumeNameForVolumeMountPointW(string mountPoint, System.Text.StringBuilder volumeName, uint bufferLength);
+
     [Fact]
     public void A_device_path_to_a_separate_folder_is_still_allowed()
     {
