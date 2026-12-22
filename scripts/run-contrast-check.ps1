@@ -5,7 +5,8 @@ Matrix: app Dark and Light, each on a Dark and on a Light Windows (the process o
 the Windows accent and with custom accents. Each run then switches accent and theme live and goes through every accent preset
 in both themes. Text needs 4.5:1, icons and large text 3:1; a grey surface of the other theme fails too. Disabled controls are
 listed, not failed. It also counts the visible items of every page, so a page that opens empty fails.
-The Windows theme and accent of the PC are never changed.
+The Windows theme and accent of the PC are never changed. Every start runs on a hidden desktop of its own (hidden-desktop.ps1),
+never on the desktop in use, also with --offscreen.
 
 Use:  powershell -NoProfile -File run-contrast-check.ps1 -Exe <own copy>\BatteryCarePortal.App.exe [-Out <report folder>] [-Only <part of a case name>]
 It stops only the processes it started and removes only the data folders it made.
@@ -17,6 +18,7 @@ param(
   [int]$TimeoutSeconds = 900
 )
 $ErrorActionPreference = "Stop"
+. (Join-Path $PSScriptRoot "hidden-desktop.ps1")
 $bad = $false
 # Theme: 1 Light, 2 Dark. Accent: 0 Windows, 2 Teal, 3 Green, 4 Purple, 5 Orange. Material 2 Solid, Motion 2 Off.
 $cases = @(
@@ -37,13 +39,9 @@ foreach ($case in $cases) {
   New-Item -ItemType Directory $root | Out-Null
   '{"Version":1,"Appearance":{"Theme":' + $case.T + ',"Accent":' + $case.A + ',"Material":2,"Motion":2}}' | Set-Content (Join-Path $root "battery-settings.json")
   $report = Join-Path $root "contrast.txt"
-  $p = Start-Process $Exe -ArgumentList "--check-run", "--offscreen", "--data-root=$root", "--windows-theme=$($case.Windows)", "--contrast-check" -PassThru
-  $null = $p.Handle
-  try {
-    $deadline = (Get-Date).AddSeconds($TimeoutSeconds)
-    while ((Get-Date) -lt $deadline -and -not $p.HasExited) { Start-Sleep -Seconds 2 }
-  } finally { if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force; $null = $p.WaitForExit(8000) } }
-  $exit = if ($p.HasExited) { $p.ExitCode } else { "running" }
+  # Always on a hidden desktop of its own: the window can never appear on, or take the keyboard from, the desktop in use.
+  $code = Invoke-OnHiddenDesktop -Exe $Exe -Arguments "--check-run --offscreen `"--data-root=$root`" --windows-theme=$($case.Windows) --contrast-check" -TimeoutSeconds $TimeoutSeconds
+  $exit = if ($code -eq -3) { "timeout, ended" } else { $code }
   if (Test-Path $report) {
     $lines = Get-Content $report -Encoding UTF8
     $fails = @($lines | Where-Object { $_ -like "FAIL *" -or $_ -like "CHECK STOPPED*" })
