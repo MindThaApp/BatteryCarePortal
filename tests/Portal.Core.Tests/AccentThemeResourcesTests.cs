@@ -121,6 +121,51 @@ public sealed class AccentThemeResourcesTests
         Assert.Equal(new[] { "Light", "Dark" }, AccentThemeResources.WrittenThemes);
     }
 
+    // ---- title bar caption buttons follow the app theme ----------------------------------------------------------------
+
+    [Fact]
+    public void Title_bar_buttons_follow_the_app_theme_and_stay_readable()
+    {
+        TitleBarButtonColors dark = AccentThemeResources.TitleBarColors(appIsDark: true, highContrast: false)!;
+        TitleBarButtonColors light = AccentThemeResources.TitleBarColors(appIsDark: false, highContrast: false)!;
+
+        // Light glyphs on the dark app, dark glyphs on the light app, whatever Windows uses.
+        Assert.True(Luminance(dark.Foreground) > 0.8);
+        Assert.True(Luminance(light.Foreground) < 0.2);
+        Assert.Equal(255, dark.Foreground.A);
+        Assert.Equal(255, light.Foreground.A);
+        Assert.True(Luminance(dark.HoverForeground) > 0.8 && Luminance(light.HoverForeground) < 0.2);
+        Assert.True(Luminance(dark.PressedForeground) > 0.8 && Luminance(light.PressedForeground) < 0.2);
+        // The caption background stays the window's (transparent); hover and press add a faint tint of the glyph colour.
+        Assert.Equal(0, dark.Background.A);
+        Assert.Equal(0, light.Background.A);
+        Assert.InRange(dark.HoverBackground.A, 1, 64);
+        Assert.InRange(light.HoverBackground.A, 1, 64);
+        Assert.True(dark.InactiveForeground.A is > 0 and < 255);
+    }
+
+    [Fact]
+    public void High_contrast_leaves_the_title_bar_to_the_system()
+    {
+        Assert.Null(AccentThemeResources.TitleBarColors(appIsDark: true, highContrast: true));
+        Assert.Null(AccentThemeResources.TitleBarColors(appIsDark: false, highContrast: true));
+    }
+
+    [Fact]
+    public void Every_window_with_a_title_bar_gets_the_app_theme_colours()
+    {
+        string source = File.ReadAllText(Path.Combine(ChargingPageRecoveryActionsTests.RepoRoot(), "src", "BatteryCarePortal.App", "AppAppearance.cs"));
+        Assert.Contains("AccentThemeResources.TitleBarColors(", source, StringComparison.Ordinal);
+        // The main window and every extra window (welcome, What's new) take them on each apply.
+        int apply = source.IndexOf("private static void Apply(AppearanceSettings settings, bool refresh)", StringComparison.Ordinal);
+        int applyExtra = source.IndexOf("private static void ApplyExtra(", StringComparison.Ordinal);
+        Assert.True(apply >= 0 && applyExtra >= 0);
+        Assert.Contains("ApplyTitleBar(_window", source[apply..source.IndexOf("\n    }", apply, StringComparison.Ordinal)], StringComparison.Ordinal);
+        Assert.Contains("ApplyTitleBar(window", source[applyExtra..source.IndexOf("\n    }", applyExtra, StringComparison.Ordinal)], StringComparison.Ordinal);
+    }
+
+    private static double Luminance(Argb c) => (0.2126 * c.R + 0.7152 * c.G + 0.0722 * c.B) / 255.0;
+
     [Fact]
     public void The_app_writes_the_accent_only_through_the_theme_dictionaries()
     {
