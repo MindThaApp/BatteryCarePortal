@@ -33,6 +33,8 @@ public partial class App : Application
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
         try { CrashReporting.Apply(AppServices.Settings.LoadLastGood().SendCrashReports); } catch (Exception) { }
+        // The accent dictionary exists before the first window; later accent changes only recolour its brushes.
+        try { AppAppearance.PrepareAccent(AppServices.Settings.Load().Appearance.Accent); } catch (Exception) { }
         _mainWindow = new MainWindow();
         _flyout = new TrayFlyoutWindow();
         // A check run leaves no trace on the desktop: no tray icon, no notification registration.

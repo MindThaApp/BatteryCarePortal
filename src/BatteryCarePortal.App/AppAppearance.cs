@@ -41,13 +41,19 @@ internal static class AppAppearance
         ApplyExtra(window, root, _current, IsHighContrast());
     }
 
-    // The Windows theme changed under "System": the caption buttons follow at once, with or without a custom accent.
+    // The theme changed (Windows under "System", or the app's own choice): only the caption buttons follow. The accent
+    // brushes have their own Light and Dark parts, and the backdrop is never touched here (a new backdrop made during a
+    // theme change can crash WinUI).
     private static void OnThemeChanged(Window window, FrameworkElement root)
     {
         if (_flipping) return;
-        if (_current.Accent != AccentChoice.Windows) Apply(_current);
-        else ApplyTitleBar(window, IsDarkFor(root, _current.Theme), IsHighContrast());
+        ApplyTitleBar(window, IsDarkFor(root, _current.Theme), IsHighContrast());
     }
+
+    private static AppAccent? _accent;
+
+    /// <summary>Makes the app's accent dictionary with the saved accent. Called once, before the first window.</summary>
+    public static void PrepareAccent(AccentChoice choice) => ApplyAccent(choice, IsHighContrast());
 
     private static ElementTheme ThemeOf(ThemeChoice theme) => theme switch
     {
@@ -59,7 +65,7 @@ internal static class AppAppearance
     private static void ApplyExtra(Window window, FrameworkElement root, AppearanceSettings settings, bool highContrast)
     {
         root.RequestedTheme = ThemeOf(settings.Theme);
-        ApplyMaterial(window, highContrast ? MaterialChoice.Solid : settings.Material);
+        ApplyMaterial(window, settings.Material, highContrast);
         ApplyTitleBar(window, IsDarkFor(root, settings.Theme), highContrast);
     }
 
@@ -106,7 +112,7 @@ internal static class AppAppearance
         ApplyAccent(settings.Accent, highContrast);
         ApplyCorners(settings.Corners);
         ApplyDensity(settings.Density);
-        ApplyMaterial(_window, highContrast ? MaterialChoice.Solid : settings.Material);
+        ApplyMaterial(_window, settings.Material, highContrast);
         ApplyTitleBar(_window, IsDark(), highContrast);
         foreach ((Window w, FrameworkElement r) in Extras.ToArray()) ApplyExtra(w, r, settings, highContrast);
         UiMotion.Mode = settings.Motion switch
@@ -192,18 +198,13 @@ internal static class AppAppearance
         catch { return false; }
     }
 
-    // Into the app's own Light and Dark theme dictionaries, each with its theme's colours, so the accent also wins when the
-    // app theme differs from the Windows theme. Nothing at the top level; nothing in high contrast (system colours).
+    // The app's own accent dictionary (made once, before the first window) is recoloured; it carries its own Light and Dark
+    // brushes, so the accent also wins when the app theme differs from the Windows theme. High contrast and the Windows
+    // accent take it out, so the system colours show.
     private static void ApplyAccent(AccentChoice choice, bool highContrast)
     {
-        ResourceDictionary resources = Application.Current.Resources;
-        AccentThemeResources.Write(AccentThemeResources.Plan(choice, highContrast), resources, resources.ThemeDictionaries,
-            () => new ResourceDictionary(),
-            value =>
-            {
-                Color color = Color.FromArgb(255, value.Color.R, value.Color.G, value.Color.B);
-                return value.IsBrush ? new SolidColorBrush(color) { Opacity = value.Opacity } : color;
-            });
+        try { (_accent ??= new AppAccent()).Apply(choice, highContrast); }
+        catch (Exception) { }
     }
 
     // Caption buttons follow the app's theme, not the Windows theme, so they stay visible when the two differ.
@@ -214,7 +215,7 @@ internal static class AppAppearance
         {
             if (!Microsoft.UI.Windowing.AppWindowTitleBar.IsCustomizationSupported()) return;
             Microsoft.UI.Windowing.AppWindowTitleBar bar = window.AppWindow.TitleBar;
-            TitleBarButtonColors? colors = AccentThemeResources.TitleBarColors(appIsDark, highContrast);
+            TitleBarButtonColors? colors = TitleBarTheme.Colors(appIsDark, highContrast);
             static Color? C(Argb? c) => c is { } v ? Color.FromArgb(v.A, v.R, v.G, v.B) : null;
             bar.ButtonForegroundColor = C(colors?.Foreground);
             bar.ButtonHoverForegroundColor = C(colors?.HoverForeground);
@@ -278,21 +279,32 @@ internal static class AppAppearance
     }
 
     // Mica and acrylic need transparency effects; where the system has them off or the OS lacks them, the window stays solid.
-    private static void ApplyMaterial(Window? window, MaterialChoice choice)
+    // The window keeps its backdrop object while it is of the wanted kind: only another material or high contrast changes it.
+    private static void ApplyMaterial(Window? window, MaterialChoice choice, bool highContrast)
     {
         if (window is null) return;
         try
         {
-            window.SystemBackdrop = choice switch
+            BackdropKind current = window.SystemBackdrop switch
             {
-                MaterialChoice.Mica when MicaController.IsSupported() => new MicaBackdrop(),
-                MaterialChoice.Acrylic when DesktopAcrylicController.IsSupported() => new DesktopAcrylicBackdrop(),
-                _ => null,
+                MicaBackdrop => BackdropKind.Mica,
+                DesktopAcrylicBackdrop => BackdropKind.Acrylic,
+                _ => BackdropKind.None,
             };
+            BackdropKind requested = BackdropDecision.Requested(choice, MicaController.IsSupported(), DesktopAcrylicController.IsSupported());
+            switch (BackdropDecision.Decide(current, requested, highContrast))
+            {
+                case BackdropAction.Replace:
+                    window.SystemBackdrop = requested == BackdropKind.Mica ? new MicaBackdrop() : new DesktopAcrylicBackdrop();
+                    break;
+                case BackdropAction.Clear:
+                    window.SystemBackdrop = null;
+                    break;
+            }
         }
         catch (Exception)
         {
-            window.SystemBackdrop = null;
+            try { window.SystemBackdrop = null; } catch (Exception) { }
         }
     }
 
