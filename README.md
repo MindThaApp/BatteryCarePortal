@@ -18,3 +18,5 @@ never activated. It works from the unpackaged build output:
 - `<data-root>\logs\check-run.log` lists the battery providers that were loaded.
 - The run ends after `--exit-after` seconds through the normal quit path (exit code 0), or by stopping its process ID.
 - A normal start (no switches, packaged) is unchanged.
+- To show a locked, damaged, newer or lost-originals state file, place the file before the launch as described in
+  [docs/CHECK-RUNS.md](docs/CHECK-RUNS.md).
