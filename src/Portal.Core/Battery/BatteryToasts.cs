@@ -4,11 +4,14 @@ public enum BatteryToastKind
 {
     /// <summary>Charging stopped at the charge limit. Setting: <see cref="BatterySettings.NotifyWhenLimitReached"/>.</summary>
     LimitReached,
-    /// <summary>No limit the app can use: the battery reached the reminder level on the charger. Same setting as <see cref="LimitReached"/>.</summary>
+    /// <summary>No limit the app can use: the battery reached the reminder level on the charger. A warning: always shown in the app; the setting of <see cref="LimitReached"/> decides only its Windows notification.</summary>
     Unplug,
     /// <summary>On battery at the low level. Setting: <see cref="BatterySettings.NotifyPlugIn"/>.</summary>
     PlugIn,
-    /// <summary>The running app ended a top-up and the limit is back on. Setting: <see cref="BatterySettings.NotifyTopUpFinished"/>.</summary>
+    /// <summary>
+    /// The running app ended a top-up and the limit is back on. Setting: <see cref="BatterySettings.NotifyTopUpFinished"/>;
+    /// ended because the battery was warm is a warning that always shows in the app, and the setting decides only its notification.
+    /// </summary>
     TopUpFinished,
 }
 
@@ -20,6 +23,15 @@ public sealed record BatteryToast(BatteryToastKind Kind, int Percent, int? Limit
 
     /// <summary>For <see cref="BatteryToastKind.TopUpFinished"/>: ended early because the battery was warm.</summary>
     public bool TooHot { get; init; }
+
+    /// <summary>
+    /// A warning about the charge (unplug: no limit holds the battery) or the battery's health (a top-up ended because the
+    /// battery was warm). It always shows inside the app, whatever the notification settings say.
+    /// </summary>
+    public bool IsWarning => Kind == BatteryToastKind.Unplug || TooHot;
+
+    /// <summary>The user's notification setting for this kind is on: a Windows notification may be shown too.</summary>
+    public bool ShowsNotification { get; init; } = true;
 }
 
 /// <summary>What the toast decision is worked out from. Plain values only, so it can be tested without hardware.</summary>
@@ -79,8 +91,9 @@ public sealed class BatteryToastPlanner
             if (_unplugArmed && input.OnAc && p >= level)
             {
                 _unplugArmed = false;
-                if (settings.NotifyWhenLimitReached && TryShow(BatteryToastKind.Unplug, now))
-                    due.Add(new BatteryToast(BatteryToastKind.Unplug, p, level));
+                // A warning: due whatever the setting says (it always shows in the app); the setting decides the notification.
+                if (TryShow(BatteryToastKind.Unplug, now))
+                    due.Add(new BatteryToast(BatteryToastKind.Unplug, p, level) { ShowsNotification = settings.NotifyWhenLimitReached });
             }
         }
         else _unplugArmed = false;
@@ -100,9 +113,17 @@ public sealed class BatteryToastPlanner
     /// <summary>The toast for a top-up the running app ended, or null when the limit is not back on or the toast is off.</summary>
     public BatteryToast? TopUpEnded(TopUpCheckResult ended, int? percent, BatterySettings settings, DateTimeOffset now)
     {
-        if (!ended.Result.Succeeded || !settings.NotifyTopUpFinished) return null;
+        bool tooHot = ended.Reason == TopUpEndReason.TooHot;
+        // Ended by heat is a warning about the battery's health: due whatever the setting says (it always shows in the
+        // app); the setting decides the notification. The other endings follow the setting.
+        if (!ended.Result.Succeeded || (!settings.NotifyTopUpFinished && !tooHot)) return null;
         if (!TryShow(BatteryToastKind.TopUpFinished, now)) return null;
-        return new BatteryToast(BatteryToastKind.TopUpFinished, percent ?? 0, ended.Limit) { Full = ended.Reason == TopUpEndReason.Full, TooHot = ended.Reason == TopUpEndReason.TooHot };
+        return new BatteryToast(BatteryToastKind.TopUpFinished, percent ?? 0, ended.Limit)
+        {
+            Full = ended.Reason == TopUpEndReason.Full,
+            TooHot = tooHot,
+            ShowsNotification = settings.NotifyTopUpFinished,
+        };
     }
 
     private bool TryShow(BatteryToastKind kind, DateTimeOffset now)

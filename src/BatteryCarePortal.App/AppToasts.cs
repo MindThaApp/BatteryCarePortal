@@ -62,8 +62,10 @@ internal static class AppToasts
     public static void Show(BatteryToast toast)
     {
         (string title, string text, string page) = Content(toast);
-        Messages.Add(new AppMessage(DateTimeOffset.Now, title, text, page, Warning: toast.Kind == BatteryToastKind.Unplug || toast.TooHot));
-        if (!_registered || AppComposition.IsCheckRun) return;
+        // Inside the app always (a warning arrives here also with its notification setting off); the setting decides only
+        // whether Windows shows a notification too.
+        Messages.Add(new AppMessage(DateTimeOffset.Now, title, text, page, Warning: toast.IsWarning));
+        if (!toast.ShowsNotification || !_registered || AppComposition.IsCheckRun) return;
         try
         {
             AppNotification notification = new AppNotificationBuilder()
