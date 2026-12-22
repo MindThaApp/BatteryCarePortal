@@ -103,6 +103,24 @@ public sealed class ThemeNamedColorsTests
     }
 
     [Fact]
+    public void Xaml_marks_never_use_the_accent_fill_that_is_the_window_colour_in_high_contrast()
+    {
+        // In high contrast WinUI's AccentFillColorDefaultBrush is the window colour: a selected mark drawn with it vanishes.
+        string root = ChargingPageRecoveryActionsTests.RepoRoot();
+        foreach (string file in Directory.EnumerateFiles(Path.Combine(root, "src"), "*.xaml", SearchOption.AllDirectories)
+                     .Where(f => !f.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar, StringComparison.Ordinal)
+                                 && !f.Contains(Path.DirectorySeparatorChar + "bin" + Path.DirectorySeparatorChar, StringComparison.Ordinal)))
+        {
+            string text = File.ReadAllText(file);
+            Assert.DoesNotContain("{ThemeResource AccentFillColorDefaultBrush}", text, StringComparison.Ordinal);
+            if (!text.Contains("BcpAccentMarkBrush", StringComparison.Ordinal)) continue;
+            Match hc = Regex.Match(text, "<ResourceDictionary x:Key=\"HighContrast\">(.*?)</ResourceDictionary>", RegexOptions.Singleline);
+            Assert.True(hc.Success, file + " has no high contrast colour for BcpAccentMarkBrush");
+            Assert.Contains("BcpAccentMarkBrush\" Color=\"{ThemeResource SystemColorHighlightColor}\"", hc.Groups[1].Value, StringComparison.Ordinal);
+        }
+    }
+
+    [Fact]
     public void Nothing_sets_the_application_theme_from_the_app_setting()
     {
         string root = ChargingPageRecoveryActionsTests.RepoRoot();
