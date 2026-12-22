@@ -56,7 +56,8 @@ public partial class App : Application
         AppServices.ChargeWriteChanged += UpdateTray;
         try { Microsoft.Win32.SystemEvents.UserPreferenceChanged += (_, _) => _mainWindow.DispatcherQueue.TryEnqueue(UpdateTray); } catch (Exception) { }
         AppServices.ReapplyNeedsUser += ShowLimitOffNotification;
-        AppServices.ToastDue += toast => { if (!_exiting && !AppComposition.IsCheckRun) AppToasts.Show(toast); };
+        // Every message goes to the in-app list (Overview); a Windows notification only when registered and not a check run.
+        AppServices.ToastDue += toast => { if (!_exiting) AppToasts.Show(toast); };
         AppToasts.PageRequested += page => _mainWindow.DispatcherQueue.TryEnqueue(() => ShowPage(page));
         if (!AppComposition.IsCheckRun) AppToasts.Register();
         AppComposition.Log("starting services");

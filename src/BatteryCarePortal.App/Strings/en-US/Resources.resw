@@ -119,6 +119,7 @@
   <data name="ChargeStatusNotAnswered" xml:space="preserve"><value>Your laptop has not answered the last change for over a minute, so the app does not change anything until it does. The value below is the last reading, not a result.</value></data>
   <data name="ChargeDisabledNotAnswered" xml:space="preserve"><value>Your laptop has not answered the last change yet. Check again to read it; nothing is written until it answers.</value></data>
   <data name="ChargeActionReadAgainTip" xml:space="preserve"><value>Reads your laptop again. Nothing is written.</value></data>
+  <data name="OverviewMessages.Header" xml:space="preserve"><value>Recent messages</value></data>
   <data name="ChargeResultSuperseded" xml:space="preserve"><value>A newer change was made, so this one was not written. The page shows what your laptop reports now.</value></data>
   <data name="ChargeResultNotConfirmed" xml:space="preserve"><value>The change was made and checked with administrator rights, but the app could not read it back itself.</value></data>
   <data name="ChargeResultNeedsElevation" xml:space="preserve"><value>This change needs administrator approval. Nothing was changed.</value></data>

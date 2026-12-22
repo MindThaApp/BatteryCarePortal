@@ -8,6 +8,14 @@
         <StackPanel x:Name="Column" Padding="32,24" Spacing="16" MaxWidth="720">
             <TextBlock x:Uid="TitleOverview" Style="{StaticResource TitleTextBlockStyle}" />
 
+            <!-- The app's own battery messages (limit reached, unplug, top-up ended, failed actions): shown here whether or
+                 not Windows notifications are on. The list's text can be selected and copied. -->
+            <InfoBar x:Name="MessageInfo" IsOpen="False" IsClosable="True" Closed="OnMessageClosed" />
+            <Expander x:Name="MessagesExpander" x:Uid="OverviewMessages" HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Stretch" Visibility="Collapsed">
+                <StackPanel x:Name="MessagesList" Spacing="8" />
+            </Expander>
+
             <Border x:Name="BatteryCard" Padding="20" CornerRadius="{ThemeResource BcpCardRadius}"
                     Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">

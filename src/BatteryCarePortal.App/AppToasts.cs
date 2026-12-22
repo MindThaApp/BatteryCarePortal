@@ -12,6 +12,12 @@ internal static class AppToasts
     private static readonly HashSet<string> Pages = new(StringComparer.Ordinal) { "Overview", "Charging" };
     private static bool _registered;
 
+    /// <summary>
+    /// Every message, kept inside the app (Overview shows it): it never depends on Windows notifications being allowed,
+    /// registered or supported, and check runs fill it too.
+    /// </summary>
+    public static AppMessageLog Messages { get; } = new();
+
     /// <summary>Raised with the page to open when the user clicks a notification (any thread).</summary>
     public static event Action<string>? PageRequested;
 
@@ -24,12 +30,27 @@ internal static class AppToasts
         if (_registered) return;
         try
         {
-            if (!AppNotificationManager.IsSupported()) return;
+            if (!AppNotificationManager.IsSupported())
+            {
+                Note("notifications: not supported on this system; messages show inside the app only");
+                return;
+            }
             AppNotificationManager.Default.NotificationInvoked += (_, args) => OpenFrom(args);
             AppNotificationManager.Default.Register();
             _registered = true;
         }
-        catch (Exception) { }
+        catch (Exception ex)
+        {
+            // Never raised from start-up: the app runs without Windows notifications and shows its messages inside.
+            // The type and code go to the diagnostics report (0x8007007E: a runtime file is missing).
+            Note($"notifications: registration failed: {Portal.Core.Services.StartNotes.Describe(ex)}");
+        }
+    }
+
+    private static void Note(string note)
+    {
+        Portal.Core.Services.StartNotes.Add(note);
+        AppComposition.Log(note);
     }
 
     /// <summary>The page a notification launch asks for, or null when this launch did not come from a notification.</summary>
@@ -40,8 +61,9 @@ internal static class AppToasts
 
     public static void Show(BatteryToast toast)
     {
-        if (!_registered) return;
         (string title, string text, string page) = Content(toast);
+        Messages.Add(new AppMessage(DateTimeOffset.Now, title, text, page, Warning: toast.Kind == BatteryToastKind.Unplug || toast.TooHot));
+        if (!_registered || AppComposition.IsCheckRun) return;
         try
         {
             AppNotification notification = new AppNotificationBuilder()
@@ -54,7 +76,7 @@ internal static class AppToasts
             notification.Group = "battery";
             AppNotificationManager.Default.Show(notification);
         }
-        catch (Exception) { }
+        catch (Exception ex) { Note($"notifications: showing one failed: {Portal.Core.Services.StartNotes.Describe(ex)}"); }
     }
 
     private static DateTime _lastFailureUtc = DateTime.MinValue;
@@ -62,7 +84,8 @@ internal static class AppToasts
     /// <summary>A failed action the user could not see (tray menu with the pop-up hidden). Same sentence as the pop-up; at most one per 10 s; a click opens the Charging page.</summary>
     public static void ShowFailure(string text)
     {
-        if (!_registered || (DateTime.UtcNow - _lastFailureUtc).TotalSeconds < 10) return;
+        Messages.Add(new AppMessage(DateTimeOffset.Now, Strings.Get("AppName"), text, "Charging", Warning: true));
+        if (!_registered || AppComposition.IsCheckRun || (DateTime.UtcNow - _lastFailureUtc).TotalSeconds < 10) return;
         _lastFailureUtc = DateTime.UtcNow;
         try
         {
@@ -76,7 +99,7 @@ internal static class AppToasts
             notification.Group = "battery";
             AppNotificationManager.Default.Show(notification);
         }
-        catch (Exception) { }
+        catch (Exception ex) { Note($"notifications: showing one failed: {Portal.Core.Services.StartNotes.Describe(ex)}"); }
     }
 
     private static (string Title, string Text, string Page) Content(BatteryToast t) => t.Kind switch

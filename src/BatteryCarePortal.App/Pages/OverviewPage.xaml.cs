@@ -32,14 +32,53 @@ public sealed partial class OverviewPage : Page
             RefreshStatus();
             RefreshToday();
             RefreshPowerPlans();
+            AppToasts.Messages.Changed += OnMessagesChanged;
+            ShowMessages();
         };
         Unloaded += (_, _) =>
         {
+            AppToasts.Messages.Changed -= OnMessagesChanged;
             AppServices.Battery.SnapshotChanged -= OnSnapshotChanged;
             AppServices.SupportChanged -= RefreshSupport;
             AppServices.ChargeStateChanged -= RefreshStatus;
             AppServices.SupportChanged -= RefreshStatus;
         };
+    }
+
+    // Messages arrive on any thread; the page shows them on its own.
+    private void OnMessagesChanged() => DispatcherQueue.TryEnqueue(ShowMessages);
+
+    private AppMessage? _shownMessage;
+
+    private void ShowMessages()
+    {
+        AppMessage? open = AppToasts.Messages.Open;
+        _shownMessage = open;
+        if (open is not null)
+        {
+            MessageInfo.Title = open.Title;
+            MessageInfo.Message = open.Text;
+            MessageInfo.Severity = open.Warning ? InfoBarSeverity.Warning : InfoBarSeverity.Informational;
+        }
+        MessageInfo.IsOpen = open is not null;
+
+        IReadOnlyList<AppMessage> recent = AppToasts.Messages.Recent;
+        MessagesExpander.Visibility = recent.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        MessagesList.Children.Clear();
+        foreach (AppMessage m in recent)
+        {
+            MessagesList.Children.Add(new TextBlock
+            {
+                Text = $"{m.Time:t}  {m.Title}: {m.Text}",
+                TextWrapping = TextWrapping.Wrap,
+                IsTextSelectionEnabled = true,
+            });
+        }
+    }
+
+    private void OnMessageClosed(InfoBar sender, InfoBarClosedEventArgs args)
+    {
+        if (args.Reason == InfoBarCloseReason.CloseButton && _shownMessage is { } m) AppToasts.Messages.Close(m);
     }
 
     private int? _limit;

@@ -55,6 +55,7 @@ public static class BatteryDiagnostics
         Line($"Time (UTC): {DateTimeOffset.UtcNow:O}");
         Line($"OS: {Environment.OSVersion.VersionString}; 64-bit process: {Environment.Is64BitProcess}");
         Line($"Fake battery (PBC_FAKE_BATTERY / PPM_FAKE_BATTERY): {BatteryEnvironment.IsFakeBatteryEnabled}");
+        foreach (string note in Portal.Core.Services.StartNotes.All) Line($"Start: {note}");
         Safe("System", () =>
         {
             foreach (var row in wmi.Query(@"root\cimv2", "SELECT Manufacturer, Model, SystemFamily FROM Win32_ComputerSystem"))
