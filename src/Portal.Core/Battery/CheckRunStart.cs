@@ -1,0 +1,103 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+namespace Portal.Core.Battery;
+
+/// <summary>
+/// Check runs only: the starting values of the simulated battery, read once from <see cref="FileName"/> in the check
+/// run's own data root. It sets the simulated limit, whether the limit can be read, and whether Power Plan Manager manages
+/// charging. A normal start never reads the file, the app never writes it, and nothing real is ever reached through it.
+/// Anything unknown or invalid gives <see cref="Default"/>.
+/// </summary>
+public sealed record CheckRunStart
+{
+    public const string FileName = "check-run-start.json";
+
+    /// <summary>Larger files are not read.</summary>
+    public const int MaxBytes = 4096;
+
+    public const string PowerPlanManagerName = "Power Plan Manager";
+
+    public static CheckRunStart Default { get; } = new();
+
+    /// <summary>The simulated limit to start with, or null to keep the default (100 %).</summary>
+    public int? Limit { get; init; }
+
+    /// <summary>False: the simulated firmware does not report its limit.</summary>
+    public bool LimitReadable { get; init; } = true;
+
+    public bool PowerPlanManagerManagesCharging { get; init; }
+
+    /// <summary>The values came from a valid start file.</summary>
+    public bool FromFile { get; init; }
+
+    /// <summary>
+    /// Reads the start file only when <paramref name="checkRun"/> is true (a launch the launch guard accepted as a check run
+    /// with its own data root). Read-only, and never throws: a missing, locked, oversized or invalid file gives the defaults.
+    /// </summary>
+    public static CheckRunStart Load(bool checkRun, string? dataRoot)
+    {
+        if (!checkRun || string.IsNullOrWhiteSpace(dataRoot)) return Default;
+        try
+        {
+            string path = Path.Combine(dataRoot, FileName);
+            if (!File.Exists(path)) return Default;
+            using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+            if (stream.Length > MaxBytes) return Default;
+            using var reader = new StreamReader(stream);
+            return Parse(reader.ReadToEnd());
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
+        {
+            return Default;
+        }
+    }
+
+    /// <summary>Strict: version 1, known fields of the right type only, a limit the simulated laptop offers (50 to 100).</summary>
+    public static CheckRunStart Parse(string json)
+    {
+        try
+        {
+            StartFile? file = JsonSerializer.Deserialize<StartFile>(json, Options);
+            if (file is not { Version: 1 }) return Default;
+            if (file.Limit is int limit && (limit < 50 || limit > 100)) return Default;
+            return new CheckRunStart
+            {
+                Limit = file.Limit,
+                LimitReadable = file.LimitReadable ?? true,
+                PowerPlanManagerManagesCharging = file.PowerPlanManagerManagesCharging ?? false,
+                FromFile = true,
+            };
+        }
+        catch (Exception ex) when (ex is JsonException or NotSupportedException or ArgumentException)
+        {
+            return Default;
+        }
+    }
+
+    /// <summary>Sets only what the file named on the simulated battery. Never touches a real provider.</summary>
+    public void ApplyTo(FakeBattery battery)
+    {
+        ArgumentNullException.ThrowIfNull(battery);
+        if (!FromFile) return;
+        if (Limit is int limit) battery.Limit = limit;
+        if (!LimitReadable) battery.LimitReadable = false;
+        if (PowerPlanManagerManagesCharging) battery.Backend.SimulatedOtherOwner = new OtherOwnerClaim(PowerPlanManagerName, Confirmed: true);
+    }
+
+    private static readonly JsonSerializerOptions Options = new()
+    {
+        UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
+        NumberHandling = JsonNumberHandling.Strict,
+        AllowTrailingCommas = false,
+        ReadCommentHandling = JsonCommentHandling.Disallow,
+    };
+
+    internal sealed record StartFile
+    {
+        public int? Version { get; init; }
+        public int? Limit { get; init; }
+        public bool? LimitReadable { get; init; }
+        public bool? PowerPlanManagerManagesCharging { get; init; }
+    }
+}

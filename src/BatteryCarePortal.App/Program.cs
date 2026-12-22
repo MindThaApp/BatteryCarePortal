@@ -114,7 +114,12 @@ internal static class AppComposition
     {
         // A normal start reads the fake-battery flag file from its own data folder first, as before.
         if (!IsCheckRun) BatteryEnvironment.ConfigureFlagFile(AppDataPaths.Current.FlagFolder);
-        _providers = BatteryProviders.Compose(IsCheckRun, BatteryEnvironment.IsFakeBatteryEnabled, AppDataPaths.Current.LocalAppData);
+        // Only a check run reads its start file, from the data root the launch guard accepted.
+        _providers = BatteryProviders.Compose(IsCheckRun, BatteryEnvironment.IsFakeBatteryEnabled, AppDataPaths.Current.LocalAppData,
+            IsCheckRun ? AppDataPaths.Current.Root : null);
+        if (IsCheckRun) Log("start file: " + (_providers.Start.FromFile
+            ? $"limit {_providers.Start.Limit?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "default"}, readable {_providers.Start.LimitReadable}, Power Plan Manager {_providers.Start.PowerPlanManagerManagesCharging}"
+            : "none or not used, defaults"));
         return VerifyProviders("start");
     }
 

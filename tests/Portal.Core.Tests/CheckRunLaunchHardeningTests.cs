@@ -111,7 +111,9 @@ public sealed class CheckRunLaunchHardeningTests : IDisposable
         string link = Junction("link", target);
 
         Assert.Equal(@"C:\x\y", LaunchGuard.ResolveRealPath(@"\\?\C:\x\y"), ignoreCase: true);
-        Assert.Equal(Path.Combine(target, "sub"), LaunchGuard.ResolveRealPath(Path.Combine(link, "sub")), ignoreCase: true);
+        // Short names (a %TEMP% like C:\Users\ABCDEF~1) are expanded too, so the target is compared in its long form.
+        Assert.Equal(Path.Combine(LaunchGuard.ResolveRealPath(target), "sub"), LaunchGuard.ResolveRealPath(Path.Combine(link, "sub")), ignoreCase: true);
+        Assert.DoesNotContain("~", LaunchGuard.ResolveRealPath(Path.Combine(link, "sub")), StringComparison.Ordinal);
     }
 
     // ---- link activation -------------------------------------------------------------------------------------------

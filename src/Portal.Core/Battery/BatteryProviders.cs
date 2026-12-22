@@ -50,12 +50,23 @@ public sealed class BatteryProviders
     /// Picks the providers. A check run always gets the simulated ones, whatever else is asked. A normal start keeps the
     /// earlier behaviour: simulated when the fake-battery switch is on, else the Windows battery reader and the Power Plan Manager probe.
     /// </summary>
-    public static BatteryProviders Compose(bool checkRun, bool simulatedRequested, string localAppData)
+    /// <param name="checkRunDataRoot">
+    /// The check run's own data root (already accepted by the launch guard). Its <see cref="CheckRunStart.FileName"/> sets
+    /// the simulated battery's starting values; it is read only when <paramref name="checkRun"/> is true.
+    /// </param>
+    public static BatteryProviders Compose(bool checkRun, bool simulatedRequested, string localAppData, string? checkRunDataRoot = null)
     {
         if (checkRun || simulatedRequested)
-            return new BatteryProviders(checkRun, FakeBattery.Shared, FakeBattery.Shared.SnapshotSource, null);
+        {
+            CheckRunStart start = CheckRunStart.Load(checkRun, checkRunDataRoot);
+            if (checkRun) start.ApplyTo(FakeBattery.Shared);
+            return new BatteryProviders(checkRun, FakeBattery.Shared, FakeBattery.Shared.SnapshotSource, null) { Start = start };
+        }
         return new BatteryProviders(false, null, new WindowsBatterySnapshotSource(), new PowerPlanManagerProbe(localAppData));
     }
+
+    /// <summary>The check run's starting values in use (<see cref="CheckRunStart.Default"/> outside a check run).</summary>
+    public CheckRunStart Start { get; private init; } = CheckRunStart.Default;
 
     /// <summary>The device check. Simulated: the fake backend only. Otherwise the real check (read-only).</summary>
     public DeviceSupport CheckDevice(BatterySnapshot snapshot, WriteGateContext gate, out IChargeLimitBackend? backend)

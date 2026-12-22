@@ -42,13 +42,26 @@ public static class LaunchGuard
     public static bool IsTestSwitch(string arg) =>
         TestSwitches.Any(s => arg.StartsWith(s, StringComparison.OrdinalIgnoreCase));
 
+    /// <summary>The app's link scheme. Windows starts the app with the link on the command line, by itself or after the marker below.</summary>
+    public const string LinkScheme = "battery-care-portal:";
+
+    /// <summary>How the Windows App SDK marks a protocol activation of a packaged app on its command line.</summary>
+    public const string ProtocolActivationMarker = "----ms-protocol:";
+
+    /// <summary>True when the command line comes from a link (protocol activation), whose text anyone can choose.</summary>
+    public static bool IsLinkActivation(IEnumerable<string> args) => args.Any(a =>
+        a.StartsWith(ProtocolActivationMarker, StringComparison.OrdinalIgnoreCase) ||
+        a.TrimStart('"').StartsWith(LinkScheme, StringComparison.OrdinalIgnoreCase));
+
     public static LaunchOptions Parse(IEnumerable<string> args, Func<string, string?> environment)
     {
         string? dataRoot = null;
         bool offScreen = false;
         double? exitAfter = null;
         var switches = new List<string>();
-        foreach (string a in args)
+        string[] all = args.ToArray();
+        // A link never starts a check run or sets a data root: its switches are ignored, whatever the link text holds.
+        foreach (string a in IsLinkActivation(all) ? Array.Empty<string>() : all)
         {
             if (!IsTestSwitch(a)) continue;
             switches.Add(a);
@@ -92,12 +105,31 @@ public static class LaunchGuard
         if (!Path.IsPathFullyQualified(root))
             return "Battery Care Portal will not start a check run: --data-root must be a full path.";
 
-        string full = Normalize(root);
-        if (!string.IsNullOrWhiteSpace(realLocalFolder) && Overlaps(full, Normalize(realLocalFolder)))
-            return "Battery Care Portal will not start a check run in the app's real data folder.";
-        if (!string.IsNullOrWhiteSpace(realLocalAppData))
+        // Judged twice: as written, and as the real target (no \\?\ prefix, every folder link followed), so neither a
+        // device path nor a junction or symbolic link can point a check run at the real data.
+        string full;
+        try { full = Normalize(root); }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException or IOException)
         {
-            string localAppData = Normalize(realLocalAppData);
+            return "Battery Care Portal will not start a check run: --data-root is not a usable path.";
+        }
+        foreach (string candidate in new[] { full, ResolveRealPath(full) }.Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            if (Judge(candidate, realLocalFolder, realLocalAppData) is { } refusal) return refusal;
+        }
+        return null;
+    }
+
+    private static string? Judge(string full, string? realLocalFolder, string realLocalAppData)
+    {
+        foreach (string? folder in new[] { realLocalFolder, ResolveIfSet(realLocalFolder) })
+        {
+            if (!string.IsNullOrWhiteSpace(folder) && Overlaps(full, Normalize(folder)))
+                return "Battery Care Portal will not start a check run in the app's real data folder.";
+        }
+        if (string.IsNullOrWhiteSpace(realLocalAppData)) return null;
+        foreach (string localAppData in new[] { Normalize(realLocalAppData), ResolveRealPath(Normalize(realLocalAppData)) }.Distinct(StringComparer.OrdinalIgnoreCase))
+        {
             if (IsSameOrInside(localAppData, full))
                 return "Battery Care Portal will not start a check run with --data-root at or above %LOCALAPPDATA%.";
             if (IsSameOrInside(full, Path.Combine(localAppData, "Packages")))
@@ -108,8 +140,88 @@ public static class LaunchGuard
         return null;
     }
 
+    private static string? ResolveIfSet(string? path) => string.IsNullOrWhiteSpace(path) ? null : ResolveRealPath(Normalize(path));
+
+    /// <summary>
+    /// The real location of <paramref name="path"/>: without a \\?\ or \\.\ prefix, and with every existing folder link
+    /// (junction or symbolic link) on the way followed to its final target. Parts that do not exist yet are kept as
+    /// written. Read-only; never throws.
+    /// </summary>
+    public static string ResolveRealPath(string path)
+    {
+        string current;
+        try { current = Normalize(path); }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException or IOException) { return path; }
+
+        // Each pass follows the first link found from the root down; a chain of links is followed at most this often.
+        for (int pass = 0; pass < 32; pass++)
+        {
+            string? root = Path.GetPathRoot(current);
+            if (string.IsNullOrEmpty(root)) return current;
+            string[] parts = current[root.Length..].Split('\\', StringSplitOptions.RemoveEmptyEntries);
+            string built = root;
+            string? resolved = null;
+            for (int i = 0; i < parts.Length; i++)
+            {
+                built = Path.Combine(built, parts[i]);
+                string? target = LinkTargetOf(built);
+                if (target is null) continue;
+                resolved = Normalize(Path.Combine([target, .. parts[(i + 1)..]]));
+                break;
+            }
+            if (resolved is null) return ExpandShortNames(current);
+            current = resolved;
+        }
+        return ExpandShortNames(current);
+    }
+
+    /// <summary>Expands 8.3 short names (C:\Users\ABCDEF~1) in the part of the path that exists. Read-only.</summary>
+    private static string ExpandShortNames(string path)
+    {
+        if (!path.Contains('~')) return path;
+        try
+        {
+            string existing = path;
+            while (!Directory.Exists(existing) && Path.GetDirectoryName(existing) is { } parent) existing = parent;
+            var buffer = new System.Text.StringBuilder(1024);
+            uint length = GetLongPathNameW(existing, buffer, (uint)buffer.Capacity);
+            if (length == 0 || length >= buffer.Capacity) return path;
+            return Normalize(buffer + path[existing.Length..]);
+        }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException or IOException)
+        {
+            return path;
+        }
+    }
+
+    [System.Runtime.InteropServices.DllImport("kernel32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode, SetLastError = true)]
+    private static extern uint GetLongPathNameW(string shortPath, System.Text.StringBuilder longPath, uint bufferLength);
+
+    private static string? LinkTargetOf(string folder)
+    {
+        try
+        {
+            var info = new DirectoryInfo(folder);
+            if (!info.Exists || info.LinkTarget is null) return null;
+            FileSystemInfo? final = info.ResolveLinkTarget(returnFinalTarget: true);
+            return final is null ? null : StripDevicePrefix(final.FullName);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException or System.Security.SecurityException)
+        {
+            return null;
+        }
+    }
+
+    private static string StripDevicePrefix(string path)
+    {
+        if (path.StartsWith(@"\\?\UNC\", StringComparison.OrdinalIgnoreCase)) return @"\\" + path[8..];
+        foreach (string prefix in new[] { @"\\?\", @"\\.\", @"\??\" })
+            if (path.StartsWith(prefix, StringComparison.Ordinal)) return path[prefix.Length..];
+        return path;
+    }
+
     private static string Normalize(string path) =>
-        Path.TrimEndingDirectorySeparator(Path.GetFullPath(path.Replace('/', '\\')));
+        Path.TrimEndingDirectorySeparator(Path.GetFullPath(StripDevicePrefix(path.Replace('/', '\\'))));
 
     /// <summary>True when <paramref name="path"/> is <paramref name="folder"/> or below it.</summary>
     private static bool IsSameOrInside(string path, string folder)

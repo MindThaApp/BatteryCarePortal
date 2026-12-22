@@ -42,7 +42,8 @@ public sealed record WelcomePanelInput(
     int? PreferredLimit,
     WelcomeStartupState StartupState,
     bool HasChargeController,
-    bool SavedStateUsable = true);
+    bool SavedStateUsable = true,
+    bool CheckRun = false);
 
 /// <summary>
 /// Derived state for step 2 (charge limit).
@@ -155,7 +156,9 @@ public static class WelcomePanelStateModel
         bool startupOffered = input.Plan.Steps.Contains(FirstRunStep.StartWithWindows);
         bool startupIsOn = IsStartupEnabled(input.StartupState);
         bool startupIsBlocked = IsStartupBlocked(input.StartupState);
-        bool startupSwitchEnabled = startupOffered && !startupIsBlocked && input.StartupState != WelcomeStartupState.Unavailable;
+        // A check run never changes the real Start with Windows entry: the switch is off and says why.
+        bool startupSwitchEnabled = startupOffered && !input.CheckRun && !startupIsBlocked && input.StartupState != WelcomeStartupState.Unavailable;
+        string? startupDetailKey = input.CheckRun ? "FirstRunStartupCheckRun" : startupIsBlocked ? "FirstRunStartupBlocked" : null;
 
         var startupSection = new WelcomeStartupSectionState(
             ShowStartupAndNotifyPanels: startupOffered,
@@ -163,8 +166,8 @@ public static class WelcomePanelStateModel
             StartupIsOn: startupIsOn,
             StartupIsBlocked: startupIsBlocked,
             StartupSwitchEnabled: startupSwitchEnabled,
-            ShowStartupBlockedDetail: startupOffered && startupIsBlocked,
-            StartupDetailResourceKey: startupIsBlocked ? "FirstRunStartupBlocked" : null);
+            ShowStartupBlockedDetail: startupOffered && startupDetailKey is not null,
+            StartupDetailResourceKey: startupDetailKey);
 
         return new WelcomePanelState(
             StepIndex: stepIndex,
@@ -208,8 +211,8 @@ public static class WelcomePanelStateModel
     public static bool CanStartLimitAction(bool isBusy, bool hasChargeController, bool limitApplied) =>
         !isBusy && hasChargeController && !limitApplied;
 
-    public static bool CanToggleStartupOn(bool isLoading, bool switchIsOn, bool switchIsEnabled, WelcomeStartupState currentState) =>
-        !isLoading && switchIsOn && switchIsEnabled && !IsStartupEnabled(currentState);
+    public static bool CanToggleStartupOn(bool isLoading, bool switchIsOn, bool switchIsEnabled, WelcomeStartupState currentState, bool checkRun = false) =>
+        !checkRun && !isLoading && switchIsOn && switchIsEnabled && !IsStartupEnabled(currentState);
 
     public static bool IsCompactHero(double effectiveTextFactor, double pagesActualHeight) =>
         effectiveTextFactor > CompactHeroTextFactorThreshold || pagesActualHeight < CompactHeroHeightThreshold;

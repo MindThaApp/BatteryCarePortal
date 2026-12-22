@@ -170,10 +170,13 @@ public sealed partial class WelcomePanel : UserControl
         PreferredLimit: _preferredLimit,
         StartupState: MapStartupState(_startupState),
         HasChargeController: AppServices.Charge is not null,
-        SavedStateUsable: _savedStateProblem is null));
+        SavedStateUsable: _savedStateProblem is null,
+        CheckRun: AppComposition.IsCheckRun));
 
     private async Task LoadStartupStateAsync()
     {
+        // A check run never reaches the real Start with Windows entry, not even to read it.
+        if (AppComposition.IsCheckRun) { _startupState = null; return; }
         try { _startupState = (await StartupTask.GetAsync(StartupTaskId)).State; }
         catch (Exception) { _startupState = null; }
         // Already on: show it as on; the page never turns it off.
@@ -506,7 +509,8 @@ public sealed partial class WelcomePanel : UserControl
     // Only an explicit switch on opts in; an already-on task is left alone.
     private async void OnStartupToggled(object sender, RoutedEventArgs e)
     {
-        if (!WelcomePanelStateModel.CanToggleStartupOn(_loading, StartupSwitch.IsOn, StartupSwitch.IsEnabled, MapStartupState(_startupState))) return;
+        if (!WelcomePanelStateModel.CanToggleStartupOn(_loading, StartupSwitch.IsOn, StartupSwitch.IsEnabled, MapStartupState(_startupState),
+                checkRun: AppComposition.IsCheckRun)) return;
         PrefsInfo.IsOpen = false;
         try
         {

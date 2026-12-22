@@ -14,7 +14,7 @@ The two files involved:
 |---|---|---|---|
 | Damaged | `charge-intent.json` containing `{ this is not the app's JSON`, and a valid `charge-originals.json` containing `{ "Version": 1, "Originals": [ { "BackendId": "fake", "CapturedUtc": "2026-12-01T00:00:00+00:00", "Values": { "Limit": "100", "Start": "" } } ] }` | The saved charge settings are damaged | Reset app state |
 | Newer | `charge-intent.json` containing `{ "Version": 2, "BackendId": "fake", "Managed": false }` | The saved settings come from a newer version | Update app |
-| Lost originals | `charge-intent.json` containing `{ "Version": 1, "BackendId": "fake", "Managed": true, "LimitOn": true, "Limit": 80 }` and **no** `charge-originals.json` | The laptop's original charge settings are missing or damaged | Reset app state |
+| Lost originals | `charge-intent.json` containing `{ "Version": 1, "BackendId": "fake", "Managed": true, "LimitOn": true, "Limit": 80 }` and **no** `charge-originals.json` | The laptop's original charge settings are missing or damaged | Reset app state (Turn off with the limit on, see below) |
 | Damaged originals | `charge-originals.json` containing `{ this is not the app's JSON` | Same as lost originals | Reset app state |
 | Locked | A valid `charge-intent.json`, for example `{ "Version": 1, "BackendId": "fake", "Managed": false, "LimitOn": false, "Limit": 100 }`, that the current user may not read (see below) | Another program is using the saved settings | Check again |
 
@@ -27,8 +27,30 @@ is dropped with a note; it is never applied.
 In the two originals states the one action depends on what the laptop reports. With no limit (the simulated battery
 starts that way) it is **Reset app state**. With a limit still on it is **Turn off** instead: on the user's click
 only, it sets the limit to 100 % and the status line says the exact factory setting can't be restored. It never
-writes while a state file is locked or from a newer version. After it, the page offers **Reset app state**. A check run
-therefore shows **Reset app state** in these states; the test `ChargingGuardActionsTests` covers the Turn off state.
+writes while a state file is locked or from a newer version. After it, the page offers **Reset app state** when the
+originals file is damaged; with a missing file the page is simply ready. When Power Plan Manager manages charging, the
+page offers **Open Power Plan Manager** instead of Turn off, because the app may not change the limit then. When the
+limit can't be read, it offers **Check again**. Use the start file below to reach these states in a check run.
+
+With a newer `charge-intent.json` and a usable `charge-originals.json`, the page also shows **Restore laptop
+defaults**: the restore does not need the intent file.
+
+## Starting values of the simulated battery
+
+A check run reads `check-run-start.json` from its data root, once, at start. It sets only the simulated battery: the
+starting charge limit, whether the limit can be read, and whether Power Plan Manager manages charging. A normal start
+never reads this file, and the app never writes it. Anything it does not know (a missing or unreadable file, broken
+JSON, an unknown field, a `Version` other than 1, a limit outside 50 to 100) gives the defaults: limit 100 %, readable,
+no Power Plan Manager. Every field but `Version` is optional.
+
+| State | Prepare in an empty data root | Primary action |
+|---|---|---|
+| Limit on at 80 %, originals saved | `check-run-start.json` containing `{ "Version": 1, "Limit": 80 }`, `charge-intent.json` containing `{ "Version": 1, "BackendId": "fake", "Managed": true, "LimitOn": true, "Limit": 80 }` and `charge-originals.json` containing `{ "Version": 1, "Originals": [ { "BackendId": "fake", "CapturedUtc": "2026-12-01T00:00:00+00:00", "Values": { "Limit": "100", "Start": "" } } ] }` | None: the page is ready, limit on |
+| Limit on at 80 %, originals lost | `check-run-start.json` containing `{ "Version": 1, "Limit": 80 }`, `charge-intent.json` containing `{ "Version": 1, "BackendId": "fake", "Managed": true, "LimitOn": true, "Limit": 80 }` and **no** `charge-originals.json` | Turn off |
+| Limit can't be read | `check-run-start.json` containing `{ "Version": 1, "LimitReadable": false }`. Add the lost-originals intent above to see **Check again** on the Charging page | Check again (with lost originals) |
+| Power Plan Manager manages charging | `check-run-start.json` containing `{ "Version": 1, "Limit": 80, "PowerPlanManagerManagesCharging": true }`. Add the lost-originals intent above to see Open Power Plan Manager in place of Turn off | Open Power Plan Manager |
+
+The test `CheckRunLaunchHardeningTests` reads these exact start files.
 
 **Reset app state** is shown only in the damaged and originals states, where it can work; with usable files it is
 never offered.
