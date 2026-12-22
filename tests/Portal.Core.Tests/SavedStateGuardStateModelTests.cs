@@ -56,7 +56,8 @@ public sealed class SavedStateGuardStateModelTests
     {
         Guard.Locked => (ChargingPageState.StateFileLocked, "ChargeStatusStateFileLocked", ChargingPrimaryAction.ReadSavedStateAgain),
         Guard.Damaged => (ChargingPageState.StateFileUnusable, "ChargeStatusStateFileUnusable", ChargingPrimaryAction.ResetAppState),
-        Guard.Newer => (ChargingPageState.StateFileNewer, "ChargeStatusStateFileNewer", ChargingPrimaryAction.UpdateApp),
+        // Only the intent is newer and the originals are good: Restore still works, and the status line says so.
+        Guard.Newer => (ChargingPageState.StateFileNewer, "ChargeStatusStateFileNewerRestore", ChargingPrimaryAction.UpdateApp),
         Guard.LostOriginals => (ChargingPageState.OriginalsUnusable, "ChargeStatusOriginalsUnusableLimitOn", ChargingPrimaryAction.TurnOffLimit),
         _ => throw new ArgumentOutOfRangeException(nameof(guard)),
     };
@@ -76,11 +77,12 @@ public sealed class SavedStateGuardStateModelTests
         Assert.True(page.SavedStateBlocked);
         Assert.False(page.ShowLimitCard);
         Assert.False(page.ShowTopUpCard);
-        Assert.False(page.ShowRestoreCard);
+        // The controller restores with a newer intent file and good originals, so only that guard keeps Restore.
+        Assert.Equal(guard == Guard.Newer, page.ShowRestoreCard);
         Assert.False(page.CanToggleLimit);
         Assert.False(page.CanEditValue);
         Assert.False(page.CanApplyValue);
-        Assert.False(page.CanRestore);
+        Assert.Equal(guard == Guard.Newer, page.CanRestore);
         Assert.False(page.CanStartTopUp);
         Assert.False(page.CanStopTopUp);
         Assert.False(page.CanNoticePrimary);
