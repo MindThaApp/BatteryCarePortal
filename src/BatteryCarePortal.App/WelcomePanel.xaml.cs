@@ -139,7 +139,10 @@ public sealed partial class WelcomePanel : UserControl
         // Read only: the value the button would use. Nothing is written here.
         _preferredLimit = null;
         ChargeStatusView status = await Task.Run(() => ChargeStatusView.Build(null, false));
-        _savedStateProblem = status.SavedStateUsable ? null : status.Sentence;
+        // The welcome has no Check again button, so a cause whose Charging-page sentence names one gets the welcome's own text.
+        string welcomeKey = WelcomePanelStateModel.SavedStateTextKey(status.Kind);
+        _savedStateProblem = status.SavedStateUsable ? null
+            : welcomeKey == ChargeStatusSentence.ResourceKey(status.Kind) ? status.Sentence : Strings.Get(welcomeKey);
         if (OffersLimit && AppServices.Charge is { } controller)
             _preferredLimit = await Task.Run<int?>(() =>
             {
@@ -408,8 +411,16 @@ public sealed partial class WelcomePanel : UserControl
         NextButton.IsEnabled = state.NextButtonEnabled;
         SkipButton.IsEnabled = state.SkipButtonEnabled;
         RecommendedButton.IsEnabled = state.RecommendedButtonEnabled;
+        // Disabled, it says why in its tooltip and help text; enabled, it gets its own text back.
+        _recommendedOwnTip ??= (ToolTipService.GetToolTip(RecommendedButton), AutomationProperties.GetHelpText(RecommendedButton));
+        ControlHint hint = ControlHints.For(state.RecommendedButtonEnabled,
+            state.RecommendedDisabledReasonKey is { } reason ? Strings.Get(reason) : null, _recommendedOwnTip.Value.ToolTip, _recommendedOwnTip.Value.HelpText);
+        ToolTipService.SetToolTip(RecommendedButton, hint.ToolTip);
+        AutomationProperties.SetHelpText(RecommendedButton, hint.HelpText);
         ActionButton.IsEnabled = state.LimitSection.ActionButtonEnabled;
     }
+
+    private (object? ToolTip, string? HelpText)? _recommendedOwnTip;
 
     private void UpdateEnabled() => ApplyEnabled(EvaluateState());
 

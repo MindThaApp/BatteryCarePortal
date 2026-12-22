@@ -636,6 +636,10 @@
   <data name="ChargeValueDiscardedSavedState" xml:space="preserve"><value>Your unapplied choice was cleared because the app's saved charge settings can't be used right now. Nothing was changed.</value></data>
   <data name="ChargeActionResetStateTip" xml:space="preserve"><value>Renames the unusable saved state file; nothing is deleted.</value></data>
   <data name="ChargeDisabledBusy" xml:space="preserve"><value>A charge-limit change is already in progress.</value></data>
+  <data name="ChargeDisabledValueActive" xml:space="preserve"><value>Your laptop already uses this value. Choose another value to apply.</value></data>
+  <data name="WelcomeRecommendedBlockedTip" xml:space="preserve"><value>Not available until the app's saved charge settings can be used. Finish here and open the Charging page to fix them.</value></data>
+  <data name="WelcomeRecommendedBusyTip" xml:space="preserve"><value>Wait until the charge-limit change has finished.</value></data>
+  <data name="WelcomeSavedStateLocked" xml:space="preserve"><value>Another program is using the app's saved charge settings, so the app does not change anything. Finish here, then open the Charging page to read them again.</value></data>
   <data name="CopyDetails" xml:space="preserve"><value>Copy details</value></data>
   <data name="CopyDetailsTip" xml:space="preserve"><value>Copy the whole message, including any error code, to paste it into a report.</value></data>
   <data name="ChargeDisabledLimitOff" xml:space="preserve"><value>Turn on the charge limit first to apply a target.</value></data>

@@ -102,7 +102,11 @@ public sealed record WelcomePanelState(
     bool SkipButtonEnabled,
     bool RecommendedButtonEnabled,
     WelcomeLimitSectionState LimitSection,
-    WelcomeStartupSectionState StartupSection);
+    WelcomeStartupSectionState StartupSection)
+{
+    /// <summary>Why "Start with recommended settings" is disabled (its tooltip), or null when it works.</summary>
+    public string? RecommendedDisabledReasonKey { get; init; }
+}
 
 /// <summary>
 /// Pure state model for <c>WelcomePanel</c>: computes step visibility, footer buttons,
@@ -182,10 +186,22 @@ public static class WelcomePanelStateModel
             BackButtonEnabled: !busy && !isFirst,
             NextButtonEnabled: !busy,
             SkipButtonEnabled: !busy,
-            RecommendedButtonEnabled: !busy,
+            // The recommended settings finish the welcome; while the saved charge settings block every change the user
+            // should see the cause first (on the Charging page), so the button says why it is off.
+            RecommendedButtonEnabled: !busy && input.SavedStateUsable,
             LimitSection: limitSection,
-            StartupSection: startupSection);
+            StartupSection: startupSection)
+        {
+            RecommendedDisabledReasonKey = !input.SavedStateUsable ? "WelcomeRecommendedBlockedTip" : busy ? "WelcomeRecommendedBusyTip" : null,
+        };
     }
+
+    /// <summary>
+    /// The sentence a welcome step shows for a saved-state cause. The welcome has no Check again button, so the locked
+    /// cause gets its own text that does not name one; every other cause keeps the Charging page's sentence.
+    /// </summary>
+    public static string SavedStateTextKey(ChargeStatusKind kind) =>
+        kind == ChargeStatusKind.StateFileLocked ? "WelcomeSavedStateLocked" : ChargeStatusSentence.ResourceKey(kind);
 
     public static bool IsStartupEnabled(WelcomeStartupState state) =>
         state is WelcomeStartupState.Enabled or WelcomeStartupState.EnabledByPolicy;

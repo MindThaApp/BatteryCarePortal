@@ -121,12 +121,15 @@ public sealed partial class ChargingPage : Page
             CanStartTopUp = view.CanStartTopUp,
             CanStopTopUp = view.CanStopTopUp,
         };
-        _lastInput = stateInput;
         ChargingPageStateView sv = ChargingPageStateModel.Resolve(stateInput);
 
         BetaChip.Visibility = gate.Decision == WriteGateDecision.BetaOptIn ? Visibility.Visible : Visibility.Collapsed;
         // A saved-state guard drops an unapplied choice (with a note): it is never applied to a file the app cannot use.
         ConfigureCapabilities(controller, state, intent, savedStateUsable: !sv.SavedStateBlocked);
+        // Apply works only for a value other than the limit the laptop reports now.
+        stateInput = stateInput with { ValueIsActive = _valueIsActive };
+        _lastInput = stateInput;
+        sv = ChargingPageStateModel.Resolve(stateInput);
         ShowState(controller.Capabilities, state);
         ShowNotice(sv.SavedStateBlocked ? null : intent);
         ShowTopUp(view);
@@ -266,8 +269,18 @@ public sealed partial class ChargingPage : Page
         ShowValueEdit(edit);
     }
 
+    private bool _valueIsActive;
+
     private void ShowValueEdit(ChargeValueEditView edit)
     {
+        bool active = edit.DisplayValue is int shown && edit.ActiveLimit == shown;
+        if (active != _valueIsActive)
+        {
+            _valueIsActive = active;
+            // A slider move changes only this: Apply and its reason follow at once, without reading the laptop.
+            _lastInput = _lastInput with { ValueIsActive = active };
+            if (_lastInput.HasController) ApplyStateView(ChargingPageStateModel.Resolve(_lastInput), _lastInput.Busy ? ChargeStatusView.SentenceFor(ChargeStatusKind.Writing) : UnavailableText.Text);
+        }
         PendingBadge.Visibility = edit.PendingKey is not null ? Visibility.Visible : Visibility.Collapsed;
         PendingText.Text = edit.PendingKey is { } key ? Strings.Get(key) : string.Empty;
         if (edit.DiscardedKey is { } discardedKey) ShowStatus(InfoBarSeverity.Informational, Strings.Get(discardedKey));

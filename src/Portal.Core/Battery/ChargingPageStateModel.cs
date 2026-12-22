@@ -57,6 +57,8 @@ public sealed record ChargingPageStateInput
     public bool LimitReportedOff { get; init; }
     public bool CanStartTopUp { get; init; }
     public bool CanStopTopUp { get; init; }
+    /// <summary>The value the page shows is the limit the laptop reports now, so Apply would change nothing.</summary>
+    public bool ValueIsActive { get; init; }
 }
 
 /// <summary>Resolved UI state for the Charging page: one honest status line, one primary fix action, and exact control availability.</summary>
@@ -248,7 +250,8 @@ public static class ChargingPageStateModel
             ShowResetPanel = false,
             CanToggleLimit = true,
             CanEditValue = true,
-            CanApplyValue = input.LimitIsOn,
+            // Apply changes something only for another value than the one the laptop reports now.
+            CanApplyValue = input.LimitIsOn && !input.ValueIsActive,
             CanRestore = true,
             CanStartTopUp = input.CanStartTopUp,
             CanStopTopUp = input.CanStopTopUp,
@@ -257,7 +260,7 @@ public static class ChargingPageStateModel
             CanNoticePrimary = true,
             CanNoticeSecondary = true,
             ControlsDisabledReasonKey = null,
-            ApplyDisabledReasonKey = input.LimitIsOn ? null : "ChargeDisabledLimitOff",
+            ApplyDisabledReasonKey = !input.LimitIsOn ? "ChargeDisabledLimitOff" : input.ValueIsActive ? "ChargeDisabledValueActive" : null,
         };
     }
 
