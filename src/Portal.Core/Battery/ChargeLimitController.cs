@@ -188,13 +188,13 @@ public sealed class ChargeLimitController
             if (!gate.Allowed) return Refused(gate.Refusal, gate.Message);
             if (!TryLoadIntent(out ChargeIntent? previous)) return StateFileUnavailable();
             if (EnsureOriginals() is { } failed) return failed;
-            // Checked again just before anything is written: the reads above may have hung.
+            // Checked again before the intent is saved: the reads above may have hung. The backend's own reads follow; see MayStartWrite.
             if (Stale(change) is { } late) return late;
 
             var next = new ChargeIntent { BackendId = Backend.Id, Managed = true, LimitOn = target < 100, Limit = target, UpdatedUtc = _time.GetUtcNow() };
             if (!_intents.TrySave(next)) return StateFileUnavailable();
 
-            ChargeActionResult result = await WriteLimitAsync(target, allowPrompt: true, cancellationToken).ConfigureAwait(false);
+            ChargeActionResult result = await WriteLimitAsync(target, allowPrompt: true, change, cancellationToken).ConfigureAwait(false);
             if (!WriteMayHaveHappened(result)) RevertIntent(previous);
             return result;
         }
@@ -230,7 +230,7 @@ public sealed class ChargeLimitController
             if (intentUsable && !_intents.TrySave(new ChargeIntent { BackendId = Backend.Id, Managed = false, UpdatedUtc = _time.GetUtcNow() }))
                 return StateFileUnavailable();
 
-            ChargeActionResult result = await WriteLimitAsync(100, allowPrompt: true, cancellationToken).ConfigureAwait(false);
+            ChargeActionResult result = await WriteLimitAsync(100, allowPrompt: true, change, cancellationToken).ConfigureAwait(false);
             if (intentUsable && !WriteMayHaveHappened(result)) RevertIntent(previous);
             return result;
         }
@@ -278,7 +278,7 @@ public sealed class ChargeLimitController
             if (!_intents.TrySave(next)) return StateFileUnavailable();
 
             // Never with a prompt: a write that needs the administrator helper now (Lenovo access denied) could not be undone unattended either.
-            ChargeActionResult result = await WriteLimitAsync(100, allowPrompt: false, cancellationToken).ConfigureAwait(false);
+            ChargeActionResult result = await WriteLimitAsync(100, allowPrompt: false, change, cancellationToken).ConfigureAwait(false);
             if (!WriteMayHaveHappened(result)) RevertIntent(previous);
             return result;
         }
@@ -341,8 +341,9 @@ public sealed class ChargeLimitController
             if (intentFileUsable && !_intents.TrySave(new ChargeIntent { BackendId = Backend.Id, Managed = false, UpdatedUtc = _time.GetUtcNow() }))
                 return StateFileUnavailable();
 
-            BackendWriteResult write = await Backend.RestoreAsync(original, cancellationToken).ConfigureAwait(false);
-            ChargeActionResult result = Verify(write, state => ReadBackVerifier.CompareRestore(expected, state));
+            ChargeActionResult? tooLate = null;
+            BackendWriteResult write = await Backend.RestoreAsync(original, MayStartWrite(change, r => tooLate = r), cancellationToken).ConfigureAwait(false);
+            ChargeActionResult result = tooLate ?? Verify(write, state => ReadBackVerifier.CompareRestore(expected, state));
             if (intentFileUsable && !WriteMayHaveHappened(result)) RevertIntent(previous);
             return result;
         }
@@ -552,7 +553,9 @@ public sealed class ChargeLimitController
             else
             {
                 writeStarted = true;
-                result = await WriteLimitAsync(intent.Limit, allowPrompt, cancellationToken).ConfigureAwait(false);
+                result = await WriteLimitAsync(intent.Limit, allowPrompt, change, cancellationToken).ConfigureAwait(false);
+                // As the check above: the click ran out during the backend's own reads, so everything stays as it is.
+                if (result.Status is ChargeActionStatus.ClickExpired or ChargeActionStatus.Superseded) return result;
             }
 
             DateTimeOffset time = _time.GetUtcNow();
@@ -599,16 +602,32 @@ public sealed class ChargeLimitController
             _intents.TrySave(intent with { TopUpActive = false, TopUpUntil = null, NeedsReapply = false, ReapplyFailed = true, UpdatedUtc = _time.GetUtcNow() });
     }
 
-    private async Task<ChargeActionResult> WriteLimitAsync(int limit, bool allowPrompt, CancellationToken cancellationToken)
+    private async Task<ChargeActionResult> WriteLimitAsync(int limit, bool allowPrompt, long? change, CancellationToken cancellationToken)
     {
-        var request = new ChargeLimitRequest { Limit = limit, AllowElevationPrompt = allowPrompt };
-        // For a hardware session: the real time from the click to the write's start (reads under the lock included),
-        // checked against ChargeWriteLock.ClickValidFor.
+        ChargeActionResult? tooLate = null;
+        var request = new ChargeLimitRequest { Limit = limit, AllowElevationPrompt = allowPrompt, MayStartWrite = MayStartWrite(change, r => tooLate = r) };
+        BackendWriteResult result = await Backend.ApplyAsync(request, cancellationToken).ConfigureAwait(false);
+        return tooLate ?? Verify(result, state => ReadBackVerifier.Compare(request, state));
+    }
+
+    /// <summary>
+    /// What the backend asks after its last read, right before the write: the last check of <see cref="Stale"/>, because
+    /// those reads may have hung as well. <paramref name="stopped"/> gets the reason when nothing may be written any more.
+    /// Work without a click (<paramref name="change"/> null) may always write.
+    /// </summary>
+    private Func<bool> MayStartWrite(long? change, Action<ChargeActionResult> stopped) => () =>
+    {
+        if (Stale(change) is { } late)
+        {
+            stopped(late);
+            return false;
+        }
+        // For a hardware session: the real time from the click to the write's start (every read included), checked
+        // against ChargeWriteLock.ClickValidFor.
         if (_writeLock.SinceNewestClick is TimeSpan since)
             System.Diagnostics.Debug.WriteLine($"BatteryCarePortal: limit write starts {since.TotalMilliseconds:0} ms after the newest click (a click is good for {ChargeWriteLock.ClickValidFor.TotalSeconds:0} s)");
-        BackendWriteResult result = await Backend.ApplyAsync(request, cancellationToken).ConfigureAwait(false);
-        return Verify(result, state => ReadBackVerifier.Compare(request, state));
-    }
+        return true;
+    };
 
     /// <summary>False only for outcomes where the firmware certainly was not changed, so the previous intent can stand.</summary>
     private static bool WriteMayHaveHappened(ChargeActionResult result) => !result.NotAttempted && result.Status is not (
@@ -731,7 +750,7 @@ public sealed class ChargeLimitController
     private static ChargeActionResult Busy() => new(ChargeActionStatus.Busy, "Another change is still running.") { NotAttempted = true };
 
     /// <summary>
-    /// Checked while holding the write lock, first and again just before anything is written: a newer change was made
+    /// Checked while holding the write lock: first, before the intent is saved, and right before the write: a newer change was made
     /// after this one was asked for, or its click is older than <see cref="ChargeWriteLock.ClickValidFor"/>. Null when it may write.
     /// </summary>
     private ChargeActionResult? Stale(long? change) =>

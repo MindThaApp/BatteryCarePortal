@@ -370,8 +370,9 @@ public sealed partial class TrayFlyoutPanel : UserControl
             bool busyNow = _runner.IsBusy || controller?.IsBusy == true;
             if (busy != busyNow) _again = true;
             // These reads started after the last write let go (nothing busy at their start or end) and no write started or
-            // ended meanwhile: the charge controls may follow them again.
-            if (TrayReadRule.ReadAfterWrite(busy, busyNow, read) && writeEpoch == _writeEpoch) _readSinceWrite = true;
+            // ended meanwhile: the charge controls may follow them again. Any other read turns them off until the next one
+            // (the write's end asks for it), as it does the tray menu's item.
+            _readSinceWrite = TrayReadRule.ReadAfterWrite(busy, busyNow, read) && writeEpoch == _writeEpoch;
 
             DeviceText.Text = support is null ? string.Empty : DeviceNameText.Join(support.Device.Manufacturer,
                 support.Device.Family.Length > 0 ? support.Device.Family : support.Device.Model);

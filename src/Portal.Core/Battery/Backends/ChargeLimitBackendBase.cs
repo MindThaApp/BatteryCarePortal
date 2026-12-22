@@ -123,7 +123,7 @@ public abstract class ChargeLimitBackendBase : IChargeLimitBackend
         gate = WriteGate.Evaluate(GateInput(HasReadBackStep(plan), includeOwner: false));
         if (!gate.Allowed) return BackendWriteResult.Refused(gate);
 
-        BackendWriteResult result = await RunPlanAsync(plan, request.AllowElevationPrompt, cancellationToken).ConfigureAwait(false);
+        BackendWriteResult result = await RunPlanAsync(plan, request.AllowElevationPrompt, request.MayStartWrite, cancellationToken).ConfigureAwait(false);
         return VerifyAfterWrite(result, state => ReadBackVerifier.Compare(request, state));
     }
 
@@ -137,9 +137,9 @@ public abstract class ChargeLimitBackendBase : IChargeLimitBackend
         ApplyAsync(new ChargeLimitRequest { ChargingPaused = paused }, cancellationToken);
 
     public Task<BackendWriteResult> RestoreAsync(BackendOriginalState original, CancellationToken cancellationToken = default) =>
-        RestoreAsync(original, allowElevationPrompt: true, cancellationToken);
+        RestoreAsync(original, mayStartWrite: null, cancellationToken);
 
-    public async Task<BackendWriteResult> RestoreAsync(BackendOriginalState original, bool allowElevationPrompt, CancellationToken cancellationToken = default)
+    public async Task<BackendWriteResult> RestoreAsync(BackendOriginalState original, Func<bool>? mayStartWrite, CancellationToken cancellationToken = default)
     {
         if (original.BackendId != Id) return BackendWriteResult.FailBeforeWrite("The saved original values belong to a different backend.");
         WriteGateResult gate = WriteGate.Evaluate(GateInput(planHasReadBack: true, includeOwner: true));
@@ -162,7 +162,7 @@ public abstract class ChargeLimitBackendBase : IChargeLimitBackend
         gate = WriteGate.Evaluate(GateInput(HasReadBackStep(plan), includeOwner: false));
         if (!gate.Allowed) return BackendWriteResult.Refused(gate);
 
-        BackendWriteResult result = await RunPlanAsync(plan, allowElevationPrompt, cancellationToken).ConfigureAwait(false);
+        BackendWriteResult result = await RunPlanAsync(plan, allowPrompt: true, mayStartWrite, cancellationToken).ConfigureAwait(false);
         return VerifyAfterWrite(result, state => ReadBackVerifier.CompareRestore(expected, state));
     }
 
@@ -197,11 +197,16 @@ public abstract class ChargeLimitBackendBase : IChargeLimitBackend
 
     protected abstract BatteryWritePlan? BuildRestorePlan(BackendOriginalState original, ChargeLimitState current, out string? error);
 
-    protected virtual async Task<BackendWriteResult> RunPlanAsync(BatteryWritePlan plan, bool allowPrompt, CancellationToken cancellationToken)
+    /// <summary>
+    /// Runs the plan's writes. <paramref name="mayStartWrite"/> (<see cref="ChargeLimitRequest.MayStartWrite"/>) is asked
+    /// here, after every read that built the plan, and right before each way to write.
+    /// </summary>
+    protected virtual async Task<BackendWriteResult> RunPlanAsync(BatteryWritePlan plan, bool allowPrompt, Func<bool>? mayStartWrite, CancellationToken cancellationToken)
     {
         if (!HasReadBackStep(plan))
             return BackendWriteResult.FailBeforeWrite("This change cannot be read back from the firmware, so it was not made.") with { Refusal = WriteRefusal.NoReadBack };
         if (!allowPrompt) return BackendWriteResult.ElevationNeeded();
+        if (mayStartWrite?.Invoke() == false) return BackendWriteResult.TooLate();
         BatteryWritePlanResult result = await Executor.ExecuteAsync(plan, cancellationToken).ConfigureAwait(false);
         if (result.Cancelled) return BackendWriteResult.UserCancelled();
         ChargeLimitState readBack = GetState();

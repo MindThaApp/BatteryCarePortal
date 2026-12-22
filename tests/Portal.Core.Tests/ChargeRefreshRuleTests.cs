@@ -324,4 +324,45 @@ public sealed class ChargeRefreshRuleTests
         await Assert.ThrowsAsync<IOException>(() => flight.RunAsync(() => throw new IOException("read failed")));
         Assert.True(flight.RunAsync(() => Task.CompletedTask).IsCompletedSuccessfully);
     }
+
+    /// <summary>
+    /// Red before the fix: showing a reading threw (a XAML call can throw a COMException) while a newer refresh waited, and
+    /// that refresh was never run, so the page kept the old state.
+    /// </summary>
+    [Fact]
+    public async Task A_refresh_asked_for_meanwhile_still_runs_when_showing_the_first_reading_throws()
+    {
+        _onApply = () =>
+        {
+            if (AppliedCount == 1) throw new System.Runtime.InteropServices.COMException("The first reading could not be shown.");
+        };
+        Task<bool> first = Refresh();
+        Assert.False(await Refresh());
+
+        Answer(0);
+        await Until(() => ReadCount == 2);
+        Assert.Equal(2, ReadCount);
+        Answer(1);
+
+        Assert.True(await first.WaitAsync(TimeSpan.FromSeconds(5)));
+        Assert.Equal(new[] { 0, 1 }, _applied.Select(a => a.Reads));
+    }
+
+    /// <summary>With nothing waiting the error still reaches the caller (the page shows it), and the next refresh runs.</summary>
+    [Fact]
+    public async Task An_error_while_showing_the_only_reading_reaches_the_caller_and_the_next_refresh_runs()
+    {
+        _onApply = () =>
+        {
+            if (AppliedCount == 1) throw new System.Runtime.InteropServices.COMException("not shown");
+        };
+        Task<bool> first = Refresh();
+        Answer(0);
+        await Assert.ThrowsAsync<System.Runtime.InteropServices.COMException>(() => first.WaitAsync(TimeSpan.FromSeconds(5)));
+
+        Task<bool> second = Refresh();
+        Answer(1);
+        Assert.True(await second.WaitAsync(TimeSpan.FromSeconds(5)));
+        Assert.Equal(2, AppliedCount);
+    }
 }

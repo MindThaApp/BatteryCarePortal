@@ -142,4 +142,72 @@ public sealed class TrayLimitMenuSequenceTests : IDisposable
         ShowsTheLaptop("after the click", On);
         Assert.True(_item.ShownOn);
     }
+
+    /// <summary>A limit other than 80 (75, set on the Charging page) shows as on, and the click aims at off; the glyph's tick is that value.</summary>
+    [Fact]
+    public async Task A_limit_of_75_shows_as_on_and_the_click_turns_it_off()
+    {
+        Assert.True((await _controller.SetLimitAsync(true, 75, change: _controller.IssueChange()).WaitAsync(Wait)).Succeeded);
+        await TrayUpdates();
+        ShowsTheLaptop("75 from the page", 75);
+        Assert.Equal(75, _item.ShownLimit);
+
+        await ClickMenu("off from 75", Off);
+        Assert.Equal(Off, _item.ShownLimit);
+    }
+
+    /// <summary>The app's own limit is 75 and the laptop lost it: the item shows off, and the click writes 75, not 80.</summary>
+    [Fact]
+    public async Task With_a_saved_limit_of_75_the_click_on_an_item_showing_off_writes_75()
+    {
+        Assert.True((await _controller.SetLimitAsync(true, 75, change: _controller.IssueChange()).WaitAsync(Wait)).Succeeded);
+        await _battery.Backend.SetLimitAsync(Off);
+        await TrayUpdates();
+        ShowsTheLaptop("lost", Off);
+
+        await ClickMenu("on again", 75);
+        Assert.Equal(75, _item.ShownLimit);
+    }
+
+    /// <summary>
+    /// Red before the fix, on the path of a real backend: the limit is on, one read is refused (access denied, or any
+    /// error after wake), and the menu showed off and could be clicked, so the click could only turn it on.
+    /// </summary>
+    [Theory]
+    [InlineData(80, Portal.Core.Battery.Backends.DeviceIoResult.ErrorAccessDenied)]
+    [InlineData(80, 31)]
+    [InlineData(60, 31)]
+    public async Task One_failed_read_keeps_the_check_and_stops_the_click_until_a_read_works(int percent, int error)
+    {
+        var driver = new FakeEnergyDriver();
+        var wmi = new FakeWmiReader();
+        wmi.Add("Win32_ComputerSystem", new() { ["Manufacturer"] = "LENOVO" });
+        var backend = new Portal.Core.Battery.Backends.LenovoConservationBackend(wmi, new RecordingExecutor(), driver, null, percent)
+        {
+            GateContext = new WriteGateContext { BetaOptIn = () => true },
+        };
+        Assert.True(backend.Detect());
+        string folder = Path.Combine(_folder, "lenovo");
+        var controller = new ChargeLimitController(backend, new OriginalStateStore(folder), new ChargeIntentStore(folder), null, _lock);
+        Assert.True((await controller.SetLimitAsync(true, change: controller.IssueChange()).WaitAsync(Wait)).Succeeded);
+
+        bool Read()
+        {
+            DeliverLockEvents();
+            return _item.StatusRead(controller.BeginRead(), savedStateUsable: true, controller.ReadState().Limit);
+        }
+        Assert.True(Read());
+        Assert.Equal(percent, _item.ShownLimit);
+
+        driver.FailAllWith = error;
+        Assert.False(Read());
+        Assert.True(_item.ShownOn);
+        Assert.Equal(percent, _item.ShownLimit);
+
+        driver.FailAllWith = null;
+        Assert.True(Read());
+        ChargeActionResult off = await ChargeClicks.TrayMenu(controller, controller.IssueChange(), _item.ShownOn).WaitAsync(Wait);
+        Assert.True(off.Succeeded, off.Message);
+        Assert.Equal(Off, controller.ReadState().Limit);
+    }
 }

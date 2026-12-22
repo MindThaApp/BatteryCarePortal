@@ -92,6 +92,12 @@ public sealed record ChargeLimitRequest
     public bool? ChargingPaused { get; init; }
     /// <summary>False for unattended changes: a backend must then return <see cref="BackendWriteResult.NeedsElevation"/> instead of prompting.</summary>
     public bool AllowElevationPrompt { get; init; } = true;
+    /// <summary>
+    /// A backend asks this after its last read of the laptop, right before it sends the write to the hardware or hands it
+    /// to the administrator helper. False (the click is too old by then, or a newer one came): it writes nothing and
+    /// returns <see cref="BackendWriteResult.TooLate"/>. Null: nothing to ask.
+    /// </summary>
+    public Func<bool>? MayStartWrite { get; init; }
 
     public bool IsEmpty => Limit is null && StartThreshold is null && !ResetStartThreshold && ChargingPaused is null;
 }
@@ -132,6 +138,9 @@ public sealed record BackendWriteResult
 
     /// <summary>A failure before any write was attempted.</summary>
     public static BackendWriteResult FailBeforeWrite(string message) => new() { Success = false, Message = message, NotAttempted = true };
+
+    /// <summary>The caller said right before the write that it comes too late (<see cref="ChargeLimitRequest.MayStartWrite"/>).</summary>
+    public static BackendWriteResult TooLate() => FailBeforeWrite("The change came too late, so nothing was changed.");
 
     public static BackendWriteResult Refused(WriteGateResult gate) =>
         new() { Success = false, Refusal = gate.Refusal, Message = gate.Message, NotAttempted = true };
@@ -190,6 +199,13 @@ public interface IChargeLimitBackend
 
     /// <summary>Puts the captured original firmware values back.</summary>
     Task<BackendWriteResult> RestoreAsync(BackendOriginalState original, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// As above, and asks <paramref name="mayStartWrite"/> right before the write (see <see cref="ChargeLimitRequest.MayStartWrite"/>).
+    /// A backend that reads the laptop in its restore must implement this itself, so that it asks after those reads.
+    /// </summary>
+    Task<BackendWriteResult> RestoreAsync(BackendOriginalState original, Func<bool>? mayStartWrite, CancellationToken cancellationToken = default) =>
+        mayStartWrite?.Invoke() == false ? Task.FromResult(BackendWriteResult.TooLate()) : RestoreAsync(original, cancellationToken);
 
     Task<BackendWriteResult> SetLimitAsync(int limit, CancellationToken cancellationToken = default) =>
         ApplyAsync(new ChargeLimitRequest { Limit = limit }, cancellationToken);

@@ -220,7 +220,7 @@ public sealed class FakeChargeLimitBackend : IChargeLimitBackend
     // Set while reads answer; NeverReadsHang resets it when a limit write starts, until that write is cancelled.
     private readonly ManualResetEventSlim _readsAnswer = new(true);
 
-    /// <summary>Check runs and tests only: raised with the write's number when a limit write starts (the check-run log counts them).</summary>
+    /// <summary>Check runs and tests only: raised with the write's number when a limit write starts, after the last read before it (the check-run log counts them).</summary>
     public event Action<int>? LimitWriteStarted;
 
     /// <summary>Tests only: raised when a read of the limit starts (before it may hang).</summary>
@@ -269,8 +269,11 @@ public sealed class FakeChargeLimitBackend : IChargeLimitBackend
 
     public async Task<BackendWriteResult> ApplyAsync(ChargeLimitRequest request, CancellationToken cancellationToken = default)
     {
-        string? error = ChargeLimitRequestValidator.Validate(request, Capabilities, _battery.Limit);
+        // As the real backends: one more read of the laptop (it can hang too), then the question whether the write may still start.
+        ChargeLimitState current = GetState();
+        string? error = ChargeLimitRequestValidator.Validate(request, Capabilities, current.Limit ?? _battery.Limit);
         if (error is not null) return BackendWriteResult.Fail(error);
+        if (request.MayStartWrite?.Invoke() == false) return BackendWriteResult.TooLate();
         if (request.Limit is not null)
         {
             int number = Interlocked.Increment(ref _limitWrites);
@@ -318,8 +321,13 @@ public sealed class FakeChargeLimitBackend : IChargeLimitBackend
     public Task<BackendWriteResult> SetChargingPausedAsync(bool paused, CancellationToken cancellationToken = default) =>
         ApplyAsync(new ChargeLimitRequest { ChargingPaused = paused }, cancellationToken);
 
-    public Task<BackendWriteResult> RestoreAsync(BackendOriginalState original, CancellationToken cancellationToken = default)
+    public Task<BackendWriteResult> RestoreAsync(BackendOriginalState original, CancellationToken cancellationToken = default) =>
+        RestoreAsync(original, null, cancellationToken);
+
+    public Task<BackendWriteResult> RestoreAsync(BackendOriginalState original, Func<bool>? mayStartWrite, CancellationToken cancellationToken = default)
     {
+        _ = GetState();
+        if (mayStartWrite?.Invoke() == false) return Task.FromResult(BackendWriteResult.TooLate());
         _ = int.TryParse(original.Values.GetValueOrDefault("Limit"), out int limit);
         int? start = int.TryParse(original.Values.GetValueOrDefault("Start"), out int s) ? s : null;
         _battery.Limit = limit is >= 50 and <= 100 ? limit : 100;

@@ -90,7 +90,12 @@ public sealed class ChargeChangeSequence
                 if (_lockChanges() == changesAtStart)
                 {
                     if (freeAtStart && _lockHeldFor() is null) Tracker.ReadCameBack();
-                    applyReads();
+                    try { applyReads(); }
+                    catch (Exception ex) when (_next is not null)
+                    {
+                        // The refresh asked for meanwhile still runs, and its read decides what shows.
+                        System.Diagnostics.Debug.WriteLine($"BatteryCarePortal: showing a reading failed ({ex.Message}); the next refresh follows");
+                    }
                 }
                 // Also a refresh asked for during the apply (it may notify a view that asks at once).
                 if (_next is null) return true;

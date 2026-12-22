@@ -213,12 +213,14 @@ public sealed class LenovoConservationBackend : ChargeLimitBackendBase
     };
 
     /// <summary>Runs the toggle in-process; only when the driver denies access does it go through the elevated helper.</summary>
-    protected override async Task<BackendWriteResult> RunPlanAsync(BatteryWritePlan plan, bool allowPrompt, CancellationToken cancellationToken)
+    protected override async Task<BackendWriteResult> RunPlanAsync(BatteryWritePlan plan, bool allowPrompt, Func<bool>? mayStartWrite, CancellationToken cancellationToken)
     {
         BatteryWriteStep write = plan.Steps[0];
         BatteryWriteStep verify = plan.Steps[1];
+        if (mayStartWrite?.Invoke() == false) return BackendWriteResult.TooLate();
         DeviceIoResult result = _driver.Send(write.InputValue);
-        if (result.AccessDenied) return await base.RunPlanAsync(plan, allowPrompt, cancellationToken).ConfigureAwait(false);
+        // Nothing was written; the driver's answer may have taken long, so the base asks again before the helper gets it.
+        if (result.AccessDenied) return await base.RunPlanAsync(plan, allowPrompt, mayStartWrite, cancellationToken).ConfigureAwait(false);
         if (!result.Success)
         {
             string message = $"The energy-management driver rejected the change (error {result.Win32Error}). Nothing was retried.";

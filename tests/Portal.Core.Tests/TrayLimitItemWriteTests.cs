@@ -118,6 +118,64 @@ public sealed class TrayLimitItemWriteTests
         Assert.False(TrayReadRule.ReadAfterWrite(busyAtStart: false, busyNow: false, read));
     }
 
+    /// <summary>
+    /// Red before the fix: a read that failed (after wake, or access refused) counted as "off", so a limit that was on
+    /// showed off and the item offered only turning it on. Not known is not off: the item is off, the last known check mark
+    /// and the glyph's tick stay, and the next good read turns the item on again.
+    /// </summary>
+    [Theory]
+    [InlineData(80)]
+    [InlineData(75)]
+    [InlineData(100)]
+    public void A_read_that_failed_turns_the_item_off_and_keeps_the_last_known_check(int known)
+    {
+        TrayLimitItemState item = Ready();
+        Assert.True(item.StatusRead(_lock.BeginRead(), savedStateUsable: true, firmwareLimit: known));
+
+        Assert.False(item.StatusRead(_lock.BeginRead(), savedStateUsable: true, firmwareLimit: null));
+        Assert.False(item.IsEnabled);
+        Assert.Equal(known < 100, item.ShownOn);
+        Assert.Equal(known, item.ShownLimit);
+
+        // Nothing but a read that worked turns it on again.
+        Assert.False(item.Writing(lockHeld: false));
+        Assert.False(item.Capabilities(hasController: true, limitAvailable: true));
+        Assert.True(item.StatusRead(_lock.BeginRead(), savedStateUsable: true, firmwareLimit: known));
+        Assert.Equal(known < 100, item.ShownOn);
+    }
+
+    /// <summary>Red before the fix: with no reading that worked yet, a failed first read turned the item on, showing off.</summary>
+    [Fact]
+    public void A_first_read_that_failed_leaves_the_item_off_with_nothing_known()
+    {
+        var item = new TrayLimitItemState();
+        item.Capabilities(hasController: true, limitAvailable: true);
+
+        Assert.False(item.StatusRead(_lock.BeginRead(), savedStateUsable: true, firmwareLimit: null));
+        Assert.Null(item.ShownLimit);
+    }
+
+    /// <summary>
+    /// The tooltip says why the item is off. Red before the fix: with a failed read it named an earlier event (changed
+    /// elsewhere, a re-apply) instead of the reading that is missing now. A cause that stops the item by itself stays.
+    /// </summary>
+    [Theory]
+    [InlineData(ChargeStatusKind.ChangedElsewhere, null, ChargeStatusKind.Unreadable)]
+    [InlineData(ChargeStatusKind.ReapplyFailed, null, ChargeStatusKind.Unreadable)]
+    [InlineData(ChargeStatusKind.NeedsReapply, null, ChargeStatusKind.Unreadable)]
+    [InlineData(ChargeStatusKind.Unreadable, null, ChargeStatusKind.Unreadable)]
+    [InlineData(ChargeStatusKind.StateFileLocked, null, ChargeStatusKind.StateFileLocked)]
+    [InlineData(ChargeStatusKind.OriginalsUnusable, null, ChargeStatusKind.OriginalsUnusable)]
+    [InlineData(ChargeStatusKind.Writing, null, ChargeStatusKind.Writing)]
+    [InlineData(ChargeStatusKind.PpmOwns, null, ChargeStatusKind.PpmOwns)]
+    [InlineData(ChargeStatusKind.NotDetected, null, ChargeStatusKind.NotDetected)]
+    [InlineData(ChargeStatusKind.ChangedElsewhere, 80, ChargeStatusKind.ChangedElsewhere)]
+    [InlineData(ChargeStatusKind.On, 75, ChargeStatusKind.On)]
+    public void The_tooltip_names_the_failed_read_unless_something_else_stops_the_item(ChargeStatusKind status, int? limit, ChargeStatusKind shown)
+    {
+        Assert.Equal(shown, TrayLimitItemState.TooltipKind(status, limit));
+    }
+
     [Fact]
     public void The_flyout_and_the_tray_menu_use_the_rules()
     {
@@ -132,7 +190,11 @@ public sealed class TrayLimitItemWriteTests
         Assert.Contains("_limitItemShowsOn = _limitItemState.ShownOn;", app, StringComparison.Ordinal);
         Assert.Contains("_limitItemState.Clicked()", app, StringComparison.Ordinal);
         Assert.Contains("_limitItemState.ClickEnded()", app, StringComparison.Ordinal);
-        Assert.DoesNotContain("support ? support.CurrentLimit", app, StringComparison.Ordinal);   // the glyph's old tick source
+        // The glyph's tick and the check mark are one value; the device check's reading is never shown in the tray.
+        Assert.DoesNotContain("support.CurrentLimit", app, StringComparison.Ordinal);
+        Assert.Contains("TrayLimitItemState.TooltipKind(view.Kind, view.FirmwareLimit)", app, StringComparison.Ordinal);
+        // A read that does not count turns the flyout's charge controls off, as it does the menu item.
+        Assert.Contains("_readSinceWrite = TrayReadRule.ReadAfterWrite(busy, busyNow, read) && writeEpoch == _writeEpoch;", flyout, StringComparison.Ordinal);
     }
 
     /// <summary>

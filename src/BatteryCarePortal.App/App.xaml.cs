@@ -222,15 +222,15 @@ public partial class App : Application
         catch (Exception) { }
     }
 
-    // Level from the battery reader; the tick is the charge limit the tray's own status read found (the device check's
-    // reading only until that first read), drawn only when the device has one set.
+    // Level from the battery reader; the tick is the charge limit the menu item's check mark stands for, so both always
+    // say the same (none before the tray's first status read; the last known one while a read fails).
     // Drawn every time from UpdateTray (the taskbar's light or dark theme may have changed), otherwise only when the
     // level or the tick changed.
     private void ShowGlyph(bool always)
     {
         if (_exiting || _trayIcon is null) return;
         BatterySnapshot snapshot = AppServices.Battery.Current;
-        int? limit = AppServices.Support is { ChargeLimitAvailable: true } support ? _limitItemState.ShownLimit ?? support.CurrentLimit : null;
+        int? limit = AppServices.Support is { ChargeLimitAvailable: true } ? _limitItemState.ShownLimit : null;
         if (!always && snapshot.Percent == _glyphPercent && limit == _glyphLimit) return;
         Icon glyph = BatteryTrayIconRenderer.Render(snapshot.Percent ?? 0, limit, 32, lightTaskbar: TaskbarIsLight());
         Icon? old = _trayGlyph;
@@ -289,11 +289,30 @@ public partial class App : Application
             // A new controller from a device check during the read was swapped in under the same lock, so that read does not count.
             ShowLimitItem(_limitItemState.StatusRead(window, view.SavedStateUsable, view.FirmwareLimit));
             ShowGlyph(always: false);
+            if (view.FirmwareLimit is null) ReadAgainLater();
         }
         if (snapshot.Percent is not int percent || !snapshot.Present) return;
-        string tip = string.Format(Strings.Get("TrayTipSentence"), percent, view.Sentence);
+        ChargeStatusKind kind = Portal.Core.Tray.TrayLimitItemState.TooltipKind(view.Kind, view.FirmwareLimit);
+        string tip = string.Format(Strings.Get("TrayTipSentence"), percent, kind == view.Kind ? view.Sentence : ChargeStatusView.SentenceFor(kind));
         _trayIcon.ToolTipText = tip.Length <= 127 ? tip : tip[..126] + "…"; // the tray tooltip holds 127 characters
     }
+
+    // After a failed read the item is off until a read works; a battery that rests at its limit may not change for hours,
+    // so the tray reads the laptop again by itself. Reads only.
+    private void ReadAgainLater()
+    {
+        if (_readAgain is null)
+        {
+            if (_mainWindow is null) return;
+            _readAgain = _mainWindow.DispatcherQueue.CreateTimer();
+            _readAgain.Interval = TimeSpan.FromSeconds(30);
+            _readAgain.IsRepeating = false;
+            _readAgain.Tick += (_, _) => UpdateTray();
+        }
+        _readAgain.Start();
+    }
+
+    private DispatcherQueueTimer? _readAgain;
 
     // The taskbar and tray follow SystemUsesLightTheme; the glyph ink has to contrast with it. Read only.
     private static bool TaskbarIsLight()

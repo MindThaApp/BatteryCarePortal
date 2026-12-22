@@ -21,7 +21,7 @@ public sealed class TrayLimitItemState
 
     /// <summary>
     /// Off until the first status read came back, while a write holds the laptop and, after it let go, until a read came
-    /// back: until then the check mark shows a reading from before the write.
+    /// back: until then the check mark shows a reading from before the write. Also off while the last read failed.
     /// </summary>
     public bool IsEnabled => _savedStateUsable && _hasController && _limitAvailable && !_lockHeld && _readSinceWrite && !_clickRunning;
 
@@ -45,7 +45,7 @@ public sealed class TrayLimitItemState
         return IsEnabled;
     }
 
-    /// <summary>The check mark: the laptop's limit was on in the last status read that ran while nothing wrote.</summary>
+    /// <summary>The check mark: the laptop's limit was on in the last status read that worked and ran while nothing wrote.</summary>
     public bool ShownOn => _shownLimit is int limit && limit < 100;
 
     /// <summary>The limit that read found, for the tray glyph's tick; null before the first such read.</summary>
@@ -68,17 +68,17 @@ public sealed class TrayLimitItemState
     }
 
     /// <summary>
-    /// A status read of the controller came back with the laptop's limit (<paramref name="firmwareLimit"/>; 100 or null
-    /// when off). <paramref name="read"/> is the window taken right before the read. Only a read that ran while nothing
-    /// wrote sets the check mark and turns the item on again; any other read turns it off until the next one, which the
-    /// lock's release asks for.
+    /// A status read of the controller came back with the laptop's limit (<paramref name="firmwareLimit"/>; 100 when off,
+    /// null when it could not be read). <paramref name="read"/> is the window taken right before the read. Only a read that
+    /// worked and ran while nothing wrote sets the check mark and turns the item on again; any other read turns it off until
+    /// the next one and leaves the last known check mark: a limit that could not be read is not known, never off.
     /// </summary>
     public bool StatusRead(ChargeReadWindow read, bool savedStateUsable, int? firmwareLimit)
     {
         _savedStateUsable = savedStateUsable;
-        if (!_clickRunning && read.RanWhileNothingWrote())
+        if (!_clickRunning && firmwareLimit is int limit && read.RanWhileNothingWrote())
         {
-            _shownLimit = firmwareLimit;
+            _shownLimit = limit;
             _lockHeld = false;
             _readSinceWrite = true;
         }
@@ -89,4 +89,14 @@ public sealed class TrayLimitItemState
         }
         return IsEnabled;
     }
+
+    /// <summary>
+    /// What the tray tooltip says for the status of a read: when the laptop's limit could not be read
+    /// (<paramref name="firmwareLimit"/> null), that is why the item is off, so it comes before what happened to the limit
+    /// earlier. A cause that stops every change by itself (saved state, write gate, a running write) stays.
+    /// </summary>
+    public static ChargeStatusKind TooltipKind(ChargeStatusKind status, int? firmwareLimit) =>
+        firmwareLimit is null && status is ChargeStatusKind.ChangedElsewhere or ChargeStatusKind.ReapplyFailed or ChargeStatusKind.NeedsReapply
+            ? ChargeStatusKind.Unreadable
+            : status;
 }
