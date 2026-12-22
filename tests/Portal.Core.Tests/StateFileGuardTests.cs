@@ -215,6 +215,29 @@ public sealed class StateFileGuardTests : IDisposable
     }
 
     [Fact]
+    public async Task A_turn_off_that_never_reached_the_firmware_is_not_forgotten_while_the_limit_cannot_be_read()
+    {
+        ChargeLimitController controller = await LimitOnAsync();
+        File.Delete(Originals);
+        _backend.WriteThrows = new IOException("stopped");
+        await Assert.ThrowsAsync<IOException>(() => controller.TurnOffWithoutOriginalsAsync());
+        _backend.WriteThrows = null;
+        _backend.Applied.Clear();
+        Assert.False(controller.LoadIntent()!.Managed);
+
+        // The laptop's limit cannot be read for a moment: it may still be the app's own 80 %.
+        _backend.ReadThrows = new IOException("busy");
+        Assert.Equal(IntentFileState.Unusable, controller.OriginalsState);
+        try { await controller.SetLimitAsync(true, 70); } catch (IOException) { }
+        Assert.False(File.Exists(Originals));
+        Assert.Empty(_backend.Applied);
+
+        _backend.ReadThrows = null;
+        Assert.Equal(IntentFileState.Unusable, controller.OriginalsState);
+        Assert.Equal(80, _backend.Limit);
+    }
+
+    [Fact]
     public async Task A_limit_the_laptop_had_before_the_first_use_is_still_captured()
     {
         _backend.Limit = 85;

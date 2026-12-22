@@ -71,11 +71,50 @@ public sealed class ChargingGuardActionsTests : IDisposable
         Assert.True(page.SavedStateBlocked);
     }
 
-    [Fact]
-    public void Unknown_laptop_limit_with_lost_originals_also_offers_turn_off()
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Unknown_laptop_limit_with_lost_originals_offers_check_again_and_never_turn_off(bool busy)
     {
-        ChargingPageStateView page = ChargingPageStateModel.Resolve(Guarded(IntentFileState.Ok, IntentFileState.Unusable, limitOn: false) with { LimitReportedOff = false });
-        Assert.Equal(ChargingPrimaryAction.TurnOffLimit, page.PrimaryAction);
+        ChargingPageStateView page = ChargingPageStateModel.Resolve(Guarded(IntentFileState.Ok, IntentFileState.Unusable, limitOn: false, busy) with { LimitReportedOff = false });
+
+        Assert.Equal(ChargingPageState.OriginalsUnusable, page.State);
+        Assert.Equal(ChargingPrimaryAction.CheckAgain, page.PrimaryAction);
+        Assert.Equal("ChargeActionCheckAgain", page.PrimaryActionLabelKey);
+        Assert.Equal("ChargeActionCheckAgainTip", page.PrimaryActionTooltipKey);
+        Assert.Equal("ChargeStatusOriginalsUnusableLimitUnknown", page.StatusKey);
+        Assert.Equal(!busy, page.CanPrimaryAction);
+        Assert.Equal(busy ? "ChargeDisabledBusy" : null, page.PrimaryActionDisabledReasonKey);
+        Assert.False(page.CanResetState);
+        Assert.False(page.ShowLimitCard || page.ShowTopUpCard || page.ShowRestoreCard || page.ShowResetPanel);
+        Assert.True(page.SavedStateBlocked);
+
+        // Its own status line: it names the unread limit and only the action shown.
+        string text = Resw(page.StatusKey);
+        Assert.NotEqual(Resw("ChargeStatusOriginalsUnusableLimitOn"), text);
+        Assert.NotEqual(Resw("ChargeStatusOriginalsUnusableLimitOff"), text);
+        Assert.DoesNotContain("Turn off", text, StringComparison.Ordinal);
+        Assert.DoesNotContain("reset", text, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("Check again", text, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task A_laptop_limit_that_cannot_be_read_never_offers_turn_off_on_the_real_controller()
+    {
+        await _battery.Backend.SetLimitAsync(80);
+        File.WriteAllText(Intent, CheckRunStateFilesTests.ManagedIntentWithoutOriginals);
+        ChargeLimitController c = New();
+        Assert.Equal(ChargingPrimaryAction.TurnOffLimit, PageFor(c).PrimaryAction);
+
+        ChargingPageStateView unknown = ChargingPageStateModel.Resolve(new ChargingPageStateInput
+        {
+            HasController = true,
+            IntentState = c.IntentState,
+            OriginalsState = c.OriginalsState,
+            LimitIsOn = false,
+            LimitReportedOff = false,
+        });
+        Assert.Equal(ChargingPrimaryAction.CheckAgain, unknown.PrimaryAction);
     }
 
     [Fact]
@@ -211,7 +250,8 @@ public sealed class ChargingGuardActionsTests : IDisposable
             Assert.Equal(ChargingPrimaryAction.ResetAppState, page.PrimaryAction);
             Assert.True(page.CanPrimaryAction && page.CanResetState);
         }
-        if (text.Contains("Check again", StringComparison.OrdinalIgnoreCase)) Assert.Equal(ChargingPrimaryAction.ReadSavedStateAgain, page.PrimaryAction);
+        if (text.Contains("Check again", StringComparison.OrdinalIgnoreCase))
+            Assert.Contains(page.PrimaryAction, new[] { ChargingPrimaryAction.ReadSavedStateAgain, ChargingPrimaryAction.CheckAgain });
         if (text.Contains("Update the app", StringComparison.OrdinalIgnoreCase)) Assert.Equal(ChargingPrimaryAction.UpdateApp, page.PrimaryAction);
         // The app offers its own Turn off now: it never sends the user to another app for it.
         Assert.DoesNotContain("laptop maker's app", text, StringComparison.OrdinalIgnoreCase);
