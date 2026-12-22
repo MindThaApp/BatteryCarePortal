@@ -74,9 +74,9 @@ public sealed partial class ChargingPage : Page
         }
 
         bool busy = _runner.IsBusy || controller.IsBusy;
-        (ChargeLimitState state, WriteGateResult gate, ChargeIntent? intent, IntentFileState intentState, ChargeStatusView view) =
+        (ChargeLimitState state, WriteGateResult gate, ChargeIntent? intent, IntentFileState intentState, IntentFileState originalsState, ChargeStatusView view) =
             await Task.Run(() => (controller.ReadState(), controller.EvaluateGate(), controller.LoadIntent(), controller.IntentState,
-                ChargeStatusView.Build(_lastAction, busy)));
+                controller.OriginalsState, ChargeStatusView.Build(_lastAction, busy)));
         if (!ReferenceEquals(controller, AppServices.Charge)) return;
 
         bool limitIsOn = state.Limit is int l && l < 100;
@@ -89,7 +89,9 @@ public sealed partial class ChargingPage : Page
             Busy = busy,
             Refusal = gate.Allowed ? WriteRefusal.None : gate.Refusal,
             IntentState = intentState,
+            OriginalsState = originalsState,
             LimitIsOn = limitIsOn,
+            LimitReportedOff = state.Limit == 100,
             CanStartTopUp = view.CanStartTopUp,
             CanStopTopUp = view.CanStopTopUp,
         };
@@ -97,12 +99,14 @@ public sealed partial class ChargingPage : Page
         ChargingPageStateView sv = ChargingPageStateModel.Resolve(stateInput);
 
         BetaChip.Visibility = gate.Decision == WriteGateDecision.BetaOptIn ? Visibility.Visible : Visibility.Collapsed;
-        ConfigureCapabilities(controller, state, intent);
+        // A saved-state guard drops an unapplied choice (with a note): it is never applied to a file the app cannot use.
+        ConfigureCapabilities(controller, state, intent, savedStateUsable: !sv.SavedStateBlocked);
         ShowState(controller.Capabilities, state);
-        ShowNotice(intent);
+        ShowNotice(sv.SavedStateBlocked ? null : intent);
         ShowTopUp(view);
         ApplyStateView(sv, view.Sentence);
     }
+
 
     private void ShowTopUp(ChargeStatusView view)
     {
@@ -122,10 +126,12 @@ public sealed partial class ChargingPage : Page
         if (sv.PrimaryAction != ChargingPrimaryAction.None && sv.PrimaryActionLabelKey is { } labelKey)
         {
             PrimaryActionButton.Content = Strings.Get(labelKey);
-            string? tip = sv.PrimaryActionTooltipKey is { } tipKey ? Strings.Get(tipKey) : null;
+            // A disabled action says why in its tooltip; an enabled one says what it does.
+            string? tip = !sv.CanPrimaryAction && sv.PrimaryActionDisabledReasonKey is { } reasonKey ? Strings.Get(reasonKey)
+                : sv.PrimaryActionTooltipKey is { } tipKey ? Strings.Get(tipKey) : null;
             ToolTipService.SetToolTip(PrimaryActionButton, tip);
             AutomationProperties.SetHelpText(PrimaryActionButton, tip ?? string.Empty);
-            PrimaryActionButton.IsEnabled = sv.PrimaryAction != ChargingPrimaryAction.ResetAppState || sv.CanResetState;
+            PrimaryActionButton.IsEnabled = sv.CanPrimaryAction && (sv.PrimaryAction != ChargingPrimaryAction.ResetAppState || sv.CanResetState);
             PrimaryActionButton.Visibility = Visibility.Visible;
         }
         else
@@ -143,10 +149,10 @@ public sealed partial class ChargingPage : Page
 
     // The value control appears only when the firmware takes a value; conservation mode is on/off at a fixed level.
     // An unapplied choice is never reset here: the edit model decides when the control is rebuilt or set.
-    private void ConfigureCapabilities(ChargeLimitController controller, ChargeLimitState state, ChargeIntent? intent)
+    private void ConfigureCapabilities(ChargeLimitController controller, ChargeLimitState state, ChargeIntent? intent, bool savedStateUsable)
     {
         ChargeLimitCapabilities caps = controller.Capabilities;
-        ChargeValueEditView edit = _valueEdit.Refresh(controller, caps, state.Limit, intent is { LimitOn: true } ? intent.Limit : null);
+        ChargeValueEditView edit = _valueEdit.Refresh(controller, caps, state.Limit, intent is { LimitOn: true } ? intent.Limit : null, savedStateUsable);
         ValueSlider.Visibility = ValueCombo.Visibility = Visibility.Collapsed;
         ValuePanel.Visibility = Visibility.Collapsed;
         _updating = true;
@@ -329,6 +335,13 @@ public sealed partial class ChargingPage : Page
                 break;
             case ChargingPrimaryAction.ResetAppState:
                 await RunAsync(c => Task.FromResult(c.ResetAppState()));
+                break;
+            case ChargingPrimaryAction.ReadSavedStateAgain:
+                // Every page, the flyout and the tray read the files again. Nothing is written.
+                AppServices.NotifyChargeChanged();
+                break;
+            case ChargingPrimaryAction.UpdateApp:
+                await Windows.System.Launcher.LaunchUriAsync(new Uri("ms-windows-store://downloadsandupdates"));
                 break;
         }
     });

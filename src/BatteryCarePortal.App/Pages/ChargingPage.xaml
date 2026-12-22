@@ -1,4 +1,4 @@
-﻿<Page
+<Page
     x:Class="BatteryCarePortal.Pages.ChargingPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
@@ -18,7 +18,7 @@
 
             <InfoBar x:Name="StatusInfo" IsOpen="False" IsClosable="True" />
 
-            <TextBlock x:Name="UnavailableText" TextWrapping="Wrap" Visibility="Collapsed" />
+            <TextBlock x:Name="UnavailableText" TextWrapping="Wrap" IsTextSelectionEnabled="True" Visibility="Collapsed" />
             <Button x:Name="PrimaryActionButton" Style="{StaticResource AccentButtonStyle}" Visibility="Collapsed" Click="OnPrimaryAction" />
 
             <Border x:Name="LimitCard" Padding="20" CornerRadius="{ThemeResource BcpCardRadius}" Visibility="Collapsed"

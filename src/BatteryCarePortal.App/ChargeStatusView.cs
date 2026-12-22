@@ -8,6 +8,15 @@ internal sealed record ChargeStatusView(ChargeStatusKind Kind, int? Limit)
     /// <summary>The app's intent, read with the state; the Top up controls use it.</summary>
     public ChargeIntent? Intent { get; init; }
 
+    /// <summary>
+    /// The saved intent and originals can both be used. When false no charge action works, so every surface hides or
+    /// disables its charge controls; <see cref="Kind"/> names the cause; the Charging page state model offers the way out.
+    /// </summary>
+    public bool SavedStateUsable { get; init; } = true;
+
+    /// <summary>The saved originals can be used, so Restore laptop defaults works.</summary>
+    public bool RestoreUsable { get; init; } = true;
+
     public string Sentence => Kind == ChargeStatusKind.TopUp && Intent is { } intent
         ? string.Format(Strings.Get(ChargeStatusSentence.ResourceKey(Kind)), intent.Limit, TopUpEndText(intent.TopUpUntil))
         : string.Format(Strings.Get(ChargeStatusSentence.ResourceKey(Kind)), Limit ?? 0);
@@ -57,6 +66,7 @@ internal sealed record ChargeStatusView(ChargeStatusKind Kind, int? Limit)
                 GateAllowed = gate.Allowed,
                 GateRefusal = gate.Refusal,
                 IntentState = controller.IntentState,
+                OriginalsState = controller.OriginalsState,
                 Intent = intent,
                 LastReapplyStatus = AppServices.LastReapply?.Status,
                 FirmwareLimit = state.Limit,
@@ -70,6 +80,8 @@ internal sealed record ChargeStatusView(ChargeStatusKind Kind, int? Limit)
         return new ChargeStatusView(viewState.Kind, viewState.Limit)
         {
             Intent = viewState.Intent,
+            SavedStateUsable = viewState.SavedStateUsable,
+            RestoreUsable = viewState.RestoreUsable,
             CanStartTopUp = viewState.CanStartTopUp,
             CanStopTopUp = viewState.CanStopTopUp,
         };

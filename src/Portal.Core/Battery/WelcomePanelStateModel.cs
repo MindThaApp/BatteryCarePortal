@@ -13,6 +13,9 @@ public enum WelcomeLimitMode
 
     /// <summary>Charge limit is not available on this device; the unavailable card is shown.</summary>
     Unavailable,
+
+    /// <summary>The device offers a limit, but the app's saved charge settings stop every change; the unavailable card names the cause.</summary>
+    SavedStateBlocked,
 }
 
 /// <summary>
@@ -38,7 +41,8 @@ public sealed record WelcomePanelInput(
     bool LimitApplied,
     int? PreferredLimit,
     WelcomeStartupState StartupState,
-    bool HasChargeController);
+    bool HasChargeController,
+    bool SavedStateUsable = true);
 
 /// <summary>
 /// Derived state for step 2 (charge limit).
@@ -120,11 +124,13 @@ public static class WelcomePanelStateModel
         bool isLast = stepIndex == PageCount - 1;
         bool busy = input.IsBusy;
 
-        bool offersLimit = input.Plan.OffersChargeLimit;
+        bool offersLimit = input.Plan.OffersChargeLimit && input.SavedStateUsable;
         bool hasPpmNote = input.Plan.Steps.Contains(FirstRunStep.PowerPlanManagerNote);
 
         WelcomeLimitMode limitMode = offersLimit
             ? WelcomeLimitMode.Offered
+            : input.Plan.OffersChargeLimit
+                ? WelcomeLimitMode.SavedStateBlocked
             : hasPpmNote
                 ? WelcomeLimitMode.PowerPlanManagerNote
                 : WelcomeLimitMode.Unavailable;
@@ -138,7 +144,7 @@ public static class WelcomePanelStateModel
             BodyResourceKey: offersLimit ? "WelcomeLimitBody" : "WelcomeLimitBodyOff",
             ShowLimitPanel: showLimitPanel,
             ShowPpmPanel: limitMode == WelcomeLimitMode.PowerPlanManagerNote,
-            ShowUnavailablePanel: limitMode == WelcomeLimitMode.Unavailable,
+            ShowUnavailablePanel: limitMode is WelcomeLimitMode.Unavailable or WelcomeLimitMode.SavedStateBlocked,
             ShowPreferredLimit: showLimitPanel && input.PreferredLimit is not null,
             PreferredLimit: showLimitPanel ? input.PreferredLimit : null,
             ShowActionButton: showActionButton,

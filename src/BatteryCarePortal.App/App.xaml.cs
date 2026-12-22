@@ -150,11 +150,14 @@ public partial class App : Application
         _trayIcon.ToolTipText = quick;
         if (_limitItem is not null)
         {
-            _limitItem.IsEnabled = AppServices.Charge is not null && AppServices.Support is { ChargeLimitAvailable: true };
+            _limitItem.IsEnabled = _savedStateUsable && AppServices.Charge is not null && AppServices.Support is { ChargeLimitAvailable: true };
             _limitItem.IsChecked = limit is int active && active < 100;
         }
         _ = UpdateTooltipAsync(snapshot);
     }
+
+    /// <summary>From the last status read: false while the saved charge settings stop every change.</summary>
+    private bool _savedStateUsable = true;
 
     // Level plus the status sentence; the sentence reads the firmware state, so it is built off the UI thread.
     private async Task UpdateTooltipAsync(BatterySnapshot snapshot)
@@ -165,6 +168,8 @@ public partial class App : Application
             bool busy = AppServices.Charge?.IsBusy == true;
             ChargeStatusView view = await Task.Run(() => ChargeStatusView.Build(null, busy));
             if (_exiting || _trayIcon is null) return;
+            _savedStateUsable = view.SavedStateUsable;
+            if (_limitItem is not null && !_savedStateUsable) _limitItem.IsEnabled = false;
             string tip = string.Format(Strings.Get("TrayTipSentence"), percent, view.Sentence);
             _trayIcon.ToolTipText = tip.Length <= 127 ? tip : tip[..126] + "…"; // the tray tooltip holds 127 characters
         }

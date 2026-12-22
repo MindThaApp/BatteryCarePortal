@@ -28,28 +28,38 @@ public class ChargeStatusTests
     [Fact] public void StateFileUnusable() => Assert.Equal(ChargeStatusKind.StateFileUnusable, ChargeStatusSentence.Resolve(Ready() with { IntentState = IntentFileState.Unusable }));
 
     [Theory]
-    [InlineData(IntentFileState.Ok, IntentFileState.Unusable, ChargeStatusKind.OriginalsUnusable, SavedStateAction.Reset)]
-    [InlineData(IntentFileState.Unusable, IntentFileState.Ok, ChargeStatusKind.StateFileUnusable, SavedStateAction.Reset)]
-    [InlineData(IntentFileState.Unusable, IntentFileState.Unusable, ChargeStatusKind.OriginalsUnusable, SavedStateAction.Reset)]
-    [InlineData(IntentFileState.Ok, IntentFileState.Locked, ChargeStatusKind.StateFileLocked, SavedStateAction.CheckAgain)]
-    [InlineData(IntentFileState.Locked, IntentFileState.Unusable, ChargeStatusKind.StateFileLocked, SavedStateAction.CheckAgain)]
-    [InlineData(IntentFileState.Ok, IntentFileState.Newer, ChargeStatusKind.StateFileNewer, SavedStateAction.UpdateApp)]
-    [InlineData(IntentFileState.Newer, IntentFileState.Locked, ChargeStatusKind.StateFileNewer, SavedStateAction.UpdateApp)]
-    [InlineData(IntentFileState.Ok, IntentFileState.Ok, ChargeStatusKind.On, SavedStateAction.None)]
-    public void Each_saved_state_problem_has_one_status_and_one_action(IntentFileState intent, IntentFileState originals, ChargeStatusKind kind, SavedStateAction action)
+    [InlineData(IntentFileState.Ok, IntentFileState.Unusable, ChargeStatusKind.OriginalsUnusable, ChargingPrimaryAction.ResetAppState)]
+    [InlineData(IntentFileState.Unusable, IntentFileState.Ok, ChargeStatusKind.StateFileUnusable, ChargingPrimaryAction.ResetAppState)]
+    [InlineData(IntentFileState.Unusable, IntentFileState.Unusable, ChargeStatusKind.OriginalsUnusable, ChargingPrimaryAction.ResetAppState)]
+    [InlineData(IntentFileState.Ok, IntentFileState.Locked, ChargeStatusKind.StateFileLocked, ChargingPrimaryAction.ReadSavedStateAgain)]
+    [InlineData(IntentFileState.Locked, IntentFileState.Unusable, ChargeStatusKind.StateFileLocked, ChargingPrimaryAction.ReadSavedStateAgain)]
+    [InlineData(IntentFileState.Ok, IntentFileState.Newer, ChargeStatusKind.StateFileNewer, ChargingPrimaryAction.UpdateApp)]
+    [InlineData(IntentFileState.Newer, IntentFileState.Locked, ChargeStatusKind.StateFileNewer, ChargingPrimaryAction.UpdateApp)]
+    [InlineData(IntentFileState.Ok, IntentFileState.Ok, ChargeStatusKind.On, ChargingPrimaryAction.None)]
+    public void Each_saved_state_problem_has_one_status_and_one_action(IntentFileState intent, IntentFileState originals, ChargeStatusKind kind, ChargingPrimaryAction action)
     {
         ChargeStatusKind resolved = ChargeStatusSentence.Resolve(Ready() with
         {
             IntentState = intent, OriginalsState = originals, ManagedLimitOn = true, NeedsReapply = kind != ChargeStatusKind.On,
         });
         Assert.Equal(kind, resolved);
-        Assert.Equal(action, ChargeStatusSentence.ActionFor(resolved));
+        ChargingPageStateView page = ChargingPageStateModel.Resolve(new ChargingPageStateInput
+        {
+            HasController = true, IntentState = intent, OriginalsState = originals, LimitIsOn = true,
+        });
+        Assert.Equal(action, page.PrimaryAction);
     }
 
     [Theory]
-    [InlineData("ChargeResetOriginalsText.Text")]
-    [InlineData("ChargeCheckState.Content")]
-    [InlineData("ChargeUpdateApp.Content")]
+    [InlineData("ChargeActionResetOriginalsTip")]
+    [InlineData("ChargeActionCheckSavedState")]
+    [InlineData("ChargeActionCheckSavedStateTip")]
+    [InlineData("ChargeActionUpdateApp")]
+    [InlineData("ChargeActionUpdateAppTip")]
+    [InlineData("ChargeDisabledLimitStillOn")]
+    [InlineData("ChargeValueDiscardedSavedState")]
+    [InlineData("TrayFlyoutStatusSavedState")]
+    [InlineData("TrayFlyoutDisabledSavedState")]
     public void SavedStateActionStringsExist(string key) =>
         Assert.Contains($"name=\"{key}\"", File.ReadAllText(FindResw()));
 

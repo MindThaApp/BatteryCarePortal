@@ -32,8 +32,6 @@ public enum ChargeStatusKind
     Off,
 }
 
-/// <summary>The one action offered while a saved state file stops the app from changing the limit.</summary>
-public enum SavedStateAction { None, Reset, CheckAgain, UpdateApp }
 
 /// <summary>What the status sentence is worked out from. Plain values only, so it can be tested without hardware.</summary>
 public sealed record ChargeStatusInput
@@ -96,13 +94,6 @@ public static class ChargeStatusSentence
 
     public static string ResourceKey(ChargeStatusKind kind) => KeyPrefix + kind;
 
-    public static SavedStateAction ActionFor(ChargeStatusKind kind) => kind switch
-    {
-        ChargeStatusKind.StateFileUnusable or ChargeStatusKind.OriginalsUnusable => SavedStateAction.Reset,
-        ChargeStatusKind.StateFileLocked => SavedStateAction.CheckAgain,
-        ChargeStatusKind.StateFileNewer => SavedStateAction.UpdateApp,
-        _ => SavedStateAction.None,
-    };
 
     public static ChargeStatusKind Resolve(ChargeStatusInput i)
     {

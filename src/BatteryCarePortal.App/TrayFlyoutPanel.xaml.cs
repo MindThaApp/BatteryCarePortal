@@ -373,7 +373,8 @@ public sealed partial class TrayFlyoutPanel : UserControl
             bool canStart = showLimit && view?.CanStartTopUp == true;
             bool canStop = showLimit && view?.CanStopTopUp == true;
             bool heatShown = s.Present && heat is { SwitchOffered: true };
-            _gateAllowed = gate?.Allowed == true;
+            // A saved state file the app cannot use stops every charge change, like a refusing write gate.
+            _gateAllowed = gate?.Allowed == true && view?.SavedStateUsable == true;
 
             TrayFlyoutStateModel model = TrayFlyoutStateModel.Build(
                 battery: s,
@@ -385,7 +386,8 @@ public sealed partial class TrayFlyoutPanel : UserControl
                 canStopTopUp: canStop,
                 heatSwitchOffered: heatShown,
                 isEditing: IsEditing,
-                isBusy: busy);
+                isBusy: busy,
+                savedStateUsable: view?.SavedStateUsable != false);
             _stateModel = model;
 
             _tiles[TrayTileLayout.Battery].Available = model.ShowBatteryTile;

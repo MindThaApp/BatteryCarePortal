@@ -117,9 +117,7 @@
   <data name="ChargeNoticeReapplyFailedText" xml:space="preserve"><value>The app tried to put your charge limit back, but your laptop did not take the change. The app does not try again by itself.</value></data>
   <data name="ChargeNoticePutBack" xml:space="preserve"><value>Put it back</value></data>
   <data name="ChargeResetText.Text" xml:space="preserve"><value>The app's saved charge-limit state cannot be read. Restore laptop defaults still works. To start clean, reset the app's state: the file is kept under a new name, nothing is deleted and your laptop's settings are not changed.</value></data>
-  <data name="ChargeResetOriginalsText.Text" xml:space="preserve"><value>Resetting works once your laptop reports that its charge limit is off. A damaged file is kept under a new name, nothing is deleted and your laptop's settings are not changed. Restore laptop defaults will then put back the setting your laptop has the next time you turn the limit on.</value></data>
-  <data name="ChargeCheckState.Content" xml:space="preserve"><value>Check again</value></data>
-  <data name="ChargeUpdateApp.Content" xml:space="preserve"><value>Update app</value></data>
+  <data name="ChargeActionResetOriginalsTip" xml:space="preserve"><value>Resetting works once your laptop reports that its charge limit is off. A damaged file is kept under a new name, nothing is deleted and your laptop's settings are not changed. Restore laptop defaults will then put back the setting your laptop has the next time you turn the limit on.</value></data>
   <data name="ChargeResetButton.Content" xml:space="preserve"><value>Reset app state</value></data>
   <data name="ChargeNoticeChangedTitle" xml:space="preserve"><value>The charge limit was changed outside this app</value></data>
   <data name="ChargeNoticeUseApp" xml:space="preserve"><value>Use the app's setting</value></data>
@@ -542,10 +540,6 @@
   <data name="ChargeTopUpStop.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Ends the top-up and puts the limit back.</value></data>
   <data name="ChargeRestoreButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Restore laptop defaults</value></data>
   <data name="ChargeRestoreButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Puts back the original charge settings.</value></data>
-  <data name="ChargeCheckState.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Read the saved charge settings again</value></data>
-  <data name="ChargeCheckState.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Reads the app's saved charge settings again. Nothing is changed.</value></data>
-  <data name="ChargeUpdateApp.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Open updates in the Microsoft Store</value></data>
-  <data name="ChargeUpdateApp.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Opens the downloads and updates page of the Microsoft Store.</value></data>
   <data name="ChargeResetButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Reset saved app state</value></data>
   <data name="ChargeResetButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Renames the saved state file; nothing is deleted.</value></data>
   <data name="HeatLess.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Lowers the temperature limit by one step.</value></data>
@@ -604,6 +598,12 @@
   <data name="ChargeActionOpenPpm" xml:space="preserve"><value>Open Power Plan Manager</value></data>
   <data name="ChargeActionOpenPpmTip" xml:space="preserve"><value>Opens Power Plan Manager so you can check or turn off its charge control.</value></data>
   <data name="ChargeActionResetState" xml:space="preserve"><value>Reset app state</value></data>
+  <data name="ChargeActionCheckSavedState" xml:space="preserve"><value>Check again</value></data>
+  <data name="ChargeActionCheckSavedStateTip" xml:space="preserve"><value>Reads the app's saved charge settings again. Nothing is changed.</value></data>
+  <data name="ChargeActionUpdateApp" xml:space="preserve"><value>Update app</value></data>
+  <data name="ChargeActionUpdateAppTip" xml:space="preserve"><value>Opens the downloads and updates page of the Microsoft Store.</value></data>
+  <data name="ChargeDisabledLimitStillOn" xml:space="preserve"><value>Your laptop still reports a charge limit. Turn the limit off in your laptop maker's app first, then reset the app state.</value></data>
+  <data name="ChargeValueDiscardedSavedState" xml:space="preserve"><value>Your unapplied choice was cleared because the app's saved charge settings can't be used right now. Nothing was changed.</value></data>
   <data name="ChargeActionResetStateTip" xml:space="preserve"><value>Renames the unusable saved state file; nothing is deleted.</value></data>
   <data name="ChargeDisabledBusy" xml:space="preserve"><value>A charge-limit change is already in progress.</value></data>
   <data name="ChargeDisabledLimitOff" xml:space="preserve"><value>Turn on the charge limit first to apply a target.</value></data>
@@ -676,5 +676,7 @@
   <data name="TrayFlyoutDisabledEditing" xml:space="preserve"><value>Finish editing widgets before changing charge controls.</value></data>
   <data name="TrayFlyoutDisabledBusy" xml:space="preserve"><value>Another charge-limit change is in progress.</value></data>
   <data name="TrayFlyoutDisabledMonitorOnly" xml:space="preserve"><value>Charge-limit control is not available on this device.</value></data>
+  <data name="TrayFlyoutStatusSavedState" xml:space="preserve"><value>The app's saved charge settings can't be used right now. Open the app to see why and how to fix it.</value></data>
+  <data name="TrayFlyoutDisabledSavedState" xml:space="preserve"><value>The app's saved charge settings can't be used right now. Open the Charging page to see why.</value></data>
   <data name="TrayFlyoutDisabledWriteGated" xml:space="preserve"><value>Charge-limit writes are gated. Open the app to check permissions.</value></data>
 </root>

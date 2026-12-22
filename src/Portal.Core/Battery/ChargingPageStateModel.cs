@@ -12,7 +12,14 @@ public enum ChargingPageState
     NotVerified,
     OtherOwner,
     OtherOwnerUnconfirmed,
+    /// <summary>The intent file is damaged or does not fit this laptop.</summary>
     StateFileUnusable,
+    /// <summary>A saved state file cannot be read now (in use by another program, or access refused).</summary>
+    StateFileLocked,
+    /// <summary>A saved state file comes from a newer version of the app; this version never changes it.</summary>
+    StateFileNewer,
+    /// <summary>The saved original firmware values are damaged, or gone while the app's own limit is on.</summary>
+    OriginalsUnusable,
     Busy,
     Ready,
 }
@@ -25,6 +32,10 @@ public enum ChargingPrimaryAction
     OpenSettings,
     OpenPowerPlanManager,
     ResetAppState,
+    /// <summary>Read the saved state files again (they were in use).</summary>
+    ReadSavedStateAgain,
+    /// <summary>Open the Store's updates page (a saved file is from a newer version).</summary>
+    UpdateApp,
 }
 
 /// <summary>Plain inputs for <see cref="ChargingPageStateModel.Resolve"/> so every state can be unit-tested without UI or hardware.</summary>
@@ -37,7 +48,11 @@ public sealed record ChargingPageStateInput
     public bool Busy { get; init; }
     public WriteRefusal Refusal { get; init; } = WriteRefusal.None;
     public IntentFileState IntentState { get; init; } = IntentFileState.Ok;
+    /// <summary>How the saved original firmware values stand (see <c>ChargeLimitController.OriginalsState</c>).</summary>
+    public IntentFileState OriginalsState { get; init; } = IntentFileState.Ok;
     public bool LimitIsOn { get; init; }
+    /// <summary>The laptop reports that no limit is set (exactly 100%). Unknown counts as not off.</summary>
+    public bool LimitReportedOff { get; init; }
     public bool CanStartTopUp { get; init; }
     public bool CanStopTopUp { get; init; }
 }
@@ -50,6 +65,14 @@ public sealed record ChargingPageStateView
     public ChargingPrimaryAction PrimaryAction { get; init; }
     public string? PrimaryActionLabelKey { get; init; }
     public string? PrimaryActionTooltipKey { get; init; }
+    /// <summary>The primary action works right now; when false, <see cref="PrimaryActionDisabledReasonKey"/> says why.</summary>
+    public bool CanPrimaryAction { get; init; } = true;
+    public string? PrimaryActionDisabledReasonKey { get; init; }
+    /// <summary>
+    /// A saved state file (intent or originals) is locked, damaged, newer or lost: no charge change works, and an unapplied
+    /// limit choice is dropped, never kept for later.
+    /// </summary>
+    public bool SavedStateBlocked { get; init; }
     public bool ShowLimitCard { get; init; }
     public bool ShowTopUpCard { get; init; }
     public bool ShowRestoreCard { get; init; }
@@ -106,12 +129,45 @@ public static class ChargingPageStateModel
                 ChargingPrimaryAction.CheckAgain, "ChargeActionCheckAgain", "ChargeActionCheckAgainTip");
         }
 
+        // The saved-state guards come before every other state: no write gate answer and no pending choice gets past them.
+        // Same order as ChargeStatusSentence.Resolve: a newer or locked file also stops the reset, so those come first.
+        if (input.IntentState == IntentFileState.Newer || input.OriginalsState == IntentFileState.Newer)
+        {
+            return Blocked(ChargingPageState.StateFileNewer, ChargeStatusSentence.ResourceKey(ChargeStatusKind.StateFileNewer),
+                ChargingPrimaryAction.UpdateApp, "ChargeActionUpdateApp", "ChargeActionUpdateAppTip") with { SavedStateBlocked = true };
+        }
+
+        if (input.IntentState == IntentFileState.Locked || input.OriginalsState == IntentFileState.Locked)
+        {
+            return Blocked(ChargingPageState.StateFileLocked, ChargeStatusSentence.ResourceKey(ChargeStatusKind.StateFileLocked),
+                ChargingPrimaryAction.ReadSavedStateAgain, "ChargeActionCheckSavedState", "ChargeActionCheckSavedStateTip") with { SavedStateBlocked = true };
+        }
+
+        if (input.OriginalsState == IntentFileState.Unusable)
+        {
+            // The reset sets damaged originals aside only while the laptop reports no limit: a limit that is still on may
+            // be the app's own, and the next capture would save it as the original.
+            string? reason = input.Busy ? "ChargeDisabledBusy" : !input.LimitReportedOff ? "ChargeDisabledLimitStillOn" : null;
+            return Blocked(ChargingPageState.OriginalsUnusable, ChargeStatusSentence.ResourceKey(ChargeStatusKind.OriginalsUnusable),
+                ChargingPrimaryAction.ResetAppState, "ChargeActionResetState", "ChargeActionResetOriginalsTip") with
+            {
+                SavedStateBlocked = true,
+                CanResetState = reason is null,
+                CanPrimaryAction = reason is null,
+                PrimaryActionDisabledReasonKey = reason,
+                ControlsDisabledReasonKey = reason,
+            };
+        }
+
         if (input.IntentState == IntentFileState.Unusable)
         {
             return Blocked(ChargingPageState.StateFileUnusable, ChargeStatusSentence.ResourceKey(ChargeStatusKind.StateFileUnusable),
                 ChargingPrimaryAction.ResetAppState, "ChargeActionResetState", "ChargeActionResetStateTip") with
             {
+                SavedStateBlocked = true,
                 CanResetState = !input.Busy,
+                CanPrimaryAction = !input.Busy,
+                PrimaryActionDisabledReasonKey = input.Busy ? "ChargeDisabledBusy" : null,
                 ControlsDisabledReasonKey = input.Busy ? "ChargeDisabledBusy" : null,
             };
         }
@@ -217,6 +273,8 @@ public enum ChargeValueDiscardReason
     None,
     CapabilitiesChanged,
     ControllerLost,
+    /// <summary>A saved state file became locked, damaged or newer, or lost its originals: the choice can never be applied to it.</summary>
+    SavedStateBlocked,
 }
 
 /// <summary>What the Charging page's value control and its "not applied" line should show after a refresh or an edit.</summary>
@@ -251,13 +309,16 @@ public sealed class ChargeValueEditModel
     /// <summary>The user's unapplied choice, or null when the control follows the saved or hardware value.</summary>
     public int? Choice { get; private set; }
 
-    public ChargeValueEditView Refresh(object? controller, ChargeLimitCapabilities? caps, int? hardwareLimit, int? savedLimit)
+    /// <param name="savedStateUsable">False while the Charging page is in one of the saved-state guard states: the choice is dropped.</param>
+    public ChargeValueEditView Refresh(object? controller, ChargeLimitCapabilities? caps, int? hardwareLimit, int? savedLimit, bool savedStateUsable = true)
     {
         bool changed = !ReferenceEquals(controller, _controller) || !SameCapabilities(caps, _caps);
         var discarded = ChargeValueDiscardReason.None;
-        if (changed && Choice is not null)
+        if ((changed || !savedStateUsable) && Choice is not null)
         {
-            discarded = controller is null || caps is null ? ChargeValueDiscardReason.ControllerLost : ChargeValueDiscardReason.CapabilitiesChanged;
+            discarded = controller is null || caps is null ? ChargeValueDiscardReason.ControllerLost
+                : changed ? ChargeValueDiscardReason.CapabilitiesChanged
+                : ChargeValueDiscardReason.SavedStateBlocked;
             Choice = null;
             _applyFailed = false;
         }
@@ -307,6 +368,7 @@ public sealed class ChargeValueEditModel
             {
                 ChargeValueDiscardReason.CapabilitiesChanged => "ChargeValueDiscardedChanged",
                 ChargeValueDiscardReason.ControllerLost => "ChargeValueDiscardedLost",
+                ChargeValueDiscardReason.SavedStateBlocked => "ChargeValueDiscardedSavedState",
                 _ => null,
             },
         };

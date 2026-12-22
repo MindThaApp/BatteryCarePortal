@@ -277,6 +277,7 @@ public sealed class TrayFlyoutStateModelTests
             TrayFlyoutStateModel.Build(PresentBattery, SupportedDevice, true, 80, true, false, true, false),
             TrayFlyoutStateModel.Build(PresentBattery, SupportedDevice, true, 80, true, true, false, false),
             TrayFlyoutStateModel.Build(PresentBattery, SupportedDevice, true, 100, true, false, false, false),
+            TrayFlyoutStateModel.Build(PresentBattery, SupportedDevice, true, 80, true, true, false, false, savedStateUsable: false),
         ];
 
         Assert.Equal(Enum.GetValues<TrayFlyoutState>().Length, models.Select(m => m.State).Distinct().Count());

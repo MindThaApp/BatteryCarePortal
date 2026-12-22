@@ -11,6 +11,8 @@ public enum TrayFlyoutState
     Busy,
     MonitorOnly,
     WriteGated,
+    /// <summary>A saved charge state file is locked, damaged, newer or has lost the originals: no charge change works.</summary>
+    SavedStateBlocked,
     TopUpRunning,
     LimitOn,
     LimitOff,
@@ -64,7 +66,8 @@ public sealed record TrayFlyoutStateModel(
         bool canStopTopUp,
         bool heatSwitchOffered,
         bool isEditing = false,
-        bool isBusy = false)
+        bool isBusy = false,
+        bool savedStateUsable = true)
     {
         if (!battery.Present)
         {
@@ -197,6 +200,33 @@ public sealed record TrayFlyoutStateModel(
                 StartTopUpDisabledReasonKey: "TrayFlyoutDisabledMonitorOnly",
                 CanStopTopUp: false,
                 StopTopUpDisabledReasonKey: "TrayFlyoutDisabledMonitorOnly",
+                CanEditWidgets: true,
+                EditWidgetsDisabledReasonKey: null,
+                CanOpenApp: true,
+                ShowBusyIndicator: false);
+        }
+
+        if (!savedStateUsable)
+        {
+            // The saved charge state stops every change, so nothing here can write; the app names the cause and the fix.
+            return new TrayFlyoutStateModel(
+                State: TrayFlyoutState.SavedStateBlocked,
+                StatusKey: "TrayFlyoutStatusSavedState",
+                PrimaryAction: TrayFlyoutPrimaryAction.OpenApp,
+                PrimaryActionLabelKey: "TrayOpenApp",
+                ShowBatteryTile: true,
+                ShowLimitTile: true,
+                ShowTopUpTile: false,
+                ShowHeatTile: showHeat,
+                ShowHealthTile: showHealth,
+                ShowTopUpButton: false,
+                ShowStopTopUpButton: false,
+                CanToggleLimit: false,
+                LimitDisabledReasonKey: "TrayFlyoutDisabledSavedState",
+                CanStartTopUp: false,
+                StartTopUpDisabledReasonKey: "TrayFlyoutDisabledSavedState",
+                CanStopTopUp: false,
+                StopTopUpDisabledReasonKey: "TrayFlyoutDisabledSavedState",
                 CanEditWidgets: true,
                 EditWidgetsDisabledReasonKey: null,
                 CanOpenApp: true,
