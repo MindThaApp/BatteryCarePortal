@@ -159,6 +159,32 @@ public sealed class AccentThemeResourcesTests
         Assert.False(File.Exists(Path.Combine(Root, "src", "Portal.Core", "Theming", "AccentThemeResources.cs")));
     }
 
+    [Fact]
+    public void High_contrast_shows_the_selected_nav_item_in_system_colours()
+    {
+        // In high contrast no app brush lies over the Fluent ones, so the selected nav item uses the system highlight colours.
+        foreach (AccentChoice choice in Enum.GetValues<AccentChoice>())
+            Assert.False(AccentShades.UsesAppDictionary(choice, highContrast: true));
+        string accent = File.ReadAllText(Path.Combine(Root, "src", "BatteryCarePortal.App", "AppAccent.cs"));
+        Assert.DoesNotContain("ThemeDictionaries[\"Default\"]", accent, StringComparison.Ordinal);
+        string appearance = File.ReadAllText(Path.Combine(Root, "src", "BatteryCarePortal.App", "AppAppearance.cs"));
+        Assert.Contains("HighContrastChanged += (_, _) => root.DispatcherQueue?.TryEnqueue(() => Apply(_current));", appearance, StringComparison.Ordinal);
+
+        // Nothing in the app's XAML restyles the navigation selection or pins a colour that would hide it in high contrast.
+        foreach (string folder in new[] { "BatteryCarePortal.App", "Portal.Core.UI" })
+            foreach (string xaml in Directory.EnumerateFiles(Path.Combine(Root, "src", folder), "*.xaml", SearchOption.AllDirectories)
+                         .Where(f => !f.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar, StringComparison.Ordinal)
+                                  && !f.Contains(Path.DirectorySeparatorChar + "bin" + Path.DirectorySeparatorChar, StringComparison.Ordinal)))
+            {
+                string text = File.ReadAllText(xaml);
+                Assert.False(Regex.IsMatch(text, "x:Key=\"(NavigationView|SystemColor|SystemAccentColor|Accent)"), xaml + " overrides a selection colour");
+            }
+        string main = File.ReadAllText(Path.Combine(Root, "src", "BatteryCarePortal.App", "MainWindow.xaml"));
+        string nav = main[main.IndexOf("<NavigationView ", StringComparison.Ordinal)..main.IndexOf('>', main.IndexOf("<NavigationView ", StringComparison.Ordinal))];
+        Assert.DoesNotContain("Style=", nav, StringComparison.Ordinal);
+        Assert.DoesNotContain("ItemContainerStyle", main, StringComparison.Ordinal);
+    }
+
     // ---- title bar caption buttons follow the app theme ----------------------------------------------------------------
 
     [Fact]
