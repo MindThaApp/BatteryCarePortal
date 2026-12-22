@@ -10,7 +10,7 @@ Battery Care Portal
 
 Set a charge limit, watch battery health and heat, and protect your laptop battery.
 
-## Description (max 10,000): 2045
+## Description (max 10,000): 2168
 
 ```text
 Battery Care Portal helps you look after your laptop battery. It sets a charge limit so the battery rests at a healthy level while you stay plugged in, and it shows what your laptop is doing so you can see the effect.
@@ -25,7 +25,7 @@ What it does
 
 What is supported
 - Verified: Lenovo IdeaPad and Yoga laptops with conservation mode.
-- Beta: Dell and HP laptops (off until you opt in). On ASUS laptops, the firmware does not report the current charge limit, so changes cannot be read back and are blocked.
+- Beta: Dell and HP laptops, and Lenovo laptops other than IdeaPad and Yoga that have conservation mode (the Lenovo energy-management driver installed; off until you opt in). On ASUS laptops, the firmware does not report the current charge limit, so changes cannot be read back and are blocked.
 - Any other laptop, including ASUS, opens in monitor mode, which still shows health, power flow and history.
 
 Built to be careful
@@ -82,7 +82,7 @@ Utilities & tools
 
 - Minimum: Windows 10 version 2004 (build 19041) or Windows 11, x64.
 - A laptop with a battery. Desktop PCs are not supported.
-- On Dell and HP laptops (beta), each charge limit change asks for administrator approval. Lenovo IdeaPad and Yoga changes do not.
+- On Dell and HP laptops (beta), each charge limit change asks for administrator approval. Lenovo conservation-mode changes (IdeaPad, Yoga and beta Lenovo models) do not, unless the driver denies standard-user access.
 
 ## Other fields
 

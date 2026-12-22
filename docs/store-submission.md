@@ -43,10 +43,10 @@ Free, no add-ons, all features included (owner decision 2026-11-16, recorded in 
 
 Battery Care Portal is a packaged desktop (full trust) WinUI app that sets the battery charge limit on laptops.
 
-Why runFullTrust: the charge limit is a firmware setting. The app reads and writes it through WMI and, on Lenovo IdeaPad and Yoga laptops, through the Lenovo energy-management device with DeviceIoControl. These calls are not available to a sandboxed app.
+Why runFullTrust: the charge limit is a firmware setting. The app reads and writes it through WMI and, on Lenovo laptops with conservation mode (verified on IdeaPad and Yoga; other Lenovo models with the driver under the beta opt-in), through the Lenovo energy-management device (\\.\EnergyDrv) with DeviceIoControl. These calls are not available to a sandboxed app.
 
 Behaviour to know when testing:
-- On a PC without a battery (or a laptop that is not supported) the app starts in monitor mode and writes nothing. On a laptop whose make has not been verified, the app writes nothing unless the user turns on beta testing in Settings.
+- On a PC without a battery (or a laptop that is not supported) the app starts in monitor mode and writes nothing. On a laptop whose model has not been verified (Dell, HP, and Lenovo laptops other than IdeaPad and Yoga that have the Lenovo energy-management driver for conservation mode), the app writes nothing unless the user turns on beta testing in Settings.
 - Every change is read back to confirm it worked. The original firmware values are saved first and can be put back from the Charging page (Restore defaults).
 - Some makes need administrator approval to change the limit. The app then shows a standard Windows UAC prompt for a short-lived Windows PowerShell helper. The helper runs from a ProgramData folder that only SYSTEM and Administrators can write, takes its plan as data, and reports back over the app's own named pipe. Nothing is installed.
 - The charge limit is a persistent firmware setting. If the app closes or crashes during a temporary top-up, it tries to restore the user's steady-state limit on exit or at the next start without prompting for elevation or overriding a limit set elsewhere (if unattended recovery cannot run, the Charging page prompts the user). If the app is uninstalled, the limit the user chose stays in the firmware; the user can put the original values back first with Restore defaults.
