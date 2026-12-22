@@ -163,7 +163,7 @@ internal static class AppComposition
         _providers = BatteryProviders.Compose(IsCheckRun, BatteryEnvironment.IsFakeBatteryEnabled, AppDataPaths.Current.LocalAppData,
             IsCheckRun ? AppDataPaths.Current.Root : null);
         if (IsCheckRun) Log("start file: " + (_providers.Start.FromFile
-            ? $"limit {_providers.Start.Limit?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "default"}, readable {_providers.Start.LimitReadable}, Power Plan Manager {_providers.Start.PowerPlanManagerManagesCharging}"
+            ? $"limit {_providers.Start.Limit?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "default"}, readable {_providers.Start.LimitReadable}, Power Plan Manager {_providers.Start.PowerPlanManagerManagesCharging}, write answer {_providers.Start.WriteAnswer}"
             : "none or not used, defaults"));
         return VerifyProviders("start");
     }

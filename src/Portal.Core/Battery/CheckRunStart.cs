@@ -5,7 +5,7 @@ namespace Portal.Core.Battery;
 
 /// <summary>
 /// Check runs only: the starting values of the simulated battery, read once from <see cref="FileName"/> in the check
-/// run's own data root. It sets the simulated limit, whether the limit can be read, and whether Power Plan Manager manages
+/// run's own data root. It sets the simulated limit, whether the limit can be read, when a limit write answers, and whether Power Plan Manager manages
 /// charging. A normal start never reads the file, the app never writes it, and nothing real is ever reached through it.
 /// Anything unknown or invalid gives <see cref="Default"/>.
 /// </summary>
@@ -27,6 +27,9 @@ public sealed record CheckRunStart
     public bool LimitReadable { get; init; } = true;
 
     public bool PowerPlanManagerManagesCharging { get; init; }
+
+    /// <summary>When the simulated laptop answers a limit write: "now" (default), "slow" (70 s), "never" or "alternating".</summary>
+    public FakeWriteAnswer WriteAnswer { get; init; }
 
     /// <summary>The values came from a valid start file.</summary>
     public bool FromFile { get; init; }
@@ -61,11 +64,21 @@ public sealed record CheckRunStart
             StartFile? file = JsonSerializer.Deserialize<StartFile>(json, Options);
             if (file is not { Version: 1 }) return Default;
             if (file.Limit is int limit && (limit < 50 || limit > 100)) return Default;
+            FakeWriteAnswer? answer = file.WriteAnswer switch
+            {
+                null or "now" => FakeWriteAnswer.Now,
+                "slow" => FakeWriteAnswer.Slow,
+                "never" => FakeWriteAnswer.Never,
+                "alternating" => FakeWriteAnswer.Alternating,
+                _ => null,
+            };
+            if (answer is null) return Default;
             return new CheckRunStart
             {
                 Limit = file.Limit,
                 LimitReadable = file.LimitReadable ?? true,
                 PowerPlanManagerManagesCharging = file.PowerPlanManagerManagesCharging ?? false,
+                WriteAnswer = answer.Value,
                 FromFile = true,
             };
         }
@@ -83,6 +96,7 @@ public sealed record CheckRunStart
         if (Limit is int limit) battery.Limit = limit;
         if (!LimitReadable) battery.LimitReadable = false;
         if (PowerPlanManagerManagesCharging) battery.Backend.SimulatedOtherOwner = new OtherOwnerClaim(PowerPlanManagerName, Confirmed: true);
+        battery.Backend.SimulatedWriteAnswer = WriteAnswer;
     }
 
     private static readonly JsonSerializerOptions Options = new()
@@ -99,5 +113,6 @@ public sealed record CheckRunStart
         public int? Limit { get; init; }
         public bool? LimitReadable { get; init; }
         public bool? PowerPlanManagerManagesCharging { get; init; }
+        public string? WriteAnswer { get; init; }
     }
 }

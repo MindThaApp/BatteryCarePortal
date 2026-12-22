@@ -159,6 +159,19 @@ public sealed class FakeBatterySnapshotSource : IBatterySnapshotSource
     public BatterySnapshot Read() => _battery.Read();
 }
 
+/// <summary>Check runs and tests only: when the simulated laptop answers a limit write.</summary>
+public enum FakeWriteAnswer
+{
+    /// <summary>At once.</summary>
+    Now,
+    /// <summary>After <see cref="FakeChargeLimitBackend.SlowWrite"/> (70 s).</summary>
+    Slow,
+    /// <summary>Never: the write waits until it is cancelled (for example when the app quits).</summary>
+    Never,
+    /// <summary>The 1st, 3rd, 5th… limit write after 70 s, the others at once: late answers mixed with prompt ones.</summary>
+    Alternating,
+}
+
 /// <summary>Simulated backend with a continuous 50–100 % limit, a start threshold and pause. Writes need no elevation.</summary>
 public sealed class FakeChargeLimitBackend : IChargeLimitBackend
 {
@@ -178,6 +191,14 @@ public sealed class FakeChargeLimitBackend : IChargeLimitBackend
     /// every change. Null (no other owner) by default.
     /// </summary>
     public OtherOwnerClaim? SimulatedOtherOwner { get; set; }
+
+    /// <summary>Check runs and tests only: when a limit write answers (see <see cref="FakeWriteAnswer"/>). At once by default.</summary>
+    public FakeWriteAnswer SimulatedWriteAnswer { get; set; }
+
+    /// <summary>How long a slow write takes: longer than the page's 60 s wait, so its "not answered" state and the late answer both show.</summary>
+    public static readonly TimeSpan SlowWrite = TimeSpan.FromSeconds(70);
+
+    private int _limitWrites;
 
     public ChargeLimitCapabilities Capabilities { get; } = new()
     {
@@ -212,17 +233,33 @@ public sealed class FakeChargeLimitBackend : IChargeLimitBackend
         },
     };
 
-    public Task<BackendWriteResult> ApplyAsync(ChargeLimitRequest request, CancellationToken cancellationToken = default)
+    public async Task<BackendWriteResult> ApplyAsync(ChargeLimitRequest request, CancellationToken cancellationToken = default)
     {
         string? error = ChargeLimitRequestValidator.Validate(request, Capabilities, _battery.Limit);
-        if (error is not null) return Task.FromResult(BackendWriteResult.Fail(error));
+        if (error is not null) return BackendWriteResult.Fail(error);
+        if (request.Limit is not null && WriteDelay(Interlocked.Increment(ref _limitWrites)) is TimeSpan delay)
+            await Task.Delay(delay, cancellationToken).ConfigureAwait(false);
+        return Apply(request);
+    }
+
+    /// <summary>When the <paramref name="number"/>th limit write answers, or null for at once.</summary>
+    private TimeSpan? WriteDelay(int number) => SimulatedWriteAnswer switch
+    {
+        FakeWriteAnswer.Slow => SlowWrite,
+        FakeWriteAnswer.Never => Timeout.InfiniteTimeSpan,
+        FakeWriteAnswer.Alternating when number % 2 == 1 => SlowWrite,
+        _ => null,
+    };
+
+    private BackendWriteResult Apply(ChargeLimitRequest request)
+    {
         WriteCount++;
         if (request.Limit is int limit) _battery.Limit = limit;
         if (request.ResetStartThreshold) _battery.StartThreshold = null;
         else if (request.StartThreshold is int start) _battery.StartThreshold = start;
         if (_battery.StartThreshold is int s && s > _battery.Limit - Capabilities.MinStartStopGap) _battery.StartThreshold = null;
         if (request.ChargingPaused is bool paused) _battery.ChargingPaused = paused;
-        return Task.FromResult(BackendWriteResult.Ok("Applied (simulated).", GetState()));
+        return BackendWriteResult.Ok("Applied (simulated).", GetState());
     }
 
     public Task<BackendWriteResult> SetLimitAsync(int limit, CancellationToken cancellationToken = default) =>
