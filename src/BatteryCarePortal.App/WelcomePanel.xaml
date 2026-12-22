@@ -4,6 +4,19 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <UserControl.Resources>
+        <ResourceDictionary>
+            <!-- Accent marks (selected step, flow ribbon). In high contrast the Fluent accent fill is the window colour, so the marks use the highlight colour there. -->
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Default">
+                    <SolidColorBrush x:Key="BcpAccentMarkBrush" Color="{ThemeResource SystemAccentColorLight2}" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="BcpAccentMarkBrush" Color="{ThemeResource SystemAccentColorDark1}" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="BcpAccentMarkBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
         <Style x:Key="WelcomeTitleStyle" TargetType="TextBlock">
             <Setter Property="FontSize" Value="28" />
             <Setter Property="FontWeight" Value="SemiBold" />
@@ -20,6 +33,7 @@
             <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
             <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
         </Style>
+        </ResourceDictionary>
     </UserControl.Resources>
 
     <Grid RowSpacing="8">
@@ -35,7 +49,7 @@
                 <Grid x:Name="Page0Content"><StackPanel Padding="32,24,32,16" Spacing="16" VerticalAlignment="Top">
                     <Grid x:Name="Hero0" MinHeight="104">
                         <Border x:Name="Tint0" Opacity="0.14" CornerRadius="{ThemeResource BcpCardRadius}"
-                                Background="{ThemeResource AccentFillColorDefaultBrush}" />
+                                Background="{ThemeResource BcpAccentMarkBrush}" />
                         <Border CornerRadius="{ThemeResource BcpCardRadius}" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" />
                         <Viewbox x:Name="RingHost" Height="88" Margin="8" AutomationProperties.AccessibilityView="Raw" />
                     </Grid>
@@ -57,7 +71,7 @@
                 <StackPanel Padding="32,24,32,16" Spacing="16">
                     <Grid x:Name="Hero1" MinHeight="104">
                         <Border x:Name="Tint1" Opacity="0.14" CornerRadius="{ThemeResource BcpCardRadius}"
-                                Background="{ThemeResource AccentFillColorDefaultBrush}" />
+                                Background="{ThemeResource BcpAccentMarkBrush}" />
                         <Border CornerRadius="{ThemeResource BcpCardRadius}" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" />
                         <FontIcon x:Name="Glyph1" Glyph="&#xE945;" FontSize="56" Margin="16"
                                   Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
@@ -101,7 +115,7 @@
                 <StackPanel Padding="32,24,32,16" Spacing="12">
                     <Grid x:Name="Hero2" MinHeight="104">
                         <Border x:Name="Tint2" Opacity="0.14" CornerRadius="{ThemeResource BcpCardRadius}"
-                                Background="{ThemeResource AccentFillColorDefaultBrush}" />
+                                Background="{ThemeResource BcpAccentMarkBrush}" />
                         <Border CornerRadius="{ThemeResource BcpCardRadius}" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" />
                         <Border x:Name="TrayIllustration" Margin="12" Padding="12,8" HorizontalAlignment="Center" VerticalAlignment="Center"
                                 CornerRadius="{ThemeResource BcpCardRadius}" BorderThickness="1"
@@ -111,7 +125,7 @@
                                 <FontIcon Glyph="&#xE70E;" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                 <Border Padding="8,6" CornerRadius="{ThemeResource BcpCardRadius}" BorderThickness="1"
                                         Background="{ThemeResource SubtleFillColorSecondaryBrush}"
-                                        BorderBrush="{ThemeResource AccentFillColorDefaultBrush}">
+                                        BorderBrush="{ThemeResource BcpAccentMarkBrush}">
                                     <FontIcon Glyph="&#xE83F;" FontSize="18" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
                                 </Border>
                                 <FontIcon Glyph="&#xE701;" FontSize="14" Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
@@ -202,7 +216,7 @@
             </Grid>
         </Grid>
 
-        <StackPanel x:Name="Dots" Grid.Row="1" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center"><Grid Height="8" Width="8"><Border CornerRadius="4" Background="{ThemeResource TextFillColorSecondaryBrush}" /><Border CornerRadius="4" Background="{ThemeResource AccentFillColorDefaultBrush}" Visibility="Collapsed" /></Grid> <Grid Height="8" Width="8"><Border CornerRadius="4" Background="{ThemeResource TextFillColorSecondaryBrush}" /><Border CornerRadius="4" Background="{ThemeResource AccentFillColorDefaultBrush}" Visibility="Collapsed" /></Grid> <Grid Height="8" Width="8"><Border CornerRadius="4" Background="{ThemeResource TextFillColorSecondaryBrush}" /><Border CornerRadius="4" Background="{ThemeResource AccentFillColorDefaultBrush}" Visibility="Collapsed" /></Grid></StackPanel>
+        <StackPanel x:Name="Dots" Grid.Row="1" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center"><Grid Height="8" Width="8"><Border CornerRadius="4" Background="{ThemeResource TextFillColorSecondaryBrush}" /><Border CornerRadius="4" Background="{ThemeResource BcpAccentMarkBrush}" Visibility="Collapsed" /></Grid> <Grid Height="8" Width="8"><Border CornerRadius="4" Background="{ThemeResource TextFillColorSecondaryBrush}" /><Border CornerRadius="4" Background="{ThemeResource BcpAccentMarkBrush}" Visibility="Collapsed" /></Grid> <Grid Height="8" Width="8"><Border CornerRadius="4" Background="{ThemeResource TextFillColorSecondaryBrush}" /><Border CornerRadius="4" Background="{ThemeResource BcpAccentMarkBrush}" Visibility="Collapsed" /></Grid></StackPanel>
 
         <Grid x:Name="Footer" Grid.Row="2" Padding="32,4,32,20" ColumnSpacing="8" RowSpacing="8" SizeChanged="OnFooterSizeChanged">
             <Grid.RowDefinitions>

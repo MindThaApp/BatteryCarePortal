@@ -4,6 +4,19 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     MinHeight="190">
     <UserControl.Resources>
+        <ResourceDictionary>
+            <!-- Accent marks (selected step, flow ribbon). In high contrast the Fluent accent fill is the window colour, so the marks use the highlight colour there. -->
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Default">
+                    <SolidColorBrush x:Key="BcpAccentMarkBrush" Color="{ThemeResource SystemAccentColorLight2}" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="BcpAccentMarkBrush" Color="{ThemeResource SystemAccentColorDark1}" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="BcpAccentMarkBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
         <Style x:Key="FlowRibbonBaseStyle" TargetType="Path">
             <Setter Property="StrokeStartLineCap" Value="Round" />
             <Setter Property="StrokeEndLineCap" Value="Round" />
@@ -47,6 +60,7 @@
             <Setter Property="TextAlignment" Value="Center" />
             <Setter Property="IsHitTestVisible" Value="False" />
         </Style>
+        </ResourceDictionary>
     </UserControl.Resources>
 
     <Canvas x:Name="FlowCanvas" Background="Transparent">
@@ -55,8 +69,8 @@
         <Path x:Name="AcSystemDots" Style="{StaticResource FlowRibbonDotsStyle}" Stroke="{ThemeResource TextFillColorSecondaryBrush}" />
         <Path x:Name="AcSystemMissing" Style="{StaticResource FlowRibbonMissingStyle}" />
         <!-- Charger to battery: accent, carries the charge -->
-        <Path x:Name="AcBatteryBase" Style="{StaticResource FlowRibbonBaseStyle}" Stroke="{ThemeResource AccentFillColorDefaultBrush}" />
-        <Path x:Name="AcBatteryDots" Style="{StaticResource FlowRibbonDotsStyle}" Stroke="{ThemeResource AccentFillColorDefaultBrush}" />
+        <Path x:Name="AcBatteryBase" Style="{StaticResource FlowRibbonBaseStyle}" Stroke="{ThemeResource BcpAccentMarkBrush}" />
+        <Path x:Name="AcBatteryDots" Style="{StaticResource FlowRibbonDotsStyle}" Stroke="{ThemeResource BcpAccentMarkBrush}" />
         <Path x:Name="AcBatteryMissing" Style="{StaticResource FlowRibbonMissingStyle}" />
         <!-- Battery to system: neutral -->
         <Path x:Name="DcSystemBase" Style="{StaticResource FlowRibbonBaseStyle}" Stroke="{ThemeResource ControlStrongFillColorDefaultBrush}" />

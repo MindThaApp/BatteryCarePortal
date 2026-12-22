@@ -100,6 +100,52 @@ public static class ThemeBrushPolicy
         return false;
     }
 
+    /// <summary>
+    /// The colour of a name used by code-built UI, for one theme: the Fluent names above, the app's own names, and the
+    /// accent. The values are written out, so nothing has to search the framework's theme dictionaries while the app runs.
+    /// </summary>
+    public static bool TryResolveNamed(string key, EffectiveThemeKind effective, HighContrastColors highContrast, Argb accent, out Argb color)
+    {
+        string? fluent = key switch
+        {
+            "TextPrimaryBrush" => "TextFillColorPrimaryBrush",
+            "TextSecondaryBrush" => "TextFillColorSecondaryBrush",
+            "CardSurfaceBrush" => "CardBackgroundFillColorDefaultBrush",
+            "StatusOkBrush" => "SystemFillColorSuccessBrush",
+            "StatusWarnBrush" => "SystemFillColorCautionBrush",
+            _ => null,
+        };
+        if (fluent is not null) return TryResolveKnownColor(fluent, effective, highContrast, out color);
+
+        switch (key)
+        {
+            case "AccentBrush":
+            case "AccentTextBrush":
+            case "AccentFillColorDefaultBrush":
+                color = effective == EffectiveThemeKind.HighContrast ? highContrast.Highlight : accent;
+                return true;
+            case "TextTertiaryBrush":
+                color = effective switch
+                {
+                    EffectiveThemeKind.HighContrast => highContrast.Foreground,
+                    EffectiveThemeKind.Light => new Argb(0x72, 0x00, 0x00, 0x00),
+                    _ => new Argb(0x8B, 0xFF, 0xFF, 0xFF),
+                };
+                return true;
+            default:
+                return TryResolveKnownColor(key, effective, highContrast, out color);
+        }
+    }
+
+    /// <summary>The accent for one theme: the preset's readable colour, the Windows accent shade, or the high contrast highlight.</summary>
+    public static Argb AccentColor(AccentChoice choice, EffectiveThemeKind effective, HighContrastColors highContrast, Argb windowsLightAccent, Argb windowsDarkAccent)
+    {
+        if (effective == EffectiveThemeKind.HighContrast) return highContrast.Highlight;
+        bool dark = effective == EffectiveThemeKind.Dark;
+        if (AccentPalette.Resolve(choice, dark) is Rgb preset) return Argb.From(preset);
+        return dark ? windowsDarkAccent : windowsLightAccent;
+    }
+
     public static bool TryResolveAccentFallback(
         string key,
         EffectiveThemeKind effective,

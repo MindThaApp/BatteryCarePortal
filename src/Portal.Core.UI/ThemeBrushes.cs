@@ -1,48 +1,74 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
+using Portal.Core.Theming;
+using Windows.UI;
+using Windows.UI.ViewManagement;
 
 namespace Portal.Core.UI;
 
 /// <summary>
-/// Theme brushes for elements built in code. Application.Current.Resources answers for the app's theme, which differs
-/// from the window's when the user picked Light or Dark in the app; this looks the key up in the theme dictionary that
-/// matches the element's actual theme (and high contrast).
+/// Theme brushes for elements built in code: named colours the app owns, for the element's actual theme (and high
+/// contrast). The framework's theme dictionaries are never searched, because they answer with the Windows theme, which
+/// differs from the element's when the user picked Light or Dark in the app.
 /// </summary>
-internal static class ThemeBrushes
+public static class ThemeBrushes
 {
-    private static readonly Microsoft.UI.Xaml.Media.Brush Fallback = new SolidColorBrush(Microsoft.UI.Colors.Gray);
+    private static readonly UISettings Ui = new();
+    private static readonly Brush Fallback = new SolidColorBrush(Microsoft.UI.Colors.Gray);
+
+    /// <summary>The app's accent choice; set by the app at start and whenever it changes.</summary>
+    public static Func<AccentChoice> Accent { get; set; } = () => AccentChoice.Windows;
+
+    /// <summary>True when the app's own theme is dark; used only when no element theme is known.</summary>
+    public static Func<bool> AppIsDark { get; set; } = () => false;
 
     /// <summary>Looks the key up for an explicit theme, for code that has just changed a window's theme.</summary>
-    public static Brush Get(ElementTheme theme, string key) => Get(null, key, theme);
+    public static Brush Get(ElementTheme theme, string key) => Get(key, theme);
 
-    public static Brush Get(FrameworkElement? scope, string key) => Get(scope, key, scope?.ActualTheme ?? ElementTheme.Default);
+    public static Brush Get(FrameworkElement? scope, string key) => Get(key, scope?.ActualTheme ?? ElementTheme.Default);
 
-    private static Brush Get(FrameworkElement? scope, string key, ElementTheme elementTheme)
+    private static Brush Get(string key, ElementTheme elementTheme)
     {
-        string[] themes = HighContrast() ? ["HighContrast"]
-            : elementTheme switch
-            {
-                ElementTheme.Light => ["Light"],
-                ElementTheme.Dark => ["Dark", "Default"],
-                _ => Application.Current.RequestedTheme == ApplicationTheme.Light ? ["Light"] : ["Dark", "Default"],
-            };
-        foreach (string theme in themes)
-            if (Find(Application.Current.Resources, theme, key, 0) is Brush b) return b;
-        return Application.Current.Resources.TryGetValue(key, out object? v) && v is Brush any ? any : Fallback;
+        bool highContrast = HighContrast();
+        EffectiveThemeKind effective = ThemeBrushPolicy.ResolveEffectiveTheme(highContrast, elementTheme switch
+        {
+            ElementTheme.Light => ThemeElementKind.Light,
+            ElementTheme.Dark => ThemeElementKind.Dark,
+            _ => ThemeElementKind.Default,
+        }, AppIsDark());
+        HighContrastColors hc = highContrast
+            ? new HighContrastColors(Read(UIColorType.Foreground, new Argb(0xFF, 0xFF, 0xFF, 0xFF)), Read(UIColorType.Background, new Argb(0xFF, 0, 0, 0)), Highlight())
+            : default;
+        Argb accent = ThemeBrushPolicy.AccentColor(Accent(), effective, hc,
+            Read(UIColorType.AccentDark1, new Argb(0xFF, 0x00, 0x5F, 0xB8)), Read(UIColorType.AccentLight2, new Argb(0xFF, 0x4C, 0xC2, 0xFF)));
+        return ThemeBrushPolicy.TryResolveNamed(key, effective, hc, accent, out Argb c)
+            ? new SolidColorBrush(Color.FromArgb(c.A, c.R, c.G, c.B))
+            : Fallback;
     }
 
     private static bool HighContrast()
     {
-        try { return new Windows.UI.ViewManagement.AccessibilitySettings().HighContrast; }
+        try { return new AccessibilitySettings().HighContrast; }
         catch { return false; }
     }
 
-    private static object? Find(ResourceDictionary rd, string theme, string key, int depth)
+    private static Argb Highlight()
     {
-        if (depth > 8) return null;
-        if (rd.ThemeDictionaries.TryGetValue(theme, out object? td) && td is ResourceDictionary t && t.TryGetValue(key, out object? v)) return v;
-        for (int i = rd.MergedDictionaries.Count - 1; i >= 0; i--)
-            if (Find(rd.MergedDictionaries[i], theme, key, depth + 1) is object found) return found;
-        return null;
+        try
+        {
+            Color c = Ui.UIElementColor(UIElementType.Highlight);
+            return new Argb(c.A, c.R, c.G, c.B);
+        }
+        catch (Exception) { return Read(UIColorType.Accent, new Argb(0xFF, 0x1A, 0xEB, 0xFF)); }
+    }
+
+    private static Argb Read(UIColorType type, Argb fallback)
+    {
+        try
+        {
+            Color c = Ui.GetColorValue(type);
+            return new Argb(c.A, c.R, c.G, c.B);
+        }
+        catch (Exception) { return fallback; }
     }
 }

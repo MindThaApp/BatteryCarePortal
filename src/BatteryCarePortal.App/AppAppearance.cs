@@ -75,11 +75,16 @@ internal static class AppAppearance
     /// <summary>True when the app's effective theme is dark (used before elements enter the visual tree).</summary>
     internal static bool IsDarkTheme => IsDark();
 
+    /// <summary>The accent the app uses now, for colours of code-built UI.</summary>
+    internal static AccentChoice CurrentAccent => _current.Accent;
+
     /// <summary>Remembers the window and applies the settings before it is shown.</summary>
     public static void Attach(Window window, FrameworkElement root, AppearanceSettings settings)
     {
         _window = window;
         _root = root;
+        ThemeBrushes.Accent = () => _current.Accent;
+        ThemeBrushes.AppIsDark = IsDark;
         HookTextSize(root);
         root.ActualThemeChanged += (_, _) => OnThemeChanged(window, root);
         if (!_contrastHooked)
