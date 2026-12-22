@@ -2,6 +2,8 @@ using System.Runtime.InteropServices;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.Windows.AppLifecycle;
+using Portal.Core.Battery;
+using Portal.Core.Services;
 
 namespace BatteryCarePortal;
 
@@ -13,20 +15,36 @@ public static class Program
 #if DEBUG
         if (args.Contains("--crash-test")) return CrashReporting.RunCrashTest();
 #endif
+        // The launch guard runs first: before any hardware access, before any settings are read.
+        LaunchOptions options = LaunchGuard.Parse(args, Environment.GetEnvironmentVariable);
+        string? packageFolder = AppDataPaths.TryPackageLocalFolder();
+        if (LaunchGuard.Refusal(options, packaged: packageFolder is not null, packageFolder, AppDataPaths.RealLocalAppData()) is { } refusal)
+        {
+            System.Diagnostics.Debug.WriteLine(refusal);
+            try { Console.Error.WriteLine(refusal); } catch (Exception) { }
+            return LaunchGuard.RefusedExitCode;
+        }
+
+        if (options.CheckRun && AppComposition.BeginCheckRun(options) is int failed) return failed;
+
         WinRT.ComWrappersSupport.InitializeComWrappers();
         if (RedirectToRunningInstance()) return 0;
+
+        if (AppComposition.ComposeProviders() is int refused) return refused;
 
         Application.Start(p =>
         {
             SynchronizationContext.SetSynchronizationContext(new DispatcherQueueSynchronizationContext(DispatcherQueue.GetForCurrentThread()));
             _ = new App();
         });
+        AppComposition.Log("clean exit, code 0");
         return 0;
     }
 
     private static bool RedirectToRunningInstance()
     {
-        AppInstance mainInstance = AppInstance.FindOrRegisterForKey("main");
+        // A check run never joins (or answers for) the real app's instance.
+        AppInstance mainInstance = AppInstance.FindOrRegisterForKey(AppComposition.InstanceKey);
         if (mainInstance.IsCurrent)
         {
             mainInstance.Activated += (_, e) => App.Instance?.OnRedirectedActivation(e);
@@ -35,10 +53,85 @@ public static class Program
 
         AppActivationArguments activation = AppInstance.GetCurrent().GetActivatedEventArgs();
         if (!TestMode.Quiet) AllowSetForegroundWindow(mainInstance.ProcessId);
+        AppComposition.Log($"redirected to running instance {mainInstance.ProcessId}");
         // Redirect off the STA thread; awaiting it here would block without pumping COM.
         Task.Run(() => mainInstance.RedirectActivationToAsync(activation).AsTask()).Wait();
         return true;
     }
 
     [DllImport("user32.dll")] private static extern bool AllowSetForegroundWindow(uint processId);
+}
+
+/// <summary>
+/// What this process runs with: the launch options, the data paths and the battery providers. Set once in
+/// <see cref="Program"/> before the app starts; everything else reads it from here.
+/// </summary>
+internal static class AppComposition
+{
+    private static BatteryProviders? _providers;
+
+    public static LaunchOptions Options { get; private set; } = new();
+
+    public static bool IsCheckRun => Options.CheckRun;
+
+    public static string InstanceKey { get; private set; } = "main";
+
+    public static BatteryProviders Providers =>
+        _providers ?? throw new InvalidOperationException("The battery providers are composed in Program.Main.");
+
+    /// <summary>Locks the process to the check run: simulated battery, own data root, real hardware refused. Returns an exit code on failure.</summary>
+    public static int? BeginCheckRun(LaunchOptions options)
+    {
+        Options = options;
+        RealHardwareGuard.LockProcessToCheckRun();
+        RealHardwareGuard.ViolationHandler = type =>
+        {
+            Log($"REFUSED: real hardware provider {type.FullName} in a check run; exiting with code {LaunchGuard.RealProviderExitCode}");
+            Environment.Exit(LaunchGuard.RealProviderExitCode);
+        };
+        BatteryEnvironment.ForceSimulated();
+        try
+        {
+            AppDataPaths paths = AppDataPaths.ForCheckRun(options.DataRoot!);
+            Directory.CreateDirectory(paths.Root);
+            AppDataPaths.Current = paths;
+            CheckRunLog.Configure(paths.LogsFolder);
+            InstanceKey = "check-" + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
+                System.Text.Encoding.UTF8.GetBytes(paths.Root.ToUpperInvariant())))[..16];
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
+        {
+            try { Console.Error.WriteLine($"Battery Care Portal check run: the data root cannot be used ({ex.Message})."); } catch (Exception) { }
+            return LaunchGuard.RefusedExitCode;
+        }
+        Log($"check run start: pid {Environment.ProcessId}, switches [{string.Join(' ', options.Switches)}], data root {AppDataPaths.Current.Root}, " +
+            $"packaged {AppDataPaths.TryPackageLocalFolder() is not null}, off-screen {TestMode.OffScreen}, exit after {options.ExitAfterSeconds?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "-"} s");
+        return null;
+    }
+
+    /// <summary>The single composition point. A check run that would load any real provider is refused here, before the app starts.</summary>
+    public static int? ComposeProviders()
+    {
+        // A normal start reads the fake-battery flag file from its own data folder first, as before.
+        if (!IsCheckRun) BatteryEnvironment.ConfigureFlagFile(AppDataPaths.Current.FlagFolder);
+        _providers = BatteryProviders.Compose(IsCheckRun, BatteryEnvironment.IsFakeBatteryEnabled, AppDataPaths.Current.LocalAppData);
+        return VerifyProviders("start");
+    }
+
+    /// <summary>In a check run, logs the loaded provider types and refuses when any is real. Null when fine.</summary>
+    public static int? VerifyProviders(string when)
+    {
+        if (!IsCheckRun || _providers is not { } providers) return null;
+        Log($"providers loaded ({when}): {string.Join(", ", providers.LoadedProviderTypes.Select(t => t.FullName))}");
+        IReadOnlyList<Type> real = providers.RealProviderTypesLoaded;
+        if (real.Count == 0) return null;
+        Log($"REFUSED: real providers in a check run: {string.Join(", ", real.Select(t => t.FullName))}; exiting with code {LaunchGuard.RealProviderExitCode}");
+        return LaunchGuard.RealProviderExitCode;
+    }
+
+    /// <summary>Check runs only: one line in &lt;data-root&gt;\logs\check-run.log.</summary>
+    public static void Log(string line)
+    {
+        if (IsCheckRun) CheckRunLog.Write(line);
+    }
 }

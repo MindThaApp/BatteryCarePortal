@@ -29,6 +29,8 @@ public interface ILenovoEnergyDriver
 /// </summary>
 public sealed class LenovoEnergyDriver : ILenovoEnergyDriver
 {
+    public LenovoEnergyDriver() => RealHardwareGuard.EnsureAllowed(typeof(LenovoEnergyDriver));
+
     public const string DevicePath = @"\\.\EnergyDrv";
     /// <summary>CTL_CODE(0x8310, 0x83E, METHOD_BUFFERED, FILE_ANY_ACCESS).</summary>
     public const uint BatteryModeIoctl = 0x831020F8;

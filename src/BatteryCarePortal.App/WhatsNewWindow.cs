@@ -120,7 +120,7 @@ internal sealed class WhatsNewWindow : Window
             CurrentVersion: version,
             CanNavigateToPages: App.Instance is not null));
         if (!state.CanShowWindow) return false;
-        new WhatsNewWindow(owner, state).Activate();
+        TestMode.Present(new WhatsNewWindow(owner, state));
         return true;
     }
 }

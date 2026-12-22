@@ -21,6 +21,8 @@ public interface IWmiReader
 
 public sealed class SystemManagementWmiReader : IWmiReader
 {
+    public SystemManagementWmiReader() => RealHardwareGuard.EnsureAllowed(typeof(SystemManagementWmiReader));
+
     private static readonly TimeSpan Timeout = TimeSpan.FromSeconds(5);
 
     public IReadOnlyList<IReadOnlyDictionary<string, object?>> Query(string wmiNamespace, string wql)

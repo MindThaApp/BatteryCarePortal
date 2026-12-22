@@ -89,6 +89,8 @@ public sealed record EnergyMeterSample(IReadOnlyList<EmiChannelPower> Channels, 
 /// </summary>
 public sealed class EnergyMeterReader
 {
+    public EnergyMeterReader() => RealHardwareGuard.EnsureAllowed(typeof(EnergyMeterReader));
+
     private static Guid _energyMeterInterface = new("45BD8344-7ED6-49CF-A440-C276C933B053");
     private const uint IoctlGetVersion = 0x224000;
     private const uint IoctlGetMetadataSize = 0x224004;

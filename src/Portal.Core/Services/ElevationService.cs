@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.IO.Pipes;
 using System.Text;
@@ -29,7 +29,11 @@ public sealed class ElevationService
 
     private readonly Func<string, string, CancellationToken, Task<HelperRun>> _runElevated;
 
-    public ElevationService() => _runElevated = RunElevatedAsync;
+    public ElevationService()
+    {
+        Battery.RealHardwareGuard.EnsureAllowed(typeof(ElevationService));
+        _runElevated = RunElevatedAsync;
+    }
 
     /// <summary>For tests: <paramref name="runElevated"/> gets the pipe name and the PowerShell arguments instead of a real elevated launch.</summary>
     public ElevationService(Func<string, string, CancellationToken, Task<HelperRun>> runElevated) => _runElevated = runElevated;

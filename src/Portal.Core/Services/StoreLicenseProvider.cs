@@ -5,6 +5,15 @@ namespace Portal.Core.Services;
 /// <summary><see cref="IStoreLicenseProvider"/> over the Windows Store APIs.</summary>
 public sealed class StoreLicenseProvider(StoreContext storeContext) : IStoreLicenseProvider
 {
+    // Runs before anything else in the primary constructor: the Store is never reached in a check run.
+    private readonly bool _allowed = Allowed();
+
+    private static bool Allowed()
+    {
+        Battery.RealHardwareGuard.EnsureAllowed(typeof(StoreLicenseProvider));
+        return true;
+    }
+
     private static readonly TimeSpan QueryTimeout = TimeSpan.FromSeconds(8);
 
     public async Task<bool> IsDurableAddOnOwnedAsync(string addOnStoreId)

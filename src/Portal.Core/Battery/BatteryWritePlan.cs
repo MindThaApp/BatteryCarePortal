@@ -115,8 +115,11 @@ public sealed class ElevatedBatteryWriteExecutor : IBatteryWriteExecutor
 {
     private readonly Services.ElevationService _elevation;
 
-    public ElevatedBatteryWriteExecutor(Services.ElevationService? elevation = null) =>
+    public ElevatedBatteryWriteExecutor(Services.ElevationService? elevation = null)
+    {
+        RealHardwareGuard.EnsureAllowed(typeof(ElevatedBatteryWriteExecutor));
         _elevation = elevation ?? new Services.ElevationService();
+    }
 
     public Task<BatteryWritePlanResult> ExecuteAsync(BatteryWritePlan plan, CancellationToken cancellationToken = default) =>
         _elevation.RunBatteryWritePlanAsync(plan, cancellationToken);

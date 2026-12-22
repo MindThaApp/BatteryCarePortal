@@ -1,6 +1,7 @@
 using System.Drawing;
 using H.NotifyIcon;
 using H.NotifyIcon.Core;
+using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.Windows.AppLifecycle;
@@ -34,22 +35,41 @@ public partial class App : Application
         try { CrashReporting.Apply(AppServices.Settings.LoadLastGood().SendCrashReports); } catch (Exception) { }
         _mainWindow = new MainWindow();
         _flyout = new TrayFlyoutWindow();
-        CreateTrayIcon();
+        // A check run leaves no trace on the desktop: no tray icon, no notification registration.
+        if (!AppComposition.IsCheckRun) CreateTrayIcon();
         AppServices.Battery.SnapshotChanged += (_, _) => _mainWindow.DispatcherQueue.TryEnqueue(UpdateTray);
         AppServices.SupportChanged += UpdateTray;
         AppServices.ChargeStateChanged += UpdateTray;
         AppServices.ChargeWriteChanged += UpdateTray;
         try { Microsoft.Win32.SystemEvents.UserPreferenceChanged += (_, _) => _mainWindow.DispatcherQueue.TryEnqueue(UpdateTray); } catch (Exception) { }
         AppServices.ReapplyNeedsUser += ShowLimitOffNotification;
-        AppServices.ToastDue += toast => { if (!_exiting) AppToasts.Show(toast); };
+        AppServices.ToastDue += toast => { if (!_exiting && !AppComposition.IsCheckRun) AppToasts.Show(toast); };
         AppToasts.PageRequested += page => _mainWindow.DispatcherQueue.TryEnqueue(() => ShowPage(page));
-        AppToasts.Register();
+        if (!AppComposition.IsCheckRun) AppToasts.Register();
         AppServices.Start();
+        ScheduleCheckRunExit();
 
         // A login start (StartupTask) lives in the tray; a notification click opens its page; any other launch shows the window.
         AppActivationArguments activation = AppInstance.GetCurrent().GetActivatedEventArgs();
         if (AppToasts.PageFromActivation(activation) is { } page) ShowPage(page);
         else if (activation.Kind != ExtendedActivationKind.StartupTask) ShowMainWindow();
+    }
+
+    /// <summary>--exit-after=N (check runs): quits through the normal exit path, the documented way to end a check run besides its PID.</summary>
+    private void ScheduleCheckRunExit()
+    {
+        if (!AppComposition.IsCheckRun) return;
+        AppComposition.Log("app launched; battery source in use: " + AppComposition.Providers.SnapshotSource.GetType().FullName);
+        if (AppComposition.Options.ExitAfterSeconds is not double seconds || _mainWindow is null) return;
+        DispatcherQueueTimer timer = _mainWindow.DispatcherQueue.CreateTimer();
+        timer.Interval = TimeSpan.FromSeconds(seconds);
+        timer.IsRepeating = false;
+        timer.Tick += (_, _) =>
+        {
+            AppComposition.Log("exit requested by --exit-after");
+            ExitApplication();
+        };
+        timer.Start();
     }
 
     /// <summary>Shows the main window on a page (the Show me links in What's new).</summary>

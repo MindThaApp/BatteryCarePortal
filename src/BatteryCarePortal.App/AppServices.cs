@@ -11,9 +11,9 @@ namespace BatteryCarePortal;
 /// </summary>
 internal static class AppServices
 {
-    // Must stay the first initializer: the battery service below reads the fake-battery switch.
-    private static readonly bool FlagChecked = CheckFlagFile();
-    private static readonly PowerPlanManagerProbe Ppm = new();
+    // Composed once in Program.Main (the single composition point): simulated in a check run, else as the switches say.
+    private static BatteryProviders Providers => AppComposition.Providers;
+    private static PowerPlanManagerProbe? Ppm => Providers.PowerPlanManager;
     private static DispatcherQueue? _dispatcher;
     private static bool _startupReapplyDone;
     private static bool _checking;
@@ -24,16 +24,9 @@ internal static class AppServices
     /// <summary>How often the running app checks for a finished top-up.</summary>
     private static readonly TimeSpan CareInterval = TimeSpan.FromSeconds(30);
 
-    private static bool CheckFlagFile()
-    {
-        BatteryEnvironment.ConfigureFlagFile(Windows.Storage.ApplicationData.Current.LocalFolder.Path);
-        return true;
-    }
+    public static BatteryInfoService Battery { get; } = new(Providers.SnapshotSource);
 
-    public static BatteryInfoService Battery { get; } = BatteryInfoService.CreateDefault();
-
-    public static string StateFolder =>
-        AppStateFolder.Resolve(Windows.Storage.ApplicationData.Current.LocalFolder.Path, BatteryEnvironment.IsFakeBatteryEnabled);
+    public static string StateFolder => AppDataPaths.Current.StateFolder(BatteryEnvironment.IsFakeBatteryEnabled);
 
     /// <summary>Samples go into the state folder (the simulated one in fake mode), kept for the history window of the tier.</summary>
     public static BatteryHistoryLogger History { get; } = new(StateFolder, retentionDays: FeatureTiers.HistoryRetentionDays(hasPro: false));
@@ -44,7 +37,7 @@ internal static class AppServices
     public static WriteGateContext Gate { get; } = new()
     {
         BetaOptIn = () => Settings.Load().BetaOtherBrandsOptIn,
-        OtherOwner = () => BatteryEnvironment.IsFakeBatteryEnabled ? null : Ppm.OtherOwner(),
+        OtherOwner = () => BatteryEnvironment.IsFakeBatteryEnabled ? null : Ppm?.OtherOwner(),
     };
 
     /// <summary>Null until the first device check has finished.</summary>
@@ -72,11 +65,11 @@ internal static class AppServices
     public static event Action? ChargeWriteChanged;
 
     public static PowerPlanManagerStatus CheckPowerPlanManager() =>
-        BatteryEnvironment.IsFakeBatteryEnabled ? PowerPlanManagerStatus.None : Ppm.Check();
+        BatteryEnvironment.IsFakeBatteryEnabled || Ppm is not { } ppm ? PowerPlanManagerStatus.None : ppm.Check();
 
     /// <summary>Read-only: how to open Power Plan Manager (or its Store page when it is not installed).</summary>
     public static PowerPlanManagerLaunch ResolvePowerPlanManager() =>
-        PowerPlanManagerLink.Resolve(BatteryEnvironment.IsFakeBatteryEnabled ? Array.Empty<string>() : Ppm.InstalledFamilies());
+        PowerPlanManagerLink.Resolve(BatteryEnvironment.IsFakeBatteryEnabled || Ppm is not { } ppm ? Array.Empty<string>() : ppm.InstalledFamilies());
 
     public static void Start()
     {
@@ -203,7 +196,7 @@ internal static class AppServices
         {
             (DeviceSupport result, ChargeLimitController? controller) = await Task.Run(() =>
             {
-                DeviceSupport support = DeviceSupportService.Check(Battery.Refresh(), Gate, out IChargeLimitBackend? backend);
+                DeviceSupport support = Providers.CheckDevice(Battery.Refresh(), Gate, out IChargeLimitBackend? backend);
                 return (support, backend is null ? null
                     : new ChargeLimitController(backend, new OriginalStateStore(StateFolder), new ChargeIntentStore(StateFolder)));
             });
@@ -217,6 +210,7 @@ internal static class AppServices
             }
             finally { ChargeWriteLock.Process.Exit(); }
             SupportChanged?.Invoke();
+            if (AppComposition.VerifyProviders("device check") is int refused) Environment.Exit(refused);
 
             if (!_startupReapplyDone && controller is not null)
             {

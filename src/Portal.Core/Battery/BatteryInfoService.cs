@@ -30,6 +30,7 @@ public sealed class WindowsBatterySnapshotSource : IBatterySnapshotSource
 
     public WindowsBatterySnapshotSource(IWmiReader? wmi = null, TimeProvider? time = null, IBatteryDeviceReader? device = null)
     {
+        RealHardwareGuard.EnsureAllowed(typeof(WindowsBatterySnapshotSource));
         _wmi = wmi ?? new SystemManagementWmiReader();
         _device = device ?? new BatteryDeviceReader();
         _time = time ?? TimeProvider.System;
@@ -183,10 +184,6 @@ public sealed class BatteryInfoService : IDisposable
         _time = time ?? TimeProvider.System;
         _interval = pollInterval ?? DefaultPollInterval;
     }
-
-    /// <summary>Creates the service with the simulated battery when PBC_FAKE_BATTERY=1 (or PPM_FAKE_BATTERY=1), otherwise the real one.</summary>
-    public static BatteryInfoService CreateDefault() =>
-        new(BatteryEnvironment.IsFakeBatteryEnabled ? FakeBattery.Shared.SnapshotSource : new WindowsBatterySnapshotSource());
 
     public BatterySnapshot Current { get; private set; } = BatterySnapshot.NotPresent;
 

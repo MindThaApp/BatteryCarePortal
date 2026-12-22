@@ -6,13 +6,18 @@ public static class BatteryEnvironment
     public const string FlagFileName = "fake-battery.flag";
 
     private static volatile bool _flagFilePresent;
+    private static volatile bool _forced;
 
     /// <summary>
     /// The environment variables, or a <see cref="FlagFileName"/> file in the app's local folder (checked once by
     /// <see cref="ConfigureFlagFile"/>; a packaged start does not inherit environment variables). The file is only ever read.
+    /// Always true in a check run (<see cref="ForceSimulated"/>).
     /// </summary>
     public static bool IsFakeBatteryEnabled =>
-        _flagFilePresent || IsSet("PBC_FAKE_BATTERY") || IsSet("BCP_FAKE_BATTERY") || IsSet("PPM_FAKE_BATTERY");
+        _forced || _flagFilePresent || IsSet("PBC_FAKE_BATTERY") || IsSet("BCP_FAKE_BATTERY") || IsSet("PPM_FAKE_BATTERY");
+
+    /// <summary>One way, for check runs: the simulated battery for the rest of the process.</summary>
+    public static void ForceSimulated() => _forced = true;
 
     /// <summary>Call once at startup, before anything reads <see cref="IsFakeBatteryEnabled"/>.</summary>
     public static void ConfigureFlagFile(string localFolder) => _flagFilePresent = HasFlagFile(localFolder);

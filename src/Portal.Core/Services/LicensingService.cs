@@ -1,4 +1,4 @@
-﻿using Windows.Services.Store;
+using Windows.Services.Store;
 
 namespace Portal.Core.Services;
 
@@ -22,6 +22,7 @@ public sealed class LicensingService
     /// <param name="log">Receives licence-check failures as (context, reason) for the app's error log.</param>
     public LicensingService(ILicenseSettings appSettingsService, Action<string, string>? log = null)
     {
+        Battery.RealHardwareGuard.EnsureAllowed(typeof(LicensingService));
         _appSettingsService = appSettingsService;
         _log = log;
         try
@@ -110,7 +111,7 @@ public sealed class LicensingService
 #if DEBUG
             try
             {
-                string expiredMarker = Path.Combine(Windows.Storage.ApplicationData.Current.LocalFolder.Path, "pro-trial-expired.debug");
+                string expiredMarker = Path.Combine(AppDataPaths.Current.Root, "pro-trial-expired.debug");
                 if (File.Exists(expiredMarker)) return new ProTrialTerms(DateTimeOffset.UtcNow - TrialDuration - TimeSpan.FromMinutes(1), TrialDuration);
             }
             catch (Exception ex)

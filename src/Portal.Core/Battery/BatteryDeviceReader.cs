@@ -18,6 +18,8 @@ public interface IBatteryDeviceReader
 /// </summary>
 public sealed class BatteryDeviceReader : IBatteryDeviceReader
 {
+    public BatteryDeviceReader() => RealHardwareGuard.EnsureAllowed(typeof(BatteryDeviceReader));
+
     private const uint IoctlQueryTag = 0x294040;
     private const uint IoctlQueryInformation = 0x294044;
     private const uint IoctlQueryStatus = 0x294048;

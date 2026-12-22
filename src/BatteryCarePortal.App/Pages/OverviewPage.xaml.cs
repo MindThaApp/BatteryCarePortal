@@ -251,10 +251,8 @@ public sealed partial class OverviewPage : Page
         try
         {
             // WriteReport creates a new file and never overwrites: a taken name gets " (2)", " (3)" and so on.
-            // With simulated battery data (tests and demos) the report stays inside the app's simulated folder, never in Documents.
-            string folder = BatteryEnvironment.IsFakeBatteryEnabled
-                ? Path.Combine(AppServices.StateFolder, "reports")
-                : Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+            // With simulated battery data (tests, demos and check runs) the report stays inside the app's own data folder, never in Documents.
+            string folder = Portal.Core.Services.AppDataPaths.Current.ReportsFolder(BatteryEnvironment.IsFakeBatteryEnabled);
             Directory.CreateDirectory(folder);
             string path = Path.Combine(folder, "BatteryCarePortal-diagnostics.txt");
             string saved = await Task.Run(() => BatteryDiagnostics.WriteReport(path));

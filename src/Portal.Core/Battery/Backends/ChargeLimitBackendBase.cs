@@ -7,6 +7,7 @@ public abstract class ChargeLimitBackendBase : IChargeLimitBackend
 
     protected ChargeLimitBackendBase(IWmiReader wmi, IBatteryWriteExecutor executor, TimeProvider? time)
     {
+        RealHardwareGuard.EnsureAllowed(GetType());
         Wmi = wmi;
         Executor = executor;
         Time = time ?? TimeProvider.System;

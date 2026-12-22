@@ -49,7 +49,8 @@ public sealed class PowerPlanManagerProbe
 
     public PowerPlanManagerProbe(string? localAppData = null, Func<bool>? isRunning = null)
     {
-        _localAppData = localAppData ?? Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        RealHardwareGuard.EnsureAllowed(typeof(PowerPlanManagerProbe));
+        _localAppData = localAppData ?? Services.AppDataPaths.Current.LocalAppData;
         _isRunning = isRunning ?? IsProcessRunning;
     }
 

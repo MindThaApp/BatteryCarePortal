@@ -114,13 +114,7 @@ public static class DeviceSupportService
     {
         bool betaOptIn = SafeBeta(gate);
         backend = null;
-        if (BatteryEnvironment.IsFakeBatteryEnabled)
-        {
-            var fakeDevice = new DeviceIdentity("Simulated", "Simulated laptop", string.Empty, string.Empty);
-            DeviceSupport fake = Classify(new DeviceSupportInputs(snapshot.Present, fakeDevice, Gather([FakeBattery.Shared.Backend], fakeDevice)), betaOptIn);
-            backend = fake.ChargeLimitAvailable ? FakeBattery.Shared.Backend : null;
-            return fake;
-        }
+        if (BatteryEnvironment.IsFakeBatteryEnabled) return CheckSimulated(snapshot, gate, FakeBattery.Shared.Backend, out backend);
 
         wmi ??= new SystemManagementWmiReader();
         DeviceIdentity device;
@@ -133,6 +127,15 @@ public static class DeviceSupportService
         DeviceSupport support = Classify(new DeviceSupportInputs(snapshot.Present, device, Gather(candidates, device)), betaOptIn);
         if (support.ChargeLimitAvailable && support.Backend is { } chosen)
             backend = candidates.FirstOrDefault(c => c.Id == chosen.BackendId);
+        return support;
+    }
+
+    /// <summary>The simulated device: <paramref name="fake"/> is the only candidate and nothing real is read or created.</summary>
+    public static DeviceSupport CheckSimulated(BatterySnapshot snapshot, WriteGateContext gate, FakeChargeLimitBackend fake, out IChargeLimitBackend? backend)
+    {
+        var fakeDevice = new DeviceIdentity("Simulated", "Simulated laptop", string.Empty, string.Empty);
+        DeviceSupport support = Classify(new DeviceSupportInputs(snapshot.Present, fakeDevice, Gather([fake], fakeDevice)), SafeBeta(gate));
+        backend = support.ChargeLimitAvailable ? fake : null;
         return support;
     }
 
