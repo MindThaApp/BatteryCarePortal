@@ -150,7 +150,7 @@ public sealed partial class HeatProtectionPage : Page
                 Refresh();
                 break;
             case HeatProtectionPrimaryAction.OpenCharging:
-                App.Instance?.Window?.ShowPage("Charging");
+                App.Instance?.OpenPage("Charging");
                 break;
             case HeatProtectionPrimaryAction.EnableEndTopUp:
                 try { await Task.Run(() => AppServices.Settings.Update(s => s.HeatProtection.EndTopUpWhenHot = true)); }

@@ -12,7 +12,7 @@ public sealed class OverviewPageStateModelTests
     private static readonly PowerPlanManagerLaunch PpmMissing = new(null, null, PowerPlanManagerLink.StoreUri);
 
     private static BackendProbe MakeProbe(bool verified, bool detected, bool probed, int? limit = 80, bool beta = false) =>
-        new("test", "Test Backend", verified, detected, probed, ChargeLimitCapabilities.AnyLimit, limit, beta);
+        new("test", "Test Backend", verified, detected, probed, new ChargeLimitCapabilities { Kind = ChargeLimitKind.ContinuousRange }, limit, beta);
 
     [Fact]
     public void NoBattery_HidesBatteryCardAndOffersCheckAgain()
