@@ -22,6 +22,7 @@ public sealed partial class ChargingPage : Page
     public ChargingPage()
     {
         InitializeComponent();
+        RememberHints();
         LayoutHelper.AlignToStart(Column);
         Loaded += (_, _) =>
         {
@@ -481,19 +482,28 @@ public sealed partial class ChargingPage : Page
         ApplyStateView(ChargingPageStateModel.Resolve(_lastInput), busy ? ChargeStatusView.SentenceFor(ChargeStatusKind.Writing) : null);
     }
 
-    private static void SetControlState(Control control, bool enabled, string? disabledReasonKey)
+    /// <summary>Each control's own tooltip and help text from its resources, read once before any refresh replaces them.</summary>
+    private readonly Dictionary<Control, (string? ToolTip, string? HelpText)> _ownHints = new();
+
+    private void RememberHints()
+    {
+        foreach (Control control in new Control[] { LimitSwitch, ValueSlider, ValueCombo, ApplyValueButton, RestoreButton, ResetStateButton,
+                     NoticePrimaryButton, NoticeSecondaryButton, TopUpButton, StopTopUpButton })
+        {
+            string? tip = ToolTipService.GetToolTip(control) as string;
+            string? help = AutomationProperties.GetHelpText(control);
+            _ownHints[control] = (tip, string.IsNullOrEmpty(help) ? null : help);
+        }
+    }
+
+    // Every refresh sets both from the current state: a disabled control says why, an enabled one gets its own text back.
+    private void SetControlState(Control control, bool enabled, string? disabledReasonKey)
     {
         control.IsEnabled = enabled;
-        if (!enabled && disabledReasonKey is { } key)
-        {
-            string reason = Strings.Get(key);
-            ToolTipService.SetToolTip(control, reason);
-            AutomationProperties.SetHelpText(control, reason);
-        }
-        else
-        {
-            ToolTipService.SetToolTip(control, null);
-        }
+        (string? ownTip, string? ownHelp) = _ownHints.TryGetValue(control, out var own) ? own : (null, null);
+        ControlHint hint = ControlHints.For(enabled, disabledReasonKey is { } key ? Strings.Get(key) : null, ownTip, ownHelp);
+        ToolTipService.SetToolTip(control, hint.ToolTip);
+        AutomationProperties.SetHelpText(control, hint.HelpText);
     }
 
     private void UpdateEnabled()

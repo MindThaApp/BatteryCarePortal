@@ -106,6 +106,8 @@ public sealed class ChargeLimitController
     public WriteGateResult EvaluateGate() => Backend switch
     {
         ChargeLimitBackendBase b => b.EvaluateGate(),
+        // Check runs only: the simulated laptop can say that Power Plan Manager manages charging.
+        FakeChargeLimitBackend { SimulatedOtherOwner: { } owner } => WriteGate.RefuseForOtherOwner(owner.Name, owner.Confirmed),
         { Confidence: BackendConfidence.Simulated } => new WriteGateResult(WriteGateDecision.Simulated, WriteRefusal.None, "Simulated backend."),
         _ => new WriteGateResult(WriteGateDecision.Refused, WriteRefusal.NotDetected,
             "This charge-limit interface is not checked by the write gate, so nothing was changed."),

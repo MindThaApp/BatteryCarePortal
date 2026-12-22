@@ -135,8 +135,21 @@ public static class ChargingPageStateModel
         // Same order as ChargeStatusSentence.Resolve: a newer or locked file also stops the reset, so those come first.
         if (input.IntentState == IntentFileState.Newer || input.OriginalsState == IntentFileState.Newer)
         {
-            return Blocked(ChargingPageState.StateFileNewer, ChargeStatusSentence.ResourceKey(ChargeStatusKind.StateFileNewer),
+            ChargingPageStateView newer = Blocked(ChargingPageState.StateFileNewer, ChargeStatusSentence.ResourceKey(ChargeStatusKind.StateFileNewer),
                 ChargingPrimaryAction.UpdateApp, "ChargeActionUpdateApp", "ChargeActionUpdateAppTip") with { SavedStateBlocked = true };
+            // The controller restores the originals when only the intent file is newer (it leaves that file as it is), so
+            // Restore stays while the originals are good and the write gate allows it. Update app is not a write.
+            bool restoreWorks = input.IntentState == IntentFileState.Newer && input.OriginalsState == IntentFileState.Ok
+                && input.Refusal == WriteRefusal.None;
+            return restoreWorks
+                ? newer with
+                {
+                    StatusKey = newer.StatusKey + "Restore",
+                    ShowRestoreCard = true,
+                    CanRestore = !input.Busy,
+                    ControlsDisabledReasonKey = input.Busy ? "ChargeDisabledBusy" : null,
+                }
+                : newer;
         }
 
         if (input.IntentState == IntentFileState.Locked || input.OriginalsState == IntentFileState.Locked)
@@ -151,6 +164,11 @@ public static class ChargingPageStateModel
             // be the app's own, and the next capture would save it as the original. Until then the one action is the
             // user's own Turn off (limit 100 %); it is never done automatically. Limit setting and top-up stay hidden.
             // A limit the laptop does not report is neither: the one action is to read it again.
+            // Turn off goes through the write gate; when the gate refuses it, the page offers that cause's own action
+            // (Open Power Plan Manager, Open Settings, Check again) and never a Turn off that is certain to be refused.
+            if (input.LimitIsOn && !input.LimitReportedOff && RefusalView(input.Refusal) is { } refused)
+                return refused with { State = ChargingPageState.OriginalsUnusable, SavedStateBlocked = true };
+
             string? busyReason = input.Busy ? "ChargeDisabledBusy" : null;
             string sentenceKey = ChargeStatusSentence.ResourceKey(ChargeStatusKind.OriginalsUnusable);
             ChargingPageStateView view = input.LimitReportedOff
@@ -183,23 +201,7 @@ public static class ChargingPageStateModel
             };
         }
 
-        switch (input.Refusal)
-        {
-            case WriteRefusal.OtherOwner:
-                return Blocked(ChargingPageState.OtherOwner, ChargeStatusSentence.ResourceKey(ChargeStatusKind.PpmOwns),
-                    ChargingPrimaryAction.OpenPowerPlanManager, "ChargeActionOpenPpm", "ChargeActionOpenPpmTip");
-            case WriteRefusal.OtherOwnerUnconfirmed:
-                return Blocked(ChargingPageState.OtherOwnerUnconfirmed, ChargeStatusSentence.ResourceKey(ChargeStatusKind.PpmUnconfirmed),
-                    ChargingPrimaryAction.OpenPowerPlanManager, "ChargeActionOpenPpm", "ChargeActionOpenPpmTip");
-            case WriteRefusal.BetaOff:
-                return Blocked(ChargingPageState.BetaOff, ChargeStatusSentence.ResourceKey(ChargeStatusKind.BetaOff),
-                    ChargingPrimaryAction.OpenSettings, "ChargeActionOpenSettings", "ChargeActionOpenSettingsTip");
-            case WriteRefusal.NoReadBack:
-                return Blocked(ChargingPageState.NotVerified, ChargeStatusSentence.ResourceKey(ChargeStatusKind.NotVerified), ChargingPrimaryAction.None);
-            case WriteRefusal.NotDetected:
-                return Blocked(ChargingPageState.NotDetected, ChargeStatusSentence.ResourceKey(ChargeStatusKind.NotDetected),
-                    ChargingPrimaryAction.CheckAgain, "ChargeActionCheckAgain", "ChargeActionCheckAgainTip");
-        }
+        if (RefusalView(input.Refusal) is { } refusal) return refusal;
 
         bool showTopUp = input.CanStartTopUp || input.CanStopTopUp;
         if (input.Busy)
@@ -250,6 +252,21 @@ public static class ChargingPageStateModel
             ApplyDisabledReasonKey = input.LimitIsOn ? null : "ChargeDisabledLimitOff",
         };
     }
+
+    /// <summary>The blocked view for a write-gate refusal: its own status line and the one action that resolves it, or null.</summary>
+    private static ChargingPageStateView? RefusalView(WriteRefusal refusal) => refusal switch
+    {
+        WriteRefusal.OtherOwner => Blocked(ChargingPageState.OtherOwner, ChargeStatusSentence.ResourceKey(ChargeStatusKind.PpmOwns),
+            ChargingPrimaryAction.OpenPowerPlanManager, "ChargeActionOpenPpm", "ChargeActionOpenPpmTip"),
+        WriteRefusal.OtherOwnerUnconfirmed => Blocked(ChargingPageState.OtherOwnerUnconfirmed, ChargeStatusSentence.ResourceKey(ChargeStatusKind.PpmUnconfirmed),
+            ChargingPrimaryAction.OpenPowerPlanManager, "ChargeActionOpenPpm", "ChargeActionOpenPpmTip"),
+        WriteRefusal.BetaOff => Blocked(ChargingPageState.BetaOff, ChargeStatusSentence.ResourceKey(ChargeStatusKind.BetaOff),
+            ChargingPrimaryAction.OpenSettings, "ChargeActionOpenSettings", "ChargeActionOpenSettingsTip"),
+        WriteRefusal.NoReadBack => Blocked(ChargingPageState.NotVerified, ChargeStatusSentence.ResourceKey(ChargeStatusKind.NotVerified), ChargingPrimaryAction.None),
+        WriteRefusal.NotDetected => Blocked(ChargingPageState.NotDetected, ChargeStatusSentence.ResourceKey(ChargeStatusKind.NotDetected),
+            ChargingPrimaryAction.CheckAgain, "ChargeActionCheckAgain", "ChargeActionCheckAgainTip"),
+        _ => null,
+    };
 
     private static ChargingPageStateView Blocked(
         ChargingPageState state,

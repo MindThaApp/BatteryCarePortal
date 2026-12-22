@@ -62,6 +62,8 @@ public sealed class FakeBattery
     public bool IsOnAc { get; set; } = true;
     public double TemperatureC { get; set; } = 33.5;
     public int Limit { get; internal set; } = 100;
+    /// <summary>False: the simulated firmware does not report its limit (check runs, see <see cref="CheckRunStart"/>).</summary>
+    public bool LimitReadable { get; internal set; } = true;
     public int? StartThreshold { get; internal set; }
     public bool ChargingPaused { get; internal set; }
     public double PercentPerMinuteCharging { get; set; } = 10;
@@ -171,6 +173,12 @@ public sealed class FakeChargeLimitBackend : IChargeLimitBackend
     public bool Detect() => true;
     public int WriteCount { get; private set; }
 
+    /// <summary>
+    /// Check runs and tests only: another app that manages charging on the simulated laptop, so the write gate refuses
+    /// every change. Null (no other owner) by default.
+    /// </summary>
+    public OtherOwnerClaim? SimulatedOtherOwner { get; set; }
+
     public ChargeLimitCapabilities Capabilities { get; } = new()
     {
         Kind = ChargeLimitKind.ContinuousRange,
@@ -185,10 +193,12 @@ public sealed class FakeChargeLimitBackend : IChargeLimitBackend
 
     public ChargeLimitState GetState() => new()
     {
-        Limit = _battery.Limit,
+        Limit = _battery.LimitReadable ? _battery.Limit : null,
         StartThreshold = _battery.StartThreshold,
         ChargingPaused = _battery.ChargingPaused,
-        RawValue = $"limit {_battery.Limit}; start {_battery.StartThreshold?.ToString() ?? "-"}; paused {_battery.ChargingPaused}",
+        RawValue = _battery.LimitReadable
+            ? $"limit {_battery.Limit}; start {_battery.StartThreshold?.ToString() ?? "-"}; paused {_battery.ChargingPaused}"
+            : "limit not reported",
     };
 
     public BackendOriginalState CaptureOriginal() => new()
@@ -197,7 +207,7 @@ public sealed class FakeChargeLimitBackend : IChargeLimitBackend
         CapturedUtc = DateTimeOffset.UtcNow,
         Values = new Dictionary<string, string>
         {
-            ["Limit"] = _battery.Limit.ToString(System.Globalization.CultureInfo.InvariantCulture),
+            ["Limit"] = _battery.LimitReadable ? _battery.Limit.ToString(System.Globalization.CultureInfo.InvariantCulture) : string.Empty,
             ["Start"] = _battery.StartThreshold?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty,
         },
     };

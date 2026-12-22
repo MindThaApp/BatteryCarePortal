@@ -66,11 +66,7 @@ public static class WriteGate
         if (input.Confidence == BackendConfidence.Simulated)
             return new(WriteGateDecision.Simulated, WriteRefusal.None, "Simulated backend.");
         if (input.OtherOwner is { Length: > 0 } owner)
-        {
-            return input.OtherOwnerConfirmed
-                ? Refuse(WriteRefusal.OtherOwner, $"{owner} manages the charge limit on this PC, so nothing was changed. Turn off charge control in one of the two apps first.")
-                : Refuse(WriteRefusal.OtherOwnerUnconfirmed, $"Couldn't confirm {owner} has charge control off, so nothing was changed. Open {owner} and check that its battery care is turned off.");
-        }
+            return RefuseForOtherOwner(owner, input.OtherOwnerConfirmed);
         if (!input.Detected)
             return Refuse(WriteRefusal.NotDetected, "The charge-limit interface for this laptop was not found, so nothing was changed.");
         if (!input.FirmwareReportsState || !input.PlanHasReadBack)
@@ -81,6 +77,11 @@ public static class WriteGate
             return new(WriteGateDecision.BetaOptIn, WriteRefusal.None, "Beta testing is on for this laptop.");
         return Refuse(WriteRefusal.BetaOff, "This laptop model is not on the verified list and beta testing is off, so nothing was changed.");
     }
+
+    /// <summary>The refusal while another app manages, or may manage, the limit.</summary>
+    public static WriteGateResult RefuseForOtherOwner(string owner, bool confirmed) => confirmed
+        ? Refuse(WriteRefusal.OtherOwner, $"{owner} manages the charge limit on this PC, so nothing was changed. Turn off charge control in one of the two apps first.")
+        : Refuse(WriteRefusal.OtherOwnerUnconfirmed, $"Couldn't confirm {owner} has charge control off, so nothing was changed. Open {owner} and check that its battery care is turned off.");
 
     private static WriteGateResult Refuse(WriteRefusal refusal, string message) => new(WriteGateDecision.Refused, refusal, message);
 }
