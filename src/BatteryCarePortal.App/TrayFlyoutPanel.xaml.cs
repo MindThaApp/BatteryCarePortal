@@ -369,7 +369,7 @@ public sealed partial class TrayFlyoutPanel : UserControl
             _tiles[TrayTileLayout.Limit].Available = showLimit;
             if (showLimit)
             {
-                _gateAllowed = gate?.Allowed == true;
+                _gateAllowed = gate?.Allowed == true && view?.SavedStateUsable == true;
                 int? limit = state!.Limit;
                 bool on = limit is int l && l < 100;
                 _updating = true;

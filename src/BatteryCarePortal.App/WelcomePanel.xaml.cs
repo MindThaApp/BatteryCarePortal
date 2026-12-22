@@ -136,7 +136,9 @@ public sealed partial class WelcomePanel : UserControl
 
         // Read only: the value the button would use. Nothing is written here.
         _preferredLimit = null;
-        if (_plan.OffersChargeLimit && AppServices.Charge is { } controller)
+        ChargeStatusView status = await Task.Run(() => ChargeStatusView.Build(null, false));
+        _savedStateProblem = status.SavedStateUsable ? null : status.Sentence;
+        if (OffersLimit && AppServices.Charge is { } controller)
             _preferredLimit = await Task.Run<int?>(() =>
             {
                 try { return ChargeLimitChoice.PreferredValue(controller.Capabilities, controller.ReadState(), controller.LoadIntent()); }
@@ -145,8 +147,8 @@ public sealed partial class WelcomePanel : UserControl
 
         DeviceText.Text = DeviceNameText.Join(support.Device.Manufacturer, support.Device.Family.Length > 0 ? support.Device.Family : support.Device.Model);
         DeviceText.Visibility = DeviceText.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
-        DetailText.Text = Strings.Get("SupportState" + support.State) + ". " + Strings.Get("FirstRunAction" + _plan.Action);
-        UnavailableText.Text = Strings.Get("FirstRunAction" + _plan.Action);
+        DetailText.Text = Strings.Get("SupportState" + support.State) + ". " + (_savedStateProblem ?? Strings.Get("FirstRunAction" + _plan.Action));
+        UnavailableText.Text = _savedStateProblem ?? Strings.Get("FirstRunAction" + _plan.Action);
         Show();
     }
 
@@ -158,6 +160,11 @@ public sealed partial class WelcomePanel : UserControl
         StartupSwitch.IsOn = _startupState is StartupTaskState.Enabled or StartupTaskState.EnabledByPolicy;
     }
 
+    /// <summary>Why the saved charge settings stop every change, or null.</summary>
+    private string? _savedStateProblem;
+
+    private bool OffersLimit => _plan.OffersChargeLimit && _savedStateProblem is null;
+
     private void Show()
     {
         bool last = _index == PageCount - 1;
@@ -165,7 +172,7 @@ public sealed partial class WelcomePanel : UserControl
         NextButton.Content = Strings.Get(last ? "FirstRunDone" : "FirstRunNext");
         SkipButton.Visibility = RecommendedButton.Visibility = last ? Visibility.Collapsed : Visibility.Visible;
 
-        bool offers = _plan.OffersChargeLimit;
+        bool offers = OffersLimit;
         bool ppmNote = _plan.Steps.Contains(FirstRunStep.PowerPlanManagerNote);
         LimitHeading.Text = Strings.Get(offers ? "WelcomeLimitTitle" : "WelcomeLimitTitleOff");
         LimitBody.Text = Strings.Get(offers ? "WelcomeLimitBody" : "WelcomeLimitBodyOff");

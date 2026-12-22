@@ -11,6 +11,8 @@ public sealed partial class ChargingPage : Page
     private bool _busy;
     private bool _updating;
     private bool _gateAllowed;
+    private bool _savedStateUsable;
+    private bool _restoreUsable;
     private Notice _notice;
     private ChargeActionStatus? _lastAction;
 
@@ -57,23 +59,38 @@ public sealed partial class ChargingPage : Page
         }
 
         bool busy = _busy || controller.IsBusy;
-        (ChargeLimitState state, WriteGateResult gate, ChargeIntent? intent, IntentFileState intentState, ChargeStatusView view) =
-            await Task.Run(() => (controller.ReadState(), controller.EvaluateGate(), controller.LoadIntent(), controller.IntentState,
+        (ChargeLimitState state, WriteGateResult gate, ChargeIntent? intent, ChargeStatusView view) =
+            await Task.Run(() => (controller.ReadState(), controller.EvaluateGate(), controller.LoadIntent(),
                 ChargeStatusView.Build(_lastAction, busy)));
         if (!ReferenceEquals(controller, AppServices.Charge)) return;
 
         LimitCard.Visibility = RestoreCard.Visibility = Visibility.Visible;
-        ResetPanel.Visibility = intentState == IntentFileState.Unusable ? Visibility.Visible : Visibility.Collapsed;
         _gateAllowed = gate.Allowed;
+        _savedStateUsable = view.SavedStateUsable;
+        _restoreUsable = view.RestoreUsable;
+        ShowSavedStateAction(view.Kind);
         UnavailableText.Text = view.Sentence;
         UnavailableText.Visibility = Visibility.Visible;
         BetaChip.Visibility = gate.Decision == WriteGateDecision.BetaOptIn ? Visibility.Visible : Visibility.Collapsed;
 
         ConfigureCapabilities(controller.Capabilities, state, intent);
         ShowState(controller.Capabilities, state);
-        ShowNotice(intent);
+        ShowNotice(view.SavedStateUsable ? intent : null);
         ShowTopUp(view);
         UpdateEnabled();
+    }
+
+    /// <summary>The one action that gets past a saved file the app cannot use; Restore is hidden while it cannot work.</summary>
+    private void ShowSavedStateAction(ChargeStatusKind kind)
+    {
+        SavedStateAction action = ChargeStatusSentence.ActionFor(kind);
+        RestoreTexts.Visibility = _restoreUsable ? Visibility.Visible : Visibility.Collapsed;
+        ResetPanel.Visibility = action == SavedStateAction.Reset ? Visibility.Visible : Visibility.Collapsed;
+        ResetIntentText.Visibility = kind == ChargeStatusKind.OriginalsUnusable ? Visibility.Collapsed : Visibility.Visible;
+        ResetOriginalsText.Visibility = kind == ChargeStatusKind.OriginalsUnusable ? Visibility.Visible : Visibility.Collapsed;
+        CheckStateButton.Visibility = action == SavedStateAction.CheckAgain ? Visibility.Visible : Visibility.Collapsed;
+        UpdateAppButton.Visibility = action == SavedStateAction.UpdateApp ? Visibility.Visible : Visibility.Collapsed;
+        RestoreCard.Visibility = _restoreUsable || action == SavedStateAction.Reset ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void ShowTopUp(ChargeStatusView view)
@@ -93,6 +110,7 @@ public sealed partial class ChargingPage : Page
         LimitCard.Visibility = RestoreCard.Visibility = TopUpCard.Visibility = Visibility.Collapsed;
         _notice = Notice.None;
         NoticeInfo.IsOpen = false;
+        CheckStateButton.Visibility = UpdateAppButton.Visibility = Visibility.Collapsed;
     }
 
     // The value control appears only when the firmware takes a value; conservation mode is on/off at a fixed level.
@@ -218,6 +236,12 @@ public sealed partial class ChargingPage : Page
     private async void OnResetState(object sender, RoutedEventArgs e) =>
         await Guarded(() => RunAsync(c => Task.FromResult(c.ResetAppState())));
 
+    // Every page, the flyout and the tray read the files again.
+    private void OnCheckState(object sender, RoutedEventArgs e) => AppServices.NotifyChargeChanged();
+
+    private async void OnUpdateApp(object sender, RoutedEventArgs e) =>
+        await Guarded(async () => { await Windows.System.Launcher.LaunchUriAsync(new Uri("ms-windows-store://downloadsandupdates")); });
+
     private async void OnNoticePrimary(object sender, RoutedEventArgs e) => await Guarded(async () =>
     {
         ChargeLimitController? controller = AppServices.Charge;
@@ -313,11 +337,11 @@ public sealed partial class ChargingPage : Page
     {
         // Any write in the app (flyout, unattended re-apply) holds the controller busy, not only this page's own.
         bool idle = !_busy && AppServices.Charge is { IsBusy: false };
-        bool canWrite = idle && _gateAllowed;
+        bool canWrite = idle && _gateAllowed && _savedStateUsable;
         LimitSwitch.IsEnabled = canWrite;
         ApplyValueButton.IsEnabled = canWrite && LimitSwitch.IsOn;
         ValueSlider.IsEnabled = ValueCombo.IsEnabled = canWrite;
-        RestoreButton.IsEnabled = canWrite;
+        RestoreButton.IsEnabled = idle && _gateAllowed && _restoreUsable;
         ResetStateButton.IsEnabled = idle;
         NoticePrimaryButton.IsEnabled = canWrite;
         NoticeSecondaryButton.IsEnabled = idle;

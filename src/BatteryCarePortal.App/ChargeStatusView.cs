@@ -8,6 +8,15 @@ internal sealed record ChargeStatusView(ChargeStatusKind Kind, int? Limit)
     /// <summary>The app's intent, read with the state; the Top up controls use it.</summary>
     public ChargeIntent? Intent { get; init; }
 
+    /// <summary>
+    /// The saved intent and originals can both be used. When false no charge action works, so every surface hides or
+    /// disables its charge controls; <see cref="Kind"/> names the cause and <see cref="ChargeStatusSentence.ActionFor"/> the way out.
+    /// </summary>
+    public bool SavedStateUsable { get; init; } = true;
+
+    /// <summary>The saved originals can be used, so Restore laptop defaults works.</summary>
+    public bool RestoreUsable { get; init; } = true;
+
     public string Sentence => Kind == ChargeStatusKind.TopUp && Intent is { } intent
         ? string.Format(Strings.Get(ChargeStatusSentence.ResourceKey(Kind)), intent.Limit, TopUpEndText(intent.TopUpUntil))
         : string.Format(Strings.Get(ChargeStatusSentence.ResourceKey(Kind)), Limit ?? 0);
@@ -36,7 +45,8 @@ internal sealed record ChargeStatusView(ChargeStatusKind Kind, int? Limit)
 
         ChargeLimitState state = controller.ReadState();
         WriteGateResult gate = controller.EvaluateGate();
-        IntentFileState intentState = controller.IntentState;
+        IntentFileState intentState = controller.IntentState, originalsState = controller.OriginalsState;
+        bool savedStateUsable = intentState == IntentFileState.Ok && originalsState == IntentFileState.Ok;
         ChargeIntent? intent = controller.LoadIntent();
         bool managed = intent is { Managed: true, LimitOn: true };
         var input = new ChargeStatusInput
@@ -48,6 +58,7 @@ internal sealed record ChargeStatusView(ChargeStatusKind Kind, int? Limit)
             LastAction = lastAction,
             Refusal = gate.Allowed ? WriteRefusal.None : gate.Refusal,
             IntentState = intentState,
+            OriginalsState = originalsState,
             ManagedLimitOn = managed,
             NeedsReapply = intent?.NeedsReapply ?? false,
             ReapplyFailed = intent?.ReapplyFailed ?? false,
@@ -55,13 +66,15 @@ internal sealed record ChargeStatusView(ChargeStatusKind Kind, int? Limit)
             LastReapply = intent is { Managed: true } ? AppServices.LastReapply?.Status : null,
             Limit = state.Limit,
         };
-        bool topUpOffered = gate.Allowed && Portal.Core.Services.FeatureTiers.IsAvailable(Portal.Core.Services.PortalFeature.TopUp, hasPro: false);
+        bool topUpOffered = savedStateUsable && gate.Allowed && Portal.Core.Services.FeatureTiers.IsAvailable(Portal.Core.Services.PortalFeature.TopUp, hasPro: false);
         return new ChargeStatusView(ChargeStatusSentence.Resolve(input), state.Limit)
         {
             Intent = intent,
+            SavedStateUsable = savedStateUsable,
+            RestoreUsable = originalsState == IntentFileState.Ok && intentState != IntentFileState.Locked,
             CanStartTopUp = topUpOffered &&
                 TopUpPolicy.CanStart(intent, state.Limit, AppServices.Battery.Current.Percent, controller.TopUpSupported),
-            CanStopTopUp = TopUpPolicy.CanStop(intent),
+            CanStopTopUp = savedStateUsable && TopUpPolicy.CanStop(intent),
         };
     }
 

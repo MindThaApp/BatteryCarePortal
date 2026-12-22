@@ -18,7 +18,9 @@
 
             <InfoBar x:Name="StatusInfo" IsOpen="False" IsClosable="True" />
 
-            <TextBlock x:Name="UnavailableText" TextWrapping="Wrap" Visibility="Collapsed" />
+            <TextBlock x:Name="UnavailableText" TextWrapping="Wrap" IsTextSelectionEnabled="True" Visibility="Collapsed" />
+            <Button x:Name="CheckStateButton" x:Uid="ChargeCheckState" Click="OnCheckState" Visibility="Collapsed" />
+            <Button x:Name="UpdateAppButton" x:Uid="ChargeUpdateApp" Click="OnUpdateApp" Visibility="Collapsed" />
 
             <Border x:Name="LimitCard" Padding="20" CornerRadius="{ThemeResource BcpCardRadius}" Visibility="Collapsed"
                     Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
@@ -62,11 +64,14 @@
                     Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                 <StackPanel Spacing="8">
-                    <TextBlock x:Uid="ChargeRestoreTitle" Style="{StaticResource SubtitleTextBlockStyle}" />
-                    <TextBlock x:Uid="ChargeRestoreText" TextWrapping="Wrap" />
-                    <Button x:Name="RestoreButton" x:Uid="ChargeRestoreButton" Click="OnRestore" />
+                    <StackPanel x:Name="RestoreTexts" Spacing="8">
+                        <TextBlock x:Uid="ChargeRestoreTitle" Style="{StaticResource SubtitleTextBlockStyle}" />
+                        <TextBlock x:Uid="ChargeRestoreText" TextWrapping="Wrap" />
+                        <Button x:Name="RestoreButton" x:Uid="ChargeRestoreButton" Click="OnRestore" />
+                    </StackPanel>
                     <StackPanel x:Name="ResetPanel" Spacing="8" Visibility="Collapsed">
-                        <TextBlock x:Uid="ChargeResetText" TextWrapping="Wrap" />
+                        <TextBlock x:Name="ResetIntentText" x:Uid="ChargeResetText" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                        <TextBlock x:Name="ResetOriginalsText" x:Uid="ChargeResetOriginalsText" TextWrapping="Wrap" IsTextSelectionEnabled="True" Visibility="Collapsed" />
                         <Button x:Name="ResetStateButton" x:Uid="ChargeResetButton" Click="OnResetState" />
                     </StackPanel>
                 </StackPanel>
