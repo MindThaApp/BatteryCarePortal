@@ -75,7 +75,7 @@ public sealed class ChargeChangeSequenceTests
 
     public ChargeChangeSequenceTests()
     {
-        _sequence = new ChargeChangeSequence(new ChargeChangeTracker(_time), () => _lockHeld);
+        _sequence = new ChargeChangeSequence(new ChargeChangeTracker(_time), () => _lockHeld ? TimeSpan.Zero : null);
         _page = new Page(_sequence);
     }
 

@@ -20,26 +20,30 @@ public interface IChargeChangeHost
 /// </summary>
 public sealed class ChargeChangeSequence
 {
-    private readonly Func<bool> _controllerBusy;
+    private readonly Func<TimeSpan?> _lockHeldFor;
 
-    public ChargeChangeSequence(ChargeChangeTracker tracker, Func<bool> controllerBusy)
+    /// <param name="lockHeldFor">How long the laptop's write lock has been held, or null when free (<see cref="ChargeWriteLock.HeldFor"/>).</param>
+    public ChargeChangeSequence(ChargeChangeTracker tracker, Func<TimeSpan?> lockHeldFor)
     {
         Tracker = tracker;
-        _controllerBusy = controllerBusy;
+        _lockHeldFor = lockHeldFor;
     }
 
     public ChargeChangeTracker Tracker { get; }
 
     /// <summary>The state to show now, with the write lock read at this moment.</summary>
-    public ChargeChangeView Evaluate() => Tracker.Evaluate(_controllerBusy());
+    public ChargeChangeView Evaluate() => Tracker.Evaluate(_lockHeldFor());
 
     /// <summary>
     /// Reads the laptop with <paramref name="read"/> (off the page's thread) and applies the reads with the change state
     /// read after them. Returns false when a newer refresh started meanwhile; then nothing is applied.
+    /// <paramref name="presentFirst"/> (the recheck timer, Check again) gets the change state at once, before any read: the
+    /// reads of a laptop that does not answer may hang too, and "not answered" must not wait for them.
     /// </summary>
-    public async Task<bool> RefreshAsync<T>(Func<Task<T>> read, Action<T, ChargeChangeView> apply)
+    public async Task<bool> RefreshAsync<T>(Func<Task<T>> read, Action<T, ChargeChangeView> apply, Action<ChargeChangeView>? presentFirst = null)
     {
         int ticket = Tracker.BeginRefresh();
+        presentFirst?.Invoke(Evaluate());
         T reads = await read();
         if (!Tracker.IsLatestRefresh(ticket)) return false;
         apply(reads, Evaluate());

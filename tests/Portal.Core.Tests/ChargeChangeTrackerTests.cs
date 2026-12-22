@@ -29,7 +29,7 @@ public sealed class ChargeChangeTrackerTests
         var tracker = new ChargeChangeTracker(new ManualTime());
         Assert.True(tracker.TryBegin());
 
-        ChargeChangeView view = tracker.Evaluate(controllerBusy: false);
+        ChargeChangeView view = tracker.Evaluate(lockHeldFor: null);
 
         Assert.True(view.Busy);
         Assert.Equal(ChargeChangeOutcome.None, view.Outcome);
@@ -42,7 +42,7 @@ public sealed class ChargeChangeTrackerTests
         tracker.TryBegin();
         tracker.Finish(Applied);
 
-        ChargeChangeView view = tracker.Evaluate(controllerBusy: false);
+        ChargeChangeView view = tracker.Evaluate(lockHeldFor: null);
 
         Assert.False(view.Busy);
         Assert.Equal(ChargeChangeOutcome.Result, view.Outcome);
@@ -57,7 +57,7 @@ public sealed class ChargeChangeTrackerTests
         tracker.Finish(Applied);
 
         // Another surface (the tray) started a write: the page says it is changing and hides the result.
-        ChargeChangeView view = tracker.Evaluate(controllerBusy: true);
+        ChargeChangeView view = tracker.Evaluate(lockHeldFor: TimeSpan.Zero);
 
         Assert.True(view.Busy);
         Assert.Equal(ChargeChangeOutcome.None, view.Outcome);
@@ -70,7 +70,7 @@ public sealed class ChargeChangeTrackerTests
         tracker.TryBegin();
         tracker.Finish(Failed);
 
-        ChargeChangeView view = tracker.Evaluate(controllerBusy: false);
+        ChargeChangeView view = tracker.Evaluate(lockHeldFor: null);
 
         Assert.False(view.Busy);
         Assert.Equal(ChargeChangeOutcome.Result, view.Outcome);
@@ -84,7 +84,7 @@ public sealed class ChargeChangeTrackerTests
         tracker.TryBegin();
         tracker.Finish(null);
 
-        ChargeChangeView view = tracker.Evaluate(controllerBusy: false);
+        ChargeChangeView view = tracker.Evaluate(lockHeldFor: null);
 
         Assert.False(view.Busy);
         Assert.Equal(ChargeChangeOutcome.Error, view.Outcome);
@@ -98,10 +98,10 @@ public sealed class ChargeChangeTrackerTests
         tracker.TryBegin();
 
         time.Now += ChargeChangeTracker.Timeout - TimeSpan.FromSeconds(1);
-        Assert.True(tracker.Evaluate(controllerBusy: false).Busy);
+        Assert.True(tracker.Evaluate(lockHeldFor: null).Busy);
 
         time.Now += TimeSpan.FromSeconds(2);
-        ChargeChangeView view = tracker.Evaluate(controllerBusy: false);
+        ChargeChangeView view = tracker.Evaluate(lockHeldFor: null);
 
         Assert.False(view.Busy);
         Assert.Equal(ChargeChangeOutcome.TimedOut, view.Outcome);
@@ -110,16 +110,16 @@ public sealed class ChargeChangeTrackerTests
     }
 
     [Fact]
-    public void Right_after_the_timeout_a_write_that_is_really_still_running_is_shown_as_running()
+    public void Right_after_the_timeout_a_write_that_took_the_lock_later_is_shown_as_running()
     {
         var time = new ManualTime();
         var tracker = new ChargeChangeTracker(time);
         tracker.TryBegin();
         time.Now += ChargeChangeTracker.Timeout + TimeSpan.FromSeconds(1);
 
-        ChargeChangeView view = tracker.Evaluate(controllerBusy: true);
+        ChargeChangeView view = tracker.Evaluate(lockHeldFor: TimeSpan.FromSeconds(1));
 
-        // The laptop's write lock is still held: honest "changing", never a result.
+        // The laptop's write lock was taken a second ago: honest "changing", never a result.
         Assert.True(view.Busy);
         Assert.Equal(ChargeChangeOutcome.None, view.Outcome);
     }
@@ -131,10 +131,10 @@ public sealed class ChargeChangeTrackerTests
         var tracker = new ChargeChangeTracker(time);
         tracker.TryBegin();
         time.Now += ChargeChangeTracker.Timeout + TimeSpan.FromSeconds(1);
-        tracker.Evaluate(controllerBusy: false);
+        tracker.Evaluate(lockHeldFor: null);
 
         tracker.Finish(Applied);
-        ChargeChangeView view = tracker.Evaluate(controllerBusy: false);
+        ChargeChangeView view = tracker.Evaluate(lockHeldFor: null);
 
         Assert.False(view.Busy);
         Assert.Equal(ChargeChangeOutcome.Result, view.Outcome);
@@ -149,12 +149,12 @@ public sealed class ChargeChangeTrackerTests
 
         time.WallClockJump = TimeSpan.FromHours(2);
         Assert.True(tracker.IsChanging);
-        Assert.True(tracker.Evaluate(controllerBusy: false).Busy);
+        Assert.True(tracker.Evaluate(lockHeldFor: null).Busy);
         Assert.False(tracker.TryBegin());
 
         time.WallClockJump = TimeSpan.FromHours(-2);
         time.Now += ChargeChangeTracker.Timeout;
-        Assert.False(tracker.Evaluate(controllerBusy: false).Busy);
+        Assert.False(tracker.Evaluate(lockHeldFor: null).Busy);
     }
 
     /// <summary>The way out of a write that hangs inside the lock: no "Changing" for ever, no result claimed, nothing written.</summary>
@@ -164,10 +164,10 @@ public sealed class ChargeChangeTrackerTests
         var time = new ManualTime();
         var tracker = new ChargeChangeTracker(time);
         tracker.TryBegin();
-        Assert.True(tracker.Evaluate(controllerBusy: true).Busy);
+        Assert.True(tracker.Evaluate(lockHeldFor: TimeSpan.Zero).Busy);
 
         time.Now += ChargeChangeTracker.Timeout + TimeSpan.FromSeconds(1);
-        ChargeChangeView waiting = tracker.Evaluate(controllerBusy: true);
+        ChargeChangeView waiting = tracker.Evaluate(lockHeldFor: ChargeChangeTracker.Timeout + TimeSpan.FromSeconds(1));
 
         Assert.False(waiting.Busy);
         Assert.True(waiting.NotAnswered);
@@ -175,7 +175,7 @@ public sealed class ChargeChangeTrackerTests
         Assert.Null(waiting.Result);
 
         tracker.Finish(Applied);
-        ChargeChangeView answered = tracker.Evaluate(controllerBusy: false);
+        ChargeChangeView answered = tracker.Evaluate(lockHeldFor: null);
         Assert.False(answered.NotAnswered);
         Assert.Equal(ChargeChangeOutcome.Result, answered.Outcome);
     }
@@ -185,13 +185,13 @@ public sealed class ChargeChangeTrackerTests
     {
         var time = new ManualTime();
         var tracker = new ChargeChangeTracker(time);
-        ChargeChangeView first = tracker.Evaluate(controllerBusy: true);
+        ChargeChangeView first = tracker.Evaluate(lockHeldFor: TimeSpan.Zero);
         Assert.True(first.Busy);
         Assert.Equal(ChargeChangeTracker.Timeout, first.RecheckIn);
 
         time.Now += ChargeChangeTracker.Timeout;
-        Assert.True(tracker.Evaluate(controllerBusy: true).NotAnswered);
-        Assert.False(tracker.Evaluate(controllerBusy: false).NotAnswered);
+        Assert.True(tracker.Evaluate(lockHeldFor: ChargeChangeTracker.Timeout).NotAnswered);
+        Assert.False(tracker.Evaluate(lockHeldFor: null).NotAnswered);
     }
 
     [Fact]
@@ -228,13 +228,13 @@ public sealed class ChargeChangeTrackerTests
         var tracker = new ChargeChangeTracker(new ManualTime());
         tracker.TryBegin();
         int ticket = tracker.BeginRefresh();
-        Assert.True(tracker.Evaluate(controllerBusy: false).Busy);
+        Assert.True(tracker.Evaluate(lockHeldFor: null).Busy);
 
         // The change ends while the refresh reads the laptop; the refresh is still the latest one.
         tracker.Finish(Applied);
 
         Assert.True(tracker.IsLatestRefresh(ticket));
-        ChargeChangeView atApply = tracker.Evaluate(controllerBusy: false);
+        ChargeChangeView atApply = tracker.Evaluate(lockHeldFor: null);
         Assert.False(atApply.Busy);
         Assert.Equal(ChargeChangeOutcome.Result, atApply.Outcome);
     }
@@ -247,13 +247,13 @@ public sealed class ChargeChangeTrackerTests
         tracker.TryBegin();
         int first = tracker.CurrentChange;
         time.Now += ChargeChangeTracker.Timeout + TimeSpan.FromSeconds(1);
-        tracker.Evaluate(controllerBusy: false);
+        tracker.Evaluate(lockHeldFor: null);
         Assert.True(tracker.TryBegin());
 
         tracker.Finish(first, Applied, null);
 
         Assert.True(tracker.IsChanging);
-        Assert.True(tracker.Evaluate(controllerBusy: false).Busy);
+        Assert.True(tracker.Evaluate(lockHeldFor: null).Busy);
     }
 
     [Fact]
@@ -263,7 +263,7 @@ public sealed class ChargeChangeTrackerTests
         tracker.TryBegin();
         tracker.Finish(tracker.CurrentChange, null, "The helper stopped.");
 
-        ChargeChangeView view = tracker.Evaluate(controllerBusy: false);
+        ChargeChangeView view = tracker.Evaluate(lockHeldFor: null);
 
         Assert.Equal(ChargeChangeOutcome.Error, view.Outcome);
         Assert.Equal("The helper stopped.", view.Error);
@@ -277,7 +277,7 @@ public sealed class ChargeChangeTrackerTests
         tracker.Finish(Applied);
         tracker.TryBegin();
 
-        ChargeChangeView view = tracker.Evaluate(controllerBusy: false);
+        ChargeChangeView view = tracker.Evaluate(lockHeldFor: null);
 
         Assert.True(view.Busy);
         Assert.Null(view.Result);

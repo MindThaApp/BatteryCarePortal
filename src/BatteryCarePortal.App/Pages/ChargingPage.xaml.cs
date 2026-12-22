@@ -30,7 +30,7 @@ public sealed partial class ChargingPage : Page
 
     public ChargingPage()
     {
-        _sequence = new ChargeChangeSequence(_change, () => AppServices.Charge?.IsBusy == true);
+        _sequence = new ChargeChangeSequence(_change, () => AppServices.Charge?.WriteLockHeldFor);
         InitializeComponent();
         // An error in the result bar can be copied whole (the bar's own text cannot be selected).
         Controls.ErrorCopy.Attach(StatusInfo);
@@ -52,9 +52,12 @@ public sealed partial class ChargingPage : Page
     }
 
     // Async void handlers on this page never let an exception out: it would end the app.
-    private async void Refresh()
+    private void Refresh() => Refresh(presentFirst: false);
+
+    /// <param name="presentFirst">Show the change state at once, before the reads (the recheck timer): they may hang.</param>
+    private async void Refresh(bool presentFirst)
     {
-        try { await RefreshAsync(); }
+        try { await RefreshAsync(presentFirst); }
         catch (Exception ex)
         {
             ShowError(ex);
@@ -73,15 +76,16 @@ public sealed partial class ChargingPage : Page
     private sealed record Reads(ChargeLimitState State, WriteGateResult Gate, ChargeIntent? Intent, IntentFileState IntentState,
         IntentFileState OriginalsState, ChargeStatusView View);
 
-    private async Task RefreshAsync()
+    private async Task RefreshAsync(bool presentFirst)
     {
+        Action<ChargeChangeView>? present = presentFirst ? ShowChange : null;
         DeviceSupport? support = AppServices.Support;
         ChargeLimitController? controller = AppServices.Charge;
         if (support is null || controller is null)
         {
             await _sequence.RefreshAsync(
                 async () => support is null ? null : (await Task.Run(() => ChargeStatusView.Build(null, false))).Sentence,
-                (sentence, change) => ApplyWithoutController(support, sentence, change));
+                (sentence, change) => ApplyWithoutController(support, sentence, change), present);
             return;
         }
 
@@ -95,7 +99,7 @@ public sealed partial class ChargingPage : Page
             (reads, change) =>
             {
                 if (ReferenceEquals(controller, AppServices.Charge)) ApplyReads(support, controller, reads, change);
-            });
+            }, present);
     }
 
     private void ApplyWithoutController(DeviceSupport? support, string? sentence, ChargeChangeView change)
@@ -193,9 +197,10 @@ public sealed partial class ChargingPage : Page
     }
 
     /// <summary>Applies only the change state to the last state, without reading the laptop (the change started or ended, or a refresh failed).</summary>
-    private void ShowBusyState()
+    private void ShowBusyState() => ShowChange(_sequence.Evaluate());
+
+    private void ShowChange(ChargeChangeView change)
     {
-        ChargeChangeView change = _sequence.Evaluate();
         _lastInput = _lastInput with { Busy = change.Busy, NotAnswered = change.NotAnswered };
         ApplyStateView(ChargingPageStateModel.Resolve(_lastInput), StatusSentence(change, null));
         PresentChange(change);
@@ -218,7 +223,8 @@ public sealed partial class ChargingPage : Page
         _changeTimer.Start();
     }
 
-    private void OnRecheck(DispatcherQueueTimer sender, object args) => Refresh();
+    // The wait turns into "not answered" at once, before any read: reads of a laptop that does not answer may hang too.
+    private void OnRecheck(DispatcherQueueTimer sender, object args) => Refresh(presentFirst: true);
 
     private void ShowTopUp(ChargeStatusView view)
     {
@@ -232,8 +238,11 @@ public sealed partial class ChargingPage : Page
     private void ApplyStateView(ChargingPageStateView sv, string? sentenceOverride = null)
     {
         _stateView = sv;
-        // In a saved-state guard the model's key names the exact cause and the one action shown (Turn off or reset).
-        UnavailableText.Text = sv.SavedStateBlocked ? Strings.Get(sv.StatusKey) : sentenceOverride ?? Strings.Get(sv.StatusKey);
+        // In a saved-state guard the model's key names the exact cause and the one action shown (Turn off or reset), and
+        // "not answered" always shows its own line; a running write says "Changing" (rules in ShowsStatusKey).
+        UnavailableText.Text = sentenceOverride is { } sentence && !ChargingPageStateModel.ShowsStatusKey(sv, _lastInput.Busy, hasSentence: true)
+            ? sentence
+            : Strings.Get(sv.StatusKey);
         UnavailableText.Visibility = Visibility.Visible;
 
         if (sv.PrimaryAction != ChargingPrimaryAction.None && sv.PrimaryActionLabelKey is { } labelKey)
@@ -460,7 +469,9 @@ public sealed partial class ChargingPage : Page
         switch (_stateView.PrimaryAction)
         {
             case ChargingPrimaryAction.CheckAgain when _stateView.State == ChargingPageState.NotAnswered:
-                // Reads the laptop again on every surface; never a second write while the first one has not answered.
+                // Shows the state as it is now first (the reads may hang too), then reads the laptop again on every
+                // surface; never a second write while the first one has not answered.
+                ShowBusyState();
                 AppServices.NotifyChargeChanged();
                 break;
             case ChargingPrimaryAction.CheckAgain:

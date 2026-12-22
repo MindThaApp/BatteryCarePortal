@@ -107,6 +107,44 @@ public static class ChargingPageStateModel
 {
     public static ChargingPageStateView Resolve(ChargingPageStateInput input)
     {
+        ChargingPageStateView view = ResolveCause(input);
+        // A write that has not answered overrides every state that has a controller, also the saved-state guards and a
+        // refused gate: its own line, every write off with that reason, and one action that only reads the laptop again.
+        // What the state shows (cards, saved-state block) stays, so an unapplied choice is still dropped in a guard.
+        return input.NotAnswered && HasControllerState(input) ? NotAnsweredOver(view) : view;
+    }
+
+    private static bool HasControllerState(ChargingPageStateInput input) =>
+        input.SupportChecked && input.HasController
+        && input.Support is not (DeviceSupportState.NoBattery or DeviceSupportState.MonitorMode or DeviceSupportState.OneStepMissing);
+
+    private static ChargingPageStateView NotAnsweredOver(ChargingPageStateView view) => view with
+    {
+        State = ChargingPageState.NotAnswered,
+        StatusKey = "ChargeStatusNotAnswered",
+        PrimaryAction = ChargingPrimaryAction.CheckAgain,
+        PrimaryActionLabelKey = "ChargeActionCheckAgain",
+        PrimaryActionTooltipKey = "ChargeActionReadAgainTip",
+        CanPrimaryAction = true,
+        PrimaryActionDisabledReasonKey = null,
+        ShowResetPanel = false,
+        CanToggleLimit = false,
+        CanEditValue = false,
+        CanApplyValue = false,
+        CanRestore = false,
+        CanStartTopUp = false,
+        CanStopTopUp = false,
+        CanResetState = false,
+        CanNoticePrimary = false,
+        CanNoticeSecondary = false,
+        ControlsDisabledReasonKey = "ChargeDisabledNotAnswered",
+        ApplyDisabledReasonKey = "ChargeDisabledNotAnswered",
+    };
+
+    private static ChargingPageStateView ResolveCause(ChargingPageStateInput input)
+    {
+        // A write that has not answered holds every write like a running one (see Resolve for its own line).
+        bool hold = input.Busy || input.NotAnswered;
         if (!input.SupportChecked)
         {
             return Blocked(ChargingPageState.Checking, "SupportCheckingNote", ChargingPrimaryAction.None);
@@ -152,8 +190,8 @@ public static class ChargingPageStateModel
                 {
                     StatusKey = newer.StatusKey + "Restore",
                     ShowRestoreCard = true,
-                    CanRestore = !input.Busy,
-                    ControlsDisabledReasonKey = input.Busy ? "ChargeDisabledBusy" : null,
+                    CanRestore = !hold,
+                    ControlsDisabledReasonKey = hold ? "ChargeDisabledBusy" : null,
                 }
                 : newer;
         }
@@ -183,11 +221,11 @@ public static class ChargingPageStateModel
                     }
                     : refused) with { State = ChargingPageState.OriginalsUnusable, SavedStateBlocked = true };
 
-            string? busyReason = input.Busy ? "ChargeDisabledBusy" : null;
+            string? busyReason = hold ? "ChargeDisabledBusy" : null;
             string sentenceKey = ChargeStatusSentence.ResourceKey(ChargeStatusKind.OriginalsUnusable);
             ChargingPageStateView view = input.LimitReportedOff
                 ? Blocked(ChargingPageState.OriginalsUnusable, sentenceKey + "LimitOff",
-                    ChargingPrimaryAction.ResetAppState, "ChargeActionResetState", "ChargeActionResetOriginalsTip") with { CanResetState = !input.Busy }
+                    ChargingPrimaryAction.ResetAppState, "ChargeActionResetState", "ChargeActionResetOriginalsTip") with { CanResetState = !hold }
                 : input.LimitIsOn
                     ? Blocked(ChargingPageState.OriginalsUnusable, sentenceKey + "LimitOn",
                         ChargingPrimaryAction.TurnOffLimit, "ChargeActionTurnOff", "ChargeActionTurnOffTip")
@@ -196,7 +234,7 @@ public static class ChargingPageStateModel
             return view with
             {
                 SavedStateBlocked = true,
-                CanPrimaryAction = !input.Busy,
+                CanPrimaryAction = !hold,
                 PrimaryActionDisabledReasonKey = busyReason,
                 ControlsDisabledReasonKey = busyReason,
             };
@@ -208,10 +246,10 @@ public static class ChargingPageStateModel
                 ChargingPrimaryAction.ResetAppState, "ChargeActionResetState", "ChargeActionResetStateTip") with
             {
                 SavedStateBlocked = true,
-                CanResetState = !input.Busy,
-                CanPrimaryAction = !input.Busy,
-                PrimaryActionDisabledReasonKey = input.Busy ? "ChargeDisabledBusy" : null,
-                ControlsDisabledReasonKey = input.Busy ? "ChargeDisabledBusy" : null,
+                CanResetState = !hold,
+                CanPrimaryAction = !hold,
+                PrimaryActionDisabledReasonKey = hold ? "ChargeDisabledBusy" : null,
+                ControlsDisabledReasonKey = hold ? "ChargeDisabledBusy" : null,
             };
         }
 
@@ -286,6 +324,14 @@ public static class ChargingPageStateModel
             ApplyDisabledReasonKey = !input.LimitIsOn ? "ChargeDisabledLimitOff" : input.ValueIsActive ? "ChargeDisabledValueActive" : null,
         };
     }
+
+    /// <summary>
+    /// Whether the page shows the model's own line (<see cref="ChargingPageStateView.StatusKey"/>) instead of the sentence
+    /// it was given ("Changing" while busy, otherwise the read-back sentence). Not answered always shows its own line; a
+    /// saved-state guard shows its cause, except while a write runs: then "Changing".
+    /// </summary>
+    public static bool ShowsStatusKey(ChargingPageStateView view, bool busy, bool hasSentence) =>
+        view.State == ChargingPageState.NotAnswered || !hasSentence || (view.SavedStateBlocked && !busy);
 
     /// <summary>The blocked view for a write-gate refusal: its own status line and the one action that resolves it, or null.</summary>
     private static ChargingPageStateView? RefusalView(WriteRefusal refusal) => refusal switch

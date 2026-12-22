@@ -31,9 +31,28 @@ public sealed class ChargeWriteLock
     public static ChargeWriteLock Process { get; } = new();
 
     private readonly SemaphoreSlim _semaphore = new(1, 1);
+    private readonly TimeProvider _time;
     private long _issued;
+    private long _takenAt;
+
+    public ChargeWriteLock(TimeProvider? time = null) => _time = time ?? TimeProvider.System;
 
     public bool IsHeld => _semaphore.CurrentCount == 0;
+
+    /// <summary>
+    /// How long the lock has been held, measured from when the write took it (monotonic clock), or null when it is free.
+    /// Every view gets the same age, also one opened after the write started; the next write starts from zero.
+    /// </summary>
+    public TimeSpan? HeldFor
+    {
+        get
+        {
+            if (!IsHeld) return null;
+            long taken = Interlocked.Read(ref _takenAt);
+            // Taken a moment ago and its time not written yet: it has just started.
+            return taken == 0 ? TimeSpan.Zero : _time.GetElapsedTime(taken);
+        }
+    }
 
     /// <summary>
     /// The number of a new user change, taken on the click (before the change waits for anything). A numbered change
@@ -51,6 +70,7 @@ public sealed class ChargeWriteLock
     public bool TryEnter()
     {
         if (!_semaphore.Wait(0)) return false;
+        Taken();
         RaiseHeldChanged(true);
         return true;
     }
@@ -58,11 +78,16 @@ public sealed class ChargeWriteLock
     public async Task EnterAsync(CancellationToken cancellationToken = default)
     {
         await _semaphore.WaitAsync(cancellationToken).ConfigureAwait(false);
+        Taken();
         RaiseHeldChanged(true);
     }
 
+    // GetTimestamp is never 0 on a real clock; 0 means "not written yet".
+    private void Taken() => Interlocked.Exchange(ref _takenAt, Math.Max(1, _time.GetTimestamp()));
+
     public void Exit()
     {
+        Interlocked.Exchange(ref _takenAt, 0);
         _semaphore.Release();
         RaiseHeldChanged(false);
     }

@@ -28,7 +28,7 @@ public sealed record CheckRunStart
 
     public bool PowerPlanManagerManagesCharging { get; init; }
 
-    /// <summary>When the simulated laptop answers a limit write: "now" (default), "slow" (70 s), "never" or "alternating".</summary>
+    /// <summary>When the simulated laptop answers a limit write: "now" (default), "slow" (70 s), "never", "alternating", or "never-reads-hang" (never, and reads hang from the write on).</summary>
     public FakeWriteAnswer WriteAnswer { get; init; }
 
     /// <summary>The values came from a valid start file.</summary>
@@ -70,6 +70,7 @@ public sealed record CheckRunStart
                 "slow" => FakeWriteAnswer.Slow,
                 "never" => FakeWriteAnswer.Never,
                 "alternating" => FakeWriteAnswer.Alternating,
+                "never-reads-hang" => FakeWriteAnswer.NeverReadsHang,
                 _ => null,
             };
             if (answer is null) return Default;

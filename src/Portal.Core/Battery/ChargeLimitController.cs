@@ -99,6 +99,9 @@ public sealed class ChargeLimitController
 
     public bool IsBusy => _writeLock.IsHeld;
 
+    /// <summary>How long the current write has held the write lock (from when it took it), or null when nothing writes.</summary>
+    public TimeSpan? WriteLockHeldFor => _writeLock.HeldFor;
+
     /// <summary>Numbers a user change on the click; pass the number to the action so an older change never writes after a newer one.</summary>
     public long IssueChange() => _writeLock.IssueChange();
 

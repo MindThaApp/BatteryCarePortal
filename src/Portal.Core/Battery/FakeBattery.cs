@@ -170,6 +170,8 @@ public enum FakeWriteAnswer
     Never,
     /// <summary>The 1st, 3rd, 5th… limit write after 70 s, the others at once: late answers mixed with prompt ones.</summary>
     Alternating,
+    /// <summary>A limit write never answers, and from its start every read of the limit hangs too (a laptop that stopped answering).</summary>
+    NeverReadsHang,
 }
 
 /// <summary>Simulated backend with a continuous 50–100 % limit, a start threshold and pause. Writes need no elevation.</summary>
@@ -212,7 +214,19 @@ public sealed class FakeChargeLimitBackend : IChargeLimitBackend
         CanPauseCharging = true,
     };
 
-    public ChargeLimitState GetState() => new()
+    // Set while reads answer; NeverReadsHang resets it when a limit write starts, until that write is cancelled.
+    private readonly ManualResetEventSlim _readsAnswer = new(true);
+
+    /// <summary>Check runs and tests only: raised with the write's number when a limit write starts (the check-run log counts them).</summary>
+    public event Action<int>? LimitWriteStarted;
+
+    public ChargeLimitState GetState()
+    {
+        if (SimulatedWriteAnswer == FakeWriteAnswer.NeverReadsHang) _readsAnswer.Wait();
+        return ReadNow();
+    }
+
+    private ChargeLimitState ReadNow() => new()
     {
         Limit = _battery.LimitReadable ? _battery.Limit : null,
         StartThreshold = _battery.StartThreshold,
@@ -237,8 +251,18 @@ public sealed class FakeChargeLimitBackend : IChargeLimitBackend
     {
         string? error = ChargeLimitRequestValidator.Validate(request, Capabilities, _battery.Limit);
         if (error is not null) return BackendWriteResult.Fail(error);
-        if (request.Limit is not null && WriteDelay(Interlocked.Increment(ref _limitWrites)) is TimeSpan delay)
-            await Task.Delay(delay, cancellationToken).ConfigureAwait(false);
+        if (request.Limit is not null)
+        {
+            int number = Interlocked.Increment(ref _limitWrites);
+            try { LimitWriteStarted?.Invoke(number); } catch (Exception) { }
+            if (WriteDelay(number) is TimeSpan delay)
+            {
+                bool readsHang = SimulatedWriteAnswer == FakeWriteAnswer.NeverReadsHang;
+                if (readsHang) _readsAnswer.Reset();
+                try { await Task.Delay(delay, cancellationToken).ConfigureAwait(false); }
+                finally { if (readsHang) _readsAnswer.Set(); }
+            }
+        }
         return Apply(request);
     }
 
@@ -246,7 +270,7 @@ public sealed class FakeChargeLimitBackend : IChargeLimitBackend
     private TimeSpan? WriteDelay(int number) => SimulatedWriteAnswer switch
     {
         FakeWriteAnswer.Slow => SlowWrite,
-        FakeWriteAnswer.Never => Timeout.InfiniteTimeSpan,
+        FakeWriteAnswer.Never or FakeWriteAnswer.NeverReadsHang => Timeout.InfiniteTimeSpan,
         FakeWriteAnswer.Alternating when number % 2 == 1 => SlowWrite,
         _ => null,
     };

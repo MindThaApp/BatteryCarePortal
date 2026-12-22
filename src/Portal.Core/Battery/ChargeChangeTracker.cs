@@ -31,7 +31,8 @@ public sealed record ChargeChangeView(bool Busy, ChargeChangeOutcome Outcome, Ch
 /// The Charging page's own charge-limit change and the order of its refreshes, without UI.
 /// One change at a time. Busy ends on success, failure and an exception. At <see cref="Timeout"/> the page stops waiting
 /// for its own change: when nothing writes any more it shows what the laptop reads; while the laptop's write lock is still
-/// held (by this change or any other writer, also the tray) it shows <see cref="ChargeChangeView.NotAnswered"/> instead of
+/// held for longer than the timeout since the write took it (by this change or any other writer, also the tray) it shows
+/// <see cref="ChargeChangeView.NotAnswered"/> instead of
 /// "Changing", which is the way out of a write that hangs. Time is measured with the monotonic clock, so sleep, resume or
 /// a clock change never ends or stretches a wait. Refreshes read the laptop off the UI thread and can finish out of order:
 /// only the newest one is applied, and the busy state is read when it is applied, never when its reads started.
@@ -46,7 +47,6 @@ public sealed class ChargeChangeTracker
     private readonly TimeProvider _time;
     private Phase _phase;
     private long _started;
-    private long? _lockHeldSince;
     private ChargeActionResult? _result;
     private string? _error;
     private int _refresh;
@@ -87,23 +87,26 @@ public sealed class ChargeChangeTracker
         _error = result is null ? error ?? string.Empty : null;
     }
 
-    /// <summary>The state to show now. <paramref name="controllerBusy"/> is the laptop's write lock, read at this moment.</summary>
-    public ChargeChangeView Evaluate(bool controllerBusy)
+    /// <summary>
+    /// The state to show now. <paramref name="lockHeldFor"/> is how long the laptop's write lock has been held, read at this
+    /// moment (<see cref="ChargeWriteLock.HeldFor"/>), or null when it is free.
+    /// </summary>
+    public ChargeChangeView Evaluate(TimeSpan? lockHeldFor)
     {
         if (_phase == Phase.Changing && Expired(_started)) _phase = Phase.TimedOut;
-        if (!controllerBusy) _lockHeldSince = null;
-        else _lockHeldSince ??= _time.GetTimestamp();
+        bool controllerBusy = lockHeldFor is not null;
 
-        // Measured from the first time this page saw the lock held: a short write by another surface right after this
-        // page's own timeout is "Changing", not "not answered".
-        if (controllerBusy && Expired(_lockHeldSince!.Value))
+        // Measured from when the write took the lock, not from when this page first saw it: a page opened (or reopened)
+        // late gets the write's real age, a short write by another surface right after this page's own timeout is
+        // "Changing", and the next write starts from zero.
+        if (lockHeldFor is TimeSpan age && age >= Timeout)
             return new ChargeChangeView(false, ChargeChangeOutcome.None, Change: CurrentChange) { NotAnswered = true };
 
         if (_phase == Phase.Changing || controllerBusy)
         {
             TimeSpan left = Timeout;
             if (_phase == Phase.Changing) left = Left(_started);
-            if (controllerBusy && Left(_lockHeldSince!.Value) < left) left = Left(_lockHeldSince!.Value);
+            if (lockHeldFor is TimeSpan held && Timeout - held < left) left = Timeout - held;
             return new ChargeChangeView(true, ChargeChangeOutcome.None, Change: CurrentChange) { RecheckIn = left < TimeSpan.Zero ? TimeSpan.Zero : left };
         }
 
