@@ -243,7 +243,7 @@ public sealed partial class ChargingPage : Page
         bool needsReapply = intent is { Managed: true, LimitOn: true } && (intent.NeedsReapply || intent.ReapplyFailed);
         bool changedElsewhere = !needsReapply && AppServices.LastReapply?.Status == ChargeActionStatus.ChangedElsewhere && intent is { Managed: true };
         ChargingNoticeView noticeView = needsReapply
-            ? _notices.Update(intent!.ReapplyFailed ? ChargingNoticeKind.ReapplyFailed : ChargingNoticeKind.NeedsReapply, $"{intent.UpdatedUtc:O}")
+            ? _notices.Update(intent!.ReapplyFailed ? ChargingNoticeKind.ReapplyFailed : ChargingNoticeKind.NeedsReapply, $"{intent!.UpdatedUtc:O}")
             : changedElsewhere
                 ? _notices.Update(ChargingNoticeKind.ChangedElsewhere, AppServices.LastReapply?.Message)
                 : _notices.Update(ChargingNoticeKind.None);
