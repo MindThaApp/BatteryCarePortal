@@ -27,6 +27,8 @@ public sealed partial class MainWindow : Window
     {
         AppIcon.Apply(this);
         InitializeComponent();
+        // Last step of every close: an open tooltip left to the XAML shutdown crashes the process.
+        Closed += (_, _) => Portal.Core.UI.WindowTeardown.CloseOpenToolTips(Content?.XamlRoot);
         try { AppAppearance.Attach(this, Root, AppServices.Settings.Load().Appearance); } catch (Exception) { }
         AddNavigationShortcuts();
         BatterySettings stored = AppServices.Settings.Load();

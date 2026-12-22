@@ -17,6 +17,8 @@ internal sealed class WhatsNewWindow : Window
     {
         AppIcon.Apply(this);
         Title = Strings.Get("WhatsNewTitle");
+        // Last step of every close: an open tooltip left to the XAML shutdown crashes the process.
+        Closed += (_, _) => Portal.Core.UI.WindowTeardown.CloseOpenToolTips(Content?.XamlRoot);
         var cards = new StackPanel { Spacing = 8 };
         if (state.ShowCardsList)
         {

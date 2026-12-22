@@ -22,7 +22,12 @@ internal sealed class WelcomeWindow : Window
         AppAppearance.AttachExtra(this, _panel);
         if (AppWindow.Presenter is OverlappedPresenter presenter) presenter.IsMaximizable = false;
         _panel.Finished += Close;
-        Closed += (_, _) => StoreFlag();
+        // An open tooltip left to the XAML shutdown crashes the process, so it is closed first, always.
+        Closed += (_, _) =>
+        {
+            Portal.Core.UI.WindowTeardown.CloseOpenToolTips(Content?.XamlRoot);
+            StoreFlag();
+        };
 
         // Screenshot runs only: simulated battery plus a flag file; reads, never writes.
         WelcomeCaptureOptions? capture = WelcomeCapture.Read(AppServices.StateFolder, BatteryEnvironment.IsFakeBatteryEnabled);
