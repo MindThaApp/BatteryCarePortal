@@ -149,8 +149,9 @@ internal static class CrashReportScrubber
 
         foreach (SentryException exception in evt.SentryExceptions ?? [])
         {
+            exception.Type = r.RedactPathsAndNames(exception.Type);
             exception.Value = r.Redact(exception.Value);
-            exception.Module = r.Redact(exception.Module);
+            exception.Module = r.RedactPathsAndNames(exception.Module);
             if (exception.Mechanism is { } mechanism)
             {
                 mechanism.Description = r.Redact(mechanism.Description);
@@ -201,7 +202,7 @@ internal static class CrashReportScrubber
             frame.FileName = r.Redact(frame.FileName);
             frame.AbsolutePath = r.Redact(frame.AbsolutePath);
             frame.ContextLine = r.Redact(frame.ContextLine);
-            frame.Package = r.Redact(frame.Package);
+            frame.Package = r.RedactPathsAndNames(frame.Package);
             frame.PreContext.Clear();
             frame.PostContext.Clear();
             frame.Vars.Clear();

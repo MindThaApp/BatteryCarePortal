@@ -115,6 +115,20 @@ public sealed class CrashReportRedactor
         return result;
     }
 
+    /// <summary>Redacts only full paths and user/machine names from code identifiers (exception Type, Module, frame Package).</summary>
+    public string? RedactPathsAndNames(string? text)
+    {
+        if (string.IsNullOrEmpty(text)) return text;
+
+        string result = ReplacePrefixes(text);
+        result = RedactEscapedUncPaths(result);
+        result = PathPattern.Replace(result, m => RedactPath(m.Value));
+        result = UnixPathPattern.Replace(result, PathToken);
+        if (_machine is not null) result = _machine.Replace(result, MachineToken);
+        if (_user is not null) result = _user.Replace(result, UserToken);
+        return result;
+    }
+
     private static void AddPrefix(List<(string, string)> prefixes, string? folder, string token)
     {
         if (string.IsNullOrWhiteSpace(folder)) return;

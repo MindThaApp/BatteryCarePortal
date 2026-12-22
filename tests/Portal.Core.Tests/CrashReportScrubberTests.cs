@@ -250,4 +250,51 @@ public class CrashReportScrubberTests
         Assert.DoesNotContain("JDOE-LAPTOP", evt.Tags["pc"]);
         Assert.DoesNotContain("JDOE-LAPTOP", evt.Contexts.OperatingSystem.RawDescription);
     }
+
+    [Fact]
+    public void Redact_PreservesTypeModulePackageFingerprintAndAutoSessionTracking()
+    {
+        var options = new SentryOptions();
+        CrashReportScrubber.Configure(
+            options,
+            "https://key@example.invalid/1",
+            "1.0.0.0",
+            "store",
+            static (e, _) => e,
+            static b => b);
+        Assert.False(options.AutoSessionTracking);
+
+        var evt = new SentryEvent
+        {
+            SentryExceptions =
+            [
+                new SentryException
+                {
+                    Type = "System.Text.Json.JsonException",
+                    Value = "Bad JSON",
+                    Module = "System.Text.Json",
+                    Stacktrace = new SentryStackTrace
+                    {
+                        Frames =
+                        [
+                            new SentryStackFrame { Package = "Newtonsoft.Json" },
+                            new SentryStackFrame { Package = "Custom.Package.Log" },
+                            new SentryStackFrame { Package = @"C:\Users\jdoe\App.dll" },
+                        ],
+                    },
+                },
+            ],
+        };
+        evt.SetFingerprint(["{{ default }}", "custom-group"]);
+
+        CrashReportScrubber.Redact(evt, Redactor);
+
+        var ex = Assert.Single(evt.SentryExceptions!);
+        Assert.Equal("System.Text.Json.JsonException", ex.Type);
+        Assert.Equal("System.Text.Json", ex.Module);
+        Assert.Equal("Newtonsoft.Json", ex.Stacktrace!.Frames[0].Package);
+        Assert.Equal("Custom.Package.Log", ex.Stacktrace.Frames[1].Package);
+        Assert.DoesNotContain("jdoe", ex.Stacktrace.Frames[2].Package ?? string.Empty, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal(["{{ default }}", "custom-group"], evt.Fingerprint);
+    }
 }
