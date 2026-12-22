@@ -1,0 +1,227 @@
+using Portal.Core.Battery;
+using Xunit;
+
+namespace Portal.Core.Tests;
+
+/// <summary>
+/// The Charging page's own change: "Changing the charge limit" and the result bar are never shown together, the busy
+/// state ends on success, failure, an exception and a timeout, and a refresh that started before the change ended never
+/// puts the busy state back.
+/// </summary>
+public sealed class ChargeChangeTrackerTests
+{
+    private sealed class ManualTime : TimeProvider
+    {
+        public DateTimeOffset Now { get; set; } = new(2026, 12, 22, 12, 0, 0, TimeSpan.Zero);
+        public override DateTimeOffset GetUtcNow() => Now;
+    }
+
+    private static readonly ChargeActionResult Applied = new(ChargeActionStatus.Applied, "Applied (simulated).");
+    private static readonly ChargeActionResult Failed = new(ChargeActionStatus.Failed, "The write failed.");
+
+    [Fact]
+    public void While_changing_the_page_is_busy_and_no_result_shows()
+    {
+        var tracker = new ChargeChangeTracker(new ManualTime());
+        Assert.True(tracker.TryBegin());
+
+        ChargeChangeView view = tracker.Evaluate(controllerBusy: false);
+
+        Assert.True(view.Busy);
+        Assert.Equal(ChargeChangeOutcome.None, view.Outcome);
+    }
+
+    [Fact]
+    public void Success_ends_busy_and_shows_done()
+    {
+        var tracker = new ChargeChangeTracker(new ManualTime());
+        tracker.TryBegin();
+        tracker.Finish(Applied);
+
+        ChargeChangeView view = tracker.Evaluate(controllerBusy: false);
+
+        Assert.False(view.Busy);
+        Assert.Equal(ChargeChangeOutcome.Result, view.Outcome);
+        Assert.Same(Applied, view.Result);
+    }
+
+    [Fact]
+    public void Done_is_never_shown_while_a_write_is_still_running()
+    {
+        var tracker = new ChargeChangeTracker(new ManualTime());
+        tracker.TryBegin();
+        tracker.Finish(Applied);
+
+        // Another surface (the tray) started a write: the page says it is changing and hides the result.
+        ChargeChangeView view = tracker.Evaluate(controllerBusy: true);
+
+        Assert.True(view.Busy);
+        Assert.Equal(ChargeChangeOutcome.None, view.Outcome);
+    }
+
+    [Fact]
+    public void Failure_ends_busy()
+    {
+        var tracker = new ChargeChangeTracker(new ManualTime());
+        tracker.TryBegin();
+        tracker.Finish(Failed);
+
+        ChargeChangeView view = tracker.Evaluate(controllerBusy: false);
+
+        Assert.False(view.Busy);
+        Assert.Equal(ChargeChangeOutcome.Result, view.Outcome);
+        Assert.False(view.Result!.Succeeded);
+    }
+
+    [Fact]
+    public void An_exception_ends_busy_without_a_result()
+    {
+        var tracker = new ChargeChangeTracker(new ManualTime());
+        tracker.TryBegin();
+        tracker.Finish(null);
+
+        ChargeChangeView view = tracker.Evaluate(controllerBusy: false);
+
+        Assert.False(view.Busy);
+        Assert.Equal(ChargeChangeOutcome.Error, view.Outcome);
+    }
+
+    [Fact]
+    public void A_change_that_never_reports_back_ends_busy_at_the_timeout()
+    {
+        var time = new ManualTime();
+        var tracker = new ChargeChangeTracker(time);
+        tracker.TryBegin();
+
+        time.Now += ChargeChangeTracker.Timeout - TimeSpan.FromSeconds(1);
+        Assert.True(tracker.Evaluate(controllerBusy: false).Busy);
+
+        time.Now += TimeSpan.FromSeconds(2);
+        ChargeChangeView view = tracker.Evaluate(controllerBusy: false);
+
+        Assert.False(view.Busy);
+        Assert.Equal(ChargeChangeOutcome.TimedOut, view.Outcome);
+        // A new change can start: the page does not stay locked.
+        Assert.True(tracker.TryBegin());
+    }
+
+    [Fact]
+    public void After_the_timeout_a_write_that_is_really_still_running_is_shown_as_running()
+    {
+        var time = new ManualTime();
+        var tracker = new ChargeChangeTracker(time);
+        tracker.TryBegin();
+        time.Now += ChargeChangeTracker.Timeout + TimeSpan.FromSeconds(1);
+
+        ChargeChangeView view = tracker.Evaluate(controllerBusy: true);
+
+        // The laptop's write lock is still held: honest "changing", never a result.
+        Assert.True(view.Busy);
+        Assert.Equal(ChargeChangeOutcome.None, view.Outcome);
+    }
+
+    [Fact]
+    public void A_late_result_after_the_timeout_is_still_shown()
+    {
+        var time = new ManualTime();
+        var tracker = new ChargeChangeTracker(time);
+        tracker.TryBegin();
+        time.Now += ChargeChangeTracker.Timeout + TimeSpan.FromSeconds(1);
+        tracker.Evaluate(controllerBusy: false);
+
+        tracker.Finish(Applied);
+        ChargeChangeView view = tracker.Evaluate(controllerBusy: false);
+
+        Assert.False(view.Busy);
+        Assert.Equal(ChargeChangeOutcome.Result, view.Outcome);
+    }
+
+    [Fact]
+    public void Only_one_change_at_a_time()
+    {
+        var tracker = new ChargeChangeTracker(new ManualTime());
+        Assert.True(tracker.TryBegin());
+        Assert.False(tracker.TryBegin());
+        tracker.Finish(Applied);
+        Assert.True(tracker.TryBegin());
+    }
+
+    /// <summary>
+    /// The walk's stuck state: the write lock's release starts a refresh while the page still waits for its own result;
+    /// that refresh's reads finish after the final refresh. The older refresh must not be applied.
+    /// </summary>
+    [Fact]
+    public void A_refresh_started_before_the_change_ended_is_not_applied_after_a_newer_one()
+    {
+        var tracker = new ChargeChangeTracker(new ManualTime());
+        tracker.TryBegin();
+        int startedWhileBusy = tracker.BeginRefresh();
+
+        tracker.Finish(Applied);
+        int startedAfter = tracker.BeginRefresh();
+
+        Assert.True(tracker.IsLatestRefresh(startedAfter));
+        Assert.False(tracker.IsLatestRefresh(startedWhileBusy));
+    }
+
+    [Fact]
+    public void The_busy_state_is_read_when_a_refresh_is_applied_not_when_it_started()
+    {
+        var tracker = new ChargeChangeTracker(new ManualTime());
+        tracker.TryBegin();
+        int ticket = tracker.BeginRefresh();
+        Assert.True(tracker.Evaluate(controllerBusy: false).Busy);
+
+        // The change ends while the refresh reads the laptop; the refresh is still the latest one.
+        tracker.Finish(Applied);
+
+        Assert.True(tracker.IsLatestRefresh(ticket));
+        ChargeChangeView atApply = tracker.Evaluate(controllerBusy: false);
+        Assert.False(atApply.Busy);
+        Assert.Equal(ChargeChangeOutcome.Result, atApply.Outcome);
+    }
+
+    [Fact]
+    public void A_late_result_of_an_older_change_does_not_end_a_newer_change()
+    {
+        var time = new ManualTime();
+        var tracker = new ChargeChangeTracker(time);
+        tracker.TryBegin();
+        int first = tracker.CurrentChange;
+        time.Now += ChargeChangeTracker.Timeout + TimeSpan.FromSeconds(1);
+        tracker.Evaluate(controllerBusy: false);
+        Assert.True(tracker.TryBegin());
+
+        tracker.Finish(first, Applied, null);
+
+        Assert.True(tracker.IsChanging);
+        Assert.True(tracker.Evaluate(controllerBusy: false).Busy);
+    }
+
+    [Fact]
+    public void An_exception_keeps_its_message_for_the_error_bar()
+    {
+        var tracker = new ChargeChangeTracker(new ManualTime());
+        tracker.TryBegin();
+        tracker.Finish(tracker.CurrentChange, null, "The helper stopped.");
+
+        ChargeChangeView view = tracker.Evaluate(controllerBusy: false);
+
+        Assert.Equal(ChargeChangeOutcome.Error, view.Outcome);
+        Assert.Equal("The helper stopped.", view.Error);
+    }
+
+    [Fact]
+    public void A_shown_result_is_cleared_when_a_new_change_starts()
+    {
+        var tracker = new ChargeChangeTracker(new ManualTime());
+        tracker.TryBegin();
+        tracker.Finish(Applied);
+        tracker.TryBegin();
+
+        ChargeChangeView view = tracker.Evaluate(controllerBusy: false);
+
+        Assert.True(view.Busy);
+        Assert.Null(view.Result);
+    }
+}

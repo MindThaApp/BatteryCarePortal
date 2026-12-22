@@ -1,3 +1,4 @@
+using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
@@ -10,7 +11,12 @@ public sealed partial class ChargingPage : Page
 {
     private enum Notice { None, NeedsReapply, ChangedElsewhere }
 
-    private readonly VisualFirstRunner _runner = new();
+    // The page's own change: one at a time; busy ends on success, failure, an exception and the timeout, and only the
+    // newest refresh is applied, with the busy state read when it is applied.
+    private readonly ChargeChangeTracker _change = new();
+    private DispatcherQueueTimer? _changeTimer;
+    private int _presentedChange = -1;
+    private ChargeChangeOutcome _presentedOutcome;
     private readonly ChargeValueEditModel _valueEdit = new();
     private readonly ChargingNoticeModel _notices = new();
     private bool _updating;
@@ -43,7 +49,12 @@ public sealed partial class ChargingPage : Page
     private async void Refresh()
     {
         try { await RefreshAsync(); }
-        catch (Exception ex) { ShowError(ex); }
+        catch (Exception ex)
+        {
+            ShowError(ex);
+            // A refresh that failed never leaves the page busy after the change ended.
+            try { ShowBusyState(); } catch (Exception) { }
+        }
     }
 
     private void ShowError(Exception ex)
@@ -56,19 +67,23 @@ public sealed partial class ChargingPage : Page
     {
         DeviceSupport? support = AppServices.Support;
         ChargeLimitController? controller = AppServices.Charge;
+        int ticket = _change.BeginRefresh();
         if (support is null || controller is null)
         {
+            string? sentence = support is null ? null : (await Task.Run(() => ChargeStatusView.Build(null, false))).Sentence;
+            if (!_change.IsLatestRefresh(ticket)) return;
+            ChargeChangeView noController = _change.Evaluate(controllerBusy: false);
             var input = new ChargingPageStateInput
             {
                 SupportChecked = support is not null,
                 Support = support?.State ?? DeviceSupportState.Supported,
                 HasController = false,
                 BetaOptIn = support?.BetaOptIn ?? false,
-                Busy = _runner.IsBusy,
+                Busy = noController.Busy,
             };
             _lastInput = input;
-            string? sentence = support is null ? null : (await Task.Run(() => ChargeStatusView.Build(null, false))).Sentence;
-            ApplyStateView(ChargingPageStateModel.Resolve(input), sentence);
+            ApplyStateView(ChargingPageStateModel.Resolve(input), noController.Busy ? ChargeStatusView.SentenceFor(ChargeStatusKind.Writing) : sentence);
+            PresentChange(noController);
             ShowValueEdit(_valueEdit.Refresh(null, null, null, null));
             _notice = Notice.None;
             _notices.Update(ChargingNoticeKind.None);
@@ -76,11 +91,17 @@ public sealed partial class ChargingPage : Page
             return;
         }
 
-        bool busy = _runner.IsBusy || controller.IsBusy;
+        // Everything below is read back from the laptop; the sentence is built for the read-back state and the busy
+        // state is read only when the result is applied, never when the reads started.
+        ChargeActionStatus? lastAction = _lastAction;
         (ChargeLimitState state, WriteGateResult gate, ChargeIntent? intent, IntentFileState intentState, IntentFileState originalsState, ChargeStatusView view) =
             await Task.Run(() => (controller.ReadState(), controller.EvaluateGate(), controller.LoadIntent(), controller.IntentState,
-                controller.OriginalsState, ChargeStatusView.Build(_lastAction, busy)));
-        if (!ReferenceEquals(controller, AppServices.Charge)) return;
+                controller.OriginalsState, ChargeStatusView.Build(lastAction, false)));
+        // A refresh that started earlier (for example on the write lock's release, before this page had its result) is
+        // never applied over a newer one.
+        if (!ReferenceEquals(controller, AppServices.Charge) || !_change.IsLatestRefresh(ticket)) return;
+        ChargeChangeView change = _change.Evaluate(controller.IsBusy);
+        bool busy = change.Busy;
 
         bool limitIsOn = state.Limit is int l && l < 100;
         var stateInput = new ChargingPageStateInput
@@ -107,7 +128,46 @@ public sealed partial class ChargingPage : Page
         ShowState(controller.Capabilities, state);
         ShowNotice(sv.SavedStateBlocked ? null : intent);
         ShowTopUp(view);
-        ApplyStateView(sv, view.Sentence);
+        ApplyStateView(sv, busy ? ChargeStatusView.SentenceFor(ChargeStatusKind.Writing) : view.Sentence);
+        PresentChange(change);
+    }
+
+    /// <summary>
+    /// The busy ring and the result bar from the change state: while anything writes, the bar is closed (a result and
+    /// "Changing the charge limit" never show together); after the change, its outcome shows once.
+    /// </summary>
+    private void PresentChange(ChargeChangeView change)
+    {
+        BusyRing.IsActive = change.Busy;
+        if (change.Busy)
+        {
+            StatusInfo.IsOpen = false;
+            return;
+        }
+        if (change.Outcome == ChargeChangeOutcome.None || (change.Change == _presentedChange && change.Outcome == _presentedOutcome)) return;
+        _presentedChange = change.Change;
+        _presentedOutcome = change.Outcome;
+        switch (change.Outcome)
+        {
+            case ChargeChangeOutcome.Result when change.Result is { } result:
+                ShowResult(result);
+                break;
+            case ChargeChangeOutcome.Error:
+                ShowStatus(InfoBarSeverity.Error, string.Format(Strings.Get("ChargeResultFailed"), change.Error ?? string.Empty));
+                break;
+            case ChargeChangeOutcome.TimedOut:
+                ShowStatus(InfoBarSeverity.Warning, Strings.Get("ChargeResultTimedOut"));
+                break;
+        }
+    }
+
+    /// <summary>Applies only the busy state to the last state, without reading the laptop (the change started, or a refresh failed).</summary>
+    private void ShowBusyState()
+    {
+        ChargeChangeView change = _change.Evaluate(AppServices.Charge?.IsBusy == true);
+        _lastInput = _lastInput with { Busy = change.Busy };
+        ApplyStateView(ChargingPageStateModel.Resolve(_lastInput), change.Busy ? ChargeStatusView.SentenceFor(ChargeStatusKind.Writing) : null);
+        PresentChange(change);
     }
 
 
@@ -291,7 +351,7 @@ public sealed partial class ChargingPage : Page
 
     private async void OnLimitToggled(object sender, RoutedEventArgs e) => await Guarded(async () =>
     {
-        if (_updating || _runner.IsBusy) return;
+        if (_updating || _change.IsChanging) return;
         bool on = LimitSwitch.IsOn;
         int? value = CurrentValue();
         await RunAsync(
@@ -313,7 +373,7 @@ public sealed partial class ChargingPage : Page
 
     private async void OnRestore(object sender, RoutedEventArgs e) => await Guarded(async () =>
     {
-        if (_runner.IsBusy) return;
+        if (_change.IsChanging) return;
         var dialog = new ContentDialog
         {
             XamlRoot = XamlRoot,
@@ -383,50 +443,71 @@ public sealed partial class ChargingPage : Page
     private async void OnNoticeSecondary(object sender, RoutedEventArgs e) =>
         await Guarded(() => RunAsync(c => Task.FromResult(c.KeepFirmwareValue())));
 
-    /// <summary>One change at a time: visual busy feedback appears before work starts, and failed toggles roll back immediately.</summary>
+    /// <summary>
+    /// One change at a time: busy feedback appears before the work starts and ends on success, failure, an exception or
+    /// the timeout. The outcome comes from the controller, which reads the laptop back after every write; the page then
+    /// reads the laptop again and shows what it reports, never what was asked for.
+    /// </summary>
     private async Task RunAsync(Func<ChargeLimitController, Task<ChargeActionResult>> action, Action? rollback = null, bool writesValue = false)
     {
-        if (_runner.IsBusy || AppServices.Charge is not { } controller) return;
+        if (AppServices.Charge is not { } controller || !_change.TryBegin()) return;
+        int change = _change.CurrentChange;
+        ChargeActionResult? result = null;
+        string? error = null;
         try
         {
-            VisualCommandOutcome<bool, ChargeActionResult> outcome = await _runner.ExecuteAsync(
-                previousState: false,
-                optimisticState: true,
-                applyVisual: _ =>
-                {
-                    StatusInfo.IsOpen = false;
-                    SetBusyVisual(true);
-                },
-                workAsync: () => Task.Run(() => action(controller)),
-                isSuccess: r => r.Succeeded,
-                rollbackVisual: _ => rollback?.Invoke());
+            StatusInfo.IsOpen = false;
+            ShowBusyState();
+            StartChangeTimer();
+            result = await Task.Run(() => action(controller));
+        }
+        catch (Exception ex)
+        {
+            error = ex.Message;
+        }
+        finally
+        {
+            _change.Finish(change, result, error);
+            StopChangeTimer();
+        }
 
-            if (outcome.WasBusy) return;
-
-            if (outcome.Error is { } ex)
+        try
+        {
+            if (result is not { Succeeded: true }) rollback?.Invoke();
+            if (result is not null)
             {
-                ShowStatus(InfoBarSeverity.Error, string.Format(Strings.Get("ChargeResultFailed"), ex.Message));
-                if (writesValue) _valueEdit.ApplyFailed();
-            }
-            else if (outcome.Result is { } result)
-            {
-                ShowResult(result);
                 _lastAction = result.Status;
                 if (result.Succeeded) AppServices.ClearReapplyNotice();
-                if (writesValue)
-                {
-                    if (result.Succeeded) _valueEdit.ApplySucceeded();
-                    else _valueEdit.ApplyFailed();
-                }
+            }
+            if (writesValue)
+            {
+                if (result is { Succeeded: true }) _valueEdit.ApplySucceeded();
+                else _valueEdit.ApplyFailed();
             }
         }
         finally
         {
-            SetBusyVisual(false);
-            // Refreshes this page (subscribed while loaded), the flyout, the Overview page and the tray.
+            ShowBusyState();
+            // Reads the laptop back: this page (subscribed while loaded), the flyout, the Overview page and the tray.
             AppServices.NotifyChargeChanged();
         }
     }
+
+    // The timeout ends the page's wait even when the change never reports back; the refresh then reads the laptop.
+    private void StartChangeTimer()
+    {
+        _changeTimer ??= DispatcherQueue.CreateTimer();
+        _changeTimer.Stop();
+        _changeTimer.Interval = ChargeChangeTracker.Timeout + TimeSpan.FromMilliseconds(500);
+        _changeTimer.IsRepeating = false;
+        _changeTimer.Tick -= OnChangeTimeout;
+        _changeTimer.Tick += OnChangeTimeout;
+        _changeTimer.Start();
+    }
+
+    private void StopChangeTimer() => _changeTimer?.Stop();
+
+    private void OnChangeTimeout(DispatcherQueueTimer sender, object args) => Refresh();
 
     private void ShowResult(ChargeActionResult r)
     {
@@ -476,13 +557,6 @@ public sealed partial class ChargingPage : Page
         StatusInfo.Severity = severity;
         StatusInfo.Message = message;
         StatusInfo.IsOpen = true;
-    }
-
-    private void SetBusyVisual(bool busy)
-    {
-        BusyRing.IsActive = busy;
-        _lastInput = _lastInput with { Busy = busy };
-        ApplyStateView(ChargingPageStateModel.Resolve(_lastInput), busy ? ChargeStatusView.SentenceFor(ChargeStatusKind.Writing) : null);
     }
 
     /// <summary>Each control's own tooltip and help text from its resources, read once before any refresh replaces them.</summary>
