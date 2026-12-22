@@ -41,6 +41,7 @@ public sealed partial class ChargingPage : Page
             AppServices.SupportChanged += Refresh;
             AppServices.ChargeStateChanged += Refresh;
             AppServices.ChargeWriteChanged += Refresh;
+            ShowWriteOnOpen();
             Refresh();
         };
         Unloaded += (_, _) =>
@@ -49,6 +50,31 @@ public sealed partial class ChargingPage : Page
             AppServices.ChargeStateChanged -= Refresh;
             AppServices.ChargeWriteChanged -= Refresh;
         };
+    }
+
+    /// <summary>
+    /// A page opened while a write holds the lock shows "Changing" or "not answered" (timed from when the write took the
+    /// lock) at once, from what is known without reading the laptop: its reads may hang as well.
+    /// </summary>
+    private void ShowWriteOnOpen()
+    {
+        try
+        {
+            ChargeChangeView now = _sequence.Evaluate();
+            if (!(now.Busy || now.NotAnswered)) return;
+            if (!_lastInput.SupportChecked && AppServices.Support is { } support)
+            {
+                _lastInput = new ChargingPageStateInput
+                {
+                    SupportChecked = true,
+                    Support = support.State,
+                    HasController = AppServices.Charge is not null,
+                    BetaOptIn = support.BetaOptIn,
+                };
+            }
+            ShowChange(now);
+        }
+        catch (Exception ex) { ShowError(ex); }
     }
 
     // Async void handlers on this page never let an exception out: it would end the app.
