@@ -36,6 +36,8 @@ public enum ChargingPrimaryAction
     ReadSavedStateAgain,
     /// <summary>Open the Store's updates page (a saved file is from a newer version).</summary>
     UpdateApp,
+    /// <summary>Set the charge limit to 100 % on the user's click while the saved originals are lost (never automatic).</summary>
+    TurnOffLimit,
 }
 
 /// <summary>Plain inputs for <see cref="ChargingPageStateModel.Resolve"/> so every state can be unit-tested without UI or hardware.</summary>
@@ -265,6 +267,26 @@ public static class ChargingPageStateModel
         CanNoticePrimary = false,
         CanNoticeSecondary = false,
     };
+}
+
+/// <summary>The cause behind the Charging page's notice bar.</summary>
+public enum ChargingNoticeKind
+{
+    None,
+    NeedsReapply,
+    ReapplyFailed,
+    ChangedElsewhere,
+}
+
+/// <summary>Whether the notice bar is open, and whether this is the first time its cause is shown.</summary>
+public readonly record struct ChargingNoticeView(ChargingNoticeKind Kind, bool IsOpen, bool IsNew);
+
+/// <summary>Shows a notice once per cause: it stays closed after the user closes it until the cause changes.</summary>
+public sealed class ChargingNoticeModel
+{
+    public ChargingNoticeView Update(ChargingNoticeKind kind, string? cause = null) => throw new NotImplementedException();
+
+    public void Dismissed() => throw new NotImplementedException();
 }
 
 /// <summary>Why an unapplied value choice was dropped.</summary>

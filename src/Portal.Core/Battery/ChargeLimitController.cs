@@ -154,6 +154,9 @@ public sealed class ChargeLimitController
         finally { _writeLock.Exit(); }
     }
 
+    /// <summary>User action while the saved originals are lost: sets the limit to 100 %.</summary>
+    public Task<ChargeActionResult> TurnOffWithoutOriginalsAsync(CancellationToken cancellationToken = default) => throw new NotImplementedException();
+
     /// <summary>
     /// True when the backend writes in-process without the administrator helper, so the running app can end a top-up by
     /// itself without a prompt. Top up is offered and started only then.

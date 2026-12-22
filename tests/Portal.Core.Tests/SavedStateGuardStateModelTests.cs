@@ -57,7 +57,7 @@ public sealed class SavedStateGuardStateModelTests
         Guard.Locked => (ChargingPageState.StateFileLocked, "ChargeStatusStateFileLocked", ChargingPrimaryAction.ReadSavedStateAgain),
         Guard.Damaged => (ChargingPageState.StateFileUnusable, "ChargeStatusStateFileUnusable", ChargingPrimaryAction.ResetAppState),
         Guard.Newer => (ChargingPageState.StateFileNewer, "ChargeStatusStateFileNewer", ChargingPrimaryAction.UpdateApp),
-        Guard.LostOriginals => (ChargingPageState.OriginalsUnusable, "ChargeStatusOriginalsUnusable", ChargingPrimaryAction.ResetAppState),
+        Guard.LostOriginals => (ChargingPageState.OriginalsUnusable, "ChargeStatusOriginalsUnusableLimitOn", ChargingPrimaryAction.TurnOffLimit),
         _ => throw new ArgumentOutOfRangeException(nameof(guard)),
     };
 
@@ -169,7 +169,8 @@ public sealed class SavedStateGuardStateModelTests
         });
 
         Assert.Equal(expected, page.State);
-        Assert.Equal(ChargeStatusSentence.ResourceKey(sentence), page.StatusKey);
+        // The page may name the cause more exactly (limit on or off), never a different one.
+        Assert.StartsWith(ChargeStatusSentence.ResourceKey(sentence), page.StatusKey, StringComparison.Ordinal);
     }
 
     [Theory]
@@ -187,16 +188,18 @@ public sealed class SavedStateGuardStateModelTests
     }
 
     [Fact]
-    public void Lost_originals_reset_is_disabled_with_a_reason_while_the_laptop_still_reports_a_limit()
+    public void Lost_originals_offer_turn_off_instead_of_the_reset_while_the_laptop_still_reports_a_limit()
     {
         ChargingPageStateView on = ChargingPageStateModel.Resolve(ReadyInput(Guard.LostOriginals, limitOn: true));
         ChargingPageStateView off = ChargingPageStateModel.Resolve(ReadyInput(Guard.LostOriginals, limitOn: false));
         ChargingPageStateView unknown = ChargingPageStateModel.Resolve(ReadyInput(Guard.LostOriginals, limitOn: false) with { LimitReportedOff = false });
 
         Assert.False(on.CanResetState);
-        Assert.Equal("ChargeDisabledLimitStillOn", on.PrimaryActionDisabledReasonKey);
+        Assert.Equal(ChargingPrimaryAction.TurnOffLimit, on.PrimaryAction);
+        Assert.Null(on.PrimaryActionDisabledReasonKey);
         Assert.False(unknown.CanResetState);
-        Assert.Equal("ChargeDisabledLimitStillOn", unknown.PrimaryActionDisabledReasonKey);
+        Assert.Equal(ChargingPrimaryAction.TurnOffLimit, unknown.PrimaryAction);
+        Assert.Equal(ChargingPrimaryAction.ResetAppState, off.PrimaryAction);
         Assert.True(off.CanResetState);
         Assert.Null(off.PrimaryActionDisabledReasonKey);
         Assert.Equal("ChargeActionResetOriginalsTip", off.PrimaryActionTooltipKey);
