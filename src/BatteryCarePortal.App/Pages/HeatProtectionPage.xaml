@@ -23,11 +23,11 @@
                             <TextBlock x:Uid="OverviewSimulated" Style="{StaticResource CaptionTextBlockStyle}" />
                         </Border>
                     </StackPanel>
-                    <TextBlock x:Name="StateStatusText" TextWrapping="Wrap"
+                    <TextBlock x:Name="StateStatusText" IsTextSelectionEnabled="True" TextWrapping="Wrap"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                     <Button x:Name="PrimaryActionButton" Style="{StaticResource AccentButtonStyle}"
                             Click="OnPrimaryAction" Visibility="Collapsed" HorizontalAlignment="Left" />
-                    <TextBlock x:Name="NowText" TextWrapping="Wrap" />
+                    <TextBlock x:Name="NowText" IsTextSelectionEnabled="True" TextWrapping="Wrap" />
                     <Canvas x:Name="Scale" Height="86" />
                     <StackPanel x:Name="ThresholdRow" Orientation="Horizontal" Spacing="12">
                         <StackPanel VerticalAlignment="Center">
@@ -36,7 +36,7 @@
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         </StackPanel>
                         <Button x:Name="LessButton" x:Uid="HeatLess" Content="−" Click="OnLess" MinWidth="40" />
-                        <TextBlock x:Name="ThresholdValue" VerticalAlignment="Center" MinWidth="56" TextAlignment="Center" />
+                        <TextBlock x:Name="ThresholdValue" IsTextSelectionEnabled="True" VerticalAlignment="Center" MinWidth="56" TextAlignment="Center" />
                         <Button x:Name="MoreButton" x:Uid="HeatMore" Content="+" Click="OnMore" MinWidth="40" />
                     </StackPanel>
                 </StackPanel>
@@ -47,9 +47,9 @@
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                 <StackPanel Spacing="8">
                     <TextBlock x:Name="WhatTitle" Style="{StaticResource SubtitleTextBlockStyle}" />
-                    <TextBlock x:Name="WhatText" TextWrapping="Wrap" />
+                    <TextBlock x:Name="WhatText" IsTextSelectionEnabled="True" TextWrapping="Wrap" />
                     <ToggleSwitch x:Name="EndTopUpSwitch" x:Uid="HeatEndTopUpSwitch" Toggled="OnEndTopUpToggled" />
-                    <TextBlock x:Name="NotActiveText" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock x:Name="NotActiveText" IsTextSelectionEnabled="True" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                 </StackPanel>
             </Border>
         </StackPanel>

@@ -247,7 +247,7 @@ public sealed partial class HistoryPage : Page
             int col = 0;
             foreach (string cell in cells)
             {
-                var t = new TextBlock { Text = cell, TextWrapping = TextWrapping.Wrap, FontWeight = header ? FontWeights.SemiBold : FontWeights.Normal };
+                var t = new TextBlock { Text = cell, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true, FontWeight = header ? FontWeights.SemiBold : FontWeights.Normal };
                 Grid.SetRow(t, row);
                 Grid.SetColumn(t, col++);
                 grid.Children.Add(t);

@@ -1,4 +1,4 @@
-﻿<Page
+<Page
     x:Class="BatteryCarePortal.Pages.HistoryPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
@@ -15,7 +15,7 @@
 
             <RadioButtons x:Name="RangeButtons" MaxColumns="3" SelectionChanged="OnRangeChanged" />
             <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-                <TextBlock x:Name="NoteText" TextWrapping="Wrap" VerticalAlignment="Center" Style="{StaticResource CaptionTextBlockStyle}"
+                <TextBlock x:Name="NoteText" IsTextSelectionEnabled="True" TextWrapping="Wrap" VerticalAlignment="Center" Style="{StaticResource CaptionTextBlockStyle}"
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                 <Button x:Name="PrimaryActionButton" Visibility="Collapsed" Click="OnPrimaryActionClick" />
             </StackPanel>

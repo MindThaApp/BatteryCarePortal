@@ -12,15 +12,15 @@
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                 <StackPanel Spacing="12">
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <TextBlock x:Name="StateText" Style="{StaticResource SubtitleTextBlockStyle}" />
+                        <TextBlock x:Name="StateText" IsTextSelectionEnabled="True" Style="{StaticResource SubtitleTextBlockStyle}" />
                         <Border x:Name="SimulatedChip" Visibility="Collapsed" Padding="8,2" CornerRadius="4" VerticalAlignment="Center"
                                 Background="{ThemeResource SystemFillColorCautionBackgroundBrush}">
                             <TextBlock x:Uid="OverviewSimulated" Style="{StaticResource CaptionTextBlockStyle}" />
                         </Border>
                     </StackPanel>
                     <Border x:Name="FlowHost" MinHeight="190" />
-                    <TextBlock x:Name="SummaryText" TextWrapping="Wrap" />
-                    <TextBlock x:Name="LegendText" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}"
+                    <TextBlock x:Name="SummaryText" IsTextSelectionEnabled="True" TextWrapping="Wrap" />
+                    <TextBlock x:Name="LegendText" IsTextSelectionEnabled="True" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                     <Button x:Name="PrimaryActionButton" Click="OnPrimaryActionClick" Visibility="Collapsed" HorizontalAlignment="Left" />
                 </StackPanel>

@@ -87,9 +87,9 @@
             <FontIcon x:Name="BatteryIcon" Glyph="&#xE83F;" Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
         </Border>
 
-        <TextBlock x:Name="ChargerCaption" Style="{StaticResource FlowCaptionStyle}" />
-        <TextBlock x:Name="SystemCaption" Style="{StaticResource FlowCaptionStyle}" />
-        <TextBlock x:Name="BatteryCaption" Style="{StaticResource FlowCaptionStyle}" />
+        <TextBlock x:Name="ChargerCaption" IsTextSelectionEnabled="True" Style="{StaticResource FlowCaptionStyle}" />
+        <TextBlock x:Name="SystemCaption" IsTextSelectionEnabled="True" Style="{StaticResource FlowCaptionStyle}" />
+        <TextBlock x:Name="BatteryCaption" IsTextSelectionEnabled="True" Style="{StaticResource FlowCaptionStyle}" />
 
         <Border x:Name="AcSystemLabel" Style="{StaticResource FlowLabelStyle}">
             <TextBlock x:Name="AcSystemLabelText" Style="{StaticResource FlowLabelTextStyle}" />

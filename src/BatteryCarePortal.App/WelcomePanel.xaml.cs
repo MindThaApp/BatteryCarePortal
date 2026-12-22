@@ -41,6 +41,8 @@ public sealed partial class WelcomePanel : UserControl
     public WelcomePanel()
     {
         InitializeComponent();
+        Controls.ErrorCopy.Attach(ResultInfo);
+        Controls.ErrorCopy.Attach(PrefsInfo);
         _pages = new[] { Page0, Page1, Page2 };
         foreach (ScrollViewer page in _pages) ElementCompositionPreview.SetIsTranslationEnabled(page, true);
         try

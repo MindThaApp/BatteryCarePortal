@@ -28,6 +28,8 @@ public sealed partial class ChargingPage : Page
     public ChargingPage()
     {
         InitializeComponent();
+        // An error in the result bar can be copied whole (the bar's own text cannot be selected).
+        Controls.ErrorCopy.Attach(StatusInfo);
         RememberHints();
         LayoutHelper.AlignToStart(Column);
         Loaded += (_, _) =>

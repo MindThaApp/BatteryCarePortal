@@ -636,6 +636,8 @@
   <data name="ChargeValueDiscardedSavedState" xml:space="preserve"><value>Your unapplied choice was cleared because the app's saved charge settings can't be used right now. Nothing was changed.</value></data>
   <data name="ChargeActionResetStateTip" xml:space="preserve"><value>Renames the unusable saved state file; nothing is deleted.</value></data>
   <data name="ChargeDisabledBusy" xml:space="preserve"><value>A charge-limit change is already in progress.</value></data>
+  <data name="CopyDetails" xml:space="preserve"><value>Copy details</value></data>
+  <data name="CopyDetailsTip" xml:space="preserve"><value>Copy the whole message, including any error code, to paste it into a report.</value></data>
   <data name="ChargeDisabledLimitOff" xml:space="preserve"><value>Turn on the charge limit first to apply a target.</value></data>
   <data name="ChargeValueNotApplied" xml:space="preserve"><value>Not applied yet. Your laptop still uses the value shown below. Select Apply to use this one.</value></data>
   <data name="ChargeValueNotAppliedFailed" xml:space="preserve"><value>Not applied. The last try did not change the limit; the reason is shown at the top of the page.</value></data>

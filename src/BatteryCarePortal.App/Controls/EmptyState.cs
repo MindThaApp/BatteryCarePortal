@@ -1,4 +1,4 @@
-﻿using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Text;
@@ -17,7 +17,7 @@ internal static class EmptyState
             "TextFillColorSecondaryBrush"));
         panel.Children.Add(new TextBlock { Text = title, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center, TextWrapping = TextWrapping.Wrap });
         panel.Children.Add(ThemeResources.Bind(
-            new TextBlock { Text = body, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, MaxWidth = 420 },
+            new TextBlock { Text = body, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true, TextAlignment = TextAlignment.Center, MaxWidth = 420 },
             TextBlock.ForegroundProperty,
             "TextFillColorSecondaryBrush"));
         if (actionLabel is not null && action is not null)
