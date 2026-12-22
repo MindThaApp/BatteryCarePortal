@@ -15,21 +15,24 @@ public interface IChargeChangeHost
 
 /// <summary>
 /// The order of the Charging page's change and refresh steps, without UI, so each step's place is tested:
-/// a refresh shows the change state before its reads while the lock is held, runs one read at a time, applies only the
-/// newest reads and reads the busy state when it applies; a change is finished before
+/// a refresh shows the change state before its reads while the lock is held, runs one read at a time, applies a read only
+/// when no write took or released the lock during it, and reads the busy state when it applies; a change is finished before
 /// anything is asked to read the laptop again; only the newest change touches the page's own state.
 /// </summary>
 public sealed class ChargeChangeSequence
 {
     private readonly Func<TimeSpan?> _lockHeldFor;
+    private readonly Func<long> _lockChanges;
     private readonly Action<ChargeChangeView>? _present;
 
     /// <param name="lockHeldFor">How long the laptop's write lock has been held, or null when free (<see cref="ChargeWriteLock.HeldFor"/>).</param>
+    /// <param name="lockChanges">The write lock's take and release count, read at once (<see cref="ChargeWriteLock.Changes"/>).</param>
     /// <param name="present">Shows the change state without reading the laptop.</param>
-    public ChargeChangeSequence(ChargeChangeTracker tracker, Func<TimeSpan?> lockHeldFor, Action<ChargeChangeView>? present = null)
+    public ChargeChangeSequence(ChargeChangeTracker tracker, Func<TimeSpan?> lockHeldFor, Func<long> lockChanges, Action<ChargeChangeView>? present = null)
     {
         Tracker = tracker;
         _lockHeldFor = lockHeldFor;
+        _lockChanges = lockChanges;
         _present = present;
     }
 
@@ -46,8 +49,11 @@ public sealed class ChargeChangeSequence
     /// state is shown at once, before any read, because the reads of a laptop that does not answer may hang too. Then it
     /// reads the laptop with <paramref name="read"/> (off the page's thread) and applies the reads with the change state
     /// read after them. One read runs at a time: a refresh asked for meanwhile is not started but makes the running one read
-    /// once more when it comes back (the reads that came back are older, so they are not applied), so a hanging laptop ties
-    /// up one thread, not one per request. Returns false for a refresh folded into the running one.
+    /// once more when it comes back, so a hanging laptop ties up one thread, not one per request.
+    /// A read that came back is applied unless a write took or released the write lock during it (counted at once, not by
+    /// the delivered event), so what shows is never older than a write's end; the lock's take or release asks for the next
+    /// refresh. Only a read that started with the lock free ends "not answered". Returns false for a refresh folded into
+    /// the running one.
     /// </summary>
     public async Task<bool> RefreshAsync<T>(Func<Task<T>> read, Action<T, ChargeChangeView> apply)
     {
@@ -70,6 +76,8 @@ public sealed class ChargeChangeSequence
         {
             while (true)
             {
+                long changesAtStart = _lockChanges();
+                bool freeAtStart = _lockHeldFor() is null;
                 Action applyReads;
                 try { applyReads = await step(); }
                 catch (Exception) when (_next is not null)
@@ -78,14 +86,15 @@ public sealed class ChargeChangeSequence
                     step = TakeNext();
                     continue;
                 }
-                if (_next is not null)
+
+                if (_lockChanges() == changesAtStart)
                 {
-                    step = TakeNext();
-                    continue;
+                    if (freeAtStart && _lockHeldFor() is null) Tracker.ReadCameBack();
+                    applyReads();
                 }
-                Tracker.ReadCameBack();
-                applyReads();
-                return true;
+                // Also a refresh asked for during the apply (it may notify a view that asks at once).
+                if (_next is null) return true;
+                step = TakeNext();
             }
         }
         finally { _reading = false; }

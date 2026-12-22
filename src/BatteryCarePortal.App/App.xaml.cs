@@ -122,8 +122,9 @@ public partial class App : Application
     {
         var menu = new MenuFlyout();
         _limitItem = new ToggleMenuFlyoutItem { Text = Strings.Get("FlyoutLimitTitle"), IsEnabled = false };
-        // Aims at the opposite of what the item showed when the user clicked it (the toggle item flips its own check first).
-        _limitItem.Click += (_, _) => _flyout?.ToggleLimit(sawOn: _limitShownOn);
+        // Aims at the opposite of what the item showed when the user clicked it (the toggle item flips its own check first):
+        // the check mark of the tray's last status read that ran while nothing wrote.
+        _limitItem.Click += (_, _) => _flyout?.ToggleLimit(sawOn: _limitItemState.ShownOn);
         var open = new MenuFlyoutItem { Text = Strings.Get("TrayOpenApp") };
         open.Click += (_, _) => ShowMainWindow();
         var quit = new MenuFlyoutItem { Text = Strings.Get("TrayExit") };
@@ -174,17 +175,33 @@ public partial class App : Application
         catch (Exception) { }
     }
 
-    // Level from the battery reader; the tick is the read-only charge limit, drawn only when the device has one set.
+    // Level from the battery reader; the tick is the charge limit the tray's own status read found (the device check's
+    // reading only until that first read), drawn only when the device has one set.
+    // Drawn every time from UpdateTray (the taskbar's light or dark theme may have changed), otherwise only when the
+    // level or the tick changed.
+    private void ShowGlyph(bool always)
+    {
+        if (_exiting || _trayIcon is null) return;
+        BatterySnapshot snapshot = AppServices.Battery.Current;
+        int? limit = AppServices.Support is { ChargeLimitAvailable: true } support ? _limitItemState.ShownLimit ?? support.CurrentLimit : null;
+        if (!always && snapshot.Percent == _glyphPercent && limit == _glyphLimit) return;
+        Icon glyph = BatteryTrayIconRenderer.Render(snapshot.Percent ?? 0, limit, 32, lightTaskbar: TaskbarIsLight());
+        Icon? old = _trayGlyph;
+        _trayGlyph = glyph;
+        _glyphPercent = snapshot.Percent;
+        _glyphLimit = limit;
+        _trayIcon.Icon = glyph;
+        old?.Dispose();
+    }
+
+    private int? _glyphPercent;
+    private int? _glyphLimit;
+
     private void UpdateTray()
     {
         if (_exiting || _trayIcon is null) return;
         BatterySnapshot snapshot = AppServices.Battery.Current;
-        int? limit = AppServices.Support is { ChargeLimitAvailable: true } support ? support.CurrentLimit : null;
-        Icon glyph = BatteryTrayIconRenderer.Render(snapshot.Percent ?? 0, limit, 32, lightTaskbar: TaskbarIsLight());
-        Icon? old = _trayGlyph;
-        _trayGlyph = glyph;
-        _trayIcon.Icon = glyph;
-        old?.Dispose();
+        ShowGlyph(always: true);
         string quick = !snapshot.Present || snapshot.Percent is not int percent
             ? Strings.Get("AppName")
             : string.Format(Strings.Get(snapshot.IsCharging ? "TrayTipCharging" : "TrayTipLevel"), percent);
@@ -194,14 +211,11 @@ public partial class App : Application
             // Off while a write holds the laptop (also one that has not answered) and until a read came back after it.
             _limitItemState.Writing(AppServices.Charge?.IsBusy == true);
             _limitItem.IsEnabled = _limitItemState.Capabilities(AppServices.Charge is not null, AppServices.Support is { ChargeLimitAvailable: true });
-            _limitShownOn = limit is int active && active < 100;
-            _limitItem.IsChecked = _limitShownOn;
+            // The check mark of the last status read that ran while nothing wrote; a click aims at the opposite.
+            _limitItem.IsChecked = _limitItemState.ShownOn;
         }
         _ = UpdateTooltipAsync();
     }
-
-    // What the Charge limit item shows now; a click aims at the opposite.
-    private bool _limitShownOn;
 
     // One status read at a time: a laptop whose reads hang ties up one thread, not one per battery change.
     private readonly Portal.Core.Services.SingleFlight _tooltipFlight = new();
@@ -220,16 +234,22 @@ public partial class App : Application
     private async Task ReadTooltipAsync()
     {
         BatterySnapshot snapshot = AppServices.Battery.Current;
-        if (snapshot.Percent is not int percent || !snapshot.Present || AppServices.Support is null) return;
-        bool busy = AppServices.Charge?.IsBusy == true;
+        if (AppServices.Support is null) return;
+        ChargeLimitController? controller = AppServices.Charge;
+        bool busy = controller?.IsBusy == true;
+        // Taken right before the read: only a read that ran while nothing wrote (counted at once on the lock, not by the
+        // delivered event) sets the check mark and turns the item on again; the lock's release asks for one more.
+        ChargeReadWindow? read = controller?.BeginRead();
         ChargeStatusView view = await Task.Run(() => ChargeStatusView.Build(null, busy));
         if (_exiting || _trayIcon is null) return;
-        bool busyNow = AppServices.Charge?.IsBusy == true;
-        // Only a read that ran while nothing wrote counts as the read after a write; the lock's release asks for one more.
-        bool enabled = busyNow ? _limitItemState.Writing(lockHeld: true)
-            : busy ? _limitItemState.SavedState(view.SavedStateUsable)
-            : _limitItemState.ReadCameBack(view.SavedStateUsable);
-        if (_limitItem is not null) _limitItem.IsEnabled = enabled;
+        if (read is ChargeReadWindow window && _limitItem is not null)
+        {
+            // A new controller from a device check during the read was swapped in under the same lock, so that read does not count.
+            _limitItem.IsEnabled = _limitItemState.StatusRead(window, view.SavedStateUsable, view.FirmwareLimit);
+            _limitItem.IsChecked = _limitItemState.ShownOn;
+            ShowGlyph(always: false);
+        }
+        if (snapshot.Percent is not int percent || !snapshot.Present) return;
         string tip = string.Format(Strings.Get("TrayTipSentence"), percent, view.Sentence);
         _trayIcon.ToolTipText = tip.Length <= 127 ? tip : tip[..126] + "…"; // the tray tooltip holds 127 characters
     }

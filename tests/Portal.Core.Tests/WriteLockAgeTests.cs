@@ -33,6 +33,45 @@ public sealed class WriteLockAgeTests
         Assert.Null(writeLock.HeldFor);
     }
 
+    /// <summary>
+    /// Red before the fix (no count; only the dispatcher-delivered event). Mutation red: drop either increment. The count
+    /// has changed by the time anyone hears of a take or release, also a handler on the taking thread.
+    /// </summary>
+    [Fact]
+    public async Task The_lock_counts_every_take_and_release_at_once()
+    {
+        var writeLock = new ChargeWriteLock(_time);
+        var seen = new List<long>();
+        writeLock.HeldChanged += _ => seen.Add(writeLock.Changes);
+
+        Assert.True(writeLock.TryEnter());
+        writeLock.Exit();
+        await writeLock.EnterAsync();
+        writeLock.Exit();
+
+        Assert.Equal(new long[] { 1, 2, 3, 4 }, seen);
+    }
+
+    public enum During { Nothing, TakeAndRelease, TakeOnly, HeldAtStart }
+
+    /// <summary>Red before the fix: only the end state was looked at. Mutation red: drop the start check or the count.</summary>
+    [Theory]
+    [InlineData(During.Nothing, true)]
+    [InlineData(During.TakeAndRelease, false)]
+    [InlineData(During.TakeOnly, false)]
+    [InlineData(During.HeldAtStart, false)]
+    public void A_read_ran_while_nothing_wrote_only_when_the_lock_was_free_at_both_ends_and_untouched(During during, bool clean)
+    {
+        var writeLock = new ChargeWriteLock(_time);
+        if (during == During.HeldAtStart) Assert.True(writeLock.TryEnter());
+        ChargeReadWindow read = writeLock.BeginRead();
+        if (during == During.HeldAtStart) writeLock.Exit();
+        if (during is During.TakeAndRelease or During.TakeOnly) Assert.True(writeLock.TryEnter());
+        if (during == During.TakeAndRelease) writeLock.Exit();
+
+        Assert.Equal(clean, read.RanWhileNothingWrote());
+    }
+
     [Fact]
     public void A_write_first_seen_at_sixty_seconds_of_lock_age_is_not_answered_at_once()
     {
@@ -88,7 +127,7 @@ public sealed class WriteLockAgeTests
     {
         TimeSpan? age = ChargeChangeTracker.Timeout + TimeSpan.FromSeconds(1);
         var shown = new List<ChargeChangeView>();
-        var sequence = new ChargeChangeSequence(new ChargeChangeTracker(_time), () => age, shown.Add);
+        var sequence = new ChargeChangeSequence(new ChargeChangeTracker(_time), () => age, () => 0, shown.Add);
         var applied = new List<ChargeChangeView>();
         var reads = new TaskCompletionSource<int>();
 

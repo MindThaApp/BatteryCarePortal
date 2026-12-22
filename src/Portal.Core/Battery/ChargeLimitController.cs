@@ -104,6 +104,12 @@ public sealed class ChargeLimitController
     /// <summary>How long the current write has held the write lock (from when it took it), or null when nothing writes.</summary>
     public TimeSpan? WriteLockHeldFor => _writeLock.HeldFor;
 
+    /// <summary>The write lock's take and release count (<see cref="ChargeWriteLock.Changes"/>).</summary>
+    public long WriteLockChanges => _writeLock.Changes;
+
+    /// <summary>Call right before a status read; the result says whether a write ran during it (<see cref="ChargeWriteLock.BeginRead"/>).</summary>
+    public ChargeReadWindow BeginRead() => _writeLock.BeginRead();
+
     /// <summary>Numbers a user change on the click; pass the number to the action so an older change never writes after a newer one.</summary>
     public long IssueChange() => _writeLock.IssueChange();
 
