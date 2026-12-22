@@ -210,3 +210,127 @@ public static class ChargingPageStateModel
         CanNoticeSecondary = false,
     };
 }
+
+/// <summary>Why an unapplied value choice was dropped.</summary>
+public enum ChargeValueDiscardReason
+{
+    None,
+    CapabilitiesChanged,
+    ControllerLost,
+}
+
+/// <summary>What the Charging page's value control and its "not applied" line should show after a refresh or an edit.</summary>
+public sealed record ChargeValueEditView
+{
+    /// <summary>Value the slider or list shows: the user's unapplied choice if any, otherwise the saved or hardware value.</summary>
+    public int? DisplayValue { get; init; }
+    /// <summary>The capabilities or controller changed: rebuild the slider range or the list of values.</summary>
+    public bool RebuildChoices { get; init; }
+    /// <summary>Set the control to <see cref="DisplayValue"/>. False while the user has an unapplied choice, so it never snaps back.</summary>
+    public bool PushDisplayValue { get; init; }
+    public bool IsPending { get; init; }
+    public string? PendingKey { get; init; }
+    /// <summary>The limit the hardware reports. The "currently active" line uses only this, never the pending choice.</summary>
+    public int? ActiveLimit { get; init; }
+    public ChargeValueDiscardReason Discarded { get; init; }
+    public string? DiscardedKey { get; init; }
+}
+
+/// <summary>
+/// Keeps the user's unapplied charge-limit choice across page refreshes and charge events.
+/// The choice is cleared only by a successful apply, or discarded (with a reason) when the controller or its capabilities change.
+/// </summary>
+public sealed class ChargeValueEditModel
+{
+    private object? _controller;
+    private ChargeLimitCapabilities? _caps;
+    private int? _hardware;
+    private int? _saved;
+    private bool _applyFailed;
+
+    /// <summary>The user's unapplied choice, or null when the control follows the saved or hardware value.</summary>
+    public int? Choice { get; private set; }
+
+    public ChargeValueEditView Refresh(object? controller, ChargeLimitCapabilities? caps, int? hardwareLimit, int? savedLimit)
+    {
+        bool changed = !ReferenceEquals(controller, _controller) || !SameCapabilities(caps, _caps);
+        var discarded = ChargeValueDiscardReason.None;
+        if (changed && Choice is not null)
+        {
+            discarded = controller is null || caps is null ? ChargeValueDiscardReason.ControllerLost : ChargeValueDiscardReason.CapabilitiesChanged;
+            Choice = null;
+            _applyFailed = false;
+        }
+
+        _controller = controller;
+        _caps = caps;
+        _hardware = hardwareLimit;
+        _saved = savedLimit;
+        return Build(rebuild: changed && controller is not null && caps is not null, discarded);
+    }
+
+    public ChargeValueEditView UserChose(int value)
+    {
+        Choice = value;
+        _applyFailed = false;
+        return Build(rebuild: false, ChargeValueDiscardReason.None);
+    }
+
+    /// <summary>The value was written and confirmed: the next refresh follows the saved value again.</summary>
+    public void ApplySucceeded()
+    {
+        Choice = null;
+        _applyFailed = false;
+    }
+
+    /// <summary>The apply failed, was refused or was cancelled: the choice stays and is reported as not applied.</summary>
+    public void ApplyFailed()
+    {
+        if (Choice is not null) _applyFailed = true;
+    }
+
+    private ChargeValueEditView Build(bool rebuild, ChargeValueDiscardReason discarded)
+    {
+        int? display = _caps is null ? null : Fit(Choice ?? _saved ?? (_hardware is int h && h < 100 ? h : 80), _caps);
+        bool hardwareOn = _hardware is int hw && hw < 100;
+        bool pending = Choice is int c && _hardware != c && (hardwareOn || _applyFailed);
+        return new ChargeValueEditView
+        {
+            DisplayValue = display,
+            RebuildChoices = rebuild,
+            PushDisplayValue = rebuild || Choice is null,
+            IsPending = pending,
+            PendingKey = !pending ? null : _applyFailed ? "ChargeValueNotAppliedFailed" : "ChargeValueNotApplied",
+            ActiveLimit = _hardware,
+            Discarded = discarded,
+            DiscardedKey = discarded switch
+            {
+                ChargeValueDiscardReason.CapabilitiesChanged => "ChargeValueDiscardedChanged",
+                ChargeValueDiscardReason.ControllerLost => "ChargeValueDiscardedLost",
+                _ => null,
+            },
+        };
+    }
+
+    private static int? Fit(int value, ChargeLimitCapabilities caps)
+    {
+        switch (caps.Kind)
+        {
+            case ChargeLimitKind.ContinuousRange:
+                return Math.Clamp(value, caps.MinLimit, caps.MaxLimit);
+            case ChargeLimitKind.FixedValues:
+                int[] offered = caps.DiscreteValues.Where(v => v < 100).ToArray();
+                if (offered.Length == 0) return null;
+                return offered.Contains(value) ? value : offered.OrderBy(v => Math.Abs(v - value)).ThenByDescending(v => v).First();
+            default:
+                return null;
+        }
+    }
+
+    private static bool SameCapabilities(ChargeLimitCapabilities? a, ChargeLimitCapabilities? b)
+    {
+        if (a is null || b is null) return a is null && b is null;
+        return a.Kind == b.Kind && a.MinLimit == b.MinLimit && a.MaxLimit == b.MaxLimit
+            && a.ConservationPercent == b.ConservationPercent && a.DiscreteValues.SequenceEqual(b.DiscreteValues);
+    }
+}

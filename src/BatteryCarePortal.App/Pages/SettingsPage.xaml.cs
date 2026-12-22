@@ -300,7 +300,8 @@ public sealed partial class SettingsPage : Page
         finally
         {
             _busy = false;
-            ShowStoredValue();
+            // The user may have left the page while the dialog or the device check ran.
+            if (IsLoaded) ShowStoredValue();
         }
     }
 

@@ -66,11 +66,14 @@ public sealed partial class OverviewPage : Page
             DateTimeOffset now = DateTimeOffset.Now;
             IReadOnlyList<TodayEvent> events = await Task.Run(() =>
                 TodayLog.Build(AppServices.History.Read(TodayLog.DayStart(now), now)));
-            TodayList.ItemsSource = events.Select(e =>
+            List<string> lines = events.Select(e =>
             {
                 string pct = e.Percent is int p ? BatteryFormat.Percent(p, format: "0") : BatteryFormat.None;
                 return $"{e.Time:t}  {string.Format(Strings.Get("Today" + e.Kind), pct)}";
             }).ToList();
+            // Replacing the source resets the scroll position, so only do it when the list really changed.
+            if (TodayList.ItemsSource is not List<string> shown || !shown.SequenceEqual(lines))
+                TodayList.ItemsSource = lines;
             TodayEmpty.Content ??= BatteryCarePortal.Controls.EmptyState.Create("\uE9D9", Strings.Get("OverviewTodayEmptyTitle"), Strings.Get("OverviewTodayEmpty"), Strings.Get("OverviewTodayEmptyAction"), () => ((App)Application.Current).OpenPage("History"));
             TodayEmpty.Visibility = events.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         }

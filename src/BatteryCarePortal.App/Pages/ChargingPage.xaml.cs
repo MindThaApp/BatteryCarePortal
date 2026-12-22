@@ -11,6 +11,7 @@ public sealed partial class ChargingPage : Page
     private enum Notice { None, NeedsReapply, ChangedElsewhere }
 
     private readonly VisualFirstRunner _runner = new();
+    private readonly ChargeValueEditModel _valueEdit = new();
     private bool _updating;
     private Notice _notice;
     private ChargeActionStatus? _lastAction;
@@ -66,6 +67,7 @@ public sealed partial class ChargingPage : Page
             _lastInput = input;
             string? sentence = support is null ? null : (await Task.Run(() => ChargeStatusView.Build(null, false))).Sentence;
             ApplyStateView(ChargingPageStateModel.Resolve(input), sentence);
+            ShowValueEdit(_valueEdit.Refresh(null, null, null, null));
             _notice = Notice.None;
             NoticeInfo.IsOpen = false;
             return;
@@ -95,7 +97,7 @@ public sealed partial class ChargingPage : Page
         ChargingPageStateView sv = ChargingPageStateModel.Resolve(stateInput);
 
         BetaChip.Visibility = gate.Decision == WriteGateDecision.BetaOptIn ? Visibility.Visible : Visibility.Collapsed;
-        ConfigureCapabilities(controller.Capabilities, state, intent);
+        ConfigureCapabilities(controller, state, intent);
         ShowState(controller.Capabilities, state);
         ShowNotice(intent);
         ShowTopUp(view);
@@ -140,36 +142,75 @@ public sealed partial class ChargingPage : Page
     }
 
     // The value control appears only when the firmware takes a value; conservation mode is on/off at a fixed level.
-    private void ConfigureCapabilities(ChargeLimitCapabilities caps, ChargeLimitState state, ChargeIntent? intent)
+    // An unapplied choice is never reset here: the edit model decides when the control is rebuilt or set.
+    private void ConfigureCapabilities(ChargeLimitController controller, ChargeLimitState state, ChargeIntent? intent)
     {
-        int preferred = intent is { LimitOn: true } ? intent.Limit : state.Limit is int l && l < 100 ? l : 80;
+        ChargeLimitCapabilities caps = controller.Capabilities;
+        ChargeValueEditView edit = _valueEdit.Refresh(controller, caps, state.Limit, intent is { LimitOn: true } ? intent.Limit : null);
         ValueSlider.Visibility = ValueCombo.Visibility = Visibility.Collapsed;
         ValuePanel.Visibility = Visibility.Collapsed;
-        switch (caps.Kind)
+        _updating = true;
+        try
         {
-            case ChargeLimitKind.OnOffConservation:
-                CapabilityText.Text = string.Format(Strings.Get("ChargeCapConservation"), caps.ConservationPercent);
-                break;
-            case ChargeLimitKind.ContinuousRange:
-                CapabilityText.Text = string.Format(Strings.Get("ChargeCapRange"), caps.MinLimit, caps.MaxLimit);
-                ValueSlider.Minimum = caps.MinLimit;
-                ValueSlider.Maximum = caps.MaxLimit;
-                ValueSlider.Value = Math.Clamp(preferred, caps.MinLimit, caps.MaxLimit);
-                ValueSlider.Visibility = ValuePanel.Visibility = Visibility.Visible;
-                break;
-            case ChargeLimitKind.FixedValues:
-                CapabilityText.Text = Strings.Get("ChargeCapFixed");
-                ValueCombo.Items.Clear();
-                foreach (int v in caps.DiscreteValues.Where(v => v < 100))
-                    ValueCombo.Items.Add(new ComboBoxItem { Content = $"{v}%", Tag = v });
-                ValueCombo.SelectedItem = ValueCombo.Items.OfType<ComboBoxItem>().FirstOrDefault(i => (int)i.Tag == preferred)
-                    ?? ValueCombo.Items.OfType<ComboBoxItem>().LastOrDefault();
-                ValueCombo.Visibility = ValuePanel.Visibility = Visibility.Visible;
-                break;
-            default:
-                CapabilityText.Text = Strings.Get("ChargeStatusNotDetected");
-                break;
+            switch (caps.Kind)
+            {
+                case ChargeLimitKind.OnOffConservation:
+                    CapabilityText.Text = string.Format(Strings.Get("ChargeCapConservation"), caps.ConservationPercent);
+                    break;
+                case ChargeLimitKind.ContinuousRange:
+                    CapabilityText.Text = string.Format(Strings.Get("ChargeCapRange"), caps.MinLimit, caps.MaxLimit);
+                    if (edit.RebuildChoices)
+                    {
+                        ValueSlider.Minimum = caps.MinLimit;
+                        ValueSlider.Maximum = caps.MaxLimit;
+                    }
+                    if (edit.PushDisplayValue && edit.DisplayValue is int sliderValue) ValueSlider.Value = sliderValue;
+                    ValueSlider.Visibility = ValuePanel.Visibility = Visibility.Visible;
+                    break;
+                case ChargeLimitKind.FixedValues:
+                    CapabilityText.Text = Strings.Get("ChargeCapFixed");
+                    if (edit.RebuildChoices)
+                    {
+                        ValueCombo.Items.Clear();
+                        foreach (int v in caps.DiscreteValues.Where(v => v < 100))
+                            ValueCombo.Items.Add(new ComboBoxItem { Content = $"{v}%", Tag = v });
+                    }
+                    if (edit.PushDisplayValue)
+                    {
+                        ValueCombo.SelectedItem = ValueCombo.Items.OfType<ComboBoxItem>().FirstOrDefault(i => (int)i.Tag == edit.DisplayValue)
+                            ?? ValueCombo.Items.OfType<ComboBoxItem>().LastOrDefault();
+                    }
+                    ValueCombo.Visibility = ValuePanel.Visibility = Visibility.Visible;
+                    break;
+                default:
+                    CapabilityText.Text = Strings.Get("ChargeStatusNotDetected");
+                    break;
+            }
         }
+        finally
+        {
+            _updating = false;
+        }
+        ShowValueEdit(edit);
+    }
+
+    private void ShowValueEdit(ChargeValueEditView edit)
+    {
+        PendingBadge.Visibility = edit.PendingKey is not null ? Visibility.Visible : Visibility.Collapsed;
+        PendingText.Text = edit.PendingKey is { } key ? Strings.Get(key) : string.Empty;
+        if (edit.DiscardedKey is { } discardedKey) ShowStatus(InfoBarSeverity.Informational, Strings.Get(discardedKey));
+    }
+
+    private void OnValueSliderChanged(object sender, Microsoft.UI.Xaml.Controls.Primitives.RangeBaseValueChangedEventArgs e)
+    {
+        if (_updating) return;
+        ShowValueEdit(_valueEdit.UserChose((int)Math.Round(e.NewValue)));
+    }
+
+    private void OnValueComboChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_updating || (ValueCombo.SelectedItem as ComboBoxItem)?.Tag is not int value) return;
+        ShowValueEdit(_valueEdit.UserChose(value));
     }
 
     private void ShowState(ChargeLimitCapabilities caps, ChargeLimitState state)
@@ -235,13 +276,14 @@ public sealed partial class ChargingPage : Page
                 _updating = true;
                 LimitSwitch.IsOn = !on;
                 _updating = false;
-            });
+            },
+            writesValue: true);
     });
 
     private async void OnApplyValue(object sender, RoutedEventArgs e) => await Guarded(async () =>
     {
         int? value = CurrentValue();
-        await RunAsync(c => c.SetLimitAsync(true, value));
+        await RunAsync(c => c.SetLimitAsync(true, value), writesValue: true);
     });
 
     private async void OnRestore(object sender, RoutedEventArgs e) => await Guarded(async () =>
@@ -306,7 +348,7 @@ public sealed partial class ChargingPage : Page
         await Guarded(() => RunAsync(c => Task.FromResult(c.KeepFirmwareValue())));
 
     /// <summary>One change at a time: visual busy feedback appears before work starts, and failed toggles roll back immediately.</summary>
-    private async Task RunAsync(Func<ChargeLimitController, Task<ChargeActionResult>> action, Action? rollback = null)
+    private async Task RunAsync(Func<ChargeLimitController, Task<ChargeActionResult>> action, Action? rollback = null, bool writesValue = false)
     {
         if (_runner.IsBusy || AppServices.Charge is not { } controller) return;
         try
@@ -328,12 +370,18 @@ public sealed partial class ChargingPage : Page
             if (outcome.Error is { } ex)
             {
                 ShowStatus(InfoBarSeverity.Error, string.Format(Strings.Get("ChargeResultFailed"), ex.Message));
+                if (writesValue) _valueEdit.ApplyFailed();
             }
             else if (outcome.Result is { } result)
             {
                 ShowResult(result);
                 _lastAction = result.Status;
                 if (result.Succeeded) AppServices.ClearReapplyNotice();
+                if (writesValue)
+                {
+                    if (result.Succeeded) _valueEdit.ApplySucceeded();
+                    else _valueEdit.ApplyFailed();
+                }
             }
         }
         finally
