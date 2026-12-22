@@ -1,0 +1,1530 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppName" xml:space="preserve">
+    <value>Battery Care Portal</value>
+  </data>
+  <data name="TrayOpen" xml:space="preserve">
+    <value>Battery Care openen</value>
+  </data>
+  <data name="TrayQuit" xml:space="preserve">
+    <value>Afsluiten</value>
+  </data>
+  <data name="NotifyLimitOffTitle" xml:space="preserve">
+    <value>Oplaadlimiet is uit — klik om deze terug te zetten</value>
+  </data>
+  <data name="NotifyLimitOffText" xml:space="preserve">
+    <value>Battery Care kon je oplaadlimiet niet zelf terugzetten. Klik om de pagina Opladen te openen.</value>
+  </data>
+  <data name="NavOverview.Content" xml:space="preserve">
+    <value>Overzicht</value>
+  </data>
+  <data name="NavCharging.Content" xml:space="preserve">
+    <value>Opladen</value>
+  </data>
+  <data name="NavHeat.Content" xml:space="preserve">
+    <value>Hittebescherming</value>
+  </data>
+  <data name="NavPowerFlow.Content" xml:space="preserve">
+    <value>Energiestroom</value>
+  </data>
+  <data name="NavHistory.Content" xml:space="preserve">
+    <value>Geschiedenis</value>
+  </data>
+  <data name="NavSettings.Content" xml:space="preserve">
+    <value>Instellingen</value>
+  </data>
+  <data name="TitleOverview.Text" xml:space="preserve">
+    <value>Overzicht</value>
+  </data>
+  <data name="TitleCharging.Text" xml:space="preserve">
+    <value>Opladen</value>
+  </data>
+  <data name="TitleHeatProtection.Text" xml:space="preserve">
+    <value>Hittebescherming</value>
+  </data>
+  <data name="TitlePowerFlow.Text" xml:space="preserve">
+    <value>Energiestroom</value>
+  </data>
+  <data name="TitleHistory.Text" xml:space="preserve">
+    <value>Geschiedenis</value>
+  </data>
+  <data name="TitleSettings.Text" xml:space="preserve">
+    <value>Instellingen</value>
+  </data>
+  <data name="TrayTipLevel" xml:space="preserve">
+    <value>Battery Care Portal: {0}%</value>
+  </data>
+  <data name="TrayTipCharging" xml:space="preserve">
+    <value>Battery Care Portal: {0}%, wordt opgeladen</value>
+  </data>
+  <data name="OverviewSimulated.Text" xml:space="preserve">
+    <value>Gesimuleerde batterij</value>
+  </data>
+  <data name="BatteryCharging" xml:space="preserve">
+    <value>Wordt opgeladen</value>
+  </data>
+  <data name="BatteryPluggedIn" xml:space="preserve">
+    <value>Aangesloten, laadt niet op</value>
+  </data>
+  <data name="BatteryOnBattery" xml:space="preserve">
+    <value>Op batterij</value>
+  </data>
+  <data name="BatteryRateIn" xml:space="preserve">
+    <value>Laadt op met {0}</value>
+  </data>
+  <data name="BatteryRateOut" xml:space="preserve">
+    <value>Verbruikt {0}</value>
+  </data>
+  <data name="SupportCardTitle.Text" xml:space="preserve">
+    <value>Apparaatondersteuning</value>
+  </data>
+  <data name="SupportCheckAgain.Content" xml:space="preserve">
+    <value>Opnieuw controleren</value>
+  </data>
+  <data name="SupportCopyReport.Content" xml:space="preserve">
+    <value>Diagnostisch rapport kopiëren</value>
+  </data>
+  <data name="SupportSaveReport.Content" xml:space="preserve">
+    <value>Diagnostisch rapport opslaan</value>
+  </data>
+  <data name="SupportChecking" xml:space="preserve">
+    <value>Controleren</value>
+  </data>
+  <data name="SupportCheckingNote" xml:space="preserve">
+    <value>Er wordt gecontroleerd wat je laptop ondersteunt. Er wordt niets gewijzigd.</value>
+  </data>
+  <data name="SupportStateSupported" xml:space="preserve">
+    <value>Ondersteund</value>
+  </data>
+  <data name="SupportStateOnTestList" xml:space="preserve">
+    <value>Op de testlijst</value>
+  </data>
+  <data name="SupportStateMonitorMode" xml:space="preserve">
+    <value>Monitormodus</value>
+  </data>
+  <data name="SupportStateOneStepMissing" xml:space="preserve">
+    <value>Eén stap ontbreekt</value>
+  </data>
+  <data name="SupportStateNoBattery" xml:space="preserve">
+    <value>Geen batterij</value>
+  </data>
+  <data name="SupportTextSupported" xml:space="preserve">
+    <value>Oplaadlimiet werkt op deze laptop.</value>
+  </data>
+  <data name="SupportTextOnTestList" xml:space="preserve">
+    <value>Monitormodus. Je {0} staat op onze testlijst. De oplaadlimiet blijft uit totdat deze op dit model is bevestigd.</value>
+  </data>
+  <data name="SupportTextMonitorMode" xml:space="preserve">
+    <value>Deze laptop biedt geen oplaadlimiet die de app veilig kan gebruiken. Je krijgt nog steeds batterijstatus, energiestroom, geschiedenis en een herinnering om de stekker eruit te halen op het door jou gekozen niveau.</value>
+  </data>
+  <data name="SupportTextOneStepMissing" xml:space="preserve">
+    <value>Je laptop ondersteunt een oplaadlimiet, maar het energiebeheerstuurprogramma van de fabrikant is niet geïnstalleerd. Installeer dit vanaf de ondersteuningssite van de fabrikant en controleer daarna opnieuw.</value>
+  </data>
+  <data name="SupportTextNoBattery" xml:space="preserve">
+    <value>Deze pc heeft geen batterij. Battery Care is bedoeld voor laptops.</value>
+  </data>
+  <data name="SupportBrandFallback" xml:space="preserve">
+    <value>laptop</value>
+  </data>
+  <data name="SupportLimitValue" xml:space="preserve">
+    <value>Huidige oplaadlimiet: {0}%</value>
+  </data>
+  <data name="SupportLimitNone" xml:space="preserve">
+    <value>Er is nu geen oplaadlimiet ingesteld</value>
+  </data>
+  <data name="SupportReportCopied" xml:space="preserve">
+    <value>Diagnostisch rapport gekopieerd. Het was alleen-lezen; er is niets gewijzigd op je laptop.</value>
+  </data>
+  <data name="SupportReportSaved" xml:space="preserve">
+    <value>Diagnostisch rapport opgeslagen naar {0}</value>
+  </data>
+  <data name="SupportReportFailed" xml:space="preserve">
+    <value>Kon het rapport niet maken: {0}</value>
+  </data>
+  <data name="SupportTextOnTestListBeta" xml:space="preserve">
+    <value>Bètatest staat aan. Je {0} is nog niet geverifieerd, dus beschouw de oplaadlimiet als een test: controleer of het opladen stopt waar je verwacht en gebruik Laptopstandaarden herstellen als iets er vreemd uitziet.</value>
+  </data>
+  <data name="DialogCancel" xml:space="preserve">
+    <value>Annuleren</value>
+  </data>
+  <data name="ChargeLimitTitle.Text" xml:space="preserve">
+    <value>Oplaadlimiet</value>
+  </data>
+  <data name="ChargeBetaChip.Text" xml:space="preserve">
+    <value>Bèta</value>
+  </data>
+  <data name="ChargeLimitSwitch.Header" xml:space="preserve">
+    <value>Opladen begrenzen</value>
+  </data>
+  <data name="ChargeLimitSwitch.OnContent" xml:space="preserve">
+    <value>Aan</value>
+  </data>
+  <data name="ChargeLimitSwitch.OffContent" xml:space="preserve">
+    <value>Uit</value>
+  </data>
+  <data name="ChargeApplyValue.Content" xml:space="preserve">
+    <value>Toepassen</value>
+  </data>
+  <data name="ChargeCapConservation" xml:space="preserve">
+    <value>De besparingsmodus (conservation mode) van je laptop houdt de batterij rond {0}%. Deze staat aan of uit; de firmware bepaalt het niveau.</value>
+  </data>
+  <data name="ChargeCapRange" xml:space="preserve">
+    <value>Je laptop kan het opladen stoppen op elk niveau van {0}% tot {1}%.</value>
+  </data>
+  <data name="ChargeCapFixed" xml:space="preserve">
+    <value>Je laptop biedt deze oplaadlimieten.</value>
+  </data>
+  <data name="ChargeReadBackOn" xml:space="preserve">
+    <value>Je laptop meldt: opladen stopt bij {0}%.</value>
+  </data>
+  <data name="ChargeReadBackConservationOn" xml:space="preserve">
+    <value>Je laptop meldt: besparingsmodus staat aan (houdt rond {0}%).</value>
+  </data>
+  <data name="ChargeReadBackOff" xml:space="preserve">
+    <value>Je laptop meldt: geen oplaadlimiet.</value>
+  </data>
+  <data name="ChargeReadBackUnknown" xml:space="preserve">
+    <value>De app kon de huidige instelling niet uitlezen. {0}</value>
+  </data>
+  <data name="ChargeRestoreTitle.Text" xml:space="preserve">
+    <value>Laptopstandaarden herstellen</value>
+  </data>
+  <data name="ChargeRestoreText.Text" xml:space="preserve">
+    <value>Zet de oplaadinstellingen terug die je laptop had voordat deze app ze voor het eerst wijzigde, en leest ze daarna opnieuw uit. Doe dit voordat je de app verwijdert.</value>
+  </data>
+  <data name="ChargeRestoreButton.Content" xml:space="preserve">
+    <value>Laptopstandaarden herstellen</value>
+  </data>
+  <data name="ChargeRestoreConfirmTitle" xml:space="preserve">
+    <value>Laptopstandaarden herstellen?</value>
+  </data>
+  <data name="ChargeRestoreConfirmText" xml:space="preserve">
+    <value>De oplaadinstellingen gaan terug naar wat je laptop had voordat deze app ze voor het eerst wijzigde. De app stopt daarna met het beheren van de oplaadlimiet totdat je deze weer aanzet.</value>
+  </data>
+  <data name="ChargeRestoreConfirmYes" xml:space="preserve">
+    <value>Terugzetten</value>
+  </data>
+  <data name="ChargeStatusBetaOff" xml:space="preserve">
+    <value>Dit laptopmodel is nog niet geverifieerd en bètatest staat uit, dus de app wijzigt de oplaadlimiet niet. Zet bètatest aan in Instellingen om mee te helpen testen.</value>
+  </data>
+  <data name="ChargeStatusNotVerified" xml:space="preserve">
+    <value>Dit laptopmodel is niet geverifieerd en de app kan de oplaadlimiet niet teruglezen, dus de oplaadlimiet blijft alleen-lezen, zelfs met bètatest aan.</value>
+  </data>
+  <data name="ChargeStatusNotDetected" xml:space="preserve">
+    <value>De interface voor de oplaadlimiet van deze laptop is niet gevonden, dus er kan niets worden gewijzigd.</value>
+  </data>
+  <data name="ChargeStatusPpmOwns" xml:space="preserve">
+    <value>Power Plan Manager beheert de oplaadlimiet op deze pc, dus deze app wijzigt deze niet. Slechts één app hoort de limiet te regelen: zet batterijzorg uit in Power Plan Manager, of blijf het daar gebruiken.</value>
+  </data>
+  <data name="ChargeStatusPpmUnconfirmed" xml:space="preserve">
+    <value>Kon niet bevestigen dat Power Plan Manager het oplaadbeheer uit heeft staan, dus deze app wijzigt de limiet niet. Open Power Plan Manager en controleer of batterijzorg daar uitstaat, en probeer het daarna opnieuw.</value>
+  </data>
+  <data name="ChargeStatusNoBattery" xml:space="preserve">
+    <value>Deze pc heeft geen batterij. Battery Care is bedoeld voor laptops.</value>
+  </data>
+  <data name="ChargeStatusMonitorMode" xml:space="preserve">
+    <value>Monitormodus. Deze laptop biedt geen oplaadlimiet die de app veilig kan gebruiken, dus er wordt niets gewijzigd. Status, energiestroom en geschiedenis werken nog steeds.</value>
+  </data>
+  <data name="ChargeStatusOneStepMissing" xml:space="preserve">
+    <value>Je laptop ondersteunt een oplaadlimiet, maar het energiebeheerstuurprogramma van de fabrikant is niet geïnstalleerd. Installeer dit en controleer daarna opnieuw.</value>
+  </data>
+  <data name="ChargeStatusStateFileUnusable" xml:space="preserve">
+    <value>De opgeslagen oplaadinstellingen van de app kunnen niet worden gelezen, dus er wordt niets gewijzigd. Stel de app-status hieronder opnieuw in om schoon te beginnen. De eigen instelling van je laptop wordt niet aangeraakt.</value>
+  </data>
+  <data name="ChargeStatusWriting" xml:space="preserve">
+    <value>De oplaadlimiet wordt gewijzigd en gecontroleerd of je laptop deze heeft overgenomen.</value>
+  </data>
+  <data name="ChargeStatusNeedsElevation" xml:space="preserve">
+    <value>De laatste wijziging vereist goedkeuring van de administrator. Er is niets gewijzigd.</value>
+  </data>
+  <data name="ChargeStatusCancelled" xml:space="preserve">
+    <value>De administratorprompt is geannuleerd. Er is niets gewijzigd.</value>
+  </data>
+  <data name="ChargeStatusReadBackMismatch" xml:space="preserve">
+    <value>Je laptop meldde na de wijziging niet de nieuwe instelling, dus de limiet werkt mogelijk niet. De app heeft het niet opnieuw geprobeerd.</value>
+  </data>
+  <data name="ChargeStatusChangedElsewhere" xml:space="preserve">
+    <value>De oplaadlimiet van je laptop is buiten deze app om gewijzigd. Kies welke instelling je wilt behouden.</value>
+  </data>
+  <data name="ChargeStatusReapplyFailed" xml:space="preserve">
+    <value>De app heeft geprobeerd je oplaadlimiet terug te zetten en je laptop nam deze niet over. De app probeert het niet uit zichzelf opnieuw.</value>
+  </data>
+  <data name="ChargeStatusNeedsReapply" xml:space="preserve">
+    <value>Je oplaadlimiet staat nog niet weer aan. Zet hem terug wanneer je er klaar voor bent.</value>
+  </data>
+  <data name="ChargeStatusTopUp" xml:space="preserve">
+    <value>Bijladen tot 100%. Zolang de app draait, komt je limiet van {0}% terug wanneer de batterij vol is of om {1}.</value>
+  </data>
+  <data name="ChargeStatusUnreadable" xml:space="preserve">
+    <value>De app kan de oplaadlimiet op dit moment niet van je laptop uitlezen en kan dus niet zeggen of deze aanstaat.</value>
+  </data>
+  <data name="ChargeStatusOn" xml:space="preserve">
+    <value>Oplaadlimiet staat aan. Je laptop stopt met opladen rond {0}% en houdt dit vast, ook als deze app gesloten is.</value>
+  </data>
+  <data name="ChargeStatusOff" xml:space="preserve">
+    <value>Oplaadlimiet staat uit. Je laptop laadt op tot 100%.</value>
+  </data>
+  <data name="OverviewLimitTick" xml:space="preserve">
+    <value>Limiet {0}%</value>
+  </data>
+  <data name="OverviewTodayTitle.Text" xml:space="preserve">
+    <value>Vandaag</value>
+  </data>
+  <data name="OverviewTodayEmptyTitle" xml:space="preserve">
+    <value>Tot nu toe een rustige dag</value>
+  </data>
+  <data name="OverviewTodayEmpty" xml:space="preserve">
+    <value>Opladen, aansluiten en momenten met een bijna lege batterij verschijnen hier zodra ze plaatsvinden.</value>
+  </data>
+  <data name="OverviewTodayEmptyAction" xml:space="preserve">
+    <value>Geschiedenis bekijken</value>
+  </data>
+  <data name="TodayUnplugged" xml:space="preserve">
+    <value>Losgekoppeld om {0}</value>
+  </data>
+  <data name="TodayPluggedIn" xml:space="preserve">
+    <value>Aangesloten om {0}</value>
+  </data>
+  <data name="TodayChargingStarted" xml:space="preserve">
+    <value>Opladen gestart om {0}</value>
+  </data>
+  <data name="TodayChargingStopped" xml:space="preserve">
+    <value>Opladen gestopt om {0}</value>
+  </data>
+  <data name="ChargeResultApplied" xml:space="preserve">
+    <value>Klaar. Je laptop meldt de nieuwe instelling.</value>
+  </data>
+  <data name="ChargeResultNotConfirmed" xml:space="preserve">
+    <value>De wijziging is uitgevoerd en gecontroleerd met administratorrechten, maar de app kon deze zelf niet teruglezen.</value>
+  </data>
+  <data name="ChargeResultNeedsElevation" xml:space="preserve">
+    <value>Deze wijziging vereist goedkeuring van de administrator. Er is niets gewijzigd.</value>
+  </data>
+  <data name="ChargeResultCancelled" xml:space="preserve">
+    <value>De administratorprompt is geannuleerd. Er is niets gewijzigd.</value>
+  </data>
+  <data name="ChargeResultMismatch" xml:space="preserve">
+    <value>Je laptop meldde na de wijziging niet de nieuwe instelling, dus deze heeft mogelijk niet gewerkt. De app heeft het niet opnieuw geprobeerd. {0}</value>
+  </data>
+  <data name="ChargeResultBusy" xml:space="preserve">
+    <value>Er loopt nog een andere wijziging.</value>
+  </data>
+  <data name="ChargeResultNothingToRestore" xml:space="preserve">
+    <value>Deze app heeft de oplaadinstellingen van je laptop niet gewijzigd, dus er valt niets te herstellen.</value>
+  </data>
+  <data name="ChargeResultFailed" xml:space="preserve">
+    <value>De wijziging is niet doorgevoerd. {0}</value>
+  </data>
+  <data name="ChargeNoticeReapplyTitle" xml:space="preserve">
+    <value>De oplaadlimiet is nog niet terug</value>
+  </data>
+  <data name="ChargeNoticeReapplyText" xml:space="preserve">
+    <value>De app kon je oplaadlimiet niet zelf terugzetten. Mogelijk is goedkeuring van de administrator nodig.</value>
+  </data>
+  <data name="ChargeNoticeReapplyFailedText" xml:space="preserve">
+    <value>De app heeft geprobeerd je oplaadlimiet terug te zetten, maar je laptop nam de wijziging niet over. De app probeert het niet uit zichzelf opnieuw.</value>
+  </data>
+  <data name="ChargeNoticePutBack" xml:space="preserve">
+    <value>Terugzetten</value>
+  </data>
+  <data name="ChargeResetText.Text" xml:space="preserve">
+    <value>De opgeslagen status van de oplaadlimiet van de app kan niet worden gelezen. Laptopstandaarden herstellen werkt nog steeds. Om schoon te beginnen kun je de app-status resetten: het bestand wordt onder een nieuwe naam bewaard, er wordt niets verwijderd en de instellingen van je laptop worden niet gewijzigd.</value>
+  </data>
+  <data name="ChargeResetButton.Content" xml:space="preserve">
+    <value>App-status resetten</value>
+  </data>
+  <data name="ChargeNoticeChangedTitle" xml:space="preserve">
+    <value>De oplaadlimiet is buiten deze app om gewijzigd</value>
+  </data>
+  <data name="ChargeNoticeUseApp" xml:space="preserve">
+    <value>Instelling van de app gebruiken</value>
+  </data>
+  <data name="ChargeNoticeKeepLaptop" xml:space="preserve">
+    <value>Instelling van de laptop behouden</value>
+  </data>
+  <data name="SettingsDeviceSupportTitle.Text" xml:space="preserve">
+    <value>Apparaatondersteuning</value>
+  </data>
+  <data name="SettingsCrashTitle.Text" xml:space="preserve">
+    <value>Privacy</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.Content" xml:space="preserve">
+    <value>Wat er wordt verzonden</value>
+  </data>
+  <data name="CrashWhatsSent" xml:space="preserve">
+    <value>Wat er wordt verzonden</value>
+  </data>
+  <data name="SettingsCrashSwitch.Header" xml:space="preserve">
+    <value>Anonieme crashrapporten verzenden</value>
+  </data>
+  <data name="SettingsCrashSwitch.OnContent" xml:space="preserve">
+    <value>Aan</value>
+  </data>
+  <data name="SettingsCrashSwitch.OffContent" xml:space="preserve">
+    <value>Uit</value>
+  </data>
+  <data name="SettingsCrashNote.Text" xml:space="preserve">
+    <value>Staat standaard aan en je kunt het altijd uitzetten. Een rapport bevat de fout en waar in de app deze optrad. Het bevat nooit bestandsnamen of -paden, je naam, de naam van je pc, je IP-adres, batterijserienummers of batterijgeschiedenis. Rapporten worden 90 dagen bewaard.</value>
+  </data>
+  <data name="SettingsBetaSwitch.Header" xml:space="preserve">
+    <value>Oplaadlimiet helpen testen op andere merken (bèta)</value>
+  </data>
+  <data name="SettingsBetaSwitch.OnContent" xml:space="preserve">
+    <value>Aan</value>
+  </data>
+  <data name="SettingsBetaSwitch.OffContent" xml:space="preserve">
+    <value>Uit</value>
+  </data>
+  <data name="SettingsBetaWarning.Text" xml:space="preserve">
+    <value>Met bètatesten kan de app de oplaadlimiet wijzigen op laptops die nog niet zijn geverifieerd. De app gebruikt de eigen firmware-instellingen van de fabrikant, leest elke wijziging terug en weigert een wijziging die niet kan worden teruggelezen. Een firmwarewachtwoord houdt het tegen. Maak een wijziging ongedaan via Laptopstandaarden herstellen of in de firmware-instellingen van je laptop.</value>
+  </data>
+  <data name="SettingsBetaReadOnly.Text" xml:space="preserve">
+    <value>ASUS-laptops blijven ook in bèta alleen-lezen, omdat hun firmware de huidige limiet niet kan doorgeven.</value>
+  </data>
+  <data name="SettingsBetaConfirmTitle" xml:space="preserve">
+    <value>Bètatest aanzetten?</value>
+  </data>
+  <data name="SettingsBetaConfirmText" xml:space="preserve">
+    <value>Je laptopmodel is nog niet geverifieerd met deze app. Als je dit aanzet, mag de app een oplaadinstelling in de firmware wijzigen die alleen op andere modellen is gecontroleerd. De app slaat eerst de oorspronkelijke waarden op, leest elke wijziging terug en probeert een mislukte wijziging nooit opnieuw. Gebruik Laptopstandaarden herstellen of de firmware-instellingen van je laptop als iets er vreemd uitziet.</value>
+  </data>
+  <data name="SettingsBetaConfirmYes" xml:space="preserve">
+    <value>Bètatest aanzetten</value>
+  </data>
+  <data name="SettingsBetaOffTitle" xml:space="preserve">
+    <value>Bètatest uitzetten?</value>
+  </data>
+  <data name="SettingsBetaOffText" xml:space="preserve">
+    <value>Wijzigingen die de app tijdens het bètatesten heeft gemaakt blijven op je laptop staan. Gebruik Laptopstandaarden herstellen op de pagina Opladen voordat je bètatest uitzet als je ze ongedaan wilt maken.</value>
+  </data>
+  <data name="SettingsBetaOffYes" xml:space="preserve">
+    <value>Uitzetten</value>
+  </data>
+  <data name="SettingsBetaFailed" xml:space="preserve">
+    <value>De instelling kon niet worden gewijzigd. {0}</value>
+  </data>
+  <data name="WindowTitleSimulated" xml:space="preserve">
+    <value>Gesimuleerde batterij</value>
+  </data>
+  <data name="FlyoutLimitTitle" xml:space="preserve">
+    <value>Oplaadlimiet</value>
+  </data>
+  <data name="FlyoutLimitOn" xml:space="preserve">
+    <value>Houdt rond {0}% op deze laptop</value>
+  </data>
+  <data name="FlyoutLimitOff" xml:space="preserve">
+    <value>Laadt op tot 100%</value>
+  </data>
+  <data name="FlyoutLimitFailed" xml:space="preserve">
+    <value>De limiet is niet gewijzigd. Open Battery Care Portal voor details.</value>
+  </data>
+  <data name="FlyoutBusy" xml:space="preserve">
+    <value>Er loopt nog een andere wijziging. Probeer het zo meteen opnieuw.</value>
+  </data>
+  <data name="FlyoutMayHaveChanged" xml:space="preserve">
+    <value>De wijziging is niet voltooid, dus de limiet is mogelijk veranderd. Open Battery Care Portal om dit te controleren.</value>
+  </data>
+  <data name="FlyoutOpen" xml:space="preserve">
+    <value>Battery Care Portal openen</value>
+  </data>
+  <data name="FlyoutNoBattery" xml:space="preserve">
+    <value>Geen batterij gevonden.</value>
+  </data>
+  <data name="TrayTipSentence" xml:space="preserve">
+    <value>{0}% · {1}</value>
+  </data>
+  <data name="ChargeTopUpTitle.Text" xml:space="preserve">
+    <value>Bijladen</value>
+  </data>
+  <data name="ChargeTopUpText" xml:space="preserve">
+    <value>Laad eenmalig op tot 100% en ga daarna terug naar de limiet. Zolang de app in het systeemvak draait, komt de limiet terug zodra de batterij vol is of na {0} uur.</value>
+  </data>
+  <data name="ChargeTopUpRunning" xml:space="preserve">
+    <value>Nu aan het bijladen. Zolang de app draait, komt de limiet terug als de batterij vol is of om {0}. Bijladen stoppen zet hem nu terug.</value>
+  </data>
+  <data name="ChargeTopUpButton.Content" xml:space="preserve">
+    <value>Bijladen tot 100%</value>
+  </data>
+  <data name="ChargeTopUpStop.Content" xml:space="preserve">
+    <value>Bijladen stoppen</value>
+  </data>
+  <data name="FlyoutTopUp" xml:space="preserve">
+    <value>Bijladen tot 100%</value>
+  </data>
+  <data name="FlyoutStopTopUp" xml:space="preserve">
+    <value>Bijladen stoppen</value>
+  </data>
+  <data name="ToastLimitReachedTitle" xml:space="preserve">
+    <value>Vastgehouden op {0}%</value>
+  </data>
+  <data name="ToastLimitReachedText" xml:space="preserve">
+    <value>Je laptop is gestopt met opladen bij de limiet. De batterij rust uit zolang je aangesloten blijft.</value>
+  </data>
+  <data name="ToastUnplugTitle" xml:space="preserve">
+    <value>Batterij op {0}%</value>
+  </data>
+  <data name="ToastUnplugText" xml:space="preserve">
+    <value>Je kunt de stekker nu loskoppelen. Deze laptop blijft opladen, omdat hij geen oplaadlimiet heeft die de app kan gebruiken.</value>
+  </data>
+  <data name="ToastPlugInTitle" xml:space="preserve">
+    <value>Batterij op {0}%</value>
+  </data>
+  <data name="ToastPlugInText" xml:space="preserve">
+    <value>Sluit binnenkort aan.</value>
+  </data>
+  <data name="ToastTopUpFullTitle" xml:space="preserve">
+    <value>Batterij vol</value>
+  </data>
+  <data name="ToastTopUpFullText" xml:space="preserve">
+    <value>Bijladen voltooid. Je limiet van {0}% staat weer aan.</value>
+  </data>
+  <data name="ToastTopUpEndedTitle" xml:space="preserve">
+    <value>Bijladen beëindigd</value>
+  </data>
+  <data name="ToastTopUpEndedText" xml:space="preserve">
+    <value>De tijd voor bijladen is verstreken bij {1}%. Je limiet van {0}% staat weer aan.</value>
+  </data>
+  <data name="SettingsNotificationsTitle.Text" xml:space="preserve">
+    <value>Meldingen</value>
+  </data>
+  <data name="SettingsNotifyLimit.Header" xml:space="preserve">
+    <value>Limiet bereikt</value>
+  </data>
+  <data name="SettingsNotifyPlugIn" xml:space="preserve">
+    <value>Aansluiten bij {0}%</value>
+  </data>
+  <data name="SettingsNotifyTopUp.Header" xml:space="preserve">
+    <value>Bijladen voltooid</value>
+  </data>
+  <data name="SettingsNotificationsNote.Text" xml:space="preserve">
+    <value>Voor meldingen moet de app in het systeemvak draaien. Ze maken geen geluid en elke soort verschijnt hoogstens eens per 30 minuten. Op een laptop zonder bruikbare oplaadlimiet herinnert "Limiet bereikt" je er in plaats daarvan aan om de stekker eruit te halen.</value>
+  </data>
+  <data name="SettingsNotifyFailed" xml:space="preserve">
+    <value>De instelling kon niet worden opgeslagen. {0}</value>
+  </data>
+  <data name="PFStateCharging" xml:space="preserve">
+    <value>Wordt opgeladen</value>
+  </data>
+  <data name="PFStatePluggedIn" xml:space="preserve">
+    <value>Aangesloten</value>
+  </data>
+  <data name="PFStateOnBattery" xml:space="preserve">
+    <value>Op batterij</value>
+  </data>
+  <data name="PFStateNoBattery" xml:space="preserve">
+    <value>Geen batterij</value>
+  </data>
+  <data name="PFLineCharging" xml:space="preserve">
+    <value>De oplader stuurt {0} naar de batterij.</value>
+  </data>
+  <data name="PFLinePluggedIn" xml:space="preserve">
+    <value>De oplader is aangesloten en de batterij neemt geen lading op.</value>
+  </data>
+  <data name="PFLineOnBattery" xml:space="preserve">
+    <value>De batterij levert {0} aan de laptop.</value>
+  </data>
+  <data name="PFLineNoBattery" xml:space="preserve">
+    <value>Deze pc heeft geen batterij, dus er is geen energiestroom om weer te geven.</value>
+  </data>
+  <data name="PFSystemNotReported" xml:space="preserve">
+    <value>Het vermogen naar de laptop wordt niet door deze laptop gerapporteerd.</value>
+  </data>
+  <data name="PFBatteryNotReported" xml:space="preserve">
+    <value>De batterij geeft haar vermogen niet door.</value>
+  </data>
+  <data name="PFTimeLeft" xml:space="preserve">
+    <value>Nog {0} op batterij.</value>
+  </data>
+  <data name="HeatSwitchHeader" xml:space="preserve">
+    <value>Rustig aan met opladen als de batterij heet is</value>
+  </data>
+  <data name="HeatNow" xml:space="preserve">
+    <value>Batterij nu {0} · grijpt in boven {1} · terug naar normaal bij {2}</value>
+  </data>
+  <data name="HeatNoReading" xml:space="preserve">
+    <value>Deze laptop geeft geen batterijtemperatuur door, dus hittebescherming is hier niet beschikbaar.</value>
+  </data>
+  <data name="HeatThresholdTitle" xml:space="preserve">
+    <value>Drempel</value>
+  </data>
+  <data name="HeatThresholdRange" xml:space="preserve">
+    <value>30 tot 60 °C</value>
+  </data>
+  <data name="HeatWhatTitle" xml:space="preserve">
+    <value>Wat dit op deze laptop doet</value>
+  </data>
+  <data name="HeatBehPause" xml:space="preserve">
+    <value>Als er wordt bijgeladen en de batterij bij twee controles achter elkaar boven je drempel blijft, stopt de app het bijladen vroegtijdig, zet je oplaadlimiet weer aan en laat het je weten. Het opladen wordt niet gepauzeerd en er wordt verder niets gewijzigd.</value>
+  </data>
+  <data name="HeatBehTopUp" xml:space="preserve">
+    <value>Als er wordt bijgeladen en de batterij bij twee controles achter elkaar boven je drempel blijft, stopt de app het bijladen vroegtijdig, zet je oplaadlimiet weer aan en laat het je weten. Deze laptop kan het opladen niet pauzeren, dus dat beweert de app ook niet, en hij doet verder niets.</value>
+  </data>
+  <data name="HeatBehMonitor" xml:space="preserve">
+    <value>De app kan de oplaadlimiet op deze laptop niet wijzigen, en kan dus alleen de temperatuur tonen en je eraan herinneren.</value>
+  </data>
+  <data name="HeatEndTopUpSwitch.Header" xml:space="preserve">
+    <value>Bijladen vroegtijdig stoppen als de batterij warm is</value>
+  </data>
+  <data name="ToastTopUpHotTitle" xml:space="preserve">
+    <value>Bijladen vroegtijdig gestopt omdat de batterij warm was</value>
+  </data>
+  <data name="ToastTopUpHotText" xml:space="preserve">
+    <value>Je limiet van {0}% staat weer aan.</value>
+  </data>
+  <data name="HeatNotActive" xml:space="preserve">
+    <value>Dit is de enige automatische actie. Buiten een bijlaadsessie toont de app alleen de temperatuur en bewaart je drempel.</value>
+  </data>
+  <data name="HeatScaleNow" xml:space="preserve">
+    <value>{0} nu</value>
+  </data>
+  <data name="HeatScaleThreshold" xml:space="preserve">
+    <value>{0} drempel</value>
+  </data>
+  <data name="HeatScaleAria" xml:space="preserve">
+    <value>Temperatuurschaal van 20 tot 60 graden, batterij op {0}, drempel op {1}</value>
+  </data>
+  <data name="HeatUnknown" xml:space="preserve">
+    <value>onbekend</value>
+  </data>
+  <data name="HistoryRangeDay" xml:space="preserve">
+    <value>Laatste 24 uur</value>
+  </data>
+  <data name="HistoryRangeWeek" xml:space="preserve">
+    <value>Laatste 7 dagen</value>
+  </data>
+  <data name="HistoryRangeMonth" xml:space="preserve">
+    <value>Laatste 30 dagen</value>
+  </data>
+  <data name="HistoryLevelTitle" xml:space="preserve">
+    <value>Laadniveau</value>
+  </data>
+  <data name="HistoryWattsTitle" xml:space="preserve">
+    <value>Batterijvermogen</value>
+  </data>
+  <data name="HistoryHealthTitle" xml:space="preserve">
+    <value>Batterijconditie</value>
+  </data>
+  <data name="HistoryShowTable" xml:space="preserve">
+    <value>Als tabel tonen</value>
+  </data>
+  <data name="HistoryShowChart" xml:space="preserve">
+    <value>Als grafiek tonen</value>
+  </data>
+  <data name="HistoryNoData" xml:space="preserve">
+    <value>Er is voor deze periode nog niets vastgelegd. De app legt elke minuut een meting vast zolang hij draait.</value>
+  </data>
+  <data name="HistoryNoWatts" xml:space="preserve">
+    <value>Deze laptop geeft geen batterijvermogen door, dus er is niets om in een grafiek te zetten.</value>
+  </data>
+  <data name="HistoryNoHealth" xml:space="preserve">
+    <value>Er is nog geen conditiewaarde vastgelegd. Er wordt er één per dag opgeslagen als de laptop deze doorgeeft.</value>
+  </data>
+  <data name="HistoryStartedNote" xml:space="preserve">
+    <value>De geschiedenis begint op {0}. De tijd daarvoor is leeg.</value>
+  </data>
+  <data name="HistorySimulatedNote" xml:space="preserve">
+    <value>Voorbeeldgegevens voor de gesimuleerde batterij. Deze worden niet opgeslagen.</value>
+  </data>
+  <data name="HistoryLevelSummary" xml:space="preserve">
+    <value>Laadniveau, {0}. Laatste {1}, laagste {2}, hoogste {3}.</value>
+  </data>
+  <data name="HistoryWattsSummary" xml:space="preserve">
+    <value>Batterijvermogen, {0}. Laatste {1}, laagste {2}, hoogste {3}. Boven nul laadt de batterij op, onder nul voedt ze de laptop.</value>
+  </data>
+  <data name="HistoryHealthSummary" xml:space="preserve">
+    <value>Batterijconditie sinds {0}: {1}, nu {2}, een verandering van {3} punten{4}.</value>
+  </data>
+  <data name="HistoryHealthSingle" xml:space="preserve">
+    <value>Batterijconditie: {0} op {1}. Voor een trend zijn minstens twee dagen nodig.</value>
+  </data>
+  <data name="HistoryHealthNote" xml:space="preserve">
+    <value>De conditie is de eigen schatting van de batterij: de huidige volledige laadcapaciteit vergeleken met de ontwerpcapaciteit. De grafiek gebruikt bewust een volledige schaal van 0 tot 100, zodat een klein verlies ook klein oogt. Kleine schommelingen omhoog en omlaag zijn normaal.</value>
+  </data>
+  <data name="HistoryCyclesPart" xml:space="preserve">
+    <value>, {0} cycli</value>
+  </data>
+  <data name="HistoryColTime" xml:space="preserve">
+    <value>Tijd</value>
+  </data>
+  <data name="HistoryColDate" xml:space="preserve">
+    <value>Datum</value>
+  </data>
+  <data name="HistoryColAverage" xml:space="preserve">
+    <value>Gemiddelde</value>
+  </data>
+  <data name="HistoryColLowest" xml:space="preserve">
+    <value>Laagste</value>
+  </data>
+  <data name="HistoryColHighest" xml:space="preserve">
+    <value>Hoogste</value>
+  </data>
+  <data name="HistoryColHealth" xml:space="preserve">
+    <value>Conditie</value>
+  </data>
+  <data name="HistoryColCycles" xml:space="preserve">
+    <value>Cycli</value>
+  </data>
+  <data name="HistoryCharging" xml:space="preserve">
+    <value>opladen</value>
+  </data>
+  <data name="HistoryDischarging" xml:space="preserve">
+    <value>ontladen</value>
+  </data>
+  <data name="HistoryTableName" xml:space="preserve">
+    <value>{0} als tabel</value>
+  </data>
+  <data name="PpmCardTitle.Text" xml:space="preserve">
+    <value>Energiebeheerschema's</value>
+  </data>
+  <data name="PpmCardText.Text" xml:space="preserve">
+    <value>Battery Care Portal regelt het opladen. Power Plan Manager regelt energiebeheerschema's en ventilatoren.</value>
+  </data>
+  <data name="PpmOpen.Content" xml:space="preserve">
+    <value>Power Plan Manager openen</value>
+  </data>
+  <data name="PpmGet.Content" xml:space="preserve">
+    <value>Power Plan Manager ophalen</value>
+  </data>
+  <data name="PpmOpenFailed" xml:space="preserve">
+    <value>Power Plan Manager kon niet worden geopend. {0}</value>
+  </data>
+  <data name="SettingsWelcomeAgain.Content" xml:space="preserve">
+    <value>Welkomstscherm opnieuw tonen</value>
+  </data>
+  <data name="WelcomeHelloTitle" xml:space="preserve">
+    <value>Hallo en welkom bij Battery Care Portal</value>
+  </data>
+  <data name="WelcomeWhyBody" xml:space="preserve">
+    <value>Door een batterij het grootste deel van de dag onder volledig opgeladen te houden slijt deze minder snel, zodat hij langer meegaat. Er verandert niets totdat jij het kiest.</value>
+  </data>
+  <data name="WelcomeLimitTitle" xml:space="preserve">
+    <value>Kies een oplaadlimiet</value>
+  </data>
+  <data name="WelcomeLimitTitleOff" xml:space="preserve">
+    <value>Over de oplaadlimiet</value>
+  </data>
+  <data name="WelcomeLimitBody" xml:space="preserve">
+    <value>80% is een goede dagelijkse keuze: de batterij blijft onder vol en je hebt nog ruim voldoende over. Je kunt dit altijd aanpassen en bijladen tot 100% als je wat extra nodig hebt.</value>
+  </data>
+  <data name="WelcomeLimitBodyOff" xml:space="preserve">
+    <value>Er is op dit moment geen limiet om op deze laptop te kiezen. De app toont nog steeds je batterij en stuurt herinneringen.</value>
+  </data>
+  <data name="WelcomeLimitValue" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="WelcomeLimitValueCaption" xml:space="preserve">
+    <value>De limiet die deze app zou gebruiken. Er wordt niets ingesteld totdat je op de knop drukt.</value>
+  </data>
+  <data name="WelcomeLimitUnavailableTitle" xml:space="preserve">
+    <value>Waarom er geen knop is</value>
+  </data>
+  <data name="WelcomeTrayTitle" xml:space="preserve">
+    <value>Vind ons in het systeemvak</value>
+  </data>
+  <data name="WelcomeTrayBody" xml:space="preserve">
+    <value>Het batterijpictogram staat naast de klok. Klik erop voor een snelle blik, rechtsklik voor het menu.</value>
+  </data>
+  <data name="WelcomeTrayIllustration" xml:space="preserve">
+    <value>Illustratie van de taakbalkhoek met het pictogram van Battery Care Portal naast de klok</value>
+  </data>
+  <data name="WelcomeCrashLine" xml:space="preserve">
+    <value>Stuur crashrapporten zodat problemen snel worden opgelost. Ze bevatten nooit je bestanden of je naam.</value>
+  </data>
+  <data name="WelcomeCrashLinkName" xml:space="preserve">
+    <value>Wat er in crashrapporten wordt verzonden</value>
+  </data>
+  <data name="WelcomeCrashSent" xml:space="preserve">
+    <value>Verzonden: een technisch rapport van wat er misging, met de versies van de app en Windows.</value>
+  </data>
+  <data name="WelcomeCrashNotSent" xml:space="preserve">
+    <value>Nooit verzonden: je bestanden, bestandsnamen of mappen, je naam of account, of je IP-adres.</value>
+  </data>
+  <data name="WelcomeCrashRetention" xml:space="preserve">
+    <value>Rapporten worden 90 dagen bewaard. Zet dit uit met de schakelaar, nu of later in Instellingen.</value>
+  </data>
+  <data name="WelcomeCrashPrivacy" xml:space="preserve">
+    <value>Lees de privacypagina</value>
+  </data>
+  <data name="WelcomeStartupText" xml:space="preserve">
+    <value>Openen in het systeemvak wanneer je je aanmeldt. Staat uit tenzij je het aanzet.</value>
+  </data>
+  <data name="WelcomeRemindersTitle" xml:space="preserve">
+    <value>Herinneringen</value>
+  </data>
+  <data name="WelcomeRemindersText" xml:space="preserve">
+    <value>Limiet bereikt, aansluiten bij lage batterij, bijladen voltooid. Kies welke in Instellingen.</value>
+  </data>
+  <data name="WelcomeFreeLine" xml:space="preserve">
+    <value>Alles in de app is gratis.</value>
+  </data>
+  <data name="WelcomeMoreBelow" xml:space="preserve">
+    <value>Meer hieronder</value>
+  </data>
+  <data name="FirstRunSkip" xml:space="preserve">
+    <value>Nu overslaan</value>
+  </data>
+  <data name="FirstRunRecommended" xml:space="preserve">
+    <value>Beginnen met aanbevolen instellingen</value>
+  </data>
+  <data name="FirstRunWindowTitle" xml:space="preserve">
+    <value>Welkom bij Battery Care Portal</value>
+  </data>
+  <data name="FirstRunPrefsTitle" xml:space="preserve">
+    <value>Maak het eigen</value>
+  </data>
+  <data name="FirstRunTrayText" xml:space="preserve">
+    <value>Battery Care Portal bevindt zich in het systeemvak, naast de klok. Zie je het batterijpictogram niet, open dan het pijltje voor verborgen pictogrammen. Klik erop voor de snelle pop-up, of rechtsklik voor het menu.</value>
+  </data>
+  <data name="FirstRunFreeText" xml:space="preserve">
+    <value>Alles in de app is gratis. Niets te kopen en niets te ontgrendelen.</value>
+  </data>
+  <data name="FirstRunBack" xml:space="preserve">
+    <value>Terug</value>
+  </data>
+  <data name="FirstRunNext" xml:space="preserve">
+    <value>Volgende</value>
+  </data>
+  <data name="FirstRunDone" xml:space="preserve">
+    <value>Klaar</value>
+  </data>
+  <data name="FirstRunStepOf" xml:space="preserve">
+    <value>Stap {0} van {1}</value>
+  </data>
+  <data name="FirstRunWelcomeTitle" xml:space="preserve">
+    <value>Welkom bij Battery Care Portal</value>
+  </data>
+  <data name="FirstRunWelcomeText" xml:space="preserve">
+    <value>Deze app houdt de batterij van je laptop gezond. Hij kan de lading op een lager niveau houden, je eraan herinneren wanneer je de stekker eruit kunt halen en laten zien hoe de batterij ervoor staat. Er wordt niets gewijzigd totdat jij ervoor kiest, en je kunt elke stap overslaan.</value>
+  </data>
+  <data name="FirstRunCheckTitle" xml:space="preserve">
+    <value>Jouw laptop</value>
+  </data>
+  <data name="FirstRunChecking" xml:space="preserve">
+    <value>Er wordt gecontroleerd wat je laptop ondersteunt. Er wordt niets gewijzigd.</value>
+  </data>
+  <data name="FirstRunActionOfferChargeLimit" xml:space="preserve">
+    <value>Goed nieuws: de oplaadlimiet werkt op deze laptop. In de volgende stap kun je deze aanzetten.</value>
+  </data>
+  <data name="FirstRunActionPowerPlanManagerOwnsCharging" xml:space="preserve">
+    <value>De oplaadlimiet werkt op deze laptop, maar Power Plan Manager regelt het opladen al. Slechts één app hoort de limiet in te stellen, dus deze app laat dat over aan Power Plan Manager.</value>
+  </data>
+  <data name="FirstRunActionInstallMakerDriver" xml:space="preserve">
+    <value>Er ontbreekt één stap: de batterijsoftware of het stuurprogramma van de fabrikant is niet gevonden. Installeer deze via je laptopfabrikant of Windows Update en gebruik daarna Opnieuw controleren op de pagina Overzicht. Tot die tijd toont de app je batterij en stuurt herinneringen.</value>
+  </data>
+  <data name="FirstRunActionConsiderBetaTesting" xml:space="preserve">
+    <value>Je laptop staat op onze testlijst, dus de oplaadlimiet blijft voorlopig uit. Je kunt in Instellingen helpen testen. Tot die tijd toont de app je batterij en stuurt herinneringen.</value>
+  </data>
+  <data name="FirstRunActionUseReminders" xml:space="preserve">
+    <value>Deze laptop heeft geen oplaadlimiet die de app kan gebruiken. De app toont je batterij en herinnert je eraan de stekker eruit te halen.</value>
+  </data>
+  <data name="FirstRunActionNothingToDo" xml:space="preserve">
+    <value>Er is geen batterij gevonden, dus er valt op dit apparaat niets te bewaken.</value>
+  </data>
+  <data name="FirstRunLimitTitle" xml:space="preserve">
+    <value>Oplaadlimiet aanzetten?</value>
+  </data>
+  <data name="FirstRunLimitText" xml:space="preserve">
+    <value>De laptop houdt de limiet zelf vast, ook als deze app gesloten is. Je kunt altijd bijladen tot 100%, en Laptopstandaarden herstellen is altijd beschikbaar. Windows kan om toestemming vragen.</value>
+  </data>
+  <data name="FirstRunLimitTurnOn" xml:space="preserve">
+    <value>Oplaadlimiet aanzetten</value>
+  </data>
+  <data name="FirstRunLimitDone" xml:space="preserve">
+    <value>De oplaadlimiet staat aan.</value>
+  </data>
+  <data name="FirstRunLimitNotDone" xml:space="preserve">
+    <value>De limiet is niet gewijzigd. {0} Je kunt het opnieuw proberen op de pagina Opladen.</value>
+  </data>
+  <data name="FirstRunLimitNotDoneNoReason" xml:space="preserve">
+    <value>De limiet is niet gewijzigd. Je kunt het opnieuw proberen op de pagina Opladen.</value>
+  </data>
+  <data name="FirstRunPpmTitle" xml:space="preserve">
+    <value>Power Plan Manager</value>
+  </data>
+  <data name="FirstRunPpmText" xml:space="preserve">
+    <value>Power Plan Manager is geïnstalleerd en heeft batterijzorg aanstaan, dus die stelt de oplaadlimiet in. Battery Care Portal schrijft de limiet niet zolang dat zo is. Je kunt dit in Power Plan Manager uitzetten als je wilt dat deze app het overneemt.</value>
+  </data>
+  <data name="FirstRunStartupTitle" xml:space="preserve">
+    <value>Starten met Windows?</value>
+  </data>
+  <data name="FirstRunStartupText" xml:space="preserve">
+    <value>Starten in het systeemvak wanneer je je aanmeldt, zodat op herinneringen en de oplaadlimiet wordt gelet. Dit staat uit tenzij je het aanzet.</value>
+  </data>
+  <data name="FirstRunStartupSwitch" xml:space="preserve">
+    <value>Starten met Windows</value>
+  </data>
+  <data name="FirstRunStartupBlocked" xml:space="preserve">
+    <value>Windows heeft dit uitgeschakeld in de opstartinstellingen, dus het kan hiervandaan niet worden aangezet.</value>
+  </data>
+  <data name="FirstRunStartupFailed" xml:space="preserve">
+    <value>Starten met Windows kon niet worden aangezet. {0}</value>
+  </data>
+  <data name="FirstRunNotifyTitle" xml:space="preserve">
+    <value>Meldingen</value>
+  </data>
+  <data name="FirstRunNotifyText" xml:space="preserve">
+    <value>Kies welke herinneringen je wilt. Ze maken geen geluid.</value>
+  </data>
+  <data name="FirstRunNotifyLimit" xml:space="preserve">
+    <value>Limiet bereikt</value>
+  </data>
+  <data name="FirstRunNotifyPlugIn" xml:space="preserve">
+    <value>Aansluiten bij lage batterij</value>
+  </data>
+  <data name="FirstRunNotifyTopUp" xml:space="preserve">
+    <value>Bijladen voltooid</value>
+  </data>
+  <data name="FirstRunCrashTitle" xml:space="preserve">
+    <value>Crashrapporten</value>
+  </data>
+  <data name="FirstRunCrashText" xml:space="preserve">
+    <value>Stuur anonieme crashrapporten zodat problemen sneller worden opgelost. Er wordt niets persoonlijks verzonden en je kunt dit altijd uitzetten.</value>
+  </data>
+  <data name="FirstRunCrashSwitch" xml:space="preserve">
+    <value>Anonieme crashrapporten verzenden</value>
+  </data>
+  <data name="FirstRunFinishTitle" xml:space="preserve">
+    <value>Je bent helemaal klaar</value>
+  </data>
+  <data name="FirstRunFinishText" xml:space="preserve">
+    <value>Je vindt de app altijd terug in het systeemvak. Je kunt alles aanpassen in Instellingen, en daar staat ook Welkomstscherm opnieuw tonen.</value>
+  </data>
+  <data name="SettingsAboutTitle.Text" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="SettingsAboutVersion" xml:space="preserve">
+    <value>Versie {0}</value>
+  </data>
+  <data name="SettingsAboutLicence" xml:space="preserve">
+    <value>Gratis - alle functies inbegrepen</value>
+  </data>
+  <data name="SettingsAboutCopy" xml:space="preserve">
+    <value>Kopiëren</value>
+  </data>
+  <data name="SettingsAboutCopyName" xml:space="preserve">
+    <value>Versie kopiëren</value>
+  </data>
+  <data name="SettingsAboutWhatsNew" xml:space="preserve">
+    <value>Wat is nieuw</value>
+  </data>
+  <data name="SettingsAboutEmail" xml:space="preserve">
+    <value>E-mail ons</value>
+  </data>
+  <data name="SettingsAboutFeedback" xml:space="preserve">
+    <value>Feedback verzenden</value>
+  </data>
+  <data name="SettingsAboutPrivacy" xml:space="preserve">
+    <value>Privacybeleid</value>
+  </data>
+  <data name="SettingsAboutDataFolder" xml:space="preserve">
+    <value>Gegevensmap openen</value>
+  </data>
+  <data name="SettingsAboutFailed" xml:space="preserve">
+    <value>Dat kon niet worden geopend. {0}</value>
+  </data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>Wat is nieuw</value>
+  </data>
+  <data name="WhatsNewHeading" xml:space="preserve">
+    <value>Wat is nieuw in {0}</value>
+  </data>
+  <data name="WhatsNewClose" xml:space="preserve">
+    <value>Sluiten</value>
+  </data>
+  <data name="WhatsNewShowMe" xml:space="preserve">
+    <value>Laat zien</value>
+  </data>
+  <data name="WhatsNewShowMeNamed" xml:space="preserve">
+    <value>Laat zien: {0}</value>
+  </data>
+  <data name="SettingsAppearanceTitle.Text" xml:space="preserve">
+    <value>Uiterlijk</value>
+  </data>
+  <data name="AppearanceThemeSystem.Content" xml:space="preserve">
+    <value>Windows-instelling gebruiken</value>
+  </data>
+  <data name="AppearanceThemeLight.Content" xml:space="preserve">
+    <value>Licht</value>
+  </data>
+  <data name="AppearanceThemeDark.Content" xml:space="preserve">
+    <value>Donker</value>
+  </data>
+  <data name="AppearanceThemeTitle.Text" xml:space="preserve">
+    <value>Thema</value>
+  </data>
+  <data name="AppearanceThemeDesc.Text" xml:space="preserve">
+    <value>Licht, donker of volg Windows.</value>
+  </data>
+  <data name="AppearanceThemeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Thema</value>
+  </data>
+  <data name="AppearanceAccentWindows.Content" xml:space="preserve">
+    <value>Windows-accentkleur</value>
+  </data>
+  <data name="AppearanceAccentBlue.Content" xml:space="preserve">
+    <value>Blauw</value>
+  </data>
+  <data name="AppearanceAccentTeal.Content" xml:space="preserve">
+    <value>Blauwgroen</value>
+  </data>
+  <data name="AppearanceAccentGreen.Content" xml:space="preserve">
+    <value>Groen</value>
+  </data>
+  <data name="AppearanceAccentPurple.Content" xml:space="preserve">
+    <value>Paars</value>
+  </data>
+  <data name="AppearanceAccentOrange.Content" xml:space="preserve">
+    <value>Oranje</value>
+  </data>
+  <data name="AppearanceAccentTitle.Text" xml:space="preserve">
+    <value>Accentkleur</value>
+  </data>
+  <data name="AppearanceAccentDesc.Text" xml:space="preserve">
+    <value>Volg het Windows-accent of kies een voorinstelling.</value>
+  </data>
+  <data name="AppearanceAccentCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Accentkleur</value>
+  </data>
+  <data name="AppearanceMaterialMica.Content" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+  <data name="AppearanceMaterialAcrylic.Content" xml:space="preserve">
+    <value>Acryl</value>
+  </data>
+  <data name="AppearanceMaterialSolid.Content" xml:space="preserve">
+    <value>Effen</value>
+  </data>
+  <data name="AppearanceMaterialTitle.Text" xml:space="preserve">
+    <value>Venstermateriaal</value>
+  </data>
+  <data name="AppearanceMaterialDesc.Text" xml:space="preserve">
+    <value>Wat er achter de app zichtbaar is. Effen wordt gebruikt wanneer transparantie uitstaat.</value>
+  </data>
+  <data name="AppearanceMaterialCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Venstermateriaal</value>
+  </data>
+  <data name="AppearanceCornersRounded.Content" xml:space="preserve">
+    <value>Afgerond</value>
+  </data>
+  <data name="AppearanceCornersSquare.Content" xml:space="preserve">
+    <value>Vierkant</value>
+  </data>
+  <data name="AppearanceCornersExtraRound.Content" xml:space="preserve">
+    <value>Extra rond</value>
+  </data>
+  <data name="AppearanceCornersTitle.Text" xml:space="preserve">
+    <value>Hoeken</value>
+  </data>
+  <data name="AppearanceCornersDesc.Text" xml:space="preserve">
+    <value>Hoe rond kaarten en besturingselementen zijn.</value>
+  </data>
+  <data name="AppearanceCornersCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Hoeken</value>
+  </data>
+  <data name="AppearanceDensityStandard.Content" xml:space="preserve">
+    <value>Standaard</value>
+  </data>
+  <data name="AppearanceDensityCompact.Content" xml:space="preserve">
+    <value>Compact</value>
+  </data>
+  <data name="AppearanceDensityTitle.Text" xml:space="preserve">
+    <value>Dichtheid</value>
+  </data>
+  <data name="AppearanceDensityDesc.Text" xml:space="preserve">
+    <value>Met Compact past er meer op het scherm.</value>
+  </data>
+  <data name="AppearanceDensityCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Dichtheid</value>
+  </data>
+  <data name="AppearanceTextSizeStandard.Content" xml:space="preserve">
+    <value>Standaard (100%)</value>
+  </data>
+  <data name="AppearanceTextSizeLarger.Content" xml:space="preserve">
+    <value>Groter (115%)</value>
+  </data>
+  <data name="AppearanceTextSizeLargest.Content" xml:space="preserve">
+    <value>Grootst (130%)</value>
+  </data>
+  <data name="AppearanceTextSizeTitle.Text" xml:space="preserve">
+    <value>Tekstgrootte</value>
+  </data>
+  <data name="AppearanceTextSizeDesc.Text" xml:space="preserve">
+    <value>Voegt een stap toe bovenop de Windows-instelling voor tekstgrootte.</value>
+  </data>
+  <data name="AppearanceTextSizeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Tekstgrootte</value>
+  </data>
+  <data name="AppearanceMotionFollowWindows.Content" xml:space="preserve">
+    <value>Windows volgen</value>
+  </data>
+  <data name="AppearanceMotionReduced.Content" xml:space="preserve">
+    <value>Beperkt</value>
+  </data>
+  <data name="AppearanceMotionOff.Content" xml:space="preserve">
+    <value>Uit</value>
+  </data>
+  <data name="AppearanceMotionTitle.Text" xml:space="preserve">
+    <value>Beweging</value>
+  </data>
+  <data name="AppearanceMotionDesc.Text" xml:space="preserve">
+    <value>Beperkt behoudt alleen vervagingen; Uit schakelt optionele animaties uit.</value>
+  </data>
+  <data name="AppearanceMotionCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Beweging</value>
+  </data>
+  <data name="SettingsAppearanceReset.Content" xml:space="preserve">
+    <value>Uiterlijk resetten</value>
+  </data>
+  <data name="SettingsAppearanceFailed" xml:space="preserve">
+    <value>Kon het uiterlijk niet opslaan: {0}</value>
+  </data>
+  <data name="ChargeValueSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Oplaadlimiet</value>
+  </data>
+  <data name="ChargeValueCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Oplaadlimiet</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Temperatuurgrens verlagen</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Temperatuurgrens verlagen</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Temperatuurgrens verhogen</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Temperatuurgrens verhogen</value>
+  </data>
+  <data name="TrayOpenApp" xml:space="preserve">
+    <value>App openen</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Afsluiten</value>
+  </data>
+  <data name="TrayEditWidgets" xml:space="preserve">
+    <value>Widgets bewerken</value>
+  </data>
+  <data name="TrayDoneEditing" xml:space="preserve">
+    <value>Klaar met bewerken</value>
+  </data>
+  <data name="TrayTileBattery" xml:space="preserve">
+    <value>Batterij</value>
+  </data>
+  <data name="TrayTileTopUp" xml:space="preserve">
+    <value>Bijladen</value>
+  </data>
+  <data name="TrayTileHeat" xml:space="preserve">
+    <value>Hittebescherming</value>
+  </data>
+  <data name="TrayTileHealth" xml:space="preserve">
+    <value>Batterijconditie</value>
+  </data>
+  <data name="TrayStateCharging" xml:space="preserve">
+    <value>Wordt opgeladen</value>
+  </data>
+  <data name="TrayStatePlugged" xml:space="preserve">
+    <value>Aangesloten</value>
+  </data>
+  <data name="TrayStateBattery" xml:space="preserve">
+    <value>Op batterij</value>
+  </data>
+  <data name="TrayHeaderHolding" xml:space="preserve">
+    <value>Vastgehouden op {0}% · oplaadlimiet aan</value>
+  </data>
+  <data name="TrayHeaderCharging" xml:space="preserve">
+    <value>Opladen tot {0}% · oplaadlimiet aan</value>
+  </data>
+  <data name="TrayHeaderOn" xml:space="preserve">
+    <value>{0} · oplaadlimiet aan</value>
+  </data>
+  <data name="TrayHeaderOff" xml:space="preserve">
+    <value>{0} · oplaadlimiet uit</value>
+  </data>
+  <data name="TrayHeaderTopUp" xml:space="preserve">
+    <value>{0} · bijladen actief</value>
+  </data>
+  <data name="TrayValueOff" xml:space="preserve">
+    <value>Uit</value>
+  </data>
+  <data name="TrayTopUpRunning" xml:space="preserve">
+    <value>Actief</value>
+  </data>
+  <data name="TrayTopUpReady" xml:space="preserve">
+    <value>Gereed</value>
+  </data>
+  <data name="TrayHeatOn" xml:space="preserve">
+    <value>Bescherming aan</value>
+  </data>
+  <data name="TrayHeatOff" xml:space="preserve">
+    <value>Bescherming uit</value>
+  </data>
+  <data name="TrayHeatHot" xml:space="preserve">
+    <value>Te warm</value>
+  </data>
+  <data name="TrayHealthCycles" xml:space="preserve">
+    <value>{0} laadcycli</value>
+  </data>
+  <data name="TrayShowTile" xml:space="preserve">
+    <value>{0} tonen</value>
+  </data>
+  <data name="ChargeLimitSlider_HelpText" xml:space="preserve">
+    <value>Begrenst het opladen onder 100% op ondersteunde laptops om batterijslijtage te verminderen.</value>
+  </data>
+  <data name="ChargeLimitSlider_Tooltip" xml:space="preserve">
+    <value>Maximale oplaadlimiet van de batterij instellen (20–100%)</value>
+  </data>
+  <data name="HealthChart_HelpText" xml:space="preserve">
+    <value>Vergelijkt de huidige volledige laadcapaciteit met de fabriekscapaciteit.</value>
+  </data>
+  <data name="HealthChart_Tooltip" xml:space="preserve">
+    <value>Geschiedenis van de batterijcapaciteit bekijken</value>
+  </data>
+  <data name="Settings_DefaultChargeLimit_Description" xml:space="preserve">
+    <value>Gewenst maximaal laadpercentage.</value>
+  </data>
+  <data name="Settings_DefaultChargeLimit_DisplayName" xml:space="preserve">
+    <value>Standaard oplaadlimiet (%)</value>
+  </data>
+  <data name="Settings_EnableChargeLimit_Description" xml:space="preserve">
+    <value>Maximaal laadniveau van de batterij begrenzen op ondersteunde hardware.</value>
+  </data>
+  <data name="Settings_EnableChargeLimit_DisplayName" xml:space="preserve">
+    <value>Oplaadlimiet inschakelen</value>
+  </data>
+  <data name="Settings_LowBatteryLevel_Description" xml:space="preserve">
+    <value>Percentagedrempel voor meldingen bij een bijna lege batterij.</value>
+  </data>
+  <data name="Settings_LowBatteryLevel_DisplayName" xml:space="preserve">
+    <value>Waarschuwing lage batterij (%)</value>
+  </data>
+  <data name="Error_AccessDenied_Message" xml:space="preserve">
+    <value>Je hebt geen toestemming om dit bestand of deze map te openen.</value>
+  </data>
+  <data name="Error_AccessDenied_Recovery" xml:space="preserve">
+    <value>Controleer de mapmachtigingen of meld je aan met een administratoraccount.</value>
+  </data>
+  <data name="Error_AccessDenied_Title" xml:space="preserve">
+    <value>Toegang geweigerd</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Message" xml:space="preserve">
+    <value>De firmware van je laptop biedt geen softwarematige bediening van de oplaadlimiet.</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Recovery" xml:space="preserve">
+    <value>Je kunt Battery Care Portal nog steeds gebruiken om capaciteit en slijtage bij te houden.</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Title" xml:space="preserve">
+    <value>Oplaadlimiet niet ondersteund</value>
+  </data>
+  <data name="Error_DiskFull_Message" xml:space="preserve">
+    <value>Er is onvoldoende vrije schijfruimte op het doelstation om deze bewerking te voltooien.</value>
+  </data>
+  <data name="Error_DiskFull_Recovery" xml:space="preserve">
+    <value>Maak schijfruimte vrij of kies een ander station.</value>
+  </data>
+  <data name="Error_DiskFull_Title" xml:space="preserve">
+    <value>Onvoldoende schijfruimte</value>
+  </data>
+  <data name="Error_FileInUse_Message" xml:space="preserve">
+    <value>Een andere app gebruikt dit bestand momenteel.</value>
+  </data>
+  <data name="Error_FileInUse_Recovery" xml:space="preserve">
+    <value>Sluit de andere app en probeer het opnieuw.</value>
+  </data>
+  <data name="Error_FileInUse_Title" xml:space="preserve">
+    <value>Bestand in gebruik</value>
+  </data>
+  <data name="Error_FileNotFound_Message" xml:space="preserve">
+    <value>Dit bestand is verplaatst of verwijderd sinds het laatst is weergegeven.</value>
+  </data>
+  <data name="Error_FileNotFound_Recovery" xml:space="preserve">
+    <value>Blader naar de nieuwe locatie of controleer de Prullenbak.</value>
+  </data>
+  <data name="Error_FileNotFound_Title" xml:space="preserve">
+    <value>Bestand niet gevonden</value>
+  </data>
+  <data name="Error_GpuFallback_Message" xml:space="preserve">
+    <value>Er is geen compatibele GPU gedetecteerd, dus de verwerking is teruggevallen op je CPU.</value>
+  </data>
+  <data name="Error_GpuFallback_Recovery" xml:space="preserve">
+    <value>De prestaties kunnen trager zijn. Werk GPU-stuurprogramma's bij of kies een kleiner model.</value>
+  </data>
+  <data name="Error_GpuFallback_Title" xml:space="preserve">
+    <value>Draait op CPU</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Message" xml:space="preserve">
+    <value>Je instellingenbestand kon niet worden gelezen en is teruggezet naar de standaardwaarden.</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Recovery" xml:space="preserve">
+    <value>Controleer je voorkeuren in Instellingen.</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Title" xml:space="preserve">
+    <value>Instellingen gereset</value>
+  </data>
+  <data name="Shortcut_RefreshBatteryHealth_Tooltip" xml:space="preserve">
+    <value>Batterijconditie vernieuwen (F5)</value>
+  </data>
+  <data name="ChargeLimitSlider_AutomationName" xml:space="preserve">
+    <value>schuifregelaar voor oplaadlimiet</value>
+  </data>
+  <data name="HealthChart_AutomationName" xml:space="preserve">
+    <value>conditiegrafiek</value>
+  </data>
+  <data name="TrayOpenAppBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Battery Care Portal openen</value>
+  </data>
+  <data name="TrayOpenAppBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Opent het hoofdvenster van de app.</value>
+  </data>
+  <data name="TrayEditWidgetsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Systeemvakwidgets bewerken</value>
+  </data>
+  <data name="TrayEditWidgetsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Schakelt de systeemvakwidgets naar de bewerkingsmodus.</value>
+  </data>
+  <data name="WelcomeActionBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Oplaadlimiet aanzetten</value>
+  </data>
+  <data name="WelcomeActionBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Zet de aanbevolen oplaadlimiet aan.</value>
+  </data>
+  <data name="WelcomeCrashLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Zie wat er wordt verzonden</value>
+  </data>
+  <data name="WelcomeCrashLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Toont wat een crashrapport bevat.</value>
+  </data>
+  <data name="WelcomeCrashPrivacyLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Lees de privacydetails</value>
+  </data>
+  <data name="WelcomeCrashPrivacyLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Opent de privacydetails van crashrapporten.</value>
+  </data>
+  <data name="WelcomeSkipBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Welkomstscherm overslaan</value>
+  </data>
+  <data name="WelcomeSkipBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Slaat de configuratie over en behoudt de standaardinstellingen.</value>
+  </data>
+  <data name="WelcomeRecommendedBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Aanbevolen instellingen gebruiken</value>
+  </data>
+  <data name="WelcomeRecommendedBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Past de aanbevolen instellingen toe en voltooit.</value>
+  </data>
+  <data name="WelcomeBackBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Vorige welkomststap</value>
+  </data>
+  <data name="WelcomeBackBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Gaat terug naar de vorige stap.</value>
+  </data>
+  <data name="WelcomeNextBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Volgende welkomststap</value>
+  </data>
+  <data name="WelcomeNextBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Gaat door naar de volgende stap.</value>
+  </data>
+  <data name="ChargeNoticePrimaryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Deze keuze bevestigen</value>
+  </data>
+  <data name="ChargeNoticePrimaryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Bevestigt de hoofdkeuze in deze melding.</value>
+  </data>
+  <data name="ChargeNoticeSecondaryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>De andere optie kiezen</value>
+  </data>
+  <data name="ChargeNoticeSecondaryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Kiest de alternatieve optie in deze melding.</value>
+  </data>
+  <data name="ChargeApplyValue.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Ingetypte oplaadlimiet toepassen</value>
+  </data>
+  <data name="ChargeApplyValue.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Past de ingevoerde oplaadlimiet toe.</value>
+  </data>
+  <data name="ChargeTopUpButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Eenmalig tot 100% opladen</value>
+  </data>
+  <data name="ChargeTopUpButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Laadt eenmalig volledig op en herstelt daarna de limiet.</value>
+  </data>
+  <data name="ChargeTopUpStop.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Bijladen nu stoppen</value>
+  </data>
+  <data name="ChargeTopUpStop.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Beëindigt het bijladen en zet de limiet terug.</value>
+  </data>
+  <data name="ChargeRestoreButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Laptopstandaarden herstellen</value>
+  </data>
+  <data name="ChargeRestoreButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Zet de oorspronkelijke oplaadinstellingen terug.</value>
+  </data>
+  <data name="ChargeResetButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Opgeslagen app-status resetten</value>
+  </data>
+  <data name="ChargeResetButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Hernoemt het opgeslagen statusbestand; er wordt niets verwijderd.</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Verlaagt de temperatuurgrens met één stap.</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Verhoogt de temperatuurgrens met één stap.</value>
+  </data>
+  <data name="SupportCheckAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Apparaatondersteuning opnieuw controleren</value>
+  </data>
+  <data name="SupportCheckAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Voert de alleen-lezen ondersteuningscontrole opnieuw uit.</value>
+  </data>
+  <data name="SupportCopyReport.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Diagnostisch rapport kopiëren</value>
+  </data>
+  <data name="SupportCopyReport.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Kopieert het alleen-lezen diagnostisch rapport.</value>
+  </data>
+  <data name="SupportSaveReport.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Diagnostisch rapport opslaan</value>
+  </data>
+  <data name="SupportSaveReport.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Slaat het diagnostisch rapport op als bestand.</value>
+  </data>
+  <data name="PpmOpen.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Power Plan Manager openen</value>
+  </data>
+  <data name="PpmOpen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Opent de app Power Plan Manager.</value>
+  </data>
+  <data name="PpmGet.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Power Plan Manager ophalen</value>
+  </data>
+  <data name="PpmGet.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Opent de Store-pagina voor Power Plan Manager.</value>
+  </data>
+  <data name="SettingsAppearanceReset.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Uiterlijkinstellingen resetten</value>
+  </data>
+  <data name="SettingsAppearanceReset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Herstelt het standaardthema en de standaardkleuren.</value>
+  </data>
+  <data name="SettingsWelcomeAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Welkomstscherm opnieuw tonen</value>
+  </data>
+  <data name="SettingsWelcomeAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Opent de welkomstrondleiding opnieuw.</value>
+  </data>
+  <data name="SettingsCopyVersionBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Versiegegevens kopiëren</value>
+  </data>
+  <data name="SettingsCopyVersionBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Kopieert de app-versie naar het klembord.</value>
+  </data>
+  <data name="SettingsWhatsNewBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Bekijken wat er nieuw is</value>
+  </data>
+  <data name="SettingsWhatsNewBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Toont de nieuwste wijzigingen.</value>
+  </data>
+  <data name="SettingsFeedbackBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Online feedback verzenden</value>
+  </data>
+  <data name="SettingsFeedbackBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Opent de feedbackpagina.</value>
+  </data>
+  <data name="SettingsEmailBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Ondersteuning e-mailen</value>
+  </data>
+  <data name="SettingsEmailBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Opent een nieuwe e-mail naar ondersteuning.</value>
+  </data>
+  <data name="SettingsPrivacyBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Privacybeleid lezen</value>
+  </data>
+  <data name="SettingsPrivacyBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Opent het privacybeleid.</value>
+  </data>
+  <data name="SettingsDataFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Gegevensmap openen</value>
+  </data>
+  <data name="SettingsDataFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Opent de map met app-gegevens in Verkenner.</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Zie wat er wordt verzonden</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Toont wat een crashrapport bevat.</value>
+  </data>
+  <data name="WhatsNewCloseTip" xml:space="preserve">
+    <value>Dit venster sluiten</value>
+  </data>
+  <data name="WhatsNewCloseHelp" xml:space="preserve">
+    <value>Sluit het venster Wat is nieuw.</value>
+  </data>
+  <data name="WhatsNewShowMeTip" xml:space="preserve">
+    <value>{0} openen</value>
+  </data>
+  <data name="SettingsLanguageTitle.Text" xml:space="preserve">
+    <value>Taal</value>
+  </data>
+  <data name="Language_PickerAccessible" xml:space="preserve">
+    <value>Taal</value>
+  </data>
+  <data name="Language_Sheet_Title" xml:space="preserve">
+    <value>Taal</value>
+  </data>
+  <data name="Language_Sheet_Open" xml:space="preserve">
+    <value>Taal wijzigen</value>
+  </data>
+  <data name="Language_Sheet_Open_Tip" xml:space="preserve">
+    <value>Kies een andere taal uit de lijst</value>
+  </data>
+  <data name="Language_Sheet_Current" xml:space="preserve">
+    <value>Dit is de taal die nu wordt gebruikt. Kies een andere om te wisselen; Battery Care Portal start opnieuw op om die toe te passen.</value>
+  </data>
+  <data name="Language_Sheet_Choice" xml:space="preserve">
+    <value>Battery Care Portal start opnieuw op om naar {0} te wisselen. Binnen 30 seconden kun je terug.</value>
+  </data>
+  <data name="Language_Sheet_Blocked" xml:space="preserve">
+    <value>De taal kan niet veranderen zolang het instellingenbestand van een nieuwere Battery Care Portal komt.</value>
+  </data>
+  <data name="Language_ApplyButton" xml:space="preserve">
+    <value>Toepassen</value>
+  </data>
+  <data name="Language_SwitchBody" xml:space="preserve">
+    <value>Battery Care Portal start opnieuw op. Je krijgt de vraag of je de nieuwe taal wilt houden. Reageer je niet, dan gaat het na 30 seconden vanzelf terug.</value>
+  </data>
+  <data name="Language_Keep_Title" xml:space="preserve">
+    <value>Deze taal houden?</value>
+  </data>
+  <data name="Language_Keep_Body" xml:space="preserve">
+    <value>Battery Care Portal staat nu in het {0}.</value>
+  </data>
+  <data name="Language_Keep_Countdown" xml:space="preserve">
+    <value>Terug in {0} seconden.</value>
+  </data>
+  <data name="Language_Keep_Button" xml:space="preserve">
+    <value>Houden</value>
+  </data>
+  <data name="Language_GoBack_Button" xml:space="preserve">
+    <value>Terug</value>
+  </data>
+  <data name="Language_Close" xml:space="preserve">
+    <value>Sluiten</value>
+  </data>
+  <data name="Language_Close_Tip" xml:space="preserve">
+    <value>Dit paneel sluiten</value>
+  </data>
+</root>

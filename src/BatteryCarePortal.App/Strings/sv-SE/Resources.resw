@@ -1,0 +1,1530 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppName" xml:space="preserve">
+    <value>Battery Care Portal</value>
+  </data>
+  <data name="TrayOpen" xml:space="preserve">
+    <value>Öppna Battery Care</value>
+  </data>
+  <data name="TrayQuit" xml:space="preserve">
+    <value>Avsluta</value>
+  </data>
+  <data name="NotifyLimitOffTitle" xml:space="preserve">
+    <value>Laddningsgränsen är av — klicka för att slå på den igen</value>
+  </data>
+  <data name="NotifyLimitOffText" xml:space="preserve">
+    <value>Battery Care kunde inte slå på din laddningsgräns själv. Klicka för att öppna sidan Laddning.</value>
+  </data>
+  <data name="NavOverview.Content" xml:space="preserve">
+    <value>Översikt</value>
+  </data>
+  <data name="NavCharging.Content" xml:space="preserve">
+    <value>Laddning</value>
+  </data>
+  <data name="NavHeat.Content" xml:space="preserve">
+    <value>Värmeskydd</value>
+  </data>
+  <data name="NavPowerFlow.Content" xml:space="preserve">
+    <value>Energiflöde</value>
+  </data>
+  <data name="NavHistory.Content" xml:space="preserve">
+    <value>Historik</value>
+  </data>
+  <data name="NavSettings.Content" xml:space="preserve">
+    <value>Inställningar</value>
+  </data>
+  <data name="TitleOverview.Text" xml:space="preserve">
+    <value>Översikt</value>
+  </data>
+  <data name="TitleCharging.Text" xml:space="preserve">
+    <value>Laddning</value>
+  </data>
+  <data name="TitleHeatProtection.Text" xml:space="preserve">
+    <value>Värmeskydd</value>
+  </data>
+  <data name="TitlePowerFlow.Text" xml:space="preserve">
+    <value>Energiflöde</value>
+  </data>
+  <data name="TitleHistory.Text" xml:space="preserve">
+    <value>Historik</value>
+  </data>
+  <data name="TitleSettings.Text" xml:space="preserve">
+    <value>Inställningar</value>
+  </data>
+  <data name="TrayTipLevel" xml:space="preserve">
+    <value>Battery Care Portal: {0} %</value>
+  </data>
+  <data name="TrayTipCharging" xml:space="preserve">
+    <value>Battery Care Portal: {0} %, laddar</value>
+  </data>
+  <data name="OverviewSimulated.Text" xml:space="preserve">
+    <value>Simulerat batteri</value>
+  </data>
+  <data name="BatteryCharging" xml:space="preserve">
+    <value>Laddar</value>
+  </data>
+  <data name="BatteryPluggedIn" xml:space="preserve">
+    <value>Ansluten, laddar inte</value>
+  </data>
+  <data name="BatteryOnBattery" xml:space="preserve">
+    <value>På batteri</value>
+  </data>
+  <data name="BatteryRateIn" xml:space="preserve">
+    <value>Laddar med {0}</value>
+  </data>
+  <data name="BatteryRateOut" xml:space="preserve">
+    <value>Förbrukar {0}</value>
+  </data>
+  <data name="SupportCardTitle.Text" xml:space="preserve">
+    <value>Enhetsstöd</value>
+  </data>
+  <data name="SupportCheckAgain.Content" xml:space="preserve">
+    <value>Kontrollera igen</value>
+  </data>
+  <data name="SupportCopyReport.Content" xml:space="preserve">
+    <value>Kopiera diagnostikrapport</value>
+  </data>
+  <data name="SupportSaveReport.Content" xml:space="preserve">
+    <value>Spara diagnostikrapport</value>
+  </data>
+  <data name="SupportChecking" xml:space="preserve">
+    <value>Kontrollerar</value>
+  </data>
+  <data name="SupportCheckingNote" xml:space="preserve">
+    <value>Kontrollerar vad din bärbara dator stöder. Inget ändras.</value>
+  </data>
+  <data name="SupportStateSupported" xml:space="preserve">
+    <value>Stöds</value>
+  </data>
+  <data name="SupportStateOnTestList" xml:space="preserve">
+    <value>På testlistan</value>
+  </data>
+  <data name="SupportStateMonitorMode" xml:space="preserve">
+    <value>Övervakningsläge</value>
+  </data>
+  <data name="SupportStateOneStepMissing" xml:space="preserve">
+    <value>Ett steg saknas</value>
+  </data>
+  <data name="SupportStateNoBattery" xml:space="preserve">
+    <value>Inget batteri</value>
+  </data>
+  <data name="SupportTextSupported" xml:space="preserve">
+    <value>Laddningsgräns fungerar på den här bärbara datorn.</value>
+  </data>
+  <data name="SupportTextOnTestList" xml:space="preserve">
+    <value>Övervakningsläge. Din {0} finns på vår testlista. Laddningsgränsen förblir av tills den har bekräftats på den här modellen.</value>
+  </data>
+  <data name="SupportTextMonitorMode" xml:space="preserve">
+    <value>Den här bärbara datorn erbjuder ingen laddningsgräns som appen kan använda säkert. Du får fortfarande batterihälsa, energiflöde, historik och en påminnelse om att dra ur kontakten vid den nivå du väljer.</value>
+  </data>
+  <data name="SupportTextOneStepMissing" xml:space="preserve">
+    <value>Din bärbara dator stöder en laddningsgräns, men tillverkarens drivrutin för energihantering är inte installerad. Installera den från tillverkarens supportwebbplats och kontrollera sedan igen.</value>
+  </data>
+  <data name="SupportTextNoBattery" xml:space="preserve">
+    <value>Den här datorn har inget batteri. Battery Care är för bärbara datorer.</value>
+  </data>
+  <data name="SupportBrandFallback" xml:space="preserve">
+    <value>bärbar dator</value>
+  </data>
+  <data name="SupportLimitValue" xml:space="preserve">
+    <value>Aktuell laddningsgräns: {0} %</value>
+  </data>
+  <data name="SupportLimitNone" xml:space="preserve">
+    <value>Ingen laddningsgräns är inställd just nu</value>
+  </data>
+  <data name="SupportReportCopied" xml:space="preserve">
+    <value>Diagnostikrapport kopierad. Den var skrivskyddad; inget ändrades på din bärbara dator.</value>
+  </data>
+  <data name="SupportReportSaved" xml:space="preserve">
+    <value>Diagnostikrapport sparad till {0}</value>
+  </data>
+  <data name="SupportReportFailed" xml:space="preserve">
+    <value>Kunde inte skapa rapporten: {0}</value>
+  </data>
+  <data name="SupportTextOnTestListBeta" xml:space="preserve">
+    <value>Betatestning är på. Din {0} är inte verifierad ännu, så behandla laddningsgränsen som ett test: kontrollera att laddningen stannar där du förväntar dig och använd Återställ datorns standardvärden om något ser fel ut.</value>
+  </data>
+  <data name="DialogCancel" xml:space="preserve">
+    <value>Avbryt</value>
+  </data>
+  <data name="ChargeLimitTitle.Text" xml:space="preserve">
+    <value>Laddningsgräns</value>
+  </data>
+  <data name="ChargeBetaChip.Text" xml:space="preserve">
+    <value>Beta</value>
+  </data>
+  <data name="ChargeLimitSwitch.Header" xml:space="preserve">
+    <value>Begränsa laddning</value>
+  </data>
+  <data name="ChargeLimitSwitch.OnContent" xml:space="preserve">
+    <value>På</value>
+  </data>
+  <data name="ChargeLimitSwitch.OffContent" xml:space="preserve">
+    <value>Av</value>
+  </data>
+  <data name="ChargeApplyValue.Content" xml:space="preserve">
+    <value>Tillämpa</value>
+  </data>
+  <data name="ChargeCapConservation" xml:space="preserve">
+    <value>Din bärbara dators sparläge (conservation mode) håller batteriet nära {0} %. Det är antingen på eller av; den inbyggda programvaran ställer in nivån.</value>
+  </data>
+  <data name="ChargeCapRange" xml:space="preserve">
+    <value>Din bärbara dator kan stoppa laddningen vid valfri nivå från {0} % till {1} %.</value>
+  </data>
+  <data name="ChargeCapFixed" xml:space="preserve">
+    <value>Din bärbara dator erbjuder dessa laddningsgränser.</value>
+  </data>
+  <data name="ChargeReadBackOn" xml:space="preserve">
+    <value>Din bärbara dator rapporterar: laddningen stannar vid {0} %.</value>
+  </data>
+  <data name="ChargeReadBackConservationOn" xml:space="preserve">
+    <value>Din bärbara dator rapporterar: sparläget är på (håller nära {0} %).</value>
+  </data>
+  <data name="ChargeReadBackOff" xml:space="preserve">
+    <value>Din bärbara dator rapporterar: ingen laddningsgräns.</value>
+  </data>
+  <data name="ChargeReadBackUnknown" xml:space="preserve">
+    <value>Appen kunde inte läsa den aktuella inställningen. {0}</value>
+  </data>
+  <data name="ChargeRestoreTitle.Text" xml:space="preserve">
+    <value>Återställ datorns standardvärden</value>
+  </data>
+  <data name="ChargeRestoreText.Text" xml:space="preserve">
+    <value>Lägger tillbaka de laddningsinställningar din bärbara dator hade innan den här appen ändrade dem första gången och läser sedan tillbaka dem. Gör detta innan du avinstallerar appen.</value>
+  </data>
+  <data name="ChargeRestoreButton.Content" xml:space="preserve">
+    <value>Återställ datorns standardvärden</value>
+  </data>
+  <data name="ChargeRestoreConfirmTitle" xml:space="preserve">
+    <value>Återställa datorns standardvärden?</value>
+  </data>
+  <data name="ChargeRestoreConfirmText" xml:space="preserve">
+    <value>Laddningsinställningarna går tillbaka till vad din bärbara dator hade innan den här appen ändrade dem första gången. Appen slutar sedan hantera laddningsgränsen tills du slår på den igen.</value>
+  </data>
+  <data name="ChargeRestoreConfirmYes" xml:space="preserve">
+    <value>Återställ</value>
+  </data>
+  <data name="ChargeStatusBetaOff" xml:space="preserve">
+    <value>Den här datormodellen är inte verifierad ännu och betatestning är av, så appen ändrar inte laddningsgränsen. Slå på betatestning i Inställningar för att hjälpa till att testa.</value>
+  </data>
+  <data name="ChargeStatusNotVerified" xml:space="preserve">
+    <value>Den här datormodellen är inte verifierad och appen kan inte läsa tillbaka dess laddningsgräns, så laddningsgränsen förblir skrivskyddad även med betatestning på.</value>
+  </data>
+  <data name="ChargeStatusNotDetected" xml:space="preserve">
+    <value>Gränssnittet för laddningsgräns på den här bärbara datorn hittades inte, så inget kan ändras.</value>
+  </data>
+  <data name="ChargeStatusPpmOwns" xml:space="preserve">
+    <value>Power Plan Manager hanterar laddningsgränsen på den här datorn, så den här appen ändrar den inte. Endast en app bör styra gränsen: stäng av batterivård i Power Plan Manager eller fortsätt använda det där.</value>
+  </data>
+  <data name="ChargeStatusPpmUnconfirmed" xml:space="preserve">
+    <value>Kunde inte bekräfta att Power Plan Manager har laddningsstyrning avstängd, så den här appen ändrar inte gränsen. Öppna Power Plan Manager och kontrollera att batterivården är avstängd och försök sedan igen.</value>
+  </data>
+  <data name="ChargeStatusNoBattery" xml:space="preserve">
+    <value>Den här datorn har inget batteri. Battery Care är för bärbara datorer.</value>
+  </data>
+  <data name="ChargeStatusMonitorMode" xml:space="preserve">
+    <value>Övervakningsläge. Den här bärbara datorn erbjuder ingen laddningsgräns som appen kan använda säkert, så inget ändras. Hälsa, energiflöde och historik fungerar fortfarande.</value>
+  </data>
+  <data name="ChargeStatusOneStepMissing" xml:space="preserve">
+    <value>Din bärbara dator stöder en laddningsgräns, men tillverkarens drivrutin för energihantering är inte installerad. Installera den och kontrollera sedan igen.</value>
+  </data>
+  <data name="ChargeStatusStateFileUnusable" xml:space="preserve">
+    <value>Appens sparade laddningsinställningar kan inte läsas, så den ändrar inget. Återställ appens tillstånd nedan för att börja om rent. Datorns egen inställning rörs inte.</value>
+  </data>
+  <data name="ChargeStatusWriting" xml:space="preserve">
+    <value>Ändrar laddningsgränsen och kontrollerar att din bärbara dator tog emot den.</value>
+  </data>
+  <data name="ChargeStatusNeedsElevation" xml:space="preserve">
+    <value>Den senaste ändringen kräver administratörsgodkännande. Inget ändrades.</value>
+  </data>
+  <data name="ChargeStatusCancelled" xml:space="preserve">
+    <value>Administratörsfrågan avbröts. Inget ändrades.</value>
+  </data>
+  <data name="ChargeStatusReadBackMismatch" xml:space="preserve">
+    <value>Din bärbara dator rapporterade inte den nya inställningen efter ändringen, så gränsen kanske inte fungerar. Appen försökte inte igen.</value>
+  </data>
+  <data name="ChargeStatusChangedElsewhere" xml:space="preserve">
+    <value>Din bärbara dators laddningsgräns ändrades utanför den här appen. Välj vilken inställning som ska behållas.</value>
+  </data>
+  <data name="ChargeStatusReapplyFailed" xml:space="preserve">
+    <value>Appen försökte lägga tillbaka din laddningsgräns och din bärbara dator tog inte emot den. Appen försöker inte igen på egen hand.</value>
+  </data>
+  <data name="ChargeStatusNeedsReapply" xml:space="preserve">
+    <value>Din laddningsgräns är inte på igen ännu. Lägg tillbaka den när du är redo.</value>
+  </data>
+  <data name="ChargeStatusTopUp" xml:space="preserve">
+    <value>Toppladdar till 100 %. Medan appen körs kommer din gräns på {0} % tillbaka när batteriet är fullt eller kl. {1}.</value>
+  </data>
+  <data name="ChargeStatusUnreadable" xml:space="preserve">
+    <value>Appen kan inte läsa laddningsgränsen från din bärbara dator just nu, så den kan inte säga om den är på.</value>
+  </data>
+  <data name="ChargeStatusOn" xml:space="preserve">
+    <value>Laddningsgränsen är på. Din bärbara dator slutar ladda nära {0} % och håller sig där, även när den här appen är stängd.</value>
+  </data>
+  <data name="ChargeStatusOff" xml:space="preserve">
+    <value>Laddningsgränsen är av. Din bärbara dator laddar till 100 %.</value>
+  </data>
+  <data name="OverviewLimitTick" xml:space="preserve">
+    <value>Gräns {0} %</value>
+  </data>
+  <data name="OverviewTodayTitle.Text" xml:space="preserve">
+    <value>Idag</value>
+  </data>
+  <data name="OverviewTodayEmptyTitle" xml:space="preserve">
+    <value>En lugn dag hittills</value>
+  </data>
+  <data name="OverviewTodayEmpty" xml:space="preserve">
+    <value>Laddning, anslutning och stunder med lågt batteri visas här när de inträffar.</value>
+  </data>
+  <data name="OverviewTodayEmptyAction" xml:space="preserve">
+    <value>Se historik</value>
+  </data>
+  <data name="TodayUnplugged" xml:space="preserve">
+    <value>Urkopplad kl. {0}</value>
+  </data>
+  <data name="TodayPluggedIn" xml:space="preserve">
+    <value>Ansluten kl. {0}</value>
+  </data>
+  <data name="TodayChargingStarted" xml:space="preserve">
+    <value>Laddning startade kl. {0}</value>
+  </data>
+  <data name="TodayChargingStopped" xml:space="preserve">
+    <value>Laddning stoppade kl. {0}</value>
+  </data>
+  <data name="ChargeResultApplied" xml:space="preserve">
+    <value>Klart. Din bärbara dator rapporterar den nya inställningen.</value>
+  </data>
+  <data name="ChargeResultNotConfirmed" xml:space="preserve">
+    <value>Ändringen gjordes och kontrollerades med administratörsbehörighet, men appen kunde inte läsa tillbaka den själv.</value>
+  </data>
+  <data name="ChargeResultNeedsElevation" xml:space="preserve">
+    <value>Den här ändringen kräver administratörsgodkännande. Inget ändrades.</value>
+  </data>
+  <data name="ChargeResultCancelled" xml:space="preserve">
+    <value>Administratörsfrågan avbröts. Inget ändrades.</value>
+  </data>
+  <data name="ChargeResultMismatch" xml:space="preserve">
+    <value>Din bärbara dator rapporterade inte den nya inställningen efter ändringen, så den kanske inte fungerade. Appen försökte inte igen. {0}</value>
+  </data>
+  <data name="ChargeResultBusy" xml:space="preserve">
+    <value>En annan ändring pågår fortfarande.</value>
+  </data>
+  <data name="ChargeResultNothingToRestore" xml:space="preserve">
+    <value>Den här appen har inte ändrat din bärbara dators laddningsinställningar, så det finns inget att återställa.</value>
+  </data>
+  <data name="ChargeResultFailed" xml:space="preserve">
+    <value>Ändringen gick inte igenom. {0}</value>
+  </data>
+  <data name="ChargeNoticeReapplyTitle" xml:space="preserve">
+    <value>Laddningsgränsen är inte tillbaka ännu</value>
+  </data>
+  <data name="ChargeNoticeReapplyText" xml:space="preserve">
+    <value>Appen kunde inte lägga tillbaka din laddningsgräns själv. Den kan behöva administratörsgodkännande.</value>
+  </data>
+  <data name="ChargeNoticeReapplyFailedText" xml:space="preserve">
+    <value>Appen försökte lägga tillbaka din laddningsgräns, men din bärbara dator tog inte emot ändringen. Appen försöker inte igen på egen hand.</value>
+  </data>
+  <data name="ChargeNoticePutBack" xml:space="preserve">
+    <value>Lägg tillbaka</value>
+  </data>
+  <data name="ChargeResetText.Text" xml:space="preserve">
+    <value>Appens sparade tillstånd för laddningsgränsen kan inte läsas. Återställ datorns standardvärden fungerar fortfarande. För att börja om rent, återställ appens tillstånd: filen sparas under ett nytt namn, inget raderas och datorns inställningar ändras inte.</value>
+  </data>
+  <data name="ChargeResetButton.Content" xml:space="preserve">
+    <value>Återställ appens tillstånd</value>
+  </data>
+  <data name="ChargeNoticeChangedTitle" xml:space="preserve">
+    <value>Laddningsgränsen ändrades utanför den här appen</value>
+  </data>
+  <data name="ChargeNoticeUseApp" xml:space="preserve">
+    <value>Använd appens inställning</value>
+  </data>
+  <data name="ChargeNoticeKeepLaptop" xml:space="preserve">
+    <value>Behåll datorns inställning</value>
+  </data>
+  <data name="SettingsDeviceSupportTitle.Text" xml:space="preserve">
+    <value>Enhetsstöd</value>
+  </data>
+  <data name="SettingsCrashTitle.Text" xml:space="preserve">
+    <value>Sekretess</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.Content" xml:space="preserve">
+    <value>Vad som skickas</value>
+  </data>
+  <data name="CrashWhatsSent" xml:space="preserve">
+    <value>Vad som skickas</value>
+  </data>
+  <data name="SettingsCrashSwitch.Header" xml:space="preserve">
+    <value>Skicka anonyma kraschrapporter</value>
+  </data>
+  <data name="SettingsCrashSwitch.OnContent" xml:space="preserve">
+    <value>På</value>
+  </data>
+  <data name="SettingsCrashSwitch.OffContent" xml:space="preserve">
+    <value>Av</value>
+  </data>
+  <data name="SettingsCrashNote.Text" xml:space="preserve">
+    <value>På som standard och du kan stänga av det när som helst. En rapport innehåller felet och var i appen det inträffade. Den innehåller aldrig filnamn eller sökvägar, ditt namn, datornamn, IP-adress, batteriets serienummer eller batterihistorik. Rapporter sparas i 90 dagar.</value>
+  </data>
+  <data name="SettingsBetaSwitch.Header" xml:space="preserve">
+    <value>Hjälp till att testa laddningsgräns på andra märken (beta)</value>
+  </data>
+  <data name="SettingsBetaSwitch.OnContent" xml:space="preserve">
+    <value>På</value>
+  </data>
+  <data name="SettingsBetaSwitch.OffContent" xml:space="preserve">
+    <value>Av</value>
+  </data>
+  <data name="SettingsBetaWarning.Text" xml:space="preserve">
+    <value>Betatestning låter appen ändra laddningsgränsen på bärbara datorer som inte är verifierade ännu. Den använder tillverkarens egna firmware-inställningar, läser tillbaka varje ändring och nekar en ändring som den inte kan läsa tillbaka. Ett firmware-lösenord stoppar den. Ångra en ändring med Återställ datorns standardvärden eller i datorns firmware-inställningar.</value>
+  </data>
+  <data name="SettingsBetaReadOnly.Text" xml:space="preserve">
+    <value>ASUS bärbara datorer förblir skrivskyddade även i beta, eftersom deras inbyggda programvara inte kan rapportera den aktuella gränsen.</value>
+  </data>
+  <data name="SettingsBetaConfirmTitle" xml:space="preserve">
+    <value>Slå på betatestning?</value>
+  </data>
+  <data name="SettingsBetaConfirmText" xml:space="preserve">
+    <value>Din datormodell har inte verifierats med den här appen. Om du slår på detta får appen ändra en laddningsinställning i firmware som bara har kontrollerats på andra modeller. Appen sparar originalvärdena först, läser tillbaka varje ändring och försöker aldrig igen efter en misslyckad ändring. Om något ser fel ut, använd Återställ datorns standardvärden eller datorns firmware-inställningar.</value>
+  </data>
+  <data name="SettingsBetaConfirmYes" xml:space="preserve">
+    <value>Slå på betatestning</value>
+  </data>
+  <data name="SettingsBetaOffTitle" xml:space="preserve">
+    <value>Stänga av betatestning?</value>
+  </data>
+  <data name="SettingsBetaOffText" xml:space="preserve">
+    <value>Ändringar som appen gjorde under betatestningen stannar kvar på din bärbara dator. För att ångra dem, använd Återställ datorns standardvärden på sidan Laddning innan du stänger av betatestning.</value>
+  </data>
+  <data name="SettingsBetaOffYes" xml:space="preserve">
+    <value>Stäng av</value>
+  </data>
+  <data name="SettingsBetaFailed" xml:space="preserve">
+    <value>Inställningen kunde inte ändras. {0}</value>
+  </data>
+  <data name="WindowTitleSimulated" xml:space="preserve">
+    <value>Simulerat batteri</value>
+  </data>
+  <data name="FlyoutLimitTitle" xml:space="preserve">
+    <value>Laddningsgräns</value>
+  </data>
+  <data name="FlyoutLimitOn" xml:space="preserve">
+    <value>Håller nära {0} % på den här bärbara datorn</value>
+  </data>
+  <data name="FlyoutLimitOff" xml:space="preserve">
+    <value>Laddar till 100 %</value>
+  </data>
+  <data name="FlyoutLimitFailed" xml:space="preserve">
+    <value>Gränsen ändrades inte. Öppna Battery Care Portal för detaljer.</value>
+  </data>
+  <data name="FlyoutBusy" xml:space="preserve">
+    <value>En annan ändring pågår fortfarande. Försök igen om en stund.</value>
+  </data>
+  <data name="FlyoutMayHaveChanged" xml:space="preserve">
+    <value>Ändringen slutfördes inte, så gränsen kan ha ändrats. Öppna Battery Care Portal för att kontrollera den.</value>
+  </data>
+  <data name="FlyoutOpen" xml:space="preserve">
+    <value>Öppna Battery Care Portal</value>
+  </data>
+  <data name="FlyoutNoBattery" xml:space="preserve">
+    <value>Inget batteri hittades.</value>
+  </data>
+  <data name="TrayTipSentence" xml:space="preserve">
+    <value>{0} % · {1}</value>
+  </data>
+  <data name="ChargeTopUpTitle.Text" xml:space="preserve">
+    <value>Toppladda</value>
+  </data>
+  <data name="ChargeTopUpText" xml:space="preserve">
+    <value>Ladda till 100 % en gång och gå sedan tillbaka till gränsen. Medan appen körs i meddelandefältet kommer gränsen tillbaka när batteriet är fullt eller efter {0} timmar.</value>
+  </data>
+  <data name="ChargeTopUpRunning" xml:space="preserve">
+    <value>Toppladdar nu. Medan appen körs kommer gränsen tillbaka när batteriet är fullt eller kl. {0}. Stoppa toppladdning lägger tillbaka den nu.</value>
+  </data>
+  <data name="ChargeTopUpButton.Content" xml:space="preserve">
+    <value>Toppladda till 100 %</value>
+  </data>
+  <data name="ChargeTopUpStop.Content" xml:space="preserve">
+    <value>Stoppa toppladdning</value>
+  </data>
+  <data name="FlyoutTopUp" xml:space="preserve">
+    <value>Toppladda till 100 %</value>
+  </data>
+  <data name="FlyoutStopTopUp" xml:space="preserve">
+    <value>Stoppa toppladdning</value>
+  </data>
+  <data name="ToastLimitReachedTitle" xml:space="preserve">
+    <value>Håller vid {0} %</value>
+  </data>
+  <data name="ToastLimitReachedText" xml:space="preserve">
+    <value>Din bärbara dator slutade ladda vid gränsen. Batteriet vilar medan du är ansluten.</value>
+  </data>
+  <data name="ToastUnplugTitle" xml:space="preserve">
+    <value>Batteri på {0} %</value>
+  </data>
+  <data name="ToastUnplugText" xml:space="preserve">
+    <value>Du kan dra ur kontakten nu. Den här bärbara datorn fortsätter ladda eftersom den inte har någon laddningsgräns som appen kan använda.</value>
+  </data>
+  <data name="ToastPlugInTitle" xml:space="preserve">
+    <value>Batteri på {0} %</value>
+  </data>
+  <data name="ToastPlugInText" xml:space="preserve">
+    <value>Anslut laddaren snart.</value>
+  </data>
+  <data name="ToastTopUpFullTitle" xml:space="preserve">
+    <value>Batteriet fullt</value>
+  </data>
+  <data name="ToastTopUpFullText" xml:space="preserve">
+    <value>Toppladdning klar. Din gräns på {0} % är på igen.</value>
+  </data>
+  <data name="ToastTopUpEndedTitle" xml:space="preserve">
+    <value>Toppladdning avslutad</value>
+  </data>
+  <data name="ToastTopUpEndedText" xml:space="preserve">
+    <value>Tiden för toppladdning tog slut vid {1} %. Din gräns på {0} % är på igen.</value>
+  </data>
+  <data name="SettingsNotificationsTitle.Text" xml:space="preserve">
+    <value>Aviseringar</value>
+  </data>
+  <data name="SettingsNotifyLimit.Header" xml:space="preserve">
+    <value>Gräns uppnådd</value>
+  </data>
+  <data name="SettingsNotifyPlugIn" xml:space="preserve">
+    <value>Anslut vid {0} %</value>
+  </data>
+  <data name="SettingsNotifyTopUp.Header" xml:space="preserve">
+    <value>Toppladdning klar</value>
+  </data>
+  <data name="SettingsNotificationsNote.Text" xml:space="preserve">
+    <value>Aviseringar kräver att appen körs i meddelandefältet. De ger inget ljud och varje sort visas högst en gång var 30:e minut. På en bärbar dator utan en laddningsgräns som appen kan använda påminner "Gräns uppnådd" dig i stället om att dra ur kontakten.</value>
+  </data>
+  <data name="SettingsNotifyFailed" xml:space="preserve">
+    <value>Inställningen kunde inte sparas. {0}</value>
+  </data>
+  <data name="PFStateCharging" xml:space="preserve">
+    <value>Laddar</value>
+  </data>
+  <data name="PFStatePluggedIn" xml:space="preserve">
+    <value>Ansluten</value>
+  </data>
+  <data name="PFStateOnBattery" xml:space="preserve">
+    <value>På batteri</value>
+  </data>
+  <data name="PFStateNoBattery" xml:space="preserve">
+    <value>Inget batteri</value>
+  </data>
+  <data name="PFLineCharging" xml:space="preserve">
+    <value>Laddaren skickar {0} till batteriet.</value>
+  </data>
+  <data name="PFLinePluggedIn" xml:space="preserve">
+    <value>Laddaren är ansluten och batteriet tar inte emot laddning.</value>
+  </data>
+  <data name="PFLineOnBattery" xml:space="preserve">
+    <value>Batteriet skickar {0} till den bärbara datorn.</value>
+  </data>
+  <data name="PFLineNoBattery" xml:space="preserve">
+    <value>Den här datorn har inget batteri, så det finns inget energiflöde att visa.</value>
+  </data>
+  <data name="PFSystemNotReported" xml:space="preserve">
+    <value>Effekt till den bärbara datorn rapporteras inte av den här bärbara datorn.</value>
+  </data>
+  <data name="PFBatteryNotReported" xml:space="preserve">
+    <value>Batteriet rapporterar inte sin effekt.</value>
+  </data>
+  <data name="PFTimeLeft" xml:space="preserve">
+    <value>{0} kvar på batteri.</value>
+  </data>
+  <data name="HeatSwitchHeader" xml:space="preserve">
+    <value>Ta det lugnt med laddningen när batteriet är varmt</value>
+  </data>
+  <data name="HeatNow" xml:space="preserve">
+    <value>Batteri nu {0} · agerar över {1} · tillbaka till normalt vid {2}</value>
+  </data>
+  <data name="HeatNoReading" xml:space="preserve">
+    <value>Den här bärbara datorn rapporterar inte batteritemperatur, så värmeskydd är inte tillgängligt här.</value>
+  </data>
+  <data name="HeatThresholdTitle" xml:space="preserve">
+    <value>Tröskelvärde</value>
+  </data>
+  <data name="HeatThresholdRange" xml:space="preserve">
+    <value>30 till 60 °C</value>
+  </data>
+  <data name="HeatWhatTitle" xml:space="preserve">
+    <value>Vad det gör på den här bärbara datorn</value>
+  </data>
+  <data name="HeatBehPause" xml:space="preserve">
+    <value>När en toppladdning pågår och batteriet stannar över ditt tröskelvärde under två kontroller i rad avslutar den toppladdningen i förtid, slår på din laddningsgräns igen och meddelar dig. Den pausar inte laddningen och ändrar inget annat.</value>
+  </data>
+  <data name="HeatBehTopUp" xml:space="preserve">
+    <value>När en toppladdning pågår och batteriet stannar över ditt tröskelvärde under två kontroller i rad avslutar den toppladdningen i förtid, slår på din laddningsgräns igen och meddelar dig. Den här bärbara datorn kan inte pausa laddningen, så appen påstår inte att den gör det, och den gör inget annat.</value>
+  </data>
+  <data name="HeatBehMonitor" xml:space="preserve">
+    <value>Appen kan inte ändra laddningsgränsen på den här bärbara datorn, så den kan bara visa temperaturen och påminna dig.</value>
+  </data>
+  <data name="HeatEndTopUpSwitch.Header" xml:space="preserve">
+    <value>Avsluta toppladdning i förtid när batteriet är varmt</value>
+  </data>
+  <data name="ToastTopUpHotTitle" xml:space="preserve">
+    <value>Toppladdning avslutades i förtid eftersom batteriet var varmt</value>
+  </data>
+  <data name="ToastTopUpHotText" xml:space="preserve">
+    <value>Din gräns på {0} % är på igen.</value>
+  </data>
+  <data name="HeatNotActive" xml:space="preserve">
+    <value>Detta är den enda automatiska åtgärden. Utanför en toppladdning visar appen bara temperaturen och sparar ditt tröskelvärde.</value>
+  </data>
+  <data name="HeatScaleNow" xml:space="preserve">
+    <value>{0} nu</value>
+  </data>
+  <data name="HeatScaleThreshold" xml:space="preserve">
+    <value>{0} tröskel</value>
+  </data>
+  <data name="HeatScaleAria" xml:space="preserve">
+    <value>Temperaturskala från 20 till 60 grader, batteri vid {0}, tröskel vid {1}</value>
+  </data>
+  <data name="HeatUnknown" xml:space="preserve">
+    <value>okänd</value>
+  </data>
+  <data name="HistoryRangeDay" xml:space="preserve">
+    <value>Senaste 24 timmarna</value>
+  </data>
+  <data name="HistoryRangeWeek" xml:space="preserve">
+    <value>Senaste 7 dagarna</value>
+  </data>
+  <data name="HistoryRangeMonth" xml:space="preserve">
+    <value>Senaste 30 dagarna</value>
+  </data>
+  <data name="HistoryLevelTitle" xml:space="preserve">
+    <value>Laddningsnivå</value>
+  </data>
+  <data name="HistoryWattsTitle" xml:space="preserve">
+    <value>Batterieffekt</value>
+  </data>
+  <data name="HistoryHealthTitle" xml:space="preserve">
+    <value>Batterihälsa</value>
+  </data>
+  <data name="HistoryShowTable" xml:space="preserve">
+    <value>Visa som tabell</value>
+  </data>
+  <data name="HistoryShowChart" xml:space="preserve">
+    <value>Visa som diagram</value>
+  </data>
+  <data name="HistoryNoData" xml:space="preserve">
+    <value>Inget har registrerats för den här tiden ännu. Appen registrerar en gång i minuten medan den körs.</value>
+  </data>
+  <data name="HistoryNoWatts" xml:space="preserve">
+    <value>Den här bärbara datorn rapporterar inte batterieffekt, så det finns inget att rita i diagram.</value>
+  </data>
+  <data name="HistoryNoHealth" xml:space="preserve">
+    <value>Inget hälsovärde har registrerats ännu. Ett sparas per dag när datorn rapporterar det.</value>
+  </data>
+  <data name="HistoryStartedNote" xml:space="preserve">
+    <value>Historiken börjar {0}. Tiden dessförinnan är tom.</value>
+  </data>
+  <data name="HistorySimulatedNote" xml:space="preserve">
+    <value>Exempeldata för det simulerade batteriet. De sparas inte.</value>
+  </data>
+  <data name="HistoryLevelSummary" xml:space="preserve">
+    <value>Laddningsnivå, {0}. Senaste {1}, lägsta {2}, högsta {3}.</value>
+  </data>
+  <data name="HistoryWattsSummary" xml:space="preserve">
+    <value>Batterieffekt, {0}. Senaste {1}, lägsta {2}, högsta {3}. Över noll laddas batteriet, under noll driver det datorn.</value>
+  </data>
+  <data name="HistoryHealthSummary" xml:space="preserve">
+    <value>Batterihälsa sedan {0}: {1}, nu {2}, en förändring på {3} enheter{4}.</value>
+  </data>
+  <data name="HistoryHealthSingle" xml:space="preserve">
+    <value>Batterihälsa: {0} den {1}. En trend kräver minst två dagar.</value>
+  </data>
+  <data name="HistoryHealthNote" xml:space="preserve">
+    <value>Hälsa är batteriets egen uppskattning: full laddningskapacitet jämfört med designkapacitet. Diagrammet använder avsiktligt en full skala från 0 till 100 så att en liten förlust ser liten ut. Små rörelser upp och ner är normala.</value>
+  </data>
+  <data name="HistoryCyclesPart" xml:space="preserve">
+    <value>, {0} cykler</value>
+  </data>
+  <data name="HistoryColTime" xml:space="preserve">
+    <value>Tid</value>
+  </data>
+  <data name="HistoryColDate" xml:space="preserve">
+    <value>Datum</value>
+  </data>
+  <data name="HistoryColAverage" xml:space="preserve">
+    <value>Genomsnitt</value>
+  </data>
+  <data name="HistoryColLowest" xml:space="preserve">
+    <value>Lägsta</value>
+  </data>
+  <data name="HistoryColHighest" xml:space="preserve">
+    <value>Högsta</value>
+  </data>
+  <data name="HistoryColHealth" xml:space="preserve">
+    <value>Hälsa</value>
+  </data>
+  <data name="HistoryColCycles" xml:space="preserve">
+    <value>Cykler</value>
+  </data>
+  <data name="HistoryCharging" xml:space="preserve">
+    <value>laddar</value>
+  </data>
+  <data name="HistoryDischarging" xml:space="preserve">
+    <value>laddar ur</value>
+  </data>
+  <data name="HistoryTableName" xml:space="preserve">
+    <value>{0} som tabell</value>
+  </data>
+  <data name="PpmCardTitle.Text" xml:space="preserve">
+    <value>Energischeman</value>
+  </data>
+  <data name="PpmCardText.Text" xml:space="preserve">
+    <value>Battery Care Portal hanterar laddning. Power Plan Manager hanterar energischeman och fläktar.</value>
+  </data>
+  <data name="PpmOpen.Content" xml:space="preserve">
+    <value>Öppna Power Plan Manager</value>
+  </data>
+  <data name="PpmGet.Content" xml:space="preserve">
+    <value>Hämta Power Plan Manager</value>
+  </data>
+  <data name="PpmOpenFailed" xml:space="preserve">
+    <value>Power Plan Manager kunde inte öppnas. {0}</value>
+  </data>
+  <data name="SettingsWelcomeAgain.Content" xml:space="preserve">
+    <value>Visa välkomstskärmen igen</value>
+  </data>
+  <data name="WelcomeHelloTitle" xml:space="preserve">
+    <value>Hej och välkommen till Battery Care Portal</value>
+  </data>
+  <data name="WelcomeWhyBody" xml:space="preserve">
+    <value>Att hålla ett batteri under full laddning större delen av dagen bromsar slitaget så att det kan tjäna dig längre. Inget ändras förrän du väljer det.</value>
+  </data>
+  <data name="WelcomeLimitTitle" xml:space="preserve">
+    <value>Välj en laddningsgräns</value>
+  </data>
+  <data name="WelcomeLimitTitleOff" xml:space="preserve">
+    <value>Om laddningsgränsen</value>
+  </data>
+  <data name="WelcomeLimitBody" xml:space="preserve">
+    <value>80 % är ett bra vardagsval: batteriet hålls under fullt och det finns ändå gott om kraft att använda. Du kan ändra den när som helst och toppladda till 100 % när du behöver extra.</value>
+  </data>
+  <data name="WelcomeLimitBodyOff" xml:space="preserve">
+    <value>Det finns ingen gräns att välja på den här bärbara datorn just nu. Appen visar ändå ditt batteri och skickar påminnelser.</value>
+  </data>
+  <data name="WelcomeLimitValue" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="WelcomeLimitValueCaption" xml:space="preserve">
+    <value>Gränsen som den här appen skulle använda. Inget ställs in förrän du trycker på knappen.</value>
+  </data>
+  <data name="WelcomeLimitUnavailableTitle" xml:space="preserve">
+    <value>Varför det inte finns någon knapp</value>
+  </data>
+  <data name="WelcomeTrayTitle" xml:space="preserve">
+    <value>Hitta oss i meddelandefältet</value>
+  </data>
+  <data name="WelcomeTrayBody" xml:space="preserve">
+    <value>Batteriikonen sitter bredvid klockan. Klicka på den för en snabb titt, högerklicka för menyn.</value>
+  </data>
+  <data name="WelcomeTrayIllustration" xml:space="preserve">
+    <value>Illustration av aktivitetsfältets hörn med Battery Care Portal-ikonen bredvid klockan</value>
+  </data>
+  <data name="WelcomeCrashLine" xml:space="preserve">
+    <value>Skicka kraschrapporter så att problem blir lösta snabbt. De innehåller aldrig dina filer eller ditt namn.</value>
+  </data>
+  <data name="WelcomeCrashLinkName" xml:space="preserve">
+    <value>Vad som skickas i kraschrapporter</value>
+  </data>
+  <data name="WelcomeCrashSent" xml:space="preserve">
+    <value>Skickas: en teknisk rapport om vad som gick fel, med versioner av appen och Windows.</value>
+  </data>
+  <data name="WelcomeCrashNotSent" xml:space="preserve">
+    <value>Skickas aldrig: dina filer, filnamn eller mappar, ditt namn eller konto, eller din IP-adress.</value>
+  </data>
+  <data name="WelcomeCrashRetention" xml:space="preserve">
+    <value>Rapporter sparas i 90 dagar. Stäng av detta med reglaget, nu eller senare i Inställningar.</value>
+  </data>
+  <data name="WelcomeCrashPrivacy" xml:space="preserve">
+    <value>Läs sekretessidan</value>
+  </data>
+  <data name="WelcomeStartupText" xml:space="preserve">
+    <value>Öppna i meddelandefältet när du loggar in. Av om du inte slår på det.</value>
+  </data>
+  <data name="WelcomeRemindersTitle" xml:space="preserve">
+    <value>Påminnelser</value>
+  </data>
+  <data name="WelcomeRemindersText" xml:space="preserve">
+    <value>Gräns uppnådd, anslut vid lågt batteri, toppladdning klar. Välj vilka i Inställningar.</value>
+  </data>
+  <data name="WelcomeFreeLine" xml:space="preserve">
+    <value>Allt i appen är gratis.</value>
+  </data>
+  <data name="WelcomeMoreBelow" xml:space="preserve">
+    <value>Mer nedan</value>
+  </data>
+  <data name="FirstRunSkip" xml:space="preserve">
+    <value>Hoppa över för nu</value>
+  </data>
+  <data name="FirstRunRecommended" xml:space="preserve">
+    <value>Börja med rekommenderade inställningar</value>
+  </data>
+  <data name="FirstRunWindowTitle" xml:space="preserve">
+    <value>Välkommen till Battery Care Portal</value>
+  </data>
+  <data name="FirstRunPrefsTitle" xml:space="preserve">
+    <value>Gör den till din</value>
+  </data>
+  <data name="FirstRunTrayText" xml:space="preserve">
+    <value>Battery Care Portal bor i meddelandefältet, bredvid klockan. Om du inte ser batteriikonen öppnar du pilen för dolda ikoner. Klicka på den för snabbmenyn eller högerklicka för menyn.</value>
+  </data>
+  <data name="FirstRunFreeText" xml:space="preserve">
+    <value>Allt i appen är gratis. Inget att köpa och inget att låsa upp.</value>
+  </data>
+  <data name="FirstRunBack" xml:space="preserve">
+    <value>Tillbaka</value>
+  </data>
+  <data name="FirstRunNext" xml:space="preserve">
+    <value>Nästa</value>
+  </data>
+  <data name="FirstRunDone" xml:space="preserve">
+    <value>Klar</value>
+  </data>
+  <data name="FirstRunStepOf" xml:space="preserve">
+    <value>Steg {0} av {1}</value>
+  </data>
+  <data name="FirstRunWelcomeTitle" xml:space="preserve">
+    <value>Välkommen till Battery Care Portal</value>
+  </data>
+  <data name="FirstRunWelcomeText" xml:space="preserve">
+    <value>Den här appen håller batteriet i din bärbara dator friskt. Den kan hålla laddningen på en lägre nivå, påminna dig när du bör dra ur kontakten och visa hur batteriet mår. Inget ändras förrän du väljer det och du kan hoppa över vilket steg som helst.</value>
+  </data>
+  <data name="FirstRunCheckTitle" xml:space="preserve">
+    <value>Din bärbara dator</value>
+  </data>
+  <data name="FirstRunChecking" xml:space="preserve">
+    <value>Kontrollerar vad din bärbara dator stöder. Inget ändras.</value>
+  </data>
+  <data name="FirstRunActionOfferChargeLimit" xml:space="preserve">
+    <value>Goda nyheter: laddningsgränsen fungerar på den här bärbara datorn. I nästa steg kan du slå på den.</value>
+  </data>
+  <data name="FirstRunActionPowerPlanManagerOwnsCharging" xml:space="preserve">
+    <value>Laddningsgränsen fungerar på den här bärbara datorn, men Power Plan Manager sköter redan laddningen. Bara en app bör ställa in gränsen, så den här appen överlåter det till Power Plan Manager.</value>
+  </data>
+  <data name="FirstRunActionInstallMakerDriver" xml:space="preserve">
+    <value>Ett steg saknas: tillverkarens batteriprogramvara eller drivrutin hittades inte. Installera den från din datortillverkare eller Windows Update och använd sedan Kontrollera igen på sidan Översikt. Fram till dess visar appen ditt batteri och skickar påminnelser.</value>
+  </data>
+  <data name="FirstRunActionConsiderBetaTesting" xml:space="preserve">
+    <value>Din bärbara dator finns på vår testlista, så laddningsgränsen förblir av tills vidare. Du kan hjälpa till att testa den i Inställningar. Fram till dess visar appen ditt batteri och skickar påminnelser.</value>
+  </data>
+  <data name="FirstRunActionUseReminders" xml:space="preserve">
+    <value>Den här bärbara datorn har ingen laddningsgräns som appen kan använda. Den kommer att visa ditt batteri och påminna dig om att dra ur kontakten.</value>
+  </data>
+  <data name="FirstRunActionNothingToDo" xml:space="preserve">
+    <value>Inget batteri hittades, så det finns inget att ta hand om på den här enheten.</value>
+  </data>
+  <data name="FirstRunLimitTitle" xml:space="preserve">
+    <value>Slå på laddningsgränsen?</value>
+  </data>
+  <data name="FirstRunLimitText" xml:space="preserve">
+    <value>Datorn behåller gränsen själv, även när den här appen är stängd. Du kan toppladda till 100 % när som helst och Återställ datorns standardvärden finns alltid tillgängligt. Windows kan be om tillåtelse.</value>
+  </data>
+  <data name="FirstRunLimitTurnOn" xml:space="preserve">
+    <value>Slå på laddningsgränsen</value>
+  </data>
+  <data name="FirstRunLimitDone" xml:space="preserve">
+    <value>Laddningsgränsen är på.</value>
+  </data>
+  <data name="FirstRunLimitNotDone" xml:space="preserve">
+    <value>Gränsen ändrades inte. {0} Du kan försöka igen på sidan Laddning.</value>
+  </data>
+  <data name="FirstRunLimitNotDoneNoReason" xml:space="preserve">
+    <value>Gränsen ändrades inte. Du kan försöka igen på sidan Laddning.</value>
+  </data>
+  <data name="FirstRunPpmTitle" xml:space="preserve">
+    <value>Power Plan Manager</value>
+  </data>
+  <data name="FirstRunPpmText" xml:space="preserve">
+    <value>Power Plan Manager är installerat och har batterivård påslaget, så det ställer in laddningsgränsen. Battery Care Portal skriver inte gränsen medan det gör det. Du kan stänga av det i Power Plan Manager om du vill att den här appen ska ta över.</value>
+  </data>
+  <data name="FirstRunStartupTitle" xml:space="preserve">
+    <value>Starta med Windows?</value>
+  </data>
+  <data name="FirstRunStartupText" xml:space="preserve">
+    <value>Starta i meddelandefältet när du loggar in så att påminnelser och laddningsgränsen tas om hand. Detta är av om du inte slår på det.</value>
+  </data>
+  <data name="FirstRunStartupSwitch" xml:space="preserve">
+    <value>Starta med Windows</value>
+  </data>
+  <data name="FirstRunStartupBlocked" xml:space="preserve">
+    <value>Windows har stängt av detta i Start-inställningarna, så det kan inte slås på härifrån.</value>
+  </data>
+  <data name="FirstRunStartupFailed" xml:space="preserve">
+    <value>Starta med Windows kunde inte slås på. {0}</value>
+  </data>
+  <data name="FirstRunNotifyTitle" xml:space="preserve">
+    <value>Aviseringar</value>
+  </data>
+  <data name="FirstRunNotifyText" xml:space="preserve">
+    <value>Välj vilka påminnelser du vill ha. De ger inget ljud.</value>
+  </data>
+  <data name="FirstRunNotifyLimit" xml:space="preserve">
+    <value>Gräns uppnådd</value>
+  </data>
+  <data name="FirstRunNotifyPlugIn" xml:space="preserve">
+    <value>Anslut vid lågt batteri</value>
+  </data>
+  <data name="FirstRunNotifyTopUp" xml:space="preserve">
+    <value>Toppladdning klar</value>
+  </data>
+  <data name="FirstRunCrashTitle" xml:space="preserve">
+    <value>Kraschrapporter</value>
+  </data>
+  <data name="FirstRunCrashText" xml:space="preserve">
+    <value>Skicka anonyma kraschrapporter så att problem blir lösta snabbare. Inget personligt skickas och du kan stänga av detta när som helst.</value>
+  </data>
+  <data name="FirstRunCrashSwitch" xml:space="preserve">
+    <value>Skicka anonyma kraschrapporter</value>
+  </data>
+  <data name="FirstRunFinishTitle" xml:space="preserve">
+    <value>Du är klar</value>
+  </data>
+  <data name="FirstRunFinishText" xml:space="preserve">
+    <value>Hitta appen i meddelandefältet när som helst. Du kan ändra allt i Inställningar och Visa välkomstskärmen igen finns också där.</value>
+  </data>
+  <data name="SettingsAboutTitle.Text" xml:space="preserve">
+    <value>Om</value>
+  </data>
+  <data name="SettingsAboutVersion" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="SettingsAboutLicence" xml:space="preserve">
+    <value>Gratis - alla funktioner ingår</value>
+  </data>
+  <data name="SettingsAboutCopy" xml:space="preserve">
+    <value>Kopiera</value>
+  </data>
+  <data name="SettingsAboutCopyName" xml:space="preserve">
+    <value>Kopiera version</value>
+  </data>
+  <data name="SettingsAboutWhatsNew" xml:space="preserve">
+    <value>Nyheter</value>
+  </data>
+  <data name="SettingsAboutEmail" xml:space="preserve">
+    <value>Mejla oss</value>
+  </data>
+  <data name="SettingsAboutFeedback" xml:space="preserve">
+    <value>Skicka feedback</value>
+  </data>
+  <data name="SettingsAboutPrivacy" xml:space="preserve">
+    <value>Integritetspolicy</value>
+  </data>
+  <data name="SettingsAboutDataFolder" xml:space="preserve">
+    <value>Öppna datamappen</value>
+  </data>
+  <data name="SettingsAboutFailed" xml:space="preserve">
+    <value>Det kunde inte öppnas. {0}</value>
+  </data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>Nyheter</value>
+  </data>
+  <data name="WhatsNewHeading" xml:space="preserve">
+    <value>Nyheter i {0}</value>
+  </data>
+  <data name="WhatsNewClose" xml:space="preserve">
+    <value>Stäng</value>
+  </data>
+  <data name="WhatsNewShowMe" xml:space="preserve">
+    <value>Visa mig</value>
+  </data>
+  <data name="WhatsNewShowMeNamed" xml:space="preserve">
+    <value>Visa mig: {0}</value>
+  </data>
+  <data name="SettingsAppearanceTitle.Text" xml:space="preserve">
+    <value>Utseende</value>
+  </data>
+  <data name="AppearanceThemeSystem.Content" xml:space="preserve">
+    <value>Använd Windows-inställningen</value>
+  </data>
+  <data name="AppearanceThemeLight.Content" xml:space="preserve">
+    <value>Ljust</value>
+  </data>
+  <data name="AppearanceThemeDark.Content" xml:space="preserve">
+    <value>Mörkt</value>
+  </data>
+  <data name="AppearanceThemeTitle.Text" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="AppearanceThemeDesc.Text" xml:space="preserve">
+    <value>Ljust, mörkt eller följ Windows.</value>
+  </data>
+  <data name="AppearanceThemeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="AppearanceAccentWindows.Content" xml:space="preserve">
+    <value>Windows-dekorfärg</value>
+  </data>
+  <data name="AppearanceAccentBlue.Content" xml:space="preserve">
+    <value>Blå</value>
+  </data>
+  <data name="AppearanceAccentTeal.Content" xml:space="preserve">
+    <value>Blågrön</value>
+  </data>
+  <data name="AppearanceAccentGreen.Content" xml:space="preserve">
+    <value>Grön</value>
+  </data>
+  <data name="AppearanceAccentPurple.Content" xml:space="preserve">
+    <value>Lila</value>
+  </data>
+  <data name="AppearanceAccentOrange.Content" xml:space="preserve">
+    <value>Orange</value>
+  </data>
+  <data name="AppearanceAccentTitle.Text" xml:space="preserve">
+    <value>Dekorfärg</value>
+  </data>
+  <data name="AppearanceAccentDesc.Text" xml:space="preserve">
+    <value>Följ Windows-dekorfärgen eller välj en förinställning.</value>
+  </data>
+  <data name="AppearanceAccentCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Dekorfärg</value>
+  </data>
+  <data name="AppearanceMaterialMica.Content" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+  <data name="AppearanceMaterialAcrylic.Content" xml:space="preserve">
+    <value>Akryl</value>
+  </data>
+  <data name="AppearanceMaterialSolid.Content" xml:space="preserve">
+    <value>Enfärgat</value>
+  </data>
+  <data name="AppearanceMaterialTitle.Text" xml:space="preserve">
+    <value>Fönstermaterial</value>
+  </data>
+  <data name="AppearanceMaterialDesc.Text" xml:space="preserve">
+    <value>Vad som syns bakom appen. Enfärgat används när genomskinlighet är av.</value>
+  </data>
+  <data name="AppearanceMaterialCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Fönstermaterial</value>
+  </data>
+  <data name="AppearanceCornersRounded.Content" xml:space="preserve">
+    <value>Rundade</value>
+  </data>
+  <data name="AppearanceCornersSquare.Content" xml:space="preserve">
+    <value>Fyrkantiga</value>
+  </data>
+  <data name="AppearanceCornersExtraRound.Content" xml:space="preserve">
+    <value>Extra runda</value>
+  </data>
+  <data name="AppearanceCornersTitle.Text" xml:space="preserve">
+    <value>Hörn</value>
+  </data>
+  <data name="AppearanceCornersDesc.Text" xml:space="preserve">
+    <value>Hur runda kort och kontroller är.</value>
+  </data>
+  <data name="AppearanceCornersCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Hörn</value>
+  </data>
+  <data name="AppearanceDensityStandard.Content" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="AppearanceDensityCompact.Content" xml:space="preserve">
+    <value>Kompakt</value>
+  </data>
+  <data name="AppearanceDensityTitle.Text" xml:space="preserve">
+    <value>Täthet</value>
+  </data>
+  <data name="AppearanceDensityDesc.Text" xml:space="preserve">
+    <value>Kompakt får plats med mer på skärmen.</value>
+  </data>
+  <data name="AppearanceDensityCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Täthet</value>
+  </data>
+  <data name="AppearanceTextSizeStandard.Content" xml:space="preserve">
+    <value>Standard (100 %)</value>
+  </data>
+  <data name="AppearanceTextSizeLarger.Content" xml:space="preserve">
+    <value>Större (115 %)</value>
+  </data>
+  <data name="AppearanceTextSizeLargest.Content" xml:space="preserve">
+    <value>Störst (130 %)</value>
+  </data>
+  <data name="AppearanceTextSizeTitle.Text" xml:space="preserve">
+    <value>Textstorlek</value>
+  </data>
+  <data name="AppearanceTextSizeDesc.Text" xml:space="preserve">
+    <value>Lägger till ett steg ovanpå Windows inställning för textstorlek.</value>
+  </data>
+  <data name="AppearanceTextSizeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Textstorlek</value>
+  </data>
+  <data name="AppearanceMotionFollowWindows.Content" xml:space="preserve">
+    <value>Följ Windows</value>
+  </data>
+  <data name="AppearanceMotionReduced.Content" xml:space="preserve">
+    <value>Reducerad</value>
+  </data>
+  <data name="AppearanceMotionOff.Content" xml:space="preserve">
+    <value>Av</value>
+  </data>
+  <data name="AppearanceMotionTitle.Text" xml:space="preserve">
+    <value>Rörelse</value>
+  </data>
+  <data name="AppearanceMotionDesc.Text" xml:space="preserve">
+    <value>Reducerad behåller bara tona in/ut; Av stänger av valfria animeringar.</value>
+  </data>
+  <data name="AppearanceMotionCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Rörelse</value>
+  </data>
+  <data name="SettingsAppearanceReset.Content" xml:space="preserve">
+    <value>Återställ utseende</value>
+  </data>
+  <data name="SettingsAppearanceFailed" xml:space="preserve">
+    <value>Kunde inte spara utseendet: {0}</value>
+  </data>
+  <data name="ChargeValueSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Laddningsgräns</value>
+  </data>
+  <data name="ChargeValueCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Laddningsgräns</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Sänk temperaturgränsen</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Sänk temperaturgränsen</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Höj temperaturgränsen</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Höj temperaturgränsen</value>
+  </data>
+  <data name="TrayOpenApp" xml:space="preserve">
+    <value>Öppna appen</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Avsluta</value>
+  </data>
+  <data name="TrayEditWidgets" xml:space="preserve">
+    <value>Redigera widgetar</value>
+  </data>
+  <data name="TrayDoneEditing" xml:space="preserve">
+    <value>Klar med redigering</value>
+  </data>
+  <data name="TrayTileBattery" xml:space="preserve">
+    <value>Batteri</value>
+  </data>
+  <data name="TrayTileTopUp" xml:space="preserve">
+    <value>Toppladdning</value>
+  </data>
+  <data name="TrayTileHeat" xml:space="preserve">
+    <value>Värmeskydd</value>
+  </data>
+  <data name="TrayTileHealth" xml:space="preserve">
+    <value>Batterihälsa</value>
+  </data>
+  <data name="TrayStateCharging" xml:space="preserve">
+    <value>Laddar</value>
+  </data>
+  <data name="TrayStatePlugged" xml:space="preserve">
+    <value>Ansluten</value>
+  </data>
+  <data name="TrayStateBattery" xml:space="preserve">
+    <value>På batteri</value>
+  </data>
+  <data name="TrayHeaderHolding" xml:space="preserve">
+    <value>Håller vid {0} % · laddningsgräns på</value>
+  </data>
+  <data name="TrayHeaderCharging" xml:space="preserve">
+    <value>Laddar till {0} % · laddningsgräns på</value>
+  </data>
+  <data name="TrayHeaderOn" xml:space="preserve">
+    <value>{0} · laddningsgräns på</value>
+  </data>
+  <data name="TrayHeaderOff" xml:space="preserve">
+    <value>{0} · laddningsgräns av</value>
+  </data>
+  <data name="TrayHeaderTopUp" xml:space="preserve">
+    <value>{0} · toppladdning pågår</value>
+  </data>
+  <data name="TrayValueOff" xml:space="preserve">
+    <value>Av</value>
+  </data>
+  <data name="TrayTopUpRunning" xml:space="preserve">
+    <value>Körs</value>
+  </data>
+  <data name="TrayTopUpReady" xml:space="preserve">
+    <value>Redo</value>
+  </data>
+  <data name="TrayHeatOn" xml:space="preserve">
+    <value>Skydd på</value>
+  </data>
+  <data name="TrayHeatOff" xml:space="preserve">
+    <value>Skydd av</value>
+  </data>
+  <data name="TrayHeatHot" xml:space="preserve">
+    <value>För varmt</value>
+  </data>
+  <data name="TrayHealthCycles" xml:space="preserve">
+    <value>{0} laddningscykler</value>
+  </data>
+  <data name="TrayShowTile" xml:space="preserve">
+    <value>Visa {0}</value>
+  </data>
+  <data name="ChargeLimitSlider_HelpText" xml:space="preserve">
+    <value>Begränsar laddningen under 100 % på bärbara datorer som stöds för att minska batterislitaget.</value>
+  </data>
+  <data name="ChargeLimitSlider_Tooltip" xml:space="preserve">
+    <value>Ställ in maximal laddningsgräns för batteriet (20–100 %)</value>
+  </data>
+  <data name="HealthChart_HelpText" xml:space="preserve">
+    <value>Jämför aktuell full laddningskapacitet med fabriksdesignkapaciteten.</value>
+  </data>
+  <data name="HealthChart_Tooltip" xml:space="preserve">
+    <value>Visa batterikapacitetens historik över tid</value>
+  </data>
+  <data name="Settings_DefaultChargeLimit_Description" xml:space="preserve">
+    <value>Mål för maximal laddningsprocent.</value>
+  </data>
+  <data name="Settings_DefaultChargeLimit_DisplayName" xml:space="preserve">
+    <value>Standardladdningsgräns (%)</value>
+  </data>
+  <data name="Settings_EnableChargeLimit_Description" xml:space="preserve">
+    <value>Begränsa maximal batteriladdningsnivå på hårdvara som stöds.</value>
+  </data>
+  <data name="Settings_EnableChargeLimit_DisplayName" xml:space="preserve">
+    <value>Aktivera laddningsgräns</value>
+  </data>
+  <data name="Settings_LowBatteryLevel_Description" xml:space="preserve">
+    <value>Procenttröskel för varningar om lågt batteri.</value>
+  </data>
+  <data name="Settings_LowBatteryLevel_DisplayName" xml:space="preserve">
+    <value>Varning för lågt batteri (%)</value>
+  </data>
+  <data name="Error_AccessDenied_Message" xml:space="preserve">
+    <value>Du har inte behörighet att komma åt den här filen eller mappen.</value>
+  </data>
+  <data name="Error_AccessDenied_Recovery" xml:space="preserve">
+    <value>Kontrollera mappbehörigheter eller logga in med ett administratörskonto.</value>
+  </data>
+  <data name="Error_AccessDenied_Title" xml:space="preserve">
+    <value>Åtkomst nekad</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Message" xml:space="preserve">
+    <value>Din bärbara dators inbyggda programvara exponerar ingen programvarustyrd laddningsgräns.</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Recovery" xml:space="preserve">
+    <value>Du kan fortfarande använda Battery Care Portal för att övervaka kapacitet och slitage över tid.</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Title" xml:space="preserve">
+    <value>Laddningsgräns stöds inte</value>
+  </data>
+  <data name="Error_DiskFull_Message" xml:space="preserve">
+    <value>Det finns inte tillräckligt med ledigt utrymme på målenheten för att slutföra åtgärden.</value>
+  </data>
+  <data name="Error_DiskFull_Recovery" xml:space="preserve">
+    <value>Frigör diskutrymme eller välj en annan enhet.</value>
+  </data>
+  <data name="Error_DiskFull_Title" xml:space="preserve">
+    <value>Inte tillräckligt med diskutrymme</value>
+  </data>
+  <data name="Error_FileInUse_Message" xml:space="preserve">
+    <value>En annan app använder den här filen just nu.</value>
+  </data>
+  <data name="Error_FileInUse_Recovery" xml:space="preserve">
+    <value>Stäng den andra appen och försök igen.</value>
+  </data>
+  <data name="Error_FileInUse_Title" xml:space="preserve">
+    <value>Filen används</value>
+  </data>
+  <data name="Error_FileNotFound_Message" xml:space="preserve">
+    <value>Den här filen har flyttats eller tagits bort sedan den senast listades.</value>
+  </data>
+  <data name="Error_FileNotFound_Recovery" xml:space="preserve">
+    <value>Bläddra till den nya platsen eller kontrollera Papperskorgen.</value>
+  </data>
+  <data name="Error_FileNotFound_Title" xml:space="preserve">
+    <value>Filen hittades inte</value>
+  </data>
+  <data name="Error_GpuFallback_Message" xml:space="preserve">
+    <value>Ingen kompatibel GPU upptäcktes, så bearbetningen har fallit tillbaka till din CPU.</value>
+  </data>
+  <data name="Error_GpuFallback_Recovery" xml:space="preserve">
+    <value>Prestandan kan bli långsammare. Uppdatera GPU-drivrutiner eller välj en mindre modell.</value>
+  </data>
+  <data name="Error_GpuFallback_Title" xml:space="preserve">
+    <value>Körs på CPU</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Message" xml:space="preserve">
+    <value>Din inställningsfil kunde inte läsas och har återställts till standardvärdena.</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Recovery" xml:space="preserve">
+    <value>Granska dina inställningar i Inställningar.</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Title" xml:space="preserve">
+    <value>Inställningar återställda</value>
+  </data>
+  <data name="Shortcut_RefreshBatteryHealth_Tooltip" xml:space="preserve">
+    <value>Uppdatera batterihälsa (F5)</value>
+  </data>
+  <data name="ChargeLimitSlider_AutomationName" xml:space="preserve">
+    <value>reglage för laddningsgräns</value>
+  </data>
+  <data name="HealthChart_AutomationName" xml:space="preserve">
+    <value>hälsodiagram</value>
+  </data>
+  <data name="TrayOpenAppBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Öppna Battery Care Portal</value>
+  </data>
+  <data name="TrayOpenAppBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Öppnar appens huvudfönster.</value>
+  </data>
+  <data name="TrayEditWidgetsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Redigera widgetar i meddelandefältet</value>
+  </data>
+  <data name="TrayEditWidgetsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Växlar widgetarna i meddelandefältet till redigeringsläge.</value>
+  </data>
+  <data name="WelcomeActionBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Slå på laddningsgräns</value>
+  </data>
+  <data name="WelcomeActionBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Slår på den rekommenderade laddningsgränsen.</value>
+  </data>
+  <data name="WelcomeCrashLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Se vad som skickas</value>
+  </data>
+  <data name="WelcomeCrashLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Visar vad en kraschrapport innehåller.</value>
+  </data>
+  <data name="WelcomeCrashPrivacyLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Läs sekretessdetaljerna</value>
+  </data>
+  <data name="WelcomeCrashPrivacyLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Öppnar sekretessdetaljerna för kraschrapporter.</value>
+  </data>
+  <data name="WelcomeSkipBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Hoppa över välkomstskärmen</value>
+  </data>
+  <data name="WelcomeSkipBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Hoppar över konfigurationen och behåller standardinställningarna.</value>
+  </data>
+  <data name="WelcomeRecommendedBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Använd rekommenderade inställningar</value>
+  </data>
+  <data name="WelcomeRecommendedBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Tillämpar de rekommenderade inställningarna och avslutar.</value>
+  </data>
+  <data name="WelcomeBackBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Föregående välkomststeg</value>
+  </data>
+  <data name="WelcomeBackBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Går tillbaka till föregående steg.</value>
+  </data>
+  <data name="WelcomeNextBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Nästa välkomststeg</value>
+  </data>
+  <data name="WelcomeNextBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Går vidare till nästa steg.</value>
+  </data>
+  <data name="ChargeNoticePrimaryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Bekräfta det här valet</value>
+  </data>
+  <data name="ChargeNoticePrimaryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Bekräftar huvudvalet i det här meddelandet.</value>
+  </data>
+  <data name="ChargeNoticeSecondaryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Välj det andra alternativet</value>
+  </data>
+  <data name="ChargeNoticeSecondaryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Väljer det alternativa valet i det här meddelandet.</value>
+  </data>
+  <data name="ChargeApplyValue.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Tillämpa inmatad laddningsgräns</value>
+  </data>
+  <data name="ChargeApplyValue.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Tillämpar laddningsgränsen du skrev in.</value>
+  </data>
+  <data name="ChargeTopUpButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Ladda till 100 % en gång</value>
+  </data>
+  <data name="ChargeTopUpButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Laddar fullt en gång och återställer sedan gränsen.</value>
+  </data>
+  <data name="ChargeTopUpStop.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Stoppa toppladdning nu</value>
+  </data>
+  <data name="ChargeTopUpStop.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Avslutar toppladdningen och lägger tillbaka gränsen.</value>
+  </data>
+  <data name="ChargeRestoreButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Återställ datorns standardvärden</value>
+  </data>
+  <data name="ChargeRestoreButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Lägger tillbaka de ursprungliga laddningsinställningarna.</value>
+  </data>
+  <data name="ChargeResetButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Återställ appens sparade tillstånd</value>
+  </data>
+  <data name="ChargeResetButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Byter namn på den sparade tillståndsfilen; inget raderas.</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Sänker temperaturgränsen ett steg.</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Höjer temperaturgränsen ett steg.</value>
+  </data>
+  <data name="SupportCheckAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kontrollera enhetsstöd igen</value>
+  </data>
+  <data name="SupportCheckAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Kör den skrivskyddade stödkontrollen igen.</value>
+  </data>
+  <data name="SupportCopyReport.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kopiera diagnostikrapport</value>
+  </data>
+  <data name="SupportCopyReport.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Kopierar den skrivskyddade diagnostikrapporten.</value>
+  </data>
+  <data name="SupportSaveReport.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Spara diagnostikrapport</value>
+  </data>
+  <data name="SupportSaveReport.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Sparar diagnostikrapporten till en fil.</value>
+  </data>
+  <data name="PpmOpen.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Öppna Power Plan Manager</value>
+  </data>
+  <data name="PpmOpen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Öppnar appen Power Plan Manager.</value>
+  </data>
+  <data name="PpmGet.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Hämta Power Plan Manager</value>
+  </data>
+  <data name="PpmGet.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Öppnar Store-sidan för Power Plan Manager.</value>
+  </data>
+  <data name="SettingsAppearanceReset.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Återställ utseendeinställningar</value>
+  </data>
+  <data name="SettingsAppearanceReset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Återställer standardtema och standardfärger.</value>
+  </data>
+  <data name="SettingsWelcomeAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Visa välkomstskärmen igen</value>
+  </data>
+  <data name="SettingsWelcomeAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Öppnar välkomstgenomgången igen.</value>
+  </data>
+  <data name="SettingsCopyVersionBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kopiera versionsinformation</value>
+  </data>
+  <data name="SettingsCopyVersionBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Kopierar appversionen till urklipp.</value>
+  </data>
+  <data name="SettingsWhatsNewBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Se nyheter</value>
+  </data>
+  <data name="SettingsWhatsNewBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Visar de senaste ändringarna.</value>
+  </data>
+  <data name="SettingsFeedbackBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Skicka feedback online</value>
+  </data>
+  <data name="SettingsFeedbackBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Öppnar feedbacksidan.</value>
+  </data>
+  <data name="SettingsEmailBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Mejla support</value>
+  </data>
+  <data name="SettingsEmailBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Öppnar ett nytt mejl till supporten.</value>
+  </data>
+  <data name="SettingsPrivacyBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Läs integritetspolicy</value>
+  </data>
+  <data name="SettingsPrivacyBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Öppnar integritetspolicyn.</value>
+  </data>
+  <data name="SettingsDataFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Öppna datamappen</value>
+  </data>
+  <data name="SettingsDataFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Öppnar appens datamapp i Utforskaren.</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Se vad som skickas</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Visar vad en kraschrapport innehåller.</value>
+  </data>
+  <data name="WhatsNewCloseTip" xml:space="preserve">
+    <value>Stäng det här fönstret</value>
+  </data>
+  <data name="WhatsNewCloseHelp" xml:space="preserve">
+    <value>Stänger fönstret Nyheter.</value>
+  </data>
+  <data name="WhatsNewShowMeTip" xml:space="preserve">
+    <value>Öppna {0}</value>
+  </data>
+  <data name="SettingsLanguageTitle.Text" xml:space="preserve">
+    <value>Språk</value>
+  </data>
+  <data name="Language_PickerAccessible" xml:space="preserve">
+    <value>Språk</value>
+  </data>
+  <data name="Language_Sheet_Title" xml:space="preserve">
+    <value>Språk</value>
+  </data>
+  <data name="Language_Sheet_Open" xml:space="preserve">
+    <value>Byt språk</value>
+  </data>
+  <data name="Language_Sheet_Open_Tip" xml:space="preserve">
+    <value>Välj ett annat språk i listan</value>
+  </data>
+  <data name="Language_Sheet_Current" xml:space="preserve">
+    <value>Det här är språket som används. Välj ett annat för att byta; Battery Care Portal startar om för att tillämpa det.</value>
+  </data>
+  <data name="Language_Sheet_Choice" xml:space="preserve">
+    <value>Battery Care Portal startar om för att byta till {0}. Du kan gå tillbaka inom 30 sekunder.</value>
+  </data>
+  <data name="Language_Sheet_Blocked" xml:space="preserve">
+    <value>Språket kan inte ändras medan inställningsfilen kommer från en nyare Battery Care Portal.</value>
+  </data>
+  <data name="Language_ApplyButton" xml:space="preserve">
+    <value>Tillämpa</value>
+  </data>
+  <data name="Language_SwitchBody" xml:space="preserve">
+    <value>Battery Care Portal startar om. Du får frågan om du vill behålla det nya språket, och det går tillbaka av sig självt efter 30 sekunder om du inte gör det.</value>
+  </data>
+  <data name="Language_Keep_Title" xml:space="preserve">
+    <value>Behålla det här språket?</value>
+  </data>
+  <data name="Language_Keep_Body" xml:space="preserve">
+    <value>Battery Care Portal visas nu på {0}.</value>
+  </data>
+  <data name="Language_Keep_Countdown" xml:space="preserve">
+    <value>Går tillbaka om {0} sekunder.</value>
+  </data>
+  <data name="Language_Keep_Button" xml:space="preserve">
+    <value>Behåll</value>
+  </data>
+  <data name="Language_GoBack_Button" xml:space="preserve">
+    <value>Gå tillbaka</value>
+  </data>
+  <data name="Language_Close" xml:space="preserve">
+    <value>Stäng</value>
+  </data>
+  <data name="Language_Close_Tip" xml:space="preserve">
+    <value>Stäng den här panelen</value>
+  </data>
+</root>

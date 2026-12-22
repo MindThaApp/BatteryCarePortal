@@ -69,6 +69,18 @@ public sealed class BatterySettings
     /// <summary>Order and visibility of the tray pop-up tiles (see <see cref="Portal.Core.Tray.TrayTileLayout"/>); empty = default.</summary>
     public string TrayTiles { get; set; } = "";
 
+    /// <summary>BCP-47 tag of the display language; empty follows Windows.</summary>
+    public string Language { get; set; } = "";
+
+    /// <summary>Tag to go back to while a language switch is unconfirmed (empty = follow Windows).</summary>
+    public string? PendingLanguageRevert { get; set; }
+
+    /// <summary>When the unconfirmed language switch happened.</summary>
+    public DateTimeOffset? PendingLanguageRevertAt { get; set; }
+
+    /// <summary>The keep-this-language prompt wording in the previous language, captured while it was still running.</summary>
+    public Portal.Core.Localization.LanguagePromptText? PendingLanguageRevertText { get; set; }
+
     /// <summary>Remind to calibrate when the last calibration is older than this many days (0 = off).</summary>
     public int CalibrationReminderDays { get; set; }
 
@@ -116,6 +128,7 @@ public sealed class BatterySettings
         Calibration ??= new CalibrationProgress();
         Appearance = (Appearance ?? new Portal.Core.Theming.AppearanceSettings()).Normalize();
         TrayTiles ??= "";
+        Language ??= "";
         ScheduledTopUp ??= new ScheduledTopUpSettings();
         ScheduledTopUp.LeadHours = Math.Clamp(ScheduledTopUp.LeadHours, 1, 12);
         CalibrationReminderDays = CalibrationReminderDays <= 0 ? 0 : Math.Clamp(CalibrationReminderDays, 7, 180);

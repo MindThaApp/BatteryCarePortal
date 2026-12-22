@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="PowerFlowCharger" xml:space="preserve">
+    <value>Bộ sạc</value>
+  </data>
+  <data name="PowerFlowSystem" xml:space="preserve">
+    <value>Hệ thống</value>
+  </data>
+  <data name="PowerFlowBattery" xml:space="preserve">
+    <value>Pin</value>
+  </data>
+  <data name="PowerFlowWatts" xml:space="preserve">
+    <value>{0:0.0} W</value>
+  </data>
+  <data name="PowerFlowWattsEstimated" xml:space="preserve">
+    <value>≈ {0:0.0} W</value>
+  </data>
+  <data name="PowerFlowNoValue" xml:space="preserve">
+    <value>—</value>
+  </data>
+  <data name="PowerFlowAdapterRated" xml:space="preserve">
+    <value>Bộ sạc {0:0} W</value>
+  </data>
+  <data name="PowerFlowLineFormat" xml:space="preserve">
+    <value>{0} → {1}: {2} ({3})</value>
+  </data>
+  <data name="PowerFlowQualityMeasured" xml:space="preserve">
+    <value>đo được</value>
+  </data>
+  <data name="PowerFlowQualityEstimated" xml:space="preserve">
+    <value>ước tính</value>
+  </data>
+  <data name="PowerFlowQualityUnavailable" xml:space="preserve">
+    <value>PC này không báo cáo</value>
+  </data>
+  <data name="PowerFlowLegend" xml:space="preserve">
+    <value>Giá trị đo được lấy trực tiếp từ pin hoặc đồng hồ đo năng lượng của PC. ≈ đánh dấu giá trị ước tính tính từ các số đọc khác. — nghĩa là PC này không báo cáo giá trị đó.</value>
+  </data>
+  <data name="PowerWattsWhole" xml:space="preserve">
+    <value>{0:0} W</value>
+  </data>
+  <data name="PowerSharePercent" xml:space="preserve">
+    <value>{0:0}%</value>
+  </data>
+  <data name="PowerQualityMeasured" xml:space="preserve">
+    <value>Đo được</value>
+  </data>
+  <data name="PowerQualityEstimated" xml:space="preserve">
+    <value>Ước tính</value>
+  </data>
+  <data name="PowerQualityCalibrated" xml:space="preserve">
+    <value>Đã hiệu chuẩn</value>
+  </data>
+  <data name="PowerQualityUnavailable" xml:space="preserve">
+    <value>Không khả dụng</value>
+  </data>
+  <data name="PowerCategoryTotal" xml:space="preserve">
+    <value>Toàn bộ PC</value>
+  </data>
+  <data name="PowerCategoryCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="PowerCategoryGpu" xml:space="preserve">
+    <value>Đồ họa</value>
+  </data>
+  <data name="PowerCategoryMemory" xml:space="preserve">
+    <value>Bộ nhớ</value>
+  </data>
+  <data name="PowerCategoryStorage" xml:space="preserve">
+    <value>Lưu trữ</value>
+  </data>
+  <data name="PowerCategoryFans" xml:space="preserve">
+    <value>Quạt</value>
+  </data>
+  <data name="PowerCategoryMotherboard" xml:space="preserve">
+    <value>Bo mạch chủ</value>
+  </data>
+  <data name="PowerCategoryPeripherals" xml:space="preserve">
+    <value>Thiết bị ngoại vi</value>
+  </data>
+  <data name="PowerCategoryPsuLoss" xml:space="preserve">
+    <value>Tổn hao nguồn</value>
+  </data>
+  <data name="PowerCategoryUnaccounted" xml:space="preserve">
+    <value>Chưa tính đến</value>
+  </data>
+  <data name="PowerRowCollapsed" xml:space="preserve">
+    <value>đã thu gọn</value>
+  </data>
+  <data name="PowerRowExpanded" xml:space="preserve">
+    <value>đã mở rộng</value>
+  </data>
+  <data name="PowerPartWholePc" xml:space="preserve">
+    <value>Toàn bộ PC</value>
+  </data>
+  <data name="PowerPartCores" xml:space="preserve">
+    <value>Các nhân</value>
+  </data>
+  <data name="PowerPartCore" xml:space="preserve">
+    <value>Nhân</value>
+  </data>
+  <data name="PowerPartSoc" xml:space="preserve">
+    <value>SoC</value>
+  </data>
+  <data name="PowerPartMemoryController" xml:space="preserve">
+    <value>Bộ điều khiển bộ nhớ</value>
+  </data>
+  <data name="PowerPartIntegratedGraphics" xml:space="preserve">
+    <value>Đồ họa tích hợp</value>
+  </data>
+  <data name="PowerPartOtherCpu" xml:space="preserve">
+    <value>CPU khác</value>
+  </data>
+  <data name="PowerPartOtherGpu" xml:space="preserve">
+    <value>Đồ họa khác</value>
+  </data>
+  <data name="PowerPartGpuMemory" xml:space="preserve">
+    <value>Bộ nhớ đồ họa</value>
+  </data>
+  <data name="PowerPartUsbDevices" xml:space="preserve">
+    <value>Thiết bị USB</value>
+  </data>
+  <data name="PowerPartChipset" xml:space="preserve">
+    <value>Chipset và bo mạch</value>
+  </data>
+  <data name="PowerPartWiredNetwork" xml:space="preserve">
+    <value>Mạng có dây</value>
+  </data>
+  <data name="PowerPartWifi" xml:space="preserve">
+    <value>Wi-Fi và Bluetooth</value>
+  </data>
+  <data name="PowerPartAudio" xml:space="preserve">
+    <value>Âm thanh</value>
+  </data>
+  <data name="PowerFlowLockedComponents" xml:space="preserve">
+    <value>Thành phần</value>
+  </data>
+  <data name="PowerFlowListLocked" xml:space="preserve">
+    <value>Số liệu chi tiết cho từng bộ phận thuộc phiên bản Pro.</value>
+  </data>
+  <data name="PowerFlowListUnlock" xml:space="preserve">
+    <value>Mở khóa bằng Pro</value>
+  </data>
+  <data name="TipPowerQualityChip" xml:space="preserve">
+    <value>Cho biết tổng công suất được đọc từ đồng hồ đo hay do ứng dụng tính toán.</value>
+  </data>
+  <data name="TipPowerQualityMeasured" xml:space="preserve">
+    <value>Đọc từ cảm biến hoặc đồng hồ đo, nên đây là số liệu thực tế.</value>
+  </data>
+  <data name="TipPowerQualityEstimated" xml:space="preserve">
+    <value>Do ứng dụng tính từ loại linh kiện và mức độ hoạt động, không đọc từ cảm biến.</value>
+  </data>
+  <data name="TipPowerQualityCalibrated" xml:space="preserve">
+    <value>Số ước tính đã được hiệu chỉnh bằng số đọc từ đồng hồ đo điện gắn tường, nên sát với thực tế hơn.</value>
+  </data>
+  <data name="TipPowerQualityUnavailable" xml:space="preserve">
+    <value>PC này không cung cấp số đọc cho bộ phận này.</value>
+  </data>
+  <data name="PowerRiverTitle" xml:space="preserve">
+    <value>Nơi dòng điện đi qua</value>
+  </data>
+  <data name="PowerRiverHint" xml:space="preserve">
+    <value>Độ rộng của mỗi luồng tương ứng với công suất nó mang theo. Chọn một luồng để xem nó tách ra thành gì, và chọn lại để đóng. Luồng màu nhạt hơn có viền nét đứt là ước tính.</value>
+  </data>
+  <data name="PowerRiverSourceWall" xml:space="preserve">
+    <value>Ổ cắm</value>
+  </data>
+  <data name="PowerRiverSourceEstimated" xml:space="preserve">
+    <value>Tổng (ước tính)</value>
+  </data>
+  <data name="PowerRiverSourceLabel" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="PowerRiverLabel" xml:space="preserve">
+    <value>{0} {1} · {2}</value>
+  </data>
+  <data name="PowerRiverEmpty" xml:space="preserve">
+    <value>Đang chờ các số đọc công suất đầu tiên.</value>
+  </data>
+  <data name="PowerRiverListHeader" xml:space="preserve">
+    <value>Hiển thị dạng danh sách</value>
+  </data>
+  <data name="PowerRiverAutomation" xml:space="preserve">
+    <value>Biểu đồ dòng điện năng</value>
+  </data>
+  <data name="PowerRiverTipOpen" xml:space="preserve">
+    <value>Chọn để xem phần tách nhánh.</value>
+  </data>
+  <data name="PowerRiverTipClose" xml:space="preserve">
+    <value>Chọn để đóng.</value>
+  </data>
+  <data name="PowerCategoryBattery" xml:space="preserve">
+    <value>Pin</value>
+  </data>
+  <data name="PowerRiverSourceBattery" xml:space="preserve">
+    <value>Pin</value>
+  </data>
+  <data name="PowerRiverBatterySourceLabel" xml:space="preserve">
+    <value>Pin −{0:0} W</value>
+  </data>
+  <data name="PowerRiverFold" xml:space="preserve">
+    <value>Thu gọn biểu đồ</value>
+  </data>
+  <data name="PowerRiverUnfold" xml:space="preserve">
+    <value>Hiển thị biểu đồ</value>
+  </data>
+  <data name="TrayPowerFlowOther" xml:space="preserve">
+    <value>Khác</value>
+  </data>
+  <data name="TrayPowerFlowStream" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="TrayPowerFlowOpen" xml:space="preserve">
+    <value>Mở trang Nguồn</value>
+  </data>
+  <data name="PowerFlowMains" xml:space="preserve">
+    <value>Điện lưới</value>
+  </data>
+  <data name="PowerFlowIncoming" xml:space="preserve">
+    <value>Đầu vào</value>
+  </data>
+  <data name="PowerFlowDevicePc" xml:space="preserve">
+    <value>PC</value>
+  </data>
+  <data name="PowerFlowDeviceLaptop" xml:space="preserve">
+    <value>Máy tính xách tay</value>
+  </data>
+  <data name="PowerFlowPsuLoss" xml:space="preserve">
+    <value>Tổn hao PSU</value>
+  </data>
+  <data name="PowerFlowAdapterLoss" xml:space="preserve">
+    <value>Tổn hao bộ chuyển đổi</value>
+  </data>
+  <data name="PowerFlowCharging" xml:space="preserve">
+    <value>Đang sạc</value>
+  </data>
+  <data name="PowerRiverHintColumns" xml:space="preserve">
+    <value>Điện năng đi vào từ bên trái và chảy qua PC của bạn đến các bộ phận ở bên phải. Độ rộng của mỗi dải tương ứng với công suất nó mang theo. Chọn một bộ phận để xem cấu thành của nó và chọn lại để đóng. Các dải màu nhạt hơn là ước tính.</value>
+  </data>
+  <data name="PowerFlowChargingEndpoint" xml:space="preserve">
+    <value>Sạc pin</value>
+  </data>
+  <data name="PowerRiverTipBattery" xml:space="preserve">
+    <value>Chọn để xem chi tiết pin.</value>
+  </data>
+  <data name="PowerRiverHintContinuous" xml:space="preserve">
+    <value>Điện năng đi vào từ bên trái, chạy qua PC của bạn và tách ra đến các bộ phận ở bên phải. Độ rộng của mỗi luồng tương ứng với công suất nó mang theo. Chọn một bộ phận để xem cấu thành của nó và chọn lại để đóng. Chọn pin để xem chi tiết. Các luồng màu nhạt hơn là ước tính.</value>
+  </data>
+</root>

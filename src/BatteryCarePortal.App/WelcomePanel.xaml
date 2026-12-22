@@ -131,8 +131,7 @@
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
                                 <TextBlock x:Name="CrashLine" TextWrapping="Wrap" />
-                                <HyperlinkButton x:Name="CrashLink" x:Uid="WelcomeCrashLink" Padding="0" HorizontalAlignment="Left"
-                                                 AutomationProperties.Name="What's sent">
+                                <HyperlinkButton x:Name="CrashLink" x:Uid="WelcomeCrashLink" Padding="0" HorizontalAlignment="Left">
                                     <FlyoutBase.AttachedFlyout>
                                         <Flyout Placement="Bottom" ShouldConstrainToRootBounds="True">
                                             <StackPanel Spacing="10" Width="340" Padding="4">

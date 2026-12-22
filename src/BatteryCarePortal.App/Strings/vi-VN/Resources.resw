@@ -1,0 +1,1530 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppName" xml:space="preserve">
+    <value>Battery Care Portal</value>
+  </data>
+  <data name="TrayOpen" xml:space="preserve">
+    <value>Mở Battery Care</value>
+  </data>
+  <data name="TrayQuit" xml:space="preserve">
+    <value>Thoát</value>
+  </data>
+  <data name="NotifyLimitOffTitle" xml:space="preserve">
+    <value>Giới hạn sạc đang tắt — nhấp để bật lại</value>
+  </data>
+  <data name="NotifyLimitOffText" xml:space="preserve">
+    <value>Battery Care không thể tự bật lại giới hạn sạc cho bạn. Nhấp để mở trang Sạc.</value>
+  </data>
+  <data name="NavOverview.Content" xml:space="preserve">
+    <value>Tổng quan</value>
+  </data>
+  <data name="NavCharging.Content" xml:space="preserve">
+    <value>Sạc</value>
+  </data>
+  <data name="NavHeat.Content" xml:space="preserve">
+    <value>Bảo vệ nhiệt</value>
+  </data>
+  <data name="NavPowerFlow.Content" xml:space="preserve">
+    <value>Dòng điện năng</value>
+  </data>
+  <data name="NavHistory.Content" xml:space="preserve">
+    <value>Lịch sử</value>
+  </data>
+  <data name="NavSettings.Content" xml:space="preserve">
+    <value>Cài đặt</value>
+  </data>
+  <data name="TitleOverview.Text" xml:space="preserve">
+    <value>Tổng quan</value>
+  </data>
+  <data name="TitleCharging.Text" xml:space="preserve">
+    <value>Sạc</value>
+  </data>
+  <data name="TitleHeatProtection.Text" xml:space="preserve">
+    <value>Bảo vệ nhiệt</value>
+  </data>
+  <data name="TitlePowerFlow.Text" xml:space="preserve">
+    <value>Dòng điện năng</value>
+  </data>
+  <data name="TitleHistory.Text" xml:space="preserve">
+    <value>Lịch sử</value>
+  </data>
+  <data name="TitleSettings.Text" xml:space="preserve">
+    <value>Cài đặt</value>
+  </data>
+  <data name="TrayTipLevel" xml:space="preserve">
+    <value>Battery Care Portal: {0}%</value>
+  </data>
+  <data name="TrayTipCharging" xml:space="preserve">
+    <value>Battery Care Portal: {0}%, đang sạc</value>
+  </data>
+  <data name="OverviewSimulated.Text" xml:space="preserve">
+    <value>Pin mô phỏng</value>
+  </data>
+  <data name="BatteryCharging" xml:space="preserve">
+    <value>Đang sạc</value>
+  </data>
+  <data name="BatteryPluggedIn" xml:space="preserve">
+    <value>Đã cắm sạc, không sạc</value>
+  </data>
+  <data name="BatteryOnBattery" xml:space="preserve">
+    <value>Đang dùng pin</value>
+  </data>
+  <data name="BatteryRateIn" xml:space="preserve">
+    <value>Đang sạc ở mức {0}</value>
+  </data>
+  <data name="BatteryRateOut" xml:space="preserve">
+    <value>Đang tiêu thụ {0}</value>
+  </data>
+  <data name="SupportCardTitle.Text" xml:space="preserve">
+    <value>Hỗ trợ thiết bị</value>
+  </data>
+  <data name="SupportCheckAgain.Content" xml:space="preserve">
+    <value>Kiểm tra lại</value>
+  </data>
+  <data name="SupportCopyReport.Content" xml:space="preserve">
+    <value>Sao chép báo cáo chẩn đoán</value>
+  </data>
+  <data name="SupportSaveReport.Content" xml:space="preserve">
+    <value>Lưu báo cáo chẩn đoán</value>
+  </data>
+  <data name="SupportChecking" xml:space="preserve">
+    <value>Đang kiểm tra</value>
+  </data>
+  <data name="SupportCheckingNote" xml:space="preserve">
+    <value>Đang kiểm tra xem máy tính xách tay của bạn hỗ trợ gì. Không có gì bị thay đổi.</value>
+  </data>
+  <data name="SupportStateSupported" xml:space="preserve">
+    <value>Được hỗ trợ</value>
+  </data>
+  <data name="SupportStateOnTestList" xml:space="preserve">
+    <value>Trong danh sách thử nghiệm</value>
+  </data>
+  <data name="SupportStateMonitorMode" xml:space="preserve">
+    <value>Chế độ theo dõi</value>
+  </data>
+  <data name="SupportStateOneStepMissing" xml:space="preserve">
+    <value>Thiếu một bước</value>
+  </data>
+  <data name="SupportStateNoBattery" xml:space="preserve">
+    <value>Không có pin</value>
+  </data>
+  <data name="SupportTextSupported" xml:space="preserve">
+    <value>Giới hạn sạc hoạt động trên máy tính xách tay này.</value>
+  </data>
+  <data name="SupportTextOnTestList" xml:space="preserve">
+    <value>Chế độ theo dõi. {0} của bạn đang nằm trong danh sách thử nghiệm của chúng tôi. Giới hạn sạc vẫn tắt cho đến khi được xác nhận trên mẫu máy này.</value>
+  </data>
+  <data name="SupportTextMonitorMode" xml:space="preserve">
+    <value>Máy tính xách tay này không cung cấp giới hạn sạc mà ứng dụng có thể dùng an toàn. Bạn vẫn xem được tình trạng pin, dòng điện năng, lịch sử và nhận nhắc nhở rút sạc ở mức bạn chọn.</value>
+  </data>
+  <data name="SupportTextOneStepMissing" xml:space="preserve">
+    <value>Máy tính xách tay của bạn hỗ trợ giới hạn sạc, nhưng trình điều khiển quản lý năng lượng của nhà sản xuất chưa được cài đặt. Hãy cài đặt từ trang hỗ trợ của nhà sản xuất rồi kiểm tra lại.</value>
+  </data>
+  <data name="SupportTextNoBattery" xml:space="preserve">
+    <value>Máy tính này không có pin. Battery Care dành cho máy tính xách tay.</value>
+  </data>
+  <data name="SupportBrandFallback" xml:space="preserve">
+    <value>máy tính xách tay</value>
+  </data>
+  <data name="SupportLimitValue" xml:space="preserve">
+    <value>Giới hạn sạc hiện tại: {0}%</value>
+  </data>
+  <data name="SupportLimitNone" xml:space="preserve">
+    <value>Hiện chưa đặt giới hạn sạc</value>
+  </data>
+  <data name="SupportReportCopied" xml:space="preserve">
+    <value>Đã sao chép báo cáo chẩn đoán. Thao tác này chỉ đọc; không có gì bị thay đổi trên máy tính xách tay của bạn.</value>
+  </data>
+  <data name="SupportReportSaved" xml:space="preserve">
+    <value>Đã lưu báo cáo chẩn đoán vào {0}</value>
+  </data>
+  <data name="SupportReportFailed" xml:space="preserve">
+    <value>Không thể tạo báo cáo: {0}</value>
+  </data>
+  <data name="SupportTextOnTestListBeta" xml:space="preserve">
+    <value>Thử nghiệm Beta đang bật. {0} của bạn chưa được xác minh, vì vậy hãy coi giới hạn sạc là thử nghiệm: kiểm tra xem việc sạc có dừng ở mức bạn mong đợi không và dùng Khôi phục mặc định máy tính xách tay nếu có gì bất thường.</value>
+  </data>
+  <data name="DialogCancel" xml:space="preserve">
+    <value>Hủy</value>
+  </data>
+  <data name="ChargeLimitTitle.Text" xml:space="preserve">
+    <value>Giới hạn sạc</value>
+  </data>
+  <data name="ChargeBetaChip.Text" xml:space="preserve">
+    <value>Beta</value>
+  </data>
+  <data name="ChargeLimitSwitch.Header" xml:space="preserve">
+    <value>Giới hạn sạc</value>
+  </data>
+  <data name="ChargeLimitSwitch.OnContent" xml:space="preserve">
+    <value>Bật</value>
+  </data>
+  <data name="ChargeLimitSwitch.OffContent" xml:space="preserve">
+    <value>Tắt</value>
+  </data>
+  <data name="ChargeApplyValue.Content" xml:space="preserve">
+    <value>Áp dụng</value>
+  </data>
+  <data name="ChargeCapConservation" xml:space="preserve">
+    <value>Chế độ bảo toàn của máy tính xách tay giữ pin ở gần mức {0}%. Chỉ có thể bật hoặc tắt; phần cứng cơ sở sẽ quyết định mức này.</value>
+  </data>
+  <data name="ChargeCapRange" xml:space="preserve">
+    <value>Máy tính xách tay của bạn có thể dừng sạc ở bất kỳ mức nào từ {0}% đến {1}%.</value>
+  </data>
+  <data name="ChargeCapFixed" xml:space="preserve">
+    <value>Máy tính xách tay của bạn hỗ trợ các mức giới hạn sạc này.</value>
+  </data>
+  <data name="ChargeReadBackOn" xml:space="preserve">
+    <value>Máy tính xách tay báo cáo: dừng sạc ở {0}%.</value>
+  </data>
+  <data name="ChargeReadBackConservationOn" xml:space="preserve">
+    <value>Máy tính xách tay báo cáo: chế độ bảo toàn đang bật (giữ gần {0}%).</value>
+  </data>
+  <data name="ChargeReadBackOff" xml:space="preserve">
+    <value>Máy tính xách tay báo cáo: không có giới hạn sạc.</value>
+  </data>
+  <data name="ChargeReadBackUnknown" xml:space="preserve">
+    <value>Ứng dụng không thể đọc cài đặt hiện tại. {0}</value>
+  </data>
+  <data name="ChargeRestoreTitle.Text" xml:space="preserve">
+    <value>Khôi phục mặc định máy tính xách tay</value>
+  </data>
+  <data name="ChargeRestoreText.Text" xml:space="preserve">
+    <value>Đưa các cài đặt sạc trở lại trạng thái máy tính xách tay của bạn có trước khi ứng dụng này lần đầu thay đổi chúng, sau đó đọc lại để xác nhận. Hãy làm việc này trước khi gỡ cài đặt ứng dụng.</value>
+  </data>
+  <data name="ChargeRestoreButton.Content" xml:space="preserve">
+    <value>Khôi phục mặc định máy tính xách tay</value>
+  </data>
+  <data name="ChargeRestoreConfirmTitle" xml:space="preserve">
+    <value>Khôi phục mặc định máy tính xách tay?</value>
+  </data>
+  <data name="ChargeRestoreConfirmText" xml:space="preserve">
+    <value>Các cài đặt sạc sẽ quay về trạng thái máy tính xách tay của bạn có trước khi ứng dụng này lần đầu thay đổi chúng. Sau đó ứng dụng sẽ ngừng quản lý giới hạn sạc cho đến khi bạn bật lại.</value>
+  </data>
+  <data name="ChargeRestoreConfirmYes" xml:space="preserve">
+    <value>Khôi phục</value>
+  </data>
+  <data name="ChargeStatusBetaOff" xml:space="preserve">
+    <value>Mẫu máy tính xách tay này chưa được xác minh và thử nghiệm beta đang tắt, nên ứng dụng không thay đổi giới hạn sạc. Để giúp thử nghiệm, hãy bật thử nghiệm beta trong Cài đặt.</value>
+  </data>
+  <data name="ChargeStatusNotVerified" xml:space="preserve">
+    <value>Mẫu máy tính xách tay này chưa được xác minh và ứng dụng không thể đọc lại giới hạn sạc của máy, vì vậy giới hạn sạc vẫn ở chế độ chỉ đọc ngay cả khi bật thử nghiệm beta.</value>
+  </data>
+  <data name="ChargeStatusNotDetected" xml:space="preserve">
+    <value>Không tìm thấy giao diện giới hạn sạc cho máy tính xách tay này, nên không thể thay đổi gì.</value>
+  </data>
+  <data name="ChargeStatusPpmOwns" xml:space="preserve">
+    <value>Power Plan Manager đang quản lý giới hạn sạc trên máy tính này, nên ứng dụng này không thay đổi nó. Chỉ nên có một ứng dụng kiểm soát giới hạn: hãy tắt tính năng chăm sóc pin trong Power Plan Manager hoặc tiếp tục dùng ở đó.</value>
+  </data>
+  <data name="ChargeStatusPpmUnconfirmed" xml:space="preserve">
+    <value>Không thể xác nhận Power Plan Manager đã tắt điều khiển sạc hay chưa, nên ứng dụng này không thay đổi giới hạn. Hãy mở Power Plan Manager và kiểm tra xem tính năng chăm sóc pin đã tắt chưa, rồi thử lại.</value>
+  </data>
+  <data name="ChargeStatusNoBattery" xml:space="preserve">
+    <value>Máy tính này không có pin. Battery Care dành cho máy tính xách tay.</value>
+  </data>
+  <data name="ChargeStatusMonitorMode" xml:space="preserve">
+    <value>Chế độ theo dõi. Máy tính xách tay này không cung cấp giới hạn sạc mà ứng dụng có thể dùng an toàn, nên không có gì thay đổi. Tình trạng pin, dòng điện năng và lịch sử vẫn hoạt động.</value>
+  </data>
+  <data name="ChargeStatusOneStepMissing" xml:space="preserve">
+    <value>Máy tính xách tay của bạn hỗ trợ giới hạn sạc, nhưng trình điều khiển quản lý năng lượng của nhà sản xuất chưa được cài đặt. Hãy cài đặt rồi kiểm tra lại.</value>
+  </data>
+  <data name="ChargeStatusStateFileUnusable" xml:space="preserve">
+    <value>Không thể đọc cài đặt sạc đã lưu của ứng dụng, nên ứng dụng không thay đổi gì. Hãy đặt lại trạng thái ứng dụng bên dưới để bắt đầu mới. Cài đặt riêng của máy tính xách tay không bị chạm tới.</value>
+  </data>
+  <data name="ChargeStatusWriting" xml:space="preserve">
+    <value>Đang thay đổi giới hạn sạc và kiểm tra xem máy tính xách tay có nhận không.</value>
+  </data>
+  <data name="ChargeStatusNeedsElevation" xml:space="preserve">
+    <value>Thay đổi gần nhất cần quyền quản trị viên phê duyệt. Không có gì thay đổi.</value>
+  </data>
+  <data name="ChargeStatusCancelled" xml:space="preserve">
+    <value>Lời nhắc quản trị viên đã bị hủy. Không có gì thay đổi.</value>
+  </data>
+  <data name="ChargeStatusReadBackMismatch" xml:space="preserve">
+    <value>Máy tính xách tay không báo cáo cài đặt mới sau khi thay đổi, nên giới hạn có thể không hoạt động. Ứng dụng đã không thử lại.</value>
+  </data>
+  <data name="ChargeStatusChangedElsewhere" xml:space="preserve">
+    <value>Giới hạn sạc của máy tính xách tay đã bị thay đổi bên ngoài ứng dụng này. Hãy chọn cài đặt muốn giữ.</value>
+  </data>
+  <data name="ChargeStatusReapplyFailed" xml:space="preserve">
+    <value>Ứng dụng đã thử bật lại giới hạn sạc cho bạn nhưng máy tính xách tay không nhận. Ứng dụng sẽ không tự thử lại.</value>
+  </data>
+  <data name="ChargeStatusNeedsReapply" xml:space="preserve">
+    <value>Giới hạn sạc của bạn vẫn chưa được bật lại. Hãy đặt lại khi bạn sẵn sàng.</value>
+  </data>
+  <data name="ChargeStatusTopUp" xml:space="preserve">
+    <value>Đang sạc đầy lên 100%. Khi ứng dụng đang chạy, giới hạn {0}% của bạn sẽ tự bật lại khi pin đầy hoặc lúc {1}.</value>
+  </data>
+  <data name="ChargeStatusUnreadable" xml:space="preserve">
+    <value>Hiện tại ứng dụng không thể đọc giới hạn sạc từ máy tính xách tay của bạn, nên không thể biết nó đang bật hay tắt.</value>
+  </data>
+  <data name="ChargeStatusOn" xml:space="preserve">
+    <value>Giới hạn sạc đang bật. Máy tính xách tay dừng sạc gần mức {0}% và giữ tại đó, ngay cả khi đóng ứng dụng này.</value>
+  </data>
+  <data name="ChargeStatusOff" xml:space="preserve">
+    <value>Giới hạn sạc đang tắt. Máy tính xách tay sẽ sạc lên 100%.</value>
+  </data>
+  <data name="OverviewLimitTick" xml:space="preserve">
+    <value>Giới hạn {0}%</value>
+  </data>
+  <data name="OverviewTodayTitle.Text" xml:space="preserve">
+    <value>Hôm nay</value>
+  </data>
+  <data name="OverviewTodayEmptyTitle" xml:space="preserve">
+    <value>Hôm nay vẫn yên ắng</value>
+  </data>
+  <data name="OverviewTodayEmpty" xml:space="preserve">
+    <value>Các thời điểm sạc, cắm nguồn và pin yếu sẽ xuất hiện tại đây khi xảy ra.</value>
+  </data>
+  <data name="OverviewTodayEmptyAction" xml:space="preserve">
+    <value>Xem lịch sử</value>
+  </data>
+  <data name="TodayUnplugged" xml:space="preserve">
+    <value>Đã rút sạc lúc {0}</value>
+  </data>
+  <data name="TodayPluggedIn" xml:space="preserve">
+    <value>Đã cắm sạc lúc {0}</value>
+  </data>
+  <data name="TodayChargingStarted" xml:space="preserve">
+    <value>Bắt đầu sạc lúc {0}</value>
+  </data>
+  <data name="TodayChargingStopped" xml:space="preserve">
+    <value>Dừng sạc lúc {0}</value>
+  </data>
+  <data name="ChargeResultApplied" xml:space="preserve">
+    <value>Xong. Máy tính xách tay của bạn báo cáo cài đặt mới.</value>
+  </data>
+  <data name="ChargeResultNotConfirmed" xml:space="preserve">
+    <value>Thay đổi đã được thực hiện và kiểm tra bằng quyền quản trị viên, nhưng tự ứng dụng không thể đọc lại.</value>
+  </data>
+  <data name="ChargeResultNeedsElevation" xml:space="preserve">
+    <value>Thay đổi này cần quyền quản trị viên phê duyệt. Không có gì thay đổi.</value>
+  </data>
+  <data name="ChargeResultCancelled" xml:space="preserve">
+    <value>Lời nhắc quản trị viên đã bị hủy. Không có gì thay đổi.</value>
+  </data>
+  <data name="ChargeResultMismatch" xml:space="preserve">
+    <value>Máy tính xách tay không báo cáo cài đặt mới sau khi thay đổi, nên có thể chưa có tác dụng. Ứng dụng đã không thử lại. {0}</value>
+  </data>
+  <data name="ChargeResultBusy" xml:space="preserve">
+    <value>Một thay đổi khác vẫn đang chạy.</value>
+  </data>
+  <data name="ChargeResultNothingToRestore" xml:space="preserve">
+    <value>Ứng dụng này chưa từng thay đổi cài đặt sạc của máy tính xách tay, nên không có gì để khôi phục.</value>
+  </data>
+  <data name="ChargeResultFailed" xml:space="preserve">
+    <value>Thay đổi không thành công. {0}</value>
+  </data>
+  <data name="ChargeNoticeReapplyTitle" xml:space="preserve">
+    <value>Giới hạn sạc vẫn chưa được khôi phục</value>
+  </data>
+  <data name="ChargeNoticeReapplyText" xml:space="preserve">
+    <value>Ứng dụng không thể tự bật lại giới hạn sạc. Có thể cần quyền quản trị viên phê duyệt.</value>
+  </data>
+  <data name="ChargeNoticeReapplyFailedText" xml:space="preserve">
+    <value>Ứng dụng đã thử bật lại giới hạn sạc, nhưng máy tính xách tay không nhận thay đổi. Ứng dụng không tự thử lại.</value>
+  </data>
+  <data name="ChargeNoticePutBack" xml:space="preserve">
+    <value>Đặt lại như cũ</value>
+  </data>
+  <data name="ChargeResetText.Text" xml:space="preserve">
+    <value>Không thể đọc trạng thái giới hạn sạc đã lưu của ứng dụng. Khôi phục mặc định máy tính xách tay vẫn hoạt động. Để bắt đầu mới, hãy đặt lại trạng thái ứng dụng: tệp được giữ lại dưới tên mới, không có gì bị xóa và cài đặt máy tính xách tay không bị thay đổi.</value>
+  </data>
+  <data name="ChargeResetButton.Content" xml:space="preserve">
+    <value>Đặt lại trạng thái ứng dụng</value>
+  </data>
+  <data name="ChargeNoticeChangedTitle" xml:space="preserve">
+    <value>Giới hạn sạc đã bị thay đổi bên ngoài ứng dụng này</value>
+  </data>
+  <data name="ChargeNoticeUseApp" xml:space="preserve">
+    <value>Dùng cài đặt của ứng dụng</value>
+  </data>
+  <data name="ChargeNoticeKeepLaptop" xml:space="preserve">
+    <value>Giữ cài đặt của máy</value>
+  </data>
+  <data name="SettingsDeviceSupportTitle.Text" xml:space="preserve">
+    <value>Hỗ trợ thiết bị</value>
+  </data>
+  <data name="SettingsCrashTitle.Text" xml:space="preserve">
+    <value>Quyền riêng tư</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.Content" xml:space="preserve">
+    <value>Nội dung được gửi</value>
+  </data>
+  <data name="CrashWhatsSent" xml:space="preserve">
+    <value>Nội dung được gửi</value>
+  </data>
+  <data name="SettingsCrashSwitch.Header" xml:space="preserve">
+    <value>Gửi báo cáo sự cố ẩn danh</value>
+  </data>
+  <data name="SettingsCrashSwitch.OnContent" xml:space="preserve">
+    <value>Bật</value>
+  </data>
+  <data name="SettingsCrashSwitch.OffContent" xml:space="preserve">
+    <value>Tắt</value>
+  </data>
+  <data name="SettingsCrashNote.Text" xml:space="preserve">
+    <value>Mặc định bật và bạn có thể tắt bất cứ lúc nào. Báo cáo chứa thông tin lỗi và vị trí xảy ra trong ứng dụng. Không bao giờ chứa tên hoặc đường dẫn tệp, tên của bạn, tên PC, địa chỉ IP, số sê-ri pin hay lịch sử pin. Báo cáo được lưu trong 90 ngày.</value>
+  </data>
+  <data name="SettingsBetaSwitch.Header" xml:space="preserve">
+    <value>Hỗ trợ thử nghiệm giới hạn sạc trên các hãng khác (beta)</value>
+  </data>
+  <data name="SettingsBetaSwitch.OnContent" xml:space="preserve">
+    <value>Bật</value>
+  </data>
+  <data name="SettingsBetaSwitch.OffContent" xml:space="preserve">
+    <value>Tắt</value>
+  </data>
+  <data name="SettingsBetaWarning.Text" xml:space="preserve">
+    <value>Thử nghiệm beta cho phép ứng dụng thay đổi giới hạn sạc trên các máy tính xách tay chưa được xác minh. Tính năng này dùng cài đặt phần cứng cơ sở của chính nhà sản xuất, đọc lại mọi thay đổi và từ chối thay đổi nào không đọc lại được. Mật khẩu phần cứng cơ sở sẽ chặn tính năng này. Hoàn tác thay đổi bằng Khôi phục mặc định máy tính xách tay hoặc trong thiết lập phần cứng cơ sở của máy.</value>
+  </data>
+  <data name="SettingsBetaReadOnly.Text" xml:space="preserve">
+    <value>Máy tính xách tay ASUS vẫn ở chế độ chỉ đọc ngay cả trong bản beta, vì phần cứng cơ sở của chúng không thể báo cáo giới hạn hiện tại.</value>
+  </data>
+  <data name="SettingsBetaConfirmTitle" xml:space="preserve">
+    <value>Bật thử nghiệm beta?</value>
+  </data>
+  <data name="SettingsBetaConfirmText" xml:space="preserve">
+    <value>Mẫu máy tính xách tay của bạn chưa được xác minh với ứng dụng này. Bật tùy chọn này cho phép ứng dụng thay đổi cài đặt sạc phần cứng cơ sở vốn chỉ mới được kiểm tra trên các mẫu máy khác. Ứng dụng luôn lưu giá trị gốc trước, đọc lại mọi thay đổi và không bao giờ thử lại thay đổi thất bại. Nếu có gì bất thường, hãy dùng Khôi phục mặc định máy tính xách tay hoặc thiết lập phần cứng cơ sở của máy.</value>
+  </data>
+  <data name="SettingsBetaConfirmYes" xml:space="preserve">
+    <value>Bật thử nghiệm beta</value>
+  </data>
+  <data name="SettingsBetaOffTitle" xml:space="preserve">
+    <value>Tắt thử nghiệm beta?</value>
+  </data>
+  <data name="SettingsBetaOffText" xml:space="preserve">
+    <value>Những thay đổi ứng dụng đã thực hiện trong lúc thử nghiệm beta vẫn còn trên máy tính xách tay. Để hoàn tác, hãy dùng Khôi phục mặc định máy tính xách tay trên trang Sạc trước khi tắt thử nghiệm beta.</value>
+  </data>
+  <data name="SettingsBetaOffYes" xml:space="preserve">
+    <value>Tắt</value>
+  </data>
+  <data name="SettingsBetaFailed" xml:space="preserve">
+    <value>Không thể thay đổi cài đặt. {0}</value>
+  </data>
+  <data name="WindowTitleSimulated" xml:space="preserve">
+    <value>Pin mô phỏng</value>
+  </data>
+  <data name="FlyoutLimitTitle" xml:space="preserve">
+    <value>Giới hạn sạc</value>
+  </data>
+  <data name="FlyoutLimitOn" xml:space="preserve">
+    <value>Giữ gần mức {0}% trên máy này</value>
+  </data>
+  <data name="FlyoutLimitOff" xml:space="preserve">
+    <value>Sạc đến 100%</value>
+  </data>
+  <data name="FlyoutLimitFailed" xml:space="preserve">
+    <value>Giới hạn chưa được thay đổi. Mở Battery Care Portal để xem chi tiết.</value>
+  </data>
+  <data name="FlyoutBusy" xml:space="preserve">
+    <value>Một thay đổi khác vẫn đang chạy. Hãy thử lại sau giây lát.</value>
+  </data>
+  <data name="FlyoutMayHaveChanged" xml:space="preserve">
+    <value>Thay đổi chưa hoàn tất, nên giới hạn có thể đã thay đổi. Mở Battery Care Portal để kiểm tra.</value>
+  </data>
+  <data name="FlyoutOpen" xml:space="preserve">
+    <value>Mở Battery Care Portal</value>
+  </data>
+  <data name="FlyoutNoBattery" xml:space="preserve">
+    <value>Không tìm thấy pin.</value>
+  </data>
+  <data name="TrayTipSentence" xml:space="preserve">
+    <value>{0}% · {1}</value>
+  </data>
+  <data name="ChargeTopUpTitle.Text" xml:space="preserve">
+    <value>Sạc đầy tạm thời</value>
+  </data>
+  <data name="ChargeTopUpText" xml:space="preserve">
+    <value>Sạc đến 100% một lần rồi quay lại giới hạn. Khi ứng dụng chạy trong khay hệ thống, giới hạn sẽ quay lại khi pin đầy hoặc sau {0} giờ.</value>
+  </data>
+  <data name="ChargeTopUpRunning" xml:space="preserve">
+    <value>Đang sạc đầy tạm thời. Khi ứng dụng đang chạy, giới hạn sẽ quay lại khi pin đầy hoặc lúc {0}. Nhấn Dừng sạc đầy tạm thời để đặt lại ngay.</value>
+  </data>
+  <data name="ChargeTopUpButton.Content" xml:space="preserve">
+    <value>Sạc đầy tạm thời lên 100%</value>
+  </data>
+  <data name="ChargeTopUpStop.Content" xml:space="preserve">
+    <value>Dừng sạc đầy tạm thời</value>
+  </data>
+  <data name="FlyoutTopUp" xml:space="preserve">
+    <value>Sạc đầy tạm thời lên 100%</value>
+  </data>
+  <data name="FlyoutStopTopUp" xml:space="preserve">
+    <value>Dừng sạc đầy tạm thời</value>
+  </data>
+  <data name="ToastLimitReachedTitle" xml:space="preserve">
+    <value>Đang giữ ở mức {0}%</value>
+  </data>
+  <data name="ToastLimitReachedText" xml:space="preserve">
+    <value>Máy tính xách tay đã dừng sạc ở mức giới hạn. Pin được nghỉ ngơi trong khi bạn vẫn cắm nguồn.</value>
+  </data>
+  <data name="ToastUnplugTitle" xml:space="preserve">
+    <value>Pin ở mức {0}%</value>
+  </data>
+  <data name="ToastUnplugText" xml:space="preserve">
+    <value>Bạn có thể rút sạc ngay bây giờ. Máy tính xách tay này tiếp tục sạc vì không có giới hạn sạc mà ứng dụng có thể sử dụng.</value>
+  </data>
+  <data name="ToastPlugInTitle" xml:space="preserve">
+    <value>Pin ở mức {0}%</value>
+  </data>
+  <data name="ToastPlugInText" xml:space="preserve">
+    <value>Hãy sớm cắm sạc.</value>
+  </data>
+  <data name="ToastTopUpFullTitle" xml:space="preserve">
+    <value>Pin đã đầy</value>
+  </data>
+  <data name="ToastTopUpFullText" xml:space="preserve">
+    <value>Đã hoàn tất sạc đầy tạm thời. Giới hạn {0}% của bạn đã bật lại.</value>
+  </data>
+  <data name="ToastTopUpEndedTitle" xml:space="preserve">
+    <value>Đã kết thúc sạc đầy tạm thời</value>
+  </data>
+  <data name="ToastTopUpEndedText" xml:space="preserve">
+    <value>Thời gian sạc đầy tạm thời đã hết ở mức {1}%. Giới hạn {0}% của bạn đã bật lại.</value>
+  </data>
+  <data name="SettingsNotificationsTitle.Text" xml:space="preserve">
+    <value>Thông báo</value>
+  </data>
+  <data name="SettingsNotifyLimit.Header" xml:space="preserve">
+    <value>Đã đạt giới hạn</value>
+  </data>
+  <data name="SettingsNotifyPlugIn" xml:space="preserve">
+    <value>Cắm sạc ở mức {0}%</value>
+  </data>
+  <data name="SettingsNotifyTopUp.Header" xml:space="preserve">
+    <value>Hoàn tất sạc đầy tạm thời</value>
+  </data>
+  <data name="SettingsNotificationsNote.Text" xml:space="preserve">
+    <value>Thông báo cần ứng dụng chạy trong khay hệ thống. Chúng không phát âm thanh và mỗi loại hiển thị tối đa một lần mỗi 30 phút. Trên máy tính xách tay không có giới hạn sạc mà ứng dụng có thể dùng, "Đã đạt giới hạn" sẽ nhắc bạn rút sạc thay thế.</value>
+  </data>
+  <data name="SettingsNotifyFailed" xml:space="preserve">
+    <value>Không thể lưu cài đặt. {0}</value>
+  </data>
+  <data name="PFStateCharging" xml:space="preserve">
+    <value>Đang sạc</value>
+  </data>
+  <data name="PFStatePluggedIn" xml:space="preserve">
+    <value>Đã cắm sạc</value>
+  </data>
+  <data name="PFStateOnBattery" xml:space="preserve">
+    <value>Đang dùng pin</value>
+  </data>
+  <data name="PFStateNoBattery" xml:space="preserve">
+    <value>Không có pin</value>
+  </data>
+  <data name="PFLineCharging" xml:space="preserve">
+    <value>Bộ sạc truyền {0} vào pin.</value>
+  </data>
+  <data name="PFLinePluggedIn" xml:space="preserve">
+    <value>Đã kết nối bộ sạc và pin không nhận sạc.</value>
+  </data>
+  <data name="PFLineOnBattery" xml:space="preserve">
+    <value>Pin truyền {0} cho máy tính xách tay.</value>
+  </data>
+  <data name="PFLineNoBattery" xml:space="preserve">
+    <value>Máy tính này không có pin, nên không có dòng điện năng nào để hiển thị.</value>
+  </data>
+  <data name="PFSystemNotReported" xml:space="preserve">
+    <value>Máy tính xách tay này không báo cáo công suất cấp cho máy.</value>
+  </data>
+  <data name="PFBatteryNotReported" xml:space="preserve">
+    <value>Pin không báo cáo công suất của mình.</value>
+  </data>
+  <data name="PFTimeLeft" xml:space="preserve">
+    <value>Còn {0} khi dùng pin.</value>
+  </data>
+  <data name="HeatSwitchHeader" xml:space="preserve">
+    <value>Giảm áp lực sạc khi pin nóng</value>
+  </data>
+  <data name="HeatNow" xml:space="preserve">
+    <value>Pin hiện {0} · kích hoạt trên {1} · bình thường lại ở {2}</value>
+  </data>
+  <data name="HeatNoReading" xml:space="preserve">
+    <value>Máy tính xách tay này không báo cáo nhiệt độ pin, nên không thể dùng tính năng bảo vệ nhiệt tại đây.</value>
+  </data>
+  <data name="HeatThresholdTitle" xml:space="preserve">
+    <value>Ngưỡng</value>
+  </data>
+  <data name="HeatThresholdRange" xml:space="preserve">
+    <value>30 đến 60 °C</value>
+  </data>
+  <data name="HeatWhatTitle" xml:space="preserve">
+    <value>Cách hoạt động trên máy này</value>
+  </data>
+  <data name="HeatBehPause" xml:space="preserve">
+    <value>Trong khi đang sạc đầy tạm thời và pin giữ trên ngưỡng của bạn qua hai lần kiểm tra liên tiếp, ứng dụng sẽ kết thúc sớm lượt sạc đầy tạm thời, bật lại giới hạn sạc và thông báo cho bạn. Ứng dụng không tạm dừng sạc và không thay đổi bất cứ thứ gì khác.</value>
+  </data>
+  <data name="HeatBehTopUp" xml:space="preserve">
+    <value>Trong khi đang sạc đầy tạm thời và pin giữ trên ngưỡng của bạn qua hai lần kiểm tra liên tiếp, ứng dụng sẽ kết thúc sớm lượt sạc đầy tạm thời, bật lại giới hạn sạc và thông báo cho bạn. Máy tính xách tay này không thể tạm dừng sạc, nên ứng dụng không tuyên bố làm được điều đó và cũng không làm gì khác.</value>
+  </data>
+  <data name="HeatBehMonitor" xml:space="preserve">
+    <value>Ứng dụng không thể thay đổi giới hạn sạc trên máy tính xách tay này, nên chỉ có thể hiển thị nhiệt độ và nhắc nhở bạn.</value>
+  </data>
+  <data name="HeatEndTopUpSwitch.Header" xml:space="preserve">
+    <value>Kết thúc sớm sạc đầy tạm thời khi pin ấm</value>
+  </data>
+  <data name="ToastTopUpHotTitle" xml:space="preserve">
+    <value>Đã kết thúc sớm sạc đầy tạm thời vì pin ấm</value>
+  </data>
+  <data name="ToastTopUpHotText" xml:space="preserve">
+    <value>Giới hạn {0}% của bạn đã bật lại.</value>
+  </data>
+  <data name="HeatNotActive" xml:space="preserve">
+    <value>Đây là hành động tự động duy nhất. Ngoài lúc sạc đầy tạm thời, ứng dụng chỉ hiển thị nhiệt độ và giữ ngưỡng của bạn.</value>
+  </data>
+  <data name="HeatScaleNow" xml:space="preserve">
+    <value>Hiện {0}</value>
+  </data>
+  <data name="HeatScaleThreshold" xml:space="preserve">
+    <value>Ngưỡng {0}</value>
+  </data>
+  <data name="HeatScaleAria" xml:space="preserve">
+    <value>Thang nhiệt độ từ 20 đến 60 độ, pin ở mức {0}, ngưỡng ở mức {1}</value>
+  </data>
+  <data name="HeatUnknown" xml:space="preserve">
+    <value>không rõ</value>
+  </data>
+  <data name="HistoryRangeDay" xml:space="preserve">
+    <value>24 giờ qua</value>
+  </data>
+  <data name="HistoryRangeWeek" xml:space="preserve">
+    <value>7 ngày qua</value>
+  </data>
+  <data name="HistoryRangeMonth" xml:space="preserve">
+    <value>30 ngày qua</value>
+  </data>
+  <data name="HistoryLevelTitle" xml:space="preserve">
+    <value>Mức sạc</value>
+  </data>
+  <data name="HistoryWattsTitle" xml:space="preserve">
+    <value>Công suất pin</value>
+  </data>
+  <data name="HistoryHealthTitle" xml:space="preserve">
+    <value>Tình trạng pin</value>
+  </data>
+  <data name="HistoryShowTable" xml:space="preserve">
+    <value>Hiển thị dạng bảng</value>
+  </data>
+  <data name="HistoryShowChart" xml:space="preserve">
+    <value>Hiển thị dạng biểu đồ</value>
+  </data>
+  <data name="HistoryNoData" xml:space="preserve">
+    <value>Chưa có dữ liệu nào được ghi cho khoảng thời gian này. Ứng dụng ghi mỗi phút một lần khi đang chạy.</value>
+  </data>
+  <data name="HistoryNoWatts" xml:space="preserve">
+    <value>Máy tính xách tay này không báo cáo công suất pin, nên không có gì để vẽ biểu đồ.</value>
+  </data>
+  <data name="HistoryNoHealth" xml:space="preserve">
+    <value>Chưa có giá trị tình trạng pin nào được ghi. Mỗi ngày lưu một lần khi máy tính xách tay báo cáo.</value>
+  </data>
+  <data name="HistoryStartedNote" xml:space="preserve">
+    <value>Lịch sử bắt đầu từ {0}. Thời gian trước đó sẽ trống.</value>
+  </data>
+  <data name="HistorySimulatedNote" xml:space="preserve">
+    <value>Dữ liệu mẫu cho pin mô phỏng. Dữ liệu này không được lưu.</value>
+  </data>
+  <data name="HistoryLevelSummary" xml:space="preserve">
+    <value>Mức sạc, {0}. Mới nhất {1}, thấp nhất {2}, cao nhất {3}.</value>
+  </data>
+  <data name="HistoryWattsSummary" xml:space="preserve">
+    <value>Công suất pin, {0}. Mới nhất {1}, thấp nhất {2}, cao nhất {3}. Trên 0 nghĩa là pin đang sạc, dưới 0 nghĩa là pin đang cấp nguồn cho máy tính xách tay.</value>
+  </data>
+  <data name="HistoryHealthSummary" xml:space="preserve">
+    <value>Tình trạng pin từ {0}: {1}, hiện tại {2}, thay đổi {3} điểm{4}.</value>
+  </data>
+  <data name="HistoryHealthSingle" xml:space="preserve">
+    <value>Tình trạng pin: {0} vào {1}. Cần ít nhất hai ngày để xem xu hướng.</value>
+  </data>
+  <data name="HistoryHealthNote" xml:space="preserve">
+    <value>Tình trạng pin là ước tính của chính pin: dung lượng sạc đầy hiện tại so với dung lượng thiết kế. Biểu đồ cố ý dùng thang đầy đủ từ 0 đến 100 để mức hao mòn nhỏ trông đúng với tỷ lệ nhỏ của nó. Dao động nhẹ lên xuống là bình thường.</value>
+  </data>
+  <data name="HistoryCyclesPart" xml:space="preserve">
+    <value>, {0} chu kỳ</value>
+  </data>
+  <data name="HistoryColTime" xml:space="preserve">
+    <value>Thời gian</value>
+  </data>
+  <data name="HistoryColDate" xml:space="preserve">
+    <value>Ngày</value>
+  </data>
+  <data name="HistoryColAverage" xml:space="preserve">
+    <value>Trung bình</value>
+  </data>
+  <data name="HistoryColLowest" xml:space="preserve">
+    <value>Thấp nhất</value>
+  </data>
+  <data name="HistoryColHighest" xml:space="preserve">
+    <value>Cao nhất</value>
+  </data>
+  <data name="HistoryColHealth" xml:space="preserve">
+    <value>Tình trạng</value>
+  </data>
+  <data name="HistoryColCycles" xml:space="preserve">
+    <value>Chu kỳ</value>
+  </data>
+  <data name="HistoryCharging" xml:space="preserve">
+    <value>đang sạc</value>
+  </data>
+  <data name="HistoryDischarging" xml:space="preserve">
+    <value>đang xả</value>
+  </data>
+  <data name="HistoryTableName" xml:space="preserve">
+    <value>{0} dạng bảng</value>
+  </data>
+  <data name="PpmCardTitle.Text" xml:space="preserve">
+    <value>Gói năng lượng</value>
+  </data>
+  <data name="PpmCardText.Text" xml:space="preserve">
+    <value>Battery Care Portal phụ trách việc sạc. Power Plan Manager phụ trách gói năng lượng và quạt.</value>
+  </data>
+  <data name="PpmOpen.Content" xml:space="preserve">
+    <value>Mở Power Plan Manager</value>
+  </data>
+  <data name="PpmGet.Content" xml:space="preserve">
+    <value>Tải Power Plan Manager</value>
+  </data>
+  <data name="PpmOpenFailed" xml:space="preserve">
+    <value>Không thể mở Power Plan Manager. {0}</value>
+  </data>
+  <data name="SettingsWelcomeAgain.Content" xml:space="preserve">
+    <value>Hiển thị lại màn hình chào mừng</value>
+  </data>
+  <data name="WelcomeHelloTitle" xml:space="preserve">
+    <value>Xin chào, chào mừng đến với Battery Care Portal</value>
+  </data>
+  <data name="WelcomeWhyBody" xml:space="preserve">
+    <value>Giữ pin dưới mức đầy trong phần lớn thời gian trong ngày giúp làm chậm quá trình chai pin, để pin phục vụ bạn lâu hơn. Không có gì thay đổi cho đến khi bạn chọn.</value>
+  </data>
+  <data name="WelcomeLimitTitle" xml:space="preserve">
+    <value>Chọn giới hạn sạc</value>
+  </data>
+  <data name="WelcomeLimitTitleOff" xml:space="preserve">
+    <value>Giới thiệu về giới hạn sạc</value>
+  </data>
+  <data name="WelcomeLimitBody" xml:space="preserve">
+    <value>80% là lựa chọn hằng ngày hợp lý: pin không bị giữ ở mức đầy mà vẫn còn nhiều dung lượng để dùng. Bạn có thể thay đổi bất cứ lúc nào và sạc đầy tạm thời lên 100% khi cần thêm pin.</value>
+  </data>
+  <data name="WelcomeLimitBodyOff" xml:space="preserve">
+    <value>Hiện không có giới hạn nào để chọn trên máy tính xách tay này. Ứng dụng vẫn hiển thị pin và gửi nhắc nhở cho bạn.</value>
+  </data>
+  <data name="WelcomeLimitValue" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="WelcomeLimitValueCaption" xml:space="preserve">
+    <value>Giới hạn mà ứng dụng này sẽ dùng. Không có gì được đặt cho đến khi bạn nhấn nút.</value>
+  </data>
+  <data name="WelcomeLimitUnavailableTitle" xml:space="preserve">
+    <value>Tại sao không có nút</value>
+  </data>
+  <data name="WelcomeTrayTitle" xml:space="preserve">
+    <value>Tìm chúng tôi trong khay hệ thống</value>
+  </data>
+  <data name="WelcomeTrayBody" xml:space="preserve">
+    <value>Biểu tượng pin nằm cạnh đồng hồ. Nhấp trái để xem nhanh, nhấp phải để mở menu.</value>
+  </data>
+  <data name="WelcomeTrayIllustration" xml:space="preserve">
+    <value>Hình minh họa góc thanh tác vụ với biểu tượng Battery Care Portal cạnh đồng hồ</value>
+  </data>
+  <data name="WelcomeCrashLine" xml:space="preserve">
+    <value>Gửi báo cáo sự cố để các lỗi được khắc phục nhanh chóng. Báo cáo không bao giờ chứa tệp hoặc tên của bạn.</value>
+  </data>
+  <data name="WelcomeCrashLinkName" xml:space="preserve">
+    <value>Nội dung được gửi trong báo cáo sự cố</value>
+  </data>
+  <data name="WelcomeCrashSent" xml:space="preserve">
+    <value>Đã gửi: báo cáo kỹ thuật về sự cố đã xảy ra, kèm phiên bản ứng dụng và Windows.</value>
+  </data>
+  <data name="WelcomeCrashNotSent" xml:space="preserve">
+    <value>Không bao giờ gửi: tệp của bạn, tên tệp hoặc thư mục, tên hoặc tài khoản của bạn, hay địa chỉ IP của bạn.</value>
+  </data>
+  <data name="WelcomeCrashRetention" xml:space="preserve">
+    <value>Báo cáo được lưu trong 90 ngày. Tắt tính năng này bằng công tắc, ngay bây giờ hoặc sau này trong Cài đặt.</value>
+  </data>
+  <data name="WelcomeCrashPrivacy" xml:space="preserve">
+    <value>Đọc trang quyền riêng tư</value>
+  </data>
+  <data name="WelcomeStartupText" xml:space="preserve">
+    <value>Mở trong khay hệ thống khi bạn đăng nhập. Tắt trừ khi bạn bật lên.</value>
+  </data>
+  <data name="WelcomeRemindersTitle" xml:space="preserve">
+    <value>Nhắc nhở</value>
+  </data>
+  <data name="WelcomeRemindersText" xml:space="preserve">
+    <value>Đạt giới hạn, cắm sạc khi pin yếu, hoàn tất sạc đầy tạm thời. Chọn mục muốn nhận trong Cài đặt.</value>
+  </data>
+  <data name="WelcomeFreeLine" xml:space="preserve">
+    <value>Mọi tính năng trong ứng dụng đều miễn phí.</value>
+  </data>
+  <data name="WelcomeMoreBelow" xml:space="preserve">
+    <value>Xem thêm bên dưới</value>
+  </data>
+  <data name="FirstRunSkip" xml:space="preserve">
+    <value>Bỏ qua lúc này</value>
+  </data>
+  <data name="FirstRunRecommended" xml:space="preserve">
+    <value>Bắt đầu với cài đặt khuyến nghị</value>
+  </data>
+  <data name="FirstRunWindowTitle" xml:space="preserve">
+    <value>Chào mừng đến với Battery Care Portal</value>
+  </data>
+  <data name="FirstRunPrefsTitle" xml:space="preserve">
+    <value>Biến nó thành của bạn</value>
+  </data>
+  <data name="FirstRunTrayText" xml:space="preserve">
+    <value>Battery Care Portal nằm trong khay hệ thống, cạnh đồng hồ. Nếu bạn không thấy biểu tượng pin, hãy mở mũi tên cho các biểu tượng ẩn. Nhấp để mở bảng bật lên nhanh, hoặc nhấp phải để mở menu.</value>
+  </data>
+  <data name="FirstRunFreeText" xml:space="preserve">
+    <value>Mọi tính năng trong ứng dụng đều miễn phí. Không có gì phải mua và không có gì phải mở khóa.</value>
+  </data>
+  <data name="FirstRunBack" xml:space="preserve">
+    <value>Quay lại</value>
+  </data>
+  <data name="FirstRunNext" xml:space="preserve">
+    <value>Tiếp</value>
+  </data>
+  <data name="FirstRunDone" xml:space="preserve">
+    <value>Xong</value>
+  </data>
+  <data name="FirstRunStepOf" xml:space="preserve">
+    <value>Bước {0}/{1}</value>
+  </data>
+  <data name="FirstRunWelcomeTitle" xml:space="preserve">
+    <value>Chào mừng đến với Battery Care Portal</value>
+  </data>
+  <data name="FirstRunWelcomeText" xml:space="preserve">
+    <value>Ứng dụng này giữ cho pin máy tính xách tay của bạn khỏe mạnh. Nó có thể giữ mức sạc ở ngưỡng thấp hơn, nhắc bạn khi nào nên rút sạc và cho thấy pin đang hoạt động ra sao. Không có gì thay đổi cho đến khi bạn chọn, và bạn có thể bỏ qua bất kỳ bước nào.</value>
+  </data>
+  <data name="FirstRunCheckTitle" xml:space="preserve">
+    <value>Máy tính xách tay của bạn</value>
+  </data>
+  <data name="FirstRunChecking" xml:space="preserve">
+    <value>Đang kiểm tra xem máy tính xách tay của bạn hỗ trợ gì. Không có gì bị thay đổi.</value>
+  </data>
+  <data name="FirstRunActionOfferChargeLimit" xml:space="preserve">
+    <value>Tin vui: giới hạn sạc hoạt động trên máy tính xách tay này. Bước tiếp theo cho phép bạn bật nó lên.</value>
+  </data>
+  <data name="FirstRunActionPowerPlanManagerOwnsCharging" xml:space="preserve">
+    <value>Giới hạn sạc hoạt động trên máy tính xách tay này, nhưng Power Plan Manager đã quản lý việc sạc. Chỉ nên có một ứng dụng đặt giới hạn, nên ứng dụng này nhường quyền đó cho Power Plan Manager.</value>
+  </data>
+  <data name="FirstRunActionInstallMakerDriver" xml:space="preserve">
+    <value>Thiếu một bước: không tìm thấy phần mềm hoặc trình điều khiển pin của nhà sản xuất. Hãy cài đặt từ nhà sản xuất máy tính xách tay hoặc Windows Update, rồi dùng Kiểm tra lại trên trang Tổng quan. Cho đến lúc đó, ứng dụng sẽ hiển thị pin và gửi nhắc nhở.</value>
+  </data>
+  <data name="FirstRunActionConsiderBetaTesting" xml:space="preserve">
+    <value>Máy tính xách tay của bạn nằm trong danh sách thử nghiệm của chúng tôi, nên giới hạn sạc tạm thời vẫn tắt. Bạn có thể tham gia thử nghiệm trong Cài đặt. Cho đến lúc đó, ứng dụng sẽ hiển thị pin và gửi nhắc nhở.</value>
+  </data>
+  <data name="FirstRunActionUseReminders" xml:space="preserve">
+    <value>Máy tính xách tay này không có giới hạn sạc mà ứng dụng có thể dùng. Ứng dụng sẽ hiển thị pin và nhắc bạn rút sạc.</value>
+  </data>
+  <data name="FirstRunActionNothingToDo" xml:space="preserve">
+    <value>Không tìm thấy pin, nên không có gì cần chăm sóc trên thiết bị này.</value>
+  </data>
+  <data name="FirstRunLimitTitle" xml:space="preserve">
+    <value>Bật giới hạn sạc?</value>
+  </data>
+  <data name="FirstRunLimitText" xml:space="preserve">
+    <value>Máy tính xách tay tự giữ giới hạn ngay cả khi đóng ứng dụng này. Bạn có thể sạc đầy tạm thời lên 100% bất cứ lúc nào và Khôi phục mặc định máy tính xách tay luôn sẵn sàng. Windows có thể hỏi quyền.</value>
+  </data>
+  <data name="FirstRunLimitTurnOn" xml:space="preserve">
+    <value>Bật giới hạn sạc</value>
+  </data>
+  <data name="FirstRunLimitDone" xml:space="preserve">
+    <value>Giới hạn sạc đang bật.</value>
+  </data>
+  <data name="FirstRunLimitNotDone" xml:space="preserve">
+    <value>Giới hạn chưa được thay đổi. {0} Bạn có thể thử lại trên trang Sạc.</value>
+  </data>
+  <data name="FirstRunLimitNotDoneNoReason" xml:space="preserve">
+    <value>Giới hạn chưa được thay đổi. Bạn có thể thử lại trên trang Sạc.</value>
+  </data>
+  <data name="FirstRunPpmTitle" xml:space="preserve">
+    <value>Power Plan Manager</value>
+  </data>
+  <data name="FirstRunPpmText" xml:space="preserve">
+    <value>Power Plan Manager đã được cài đặt và đang bật tính năng chăm sóc pin, nên nó đặt giới hạn sạc. Battery Care Portal sẽ không ghi đè giới hạn trong lúc đó. Bạn có thể tắt tùy chọn đó trong Power Plan Manager nếu muốn ứng dụng này tiếp quản.</value>
+  </data>
+  <data name="FirstRunStartupTitle" xml:space="preserve">
+    <value>Khởi động cùng Windows?</value>
+  </data>
+  <data name="FirstRunStartupText" xml:space="preserve">
+    <value>Khởi động trong khay hệ thống khi bạn đăng nhập để các nhắc nhở và giới hạn sạc được chăm lo. Tùy chọn này tắt trừ khi bạn bật lên.</value>
+  </data>
+  <data name="FirstRunStartupSwitch" xml:space="preserve">
+    <value>Khởi động cùng Windows</value>
+  </data>
+  <data name="FirstRunStartupBlocked" xml:space="preserve">
+    <value>Windows đã tắt mục này trong cài đặt Khởi động, nên không thể bật từ đây.</value>
+  </data>
+  <data name="FirstRunStartupFailed" xml:space="preserve">
+    <value>Không thể bật Khởi động cùng Windows. {0}</value>
+  </data>
+  <data name="FirstRunNotifyTitle" xml:space="preserve">
+    <value>Thông báo</value>
+  </data>
+  <data name="FirstRunNotifyText" xml:space="preserve">
+    <value>Chọn các nhắc nhở bạn muốn. Chúng không phát ra âm thanh.</value>
+  </data>
+  <data name="FirstRunNotifyLimit" xml:space="preserve">
+    <value>Đã đạt giới hạn</value>
+  </data>
+  <data name="FirstRunNotifyPlugIn" xml:space="preserve">
+    <value>Cắm sạc khi pin yếu</value>
+  </data>
+  <data name="FirstRunNotifyTopUp" xml:space="preserve">
+    <value>Hoàn tất sạc đầy tạm thời</value>
+  </data>
+  <data name="FirstRunCrashTitle" xml:space="preserve">
+    <value>Báo cáo sự cố</value>
+  </data>
+  <data name="FirstRunCrashText" xml:space="preserve">
+    <value>Gửi báo cáo sự cố ẩn danh để lỗi được sửa nhanh hơn. Không có thông tin cá nhân nào được gửi và bạn có thể tắt bất kỳ lúc nào.</value>
+  </data>
+  <data name="FirstRunCrashSwitch" xml:space="preserve">
+    <value>Gửi báo cáo sự cố ẩn danh</value>
+  </data>
+  <data name="FirstRunFinishTitle" xml:space="preserve">
+    <value>Bạn đã sẵn sàng</value>
+  </data>
+  <data name="FirstRunFinishText" xml:space="preserve">
+    <value>Tìm ứng dụng trong khay hệ thống bất cứ lúc nào. Bạn có thể thay đổi mọi thứ trong Cài đặt, và mục Hiển thị lại màn hình chào mừng cũng ở đó.</value>
+  </data>
+  <data name="SettingsAboutTitle.Text" xml:space="preserve">
+    <value>Giới thiệu</value>
+  </data>
+  <data name="SettingsAboutVersion" xml:space="preserve">
+    <value>Phiên bản {0}</value>
+  </data>
+  <data name="SettingsAboutLicence" xml:space="preserve">
+    <value>Miễn phí - bao gồm mọi tính năng</value>
+  </data>
+  <data name="SettingsAboutCopy" xml:space="preserve">
+    <value>Sao chép</value>
+  </data>
+  <data name="SettingsAboutCopyName" xml:space="preserve">
+    <value>Sao chép phiên bản</value>
+  </data>
+  <data name="SettingsAboutWhatsNew" xml:space="preserve">
+    <value>Có gì mới</value>
+  </data>
+  <data name="SettingsAboutEmail" xml:space="preserve">
+    <value>Gửi email cho chúng tôi</value>
+  </data>
+  <data name="SettingsAboutFeedback" xml:space="preserve">
+    <value>Gửi phản hồi</value>
+  </data>
+  <data name="SettingsAboutPrivacy" xml:space="preserve">
+    <value>Chính sách quyền riêng tư</value>
+  </data>
+  <data name="SettingsAboutDataFolder" xml:space="preserve">
+    <value>Mở thư mục dữ liệu</value>
+  </data>
+  <data name="SettingsAboutFailed" xml:space="preserve">
+    <value>Không thể mở mục đó. {0}</value>
+  </data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>Có gì mới</value>
+  </data>
+  <data name="WhatsNewHeading" xml:space="preserve">
+    <value>Có gì mới trong {0}</value>
+  </data>
+  <data name="WhatsNewClose" xml:space="preserve">
+    <value>Đóng</value>
+  </data>
+  <data name="WhatsNewShowMe" xml:space="preserve">
+    <value>Chỉ cho tôi</value>
+  </data>
+  <data name="WhatsNewShowMeNamed" xml:space="preserve">
+    <value>Chỉ cho tôi: {0}</value>
+  </data>
+  <data name="SettingsAppearanceTitle.Text" xml:space="preserve">
+    <value>Giao diện</value>
+  </data>
+  <data name="AppearanceThemeSystem.Content" xml:space="preserve">
+    <value>Dùng cài đặt Windows</value>
+  </data>
+  <data name="AppearanceThemeLight.Content" xml:space="preserve">
+    <value>Sáng</value>
+  </data>
+  <data name="AppearanceThemeDark.Content" xml:space="preserve">
+    <value>Tối</value>
+  </data>
+  <data name="AppearanceThemeTitle.Text" xml:space="preserve">
+    <value>Chủ đề</value>
+  </data>
+  <data name="AppearanceThemeDesc.Text" xml:space="preserve">
+    <value>Sáng, tối hoặc theo Windows.</value>
+  </data>
+  <data name="AppearanceThemeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Chủ đề</value>
+  </data>
+  <data name="AppearanceAccentWindows.Content" xml:space="preserve">
+    <value>Màu nhấn Windows</value>
+  </data>
+  <data name="AppearanceAccentBlue.Content" xml:space="preserve">
+    <value>Xanh dương</value>
+  </data>
+  <data name="AppearanceAccentTeal.Content" xml:space="preserve">
+    <value>Xanh mòng két</value>
+  </data>
+  <data name="AppearanceAccentGreen.Content" xml:space="preserve">
+    <value>Xanh lá</value>
+  </data>
+  <data name="AppearanceAccentPurple.Content" xml:space="preserve">
+    <value>Tím</value>
+  </data>
+  <data name="AppearanceAccentOrange.Content" xml:space="preserve">
+    <value>Cam</value>
+  </data>
+  <data name="AppearanceAccentTitle.Text" xml:space="preserve">
+    <value>Màu nhấn</value>
+  </data>
+  <data name="AppearanceAccentDesc.Text" xml:space="preserve">
+    <value>Theo màu nhấn Windows hoặc chọn màu có sẵn.</value>
+  </data>
+  <data name="AppearanceAccentCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Màu nhấn</value>
+  </data>
+  <data name="AppearanceMaterialMica.Content" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+  <data name="AppearanceMaterialAcrylic.Content" xml:space="preserve">
+    <value>Acrylic</value>
+  </data>
+  <data name="AppearanceMaterialSolid.Content" xml:space="preserve">
+    <value>Đặc</value>
+  </data>
+  <data name="AppearanceMaterialTitle.Text" xml:space="preserve">
+    <value>Chất liệu cửa sổ</value>
+  </data>
+  <data name="AppearanceMaterialDesc.Text" xml:space="preserve">
+    <value>Hiệu ứng hiển thị phía sau ứng dụng. Màu đặc được dùng khi tắt độ trong suốt.</value>
+  </data>
+  <data name="AppearanceMaterialCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Chất liệu cửa sổ</value>
+  </data>
+  <data name="AppearanceCornersRounded.Content" xml:space="preserve">
+    <value>Bo tròn</value>
+  </data>
+  <data name="AppearanceCornersSquare.Content" xml:space="preserve">
+    <value>Vuông</value>
+  </data>
+  <data name="AppearanceCornersExtraRound.Content" xml:space="preserve">
+    <value>Bo tròn nhiều</value>
+  </data>
+  <data name="AppearanceCornersTitle.Text" xml:space="preserve">
+    <value>Góc</value>
+  </data>
+  <data name="AppearanceCornersDesc.Text" xml:space="preserve">
+    <value>Độ bo tròn của thẻ và điều khiển.</value>
+  </data>
+  <data name="AppearanceCornersCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Góc</value>
+  </data>
+  <data name="AppearanceDensityStandard.Content" xml:space="preserve">
+    <value>Chuẩn</value>
+  </data>
+  <data name="AppearanceDensityCompact.Content" xml:space="preserve">
+    <value>Gọn</value>
+  </data>
+  <data name="AppearanceDensityTitle.Text" xml:space="preserve">
+    <value>Mật độ</value>
+  </data>
+  <data name="AppearanceDensityDesc.Text" xml:space="preserve">
+    <value>Chế độ Gọn hiển thị nhiều nội dung hơn trên màn hình.</value>
+  </data>
+  <data name="AppearanceDensityCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Mật độ</value>
+  </data>
+  <data name="AppearanceTextSizeStandard.Content" xml:space="preserve">
+    <value>Chuẩn (100%)</value>
+  </data>
+  <data name="AppearanceTextSizeLarger.Content" xml:space="preserve">
+    <value>Lớn hơn (115%)</value>
+  </data>
+  <data name="AppearanceTextSizeLargest.Content" xml:space="preserve">
+    <value>Lớn nhất (130%)</value>
+  </data>
+  <data name="AppearanceTextSizeTitle.Text" xml:space="preserve">
+    <value>Cỡ chữ</value>
+  </data>
+  <data name="AppearanceTextSizeDesc.Text" xml:space="preserve">
+    <value>Tăng thêm một bậc trên cài đặt cỡ chữ của Windows.</value>
+  </data>
+  <data name="AppearanceTextSizeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Cỡ chữ</value>
+  </data>
+  <data name="AppearanceMotionFollowWindows.Content" xml:space="preserve">
+    <value>Theo Windows</value>
+  </data>
+  <data name="AppearanceMotionReduced.Content" xml:space="preserve">
+    <value>Giảm bớt</value>
+  </data>
+  <data name="AppearanceMotionOff.Content" xml:space="preserve">
+    <value>Tắt</value>
+  </data>
+  <data name="AppearanceMotionTitle.Text" xml:space="preserve">
+    <value>Chuyển động</value>
+  </data>
+  <data name="AppearanceMotionDesc.Text" xml:space="preserve">
+    <value>Giảm bớt chỉ giữ lại hiệu ứng mờ dần; Tắt sẽ vô hiệu hóa hoạt ảnh tùy chọn.</value>
+  </data>
+  <data name="AppearanceMotionCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Chuyển động</value>
+  </data>
+  <data name="SettingsAppearanceReset.Content" xml:space="preserve">
+    <value>Đặt lại giao diện</value>
+  </data>
+  <data name="SettingsAppearanceFailed" xml:space="preserve">
+    <value>Không thể lưu giao diện: {0}</value>
+  </data>
+  <data name="ChargeValueSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Giới hạn sạc</value>
+  </data>
+  <data name="ChargeValueCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Giới hạn sạc</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Giảm giới hạn nhiệt độ</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Giảm giới hạn nhiệt độ</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Tăng giới hạn nhiệt độ</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Tăng giới hạn nhiệt độ</value>
+  </data>
+  <data name="TrayOpenApp" xml:space="preserve">
+    <value>Mở ứng dụng</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Thoát</value>
+  </data>
+  <data name="TrayEditWidgets" xml:space="preserve">
+    <value>Chỉnh sửa tiện ích</value>
+  </data>
+  <data name="TrayDoneEditing" xml:space="preserve">
+    <value>Sửa xong</value>
+  </data>
+  <data name="TrayTileBattery" xml:space="preserve">
+    <value>Pin</value>
+  </data>
+  <data name="TrayTileTopUp" xml:space="preserve">
+    <value>Sạc đầy tạm thời</value>
+  </data>
+  <data name="TrayTileHeat" xml:space="preserve">
+    <value>Bảo vệ nhiệt</value>
+  </data>
+  <data name="TrayTileHealth" xml:space="preserve">
+    <value>Tình trạng pin</value>
+  </data>
+  <data name="TrayStateCharging" xml:space="preserve">
+    <value>Đang sạc</value>
+  </data>
+  <data name="TrayStatePlugged" xml:space="preserve">
+    <value>Đã cắm sạc</value>
+  </data>
+  <data name="TrayStateBattery" xml:space="preserve">
+    <value>Đang dùng pin</value>
+  </data>
+  <data name="TrayHeaderHolding" xml:space="preserve">
+    <value>Đang giữ ở mức {0}% · giới hạn sạc đang bật</value>
+  </data>
+  <data name="TrayHeaderCharging" xml:space="preserve">
+    <value>Đang sạc đến {0}% · giới hạn sạc đang bật</value>
+  </data>
+  <data name="TrayHeaderOn" xml:space="preserve">
+    <value>{0} · giới hạn sạc đang bật</value>
+  </data>
+  <data name="TrayHeaderOff" xml:space="preserve">
+    <value>{0} · giới hạn sạc đang tắt</value>
+  </data>
+  <data name="TrayHeaderTopUp" xml:space="preserve">
+    <value>{0} · đang sạc đầy tạm thời</value>
+  </data>
+  <data name="TrayValueOff" xml:space="preserve">
+    <value>Tắt</value>
+  </data>
+  <data name="TrayTopUpRunning" xml:space="preserve">
+    <value>Đang chạy</value>
+  </data>
+  <data name="TrayTopUpReady" xml:space="preserve">
+    <value>Sẵn sàng</value>
+  </data>
+  <data name="TrayHeatOn" xml:space="preserve">
+    <value>Bảo vệ đang bật</value>
+  </data>
+  <data name="TrayHeatOff" xml:space="preserve">
+    <value>Bảo vệ đang tắt</value>
+  </data>
+  <data name="TrayHeatHot" xml:space="preserve">
+    <value>Quá ấm</value>
+  </data>
+  <data name="TrayHealthCycles" xml:space="preserve">
+    <value>{0} chu kỳ sạc</value>
+  </data>
+  <data name="TrayShowTile" xml:space="preserve">
+    <value>Hiển thị {0}</value>
+  </data>
+  <data name="ChargeLimitSlider_HelpText" xml:space="preserve">
+    <value>Giới hạn sạc dưới 100% trên các máy tính xách tay được hỗ trợ để giảm chai pin.</value>
+  </data>
+  <data name="ChargeLimitSlider_Tooltip" xml:space="preserve">
+    <value>Đặt giới hạn sạc pin tối đa (20–100%)</value>
+  </data>
+  <data name="HealthChart_HelpText" xml:space="preserve">
+    <value>So sánh dung lượng sạc đầy hiện tại với dung lượng thiết kế ban đầu.</value>
+  </data>
+  <data name="HealthChart_Tooltip" xml:space="preserve">
+    <value>Xem lịch sử dung lượng pin theo thời gian</value>
+  </data>
+  <data name="Settings_DefaultChargeLimit_Description" xml:space="preserve">
+    <value>Phần trăm sạc tối đa mục tiêu.</value>
+  </data>
+  <data name="Settings_DefaultChargeLimit_DisplayName" xml:space="preserve">
+    <value>Giới hạn sạc mặc định (%)</value>
+  </data>
+  <data name="Settings_EnableChargeLimit_Description" xml:space="preserve">
+    <value>Giới hạn mức sạc pin tối đa trên phần cứng được hỗ trợ.</value>
+  </data>
+  <data name="Settings_EnableChargeLimit_DisplayName" xml:space="preserve">
+    <value>Bật giới hạn sạc</value>
+  </data>
+  <data name="Settings_LowBatteryLevel_Description" xml:space="preserve">
+    <value>Ngưỡng phần trăm để cảnh báo pin yếu.</value>
+  </data>
+  <data name="Settings_LowBatteryLevel_DisplayName" xml:space="preserve">
+    <value>Cảnh báo pin yếu (%)</value>
+  </data>
+  <data name="Error_AccessDenied_Message" xml:space="preserve">
+    <value>Bạn không có quyền truy cập tệp hoặc thư mục này.</value>
+  </data>
+  <data name="Error_AccessDenied_Recovery" xml:space="preserve">
+    <value>Kiểm tra quyền thư mục hoặc đăng nhập bằng tài khoản quản trị viên.</value>
+  </data>
+  <data name="Error_AccessDenied_Title" xml:space="preserve">
+    <value>Quyền truy cập bị từ chối</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Message" xml:space="preserve">
+    <value>Phần cứng cơ sở của máy tính xách tay không cung cấp điều khiển giới hạn sạc bằng phần mềm.</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Recovery" xml:space="preserve">
+    <value>Bạn vẫn có thể dùng Battery Care Portal để theo dõi dung lượng và độ chai pin theo thời gian.</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Title" xml:space="preserve">
+    <value>Không hỗ trợ giới hạn sạc</value>
+  </data>
+  <data name="Error_DiskFull_Message" xml:space="preserve">
+    <value>Không đủ dung lượng trống trên ổ đĩa đích để hoàn tất thao tác này.</value>
+  </data>
+  <data name="Error_DiskFull_Recovery" xml:space="preserve">
+    <value>Giải phóng dung lượng ổ đĩa hoặc chọn ổ đĩa khác.</value>
+  </data>
+  <data name="Error_DiskFull_Title" xml:space="preserve">
+    <value>Không đủ dung lượng đĩa</value>
+  </data>
+  <data name="Error_FileInUse_Message" xml:space="preserve">
+    <value>Một ứng dụng khác hiện đang sử dụng tệp này.</value>
+  </data>
+  <data name="Error_FileInUse_Recovery" xml:space="preserve">
+    <value>Đóng ứng dụng kia và thử lại.</value>
+  </data>
+  <data name="Error_FileInUse_Title" xml:space="preserve">
+    <value>Tệp đang được sử dụng</value>
+  </data>
+  <data name="Error_FileNotFound_Message" xml:space="preserve">
+    <value>Tệp này đã bị di chuyển hoặc xóa kể từ lần hiển thị cuối.</value>
+  </data>
+  <data name="Error_FileNotFound_Recovery" xml:space="preserve">
+    <value>Duyệt đến vị trí mới hoặc kiểm tra Thùng rác.</value>
+  </data>
+  <data name="Error_FileNotFound_Title" xml:space="preserve">
+    <value>Không tìm thấy tệp</value>
+  </data>
+  <data name="Error_GpuFallback_Message" xml:space="preserve">
+    <value>Không phát hiện thấy GPU tương thích, nên quá trình xử lý đã chuyển về CPU của bạn.</value>
+  </data>
+  <data name="Error_GpuFallback_Recovery" xml:space="preserve">
+    <value>Hiệu năng có thể chậm hơn. Hãy cập nhật trình điều khiển GPU hoặc chọn mô hình nhỏ hơn.</value>
+  </data>
+  <data name="Error_GpuFallback_Title" xml:space="preserve">
+    <value>Đang chạy trên CPU</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Message" xml:space="preserve">
+    <value>Không thể đọc tệp cài đặt của bạn và đã được khôi phục về mặc định.</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Recovery" xml:space="preserve">
+    <value>Xem lại các tùy chọn của bạn trong Cài đặt.</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Title" xml:space="preserve">
+    <value>Đã đặt lại cài đặt</value>
+  </data>
+  <data name="Shortcut_RefreshBatteryHealth_Tooltip" xml:space="preserve">
+    <value>Làm mới tình trạng pin (F5)</value>
+  </data>
+  <data name="ChargeLimitSlider_AutomationName" xml:space="preserve">
+    <value>thanh trượt giới hạn sạc</value>
+  </data>
+  <data name="HealthChart_AutomationName" xml:space="preserve">
+    <value>biểu đồ tình trạng pin</value>
+  </data>
+  <data name="TrayOpenAppBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Mở Battery Care Portal</value>
+  </data>
+  <data name="TrayOpenAppBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Mở cửa sổ ứng dụng chính.</value>
+  </data>
+  <data name="TrayEditWidgetsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Chỉnh sửa tiện ích khay hệ thống</value>
+  </data>
+  <data name="TrayEditWidgetsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Chuyển các tiện ích khay hệ thống sang chế độ chỉnh sửa.</value>
+  </data>
+  <data name="WelcomeActionBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Bật giới hạn sạc</value>
+  </data>
+  <data name="WelcomeActionBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Bật giới hạn sạc được khuyến nghị.</value>
+  </data>
+  <data name="WelcomeCrashLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Xem nội dung được gửi</value>
+  </data>
+  <data name="WelcomeCrashLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Hiển thị những gì có trong báo cáo sự cố.</value>
+  </data>
+  <data name="WelcomeCrashPrivacyLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Đọc chi tiết quyền riêng tư</value>
+  </data>
+  <data name="WelcomeCrashPrivacyLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Mở chi tiết quyền riêng tư của báo cáo sự cố.</value>
+  </data>
+  <data name="WelcomeSkipBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Bỏ qua màn hình chào mừng</value>
+  </data>
+  <data name="WelcomeSkipBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Bỏ qua thiết lập và giữ cài đặt mặc định.</value>
+  </data>
+  <data name="WelcomeRecommendedBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Dùng cài đặt khuyến nghị</value>
+  </data>
+  <data name="WelcomeRecommendedBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Áp dụng cài đặt khuyến nghị và hoàn tất.</value>
+  </data>
+  <data name="WelcomeBackBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Bước chào mừng trước</value>
+  </data>
+  <data name="WelcomeBackBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Quay lại bước trước.</value>
+  </data>
+  <data name="WelcomeNextBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Bước chào mừng tiếp theo</value>
+  </data>
+  <data name="WelcomeNextBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Chuyển sang bước tiếp theo.</value>
+  </data>
+  <data name="ChargeNoticePrimaryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Xác nhận lựa chọn này</value>
+  </data>
+  <data name="ChargeNoticePrimaryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Xác nhận lựa chọn chính trong thông báo này.</value>
+  </data>
+  <data name="ChargeNoticeSecondaryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Chọn tùy chọn kia</value>
+  </data>
+  <data name="ChargeNoticeSecondaryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Chọn phương án thay thế trong thông báo này.</value>
+  </data>
+  <data name="ChargeApplyValue.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Áp dụng giới hạn sạc đã nhập</value>
+  </data>
+  <data name="ChargeApplyValue.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Áp dụng giới hạn sạc bạn vừa nhập.</value>
+  </data>
+  <data name="ChargeTopUpButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Sạc đến 100% một lần</value>
+  </data>
+  <data name="ChargeTopUpButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Sạc đầy một lần rồi khôi phục giới hạn.</value>
+  </data>
+  <data name="ChargeTopUpStop.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Dừng sạc đầy tạm thời ngay</value>
+  </data>
+  <data name="ChargeTopUpStop.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Kết thúc sạc đầy tạm thời và bật lại giới hạn.</value>
+  </data>
+  <data name="ChargeRestoreButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Khôi phục mặc định máy tính xách tay</value>
+  </data>
+  <data name="ChargeRestoreButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Đưa các cài đặt sạc ban đầu trở lại.</value>
+  </data>
+  <data name="ChargeResetButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Đặt lại trạng thái ứng dụng đã lưu</value>
+  </data>
+  <data name="ChargeResetButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Đổi tên tệp trạng thái đã lưu; không có gì bị xóa.</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Giảm giới hạn nhiệt độ đi một mức.</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Tăng giới hạn nhiệt độ lên một mức.</value>
+  </data>
+  <data name="SupportCheckAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kiểm tra lại hỗ trợ thiết bị</value>
+  </data>
+  <data name="SupportCheckAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Chạy lại bước kiểm tra hỗ trợ chỉ đọc.</value>
+  </data>
+  <data name="SupportCopyReport.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Sao chép báo cáo chẩn đoán</value>
+  </data>
+  <data name="SupportCopyReport.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Sao chép báo cáo chẩn đoán chỉ đọc.</value>
+  </data>
+  <data name="SupportSaveReport.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Lưu báo cáo chẩn đoán</value>
+  </data>
+  <data name="SupportSaveReport.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Lưu báo cáo chẩn đoán thành tệp.</value>
+  </data>
+  <data name="PpmOpen.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Mở Power Plan Manager</value>
+  </data>
+  <data name="PpmOpen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Mở ứng dụng Power Plan Manager.</value>
+  </data>
+  <data name="PpmGet.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Tải Power Plan Manager</value>
+  </data>
+  <data name="PpmGet.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Mở trang Store của Power Plan Manager.</value>
+  </data>
+  <data name="SettingsAppearanceReset.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Đặt lại cài đặt giao diện</value>
+  </data>
+  <data name="SettingsAppearanceReset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Khôi phục chủ đề và màu sắc mặc định.</value>
+  </data>
+  <data name="SettingsWelcomeAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Hiển thị lại màn hình chào mừng</value>
+  </data>
+  <data name="SettingsWelcomeAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Mở lại phần hướng dẫn chào mừng.</value>
+  </data>
+  <data name="SettingsCopyVersionBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Sao chép chi tiết phiên bản</value>
+  </data>
+  <data name="SettingsCopyVersionBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Sao chép phiên bản ứng dụng vào khay nhớ tạm.</value>
+  </data>
+  <data name="SettingsWhatsNewBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Xem có gì mới</value>
+  </data>
+  <data name="SettingsWhatsNewBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Hiển thị các thay đổi mới nhất.</value>
+  </data>
+  <data name="SettingsFeedbackBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Gửi phản hồi trực tuyến</value>
+  </data>
+  <data name="SettingsFeedbackBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Mở trang phản hồi.</value>
+  </data>
+  <data name="SettingsEmailBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Gửi email hỗ trợ</value>
+  </data>
+  <data name="SettingsEmailBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Mở email mới gửi tới bộ phận hỗ trợ.</value>
+  </data>
+  <data name="SettingsPrivacyBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Đọc chính sách quyền riêng tư</value>
+  </data>
+  <data name="SettingsPrivacyBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Mở chính sách quyền riêng tư.</value>
+  </data>
+  <data name="SettingsDataFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Mở thư mục dữ liệu</value>
+  </data>
+  <data name="SettingsDataFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Mở thư mục dữ liệu ứng dụng trong Explorer.</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Xem nội dung được gửi</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Hiển thị những gì có trong báo cáo sự cố.</value>
+  </data>
+  <data name="WhatsNewCloseTip" xml:space="preserve">
+    <value>Đóng cửa sổ này</value>
+  </data>
+  <data name="WhatsNewCloseHelp" xml:space="preserve">
+    <value>Đóng cửa sổ có gì mới.</value>
+  </data>
+  <data name="WhatsNewShowMeTip" xml:space="preserve">
+    <value>Mở {0}</value>
+  </data>
+  <data name="SettingsLanguageTitle.Text" xml:space="preserve">
+    <value>Ngôn ngữ</value>
+  </data>
+  <data name="Language_PickerAccessible" xml:space="preserve">
+    <value>Ngôn ngữ</value>
+  </data>
+  <data name="Language_Sheet_Title" xml:space="preserve">
+    <value>Ngôn ngữ</value>
+  </data>
+  <data name="Language_Sheet_Open" xml:space="preserve">
+    <value>Đổi ngôn ngữ</value>
+  </data>
+  <data name="Language_Sheet_Open_Tip" xml:space="preserve">
+    <value>Chọn ngôn ngữ khác trong danh sách</value>
+  </data>
+  <data name="Language_Sheet_Current" xml:space="preserve">
+    <value>Đây là ngôn ngữ đang dùng. Chọn ngôn ngữ khác để chuyển; Battery Care Portal sẽ khởi động lại để áp dụng.</value>
+  </data>
+  <data name="Language_Sheet_Choice" xml:space="preserve">
+    <value>Battery Care Portal khởi động lại để chuyển sang {0}. Bạn có thể quay lại trong 30 giây.</value>
+  </data>
+  <data name="Language_Sheet_Blocked" xml:space="preserve">
+    <value>Không thể đổi ngôn ngữ khi tệp cài đặt đến từ Battery Care Portal mới hơn.</value>
+  </data>
+  <data name="Language_ApplyButton" xml:space="preserve">
+    <value>Áp dụng</value>
+  </data>
+  <data name="Language_SwitchBody" xml:space="preserve">
+    <value>Battery Care Portal sẽ khởi động lại. Bạn sẽ được hỏi có giữ ngôn ngữ mới không, và nếu không trả lời, ứng dụng tự quay lại sau 30 giây.</value>
+  </data>
+  <data name="Language_Keep_Title" xml:space="preserve">
+    <value>Giữ ngôn ngữ này?</value>
+  </data>
+  <data name="Language_Keep_Body" xml:space="preserve">
+    <value>Battery Care Portal hiện đang hiển thị {0}.</value>
+  </data>
+  <data name="Language_Keep_Countdown" xml:space="preserve">
+    <value>Quay lại sau {0} giây.</value>
+  </data>
+  <data name="Language_Keep_Button" xml:space="preserve">
+    <value>Giữ</value>
+  </data>
+  <data name="Language_GoBack_Button" xml:space="preserve">
+    <value>Quay lại</value>
+  </data>
+  <data name="Language_Close" xml:space="preserve">
+    <value>Đóng</value>
+  </data>
+  <data name="Language_Close_Tip" xml:space="preserve">
+    <value>Đóng bảng này</value>
+  </data>
+</root>

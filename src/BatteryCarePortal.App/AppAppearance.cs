@@ -60,6 +60,7 @@ internal static class AppAppearance
 
     private static void ApplyExtra(Window window, FrameworkElement root, AppearanceSettings settings, bool highContrast)
     {
+        root.FlowDirection = Strings.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
         root.RequestedTheme = ThemeOf(settings.Theme);
         ApplyMaterial(window, highContrast ? MaterialChoice.Solid : settings.Material);
     }
@@ -69,6 +70,7 @@ internal static class AppAppearance
     {
         _window = window;
         _root = root;
+        root.FlowDirection = Strings.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
         HookTextSize(root);
         root.ActualThemeChanged += (_, _) => { if (!_flipping && _current.Accent != AccentChoice.Windows) Apply(_current); };
         Apply(settings, refresh: false);

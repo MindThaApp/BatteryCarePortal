@@ -33,6 +33,7 @@ public sealed class TrayFlyoutWindow : Window
     public TrayFlyoutWindow()
     {
         AppIcon.Apply(this);
+        _panel.FlowDirection = Strings.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
         Content = _panel;
         _hwnd = WinRT.Interop.WindowNative.GetWindowHandle(this);
         _grace = DispatcherQueue.GetForCurrentThread().CreateTimer();

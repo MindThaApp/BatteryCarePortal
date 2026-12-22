@@ -1,0 +1,1530 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppName" xml:space="preserve">
+    <value>Battery Care Portal</value>
+  </data>
+  <data name="TrayOpen" xml:space="preserve">
+    <value>Battery Care'i aç</value>
+  </data>
+  <data name="TrayQuit" xml:space="preserve">
+    <value>Çıkış</value>
+  </data>
+  <data name="NotifyLimitOffTitle" xml:space="preserve">
+    <value>Şarj sınırı kapalı — geri açmak için tıkla</value>
+  </data>
+  <data name="NotifyLimitOffText" xml:space="preserve">
+    <value>Battery Care şarj sınırını kendi başına geri açamadı. Şarj sayfasını açmak için tıkla.</value>
+  </data>
+  <data name="NavOverview.Content" xml:space="preserve">
+    <value>Genel bakış</value>
+  </data>
+  <data name="NavCharging.Content" xml:space="preserve">
+    <value>Şarj</value>
+  </data>
+  <data name="NavHeat.Content" xml:space="preserve">
+    <value>Isı koruması</value>
+  </data>
+  <data name="NavPowerFlow.Content" xml:space="preserve">
+    <value>Güç akışı</value>
+  </data>
+  <data name="NavHistory.Content" xml:space="preserve">
+    <value>Geçmiş</value>
+  </data>
+  <data name="NavSettings.Content" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="TitleOverview.Text" xml:space="preserve">
+    <value>Genel bakış</value>
+  </data>
+  <data name="TitleCharging.Text" xml:space="preserve">
+    <value>Şarj</value>
+  </data>
+  <data name="TitleHeatProtection.Text" xml:space="preserve">
+    <value>Isı koruması</value>
+  </data>
+  <data name="TitlePowerFlow.Text" xml:space="preserve">
+    <value>Güç akışı</value>
+  </data>
+  <data name="TitleHistory.Text" xml:space="preserve">
+    <value>Geçmiş</value>
+  </data>
+  <data name="TitleSettings.Text" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="TrayTipLevel" xml:space="preserve">
+    <value>Battery Care Portal: %{0}</value>
+  </data>
+  <data name="TrayTipCharging" xml:space="preserve">
+    <value>Battery Care Portal: %{0}, şarj oluyor</value>
+  </data>
+  <data name="OverviewSimulated.Text" xml:space="preserve">
+    <value>Simüle edilmiş pil</value>
+  </data>
+  <data name="BatteryCharging" xml:space="preserve">
+    <value>Şarj oluyor</value>
+  </data>
+  <data name="BatteryPluggedIn" xml:space="preserve">
+    <value>Prize takılı, şarj olmuyor</value>
+  </data>
+  <data name="BatteryOnBattery" xml:space="preserve">
+    <value>Pilde</value>
+  </data>
+  <data name="BatteryRateIn" xml:space="preserve">
+    <value>{0} ile şarj oluyor</value>
+  </data>
+  <data name="BatteryRateOut" xml:space="preserve">
+    <value>{0} kullanıyor</value>
+  </data>
+  <data name="SupportCardTitle.Text" xml:space="preserve">
+    <value>Cihaz desteği</value>
+  </data>
+  <data name="SupportCheckAgain.Content" xml:space="preserve">
+    <value>Tekrar kontrol et</value>
+  </data>
+  <data name="SupportCopyReport.Content" xml:space="preserve">
+    <value>Tanılama raporunu kopyala</value>
+  </data>
+  <data name="SupportSaveReport.Content" xml:space="preserve">
+    <value>Tanılama raporunu kaydet</value>
+  </data>
+  <data name="SupportChecking" xml:space="preserve">
+    <value>Kontrol ediliyor</value>
+  </data>
+  <data name="SupportCheckingNote" xml:space="preserve">
+    <value>Dizüstü bilgisayarının neleri desteklediği kontrol ediliyor. Hiçbir şey değiştirilmez.</value>
+  </data>
+  <data name="SupportStateSupported" xml:space="preserve">
+    <value>Destekleniyor</value>
+  </data>
+  <data name="SupportStateOnTestList" xml:space="preserve">
+    <value>Test listesinde</value>
+  </data>
+  <data name="SupportStateMonitorMode" xml:space="preserve">
+    <value>İzleme modu</value>
+  </data>
+  <data name="SupportStateOneStepMissing" xml:space="preserve">
+    <value>Bir adım eksik</value>
+  </data>
+  <data name="SupportStateNoBattery" xml:space="preserve">
+    <value>Pil yok</value>
+  </data>
+  <data name="SupportTextSupported" xml:space="preserve">
+    <value>Şarj sınırı bu dizüstü bilgisayarda çalışıyor.</value>
+  </data>
+  <data name="SupportTextOnTestList" xml:space="preserve">
+    <value>İzleme modu. {0} cihazın test listemizde. Bu modelde doğrulanana kadar şarj sınırı kapalı kalır.</value>
+  </data>
+  <data name="SupportTextMonitorMode" xml:space="preserve">
+    <value>Bu dizüstü bilgisayar uygulamanın güvenle kullanabileceği bir şarj sınırı sunmuyor. Pil sağlığını, güç akışını, geçmişi ve seçtiğin seviyede prizden çekme hatırlatmasını yine de alırsın.</value>
+  </data>
+  <data name="SupportTextOneStepMissing" xml:space="preserve">
+    <value>Dizüstü bilgisayarın şarj sınırını destekliyor ancak üreticinin enerji yönetimi sürücüsü yüklü değil. Üreticinin destek sitesinden yükleyip tekrar kontrol et.</value>
+  </data>
+  <data name="SupportTextNoBattery" xml:space="preserve">
+    <value>Bu bilgisayarda pil yok. Battery Care dizüstü bilgisayarlar içindir.</value>
+  </data>
+  <data name="SupportBrandFallback" xml:space="preserve">
+    <value>dizüstü bilgisayar</value>
+  </data>
+  <data name="SupportLimitValue" xml:space="preserve">
+    <value>Geçerli şarj sınırı: %{0}</value>
+  </data>
+  <data name="SupportLimitNone" xml:space="preserve">
+    <value>Şu anda ayarlı bir şarj sınırı yok</value>
+  </data>
+  <data name="SupportReportCopied" xml:space="preserve">
+    <value>Tanılama raporu kopyalandı. Salt okunurdu; dizüstü bilgisayarında hiçbir şey değiştirilmedi.</value>
+  </data>
+  <data name="SupportReportSaved" xml:space="preserve">
+    <value>Tanılama raporu {0} konumuna kaydedildi</value>
+  </data>
+  <data name="SupportReportFailed" xml:space="preserve">
+    <value>Rapor oluşturulamadı: {0}</value>
+  </data>
+  <data name="SupportTextOnTestListBeta" xml:space="preserve">
+    <value>Beta testi açık. {0} cihazın henüz doğrulanmadı, bu nedenle şarj sınırını bir test gibi değerlendir: şarjın beklediğin yerde durup durmadığını kontrol et ve bir sorun görünürse Dizüstü varsayılanlarını geri yükle seçeneğini kullan.</value>
+  </data>
+  <data name="DialogCancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="ChargeLimitTitle.Text" xml:space="preserve">
+    <value>Şarj sınırı</value>
+  </data>
+  <data name="ChargeBetaChip.Text" xml:space="preserve">
+    <value>Beta</value>
+  </data>
+  <data name="ChargeLimitSwitch.Header" xml:space="preserve">
+    <value>Şarjı sınırla</value>
+  </data>
+  <data name="ChargeLimitSwitch.OnContent" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="ChargeLimitSwitch.OffContent" xml:space="preserve">
+    <value>Kapalı</value>
+  </data>
+  <data name="ChargeApplyValue.Content" xml:space="preserve">
+    <value>Uygula</value>
+  </data>
+  <data name="ChargeCapConservation" xml:space="preserve">
+    <value>Dizüstü bilgisayarının koruma modu (conservation mode) pili %{0} civarında tutar. Yalnızca açık veya kapalı olabilir; seviyeyi üretici yazılımı belirler.</value>
+  </data>
+  <data name="ChargeCapRange" xml:space="preserve">
+    <value>Dizüstü bilgisayarın şarjı %{0} ile %{1} arasında herhangi bir seviyede durdurabilir.</value>
+  </data>
+  <data name="ChargeCapFixed" xml:space="preserve">
+    <value>Dizüstü bilgisayarın şu şarj sınırlarını sunar.</value>
+  </data>
+  <data name="ChargeReadBackOn" xml:space="preserve">
+    <value>Dizüstü bilgisayarın şunu bildiriyor: şarj %{0} seviyesinde duruyor.</value>
+  </data>
+  <data name="ChargeReadBackConservationOn" xml:space="preserve">
+    <value>Dizüstü bilgisayarın şunu bildiriyor: koruma modu açık (%{0} civarında tutuyor).</value>
+  </data>
+  <data name="ChargeReadBackOff" xml:space="preserve">
+    <value>Dizüstü bilgisayarın şunu bildiriyor: şarj sınırı yok.</value>
+  </data>
+  <data name="ChargeReadBackUnknown" xml:space="preserve">
+    <value>Uygulama geçerli ayarı okuyamadı. {0}</value>
+  </data>
+  <data name="ChargeRestoreTitle.Text" xml:space="preserve">
+    <value>Dizüstü varsayılanlarını geri yükle</value>
+  </data>
+  <data name="ChargeRestoreText.Text" xml:space="preserve">
+    <value>Dizüstü bilgisayarının bu uygulama ilk değiştirmeden önceki şarj ayarlarını geri yükler ve ardından tekrar okur. Uygulamayı kaldırmadan önce bunu yap.</value>
+  </data>
+  <data name="ChargeRestoreButton.Content" xml:space="preserve">
+    <value>Dizüstü varsayılanlarını geri yükle</value>
+  </data>
+  <data name="ChargeRestoreConfirmTitle" xml:space="preserve">
+    <value>Dizüstü varsayılanları geri yüklensin mi?</value>
+  </data>
+  <data name="ChargeRestoreConfirmText" xml:space="preserve">
+    <value>Şarj ayarları bu uygulama ilk kez değiştirmeden önceki haline döner. Ardından sen tekrar açana kadar uygulama şarj sınırını yönetmeyi bırakır.</value>
+  </data>
+  <data name="ChargeRestoreConfirmYes" xml:space="preserve">
+    <value>Geri yükle</value>
+  </data>
+  <data name="ChargeStatusBetaOff" xml:space="preserve">
+    <value>Bu dizüstü bilgisayar modeli henüz doğrulanmadı ve beta testi kapalı, bu yüzden uygulama şarj sınırını değiştirmez. Test etmeye yardımcı olmak için Ayarlar'dan beta testini aç.</value>
+  </data>
+  <data name="ChargeStatusNotVerified" xml:space="preserve">
+    <value>Bu dizüstü bilgisayar modeli doğrulanmadı ve uygulama şarj sınırını geri okuyamıyor; bu nedenle beta testi açık olsa bile şarj sınırı salt okunur kalır.</value>
+  </data>
+  <data name="ChargeStatusNotDetected" xml:space="preserve">
+    <value>Bu dizüstü bilgisayar için şarj sınırı arayüzü bulunamadı, bu yüzden hiçbir şey değiştirilemez.</value>
+  </data>
+  <data name="ChargeStatusPpmOwns" xml:space="preserve">
+    <value>Bu bilgisayarda şarj sınırını Power Plan Manager yönetiyor, bu yüzden bu uygulama değiştirmez. Sınırı yalnızca bir uygulama kontrol etmelidir: Power Plan Manager'da pil bakımını kapat veya oradan kullanmaya devam et.</value>
+  </data>
+  <data name="ChargeStatusPpmUnconfirmed" xml:space="preserve">
+    <value>Power Plan Manager'da şarj kontrolünün kapalı olduğu doğrulanamadı, bu yüzden bu uygulama sınırı değiştirmez. Power Plan Manager'ı açıp pil bakımının kapalı olduğunu kontrol et ve tekrar dene.</value>
+  </data>
+  <data name="ChargeStatusNoBattery" xml:space="preserve">
+    <value>Bu bilgisayarda pil yok. Battery Care dizüstü bilgisayarlar içindir.</value>
+  </data>
+  <data name="ChargeStatusMonitorMode" xml:space="preserve">
+    <value>İzleme modu. Bu dizüstü bilgisayar uygulamanın güvenle kullanabileceği bir şarj sınırı sunmuyor, bu yüzden hiçbir şey değiştirilmez. Pil sağlığı, güç akışı ve geçmiş çalışmaya devam eder.</value>
+  </data>
+  <data name="ChargeStatusOneStepMissing" xml:space="preserve">
+    <value>Dizüstü bilgisayarın şarj sınırını destekliyor ancak üreticinin enerji yönetimi sürücüsü yüklü değil. Yükle ve tekrar kontrol et.</value>
+  </data>
+  <data name="ChargeStatusStateFileUnusable" xml:space="preserve">
+    <value>Uygulamanın kayıtlı şarj ayarları okunamıyor, bu yüzden hiçbir şey değiştirmez. Temiz başlamak için aşağıdan uygulama durumunu sıfırla. Dizüstü bilgisayarının kendi ayarına dokunulmaz.</value>
+  </data>
+  <data name="ChargeStatusWriting" xml:space="preserve">
+    <value>Şarj sınırı değiştiriliyor ve dizüstü bilgisayarının bunu alıp almadığı kontrol ediliyor.</value>
+  </data>
+  <data name="ChargeStatusNeedsElevation" xml:space="preserve">
+    <value>Son değişiklik yönetici onayı gerektiriyor. Hiçbir şey değiştirilmedi.</value>
+  </data>
+  <data name="ChargeStatusCancelled" xml:space="preserve">
+    <value>Yönetici istemi iptal edildi. Hiçbir şey değiştirilmedi.</value>
+  </data>
+  <data name="ChargeStatusReadBackMismatch" xml:space="preserve">
+    <value>Dizüstü bilgisayarın değişiklikten sonra yeni ayarı bildirmedi, bu yüzden sınır çalışmıyor olabilir. Uygulama yeniden denemedi.</value>
+  </data>
+  <data name="ChargeStatusChangedElsewhere" xml:space="preserve">
+    <value>Dizüstü bilgisayarının şarj sınırı bu uygulamanın dışında değiştirildi. Hangi ayarın tutulacağını seç.</value>
+  </data>
+  <data name="ChargeStatusReapplyFailed" xml:space="preserve">
+    <value>Uygulama şarj sınırını geri koymayı denedi ancak dizüstü bilgisayarın bunu kabul etmedi. Uygulama kendi başına tekrar denemeyecek.</value>
+  </data>
+  <data name="ChargeStatusNeedsReapply" xml:space="preserve">
+    <value>Şarj sınırın henüz tekrar açılmadı. Hazır olduğunda geri koy.</value>
+  </data>
+  <data name="ChargeStatusTopUp" xml:space="preserve">
+    <value>%100'e tamamlanıyor. Uygulama çalıştığı sürece pil dolduğunda veya saat {1} olduğunda %{0} sınırın geri gelir.</value>
+  </data>
+  <data name="ChargeStatusUnreadable" xml:space="preserve">
+    <value>Uygulama şu anda dizüstü bilgisayarından şarj sınırını okuyamıyor, bu yüzden açık olup olmadığını söyleyemez.</value>
+  </data>
+  <data name="ChargeStatusOn" xml:space="preserve">
+    <value>Şarj sınırı açık. Dizüstü bilgisayarın şarjı %{0} civarında durdurur ve bu uygulama kapalıyken bile orada tutar.</value>
+  </data>
+  <data name="ChargeStatusOff" xml:space="preserve">
+    <value>Şarj sınırı kapalı. Dizüstü bilgisayarın %100'e kadar şarj olur.</value>
+  </data>
+  <data name="OverviewLimitTick" xml:space="preserve">
+    <value>Sınır %{0}</value>
+  </data>
+  <data name="OverviewTodayTitle.Text" xml:space="preserve">
+    <value>Bugün</value>
+  </data>
+  <data name="OverviewTodayEmptyTitle" xml:space="preserve">
+    <value>Şimdiye kadar sakin bir gün</value>
+  </data>
+  <data name="OverviewTodayEmpty" xml:space="preserve">
+    <value>Şarj olma, prize takma ve düşük pil anları gerçekleştiğinde burada görünür.</value>
+  </data>
+  <data name="OverviewTodayEmptyAction" xml:space="preserve">
+    <value>Geçmişi gör</value>
+  </data>
+  <data name="TodayUnplugged" xml:space="preserve">
+    <value>{0} saatinde fişten çekildi</value>
+  </data>
+  <data name="TodayPluggedIn" xml:space="preserve">
+    <value>{0} saatinde prize takıldı</value>
+  </data>
+  <data name="TodayChargingStarted" xml:space="preserve">
+    <value>{0} saatinde şarj başladı</value>
+  </data>
+  <data name="TodayChargingStopped" xml:space="preserve">
+    <value>{0} saatinde şarj durdu</value>
+  </data>
+  <data name="ChargeResultApplied" xml:space="preserve">
+    <value>Tamam. Dizüstü bilgisayarın yeni ayarı bildiriyor.</value>
+  </data>
+  <data name="ChargeResultNotConfirmed" xml:space="preserve">
+    <value>Değişiklik yönetici haklarıyla yapıldı ve kontrol edildi ancak uygulama bunu kendi başına geri okuyamadı.</value>
+  </data>
+  <data name="ChargeResultNeedsElevation" xml:space="preserve">
+    <value>Bu değişiklik yönetici onayı gerektiriyor. Hiçbir şey değiştirilmedi.</value>
+  </data>
+  <data name="ChargeResultCancelled" xml:space="preserve">
+    <value>Yönetici istemi iptal edildi. Hiçbir şey değiştirilmedi.</value>
+  </data>
+  <data name="ChargeResultMismatch" xml:space="preserve">
+    <value>Dizüstü bilgisayarın değişiklikten sonra yeni ayarı bildirmedi, bu yüzden işe yaramamış olabilir. Uygulama yeniden denemedi. {0}</value>
+  </data>
+  <data name="ChargeResultBusy" xml:space="preserve">
+    <value>Başka bir değişiklik hâlâ sürüyor.</value>
+  </data>
+  <data name="ChargeResultNothingToRestore" xml:space="preserve">
+    <value>Bu uygulama dizüstü bilgisayarının şarj ayarlarını değiştirmedi, bu yüzden geri yüklenecek bir şey yok.</value>
+  </data>
+  <data name="ChargeResultFailed" xml:space="preserve">
+    <value>Değişiklik gerçekleşmedi. {0}</value>
+  </data>
+  <data name="ChargeNoticeReapplyTitle" xml:space="preserve">
+    <value>Şarj sınırı henüz geri gelmedi</value>
+  </data>
+  <data name="ChargeNoticeReapplyText" xml:space="preserve">
+    <value>Uygulama şarj sınırını kendi başına geri koyamadı. Yönetici onayı gerekebilir.</value>
+  </data>
+  <data name="ChargeNoticeReapplyFailedText" xml:space="preserve">
+    <value>Uygulama şarj sınırını geri koymayı denedi ancak dizüstü bilgisayarın değişikliği kabul etmedi. Uygulama kendi başına tekrar denemez.</value>
+  </data>
+  <data name="ChargeNoticePutBack" xml:space="preserve">
+    <value>Geri koy</value>
+  </data>
+  <data name="ChargeResetText.Text" xml:space="preserve">
+    <value>Uygulamanın kayıtlı şarj sınırı durumu okunamıyor. Dizüstü varsayılanlarını geri yükle seçeneği hâlâ çalışır. Temiz başlamak için uygulama durumunu sıfırla: dosya yeni bir adla saklanır, hiçbir şey silinmez ve dizüstü bilgisayarının ayarları değiştirilmez.</value>
+  </data>
+  <data name="ChargeResetButton.Content" xml:space="preserve">
+    <value>Uygulama durumunu sıfırla</value>
+  </data>
+  <data name="ChargeNoticeChangedTitle" xml:space="preserve">
+    <value>Şarj sınırı bu uygulamanın dışında değiştirildi</value>
+  </data>
+  <data name="ChargeNoticeUseApp" xml:space="preserve">
+    <value>Uygulamanın ayarını kullan</value>
+  </data>
+  <data name="ChargeNoticeKeepLaptop" xml:space="preserve">
+    <value>Dizüstünün ayarını koru</value>
+  </data>
+  <data name="SettingsDeviceSupportTitle.Text" xml:space="preserve">
+    <value>Cihaz desteği</value>
+  </data>
+  <data name="SettingsCrashTitle.Text" xml:space="preserve">
+    <value>Gizlilik</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.Content" xml:space="preserve">
+    <value>Neler gönderilir</value>
+  </data>
+  <data name="CrashWhatsSent" xml:space="preserve">
+    <value>Neler gönderilir</value>
+  </data>
+  <data name="SettingsCrashSwitch.Header" xml:space="preserve">
+    <value>Anonim çökme raporları gönder</value>
+  </data>
+  <data name="SettingsCrashSwitch.OnContent" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="SettingsCrashSwitch.OffContent" xml:space="preserve">
+    <value>Kapalı</value>
+  </data>
+  <data name="SettingsCrashNote.Text" xml:space="preserve">
+    <value>Varsayılan olarak açıktır ve istediğin zaman kapatabilirsin. Bir rapor hatayı ve uygulamanın neresinde oluştuğunu içerir. Asla dosya adlarını veya yollarını, adını, bilgisayar adını, IP adresini, pil seri numaralarını ya da pil geçmişini içermez. Raporlar 90 gün saklanır.</value>
+  </data>
+  <data name="SettingsBetaSwitch.Header" xml:space="preserve">
+    <value>Diğer markalarda şarj sınırını test etmeye yardımcı ol (beta)</value>
+  </data>
+  <data name="SettingsBetaSwitch.OnContent" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="SettingsBetaSwitch.OffContent" xml:space="preserve">
+    <value>Kapalı</value>
+  </data>
+  <data name="SettingsBetaWarning.Text" xml:space="preserve">
+    <value>Beta testi, uygulamanın henüz doğrulanmamış dizüstü bilgisayarlarda şarj sınırını değiştirmesine izin verir. Üreticinin kendi üretici yazılımı ayarlarını kullanır, her değişikliği geri okur ve geri okuyamadığı değişikliği reddeder. Üretici yazılımı parolası bunu engeller. Bir değişikliği Dizüstü varsayılanlarını geri yükle ile veya dizüstü bilgisayarının üretici yazılımı ayarlarından geri al.</value>
+  </data>
+  <data name="SettingsBetaReadOnly.Text" xml:space="preserve">
+    <value>ASUS dizüstü bilgisayarlar beta sürümünde bile salt okunur kalır, çünkü üretici yazılımları geçerli sınırı bildiremez.</value>
+  </data>
+  <data name="SettingsBetaConfirmTitle" xml:space="preserve">
+    <value>Beta testi açılsın mı?</value>
+  </data>
+  <data name="SettingsBetaConfirmText" xml:space="preserve">
+    <value>Dizüstü bilgisayar modelin bu uygulamayla henüz doğrulanmadı. Bunu açmak, uygulamanın yalnızca diğer modellerde kontrol edilmiş bir üretici yazılımı şarj ayarını değiştirmesine izin verir. Uygulama önce orijinal değerleri kaydeder, her değişikliği geri okur ve başarısız olan bir değişikliği asla yeniden denemez. Bir şey ters görünürse Dizüstü varsayılanlarını geri yükle seçeneğini veya dizüstü bilgisayarının üretici yazılımı ayarlarını kullan.</value>
+  </data>
+  <data name="SettingsBetaConfirmYes" xml:space="preserve">
+    <value>Beta testini aç</value>
+  </data>
+  <data name="SettingsBetaOffTitle" xml:space="preserve">
+    <value>Beta testi kapatılsın mı?</value>
+  </data>
+  <data name="SettingsBetaOffText" xml:space="preserve">
+    <value>Uygulamanın beta testi sırasında yaptığı değişiklikler dizüstü bilgisayarında kalır. Bunları geri almak için beta testini kapatmadan önce Şarj sayfasındaki Dizüstü varsayılanlarını geri yükle seçeneğini kullan.</value>
+  </data>
+  <data name="SettingsBetaOffYes" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="SettingsBetaFailed" xml:space="preserve">
+    <value>Ayar değiştirilemedi. {0}</value>
+  </data>
+  <data name="WindowTitleSimulated" xml:space="preserve">
+    <value>Simüle edilmiş pil</value>
+  </data>
+  <data name="FlyoutLimitTitle" xml:space="preserve">
+    <value>Şarj sınırı</value>
+  </data>
+  <data name="FlyoutLimitOn" xml:space="preserve">
+    <value>Bu dizüstü bilgisayarda %{0} civarında tutar</value>
+  </data>
+  <data name="FlyoutLimitOff" xml:space="preserve">
+    <value>%100'e kadar şarj eder</value>
+  </data>
+  <data name="FlyoutLimitFailed" xml:space="preserve">
+    <value>Sınır değiştirilmedi. Ayrıntılar için Battery Care Portal'ı aç.</value>
+  </data>
+  <data name="FlyoutBusy" xml:space="preserve">
+    <value>Başka bir değişiklik hâlâ sürüyor. Birazdan tekrar dene.</value>
+  </data>
+  <data name="FlyoutMayHaveChanged" xml:space="preserve">
+    <value>Değişiklik tamamlanmadı, bu yüzden sınır değişmiş olabilir. Kontrol etmek için Battery Care Portal'ı aç.</value>
+  </data>
+  <data name="FlyoutOpen" xml:space="preserve">
+    <value>Battery Care Portal'ı aç</value>
+  </data>
+  <data name="FlyoutNoBattery" xml:space="preserve">
+    <value>Pil bulunamadı.</value>
+  </data>
+  <data name="TrayTipSentence" xml:space="preserve">
+    <value>%{0} · {1}</value>
+  </data>
+  <data name="ChargeTopUpTitle.Text" xml:space="preserve">
+    <value>Tamamlama</value>
+  </data>
+  <data name="ChargeTopUpText" xml:space="preserve">
+    <value>Bir kez %100'e kadar şarj et, sonra sınıra geri dön. Uygulama sistem tepsisinde çalıştığı sürece pil dolduğunda veya {0} saat sonra sınır geri gelir.</value>
+  </data>
+  <data name="ChargeTopUpRunning" xml:space="preserve">
+    <value>Şimdi tamamlanıyor. Uygulama çalıştığı sürece pil dolduğunda veya saat {0} olduğunda sınır geri gelir. Tamamlamayı durdur hemen geri koyar.</value>
+  </data>
+  <data name="ChargeTopUpButton.Content" xml:space="preserve">
+    <value>%100'e tamamla</value>
+  </data>
+  <data name="ChargeTopUpStop.Content" xml:space="preserve">
+    <value>Tamamlamayı durdur</value>
+  </data>
+  <data name="FlyoutTopUp" xml:space="preserve">
+    <value>%100'e tamamla</value>
+  </data>
+  <data name="FlyoutStopTopUp" xml:space="preserve">
+    <value>Tamamlamayı durdur</value>
+  </data>
+  <data name="ToastLimitReachedTitle" xml:space="preserve">
+    <value>%{0} seviyesinde tutuluyor</value>
+  </data>
+  <data name="ToastLimitReachedText" xml:space="preserve">
+    <value>Dizüstü bilgisayarın sınırda şarj etmeyi durdurdu. Prize takılı kaldığın sürece pil dinlenir.</value>
+  </data>
+  <data name="ToastUnplugTitle" xml:space="preserve">
+    <value>Pil %{0} seviyesinde</value>
+  </data>
+  <data name="ToastUnplugText" xml:space="preserve">
+    <value>Şimdi prizden çekebilirsin. Bu dizüstü bilgisayar uygulamanın kullanabileceği bir şarj sınırına sahip olmadığı için şarj olmaya devam eder.</value>
+  </data>
+  <data name="ToastPlugInTitle" xml:space="preserve">
+    <value>Pil %{0} seviyesinde</value>
+  </data>
+  <data name="ToastPlugInText" xml:space="preserve">
+    <value>Yakında prize tak.</value>
+  </data>
+  <data name="ToastTopUpFullTitle" xml:space="preserve">
+    <value>Pil dolu</value>
+  </data>
+  <data name="ToastTopUpFullText" xml:space="preserve">
+    <value>Tamamlama bitti. %{0} sınırın tekrar açık.</value>
+  </data>
+  <data name="ToastTopUpEndedTitle" xml:space="preserve">
+    <value>Tamamlama sona erdi</value>
+  </data>
+  <data name="ToastTopUpEndedText" xml:space="preserve">
+    <value>Tamamlama süresi %{1} seviyesindeyken doldu. %{0} sınırın tekrar açık.</value>
+  </data>
+  <data name="SettingsNotificationsTitle.Text" xml:space="preserve">
+    <value>Bildirimler</value>
+  </data>
+  <data name="SettingsNotifyLimit.Header" xml:space="preserve">
+    <value>Sınıra ulaşıldı</value>
+  </data>
+  <data name="SettingsNotifyPlugIn" xml:space="preserve">
+    <value>%{0} seviyesinde prize tak</value>
+  </data>
+  <data name="SettingsNotifyTopUp.Header" xml:space="preserve">
+    <value>Tamamlama bitti</value>
+  </data>
+  <data name="SettingsNotificationsNote.Text" xml:space="preserve">
+    <value>Bildirimler için uygulamanın sistem tepsisinde çalışıyor olması gerekir. Ses çıkarmazlar ve her tür en fazla 30 dakikada bir gösterilir. Uygulamanın kullanabileceği şarj sınırı olmayan bir dizüstü bilgisayarda "Sınıra ulaşıldı" bunun yerine prizden çekmeni hatırlatır.</value>
+  </data>
+  <data name="SettingsNotifyFailed" xml:space="preserve">
+    <value>Ayar kaydedilemedi. {0}</value>
+  </data>
+  <data name="PFStateCharging" xml:space="preserve">
+    <value>Şarj oluyor</value>
+  </data>
+  <data name="PFStatePluggedIn" xml:space="preserve">
+    <value>Prize takılı</value>
+  </data>
+  <data name="PFStateOnBattery" xml:space="preserve">
+    <value>Pilde</value>
+  </data>
+  <data name="PFStateNoBattery" xml:space="preserve">
+    <value>Pil yok</value>
+  </data>
+  <data name="PFLineCharging" xml:space="preserve">
+    <value>Şarj cihazı pile {0} gönderiyor.</value>
+  </data>
+  <data name="PFLinePluggedIn" xml:space="preserve">
+    <value>Şarj cihazı bağlı ve pil şarj almıyor.</value>
+  </data>
+  <data name="PFLineOnBattery" xml:space="preserve">
+    <value>Pil dizüstü bilgisayara {0} gönderiyor.</value>
+  </data>
+  <data name="PFLineNoBattery" xml:space="preserve">
+    <value>Bu bilgisayarda pil yok, bu yüzden gösterilecek güç akışı yok.</value>
+  </data>
+  <data name="PFSystemNotReported" xml:space="preserve">
+    <value>Dizüstü bilgisayara giden güç bu dizüstü bilgisayar tarafından bildirilmiyor.</value>
+  </data>
+  <data name="PFBatteryNotReported" xml:space="preserve">
+    <value>Pil kendi gücünü bildirmiyor.</value>
+  </data>
+  <data name="PFTimeLeft" xml:space="preserve">
+    <value>Pilde {0} kaldı.</value>
+  </data>
+  <data name="HeatSwitchHeader" xml:space="preserve">
+    <value>Pil sıcakken şarjda aşırıya kaçma</value>
+  </data>
+  <data name="HeatNow" xml:space="preserve">
+    <value>Pil şimdi {0} · {1} üzerinde devreye girer · {2} değerinde normale döner</value>
+  </data>
+  <data name="HeatNoReading" xml:space="preserve">
+    <value>Bu dizüstü bilgisayar pil sıcaklığını bildirmiyor, bu yüzden ısı koruması burada kullanılamaz.</value>
+  </data>
+  <data name="HeatThresholdTitle" xml:space="preserve">
+    <value>Eşik</value>
+  </data>
+  <data name="HeatThresholdRange" xml:space="preserve">
+    <value>30 ila 60 °C</value>
+  </data>
+  <data name="HeatWhatTitle" xml:space="preserve">
+    <value>Bu dizüstü bilgisayarda ne yapar</value>
+  </data>
+  <data name="HeatBehPause" xml:space="preserve">
+    <value>Tamamlama sürerken pil art arda iki kontrolde eşiğinin üzerinde kalırsa, tamamlamayı erken bitirir, şarj sınırını geri açar ve sana haber verir. Şarjı duraklatmaz ve başka hiçbir şeyi değiştirmez.</value>
+  </data>
+  <data name="HeatBehTopUp" xml:space="preserve">
+    <value>Tamamlama sürerken pil art arda iki kontrolde eşiğinin üzerinde kalırsa, tamamlamayı erken bitirir, şarj sınırını geri açar ve sana haber verir. Bu dizüstü bilgisayar şarjı duraklatamaz, bu yüzden uygulama bunu yaptığını iddia etmez ve başka bir şey yapmaz.</value>
+  </data>
+  <data name="HeatBehMonitor" xml:space="preserve">
+    <value>Uygulama bu dizüstü bilgisayarda şarj sınırını değiştiremiyor, bu yüzden yalnızca sıcaklığı gösterebilir ve sana hatırlatabilir.</value>
+  </data>
+  <data name="HeatEndTopUpSwitch.Header" xml:space="preserve">
+    <value>Pil ısındığında tamamlamayı erken bitir</value>
+  </data>
+  <data name="ToastTopUpHotTitle" xml:space="preserve">
+    <value>Pil ısındığı için tamamlama erken bitirildi</value>
+  </data>
+  <data name="ToastTopUpHotText" xml:space="preserve">
+    <value>%{0} sınırın tekrar açık.</value>
+  </data>
+  <data name="HeatNotActive" xml:space="preserve">
+    <value>Tek otomatik işlem budur. Tamamlama dışında uygulama yalnızca sıcaklığı gösterir ve eşiğini korur.</value>
+  </data>
+  <data name="HeatScaleNow" xml:space="preserve">
+    <value>Şimdi {0}</value>
+  </data>
+  <data name="HeatScaleThreshold" xml:space="preserve">
+    <value>Eşik {0}</value>
+  </data>
+  <data name="HeatScaleAria" xml:space="preserve">
+    <value>20 ile 60 derece arası sıcaklık ölçeği, pil {0}, eşik {1}</value>
+  </data>
+  <data name="HeatUnknown" xml:space="preserve">
+    <value>bilinmiyor</value>
+  </data>
+  <data name="HistoryRangeDay" xml:space="preserve">
+    <value>Son 24 saat</value>
+  </data>
+  <data name="HistoryRangeWeek" xml:space="preserve">
+    <value>Son 7 gün</value>
+  </data>
+  <data name="HistoryRangeMonth" xml:space="preserve">
+    <value>Son 30 gün</value>
+  </data>
+  <data name="HistoryLevelTitle" xml:space="preserve">
+    <value>Şarj seviyesi</value>
+  </data>
+  <data name="HistoryWattsTitle" xml:space="preserve">
+    <value>Pil gücü</value>
+  </data>
+  <data name="HistoryHealthTitle" xml:space="preserve">
+    <value>Pil sağlığı</value>
+  </data>
+  <data name="HistoryShowTable" xml:space="preserve">
+    <value>Tablo olarak göster</value>
+  </data>
+  <data name="HistoryShowChart" xml:space="preserve">
+    <value>Grafik olarak göster</value>
+  </data>
+  <data name="HistoryNoData" xml:space="preserve">
+    <value>Bu dönem için henüz bir kayıt yok. Uygulama çalışırken dakikada bir kayıt alır.</value>
+  </data>
+  <data name="HistoryNoWatts" xml:space="preserve">
+    <value>Bu dizüstü bilgisayar pil gücünü bildirmiyor, bu yüzden grafikte gösterilecek bir şey yok.</value>
+  </data>
+  <data name="HistoryNoHealth" xml:space="preserve">
+    <value>Henüz bir sağlık değeri kaydedilmedi. Dizüstü bilgisayar bildirdiğinde günde bir kez kaydedilir.</value>
+  </data>
+  <data name="HistoryStartedNote" xml:space="preserve">
+    <value>Geçmiş {0} tarihinde başlar. Ondan önceki zaman boştur.</value>
+  </data>
+  <data name="HistorySimulatedNote" xml:space="preserve">
+    <value>Simüle edilmiş pil için örnek veriler. Kaydedilmez.</value>
+  </data>
+  <data name="HistoryLevelSummary" xml:space="preserve">
+    <value>Şarj seviyesi, {0}. En son {1}, en düşük {2}, en yüksek {3}.</value>
+  </data>
+  <data name="HistoryWattsSummary" xml:space="preserve">
+    <value>Pil gücü, {0}. En son {1}, en düşük {2}, en yüksek {3}. Sıfırın üzerinde pil şarj olur, sıfırın altında dizüstü bilgisayara güç verir.</value>
+  </data>
+  <data name="HistoryHealthSummary" xml:space="preserve">
+    <value>{0} tarihinden beri pil sağlığı: {1}, şimdi {2}, {3} puanlık değişim{4}.</value>
+  </data>
+  <data name="HistoryHealthSingle" xml:space="preserve">
+    <value>Pil sağlığı: {1} tarihinde {0}. Eğilim için en az iki gün gerekir.</value>
+  </data>
+  <data name="HistoryHealthNote" xml:space="preserve">
+    <value>Sağlık, pilin kendi tahminidir: tasarım kapasitesine kıyasla tam şarj kapasitesi. Grafik bilerek 0 ile 100 arasında tam ölçek kullanır, böylece küçük bir kayıp küçük görünür. Yukarı ve aşağı küçük oynamalar normaldir.</value>
+  </data>
+  <data name="HistoryCyclesPart" xml:space="preserve">
+    <value>, {0} döngü</value>
+  </data>
+  <data name="HistoryColTime" xml:space="preserve">
+    <value>Saat</value>
+  </data>
+  <data name="HistoryColDate" xml:space="preserve">
+    <value>Tarih</value>
+  </data>
+  <data name="HistoryColAverage" xml:space="preserve">
+    <value>Ortalama</value>
+  </data>
+  <data name="HistoryColLowest" xml:space="preserve">
+    <value>En düşük</value>
+  </data>
+  <data name="HistoryColHighest" xml:space="preserve">
+    <value>En yüksek</value>
+  </data>
+  <data name="HistoryColHealth" xml:space="preserve">
+    <value>Sağlık</value>
+  </data>
+  <data name="HistoryColCycles" xml:space="preserve">
+    <value>Döngü</value>
+  </data>
+  <data name="HistoryCharging" xml:space="preserve">
+    <value>şarj oluyor</value>
+  </data>
+  <data name="HistoryDischarging" xml:space="preserve">
+    <value>deşarj oluyor</value>
+  </data>
+  <data name="HistoryTableName" xml:space="preserve">
+    <value>Tablo olarak {0}</value>
+  </data>
+  <data name="PpmCardTitle.Text" xml:space="preserve">
+    <value>Güç planları</value>
+  </data>
+  <data name="PpmCardText.Text" xml:space="preserve">
+    <value>Battery Care Portal şarjı yönetir. Power Plan Manager güç planlarını ve fanları yönetir.</value>
+  </data>
+  <data name="PpmOpen.Content" xml:space="preserve">
+    <value>Power Plan Manager'ı aç</value>
+  </data>
+  <data name="PpmGet.Content" xml:space="preserve">
+    <value>Power Plan Manager'ı edinin</value>
+  </data>
+  <data name="PpmOpenFailed" xml:space="preserve">
+    <value>Power Plan Manager açılamadı. {0}</value>
+  </data>
+  <data name="SettingsWelcomeAgain.Content" xml:space="preserve">
+    <value>Karşılamayı tekrar göster</value>
+  </data>
+  <data name="WelcomeHelloTitle" xml:space="preserve">
+    <value>Merhaba, Battery Care Portal'a hoş geldin</value>
+  </data>
+  <data name="WelcomeWhyBody" xml:space="preserve">
+    <value>Pili günün büyük bölümünde tam dolunun altında tutmak aşınmasını yavaşlatır, böylece sana daha uzun süre hizmet edebilir. Sen seçmedikçe hiçbir şey değişmez.</value>
+  </data>
+  <data name="WelcomeLimitTitle" xml:space="preserve">
+    <value>Bir şarj sınırı seç</value>
+  </data>
+  <data name="WelcomeLimitTitleOff" xml:space="preserve">
+    <value>Şarj sınırı hakkında</value>
+  </data>
+  <data name="WelcomeLimitBody" xml:space="preserve">
+    <value>%80 günlük kullanım için iyi bir seçimdir: pil tam dolunun altında kalır ve yine de kullanacak bolca şarj olur. Bunu istediğin zaman değiştirebilir, fazlasına ihtiyaç duyduğunda %100'e tamamlayabilirsin.</value>
+  </data>
+  <data name="WelcomeLimitBodyOff" xml:space="preserve">
+    <value>Şu anda bu dizüstü bilgisayarda seçilebilecek bir sınır yok. Uygulama yine de pilini gösterir ve hatırlatmalar gönderir.</value>
+  </data>
+  <data name="WelcomeLimitValue" xml:space="preserve">
+    <value>%{0}</value>
+  </data>
+  <data name="WelcomeLimitValueCaption" xml:space="preserve">
+    <value>Bu uygulamanın kullanacağı sınır. Düğmeye basana kadar hiçbir şey ayarlanmaz.</value>
+  </data>
+  <data name="WelcomeLimitUnavailableTitle" xml:space="preserve">
+    <value>Neden düğme yok</value>
+  </data>
+  <data name="WelcomeTrayTitle" xml:space="preserve">
+    <value>Bizi sistem tepsisinde bul</value>
+  </data>
+  <data name="WelcomeTrayBody" xml:space="preserve">
+    <value>Pil simgesi saatin yanında durur. Hızlı bir bakış için tıkla, menü için sağ tıkla.</value>
+  </data>
+  <data name="WelcomeTrayIllustration" xml:space="preserve">
+    <value>Saatin yanında Battery Care Portal simgesi bulunan görev çubuğu köşesi çizimi</value>
+  </data>
+  <data name="WelcomeCrashLine" xml:space="preserve">
+    <value>Sorunların hızlıca çözülmesi için çökme raporları gönder. Dosyalarını veya adını asla içermezler.</value>
+  </data>
+  <data name="WelcomeCrashLinkName" xml:space="preserve">
+    <value>Çökme raporlarında neler gönderilir</value>
+  </data>
+  <data name="WelcomeCrashSent" xml:space="preserve">
+    <value>Gönderilen: uygulama ve Windows sürümleriyle birlikte neyin ters gittiğine dair teknik bir rapor.</value>
+  </data>
+  <data name="WelcomeCrashNotSent" xml:space="preserve">
+    <value>Asla gönderilmeyen: dosyaların, dosya adların veya klasörlerin, adın veya hesabın ya da IP adresin.</value>
+  </data>
+  <data name="WelcomeCrashRetention" xml:space="preserve">
+    <value>Raporlar 90 gün saklanır. Bunu şimdi veya daha sonra Ayarlar'dan anahtarla kapatabilirsin.</value>
+  </data>
+  <data name="WelcomeCrashPrivacy" xml:space="preserve">
+    <value>Gizlilik sayfasını oku</value>
+  </data>
+  <data name="WelcomeStartupText" xml:space="preserve">
+    <value>Oturum açtığında sistem tepsisinde aç. Sen açmadıkça kapalıdır.</value>
+  </data>
+  <data name="WelcomeRemindersTitle" xml:space="preserve">
+    <value>Hatırlatmalar</value>
+  </data>
+  <data name="WelcomeRemindersText" xml:space="preserve">
+    <value>Sınıra ulaşıldı, düşük pilde prize tak, tamamlama bitti. Hangilerini istediğini Ayarlar'dan seç.</value>
+  </data>
+  <data name="WelcomeFreeLine" xml:space="preserve">
+    <value>Uygulamadaki her şey ücretsizdir.</value>
+  </data>
+  <data name="WelcomeMoreBelow" xml:space="preserve">
+    <value>Daha fazlası aşağıda</value>
+  </data>
+  <data name="FirstRunSkip" xml:space="preserve">
+    <value>Şimdilik atla</value>
+  </data>
+  <data name="FirstRunRecommended" xml:space="preserve">
+    <value>Önerilen ayarlarla başla</value>
+  </data>
+  <data name="FirstRunWindowTitle" xml:space="preserve">
+    <value>Battery Care Portal'a Hoş Geldin</value>
+  </data>
+  <data name="FirstRunPrefsTitle" xml:space="preserve">
+    <value>Kendine göre ayarla</value>
+  </data>
+  <data name="FirstRunTrayText" xml:space="preserve">
+    <value>Battery Care Portal saatin yanında, sistem tepsisinde yer alır. Pil simgesini görmüyorsan gizli simgeler okunu aç. Hızlı açılır pencere için tıkla veya menü için sağ tıkla.</value>
+  </data>
+  <data name="FirstRunFreeText" xml:space="preserve">
+    <value>Uygulamadaki her şey ücretsizdir. Satın alınacak veya kilidi açılacak hiçbir şey yoktur.</value>
+  </data>
+  <data name="FirstRunBack" xml:space="preserve">
+    <value>Geri</value>
+  </data>
+  <data name="FirstRunNext" xml:space="preserve">
+    <value>İleri</value>
+  </data>
+  <data name="FirstRunDone" xml:space="preserve">
+    <value>Tamam</value>
+  </data>
+  <data name="FirstRunStepOf" xml:space="preserve">
+    <value>Adım {0} / {1}</value>
+  </data>
+  <data name="FirstRunWelcomeTitle" xml:space="preserve">
+    <value>Battery Care Portal'a Hoş Geldin</value>
+  </data>
+  <data name="FirstRunWelcomeText" xml:space="preserve">
+    <value>Bu uygulama dizüstü bilgisayarının pilini sağlıklı tutar. Şarjı daha düşük bir seviyede tutabilir, ne zaman prizden çekeceğini hatırlatabilir ve pilin durumunu gösterebilir. Sen seçmedikçe hiçbir şey değişmez ve her adımı atlayabilirsin.</value>
+  </data>
+  <data name="FirstRunCheckTitle" xml:space="preserve">
+    <value>Dizüstü bilgisayarın</value>
+  </data>
+  <data name="FirstRunChecking" xml:space="preserve">
+    <value>Dizüstü bilgisayarının neleri desteklediği kontrol ediliyor. Hiçbir şey değiştirilmez.</value>
+  </data>
+  <data name="FirstRunActionOfferChargeLimit" xml:space="preserve">
+    <value>İyi haber: şarj sınırı bu dizüstü bilgisayarda çalışıyor. Bir sonraki adımda bunu açabilirsin.</value>
+  </data>
+  <data name="FirstRunActionPowerPlanManagerOwnsCharging" xml:space="preserve">
+    <value>Şarj sınırı bu dizüstü bilgisayarda çalışıyor ancak şarjı zaten Power Plan Manager yönetiyor. Sınırı yalnızca bir uygulama belirlemelidir, bu yüzden bu uygulama işi Power Plan Manager'a bırakır.</value>
+  </data>
+  <data name="FirstRunActionInstallMakerDriver" xml:space="preserve">
+    <value>Bir adım eksik: üreticinin pil yazılımı veya sürücüsü bulunamadı. Dizüstü bilgisayar üreticinden veya Windows Update üzerinden yükle, ardından Genel bakış sayfasında Tekrar kontrol et'i kullan. O zamana kadar uygulama pilini gösterir ve hatırlatmalar gönderir.</value>
+  </data>
+  <data name="FirstRunActionConsiderBetaTesting" xml:space="preserve">
+    <value>Dizüstü bilgisayarın test listemizde, bu yüzden şarj sınırı şimdilik kapalı kalıyor. Ayarlar'dan test etmeye yardımcı olabilirsin. O zamana kadar uygulama pilini gösterir ve hatırlatmalar gönderir.</value>
+  </data>
+  <data name="FirstRunActionUseReminders" xml:space="preserve">
+    <value>Bu dizüstü bilgisayarda uygulamanın kullanabileceği bir şarj sınırı yok. Pilini gösterecek ve prizden çekmeni hatırlatacak.</value>
+  </data>
+  <data name="FirstRunActionNothingToDo" xml:space="preserve">
+    <value>Pil bulunamadı, bu yüzden bu cihazda ilgilenilecek bir şey yok.</value>
+  </data>
+  <data name="FirstRunLimitTitle" xml:space="preserve">
+    <value>Şarj sınırı açılsın mı?</value>
+  </data>
+  <data name="FirstRunLimitText" xml:space="preserve">
+    <value>Dizüstü bilgisayar bu uygulama kapalıyken bile sınırı kendi başına korur. İstediğin zaman %100'e tamamlayabilirsin ve Dizüstü varsayılanlarını geri yükle her zaman kullanılabilir. Windows izin isteyebilir.</value>
+  </data>
+  <data name="FirstRunLimitTurnOn" xml:space="preserve">
+    <value>Şarj sınırını aç</value>
+  </data>
+  <data name="FirstRunLimitDone" xml:space="preserve">
+    <value>Şarj sınırı açık.</value>
+  </data>
+  <data name="FirstRunLimitNotDone" xml:space="preserve">
+    <value>Sınır değiştirilmedi. {0} Şarj sayfasından tekrar deneyebilirsin.</value>
+  </data>
+  <data name="FirstRunLimitNotDoneNoReason" xml:space="preserve">
+    <value>Sınır değiştirilmedi. Şarj sayfasından tekrar deneyebilirsin.</value>
+  </data>
+  <data name="FirstRunPpmTitle" xml:space="preserve">
+    <value>Power Plan Manager</value>
+  </data>
+  <data name="FirstRunPpmText" xml:space="preserve">
+    <value>Power Plan Manager yüklü ve pil bakımı açık, bu yüzden şarj sınırını o ayarlıyor. Öyle olduğu sürece Battery Care Portal sınırı yazmaz. Bu uygulamanın devralmasını istersen bunu Power Plan Manager'dan kapatabilirsin.</value>
+  </data>
+  <data name="FirstRunStartupTitle" xml:space="preserve">
+    <value>Windows ile başlatılsın mı?</value>
+  </data>
+  <data name="FirstRunStartupText" xml:space="preserve">
+    <value>Oturum açtığında sistem tepsisinde başlatılsın, böylece hatırlatmalar ve şarj sınırı takip edilsin. Sen açmadıkça kapalıdır.</value>
+  </data>
+  <data name="FirstRunStartupSwitch" xml:space="preserve">
+    <value>Windows ile başlat</value>
+  </data>
+  <data name="FirstRunStartupBlocked" xml:space="preserve">
+    <value>Windows bunu Başlangıç ayarlarında kapattı, bu yüzden buradan açılamıyor.</value>
+  </data>
+  <data name="FirstRunStartupFailed" xml:space="preserve">
+    <value>Windows ile başlat açılamadı. {0}</value>
+  </data>
+  <data name="FirstRunNotifyTitle" xml:space="preserve">
+    <value>Bildirimler</value>
+  </data>
+  <data name="FirstRunNotifyText" xml:space="preserve">
+    <value>Hangi hatırlatmaları istediğini seç. Ses çıkarmazlar.</value>
+  </data>
+  <data name="FirstRunNotifyLimit" xml:space="preserve">
+    <value>Sınıra ulaşıldı</value>
+  </data>
+  <data name="FirstRunNotifyPlugIn" xml:space="preserve">
+    <value>Düşük pilde prize tak</value>
+  </data>
+  <data name="FirstRunNotifyTopUp" xml:space="preserve">
+    <value>Tamamlama bitti</value>
+  </data>
+  <data name="FirstRunCrashTitle" xml:space="preserve">
+    <value>Çökme raporları</value>
+  </data>
+  <data name="FirstRunCrashText" xml:space="preserve">
+    <value>Sorunların daha hızlı çözülmesi için anonim çökme raporları gönder. Kişisel hiçbir şey gönderilmez ve bunu istediğin zaman kapatabilirsin.</value>
+  </data>
+  <data name="FirstRunCrashSwitch" xml:space="preserve">
+    <value>Anonim çökme raporları gönder</value>
+  </data>
+  <data name="FirstRunFinishTitle" xml:space="preserve">
+    <value>Hazırsın</value>
+  </data>
+  <data name="FirstRunFinishText" xml:space="preserve">
+    <value>Uygulamayı istediğin zaman sistem tepsisinde bulabilirsin. Her şeyi Ayarlar'dan değiştirebilirsin; Karşılamayı tekrar göster de oradadır.</value>
+  </data>
+  <data name="SettingsAboutTitle.Text" xml:space="preserve">
+    <value>Hakkında</value>
+  </data>
+  <data name="SettingsAboutVersion" xml:space="preserve">
+    <value>Sürüm {0}</value>
+  </data>
+  <data name="SettingsAboutLicence" xml:space="preserve">
+    <value>Ücretsiz - tüm özellikler dahil</value>
+  </data>
+  <data name="SettingsAboutCopy" xml:space="preserve">
+    <value>Kopyala</value>
+  </data>
+  <data name="SettingsAboutCopyName" xml:space="preserve">
+    <value>Sürümü kopyala</value>
+  </data>
+  <data name="SettingsAboutWhatsNew" xml:space="preserve">
+    <value>Yenilikler</value>
+  </data>
+  <data name="SettingsAboutEmail" xml:space="preserve">
+    <value>Bize e-posta gönder</value>
+  </data>
+  <data name="SettingsAboutFeedback" xml:space="preserve">
+    <value>Geri bildirim gönder</value>
+  </data>
+  <data name="SettingsAboutPrivacy" xml:space="preserve">
+    <value>Gizlilik politikası</value>
+  </data>
+  <data name="SettingsAboutDataFolder" xml:space="preserve">
+    <value>Veri klasörünü aç</value>
+  </data>
+  <data name="SettingsAboutFailed" xml:space="preserve">
+    <value>Bu açılamadı. {0}</value>
+  </data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>Yenilikler</value>
+  </data>
+  <data name="WhatsNewHeading" xml:space="preserve">
+    <value>{0} sürümündeki yenilikler</value>
+  </data>
+  <data name="WhatsNewClose" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="WhatsNewShowMe" xml:space="preserve">
+    <value>Göster</value>
+  </data>
+  <data name="WhatsNewShowMeNamed" xml:space="preserve">
+    <value>Göster: {0}</value>
+  </data>
+  <data name="SettingsAppearanceTitle.Text" xml:space="preserve">
+    <value>Görünüm</value>
+  </data>
+  <data name="AppearanceThemeSystem.Content" xml:space="preserve">
+    <value>Windows ayarını kullan</value>
+  </data>
+  <data name="AppearanceThemeLight.Content" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="AppearanceThemeDark.Content" xml:space="preserve">
+    <value>Koyu</value>
+  </data>
+  <data name="AppearanceThemeTitle.Text" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="AppearanceThemeDesc.Text" xml:space="preserve">
+    <value>Açık, koyu veya Windows'u izle.</value>
+  </data>
+  <data name="AppearanceThemeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="AppearanceAccentWindows.Content" xml:space="preserve">
+    <value>Windows vurgu rengi</value>
+  </data>
+  <data name="AppearanceAccentBlue.Content" xml:space="preserve">
+    <value>Mavi</value>
+  </data>
+  <data name="AppearanceAccentTeal.Content" xml:space="preserve">
+    <value>Deniz mavisi</value>
+  </data>
+  <data name="AppearanceAccentGreen.Content" xml:space="preserve">
+    <value>Yeşil</value>
+  </data>
+  <data name="AppearanceAccentPurple.Content" xml:space="preserve">
+    <value>Mor</value>
+  </data>
+  <data name="AppearanceAccentOrange.Content" xml:space="preserve">
+    <value>Turuncu</value>
+  </data>
+  <data name="AppearanceAccentTitle.Text" xml:space="preserve">
+    <value>Vurgu rengi</value>
+  </data>
+  <data name="AppearanceAccentDesc.Text" xml:space="preserve">
+    <value>Windows vurgusunu izle veya hazır bir renk seç.</value>
+  </data>
+  <data name="AppearanceAccentCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Vurgu rengi</value>
+  </data>
+  <data name="AppearanceMaterialMica.Content" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+  <data name="AppearanceMaterialAcrylic.Content" xml:space="preserve">
+    <value>Akrilik</value>
+  </data>
+  <data name="AppearanceMaterialSolid.Content" xml:space="preserve">
+    <value>Düz</value>
+  </data>
+  <data name="AppearanceMaterialTitle.Text" xml:space="preserve">
+    <value>Pencere malzemesi</value>
+  </data>
+  <data name="AppearanceMaterialDesc.Text" xml:space="preserve">
+    <value>Uygulamanın arkasında görünen şey. Saydamlık kapalıyken Düz kullanılır.</value>
+  </data>
+  <data name="AppearanceMaterialCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Pencere malzemesi</value>
+  </data>
+  <data name="AppearanceCornersRounded.Content" xml:space="preserve">
+    <value>Yuvarlak</value>
+  </data>
+  <data name="AppearanceCornersSquare.Content" xml:space="preserve">
+    <value>Köşeli</value>
+  </data>
+  <data name="AppearanceCornersExtraRound.Content" xml:space="preserve">
+    <value>Çok yuvarlak</value>
+  </data>
+  <data name="AppearanceCornersTitle.Text" xml:space="preserve">
+    <value>Köşeler</value>
+  </data>
+  <data name="AppearanceCornersDesc.Text" xml:space="preserve">
+    <value>Kartların ve denetimlerin yuvarlaklığı.</value>
+  </data>
+  <data name="AppearanceCornersCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Köşeler</value>
+  </data>
+  <data name="AppearanceDensityStandard.Content" xml:space="preserve">
+    <value>Standart</value>
+  </data>
+  <data name="AppearanceDensityCompact.Content" xml:space="preserve">
+    <value>Kompakt</value>
+  </data>
+  <data name="AppearanceDensityTitle.Text" xml:space="preserve">
+    <value>Yoğunluk</value>
+  </data>
+  <data name="AppearanceDensityDesc.Text" xml:space="preserve">
+    <value>Kompakt, ekrana daha fazla içerik sığdırır.</value>
+  </data>
+  <data name="AppearanceDensityCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Yoğunluk</value>
+  </data>
+  <data name="AppearanceTextSizeStandard.Content" xml:space="preserve">
+    <value>Standart (%100)</value>
+  </data>
+  <data name="AppearanceTextSizeLarger.Content" xml:space="preserve">
+    <value>Daha büyük (%115)</value>
+  </data>
+  <data name="AppearanceTextSizeLargest.Content" xml:space="preserve">
+    <value>En büyük (%130)</value>
+  </data>
+  <data name="AppearanceTextSizeTitle.Text" xml:space="preserve">
+    <value>Metin boyutu</value>
+  </data>
+  <data name="AppearanceTextSizeDesc.Text" xml:space="preserve">
+    <value>Windows metin boyutu ayarının üzerine bir adım ekler.</value>
+  </data>
+  <data name="AppearanceTextSizeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Metin boyutu</value>
+  </data>
+  <data name="AppearanceMotionFollowWindows.Content" xml:space="preserve">
+    <value>Windows'u izle</value>
+  </data>
+  <data name="AppearanceMotionReduced.Content" xml:space="preserve">
+    <value>Azaltılmış</value>
+  </data>
+  <data name="AppearanceMotionOff.Content" xml:space="preserve">
+    <value>Kapalı</value>
+  </data>
+  <data name="AppearanceMotionTitle.Text" xml:space="preserve">
+    <value>Hareket</value>
+  </data>
+  <data name="AppearanceMotionDesc.Text" xml:space="preserve">
+    <value>Azaltılmış yalnızca solmaları korur; Kapalı isteğe bağlı animasyonları kapatır.</value>
+  </data>
+  <data name="AppearanceMotionCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Hareket</value>
+  </data>
+  <data name="SettingsAppearanceReset.Content" xml:space="preserve">
+    <value>Görünümü sıfırla</value>
+  </data>
+  <data name="SettingsAppearanceFailed" xml:space="preserve">
+    <value>Görünüm kaydedilemedi: {0}</value>
+  </data>
+  <data name="ChargeValueSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Şarj sınırı</value>
+  </data>
+  <data name="ChargeValueCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Şarj sınırı</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Sıcaklık sınırını düşür</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Sıcaklık sınırını düşür</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Sıcaklık sınırını yükselt</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Sıcaklık sınırını yükselt</value>
+  </data>
+  <data name="TrayOpenApp" xml:space="preserve">
+    <value>Uygulamayı aç</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Çıkış</value>
+  </data>
+  <data name="TrayEditWidgets" xml:space="preserve">
+    <value>Araçları düzenle</value>
+  </data>
+  <data name="TrayDoneEditing" xml:space="preserve">
+    <value>Düzenlemeyi bitir</value>
+  </data>
+  <data name="TrayTileBattery" xml:space="preserve">
+    <value>Pil</value>
+  </data>
+  <data name="TrayTileTopUp" xml:space="preserve">
+    <value>Tamamlama</value>
+  </data>
+  <data name="TrayTileHeat" xml:space="preserve">
+    <value>Isı koruması</value>
+  </data>
+  <data name="TrayTileHealth" xml:space="preserve">
+    <value>Pil sağlığı</value>
+  </data>
+  <data name="TrayStateCharging" xml:space="preserve">
+    <value>Şarj oluyor</value>
+  </data>
+  <data name="TrayStatePlugged" xml:space="preserve">
+    <value>Prize takılı</value>
+  </data>
+  <data name="TrayStateBattery" xml:space="preserve">
+    <value>Pilde</value>
+  </data>
+  <data name="TrayHeaderHolding" xml:space="preserve">
+    <value>%{0} seviyesinde tutuluyor · şarj sınırı açık</value>
+  </data>
+  <data name="TrayHeaderCharging" xml:space="preserve">
+    <value>%{0} seviyesine şarj oluyor · şarj sınırı açık</value>
+  </data>
+  <data name="TrayHeaderOn" xml:space="preserve">
+    <value>{0} · şarj sınırı açık</value>
+  </data>
+  <data name="TrayHeaderOff" xml:space="preserve">
+    <value>{0} · şarj sınırı kapalı</value>
+  </data>
+  <data name="TrayHeaderTopUp" xml:space="preserve">
+    <value>{0} · tamamlama sürüyor</value>
+  </data>
+  <data name="TrayValueOff" xml:space="preserve">
+    <value>Kapalı</value>
+  </data>
+  <data name="TrayTopUpRunning" xml:space="preserve">
+    <value>Çalışıyor</value>
+  </data>
+  <data name="TrayTopUpReady" xml:space="preserve">
+    <value>Hazır</value>
+  </data>
+  <data name="TrayHeatOn" xml:space="preserve">
+    <value>Koruma açık</value>
+  </data>
+  <data name="TrayHeatOff" xml:space="preserve">
+    <value>Koruma kapalı</value>
+  </data>
+  <data name="TrayHeatHot" xml:space="preserve">
+    <value>Çok sıcak</value>
+  </data>
+  <data name="TrayHealthCycles" xml:space="preserve">
+    <value>{0} şarj döngüsü</value>
+  </data>
+  <data name="TrayShowTile" xml:space="preserve">
+    <value>{0} göster</value>
+  </data>
+  <data name="ChargeLimitSlider_HelpText" xml:space="preserve">
+    <value>Pil aşınmasını azaltmak için desteklenen dizüstü bilgisayarlarda şarjı %100'ün altında sınırlar.</value>
+  </data>
+  <data name="ChargeLimitSlider_Tooltip" xml:space="preserve">
+    <value>Maksimum pil şarj sınırını ayarla (%20–%100)</value>
+  </data>
+  <data name="HealthChart_HelpText" xml:space="preserve">
+    <value>Geçerli tam şarj kapasitesini fabrika tasarım kapasitesiyle karşılaştırır.</value>
+  </data>
+  <data name="HealthChart_Tooltip" xml:space="preserve">
+    <value>Zaman içindeki pil kapasitesi geçmişini görüntüle</value>
+  </data>
+  <data name="Settings_DefaultChargeLimit_Description" xml:space="preserve">
+    <value>Hedeflenen maksimum şarj yüzdesi.</value>
+  </data>
+  <data name="Settings_DefaultChargeLimit_DisplayName" xml:space="preserve">
+    <value>Varsayılan şarj sınırı (%)</value>
+  </data>
+  <data name="Settings_EnableChargeLimit_Description" xml:space="preserve">
+    <value>Desteklenen donanımda maksimum pil şarj seviyesini sınırla.</value>
+  </data>
+  <data name="Settings_EnableChargeLimit_DisplayName" xml:space="preserve">
+    <value>Şarj sınırını etkinleştir</value>
+  </data>
+  <data name="Settings_LowBatteryLevel_Description" xml:space="preserve">
+    <value>Düşük pil uyarıları için yüzde eşiği.</value>
+  </data>
+  <data name="Settings_LowBatteryLevel_DisplayName" xml:space="preserve">
+    <value>Düşük pil uyarısı (%)</value>
+  </data>
+  <data name="Error_AccessDenied_Message" xml:space="preserve">
+    <value>Bu dosyaya veya klasöre erişim iznin yok.</value>
+  </data>
+  <data name="Error_AccessDenied_Recovery" xml:space="preserve">
+    <value>Klasör izinlerini kontrol et veya bir yönetici hesabıyla oturum aç.</value>
+  </data>
+  <data name="Error_AccessDenied_Title" xml:space="preserve">
+    <value>Erişim reddedildi</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Message" xml:space="preserve">
+    <value>Dizüstü bilgisayarının üretici yazılımı bir yazılım şarj sınırı denetimi sunmuyor.</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Recovery" xml:space="preserve">
+    <value>Zaman içindeki kapasiteyi ve aşınmayı izlemek için Battery Care Portal'ı yine de kullanabilirsin.</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Title" xml:space="preserve">
+    <value>Şarj sınırı desteklenmiyor</value>
+  </data>
+  <data name="Error_DiskFull_Message" xml:space="preserve">
+    <value>Bu işlemi tamamlamak için hedef sürücüde yeterli boş alan yok.</value>
+  </data>
+  <data name="Error_DiskFull_Recovery" xml:space="preserve">
+    <value>Disk alanı aç veya başka bir sürücü seç.</value>
+  </data>
+  <data name="Error_DiskFull_Title" xml:space="preserve">
+    <value>Yeterli disk alanı yok</value>
+  </data>
+  <data name="Error_FileInUse_Message" xml:space="preserve">
+    <value>Bu dosyayı şu anda başka bir uygulama kullanıyor.</value>
+  </data>
+  <data name="Error_FileInUse_Recovery" xml:space="preserve">
+    <value>Diğer uygulamayı kapat ve tekrar dene.</value>
+  </data>
+  <data name="Error_FileInUse_Title" xml:space="preserve">
+    <value>Dosya kullanımda</value>
+  </data>
+  <data name="Error_FileNotFound_Message" xml:space="preserve">
+    <value>Bu dosya en son listelendiğinden beri taşınmış veya silinmiş.</value>
+  </data>
+  <data name="Error_FileNotFound_Recovery" xml:space="preserve">
+    <value>Yeni konuma göz at veya Geri Dönüşüm Kutusu'nu kontrol et.</value>
+  </data>
+  <data name="Error_FileNotFound_Title" xml:space="preserve">
+    <value>Dosya bulunamadı</value>
+  </data>
+  <data name="Error_GpuFallback_Message" xml:space="preserve">
+    <value>Uyumlu bir GPU algılanmadı, bu yüzden işleme CPU'na geri döndü.</value>
+  </data>
+  <data name="Error_GpuFallback_Recovery" xml:space="preserve">
+    <value>Performans daha yavaş olabilir. GPU sürücülerini güncelle veya daha küçük bir model seç.</value>
+  </data>
+  <data name="Error_GpuFallback_Title" xml:space="preserve">
+    <value>CPU üzerinde çalışıyor</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Message" xml:space="preserve">
+    <value>Ayarlar dosyan okunamadı ve varsayılanlara geri yüklendi.</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Recovery" xml:space="preserve">
+    <value>Ayarlar'da tercihlerini gözden geçir.</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Title" xml:space="preserve">
+    <value>Ayarlar sıfırlandı</value>
+  </data>
+  <data name="Shortcut_RefreshBatteryHealth_Tooltip" xml:space="preserve">
+    <value>Pil sağlığını yenile (F5)</value>
+  </data>
+  <data name="ChargeLimitSlider_AutomationName" xml:space="preserve">
+    <value>şarj sınırı kaydırıcısı</value>
+  </data>
+  <data name="HealthChart_AutomationName" xml:space="preserve">
+    <value>sağlık grafiği</value>
+  </data>
+  <data name="TrayOpenAppBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Battery Care Portal'ı aç</value>
+  </data>
+  <data name="TrayOpenAppBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Ana uygulama penceresini açar.</value>
+  </data>
+  <data name="TrayEditWidgetsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Tepsi araçlarını düzenle</value>
+  </data>
+  <data name="TrayEditWidgetsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Tepsi araçlarını düzenleme moduna geçirir.</value>
+  </data>
+  <data name="WelcomeActionBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Şarj sınırını aç</value>
+  </data>
+  <data name="WelcomeActionBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Önerilen şarj sınırını açar.</value>
+  </data>
+  <data name="WelcomeCrashLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Neler gönderildiğini gör</value>
+  </data>
+  <data name="WelcomeCrashLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Bir çökme raporunun neler içerdiğini gösterir.</value>
+  </data>
+  <data name="WelcomeCrashPrivacyLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Gizlilik ayrıntılarını oku</value>
+  </data>
+  <data name="WelcomeCrashPrivacyLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Çökme raporu gizlilik ayrıntılarını açar.</value>
+  </data>
+  <data name="WelcomeSkipBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Karşılamayı atla</value>
+  </data>
+  <data name="WelcomeSkipBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Kurulumu atlar ve varsayılan ayarları korur.</value>
+  </data>
+  <data name="WelcomeRecommendedBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Önerilen ayarları kullan</value>
+  </data>
+  <data name="WelcomeRecommendedBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Önerilen ayarları uygular ve bitirir.</value>
+  </data>
+  <data name="WelcomeBackBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Önceki karşılama adımı</value>
+  </data>
+  <data name="WelcomeBackBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Önceki adıma geri döner.</value>
+  </data>
+  <data name="WelcomeNextBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Sonraki karşılama adımı</value>
+  </data>
+  <data name="WelcomeNextBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Sonraki adıma geçer.</value>
+  </data>
+  <data name="ChargeNoticePrimaryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Bu seçimi onayla</value>
+  </data>
+  <data name="ChargeNoticePrimaryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Bu bildirimdeki ana seçimi onaylar.</value>
+  </data>
+  <data name="ChargeNoticeSecondaryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Diğer seçeneği seç</value>
+  </data>
+  <data name="ChargeNoticeSecondaryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Bu bildirimdeki alternatif seçimi belirler.</value>
+  </data>
+  <data name="ChargeApplyValue.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Yazılan şarj sınırını uygula</value>
+  </data>
+  <data name="ChargeApplyValue.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Yazdığın şarj sınırını uygular.</value>
+  </data>
+  <data name="ChargeTopUpButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Bir kez %100'e kadar şarj et</value>
+  </data>
+  <data name="ChargeTopUpButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Bir kez tam şarj eder, ardından sınırı geri yükler.</value>
+  </data>
+  <data name="ChargeTopUpStop.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Tamamlamayı şimdi durdur</value>
+  </data>
+  <data name="ChargeTopUpStop.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Tamamlamayı sonlandırır ve sınırı geri koyar.</value>
+  </data>
+  <data name="ChargeRestoreButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Dizüstü varsayılanlarını geri yükle</value>
+  </data>
+  <data name="ChargeRestoreButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Orijinal şarj ayarlarını geri koyar.</value>
+  </data>
+  <data name="ChargeResetButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kayıtlı uygulama durumunu sıfırla</value>
+  </data>
+  <data name="ChargeResetButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Kayıtlı durum dosyasını yeniden adlandırır; hiçbir şey silinmez.</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Sıcaklık sınırını bir adım düşürür.</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Sıcaklık sınırını bir adım yükseltir.</value>
+  </data>
+  <data name="SupportCheckAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Cihaz desteğini yeniden kontrol et</value>
+  </data>
+  <data name="SupportCheckAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Salt okunur destek kontrolünü yeniden çalıştırır.</value>
+  </data>
+  <data name="SupportCopyReport.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Tanılama raporunu kopyala</value>
+  </data>
+  <data name="SupportCopyReport.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Salt okunur tanılama raporunu kopyalar.</value>
+  </data>
+  <data name="SupportSaveReport.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Tanılama raporunu kaydet</value>
+  </data>
+  <data name="SupportSaveReport.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Tanılama raporunu bir dosyaya kaydeder.</value>
+  </data>
+  <data name="PpmOpen.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Power Plan Manager'ı aç</value>
+  </data>
+  <data name="PpmOpen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Power Plan Manager uygulamasını açar.</value>
+  </data>
+  <data name="PpmGet.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Power Plan Manager'ı edinin</value>
+  </data>
+  <data name="PpmGet.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Power Plan Manager için Mağaza sayfasını açar.</value>
+  </data>
+  <data name="SettingsAppearanceReset.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Görünüm ayarlarını sıfırla</value>
+  </data>
+  <data name="SettingsAppearanceReset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Varsayılan temayı ve renkleri geri yükler.</value>
+  </data>
+  <data name="SettingsWelcomeAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Karşılamayı tekrar göster</value>
+  </data>
+  <data name="SettingsWelcomeAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Karşılama rehberini yeniden açar.</value>
+  </data>
+  <data name="SettingsCopyVersionBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Sürüm ayrıntılarını kopyala</value>
+  </data>
+  <data name="SettingsCopyVersionBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Uygulama sürümünü panoya kopyalar.</value>
+  </data>
+  <data name="SettingsWhatsNewBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Yenilikleri gör</value>
+  </data>
+  <data name="SettingsWhatsNewBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>En son değişiklikleri gösterir.</value>
+  </data>
+  <data name="SettingsFeedbackBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Çevrimiçi geri bildirim gönder</value>
+  </data>
+  <data name="SettingsFeedbackBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Geri bildirim sayfasını açar.</value>
+  </data>
+  <data name="SettingsEmailBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Desteğe e-posta gönder</value>
+  </data>
+  <data name="SettingsEmailBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Desteğe yeni bir e-posta açar.</value>
+  </data>
+  <data name="SettingsPrivacyBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Gizlilik politikasını oku</value>
+  </data>
+  <data name="SettingsPrivacyBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Gizlilik politikasını açar.</value>
+  </data>
+  <data name="SettingsDataFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Veri klasörünü aç</value>
+  </data>
+  <data name="SettingsDataFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Uygulama veri klasörünü Gezgin'de açar.</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Neler gönderildiğini gör</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Bir çökme raporunun neler içerdiğini gösterir.</value>
+  </data>
+  <data name="WhatsNewCloseTip" xml:space="preserve">
+    <value>Bu pencereyi kapat</value>
+  </data>
+  <data name="WhatsNewCloseHelp" xml:space="preserve">
+    <value>Yenilikler penceresini kapatır.</value>
+  </data>
+  <data name="WhatsNewShowMeTip" xml:space="preserve">
+    <value>{0} sayfasını aç</value>
+  </data>
+  <data name="SettingsLanguageTitle.Text" xml:space="preserve">
+    <value>Dil</value>
+  </data>
+  <data name="Language_PickerAccessible" xml:space="preserve">
+    <value>Dil</value>
+  </data>
+  <data name="Language_Sheet_Title" xml:space="preserve">
+    <value>Dil</value>
+  </data>
+  <data name="Language_Sheet_Open" xml:space="preserve">
+    <value>Dili değiştir</value>
+  </data>
+  <data name="Language_Sheet_Open_Tip" xml:space="preserve">
+    <value>Listeden başka bir dil seç</value>
+  </data>
+  <data name="Language_Sheet_Current" xml:space="preserve">
+    <value>Kullanılan dil bu. Değiştirmek için başka birini seç; Battery Care Portal uygulamak için yeniden başlar.</value>
+  </data>
+  <data name="Language_Sheet_Choice" xml:space="preserve">
+    <value>Battery Care Portal, {0} diline geçmek için yeniden başlar. 30 saniye içinde geri dönebilirsin.</value>
+  </data>
+  <data name="Language_Sheet_Blocked" xml:space="preserve">
+    <value>Ayar dosyası daha yeni bir Battery Care Portal'dan geldiği sürece dil değiştirilemez.</value>
+  </data>
+  <data name="Language_ApplyButton" xml:space="preserve">
+    <value>Uygula</value>
+  </data>
+  <data name="Language_SwitchBody" xml:space="preserve">
+    <value>Battery Care Portal yeniden başlayacak. Yeni dili tutmak isteyip istemediğin sorulacak; yanıt vermezsen 30 saniye sonra kendiliğinden eski dile döner.</value>
+  </data>
+  <data name="Language_Keep_Title" xml:space="preserve">
+    <value>Bu dil kalsın mı?</value>
+  </data>
+  <data name="Language_Keep_Body" xml:space="preserve">
+    <value>Battery Care Portal artık {0} dilinde.</value>
+  </data>
+  <data name="Language_Keep_Countdown" xml:space="preserve">
+    <value>{0} saniye içinde geri dönülüyor.</value>
+  </data>
+  <data name="Language_Keep_Button" xml:space="preserve">
+    <value>Kalsın</value>
+  </data>
+  <data name="Language_GoBack_Button" xml:space="preserve">
+    <value>Geri dön</value>
+  </data>
+  <data name="Language_Close" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="Language_Close_Tip" xml:space="preserve">
+    <value>Bu paneli kapat</value>
+  </data>
+</root>

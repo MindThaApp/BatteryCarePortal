@@ -59,6 +59,7 @@ public sealed partial class WelcomePanel : UserControl
         CrashLine.Text = Strings.Get("WelcomeCrashLine");
         AutomationProperties.SetName(CrashSwitch, CrashLine.Text);
         CrashLink.Content = Strings.Get("CrashWhatsSent");
+        AutomationProperties.SetName(CrashLink, Strings.Get("CrashWhatsSent"));
         CrashFlyoutTitle.Text = Strings.Get("CrashWhatsSent");
         CrashSentText.Text = Strings.Get("WelcomeCrashSent");
         CrashNotSentText.Text = Strings.Get("WelcomeCrashNotSent");

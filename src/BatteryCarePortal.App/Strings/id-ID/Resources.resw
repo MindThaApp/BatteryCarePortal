@@ -1,0 +1,1530 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppName" xml:space="preserve">
+    <value>Battery Care Portal</value>
+  </data>
+  <data name="TrayOpen" xml:space="preserve">
+    <value>Buka Battery Care</value>
+  </data>
+  <data name="TrayQuit" xml:space="preserve">
+    <value>Keluar</value>
+  </data>
+  <data name="NotifyLimitOffTitle" xml:space="preserve">
+    <value>Batas pengisian daya mati — klik untuk mengembalikannya</value>
+  </data>
+  <data name="NotifyLimitOffText" xml:space="preserve">
+    <value>Battery Care tidak dapat mengembalikan batas pengisian daya sendiri. Klik untuk membuka halaman Pengisian daya.</value>
+  </data>
+  <data name="NavOverview.Content" xml:space="preserve">
+    <value>Ringkasan</value>
+  </data>
+  <data name="NavCharging.Content" xml:space="preserve">
+    <value>Pengisian daya</value>
+  </data>
+  <data name="NavHeat.Content" xml:space="preserve">
+    <value>Perlindungan panas</value>
+  </data>
+  <data name="NavPowerFlow.Content" xml:space="preserve">
+    <value>Aliran daya</value>
+  </data>
+  <data name="NavHistory.Content" xml:space="preserve">
+    <value>Riwayat</value>
+  </data>
+  <data name="NavSettings.Content" xml:space="preserve">
+    <value>Pengaturan</value>
+  </data>
+  <data name="TitleOverview.Text" xml:space="preserve">
+    <value>Ringkasan</value>
+  </data>
+  <data name="TitleCharging.Text" xml:space="preserve">
+    <value>Pengisian daya</value>
+  </data>
+  <data name="TitleHeatProtection.Text" xml:space="preserve">
+    <value>Perlindungan panas</value>
+  </data>
+  <data name="TitlePowerFlow.Text" xml:space="preserve">
+    <value>Aliran daya</value>
+  </data>
+  <data name="TitleHistory.Text" xml:space="preserve">
+    <value>Riwayat</value>
+  </data>
+  <data name="TitleSettings.Text" xml:space="preserve">
+    <value>Pengaturan</value>
+  </data>
+  <data name="TrayTipLevel" xml:space="preserve">
+    <value>Battery Care Portal: {0}%</value>
+  </data>
+  <data name="TrayTipCharging" xml:space="preserve">
+    <value>Battery Care Portal: {0}%, mengisi daya</value>
+  </data>
+  <data name="OverviewSimulated.Text" xml:space="preserve">
+    <value>Baterai simulasi</value>
+  </data>
+  <data name="BatteryCharging" xml:space="preserve">
+    <value>Mengisi daya</value>
+  </data>
+  <data name="BatteryPluggedIn" xml:space="preserve">
+    <value>Terhubung ke daya, tidak mengisi</value>
+  </data>
+  <data name="BatteryOnBattery" xml:space="preserve">
+    <value>Menggunakan baterai</value>
+  </data>
+  <data name="BatteryRateIn" xml:space="preserve">
+    <value>Mengisi dengan {0}</value>
+  </data>
+  <data name="BatteryRateOut" xml:space="preserve">
+    <value>Menggunakan {0}</value>
+  </data>
+  <data name="SupportCardTitle.Text" xml:space="preserve">
+    <value>Dukungan perangkat</value>
+  </data>
+  <data name="SupportCheckAgain.Content" xml:space="preserve">
+    <value>Periksa lagi</value>
+  </data>
+  <data name="SupportCopyReport.Content" xml:space="preserve">
+    <value>Salin laporan diagnostik</value>
+  </data>
+  <data name="SupportSaveReport.Content" xml:space="preserve">
+    <value>Simpan laporan diagnostik</value>
+  </data>
+  <data name="SupportChecking" xml:space="preserve">
+    <value>Memeriksa</value>
+  </data>
+  <data name="SupportCheckingNote" xml:space="preserve">
+    <value>Memeriksa apa yang didukung laptop kamu. Tidak ada yang diubah.</value>
+  </data>
+  <data name="SupportStateSupported" xml:space="preserve">
+    <value>Didukung</value>
+  </data>
+  <data name="SupportStateOnTestList" xml:space="preserve">
+    <value>Di daftar uji</value>
+  </data>
+  <data name="SupportStateMonitorMode" xml:space="preserve">
+    <value>Mode pemantauan</value>
+  </data>
+  <data name="SupportStateOneStepMissing" xml:space="preserve">
+    <value>Satu langkah kurang</value>
+  </data>
+  <data name="SupportStateNoBattery" xml:space="preserve">
+    <value>Tidak ada baterai</value>
+  </data>
+  <data name="SupportTextSupported" xml:space="preserve">
+    <value>Batas pengisian daya berfungsi di laptop ini.</value>
+  </data>
+  <data name="SupportTextOnTestList" xml:space="preserve">
+    <value>Mode pemantauan. {0} kamu ada di daftar uji kami. Batas pengisian daya tetap mati sampai dipastikan berfungsi di model ini.</value>
+  </data>
+  <data name="SupportTextMonitorMode" xml:space="preserve">
+    <value>Laptop ini tidak menyediakan batas pengisian daya yang dapat digunakan aplikasi dengan aman. Kamu tetap mendapatkan info kesehatan baterai, aliran daya, riwayat, dan pengingat cabut pengisi daya pada tingkat yang kamu pilih.</value>
+  </data>
+  <data name="SupportTextOneStepMissing" xml:space="preserve">
+    <value>Laptop kamu mendukung batas pengisian daya, tetapi driver manajemen energi dari produsen belum terpasang. Pasang dari situs dukungan produsen, lalu periksa lagi.</value>
+  </data>
+  <data name="SupportTextNoBattery" xml:space="preserve">
+    <value>PC ini tidak memiliki baterai. Battery Care ditujukan untuk laptop.</value>
+  </data>
+  <data name="SupportBrandFallback" xml:space="preserve">
+    <value>laptop</value>
+  </data>
+  <data name="SupportLimitValue" xml:space="preserve">
+    <value>Batas pengisian daya saat ini: {0}%</value>
+  </data>
+  <data name="SupportLimitNone" xml:space="preserve">
+    <value>Saat ini tidak ada batas pengisian daya yang diatur</value>
+  </data>
+  <data name="SupportReportCopied" xml:space="preserve">
+    <value>Laporan diagnostik disalin. Laporan ini hanya-baca; tidak ada yang diubah di laptop kamu.</value>
+  </data>
+  <data name="SupportReportSaved" xml:space="preserve">
+    <value>Laporan diagnostik disimpan ke {0}</value>
+  </data>
+  <data name="SupportReportFailed" xml:space="preserve">
+    <value>Tidak dapat membuat laporan: {0}</value>
+  </data>
+  <data name="SupportTextOnTestListBeta" xml:space="preserve">
+    <value>Pengujian beta aktif. {0} kamu belum diverifikasi, jadi anggap batas pengisian daya sebagai uji coba: periksa apakah pengisian berhenti di angka yang kamu harapkan, dan gunakan Pulihkan default laptop jika ada yang terlihat salah.</value>
+  </data>
+  <data name="DialogCancel" xml:space="preserve">
+    <value>Batal</value>
+  </data>
+  <data name="ChargeLimitTitle.Text" xml:space="preserve">
+    <value>Batas pengisian daya</value>
+  </data>
+  <data name="ChargeBetaChip.Text" xml:space="preserve">
+    <value>Beta</value>
+  </data>
+  <data name="ChargeLimitSwitch.Header" xml:space="preserve">
+    <value>Batasi pengisian daya</value>
+  </data>
+  <data name="ChargeLimitSwitch.OnContent" xml:space="preserve">
+    <value>Aktif</value>
+  </data>
+  <data name="ChargeLimitSwitch.OffContent" xml:space="preserve">
+    <value>Nonaktif</value>
+  </data>
+  <data name="ChargeApplyValue.Content" xml:space="preserve">
+    <value>Terapkan</value>
+  </data>
+  <data name="ChargeCapConservation" xml:space="preserve">
+    <value>Mode konservasi (conservation mode) laptop kamu menahan baterai di dekat {0}%. Hanya bisa aktif atau nonaktif; firmware yang menentukan tingkatnya.</value>
+  </data>
+  <data name="ChargeCapRange" xml:space="preserve">
+    <value>Laptop kamu dapat menghentikan pengisian daya pada tingkat mana pun dari {0}% hingga {1}%.</value>
+  </data>
+  <data name="ChargeCapFixed" xml:space="preserve">
+    <value>Laptop kamu menyediakan batas pengisian daya berikut.</value>
+  </data>
+  <data name="ChargeReadBackOn" xml:space="preserve">
+    <value>Laptop kamu melaporkan: pengisian daya berhenti di {0}%.</value>
+  </data>
+  <data name="ChargeReadBackConservationOn" xml:space="preserve">
+    <value>Laptop kamu melaporkan: mode konservasi aktif (menahan di dekat {0}%).</value>
+  </data>
+  <data name="ChargeReadBackOff" xml:space="preserve">
+    <value>Laptop kamu melaporkan: tidak ada batas pengisian daya.</value>
+  </data>
+  <data name="ChargeReadBackUnknown" xml:space="preserve">
+    <value>Aplikasi tidak dapat membaca pengaturan saat ini. {0}</value>
+  </data>
+  <data name="ChargeRestoreTitle.Text" xml:space="preserve">
+    <value>Pulihkan default laptop</value>
+  </data>
+  <data name="ChargeRestoreText.Text" xml:space="preserve">
+    <value>Mengembalikan pengaturan pengisian daya laptop kamu seperti sebelum aplikasi ini pertama kali mengubahnya, lalu membacanya kembali. Lakukan ini sebelum menghapus aplikasi.</value>
+  </data>
+  <data name="ChargeRestoreButton.Content" xml:space="preserve">
+    <value>Pulihkan default laptop</value>
+  </data>
+  <data name="ChargeRestoreConfirmTitle" xml:space="preserve">
+    <value>Pulihkan default laptop?</value>
+  </data>
+  <data name="ChargeRestoreConfirmText" xml:space="preserve">
+    <value>Pengaturan pengisian daya akan kembali seperti sebelum aplikasi ini pertama kali mengubahnya. Aplikasi lalu berhenti mengelola batas pengisian daya sampai kamu mengaktifkannya lagi.</value>
+  </data>
+  <data name="ChargeRestoreConfirmYes" xml:space="preserve">
+    <value>Pulihkan</value>
+  </data>
+  <data name="ChargeStatusBetaOff" xml:space="preserve">
+    <value>Model laptop ini belum diverifikasi dan pengujian beta nonaktif, sehingga aplikasi tidak mengubah batas pengisian daya. Untuk membantu mengujinya, aktifkan pengujian beta di Pengaturan.</value>
+  </data>
+  <data name="ChargeStatusNotVerified" xml:space="preserve">
+    <value>Model laptop ini belum diverifikasi dan aplikasi tidak dapat membaca kembali batas pengisian dayanya, sehingga batas pengisian daya tetap hanya-baca meskipun pengujian beta aktif.</value>
+  </data>
+  <data name="ChargeStatusNotDetected" xml:space="preserve">
+    <value>Antarmuka batas pengisian daya untuk laptop ini tidak ditemukan, sehingga tidak ada yang dapat diubah.</value>
+  </data>
+  <data name="ChargeStatusPpmOwns" xml:space="preserve">
+    <value>Power Plan Manager mengelola batas pengisian daya di PC ini, sehingga aplikasi ini tidak mengubahnya. Hanya satu aplikasi yang sebaiknya mengatur batas: nonaktifkan perawatan baterai di Power Plan Manager, atau tetap gunakan di sana.</value>
+  </data>
+  <data name="ChargeStatusPpmUnconfirmed" xml:space="preserve">
+    <value>Tidak dapat memastikan Power Plan Manager sudah menonaktifkan kontrol pengisian daya, sehingga aplikasi ini tidak mengubah batas. Buka Power Plan Manager dan periksa apakah perawatan baterainya sudah nonaktif, lalu coba lagi.</value>
+  </data>
+  <data name="ChargeStatusNoBattery" xml:space="preserve">
+    <value>PC ini tidak memiliki baterai. Battery Care ditujukan untuk laptop.</value>
+  </data>
+  <data name="ChargeStatusMonitorMode" xml:space="preserve">
+    <value>Mode pemantauan. Laptop ini tidak menyediakan batas pengisian daya yang dapat digunakan aplikasi dengan aman, sehingga tidak ada yang diubah. Kesehatan baterai, aliran daya, dan riwayat tetap berfungsi.</value>
+  </data>
+  <data name="ChargeStatusOneStepMissing" xml:space="preserve">
+    <value>Laptop kamu mendukung batas pengisian daya, tetapi driver manajemen energi dari produsen belum terpasang. Pasang terlebih dahulu, lalu periksa lagi.</value>
+  </data>
+  <data name="ChargeStatusStateFileUnusable" xml:space="preserve">
+    <value>Pengaturan pengisian daya tersimpan milik aplikasi tidak dapat dibaca, sehingga tidak mengubah apa pun. Atur ulang status aplikasi di bawah ini untuk memulai dari awal. Pengaturan milik laptop kamu tidak tersentuh.</value>
+  </data>
+  <data name="ChargeStatusWriting" xml:space="preserve">
+    <value>Mengubah batas pengisian daya dan memeriksa apakah laptop kamu menerimanya.</value>
+  </data>
+  <data name="ChargeStatusNeedsElevation" xml:space="preserve">
+    <value>Perubahan terakhir memerlukan persetujuan administrator. Tidak ada yang diubah.</value>
+  </data>
+  <data name="ChargeStatusCancelled" xml:space="preserve">
+    <value>Permintaan administrator dibatalkan. Tidak ada yang diubah.</value>
+  </data>
+  <data name="ChargeStatusReadBackMismatch" xml:space="preserve">
+    <value>Laptop kamu tidak melaporkan pengaturan baru setelah perubahan, sehingga batas mungkin tidak berfungsi. Aplikasi tidak mencoba ulang.</value>
+  </data>
+  <data name="ChargeStatusChangedElsewhere" xml:space="preserve">
+    <value>Batas pengisian daya laptop kamu diubah di luar aplikasi ini. Pilih pengaturan mana yang ingin dipertahankan.</value>
+  </data>
+  <data name="ChargeStatusReapplyFailed" xml:space="preserve">
+    <value>Aplikasi mencoba mengembalikan batas pengisian daya kamu dan laptop kamu tidak menerimanya. Aplikasi tidak akan mencoba lagi sendiri.</value>
+  </data>
+  <data name="ChargeStatusNeedsReapply" xml:space="preserve">
+    <value>Batas pengisian daya kamu belum aktif kembali. Kembalikan saat kamu siap.</value>
+  </data>
+  <data name="ChargeStatusTopUp" xml:space="preserve">
+    <value>Mengisi penuh ke 100%. Selama aplikasi berjalan, batas {0}% kamu kembali saat baterai penuh atau pada pukul {1}.</value>
+  </data>
+  <data name="ChargeStatusUnreadable" xml:space="preserve">
+    <value>Aplikasi tidak dapat membaca batas pengisian daya dari laptop kamu saat ini, sehingga tidak dapat memastikan apakah batas tersebut aktif.</value>
+  </data>
+  <data name="ChargeStatusOn" xml:space="preserve">
+    <value>Batas pengisian daya aktif. Laptop kamu berhenti mengisi di dekat {0}% dan menahannya di sana, bahkan saat aplikasi ini ditutup.</value>
+  </data>
+  <data name="ChargeStatusOff" xml:space="preserve">
+    <value>Batas pengisian daya nonaktif. Laptop kamu mengisi hingga 100%.</value>
+  </data>
+  <data name="OverviewLimitTick" xml:space="preserve">
+    <value>Batas {0}%</value>
+  </data>
+  <data name="OverviewTodayTitle.Text" xml:space="preserve">
+    <value>Hari ini</value>
+  </data>
+  <data name="OverviewTodayEmptyTitle" xml:space="preserve">
+    <value>Hari yang tenang sejauh ini</value>
+  </data>
+  <data name="OverviewTodayEmpty" xml:space="preserve">
+    <value>Momen pengisian daya, mencolokkan daya, dan baterai lemah akan muncul di sini saat terjadi.</value>
+  </data>
+  <data name="OverviewTodayEmptyAction" xml:space="preserve">
+    <value>Lihat riwayat</value>
+  </data>
+  <data name="TodayUnplugged" xml:space="preserve">
+    <value>Dicabut pada {0}</value>
+  </data>
+  <data name="TodayPluggedIn" xml:space="preserve">
+    <value>Dicolokkan pada {0}</value>
+  </data>
+  <data name="TodayChargingStarted" xml:space="preserve">
+    <value>Pengisian dimulai pada {0}</value>
+  </data>
+  <data name="TodayChargingStopped" xml:space="preserve">
+    <value>Pengisian berhenti pada {0}</value>
+  </data>
+  <data name="ChargeResultApplied" xml:space="preserve">
+    <value>Selesai. Laptop kamu melaporkan pengaturan baru.</value>
+  </data>
+  <data name="ChargeResultNotConfirmed" xml:space="preserve">
+    <value>Perubahan dilakukan dan diperiksa dengan hak administrator, tetapi aplikasi tidak dapat membacanya kembali sendiri.</value>
+  </data>
+  <data name="ChargeResultNeedsElevation" xml:space="preserve">
+    <value>Perubahan ini memerlukan persetujuan administrator. Tidak ada yang diubah.</value>
+  </data>
+  <data name="ChargeResultCancelled" xml:space="preserve">
+    <value>Permintaan administrator dibatalkan. Tidak ada yang diubah.</value>
+  </data>
+  <data name="ChargeResultMismatch" xml:space="preserve">
+    <value>Laptop kamu tidak melaporkan pengaturan baru setelah perubahan, sehingga mungkin tidak berhasil. Aplikasi tidak mencoba ulang. {0}</value>
+  </data>
+  <data name="ChargeResultBusy" xml:space="preserve">
+    <value>Perubahan lain masih berjalan.</value>
+  </data>
+  <data name="ChargeResultNothingToRestore" xml:space="preserve">
+    <value>Aplikasi ini belum mengubah pengaturan pengisian daya laptop kamu, jadi tidak ada yang perlu dipulihkan.</value>
+  </data>
+  <data name="ChargeResultFailed" xml:space="preserve">
+    <value>Perubahan tidak berhasil diterapkan. {0}</value>
+  </data>
+  <data name="ChargeNoticeReapplyTitle" xml:space="preserve">
+    <value>Batas pengisian daya belum kembali</value>
+  </data>
+  <data name="ChargeNoticeReapplyText" xml:space="preserve">
+    <value>Aplikasi tidak dapat mengembalikan batas pengisian daya kamu sendiri. Mungkin diperlukan persetujuan administrator.</value>
+  </data>
+  <data name="ChargeNoticeReapplyFailedText" xml:space="preserve">
+    <value>Aplikasi mencoba mengembalikan batas pengisian daya kamu, tetapi laptop kamu tidak menerima perubahan tersebut. Aplikasi tidak mencoba lagi sendiri.</value>
+  </data>
+  <data name="ChargeNoticePutBack" xml:space="preserve">
+    <value>Kembalikan</value>
+  </data>
+  <data name="ChargeResetText.Text" xml:space="preserve">
+    <value>Status batas pengisian daya tersimpan milik aplikasi tidak dapat dibaca. Pulihkan default laptop tetap berfungsi. Untuk memulai dari awal, atur ulang status aplikasi: file disimpan dengan nama baru, tidak ada yang dihapus, dan pengaturan laptop kamu tidak diubah.</value>
+  </data>
+  <data name="ChargeResetButton.Content" xml:space="preserve">
+    <value>Atur ulang status aplikasi</value>
+  </data>
+  <data name="ChargeNoticeChangedTitle" xml:space="preserve">
+    <value>Batas pengisian daya diubah di luar aplikasi ini</value>
+  </data>
+  <data name="ChargeNoticeUseApp" xml:space="preserve">
+    <value>Gunakan pengaturan aplikasi</value>
+  </data>
+  <data name="ChargeNoticeKeepLaptop" xml:space="preserve">
+    <value>Pertahankan pengaturan laptop</value>
+  </data>
+  <data name="SettingsDeviceSupportTitle.Text" xml:space="preserve">
+    <value>Dukungan perangkat</value>
+  </data>
+  <data name="SettingsCrashTitle.Text" xml:space="preserve">
+    <value>Privasi</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.Content" xml:space="preserve">
+    <value>Yang dikirim</value>
+  </data>
+  <data name="CrashWhatsSent" xml:space="preserve">
+    <value>Yang dikirim</value>
+  </data>
+  <data name="SettingsCrashSwitch.Header" xml:space="preserve">
+    <value>Kirim laporan crash anonim</value>
+  </data>
+  <data name="SettingsCrashSwitch.OnContent" xml:space="preserve">
+    <value>Aktif</value>
+  </data>
+  <data name="SettingsCrashSwitch.OffContent" xml:space="preserve">
+    <value>Nonaktif</value>
+  </data>
+  <data name="SettingsCrashNote.Text" xml:space="preserve">
+    <value>Aktif secara default, dan kamu bisa mematikannya kapan saja. Laporan berisi kesalahan dan bagian aplikasi tempat kesalahan terjadi. Laporan tidak pernah menyertakan nama atau jalur file, namamu, nama PC, alamat IP, nomor seri baterai, atau riwayat baterai. Laporan disimpan selama 90 hari.</value>
+  </data>
+  <data name="SettingsBetaSwitch.Header" xml:space="preserve">
+    <value>Bantu uji batas pengisian daya di merek lain (beta)</value>
+  </data>
+  <data name="SettingsBetaSwitch.OnContent" xml:space="preserve">
+    <value>Aktif</value>
+  </data>
+  <data name="SettingsBetaSwitch.OffContent" xml:space="preserve">
+    <value>Nonaktif</value>
+  </data>
+  <data name="SettingsBetaWarning.Text" xml:space="preserve">
+    <value>Pengujian beta memungkinkan aplikasi mengubah batas pengisian daya pada laptop yang belum diverifikasi. Aplikasi menggunakan pengaturan firmware milik produsen, membaca kembali setiap perubahan, dan menolak perubahan yang tidak dapat dibaca kembali. Kata sandi firmware akan menghentikannya. Batalkan perubahan dengan Pulihkan default laptop, atau di pengaturan firmware laptop kamu.</value>
+  </data>
+  <data name="SettingsBetaReadOnly.Text" xml:space="preserve">
+    <value>Laptop ASUS tetap hanya-baca bahkan di beta, karena firmware-nya tidak dapat melaporkan batas saat ini.</value>
+  </data>
+  <data name="SettingsBetaConfirmTitle" xml:space="preserve">
+    <value>Aktifkan pengujian beta?</value>
+  </data>
+  <data name="SettingsBetaConfirmText" xml:space="preserve">
+    <value>Model laptop kamu belum diverifikasi dengan aplikasi ini. Mengaktifkan ini memungkinkan aplikasi mengubah pengaturan pengisian daya firmware yang baru diperiksa pada model lain. Aplikasi menyimpan nilai asli terlebih dahulu, membaca kembali setiap perubahan, dan tidak pernah mencoba ulang perubahan yang gagal. Jika ada yang terlihat salah, gunakan Pulihkan default laptop atau pengaturan firmware laptop kamu.</value>
+  </data>
+  <data name="SettingsBetaConfirmYes" xml:space="preserve">
+    <value>Aktifkan pengujian beta</value>
+  </data>
+  <data name="SettingsBetaOffTitle" xml:space="preserve">
+    <value>Nonaktifkan pengujian beta?</value>
+  </data>
+  <data name="SettingsBetaOffText" xml:space="preserve">
+    <value>Perubahan yang dibuat aplikasi selama pengujian beta tetap ada di laptop kamu. Untuk membatalkannya, gunakan Pulihkan default laptop di halaman Pengisian daya sebelum kamu menonaktifkan pengujian beta.</value>
+  </data>
+  <data name="SettingsBetaOffYes" xml:space="preserve">
+    <value>Nonaktifkan</value>
+  </data>
+  <data name="SettingsBetaFailed" xml:space="preserve">
+    <value>Pengaturan tidak dapat diubah. {0}</value>
+  </data>
+  <data name="WindowTitleSimulated" xml:space="preserve">
+    <value>Baterai simulasi</value>
+  </data>
+  <data name="FlyoutLimitTitle" xml:space="preserve">
+    <value>Batas pengisian daya</value>
+  </data>
+  <data name="FlyoutLimitOn" xml:space="preserve">
+    <value>Menahan di dekat {0}% di laptop ini</value>
+  </data>
+  <data name="FlyoutLimitOff" xml:space="preserve">
+    <value>Mengisi hingga 100%</value>
+  </data>
+  <data name="FlyoutLimitFailed" xml:space="preserve">
+    <value>Batas tidak diubah. Buka Battery Care Portal untuk detailnya.</value>
+  </data>
+  <data name="FlyoutBusy" xml:space="preserve">
+    <value>Perubahan lain masih berjalan. Coba lagi sebentar lagi.</value>
+  </data>
+  <data name="FlyoutMayHaveChanged" xml:space="preserve">
+    <value>Perubahan tidak selesai, sehingga batas mungkin telah berubah. Buka Battery Care Portal untuk memeriksanya.</value>
+  </data>
+  <data name="FlyoutOpen" xml:space="preserve">
+    <value>Buka Battery Care Portal</value>
+  </data>
+  <data name="FlyoutNoBattery" xml:space="preserve">
+    <value>Baterai tidak ditemukan.</value>
+  </data>
+  <data name="TrayTipSentence" xml:space="preserve">
+    <value>{0}% · {1}</value>
+  </data>
+  <data name="ChargeTopUpTitle.Text" xml:space="preserve">
+    <value>Isi penuh sementara</value>
+  </data>
+  <data name="ChargeTopUpText" xml:space="preserve">
+    <value>Isi hingga 100% sekali, lalu kembali ke batas. Selama aplikasi berjalan di baki sistem, batas kembali saat baterai penuh atau setelah {0} jam.</value>
+  </data>
+  <data name="ChargeTopUpRunning" xml:space="preserve">
+    <value>Sedang mengisi penuh sementara. Selama aplikasi berjalan, batas kembali saat baterai penuh atau pada pukul {0}. Hentikan isi penuh mengembalikannya sekarang.</value>
+  </data>
+  <data name="ChargeTopUpButton.Content" xml:space="preserve">
+    <value>Isi penuh hingga 100%</value>
+  </data>
+  <data name="ChargeTopUpStop.Content" xml:space="preserve">
+    <value>Hentikan isi penuh</value>
+  </data>
+  <data name="FlyoutTopUp" xml:space="preserve">
+    <value>Isi penuh hingga 100%</value>
+  </data>
+  <data name="FlyoutStopTopUp" xml:space="preserve">
+    <value>Hentikan isi penuh</value>
+  </data>
+  <data name="ToastLimitReachedTitle" xml:space="preserve">
+    <value>Menahan di {0}%</value>
+  </data>
+  <data name="ToastLimitReachedText" xml:space="preserve">
+    <value>Laptop kamu berhenti mengisi daya di batas. Baterai beristirahat selama kamu tetap terhubung ke daya.</value>
+  </data>
+  <data name="ToastUnplugTitle" xml:space="preserve">
+    <value>Baterai di {0}%</value>
+  </data>
+  <data name="ToastUnplugText" xml:space="preserve">
+    <value>Kamu bisa mencabut pengisi daya sekarang. Laptop ini terus mengisi karena tidak memiliki batas pengisian daya yang dapat digunakan aplikasi.</value>
+  </data>
+  <data name="ToastPlugInTitle" xml:space="preserve">
+    <value>Baterai di {0}%</value>
+  </data>
+  <data name="ToastPlugInText" xml:space="preserve">
+    <value>Segera colokkan pengisi daya.</value>
+  </data>
+  <data name="ToastTopUpFullTitle" xml:space="preserve">
+    <value>Baterai penuh</value>
+  </data>
+  <data name="ToastTopUpFullText" xml:space="preserve">
+    <value>Isi penuh sementara selesai. Batas {0}% kamu aktif kembali.</value>
+  </data>
+  <data name="ToastTopUpEndedTitle" xml:space="preserve">
+    <value>Isi penuh berakhir</value>
+  </data>
+  <data name="ToastTopUpEndedText" xml:space="preserve">
+    <value>Waktu isi penuh sementara habis pada {1}%. Batas {0}% kamu aktif kembali.</value>
+  </data>
+  <data name="SettingsNotificationsTitle.Text" xml:space="preserve">
+    <value>Notifikasi</value>
+  </data>
+  <data name="SettingsNotifyLimit.Header" xml:space="preserve">
+    <value>Batas tercapai</value>
+  </data>
+  <data name="SettingsNotifyPlugIn" xml:space="preserve">
+    <value>Colokkan pada {0}%</value>
+  </data>
+  <data name="SettingsNotifyTopUp.Header" xml:space="preserve">
+    <value>Isi penuh selesai</value>
+  </data>
+  <data name="SettingsNotificationsNote.Text" xml:space="preserve">
+    <value>Notifikasi memerlukan aplikasi berjalan di baki sistem. Notifikasi tidak bersuara, dan setiap jenis muncul paling sering sekali setiap 30 menit. Di laptop tanpa batas pengisian daya yang dapat digunakan aplikasi, "Batas tercapai" mengingatkan kamu untuk mencabut pengisi daya.</value>
+  </data>
+  <data name="SettingsNotifyFailed" xml:space="preserve">
+    <value>Pengaturan tidak dapat disimpan. {0}</value>
+  </data>
+  <data name="PFStateCharging" xml:space="preserve">
+    <value>Mengisi daya</value>
+  </data>
+  <data name="PFStatePluggedIn" xml:space="preserve">
+    <value>Terhubung ke daya</value>
+  </data>
+  <data name="PFStateOnBattery" xml:space="preserve">
+    <value>Menggunakan baterai</value>
+  </data>
+  <data name="PFStateNoBattery" xml:space="preserve">
+    <value>Tidak ada baterai</value>
+  </data>
+  <data name="PFLineCharging" xml:space="preserve">
+    <value>Pengisi daya mengirim {0} ke baterai.</value>
+  </data>
+  <data name="PFLinePluggedIn" xml:space="preserve">
+    <value>Pengisi daya terhubung dan baterai tidak menerima daya.</value>
+  </data>
+  <data name="PFLineOnBattery" xml:space="preserve">
+    <value>Baterai mengirim {0} ke laptop.</value>
+  </data>
+  <data name="PFLineNoBattery" xml:space="preserve">
+    <value>PC ini tidak memiliki baterai, jadi tidak ada aliran daya yang ditampilkan.</value>
+  </data>
+  <data name="PFSystemNotReported" xml:space="preserve">
+    <value>Daya ke laptop tidak dilaporkan oleh laptop ini.</value>
+  </data>
+  <data name="PFBatteryNotReported" xml:space="preserve">
+    <value>Baterai tidak melaporkan dayanya.</value>
+  </data>
+  <data name="PFTimeLeft" xml:space="preserve">
+    <value>{0} tersisa dengan baterai.</value>
+  </data>
+  <data name="HeatSwitchHeader" xml:space="preserve">
+    <value>Kurangi pengisian saat baterai panas</value>
+  </data>
+  <data name="HeatNow" xml:space="preserve">
+    <value>Baterai sekarang {0} · bekerja di atas {1} · kembali normal di {2}</value>
+  </data>
+  <data name="HeatNoReading" xml:space="preserve">
+    <value>Laptop ini tidak melaporkan suhu baterai, sehingga perlindungan panas tidak tersedia di sini.</value>
+  </data>
+  <data name="HeatThresholdTitle" xml:space="preserve">
+    <value>Ambang batas</value>
+  </data>
+  <data name="HeatThresholdRange" xml:space="preserve">
+    <value>30 hingga 60 °C</value>
+  </data>
+  <data name="HeatWhatTitle" xml:space="preserve">
+    <value>Yang dilakukannya di laptop ini</value>
+  </data>
+  <data name="HeatBehPause" xml:space="preserve">
+    <value>Saat isi penuh sementara berjalan dan baterai tetap di atas ambang batas selama dua pemeriksaan berturut-turut, aplikasi mengakhiri isi penuh lebih awal, mengaktifkan kembali batas pengisian daya, dan memberi tahu kamu. Aplikasi tidak menjeda pengisian daya dan tidak mengubah hal lain.</value>
+  </data>
+  <data name="HeatBehTopUp" xml:space="preserve">
+    <value>Saat isi penuh sementara berjalan dan baterai tetap di atas ambang batas selama dua pemeriksaan berturut-turut, aplikasi mengakhiri isi penuh lebih awal, mengaktifkan kembali batas pengisian daya, dan memberi tahu kamu. Laptop ini tidak dapat menjeda pengisian daya, sehingga aplikasi tidak mengklaim melakukannya, dan tidak melakukan hal lain.</value>
+  </data>
+  <data name="HeatBehMonitor" xml:space="preserve">
+    <value>Aplikasi tidak dapat mengubah batas pengisian daya di laptop ini, jadi hanya dapat menampilkan suhu dan mengingatkan kamu.</value>
+  </data>
+  <data name="HeatEndTopUpSwitch.Header" xml:space="preserve">
+    <value>Akhiri isi penuh lebih awal saat baterai hangat</value>
+  </data>
+  <data name="ToastTopUpHotTitle" xml:space="preserve">
+    <value>Isi penuh diakhiri lebih awal karena baterai hangat</value>
+  </data>
+  <data name="ToastTopUpHotText" xml:space="preserve">
+    <value>Batas {0}% kamu aktif kembali.</value>
+  </data>
+  <data name="HeatNotActive" xml:space="preserve">
+    <value>Ini satu-satunya tindakan otomatis. Di luar isi penuh sementara, aplikasi hanya menampilkan suhu dan menyimpan ambang batas kamu.</value>
+  </data>
+  <data name="HeatScaleNow" xml:space="preserve">
+    <value>{0} sekarang</value>
+  </data>
+  <data name="HeatScaleThreshold" xml:space="preserve">
+    <value>Ambang {0}</value>
+  </data>
+  <data name="HeatScaleAria" xml:space="preserve">
+    <value>Skala suhu dari 20 hingga 60 derajat, baterai di {0}, ambang di {1}</value>
+  </data>
+  <data name="HeatUnknown" xml:space="preserve">
+    <value>tidak diketahui</value>
+  </data>
+  <data name="HistoryRangeDay" xml:space="preserve">
+    <value>24 jam terakhir</value>
+  </data>
+  <data name="HistoryRangeWeek" xml:space="preserve">
+    <value>7 hari terakhir</value>
+  </data>
+  <data name="HistoryRangeMonth" xml:space="preserve">
+    <value>30 hari terakhir</value>
+  </data>
+  <data name="HistoryLevelTitle" xml:space="preserve">
+    <value>Tingkat pengisian</value>
+  </data>
+  <data name="HistoryWattsTitle" xml:space="preserve">
+    <value>Daya baterai</value>
+  </data>
+  <data name="HistoryHealthTitle" xml:space="preserve">
+    <value>Kesehatan baterai</value>
+  </data>
+  <data name="HistoryShowTable" xml:space="preserve">
+    <value>Tampilkan sebagai tabel</value>
+  </data>
+  <data name="HistoryShowChart" xml:space="preserve">
+    <value>Tampilkan sebagai grafik</value>
+  </data>
+  <data name="HistoryNoData" xml:space="preserve">
+    <value>Belum ada yang tercatat untuk waktu ini. Aplikasi mencatat sekali setiap menit saat berjalan.</value>
+  </data>
+  <data name="HistoryNoWatts" xml:space="preserve">
+    <value>Laptop ini tidak melaporkan daya baterai, jadi tidak ada yang dapat dibuat grafiknya.</value>
+  </data>
+  <data name="HistoryNoHealth" xml:space="preserve">
+    <value>Belum ada nilai kesehatan yang tercatat. Satu nilai disimpan per hari saat laptop melaporkannya.</value>
+  </data>
+  <data name="HistoryStartedNote" xml:space="preserve">
+    <value>Riwayat dimulai {0}. Waktu sebelumnya kosong.</value>
+  </data>
+  <data name="HistorySimulatedNote" xml:space="preserve">
+    <value>Data contoh untuk baterai simulasi. Tidak disimpan.</value>
+  </data>
+  <data name="HistoryLevelSummary" xml:space="preserve">
+    <value>Tingkat pengisian, {0}. Terbaru {1}, terendah {2}, tertinggi {3}.</value>
+  </data>
+  <data name="HistoryWattsSummary" xml:space="preserve">
+    <value>Daya baterai, {0}. Terbaru {1}, terendah {2}, tertinggi {3}. Di atas nol baterai sedang mengisi, di bawah nol baterai menyuplai daya ke laptop.</value>
+  </data>
+  <data name="HistoryHealthSummary" xml:space="preserve">
+    <value>Kesehatan baterai sejak {0}: {1}, sekarang {2}, perubahan sebesar {3} poin{4}.</value>
+  </data>
+  <data name="HistoryHealthSingle" xml:space="preserve">
+    <value>Kesehatan baterai: {0} pada {1}. Tren memerlukan setidaknya dua hari.</value>
+  </data>
+  <data name="HistoryHealthNote" xml:space="preserve">
+    <value>Kesehatan adalah perkiraan baterai sendiri: kapasitas penuh saat ini dibandingkan dengan kapasitas desain. Grafik sengaja menggunakan skala penuh 0 hingga 100 agar penurunan kecil terlihat kecil. Perubahan kecil naik dan turun adalah hal normal.</value>
+  </data>
+  <data name="HistoryCyclesPart" xml:space="preserve">
+    <value>, {0} siklus</value>
+  </data>
+  <data name="HistoryColTime" xml:space="preserve">
+    <value>Waktu</value>
+  </data>
+  <data name="HistoryColDate" xml:space="preserve">
+    <value>Tanggal</value>
+  </data>
+  <data name="HistoryColAverage" xml:space="preserve">
+    <value>Rata-rata</value>
+  </data>
+  <data name="HistoryColLowest" xml:space="preserve">
+    <value>Terendah</value>
+  </data>
+  <data name="HistoryColHighest" xml:space="preserve">
+    <value>Tertinggi</value>
+  </data>
+  <data name="HistoryColHealth" xml:space="preserve">
+    <value>Kesehatan</value>
+  </data>
+  <data name="HistoryColCycles" xml:space="preserve">
+    <value>Siklus</value>
+  </data>
+  <data name="HistoryCharging" xml:space="preserve">
+    <value>mengisi daya</value>
+  </data>
+  <data name="HistoryDischarging" xml:space="preserve">
+    <value>mengosongkan</value>
+  </data>
+  <data name="HistoryTableName" xml:space="preserve">
+    <value>{0} sebagai tabel</value>
+  </data>
+  <data name="PpmCardTitle.Text" xml:space="preserve">
+    <value>Paket daya</value>
+  </data>
+  <data name="PpmCardText.Text" xml:space="preserve">
+    <value>Battery Care Portal menangani pengisian daya. Power Plan Manager menangani paket daya dan kipas.</value>
+  </data>
+  <data name="PpmOpen.Content" xml:space="preserve">
+    <value>Buka Power Plan Manager</value>
+  </data>
+  <data name="PpmGet.Content" xml:space="preserve">
+    <value>Dapatkan Power Plan Manager</value>
+  </data>
+  <data name="PpmOpenFailed" xml:space="preserve">
+    <value>Power Plan Manager tidak dapat dibuka. {0}</value>
+  </data>
+  <data name="SettingsWelcomeAgain.Content" xml:space="preserve">
+    <value>Tampilkan sambutan lagi</value>
+  </data>
+  <data name="WelcomeHelloTitle" xml:space="preserve">
+    <value>Halo, dan selamat datang di Battery Care Portal</value>
+  </data>
+  <data name="WelcomeWhyBody" xml:space="preserve">
+    <value>Menjaga baterai tetap di bawah penuh hampir sepanjang hari memperlambat keausannya, sehingga dapat bertahan lebih lama. Tidak ada yang berubah sampai kamu memilihnya.</value>
+  </data>
+  <data name="WelcomeLimitTitle" xml:space="preserve">
+    <value>Pilih batas pengisian daya</value>
+  </data>
+  <data name="WelcomeLimitTitleOff" xml:space="preserve">
+    <value>Tentang batas pengisian daya</value>
+  </data>
+  <data name="WelcomeLimitBody" xml:space="preserve">
+    <value>80% adalah pilihan harian yang baik: baterai tetap di bawah penuh dan daya yang tersisa masih banyak. Kamu bisa mengubahnya kapan saja, dan mengisi penuh ke 100% saat butuh daya ekstra.</value>
+  </data>
+  <data name="WelcomeLimitBodyOff" xml:space="preserve">
+    <value>Saat ini tidak ada batas yang dapat dipilih di laptop ini. Aplikasi tetap menampilkan baterai dan mengirim pengingat.</value>
+  </data>
+  <data name="WelcomeLimitValue" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="WelcomeLimitValueCaption" xml:space="preserve">
+    <value>Batas yang akan digunakan aplikasi ini. Tidak ada yang diatur sampai kamu menekan tombol.</value>
+  </data>
+  <data name="WelcomeLimitUnavailableTitle" xml:space="preserve">
+    <value>Mengapa tidak ada tombol</value>
+  </data>
+  <data name="WelcomeTrayTitle" xml:space="preserve">
+    <value>Temukan kami di baki sistem</value>
+  </data>
+  <data name="WelcomeTrayBody" xml:space="preserve">
+    <value>Ikon baterai berada di sebelah jam. Klik untuk tampilan cepat, klik kanan untuk menu.</value>
+  </data>
+  <data name="WelcomeTrayIllustration" xml:space="preserve">
+    <value>Ilustrasi sudut bilah tugas dengan ikon Battery Care Portal di sebelah jam</value>
+  </data>
+  <data name="WelcomeCrashLine" xml:space="preserve">
+    <value>Kirim laporan crash agar masalah cepat diperbaiki. Laporan tidak pernah menyertakan file atau namamu.</value>
+  </data>
+  <data name="WelcomeCrashLinkName" xml:space="preserve">
+    <value>Yang dikirim dalam laporan crash</value>
+  </data>
+  <data name="WelcomeCrashSent" xml:space="preserve">
+    <value>Dikirim: laporan teknis tentang apa yang salah, beserta versi aplikasi dan Windows.</value>
+  </data>
+  <data name="WelcomeCrashNotSent" xml:space="preserve">
+    <value>Tidak pernah dikirim: file, nama file atau folder, nama atau akun kamu, atau alamat IP kamu.</value>
+  </data>
+  <data name="WelcomeCrashRetention" xml:space="preserve">
+    <value>Laporan disimpan selama 90 hari. Matikan dengan sakelar, sekarang atau nanti di Pengaturan.</value>
+  </data>
+  <data name="WelcomeCrashPrivacy" xml:space="preserve">
+    <value>Baca halaman privasi</value>
+  </data>
+  <data name="WelcomeStartupText" xml:space="preserve">
+    <value>Buka di baki sistem saat kamu masuk. Nonaktif kecuali kamu mengaktifkannya.</value>
+  </data>
+  <data name="WelcomeRemindersTitle" xml:space="preserve">
+    <value>Pengingat</value>
+  </data>
+  <data name="WelcomeRemindersText" xml:space="preserve">
+    <value>Batas tercapai, colokkan saat baterai lemah, isi penuh selesai. Pilih mana saja di Pengaturan.</value>
+  </data>
+  <data name="WelcomeFreeLine" xml:space="preserve">
+    <value>Semua yang ada di aplikasi ini gratis.</value>
+  </data>
+  <data name="WelcomeMoreBelow" xml:space="preserve">
+    <value>Selengkapnya di bawah</value>
+  </data>
+  <data name="FirstRunSkip" xml:space="preserve">
+    <value>Lewati dulu</value>
+  </data>
+  <data name="FirstRunRecommended" xml:space="preserve">
+    <value>Mulai dengan pengaturan yang disarankan</value>
+  </data>
+  <data name="FirstRunWindowTitle" xml:space="preserve">
+    <value>Selamat datang di Battery Care Portal</value>
+  </data>
+  <data name="FirstRunPrefsTitle" xml:space="preserve">
+    <value>Jadikan milik Anda</value>
+  </data>
+  <data name="FirstRunTrayText" xml:space="preserve">
+    <value>Battery Care Portal berada di baki sistem, di sebelah jam. Jika kamu tidak melihat ikon baterainya, buka panah ikon tersembunyi. Klik untuk jendela cepat, atau klik kanan untuk menu.</value>
+  </data>
+  <data name="FirstRunFreeText" xml:space="preserve">
+    <value>Semua di aplikasi ini gratis. Tidak ada yang harus dibeli dan tidak ada yang harus dibuka kuncinya.</value>
+  </data>
+  <data name="FirstRunBack" xml:space="preserve">
+    <value>Kembali</value>
+  </data>
+  <data name="FirstRunNext" xml:space="preserve">
+    <value>Berikutnya</value>
+  </data>
+  <data name="FirstRunDone" xml:space="preserve">
+    <value>Selesai</value>
+  </data>
+  <data name="FirstRunStepOf" xml:space="preserve">
+    <value>Langkah {0} dari {1}</value>
+  </data>
+  <data name="FirstRunWelcomeTitle" xml:space="preserve">
+    <value>Selamat datang di Battery Care Portal</value>
+  </data>
+  <data name="FirstRunWelcomeText" xml:space="preserve">
+    <value>Aplikasi ini menjaga kesehatan baterai laptop kamu. Aplikasi dapat menahan pengisian di tingkat lebih rendah, mengingatkan kapan harus mencabut pengisi daya, dan menunjukkan kondisi baterai. Tidak ada yang diubah sampai kamu memilihnya, dan kamu dapat melewati langkah apa pun.</value>
+  </data>
+  <data name="FirstRunCheckTitle" xml:space="preserve">
+    <value>Laptop kamu</value>
+  </data>
+  <data name="FirstRunChecking" xml:space="preserve">
+    <value>Memeriksa apa yang didukung laptop kamu. Tidak ada yang diubah.</value>
+  </data>
+  <data name="FirstRunActionOfferChargeLimit" xml:space="preserve">
+    <value>Kabar baik: batas pengisian daya berfungsi di laptop ini. Langkah berikutnya memungkinkan kamu mengaktifkannya.</value>
+  </data>
+  <data name="FirstRunActionPowerPlanManagerOwnsCharging" xml:space="preserve">
+    <value>Batas pengisian daya berfungsi di laptop ini, tetapi Power Plan Manager sudah menangani pengisian daya. Hanya satu aplikasi yang sebaiknya mengatur batas, jadi aplikasi ini menyerahkannya ke Power Plan Manager.</value>
+  </data>
+  <data name="FirstRunActionInstallMakerDriver" xml:space="preserve">
+    <value>Satu langkah kurang: perangkat lunak atau driver baterai dari produsen tidak ditemukan. Pasang dari produsen laptop kamu atau Windows Update, lalu gunakan Periksa lagi di halaman Ringkasan. Sampai saat itu, aplikasi menampilkan baterai dan mengirim pengingat.</value>
+  </data>
+  <data name="FirstRunActionConsiderBetaTesting" xml:space="preserve">
+    <value>Laptop kamu ada di daftar uji kami, jadi batas pengisian daya tetap nonaktif untuk saat ini. Kamu dapat membantu mengujinya di Pengaturan. Sampai saat itu, aplikasi menampilkan baterai dan mengirim pengingat.</value>
+  </data>
+  <data name="FirstRunActionUseReminders" xml:space="preserve">
+    <value>Laptop ini tidak memiliki batas pengisian daya yang dapat digunakan aplikasi. Aplikasi akan menampilkan baterai dan mengingatkan kamu untuk mencabut pengisi daya.</value>
+  </data>
+  <data name="FirstRunActionNothingToDo" xml:space="preserve">
+    <value>Baterai tidak ditemukan, jadi tidak ada yang perlu dirawat di perangkat ini.</value>
+  </data>
+  <data name="FirstRunLimitTitle" xml:space="preserve">
+    <value>Aktifkan batas pengisian daya?</value>
+  </data>
+  <data name="FirstRunLimitText" xml:space="preserve">
+    <value>Laptop mempertahankan batas itu sendiri, bahkan saat aplikasi ini ditutup. Kamu dapat mengisi penuh ke 100% kapan saja, dan Pulihkan default laptop selalu tersedia. Windows mungkin meminta izin.</value>
+  </data>
+  <data name="FirstRunLimitTurnOn" xml:space="preserve">
+    <value>Aktifkan batas pengisian daya</value>
+  </data>
+  <data name="FirstRunLimitDone" xml:space="preserve">
+    <value>Batas pengisian daya aktif.</value>
+  </data>
+  <data name="FirstRunLimitNotDone" xml:space="preserve">
+    <value>Batas tidak diubah. {0} Kamu bisa mencoba lagi di halaman Pengisian daya.</value>
+  </data>
+  <data name="FirstRunLimitNotDoneNoReason" xml:space="preserve">
+    <value>Batas tidak diubah. Kamu bisa mencoba lagi di halaman Pengisian daya.</value>
+  </data>
+  <data name="FirstRunPpmTitle" xml:space="preserve">
+    <value>Power Plan Manager</value>
+  </data>
+  <data name="FirstRunPpmText" xml:space="preserve">
+    <value>Power Plan Manager terpasang dan perawatan baterainya aktif, jadi aplikasi tersebut yang mengatur batas pengisian daya. Battery Care Portal tidak akan menulis batas selama itu terjadi. Kamu dapat menonaktifkannya di Power Plan Manager jika ingin aplikasi ini mengambil alih.</value>
+  </data>
+  <data name="FirstRunStartupTitle" xml:space="preserve">
+    <value>Mulai bersama Windows?</value>
+  </data>
+  <data name="FirstRunStartupText" xml:space="preserve">
+    <value>Mulai di baki sistem saat kamu masuk, agar pengingat dan batas pengisian daya tetap terjaga. Ini nonaktif kecuali kamu mengaktifkannya.</value>
+  </data>
+  <data name="FirstRunStartupSwitch" xml:space="preserve">
+    <value>Mulai bersama Windows</value>
+  </data>
+  <data name="FirstRunStartupBlocked" xml:space="preserve">
+    <value>Windows menonaktifkan ini di pengaturan Mulai, sehingga tidak dapat diaktifkan dari sini.</value>
+  </data>
+  <data name="FirstRunStartupFailed" xml:space="preserve">
+    <value>Mulai bersama Windows tidak dapat diaktifkan. {0}</value>
+  </data>
+  <data name="FirstRunNotifyTitle" xml:space="preserve">
+    <value>Notifikasi</value>
+  </data>
+  <data name="FirstRunNotifyText" xml:space="preserve">
+    <value>Pilih pengingat mana yang kamu inginkan. Pengingat tidak bersuara.</value>
+  </data>
+  <data name="FirstRunNotifyLimit" xml:space="preserve">
+    <value>Batas tercapai</value>
+  </data>
+  <data name="FirstRunNotifyPlugIn" xml:space="preserve">
+    <value>Colokkan saat baterai lemah</value>
+  </data>
+  <data name="FirstRunNotifyTopUp" xml:space="preserve">
+    <value>Isi penuh selesai</value>
+  </data>
+  <data name="FirstRunCrashTitle" xml:space="preserve">
+    <value>Laporan crash</value>
+  </data>
+  <data name="FirstRunCrashText" xml:space="preserve">
+    <value>Kirim laporan crash anonim agar masalah lebih cepat diperbaiki. Tidak ada hal pribadi yang dikirim dan kamu bisa mematikannya kapan saja.</value>
+  </data>
+  <data name="FirstRunCrashSwitch" xml:space="preserve">
+    <value>Kirim laporan crash anonim</value>
+  </data>
+  <data name="FirstRunFinishTitle" xml:space="preserve">
+    <value>Semua sudah siap</value>
+  </data>
+  <data name="FirstRunFinishText" xml:space="preserve">
+    <value>Temukan aplikasi di baki sistem kapan saja. Kamu bisa mengubah semuanya di Pengaturan, dan Tampilkan sambutan lagi juga ada di sana.</value>
+  </data>
+  <data name="SettingsAboutTitle.Text" xml:space="preserve">
+    <value>Tentang</value>
+  </data>
+  <data name="SettingsAboutVersion" xml:space="preserve">
+    <value>Versi {0}</value>
+  </data>
+  <data name="SettingsAboutLicence" xml:space="preserve">
+    <value>Gratis - semua fitur termasuk</value>
+  </data>
+  <data name="SettingsAboutCopy" xml:space="preserve">
+    <value>Salin</value>
+  </data>
+  <data name="SettingsAboutCopyName" xml:space="preserve">
+    <value>Salin versi</value>
+  </data>
+  <data name="SettingsAboutWhatsNew" xml:space="preserve">
+    <value>Yang baru</value>
+  </data>
+  <data name="SettingsAboutEmail" xml:space="preserve">
+    <value>Email kami</value>
+  </data>
+  <data name="SettingsAboutFeedback" xml:space="preserve">
+    <value>Kirim masukan</value>
+  </data>
+  <data name="SettingsAboutPrivacy" xml:space="preserve">
+    <value>Kebijakan privasi</value>
+  </data>
+  <data name="SettingsAboutDataFolder" xml:space="preserve">
+    <value>Buka folder data</value>
+  </data>
+  <data name="SettingsAboutFailed" xml:space="preserve">
+    <value>Itu tidak dapat dibuka. {0}</value>
+  </data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>Yang baru</value>
+  </data>
+  <data name="WhatsNewHeading" xml:space="preserve">
+    <value>Yang baru di {0}</value>
+  </data>
+  <data name="WhatsNewClose" xml:space="preserve">
+    <value>Tutup</value>
+  </data>
+  <data name="WhatsNewShowMe" xml:space="preserve">
+    <value>Tunjukkan</value>
+  </data>
+  <data name="WhatsNewShowMeNamed" xml:space="preserve">
+    <value>Tunjukkan: {0}</value>
+  </data>
+  <data name="SettingsAppearanceTitle.Text" xml:space="preserve">
+    <value>Tampilan</value>
+  </data>
+  <data name="AppearanceThemeSystem.Content" xml:space="preserve">
+    <value>Gunakan pengaturan Windows</value>
+  </data>
+  <data name="AppearanceThemeLight.Content" xml:space="preserve">
+    <value>Terang</value>
+  </data>
+  <data name="AppearanceThemeDark.Content" xml:space="preserve">
+    <value>Gelap</value>
+  </data>
+  <data name="AppearanceThemeTitle.Text" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="AppearanceThemeDesc.Text" xml:space="preserve">
+    <value>Terang, gelap, atau ikuti Windows.</value>
+  </data>
+  <data name="AppearanceThemeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="AppearanceAccentWindows.Content" xml:space="preserve">
+    <value>Aksen Windows</value>
+  </data>
+  <data name="AppearanceAccentBlue.Content" xml:space="preserve">
+    <value>Biru</value>
+  </data>
+  <data name="AppearanceAccentTeal.Content" xml:space="preserve">
+    <value>Hijau kebiruan</value>
+  </data>
+  <data name="AppearanceAccentGreen.Content" xml:space="preserve">
+    <value>Hijau</value>
+  </data>
+  <data name="AppearanceAccentPurple.Content" xml:space="preserve">
+    <value>Ungu</value>
+  </data>
+  <data name="AppearanceAccentOrange.Content" xml:space="preserve">
+    <value>Oranye</value>
+  </data>
+  <data name="AppearanceAccentTitle.Text" xml:space="preserve">
+    <value>Warna aksen</value>
+  </data>
+  <data name="AppearanceAccentDesc.Text" xml:space="preserve">
+    <value>Ikuti aksen Windows atau pilih preset.</value>
+  </data>
+  <data name="AppearanceAccentCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Warna aksen</value>
+  </data>
+  <data name="AppearanceMaterialMica.Content" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+  <data name="AppearanceMaterialAcrylic.Content" xml:space="preserve">
+    <value>Akrilik</value>
+  </data>
+  <data name="AppearanceMaterialSolid.Content" xml:space="preserve">
+    <value>Solid</value>
+  </data>
+  <data name="AppearanceMaterialTitle.Text" xml:space="preserve">
+    <value>Material jendela</value>
+  </data>
+  <data name="AppearanceMaterialDesc.Text" xml:space="preserve">
+    <value>Apa yang tampak di belakang aplikasi. Solid digunakan saat transparansi nonaktif.</value>
+  </data>
+  <data name="AppearanceMaterialCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Material jendela</value>
+  </data>
+  <data name="AppearanceCornersRounded.Content" xml:space="preserve">
+    <value>Membulat</value>
+  </data>
+  <data name="AppearanceCornersSquare.Content" xml:space="preserve">
+    <value>Persegi</value>
+  </data>
+  <data name="AppearanceCornersExtraRound.Content" xml:space="preserve">
+    <value>Sangat bulat</value>
+  </data>
+  <data name="AppearanceCornersTitle.Text" xml:space="preserve">
+    <value>Sudut</value>
+  </data>
+  <data name="AppearanceCornersDesc.Text" xml:space="preserve">
+    <value>Seberapa bulat kartu dan kontrol.</value>
+  </data>
+  <data name="AppearanceCornersCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Sudut</value>
+  </data>
+  <data name="AppearanceDensityStandard.Content" xml:space="preserve">
+    <value>Standar</value>
+  </data>
+  <data name="AppearanceDensityCompact.Content" xml:space="preserve">
+    <value>Ringkas</value>
+  </data>
+  <data name="AppearanceDensityTitle.Text" xml:space="preserve">
+    <value>Kepadatan</value>
+  </data>
+  <data name="AppearanceDensityDesc.Text" xml:space="preserve">
+    <value>Ringkas memuat lebih banyak di layar.</value>
+  </data>
+  <data name="AppearanceDensityCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Kepadatan</value>
+  </data>
+  <data name="AppearanceTextSizeStandard.Content" xml:space="preserve">
+    <value>Standar (100%)</value>
+  </data>
+  <data name="AppearanceTextSizeLarger.Content" xml:space="preserve">
+    <value>Lebih besar (115%)</value>
+  </data>
+  <data name="AppearanceTextSizeLargest.Content" xml:space="preserve">
+    <value>Paling besar (130%)</value>
+  </data>
+  <data name="AppearanceTextSizeTitle.Text" xml:space="preserve">
+    <value>Ukuran teks</value>
+  </data>
+  <data name="AppearanceTextSizeDesc.Text" xml:space="preserve">
+    <value>Menambahkan satu tingkat di atas pengaturan ukuran teks Windows.</value>
+  </data>
+  <data name="AppearanceTextSizeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Ukuran teks</value>
+  </data>
+  <data name="AppearanceMotionFollowWindows.Content" xml:space="preserve">
+    <value>Ikuti Windows</value>
+  </data>
+  <data name="AppearanceMotionReduced.Content" xml:space="preserve">
+    <value>Dikurangi</value>
+  </data>
+  <data name="AppearanceMotionOff.Content" xml:space="preserve">
+    <value>Nonaktif</value>
+  </data>
+  <data name="AppearanceMotionTitle.Text" xml:space="preserve">
+    <value>Gerakan</value>
+  </data>
+  <data name="AppearanceMotionDesc.Text" xml:space="preserve">
+    <value>Dikurangi hanya mempertahankan pudar; Nonaktif mematikan animasi opsional.</value>
+  </data>
+  <data name="AppearanceMotionCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Gerakan</value>
+  </data>
+  <data name="SettingsAppearanceReset.Content" xml:space="preserve">
+    <value>Atur ulang tampilan</value>
+  </data>
+  <data name="SettingsAppearanceFailed" xml:space="preserve">
+    <value>Tidak dapat menyimpan tampilan: {0}</value>
+  </data>
+  <data name="ChargeValueSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Batas pengisian daya</value>
+  </data>
+  <data name="ChargeValueCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Batas pengisian daya</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Turunkan batas suhu</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Turunkan batas suhu</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Naikkan batas suhu</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Naikkan batas suhu</value>
+  </data>
+  <data name="TrayOpenApp" xml:space="preserve">
+    <value>Buka aplikasi</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Keluar</value>
+  </data>
+  <data name="TrayEditWidgets" xml:space="preserve">
+    <value>Edit widget</value>
+  </data>
+  <data name="TrayDoneEditing" xml:space="preserve">
+    <value>Selesai mengedit</value>
+  </data>
+  <data name="TrayTileBattery" xml:space="preserve">
+    <value>Baterai</value>
+  </data>
+  <data name="TrayTileTopUp" xml:space="preserve">
+    <value>Isi penuh</value>
+  </data>
+  <data name="TrayTileHeat" xml:space="preserve">
+    <value>Perlindungan panas</value>
+  </data>
+  <data name="TrayTileHealth" xml:space="preserve">
+    <value>Kesehatan baterai</value>
+  </data>
+  <data name="TrayStateCharging" xml:space="preserve">
+    <value>Mengisi daya</value>
+  </data>
+  <data name="TrayStatePlugged" xml:space="preserve">
+    <value>Terhubung ke daya</value>
+  </data>
+  <data name="TrayStateBattery" xml:space="preserve">
+    <value>Menggunakan baterai</value>
+  </data>
+  <data name="TrayHeaderHolding" xml:space="preserve">
+    <value>Menahan di {0}% · batas pengisian aktif</value>
+  </data>
+  <data name="TrayHeaderCharging" xml:space="preserve">
+    <value>Mengisi hingga {0}% · batas pengisian aktif</value>
+  </data>
+  <data name="TrayHeaderOn" xml:space="preserve">
+    <value>{0} · batas pengisian aktif</value>
+  </data>
+  <data name="TrayHeaderOff" xml:space="preserve">
+    <value>{0} · batas pengisian nonaktif</value>
+  </data>
+  <data name="TrayHeaderTopUp" xml:space="preserve">
+    <value>{0} · isi penuh berjalan</value>
+  </data>
+  <data name="TrayValueOff" xml:space="preserve">
+    <value>Nonaktif</value>
+  </data>
+  <data name="TrayTopUpRunning" xml:space="preserve">
+    <value>Berjalan</value>
+  </data>
+  <data name="TrayTopUpReady" xml:space="preserve">
+    <value>Siap</value>
+  </data>
+  <data name="TrayHeatOn" xml:space="preserve">
+    <value>Perlindungan aktif</value>
+  </data>
+  <data name="TrayHeatOff" xml:space="preserve">
+    <value>Perlindungan nonaktif</value>
+  </data>
+  <data name="TrayHeatHot" xml:space="preserve">
+    <value>Terlalu hangat</value>
+  </data>
+  <data name="TrayHealthCycles" xml:space="preserve">
+    <value>{0} siklus pengisian</value>
+  </data>
+  <data name="TrayShowTile" xml:space="preserve">
+    <value>Tampilkan {0}</value>
+  </data>
+  <data name="ChargeLimitSlider_HelpText" xml:space="preserve">
+    <value>Membatasi pengisian daya di bawah 100% pada laptop yang didukung untuk mengurangi keausan baterai.</value>
+  </data>
+  <data name="ChargeLimitSlider_Tooltip" xml:space="preserve">
+    <value>Atur batas pengisian daya maksimum baterai (20–100%)</value>
+  </data>
+  <data name="HealthChart_HelpText" xml:space="preserve">
+    <value>Membandingkan kapasitas pengisian penuh saat ini dengan kapasitas desain pabrik.</value>
+  </data>
+  <data name="HealthChart_Tooltip" xml:space="preserve">
+    <value>Lihat riwayat kapasitas baterai dari waktu ke waktu</value>
+  </data>
+  <data name="Settings_DefaultChargeLimit_Description" xml:space="preserve">
+    <value>Target persentase pengisian daya maksimum.</value>
+  </data>
+  <data name="Settings_DefaultChargeLimit_DisplayName" xml:space="preserve">
+    <value>Batas pengisian default (%)</value>
+  </data>
+  <data name="Settings_EnableChargeLimit_Description" xml:space="preserve">
+    <value>Batasi tingkat pengisian daya maksimum baterai pada perangkat keras yang didukung.</value>
+  </data>
+  <data name="Settings_EnableChargeLimit_DisplayName" xml:space="preserve">
+    <value>Aktifkan batas pengisian daya</value>
+  </data>
+  <data name="Settings_LowBatteryLevel_Description" xml:space="preserve">
+    <value>Ambang batas persentase untuk peringatan baterai lemah.</value>
+  </data>
+  <data name="Settings_LowBatteryLevel_DisplayName" xml:space="preserve">
+    <value>Peringatan baterai lemah (%)</value>
+  </data>
+  <data name="Error_AccessDenied_Message" xml:space="preserve">
+    <value>Kamu tidak memiliki izin untuk mengakses file atau folder ini.</value>
+  </data>
+  <data name="Error_AccessDenied_Recovery" xml:space="preserve">
+    <value>Periksa izin folder atau masuk dengan akun administrator.</value>
+  </data>
+  <data name="Error_AccessDenied_Title" xml:space="preserve">
+    <value>Akses ditolak</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Message" xml:space="preserve">
+    <value>Firmware laptop kamu tidak menyediakan kontrol batas pengisian daya melalui perangkat lunak.</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Recovery" xml:space="preserve">
+    <value>Kamu tetap dapat menggunakan Battery Care Portal untuk memantau kapasitas dan keausan dari waktu ke waktu.</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Title" xml:space="preserve">
+    <value>Batas pengisian daya tidak didukung</value>
+  </data>
+  <data name="Error_DiskFull_Message" xml:space="preserve">
+    <value>Tidak ada cukup ruang kosong pada drive tujuan untuk menyelesaikan operasi ini.</value>
+  </data>
+  <data name="Error_DiskFull_Recovery" xml:space="preserve">
+    <value>Kosongkan ruang disk atau pilih drive lain.</value>
+  </data>
+  <data name="Error_DiskFull_Title" xml:space="preserve">
+    <value>Ruang disk tidak cukup</value>
+  </data>
+  <data name="Error_FileInUse_Message" xml:space="preserve">
+    <value>Aplikasi lain sedang menggunakan file ini.</value>
+  </data>
+  <data name="Error_FileInUse_Recovery" xml:space="preserve">
+    <value>Tutup aplikasi lain dan coba lagi.</value>
+  </data>
+  <data name="Error_FileInUse_Title" xml:space="preserve">
+    <value>File sedang digunakan</value>
+  </data>
+  <data name="Error_FileNotFound_Message" xml:space="preserve">
+    <value>File ini telah dipindahkan atau dihapus sejak terakhir kali dicantumkan.</value>
+  </data>
+  <data name="Error_FileNotFound_Recovery" xml:space="preserve">
+    <value>Telusuri ke lokasi baru atau periksa Recycle Bin.</value>
+  </data>
+  <data name="Error_FileNotFound_Title" xml:space="preserve">
+    <value>File tidak ditemukan</value>
+  </data>
+  <data name="Error_GpuFallback_Message" xml:space="preserve">
+    <value>Tidak ada GPU yang kompatibel terdeteksi, sehingga pemrosesan beralih ke CPU kamu.</value>
+  </data>
+  <data name="Error_GpuFallback_Recovery" xml:space="preserve">
+    <value>Kinerja mungkin lebih lambat. Perbarui driver GPU atau pilih model yang lebih kecil.</value>
+  </data>
+  <data name="Error_GpuFallback_Title" xml:space="preserve">
+    <value>Berjalan di CPU</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Message" xml:space="preserve">
+    <value>File pengaturan kamu tidak dapat dibaca dan telah dipulihkan ke default.</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Recovery" xml:space="preserve">
+    <value>Tinjau preferensi kamu di Pengaturan.</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Title" xml:space="preserve">
+    <value>Pengaturan diatur ulang</value>
+  </data>
+  <data name="Shortcut_RefreshBatteryHealth_Tooltip" xml:space="preserve">
+    <value>Segarkan kesehatan baterai (F5)</value>
+  </data>
+  <data name="ChargeLimitSlider_AutomationName" xml:space="preserve">
+    <value>penggeser batas pengisian daya</value>
+  </data>
+  <data name="HealthChart_AutomationName" xml:space="preserve">
+    <value>grafik kesehatan</value>
+  </data>
+  <data name="TrayOpenAppBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Buka Battery Care Portal</value>
+  </data>
+  <data name="TrayOpenAppBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Membuka jendela utama aplikasi.</value>
+  </data>
+  <data name="TrayEditWidgetsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Edit widget baki</value>
+  </data>
+  <data name="TrayEditWidgetsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Mengalihkan widget baki ke mode edit.</value>
+  </data>
+  <data name="WelcomeActionBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Aktifkan batas pengisian daya</value>
+  </data>
+  <data name="WelcomeActionBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Mengaktifkan batas pengisian daya yang disarankan.</value>
+  </data>
+  <data name="WelcomeCrashLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Lihat apa yang dikirim</value>
+  </data>
+  <data name="WelcomeCrashLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Menampilkan isi laporan crash.</value>
+  </data>
+  <data name="WelcomeCrashPrivacyLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Baca detail privasi</value>
+  </data>
+  <data name="WelcomeCrashPrivacyLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Membuka detail privasi laporan crash.</value>
+  </data>
+  <data name="WelcomeSkipBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Lewati sambutan</value>
+  </data>
+  <data name="WelcomeSkipBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Melewati penyiapan dan mempertahankan pengaturan default.</value>
+  </data>
+  <data name="WelcomeRecommendedBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Gunakan pengaturan yang disarankan</value>
+  </data>
+  <data name="WelcomeRecommendedBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Menerapkan pengaturan yang disarankan dan menyelesaikan.</value>
+  </data>
+  <data name="WelcomeBackBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Langkah sambutan sebelumnya</value>
+  </data>
+  <data name="WelcomeBackBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Kembali ke langkah sebelumnya.</value>
+  </data>
+  <data name="WelcomeNextBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Langkah sambutan berikutnya</value>
+  </data>
+  <data name="WelcomeNextBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Melanjutkan ke langkah berikutnya.</value>
+  </data>
+  <data name="ChargeNoticePrimaryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Konfirmasikan pilihan ini</value>
+  </data>
+  <data name="ChargeNoticePrimaryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Mengonfirmasi pilihan utama di pemberitahuan ini.</value>
+  </data>
+  <data name="ChargeNoticeSecondaryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Pilih opsi lainnya</value>
+  </data>
+  <data name="ChargeNoticeSecondaryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Memilih opsi alternatif di pemberitahuan ini.</value>
+  </data>
+  <data name="ChargeApplyValue.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Terapkan batas pengisian yang diketik</value>
+  </data>
+  <data name="ChargeApplyValue.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Menerapkan batas pengisian daya yang kamu ketik.</value>
+  </data>
+  <data name="ChargeTopUpButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Isi hingga 100% sekali</value>
+  </data>
+  <data name="ChargeTopUpButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Mengisi penuh sekali, lalu memulihkan batas.</value>
+  </data>
+  <data name="ChargeTopUpStop.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Hentikan isi penuh sekarang</value>
+  </data>
+  <data name="ChargeTopUpStop.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Mengakhiri isi penuh dan mengembalikan batas.</value>
+  </data>
+  <data name="ChargeRestoreButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Pulihkan default laptop</value>
+  </data>
+  <data name="ChargeRestoreButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Mengembalikan pengaturan pengisian daya asli.</value>
+  </data>
+  <data name="ChargeResetButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Atur ulang status aplikasi tersimpan</value>
+  </data>
+  <data name="ChargeResetButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Mengganti nama file status tersimpan; tidak ada yang dihapus.</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Menurunkan batas suhu satu langkah.</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Menaikkan batas suhu satu langkah.</value>
+  </data>
+  <data name="SupportCheckAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Periksa ulang dukungan perangkat</value>
+  </data>
+  <data name="SupportCheckAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Menjalankan kembali pemeriksaan dukungan hanya-baca.</value>
+  </data>
+  <data name="SupportCopyReport.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Salin laporan diagnostik</value>
+  </data>
+  <data name="SupportCopyReport.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Menyalin laporan diagnostik hanya-baca.</value>
+  </data>
+  <data name="SupportSaveReport.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Simpan laporan diagnostik</value>
+  </data>
+  <data name="SupportSaveReport.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Menyimpan laporan diagnostik ke file.</value>
+  </data>
+  <data name="PpmOpen.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Buka Power Plan Manager</value>
+  </data>
+  <data name="PpmOpen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Membuka aplikasi Power Plan Manager.</value>
+  </data>
+  <data name="PpmGet.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Dapatkan Power Plan Manager</value>
+  </data>
+  <data name="PpmGet.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Membuka halaman Store untuk Power Plan Manager.</value>
+  </data>
+  <data name="SettingsAppearanceReset.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Atur ulang pengaturan tampilan</value>
+  </data>
+  <data name="SettingsAppearanceReset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Memulihkan tema dan warna default.</value>
+  </data>
+  <data name="SettingsWelcomeAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Tampilkan sambutan lagi</value>
+  </data>
+  <data name="SettingsWelcomeAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Membuka kembali panduan sambutan.</value>
+  </data>
+  <data name="SettingsCopyVersionBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Salin detail versi</value>
+  </data>
+  <data name="SettingsCopyVersionBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Menyalin versi aplikasi ke papan klip.</value>
+  </data>
+  <data name="SettingsWhatsNewBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Lihat yang baru</value>
+  </data>
+  <data name="SettingsWhatsNewBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Menampilkan perubahan terbaru.</value>
+  </data>
+  <data name="SettingsFeedbackBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kirim masukan online</value>
+  </data>
+  <data name="SettingsFeedbackBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Membuka halaman masukan.</value>
+  </data>
+  <data name="SettingsEmailBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Email dukungan</value>
+  </data>
+  <data name="SettingsEmailBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Membuka email baru ke dukungan.</value>
+  </data>
+  <data name="SettingsPrivacyBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Baca kebijakan privasi</value>
+  </data>
+  <data name="SettingsPrivacyBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Membuka kebijakan privasi.</value>
+  </data>
+  <data name="SettingsDataFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Buka folder data</value>
+  </data>
+  <data name="SettingsDataFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Membuka folder data aplikasi di Explorer.</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Lihat apa yang dikirim</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Menampilkan isi laporan crash.</value>
+  </data>
+  <data name="WhatsNewCloseTip" xml:space="preserve">
+    <value>Tutup jendela ini</value>
+  </data>
+  <data name="WhatsNewCloseHelp" xml:space="preserve">
+    <value>Menutup jendela Yang baru.</value>
+  </data>
+  <data name="WhatsNewShowMeTip" xml:space="preserve">
+    <value>Buka {0}</value>
+  </data>
+  <data name="SettingsLanguageTitle.Text" xml:space="preserve">
+    <value>Bahasa</value>
+  </data>
+  <data name="Language_PickerAccessible" xml:space="preserve">
+    <value>Bahasa</value>
+  </data>
+  <data name="Language_Sheet_Title" xml:space="preserve">
+    <value>Bahasa</value>
+  </data>
+  <data name="Language_Sheet_Open" xml:space="preserve">
+    <value>Ganti bahasa</value>
+  </data>
+  <data name="Language_Sheet_Open_Tip" xml:space="preserve">
+    <value>Pilih bahasa lain dari daftar</value>
+  </data>
+  <data name="Language_Sheet_Current" xml:space="preserve">
+    <value>Ini bahasa yang dipakai. Pilih bahasa lain untuk beralih; Battery Care Portal dimulai ulang untuk menerapkannya.</value>
+  </data>
+  <data name="Language_Sheet_Choice" xml:space="preserve">
+    <value>Battery Care Portal dimulai ulang untuk beralih ke {0}. Kamu bisa kembali dalam 30 detik.</value>
+  </data>
+  <data name="Language_Sheet_Blocked" xml:space="preserve">
+    <value>Bahasa tidak bisa diubah selama file pengaturan berasal dari Battery Care Portal yang lebih baru.</value>
+  </data>
+  <data name="Language_ApplyButton" xml:space="preserve">
+    <value>Terapkan</value>
+  </data>
+  <data name="Language_SwitchBody" xml:space="preserve">
+    <value>Battery Care Portal akan dimulai ulang. Kamu akan ditanya apakah ingin mempertahankan bahasa baru, dan akan kembali sendiri setelah 30 detik jika tidak.</value>
+  </data>
+  <data name="Language_Keep_Title" xml:space="preserve">
+    <value>Pertahankan bahasa ini?</value>
+  </data>
+  <data name="Language_Keep_Body" xml:space="preserve">
+    <value>Battery Care Portal sekarang menampilkan {0}.</value>
+  </data>
+  <data name="Language_Keep_Countdown" xml:space="preserve">
+    <value>Kembali dalam {0} detik.</value>
+  </data>
+  <data name="Language_Keep_Button" xml:space="preserve">
+    <value>Pertahankan</value>
+  </data>
+  <data name="Language_GoBack_Button" xml:space="preserve">
+    <value>Kembali</value>
+  </data>
+  <data name="Language_Close" xml:space="preserve">
+    <value>Tutup</value>
+  </data>
+  <data name="Language_Close_Tip" xml:space="preserve">
+    <value>Tutup panel ini</value>
+  </data>
+</root>

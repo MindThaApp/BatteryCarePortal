@@ -1,0 +1,1530 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppName" xml:space="preserve">
+    <value>Battery Care Portal</value>
+  </data>
+  <data name="TrayOpen" xml:space="preserve">
+    <value>打开 Battery Care</value>
+  </data>
+  <data name="TrayQuit" xml:space="preserve">
+    <value>退出</value>
+  </data>
+  <data name="NotifyLimitOffTitle" xml:space="preserve">
+    <value>充电上限已关闭 — 点击恢复</value>
+  </data>
+  <data name="NotifyLimitOffText" xml:space="preserve">
+    <value>Battery Care 无法自动恢复你的充电上限。点击打开“充电”页面。</value>
+  </data>
+  <data name="NavOverview.Content" xml:space="preserve">
+    <value>概览</value>
+  </data>
+  <data name="NavCharging.Content" xml:space="preserve">
+    <value>充电</value>
+  </data>
+  <data name="NavHeat.Content" xml:space="preserve">
+    <value>过热保护</value>
+  </data>
+  <data name="NavPowerFlow.Content" xml:space="preserve">
+    <value>功耗流向</value>
+  </data>
+  <data name="NavHistory.Content" xml:space="preserve">
+    <value>历史记录</value>
+  </data>
+  <data name="NavSettings.Content" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="TitleOverview.Text" xml:space="preserve">
+    <value>概览</value>
+  </data>
+  <data name="TitleCharging.Text" xml:space="preserve">
+    <value>充电</value>
+  </data>
+  <data name="TitleHeatProtection.Text" xml:space="preserve">
+    <value>过热保护</value>
+  </data>
+  <data name="TitlePowerFlow.Text" xml:space="preserve">
+    <value>功耗流向</value>
+  </data>
+  <data name="TitleHistory.Text" xml:space="preserve">
+    <value>历史记录</value>
+  </data>
+  <data name="TitleSettings.Text" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="TrayTipLevel" xml:space="preserve">
+    <value>Battery Care Portal: {0}%</value>
+  </data>
+  <data name="TrayTipCharging" xml:space="preserve">
+    <value>Battery Care Portal: {0}%，正在充电</value>
+  </data>
+  <data name="OverviewSimulated.Text" xml:space="preserve">
+    <value>模拟电池</value>
+  </data>
+  <data name="BatteryCharging" xml:space="preserve">
+    <value>正在充电</value>
+  </data>
+  <data name="BatteryPluggedIn" xml:space="preserve">
+    <value>已接通电源，未充电</value>
+  </data>
+  <data name="BatteryOnBattery" xml:space="preserve">
+    <value>使用电池中</value>
+  </data>
+  <data name="BatteryRateIn" xml:space="preserve">
+    <value>正在以 {0} 充电</value>
+  </data>
+  <data name="BatteryRateOut" xml:space="preserve">
+    <value>正在使用 {0}</value>
+  </data>
+  <data name="SupportCardTitle.Text" xml:space="preserve">
+    <value>设备支持</value>
+  </data>
+  <data name="SupportCheckAgain.Content" xml:space="preserve">
+    <value>重新检查</value>
+  </data>
+  <data name="SupportCopyReport.Content" xml:space="preserve">
+    <value>复制诊断报告</value>
+  </data>
+  <data name="SupportSaveReport.Content" xml:space="preserve">
+    <value>保存诊断报告</value>
+  </data>
+  <data name="SupportChecking" xml:space="preserve">
+    <value>正在检查</value>
+  </data>
+  <data name="SupportCheckingNote" xml:space="preserve">
+    <value>正在检查你的笔记本电脑支持哪些功能，不会更改任何设置。</value>
+  </data>
+  <data name="SupportStateSupported" xml:space="preserve">
+    <value>受支持</value>
+  </data>
+  <data name="SupportStateOnTestList" xml:space="preserve">
+    <value>在测试列表中</value>
+  </data>
+  <data name="SupportStateMonitorMode" xml:space="preserve">
+    <value>监测模式</value>
+  </data>
+  <data name="SupportStateOneStepMissing" xml:space="preserve">
+    <value>缺少一步</value>
+  </data>
+  <data name="SupportStateNoBattery" xml:space="preserve">
+    <value>无电池</value>
+  </data>
+  <data name="SupportTextSupported" xml:space="preserve">
+    <value>充电上限可在此笔记本电脑上使用。</value>
+  </data>
+  <data name="SupportTextOnTestList" xml:space="preserve">
+    <value>监测模式。你的 {0} 在我们的测试列表中。在确认适用于此型号之前，充电上限将保持关闭。</value>
+  </data>
+  <data name="SupportTextMonitorMode" xml:space="preserve">
+    <value>此笔记本电脑未提供本应用可安全使用的充电上限。你仍可查看健康度、功耗流向、历史记录，并在达到你选择的电量时收到拔掉电源提醒。</value>
+  </data>
+  <data name="SupportTextOneStepMissing" xml:space="preserve">
+    <value>你的笔记本电脑支持充电上限，但尚未安装制造商的电源管理驱动程序。请从制造商支持网站安装后再重新检查。</value>
+  </data>
+  <data name="SupportTextNoBattery" xml:space="preserve">
+    <value>此电脑没有电池。Battery Care 适用于笔记本电脑。</value>
+  </data>
+  <data name="SupportBrandFallback" xml:space="preserve">
+    <value>笔记本电脑</value>
+  </data>
+  <data name="SupportLimitValue" xml:space="preserve">
+    <value>当前充电上限：{0}%</value>
+  </data>
+  <data name="SupportLimitNone" xml:space="preserve">
+    <value>当前未设置充电上限</value>
+  </data>
+  <data name="SupportReportCopied" xml:space="preserve">
+    <value>诊断报告已复制。该操作为只读，未对你的笔记本电脑做任何更改。</value>
+  </data>
+  <data name="SupportReportSaved" xml:space="preserve">
+    <value>诊断报告已保存到 {0}</value>
+  </data>
+  <data name="SupportReportFailed" xml:space="preserve">
+    <value>无法创建报告：{0}</value>
+  </data>
+  <data name="SupportTextOnTestListBeta" xml:space="preserve">
+    <value>Beta 测试已开启。你的 {0} 尚未经过验证，因此请将充电上限视为测试功能：确认充电是否在预期电量停止；如有异常，请使用“恢复笔记本电脑默认设置”。</value>
+  </data>
+  <data name="DialogCancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="ChargeLimitTitle.Text" xml:space="preserve">
+    <value>充电上限</value>
+  </data>
+  <data name="ChargeBetaChip.Text" xml:space="preserve">
+    <value>Beta</value>
+  </data>
+  <data name="ChargeLimitSwitch.Header" xml:space="preserve">
+    <value>限制充电</value>
+  </data>
+  <data name="ChargeLimitSwitch.OnContent" xml:space="preserve">
+    <value>开</value>
+  </data>
+  <data name="ChargeLimitSwitch.OffContent" xml:space="preserve">
+    <value>关</value>
+  </data>
+  <data name="ChargeApplyValue.Content" xml:space="preserve">
+    <value>应用</value>
+  </data>
+  <data name="ChargeCapConservation" xml:space="preserve">
+    <value>你笔记本电脑的养护模式会将电量维持在 {0}% 左右。它仅支持开启或关闭，具体电量由固件决定。</value>
+  </data>
+  <data name="ChargeCapRange" xml:space="preserve">
+    <value>你的笔记本电脑可以在 {0}% 到 {1}% 之间的任意电量停止充电。</value>
+  </data>
+  <data name="ChargeCapFixed" xml:space="preserve">
+    <value>你的笔记本电脑提供以下充电上限。</value>
+  </data>
+  <data name="ChargeReadBackOn" xml:space="preserve">
+    <value>笔记本电脑报告：充电将在 {0}% 停止。</value>
+  </data>
+  <data name="ChargeReadBackConservationOn" xml:space="preserve">
+    <value>笔记本电脑报告：养护模式已开启（维持在 {0}% 左右）。</value>
+  </data>
+  <data name="ChargeReadBackOff" xml:space="preserve">
+    <value>笔记本电脑报告：无充电上限。</value>
+  </data>
+  <data name="ChargeReadBackUnknown" xml:space="preserve">
+    <value>应用无法读取当前设置。{0}</value>
+  </data>
+  <data name="ChargeRestoreTitle.Text" xml:space="preserve">
+    <value>恢复笔记本电脑默认设置</value>
+  </data>
+  <data name="ChargeRestoreText.Text" xml:space="preserve">
+    <value>将笔记本电脑的充电设置恢复到本应用首次修改之前的状态，然后重新读取确认。卸载应用前请执行此操作。</value>
+  </data>
+  <data name="ChargeRestoreButton.Content" xml:space="preserve">
+    <value>恢复笔记本电脑默认设置</value>
+  </data>
+  <data name="ChargeRestoreConfirmTitle" xml:space="preserve">
+    <value>恢复笔记本电脑默认设置？</value>
+  </data>
+  <data name="ChargeRestoreConfirmText" xml:space="preserve">
+    <value>充电设置将恢复为本应用首次修改之前笔记本电脑原有的状态。随后本应用将停止管理充电上限，直到你再次开启。</value>
+  </data>
+  <data name="ChargeRestoreConfirmYes" xml:space="preserve">
+    <value>恢复</value>
+  </data>
+  <data name="ChargeStatusBetaOff" xml:space="preserve">
+    <value>此笔记本电脑型号尚未验证，且 Beta 测试已关闭，因此本应用不会更改充电上限。如需协助测试，请在设置中开启 Beta 测试。</value>
+  </data>
+  <data name="ChargeStatusNotVerified" xml:space="preserve">
+    <value>此笔记本电脑型号尚未验证，且应用无法回读其充电上限，因此即使开启 Beta 测试，充电上限仍保持只读。</value>
+  </data>
+  <data name="ChargeStatusNotDetected" xml:space="preserve">
+    <value>未找到此笔记本电脑的充电上限接口，因此无法更改任何设置。</value>
+  </data>
+  <data name="ChargeStatusPpmOwns" xml:space="preserve">
+    <value>此电脑由 Power Plan Manager 管理充电上限，因此本应用不会更改它。只应由一个应用控制充电上限：请在 Power Plan Manager 中关闭电池养护，或继续在那里使用。</value>
+  </data>
+  <data name="ChargeStatusPpmUnconfirmed" xml:space="preserve">
+    <value>无法确认 Power Plan Manager 是否已关闭充电控制，因此本应用不会更改上限。请打开 Power Plan Manager 并确认其电池养护已关闭，然后再试。</value>
+  </data>
+  <data name="ChargeStatusNoBattery" xml:space="preserve">
+    <value>此电脑没有电池。Battery Care 适用于笔记本电脑。</value>
+  </data>
+  <data name="ChargeStatusMonitorMode" xml:space="preserve">
+    <value>监测模式。此笔记本电脑未提供本应用可安全使用的充电上限，因此未做任何更改。健康度、功耗流向和历史记录仍可正常使用。</value>
+  </data>
+  <data name="ChargeStatusOneStepMissing" xml:space="preserve">
+    <value>你的笔记本电脑支持充电上限，但未安装制造商的电源管理驱动程序。请安装后再重新检查。</value>
+  </data>
+  <data name="ChargeStatusStateFileUnusable" xml:space="preserve">
+    <value>无法读取应用保存的充电设置，因此不会更改任何内容。请在下方重置应用状态以重新开始。笔记本电脑自身的设置不会被改动。</value>
+  </data>
+  <data name="ChargeStatusWriting" xml:space="preserve">
+    <value>正在更改充电上限并检查笔记本电脑是否已接受。</value>
+  </data>
+  <data name="ChargeStatusNeedsElevation" xml:space="preserve">
+    <value>上次更改需要管理员批准。未做任何更改。</value>
+  </data>
+  <data name="ChargeStatusCancelled" xml:space="preserve">
+    <value>管理员权限提示已取消。未做任何更改。</value>
+  </data>
+  <data name="ChargeStatusReadBackMismatch" xml:space="preserve">
+    <value>更改后笔记本电脑未报告新设置，因此上限可能未生效。应用未重试。</value>
+  </data>
+  <data name="ChargeStatusChangedElsewhere" xml:space="preserve">
+    <value>笔记本电脑的充电上限在本应用之外被更改。请选择要保留的设置。</value>
+  </data>
+  <data name="ChargeStatusReapplyFailed" xml:space="preserve">
+    <value>应用尝试恢复你的充电上限，但笔记本电脑未接受该更改。应用不会自行重试。</value>
+  </data>
+  <data name="ChargeStatusNeedsReapply" xml:space="preserve">
+    <value>你的充电上限尚未重新开启。准备好后请将其放回。</value>
+  </data>
+  <data name="ChargeStatusTopUp" xml:space="preserve">
+    <value>正在充至 100%。在应用运行期间，当电池充满或达到 {1} 时，将恢复 {0}% 上限。</value>
+  </data>
+  <data name="ChargeStatusUnreadable" xml:space="preserve">
+    <value>应用暂时无法从你的笔记本电脑读取充电上限，因此无法判断它是否已开启。</value>
+  </data>
+  <data name="ChargeStatusOn" xml:space="preserve">
+    <value>充电上限已开启。即使关闭本应用，笔记本电脑也会在 {0}% 左右停止充电并保持该电量。</value>
+  </data>
+  <data name="ChargeStatusOff" xml:space="preserve">
+    <value>充电上限已关闭。笔记本电脑将充电至 100%。</value>
+  </data>
+  <data name="OverviewLimitTick" xml:space="preserve">
+    <value>上限 {0}%</value>
+  </data>
+  <data name="OverviewTodayTitle.Text" xml:space="preserve">
+    <value>今天</value>
+  </data>
+  <data name="OverviewTodayEmptyTitle" xml:space="preserve">
+    <value>今天暂时风平浪静</value>
+  </data>
+  <data name="OverviewTodayEmpty" xml:space="preserve">
+    <value>发生充电、接通电源和低电量时刻时，会显示在这里。</value>
+  </data>
+  <data name="OverviewTodayEmptyAction" xml:space="preserve">
+    <value>查看历史记录</value>
+  </data>
+  <data name="TodayUnplugged" xml:space="preserve">
+    <value>{0} 已拔掉电源</value>
+  </data>
+  <data name="TodayPluggedIn" xml:space="preserve">
+    <value>{0} 已接通电源</value>
+  </data>
+  <data name="TodayChargingStarted" xml:space="preserve">
+    <value>{0} 开始充电</value>
+  </data>
+  <data name="TodayChargingStopped" xml:space="preserve">
+    <value>{0} 停止充电</value>
+  </data>
+  <data name="ChargeResultApplied" xml:space="preserve">
+    <value>已完成。你的笔记本电脑已报告新设置。</value>
+  </data>
+  <data name="ChargeResultNotConfirmed" xml:space="preserve">
+    <value>已使用管理员权限完成更改并检查，但应用自身无法回读确认。</value>
+  </data>
+  <data name="ChargeResultNeedsElevation" xml:space="preserve">
+    <value>此更改需要管理员批准。未做任何更改。</value>
+  </data>
+  <data name="ChargeResultCancelled" xml:space="preserve">
+    <value>管理员权限提示已取消。未做任何更改。</value>
+  </data>
+  <data name="ChargeResultMismatch" xml:space="preserve">
+    <value>更改后笔记本电脑未报告新设置，因此可能未生效。应用未重试。{0}</value>
+  </data>
+  <data name="ChargeResultBusy" xml:space="preserve">
+    <value>另一项更改仍在运行。</value>
+  </data>
+  <data name="ChargeResultNothingToRestore" xml:space="preserve">
+    <value>本应用尚未更改过你笔记本电脑的充电设置，因此没有可恢复的内容。</value>
+  </data>
+  <data name="ChargeResultFailed" xml:space="preserve">
+    <value>更改未能完成。{0}</value>
+  </data>
+  <data name="ChargeNoticeReapplyTitle" xml:space="preserve">
+    <value>充电上限尚未恢复</value>
+  </data>
+  <data name="ChargeNoticeReapplyText" xml:space="preserve">
+    <value>应用无法自行恢复你的充电上限，可能需要管理员批准。</value>
+  </data>
+  <data name="ChargeNoticeReapplyFailedText" xml:space="preserve">
+    <value>应用尝试恢复你的充电上限，但笔记本电脑未接受更改。应用不会自行重试。</value>
+  </data>
+  <data name="ChargeNoticePutBack" xml:space="preserve">
+    <value>放回</value>
+  </data>
+  <data name="ChargeResetText.Text" xml:space="preserve">
+    <value>无法读取应用保存的充电上限状态。“恢复笔记本电脑默认设置”仍可使用。若要重新开始，请重置应用状态：原文件会以新名称保留，不会删除任何内容，也不会更改你笔记本电脑的设置。</value>
+  </data>
+  <data name="ChargeResetButton.Content" xml:space="preserve">
+    <value>重置应用状态</value>
+  </data>
+  <data name="ChargeNoticeChangedTitle" xml:space="preserve">
+    <value>充电上限在本应用之外被更改</value>
+  </data>
+  <data name="ChargeNoticeUseApp" xml:space="preserve">
+    <value>使用应用设置</value>
+  </data>
+  <data name="ChargeNoticeKeepLaptop" xml:space="preserve">
+    <value>保留笔记本电脑设置</value>
+  </data>
+  <data name="SettingsDeviceSupportTitle.Text" xml:space="preserve">
+    <value>设备支持</value>
+  </data>
+  <data name="SettingsCrashTitle.Text" xml:space="preserve">
+    <value>隐私</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.Content" xml:space="preserve">
+    <value>发送的内容</value>
+  </data>
+  <data name="CrashWhatsSent" xml:space="preserve">
+    <value>发送的内容</value>
+  </data>
+  <data name="SettingsCrashSwitch.Header" xml:space="preserve">
+    <value>发送匿名崩溃报告</value>
+  </data>
+  <data name="SettingsCrashSwitch.OnContent" xml:space="preserve">
+    <value>开</value>
+  </data>
+  <data name="SettingsCrashSwitch.OffContent" xml:space="preserve">
+    <value>关</value>
+  </data>
+  <data name="SettingsCrashNote.Text" xml:space="preserve">
+    <value>默认开启，你可以随时关闭。报告包含错误及在应用内发生的位置。绝不包含文件名或路径、你的姓名、电脑名称、IP 地址、电池序列号或电池历史记录。报告保留 90 天。</value>
+  </data>
+  <data name="SettingsBetaSwitch.Header" xml:space="preserve">
+    <value>协助测试其他品牌的充电上限 (Beta)</value>
+  </data>
+  <data name="SettingsBetaSwitch.OnContent" xml:space="preserve">
+    <value>开</value>
+  </data>
+  <data name="SettingsBetaSwitch.OffContent" xml:space="preserve">
+    <value>关</value>
+  </data>
+  <data name="SettingsBetaWarning.Text" xml:space="preserve">
+    <value>Beta 测试允许应用在尚未验证的笔记本电脑上更改充电上限。它使用制造商自有的固件设置，每次更改后都会回读确认，并拒绝无法回读的更改。若有固件密码则会停止操作。可使用“恢复笔记本电脑默认设置”或在笔记本电脑的固件设置中撤销更改。</value>
+  </data>
+  <data name="SettingsBetaReadOnly.Text" xml:space="preserve">
+    <value>即使在 Beta 模式下，ASUS 笔记本电脑仍保持只读，因为其固件无法报告当前的限制。</value>
+  </data>
+  <data name="SettingsBetaConfirmTitle" xml:space="preserve">
+    <value>开启 Beta 测试？</value>
+  </data>
+  <data name="SettingsBetaConfirmText" xml:space="preserve">
+    <value>你的笔记本电脑型号尚未通过本应用验证。开启此项后，应用将更改仅在其他型号上验证过的固件充电设置。应用会先保存原始值，对每次更改进行回读确认，且绝不重试失败的更改。如有任何异常，请使用“恢复笔记本电脑默认设置”或笔记本电脑的固件设置。</value>
+  </data>
+  <data name="SettingsBetaConfirmYes" xml:space="preserve">
+    <value>开启 Beta 测试</value>
+  </data>
+  <data name="SettingsBetaOffTitle" xml:space="preserve">
+    <value>关闭 Beta 测试？</value>
+  </data>
+  <data name="SettingsBetaOffText" xml:space="preserve">
+    <value>在 Beta 测试期间应用所做的更改会保留在笔记本电脑上。如需撤销，请在关闭 Beta 测试之前到“充电”页面使用“恢复笔记本电脑默认设置”。</value>
+  </data>
+  <data name="SettingsBetaOffYes" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="SettingsBetaFailed" xml:space="preserve">
+    <value>无法更改设置。{0}</value>
+  </data>
+  <data name="WindowTitleSimulated" xml:space="preserve">
+    <value>模拟电池</value>
+  </data>
+  <data name="FlyoutLimitTitle" xml:space="preserve">
+    <value>充电上限</value>
+  </data>
+  <data name="FlyoutLimitOn" xml:space="preserve">
+    <value>在此笔记本电脑上维持在 {0}% 左右</value>
+  </data>
+  <data name="FlyoutLimitOff" xml:space="preserve">
+    <value>充电至 100%</value>
+  </data>
+  <data name="FlyoutLimitFailed" xml:space="preserve">
+    <value>上限未更改。请打开 Battery Care Portal 查看详情。</value>
+  </data>
+  <data name="FlyoutBusy" xml:space="preserve">
+    <value>另一项更改仍在运行，请稍后再试。</value>
+  </data>
+  <data name="FlyoutMayHaveChanged" xml:space="preserve">
+    <value>更改未完成，因此上限可能已经变动。请打开 Battery Care Portal 检查。</value>
+  </data>
+  <data name="FlyoutOpen" xml:space="preserve">
+    <value>打开 Battery Care Portal</value>
+  </data>
+  <data name="FlyoutNoBattery" xml:space="preserve">
+    <value>未找到电池。</value>
+  </data>
+  <data name="TrayTipSentence" xml:space="preserve">
+    <value>{0}% · {1}</value>
+  </data>
+  <data name="ChargeTopUpTitle.Text" xml:space="preserve">
+    <value>临时充满</value>
+  </data>
+  <data name="ChargeTopUpText" xml:space="preserve">
+    <value>单次充电至 100%，之后恢复上限。只要应用在托盘运行，当电池充满或经过 {0} 小时后就会恢复上限。</value>
+  </data>
+  <data name="ChargeTopUpRunning" xml:space="preserve">
+    <value>正在临时充满。在应用运行期间，当电池充满或达到 {0} 时会恢复上限。点击“停止临时充满”可立即恢复。</value>
+  </data>
+  <data name="ChargeTopUpButton.Content" xml:space="preserve">
+    <value>临时充至 100%</value>
+  </data>
+  <data name="ChargeTopUpStop.Content" xml:space="preserve">
+    <value>停止临时充满</value>
+  </data>
+  <data name="FlyoutTopUp" xml:space="preserve">
+    <value>临时充至 100%</value>
+  </data>
+  <data name="FlyoutStopTopUp" xml:space="preserve">
+    <value>停止临时充满</value>
+  </data>
+  <data name="ToastLimitReachedTitle" xml:space="preserve">
+    <value>正保持在 {0}%</value>
+  </data>
+  <data name="ToastLimitReachedText" xml:space="preserve">
+    <value>你的笔记本电脑已在上限处停止充电。插着电源时电池也能休息。</value>
+  </data>
+  <data name="ToastUnplugTitle" xml:space="preserve">
+    <value>电池电量 {0}%</value>
+  </data>
+  <data name="ToastUnplugText" xml:space="preserve">
+    <value>现在可以拔掉电源了。此笔记本电脑没有本应用可用的充电上限，因此会继续充电。</value>
+  </data>
+  <data name="ToastPlugInTitle" xml:space="preserve">
+    <value>电池电量 {0}%</value>
+  </data>
+  <data name="ToastPlugInText" xml:space="preserve">
+    <value>请尽快接通电源。</value>
+  </data>
+  <data name="ToastTopUpFullTitle" xml:space="preserve">
+    <value>电池已充满</value>
+  </data>
+  <data name="ToastTopUpFullText" xml:space="preserve">
+    <value>临时充满已完成。你的 {0}% 上限已重新开启。</value>
+  </data>
+  <data name="ToastTopUpEndedTitle" xml:space="preserve">
+    <value>临时充满已结束</value>
+  </data>
+  <data name="ToastTopUpEndedText" xml:space="preserve">
+    <value>临时充满在 {1}% 时超时结束。你的 {0}% 上限已重新开启。</value>
+  </data>
+  <data name="SettingsNotificationsTitle.Text" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="SettingsNotifyLimit.Header" xml:space="preserve">
+    <value>达到上限</value>
+  </data>
+  <data name="SettingsNotifyPlugIn" xml:space="preserve">
+    <value>在 {0}% 时提醒插电</value>
+  </data>
+  <data name="SettingsNotifyTopUp.Header" xml:space="preserve">
+    <value>临时充满完成</value>
+  </data>
+  <data name="SettingsNotificationsNote.Text" xml:space="preserve">
+    <value>通知需要应用在托盘运行。通知无提示音，且每种通知每 30 分钟最多显示一次。在没有本应用可用充电上限的笔记本电脑上，“达到上限”会改为提醒你拔掉电源。</value>
+  </data>
+  <data name="SettingsNotifyFailed" xml:space="preserve">
+    <value>无法保存设置。{0}</value>
+  </data>
+  <data name="PFStateCharging" xml:space="preserve">
+    <value>正在充电</value>
+  </data>
+  <data name="PFStatePluggedIn" xml:space="preserve">
+    <value>已接通电源</value>
+  </data>
+  <data name="PFStateOnBattery" xml:space="preserve">
+    <value>使用电池中</value>
+  </data>
+  <data name="PFStateNoBattery" xml:space="preserve">
+    <value>无电池</value>
+  </data>
+  <data name="PFLineCharging" xml:space="preserve">
+    <value>充电器向电池输送 {0}。</value>
+  </data>
+  <data name="PFLinePluggedIn" xml:space="preserve">
+    <value>充电器已连接，电池未在接受充电。</value>
+  </data>
+  <data name="PFLineOnBattery" xml:space="preserve">
+    <value>电池向笔记本电脑输送 {0}。</value>
+  </data>
+  <data name="PFLineNoBattery" xml:space="preserve">
+    <value>此电脑没有电池，因此没有可显示的功耗流向。</value>
+  </data>
+  <data name="PFSystemNotReported" xml:space="preserve">
+    <value>此笔记本电脑未报告流向整机的功率。</value>
+  </data>
+  <data name="PFBatteryNotReported" xml:space="preserve">
+    <value>电池未报告其功率。</value>
+  </data>
+  <data name="PFTimeLeft" xml:space="preserve">
+    <value>电池剩余时间 {0}。</value>
+  </data>
+  <data name="HeatSwitchHeader" xml:space="preserve">
+    <value>电池发热时放缓充电</value>
+  </data>
+  <data name="HeatNow" xml:space="preserve">
+    <value>当前电池 {0} · 高于 {1} 时触发 · 降至 {2} 时恢复正常</value>
+  </data>
+  <data name="HeatNoReading" xml:space="preserve">
+    <value>此笔记本电脑未报告电池温度，因此此处无法使用过热保护。</value>
+  </data>
+  <data name="HeatThresholdTitle" xml:space="preserve">
+    <value>阈值</value>
+  </data>
+  <data name="HeatThresholdRange" xml:space="preserve">
+    <value>30 至 60 °C</value>
+  </data>
+  <data name="HeatWhatTitle" xml:space="preserve">
+    <value>在此笔记本电脑上的操作</value>
+  </data>
+  <data name="HeatBehPause" xml:space="preserve">
+    <value>在临时充满期间，如果电池温度连续两次检查都高于你设定的阈值，应用会提前结束临时充满并恢复充电上限，然后通知你。它不会暂停充电，也不会更改其他任何设置。</value>
+  </data>
+  <data name="HeatBehTopUp" xml:space="preserve">
+    <value>在临时充满期间，如果电池温度连续两次检查都高于你设定的阈值，应用会提前结束临时充满并恢复充电上限，然后通知你。此笔记本电脑无法暂停充电，因此应用不会声称支持该功能，也不会执行其他操作。</value>
+  </data>
+  <data name="HeatBehMonitor" xml:space="preserve">
+    <value>应用无法在此笔记本电脑上更改充电上限，因此只能显示温度并向你发出提醒。</value>
+  </data>
+  <data name="HeatEndTopUpSwitch.Header" xml:space="preserve">
+    <value>电池偏热时提前结束临时充满</value>
+  </data>
+  <data name="ToastTopUpHotTitle" xml:space="preserve">
+    <value>因电池偏热，已提前结束临时充满</value>
+  </data>
+  <data name="ToastTopUpHotText" xml:space="preserve">
+    <value>你的 {0}% 上限已重新开启。</value>
+  </data>
+  <data name="HeatNotActive" xml:space="preserve">
+    <value>这是唯一的自动操作。在临时充满之外的时间，应用仅显示温度并保存你的阈值。</value>
+  </data>
+  <data name="HeatScaleNow" xml:space="preserve">
+    <value>当前 {0}</value>
+  </data>
+  <data name="HeatScaleThreshold" xml:space="preserve">
+    <value>阈值 {0}</value>
+  </data>
+  <data name="HeatScaleAria" xml:space="preserve">
+    <value>20 到 60 度的温度刻度，电池当前为 {0}，阈值为 {1}</value>
+  </data>
+  <data name="HeatUnknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="HistoryRangeDay" xml:space="preserve">
+    <value>最近 24 小时</value>
+  </data>
+  <data name="HistoryRangeWeek" xml:space="preserve">
+    <value>最近 7 天</value>
+  </data>
+  <data name="HistoryRangeMonth" xml:space="preserve">
+    <value>最近 30 天</value>
+  </data>
+  <data name="HistoryLevelTitle" xml:space="preserve">
+    <value>电量</value>
+  </data>
+  <data name="HistoryWattsTitle" xml:space="preserve">
+    <value>电池功率</value>
+  </data>
+  <data name="HistoryHealthTitle" xml:space="preserve">
+    <value>电池健康度</value>
+  </data>
+  <data name="HistoryShowTable" xml:space="preserve">
+    <value>以表格显示</value>
+  </data>
+  <data name="HistoryShowChart" xml:space="preserve">
+    <value>以图表显示</value>
+  </data>
+  <data name="HistoryNoData" xml:space="preserve">
+    <value>此时间段尚无记录。应用运行时每分钟记录一次。</value>
+  </data>
+  <data name="HistoryNoWatts" xml:space="preserve">
+    <value>此笔记本电脑未报告电池功率，因此没有可绘制图表的内容。</value>
+  </data>
+  <data name="HistoryNoHealth" xml:space="preserve">
+    <value>尚未记录健康度数值。笔记本电脑报告后每天保存一次。</value>
+  </data>
+  <data name="HistoryStartedNote" xml:space="preserve">
+    <value>历史记录从 {0} 开始。此前的时段为空。</value>
+  </data>
+  <data name="HistorySimulatedNote" xml:space="preserve">
+    <value>模拟电池的示例数据，不会保存。</value>
+  </data>
+  <data name="HistoryLevelSummary" xml:space="preserve">
+    <value>电量，{0}。最新 {1}，最低 {2}，最高 {3}。</value>
+  </data>
+  <data name="HistoryWattsSummary" xml:space="preserve">
+    <value>电池功率，{0}。最新 {1}，最低 {2}，最高 {3}。高于零表示正在充电，低于零表示正在为笔记本电脑供电。</value>
+  </data>
+  <data name="HistoryHealthSummary" xml:space="preserve">
+    <value>自 {0} 起的电池健康度：{1}，当前 {2}，变化 {3} 个百分点{4}。</value>
+  </data>
+  <data name="HistoryHealthSingle" xml:space="preserve">
+    <value>电池健康度：{1} 为 {0}。趋势至少需要两天数据。</value>
+  </data>
+  <data name="HistoryHealthNote" xml:space="preserve">
+    <value>健康度是电池自身的估算值：当前满充容量与设计容量的比值。图表刻意采用 0 到 100 的完整刻度，使微小的损耗看起来同样微小。小幅上下波动属于正常现象。</value>
+  </data>
+  <data name="HistoryCyclesPart" xml:space="preserve">
+    <value>，{0} 次循环</value>
+  </data>
+  <data name="HistoryColTime" xml:space="preserve">
+    <value>时间</value>
+  </data>
+  <data name="HistoryColDate" xml:space="preserve">
+    <value>日期</value>
+  </data>
+  <data name="HistoryColAverage" xml:space="preserve">
+    <value>平均</value>
+  </data>
+  <data name="HistoryColLowest" xml:space="preserve">
+    <value>最低</value>
+  </data>
+  <data name="HistoryColHighest" xml:space="preserve">
+    <value>最高</value>
+  </data>
+  <data name="HistoryColHealth" xml:space="preserve">
+    <value>健康度</value>
+  </data>
+  <data name="HistoryColCycles" xml:space="preserve">
+    <value>循环次数</value>
+  </data>
+  <data name="HistoryCharging" xml:space="preserve">
+    <value>正在充电</value>
+  </data>
+  <data name="HistoryDischarging" xml:space="preserve">
+    <value>正在放电</value>
+  </data>
+  <data name="HistoryTableName" xml:space="preserve">
+    <value>{0}表格</value>
+  </data>
+  <data name="PpmCardTitle.Text" xml:space="preserve">
+    <value>电源计划</value>
+  </data>
+  <data name="PpmCardText.Text" xml:space="preserve">
+    <value>Battery Care Portal 负责充电。Power Plan Manager 负责电源计划和风扇。</value>
+  </data>
+  <data name="PpmOpen.Content" xml:space="preserve">
+    <value>打开 Power Plan Manager</value>
+  </data>
+  <data name="PpmGet.Content" xml:space="preserve">
+    <value>获取 Power Plan Manager</value>
+  </data>
+  <data name="PpmOpenFailed" xml:space="preserve">
+    <value>无法打开 Power Plan Manager。{0}</value>
+  </data>
+  <data name="SettingsWelcomeAgain.Content" xml:space="preserve">
+    <value>再次显示欢迎页面</value>
+  </data>
+  <data name="WelcomeHelloTitle" xml:space="preserve">
+    <value>你好，欢迎使用 Battery Care Portal</value>
+  </data>
+  <data name="WelcomeWhyBody" xml:space="preserve">
+    <value>一天中大部分时间让电池保持在未充满状态可以减缓老化，从而延长使用寿命。在你做出选择之前，不会更改任何设置。</value>
+  </data>
+  <data name="WelcomeLimitTitle" xml:space="preserve">
+    <value>选择充电上限</value>
+  </data>
+  <data name="WelcomeLimitTitleOff" xml:space="preserve">
+    <value>关于充电上限</value>
+  </data>
+  <data name="WelcomeLimitBody" xml:space="preserve">
+    <value>80% 是不错的日常选择：电池既不会长期满电，又有充足电量可用。你可以随时更改它，需要更多电量时也可以临时充至 100%。</value>
+  </data>
+  <data name="WelcomeLimitBodyOff" xml:space="preserve">
+    <value>目前此笔记本电脑没有可选的充电上限。本应用仍会显示电池状态并发送提醒。</value>
+  </data>
+  <data name="WelcomeLimitValue" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="WelcomeLimitValueCaption" xml:space="preserve">
+    <value>本应用将使用的上限。在你按下按钮之前不会设置任何内容。</value>
+  </data>
+  <data name="WelcomeLimitUnavailableTitle" xml:space="preserve">
+    <value>为什么没有按钮</value>
+  </data>
+  <data name="WelcomeTrayTitle" xml:space="preserve">
+    <value>在托盘中找到我们</value>
+  </data>
+  <data name="WelcomeTrayBody" xml:space="preserve">
+    <value>电池图标位于时钟旁边。左键点击快速查看，右键点击打开菜单。</value>
+  </data>
+  <data name="WelcomeTrayIllustration" xml:space="preserve">
+    <value>任务栏角落的插图，显示时钟旁边的 Battery Care Portal 图标</value>
+  </data>
+  <data name="WelcomeCrashLine" xml:space="preserve">
+    <value>发送崩溃报告以便快速修复问题。报告绝不包含你的文件或姓名。</value>
+  </data>
+  <data name="WelcomeCrashLinkName" xml:space="preserve">
+    <value>崩溃报告发送的内容</value>
+  </data>
+  <data name="WelcomeCrashSent" xml:space="preserve">
+    <value>发送内容：有关故障的技术报告，以及应用和 Windows 版本。</value>
+  </data>
+  <data name="WelcomeCrashNotSent" xml:space="preserve">
+    <value>绝不发送：你的文件、文件名或文件夹、你的姓名或账户，或你的 IP 地址。</value>
+  </data>
+  <data name="WelcomeCrashRetention" xml:space="preserve">
+    <value>报告保留 90 天。你可现在或稍后在“设置”中用开关关闭。</value>
+  </data>
+  <data name="WelcomeCrashPrivacy" xml:space="preserve">
+    <value>阅读隐私页面</value>
+  </data>
+  <data name="WelcomeStartupText" xml:space="preserve">
+    <value>登录时在托盘中打开。除非你开启，否则默认关闭。</value>
+  </data>
+  <data name="WelcomeRemindersTitle" xml:space="preserve">
+    <value>提醒</value>
+  </data>
+  <data name="WelcomeRemindersText" xml:space="preserve">
+    <value>达到上限、低电量提醒插电、临时充满完成。请在设置中选择需要哪些提醒。</value>
+  </data>
+  <data name="WelcomeFreeLine" xml:space="preserve">
+    <value>应用中的所有功能均免费。</value>
+  </data>
+  <data name="WelcomeMoreBelow" xml:space="preserve">
+    <value>下方还有更多内容</value>
+  </data>
+  <data name="FirstRunSkip" xml:space="preserve">
+    <value>暂时跳过</value>
+  </data>
+  <data name="FirstRunRecommended" xml:space="preserve">
+    <value>使用推荐设置开始</value>
+  </data>
+  <data name="FirstRunWindowTitle" xml:space="preserve">
+    <value>欢迎使用 Battery Care Portal</value>
+  </data>
+  <data name="FirstRunPrefsTitle" xml:space="preserve">
+    <value>按你的习惯定制</value>
+  </data>
+  <data name="FirstRunTrayText" xml:space="preserve">
+    <value>Battery Care Portal 位于时钟旁的系统托盘中。如果看不到电池图标，请展开隐藏图标箭头。点击可打开快速弹出面板，右键点击可打开菜单。</value>
+  </data>
+  <data name="FirstRunFreeText" xml:space="preserve">
+    <value>应用中的所有功能均免费。无需购买，也无需解锁。</value>
+  </data>
+  <data name="FirstRunBack" xml:space="preserve">
+    <value>上一步</value>
+  </data>
+  <data name="FirstRunNext" xml:space="preserve">
+    <value>下一步</value>
+  </data>
+  <data name="FirstRunDone" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="FirstRunStepOf" xml:space="preserve">
+    <value>第 {0} 步,共 {1} 步</value>
+  </data>
+  <data name="FirstRunWelcomeTitle" xml:space="preserve">
+    <value>欢迎使用 Battery Care Portal</value>
+  </data>
+  <data name="FirstRunWelcomeText" xml:space="preserve">
+    <value>本应用让你的笔记本电脑电池保持健康。它可以将电量维持在较低水平、提醒你何时拔掉电源，并展示电池状况。在你选择之前不会更改任何内容，你可以跳过任意步骤。</value>
+  </data>
+  <data name="FirstRunCheckTitle" xml:space="preserve">
+    <value>你的笔记本电脑</value>
+  </data>
+  <data name="FirstRunChecking" xml:space="preserve">
+    <value>正在检查你的笔记本电脑支持哪些功能，不会更改任何设置。</value>
+  </data>
+  <data name="FirstRunActionOfferChargeLimit" xml:space="preserve">
+    <value>好消息：充电上限可在此笔记本电脑上使用。下一步即可开启。</value>
+  </data>
+  <data name="FirstRunActionPowerPlanManagerOwnsCharging" xml:space="preserve">
+    <value>充电上限可在此笔记本电脑上使用，但 Power Plan Manager 已经在管理充电。只能由一个应用设置上限，因此本应用会将其交由 Power Plan Manager 处理。</value>
+  </data>
+  <data name="FirstRunActionInstallMakerDriver" xml:space="preserve">
+    <value>缺少一步：未找到制造商的电池软件或驱动程序。请从笔记本电脑制造商或 Windows Update 安装，然后在“概览”页面使用“重新检查”。在此之前，本应用会显示电池状态并发送提醒。</value>
+  </data>
+  <data name="FirstRunActionConsiderBetaTesting" xml:space="preserve">
+    <value>你的笔记本电脑在我们的测试列表中，因此充电上限目前保持关闭。你可以在“设置”中协助测试。在此之前，本应用会显示电池状态并发送提醒。</value>
+  </data>
+  <data name="FirstRunActionUseReminders" xml:space="preserve">
+    <value>此笔记本电脑没有本应用可用的充电上限。本应用将显示你的电池并提醒你拔掉电源。</value>
+  </data>
+  <data name="FirstRunActionNothingToDo" xml:space="preserve">
+    <value>未找到电池，因此此设备上没有需要照看的项目。</value>
+  </data>
+  <data name="FirstRunLimitTitle" xml:space="preserve">
+    <value>开启充电上限？</value>
+  </data>
+  <data name="FirstRunLimitText" xml:space="preserve">
+    <value>即使关闭本应用，笔记本电脑也会自行保持上限。你可以随时临时充至 100%，且“恢复笔记本电脑默认设置”始终可用。Windows 可能会请求权限。</value>
+  </data>
+  <data name="FirstRunLimitTurnOn" xml:space="preserve">
+    <value>开启充电上限</value>
+  </data>
+  <data name="FirstRunLimitDone" xml:space="preserve">
+    <value>充电上限已开启。</value>
+  </data>
+  <data name="FirstRunLimitNotDone" xml:space="preserve">
+    <value>上限未更改。{0} 你可以在“充电”页面重试。</value>
+  </data>
+  <data name="FirstRunLimitNotDoneNoReason" xml:space="preserve">
+    <value>上限未更改。你可以在“充电”页面重试。</value>
+  </data>
+  <data name="FirstRunPpmTitle" xml:space="preserve">
+    <value>Power Plan Manager</value>
+  </data>
+  <data name="FirstRunPpmText" xml:space="preserve">
+    <value>已安装 Power Plan Manager 且其电池养护已开启，因此由它设置充电上限。在此期间 Battery Care Portal 不会写入上限。如果你想改由本应用接管，可以在 Power Plan Manager 中关闭该功能。</value>
+  </data>
+  <data name="FirstRunStartupTitle" xml:space="preserve">
+    <value>随 Windows 启动？</value>
+  </data>
+  <data name="FirstRunStartupText" xml:space="preserve">
+    <value>登录时在托盘启动，以便照看提醒和充电上限。除非你开启，否则默认关闭。</value>
+  </data>
+  <data name="FirstRunStartupSwitch" xml:space="preserve">
+    <value>随 Windows 启动</value>
+  </data>
+  <data name="FirstRunStartupBlocked" xml:space="preserve">
+    <value>Windows 在启动设置中已关闭此项，因此无法从此处开启。</value>
+  </data>
+  <data name="FirstRunStartupFailed" xml:space="preserve">
+    <value>无法开启随 Windows 启动。{0}</value>
+  </data>
+  <data name="FirstRunNotifyTitle" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="FirstRunNotifyText" xml:space="preserve">
+    <value>选择你想接收的提醒。它们不会发出声音。</value>
+  </data>
+  <data name="FirstRunNotifyLimit" xml:space="preserve">
+    <value>达到上限</value>
+  </data>
+  <data name="FirstRunNotifyPlugIn" xml:space="preserve">
+    <value>低电量时提醒插电</value>
+  </data>
+  <data name="FirstRunNotifyTopUp" xml:space="preserve">
+    <value>临时充满完成</value>
+  </data>
+  <data name="FirstRunCrashTitle" xml:space="preserve">
+    <value>崩溃报告</value>
+  </data>
+  <data name="FirstRunCrashText" xml:space="preserve">
+    <value>发送匿名崩溃报告以便更快修复问题。不会发送任何个人信息，你可以随时关闭。</value>
+  </data>
+  <data name="FirstRunCrashSwitch" xml:space="preserve">
+    <value>发送匿名崩溃报告</value>
+  </data>
+  <data name="FirstRunFinishTitle" xml:space="preserve">
+    <value>已准备就绪</value>
+  </data>
+  <data name="FirstRunFinishText" xml:space="preserve">
+    <value>随时可在托盘中找到本应用。你可以在“设置”中更改所有选项，“再次显示欢迎页面”也在那里。</value>
+  </data>
+  <data name="SettingsAboutTitle.Text" xml:space="preserve">
+    <value>关于</value>
+  </data>
+  <data name="SettingsAboutVersion" xml:space="preserve">
+    <value>版本 {0}</value>
+  </data>
+  <data name="SettingsAboutLicence" xml:space="preserve">
+    <value>免费 - 包含全部功能</value>
+  </data>
+  <data name="SettingsAboutCopy" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="SettingsAboutCopyName" xml:space="preserve">
+    <value>复制版本</value>
+  </data>
+  <data name="SettingsAboutWhatsNew" xml:space="preserve">
+    <value>新功能</value>
+  </data>
+  <data name="SettingsAboutEmail" xml:space="preserve">
+    <value>发送邮件给我们</value>
+  </data>
+  <data name="SettingsAboutFeedback" xml:space="preserve">
+    <value>发送反馈</value>
+  </data>
+  <data name="SettingsAboutPrivacy" xml:space="preserve">
+    <value>隐私政策</value>
+  </data>
+  <data name="SettingsAboutDataFolder" xml:space="preserve">
+    <value>打开数据文件夹</value>
+  </data>
+  <data name="SettingsAboutFailed" xml:space="preserve">
+    <value>无法打开。{0}</value>
+  </data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>新功能</value>
+  </data>
+  <data name="WhatsNewHeading" xml:space="preserve">
+    <value>{0} 的新功能</value>
+  </data>
+  <data name="WhatsNewClose" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="WhatsNewShowMe" xml:space="preserve">
+    <value>带我看看</value>
+  </data>
+  <data name="WhatsNewShowMeNamed" xml:space="preserve">
+    <value>带我看看：{0}</value>
+  </data>
+  <data name="SettingsAppearanceTitle.Text" xml:space="preserve">
+    <value>外观</value>
+  </data>
+  <data name="AppearanceThemeSystem.Content" xml:space="preserve">
+    <value>使用 Windows 设置</value>
+  </data>
+  <data name="AppearanceThemeLight.Content" xml:space="preserve">
+    <value>浅色</value>
+  </data>
+  <data name="AppearanceThemeDark.Content" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="AppearanceThemeTitle.Text" xml:space="preserve">
+    <value>主题</value>
+  </data>
+  <data name="AppearanceThemeDesc.Text" xml:space="preserve">
+    <value>浅色、深色或跟随 Windows。</value>
+  </data>
+  <data name="AppearanceThemeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>主题</value>
+  </data>
+  <data name="AppearanceAccentWindows.Content" xml:space="preserve">
+    <value>Windows 强调色</value>
+  </data>
+  <data name="AppearanceAccentBlue.Content" xml:space="preserve">
+    <value>蓝色</value>
+  </data>
+  <data name="AppearanceAccentTeal.Content" xml:space="preserve">
+    <value>青色</value>
+  </data>
+  <data name="AppearanceAccentGreen.Content" xml:space="preserve">
+    <value>绿色</value>
+  </data>
+  <data name="AppearanceAccentPurple.Content" xml:space="preserve">
+    <value>紫色</value>
+  </data>
+  <data name="AppearanceAccentOrange.Content" xml:space="preserve">
+    <value>橙色</value>
+  </data>
+  <data name="AppearanceAccentTitle.Text" xml:space="preserve">
+    <value>强调色</value>
+  </data>
+  <data name="AppearanceAccentDesc.Text" xml:space="preserve">
+    <value>跟随 Windows 强调色或选择预设。</value>
+  </data>
+  <data name="AppearanceAccentCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>强调色</value>
+  </data>
+  <data name="AppearanceMaterialMica.Content" xml:space="preserve">
+    <value>云母</value>
+  </data>
+  <data name="AppearanceMaterialAcrylic.Content" xml:space="preserve">
+    <value>亚克力</value>
+  </data>
+  <data name="AppearanceMaterialSolid.Content" xml:space="preserve">
+    <value>纯色</value>
+  </data>
+  <data name="AppearanceMaterialTitle.Text" xml:space="preserve">
+    <value>窗口材料</value>
+  </data>
+  <data name="AppearanceMaterialDesc.Text" xml:space="preserve">
+    <value>应用背后显示的效果。关闭透明效果时将使用纯色。</value>
+  </data>
+  <data name="AppearanceMaterialCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>窗口材料</value>
+  </data>
+  <data name="AppearanceCornersRounded.Content" xml:space="preserve">
+    <value>圆角</value>
+  </data>
+  <data name="AppearanceCornersSquare.Content" xml:space="preserve">
+    <value>方角</value>
+  </data>
+  <data name="AppearanceCornersExtraRound.Content" xml:space="preserve">
+    <value>大圆角</value>
+  </data>
+  <data name="AppearanceCornersTitle.Text" xml:space="preserve">
+    <value>圆角</value>
+  </data>
+  <data name="AppearanceCornersDesc.Text" xml:space="preserve">
+    <value>卡片和控件的圆润程度。</value>
+  </data>
+  <data name="AppearanceCornersCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>圆角</value>
+  </data>
+  <data name="AppearanceDensityStandard.Content" xml:space="preserve">
+    <value>标准</value>
+  </data>
+  <data name="AppearanceDensityCompact.Content" xml:space="preserve">
+    <value>紧凑</value>
+  </data>
+  <data name="AppearanceDensityTitle.Text" xml:space="preserve">
+    <value>密度</value>
+  </data>
+  <data name="AppearanceDensityDesc.Text" xml:space="preserve">
+    <value>紧凑布局可在屏幕上显示更多内容。</value>
+  </data>
+  <data name="AppearanceDensityCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>密度</value>
+  </data>
+  <data name="AppearanceTextSizeStandard.Content" xml:space="preserve">
+    <value>标准 (100%)</value>
+  </data>
+  <data name="AppearanceTextSizeLarger.Content" xml:space="preserve">
+    <value>较大 (115%)</value>
+  </data>
+  <data name="AppearanceTextSizeLargest.Content" xml:space="preserve">
+    <value>最大 (130%)</value>
+  </data>
+  <data name="AppearanceTextSizeTitle.Text" xml:space="preserve">
+    <value>文本大小</value>
+  </data>
+  <data name="AppearanceTextSizeDesc.Text" xml:space="preserve">
+    <value>在 Windows 文本大小设置的基础上增加一档。</value>
+  </data>
+  <data name="AppearanceTextSizeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>文本大小</value>
+  </data>
+  <data name="AppearanceMotionFollowWindows.Content" xml:space="preserve">
+    <value>跟随 Windows</value>
+  </data>
+  <data name="AppearanceMotionReduced.Content" xml:space="preserve">
+    <value>减弱</value>
+  </data>
+  <data name="AppearanceMotionOff.Content" xml:space="preserve">
+    <value>关</value>
+  </data>
+  <data name="AppearanceMotionTitle.Text" xml:space="preserve">
+    <value>动画</value>
+  </data>
+  <data name="AppearanceMotionDesc.Text" xml:space="preserve">
+    <value>“减弱”仅保留淡入淡出；“关”会关闭可选动画。</value>
+  </data>
+  <data name="AppearanceMotionCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>动画</value>
+  </data>
+  <data name="SettingsAppearanceReset.Content" xml:space="preserve">
+    <value>重置外观</value>
+  </data>
+  <data name="SettingsAppearanceFailed" xml:space="preserve">
+    <value>无法保存外观：{0}</value>
+  </data>
+  <data name="ChargeValueSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>充电上限</value>
+  </data>
+  <data name="ChargeValueCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>充电上限</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>降低温度上限</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>降低温度上限</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>提高温度上限</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>提高温度上限</value>
+  </data>
+  <data name="TrayOpenApp" xml:space="preserve">
+    <value>打开应用</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>退出</value>
+  </data>
+  <data name="TrayEditWidgets" xml:space="preserve">
+    <value>编辑小组件</value>
+  </data>
+  <data name="TrayDoneEditing" xml:space="preserve">
+    <value>完成编辑</value>
+  </data>
+  <data name="TrayTileBattery" xml:space="preserve">
+    <value>电池</value>
+  </data>
+  <data name="TrayTileTopUp" xml:space="preserve">
+    <value>临时充满</value>
+  </data>
+  <data name="TrayTileHeat" xml:space="preserve">
+    <value>过热保护</value>
+  </data>
+  <data name="TrayTileHealth" xml:space="preserve">
+    <value>电池健康度</value>
+  </data>
+  <data name="TrayStateCharging" xml:space="preserve">
+    <value>正在充电</value>
+  </data>
+  <data name="TrayStatePlugged" xml:space="preserve">
+    <value>已接通电源</value>
+  </data>
+  <data name="TrayStateBattery" xml:space="preserve">
+    <value>使用电池</value>
+  </data>
+  <data name="TrayHeaderHolding" xml:space="preserve">
+    <value>保持在 {0}% · 充电上限已开启</value>
+  </data>
+  <data name="TrayHeaderCharging" xml:space="preserve">
+    <value>正在充至 {0}% · 充电上限已开启</value>
+  </data>
+  <data name="TrayHeaderOn" xml:space="preserve">
+    <value>{0} · 充电上限已开启</value>
+  </data>
+  <data name="TrayHeaderOff" xml:space="preserve">
+    <value>{0} · 充电上限已关闭</value>
+  </data>
+  <data name="TrayHeaderTopUp" xml:space="preserve">
+    <value>{0} · 正在临时充满</value>
+  </data>
+  <data name="TrayValueOff" xml:space="preserve">
+    <value>关</value>
+  </data>
+  <data name="TrayTopUpRunning" xml:space="preserve">
+    <value>运行中</value>
+  </data>
+  <data name="TrayTopUpReady" xml:space="preserve">
+    <value>就绪</value>
+  </data>
+  <data name="TrayHeatOn" xml:space="preserve">
+    <value>保护已开启</value>
+  </data>
+  <data name="TrayHeatOff" xml:space="preserve">
+    <value>保护已关闭</value>
+  </data>
+  <data name="TrayHeatHot" xml:space="preserve">
+    <value>温度偏高</value>
+  </data>
+  <data name="TrayHealthCycles" xml:space="preserve">
+    <value>{0} 次充电循环</value>
+  </data>
+  <data name="TrayShowTile" xml:space="preserve">
+    <value>显示 {0}</value>
+  </data>
+  <data name="ChargeLimitSlider_HelpText" xml:space="preserve">
+    <value>在支持的笔记本电脑上将充电限制在 100% 以下以减少电池磨损。</value>
+  </data>
+  <data name="ChargeLimitSlider_Tooltip" xml:space="preserve">
+    <value>设置最大电池充电上限 (20–100%)</value>
+  </data>
+  <data name="HealthChart_HelpText" xml:space="preserve">
+    <value>将当前满充容量与出厂设计容量进行对比。</value>
+  </data>
+  <data name="HealthChart_Tooltip" xml:space="preserve">
+    <value>查看电池容量随时间的变化历史</value>
+  </data>
+  <data name="Settings_DefaultChargeLimit_Description" xml:space="preserve">
+    <value>目标最大充电百分比。</value>
+  </data>
+  <data name="Settings_DefaultChargeLimit_DisplayName" xml:space="preserve">
+    <value>默认充电上限 (%)</value>
+  </data>
+  <data name="Settings_EnableChargeLimit_Description" xml:space="preserve">
+    <value>在支持的硬件上限制最大电池充电电量。</value>
+  </data>
+  <data name="Settings_EnableChargeLimit_DisplayName" xml:space="preserve">
+    <value>启用充电上限</value>
+  </data>
+  <data name="Settings_LowBatteryLevel_Description" xml:space="preserve">
+    <value>低电量提醒的百分比阈值。</value>
+  </data>
+  <data name="Settings_LowBatteryLevel_DisplayName" xml:space="preserve">
+    <value>低电量警告 (%)</value>
+  </data>
+  <data name="Error_AccessDenied_Message" xml:space="preserve">
+    <value>你没有访问此文件或文件夹的权限。</value>
+  </data>
+  <data name="Error_AccessDenied_Recovery" xml:space="preserve">
+    <value>请检查文件夹权限或使用管理员账户登录。</value>
+  </data>
+  <data name="Error_AccessDenied_Title" xml:space="preserve">
+    <value>拒绝访问</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Message" xml:space="preserve">
+    <value>你的笔记本电脑固件未提供软件充电上限控制。</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Recovery" xml:space="preserve">
+    <value>你仍可使用 Battery Care Portal 持续监测容量和老化情况。</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Title" xml:space="preserve">
+    <value>不支持充电上限</value>
+  </data>
+  <data name="Error_DiskFull_Message" xml:space="preserve">
+    <value>目标驱动器可用空间不足，无法完成此操作。</value>
+  </data>
+  <data name="Error_DiskFull_Recovery" xml:space="preserve">
+    <value>请释放磁盘空间或选择其他驱动器。</value>
+  </data>
+  <data name="Error_DiskFull_Title" xml:space="preserve">
+    <value>磁盘空间不足</value>
+  </data>
+  <data name="Error_FileInUse_Message" xml:space="preserve">
+    <value>另一个应用正在使用此文件。</value>
+  </data>
+  <data name="Error_FileInUse_Recovery" xml:space="preserve">
+    <value>请关闭另一个应用后再试。</value>
+  </data>
+  <data name="Error_FileInUse_Title" xml:space="preserve">
+    <value>文件正在使用中</value>
+  </data>
+  <data name="Error_FileNotFound_Message" xml:space="preserve">
+    <value>自上次列出以来，此文件已被移动或删除。</value>
+  </data>
+  <data name="Error_FileNotFound_Recovery" xml:space="preserve">
+    <value>请浏览到新位置或检查回收站。</value>
+  </data>
+  <data name="Error_FileNotFound_Title" xml:space="preserve">
+    <value>找不到文件</value>
+  </data>
+  <data name="Error_GpuFallback_Message" xml:space="preserve">
+    <value>未检测到兼容的 GPU，因此处理已回退到 CPU。</value>
+  </data>
+  <data name="Error_GpuFallback_Recovery" xml:space="preserve">
+    <value>性能可能会变慢。请更新 GPU 驱动程序或选择较小的模型。</value>
+  </data>
+  <data name="Error_GpuFallback_Title" xml:space="preserve">
+    <value>正在 CPU 上运行</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Message" xml:space="preserve">
+    <value>无法读取你的设置文件，已恢复为默认设置。</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Recovery" xml:space="preserve">
+    <value>请在“设置”中检查你的偏好设置。</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Title" xml:space="preserve">
+    <value>设置已重置</value>
+  </data>
+  <data name="Shortcut_RefreshBatteryHealth_Tooltip" xml:space="preserve">
+    <value>刷新电池健康度 (F5)</value>
+  </data>
+  <data name="ChargeLimitSlider_AutomationName" xml:space="preserve">
+    <value>充电上限滑块</value>
+  </data>
+  <data name="HealthChart_AutomationName" xml:space="preserve">
+    <value>健康度图表</value>
+  </data>
+  <data name="TrayOpenAppBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>打开 Battery Care Portal</value>
+  </data>
+  <data name="TrayOpenAppBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>打开主应用窗口。</value>
+  </data>
+  <data name="TrayEditWidgetsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>编辑托盘小组件</value>
+  </data>
+  <data name="TrayEditWidgetsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>将托盘小组件切换到编辑模式。</value>
+  </data>
+  <data name="WelcomeActionBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>开启充电上限</value>
+  </data>
+  <data name="WelcomeActionBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>开启推荐的充电上限。</value>
+  </data>
+  <data name="WelcomeCrashLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>查看发送的内容</value>
+  </data>
+  <data name="WelcomeCrashLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>显示崩溃报告包含的内容。</value>
+  </data>
+  <data name="WelcomeCrashPrivacyLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>阅读隐私详情</value>
+  </data>
+  <data name="WelcomeCrashPrivacyLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>打开崩溃报告隐私详情。</value>
+  </data>
+  <data name="WelcomeSkipBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>跳过欢迎页面</value>
+  </data>
+  <data name="WelcomeSkipBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>跳过设置并保留默认设置。</value>
+  </data>
+  <data name="WelcomeRecommendedBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>使用推荐设置</value>
+  </data>
+  <data name="WelcomeRecommendedBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>应用推荐设置并完成。</value>
+  </data>
+  <data name="WelcomeBackBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>上一步欢迎步骤</value>
+  </data>
+  <data name="WelcomeBackBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>返回上一步。</value>
+  </data>
+  <data name="WelcomeNextBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>下一步欢迎步骤</value>
+  </data>
+  <data name="WelcomeNextBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>继续下一步。</value>
+  </data>
+  <data name="ChargeNoticePrimaryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>确认此选择</value>
+  </data>
+  <data name="ChargeNoticePrimaryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>确认此通知中的主要选择。</value>
+  </data>
+  <data name="ChargeNoticeSecondaryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>选择另一项</value>
+  </data>
+  <data name="ChargeNoticeSecondaryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>选择此通知中的备选方案。</value>
+  </data>
+  <data name="ChargeApplyValue.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>应用输入的充电上限</value>
+  </data>
+  <data name="ChargeApplyValue.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>应用你输入的充电上限。</value>
+  </data>
+  <data name="ChargeTopUpButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>单次充电至 100%</value>
+  </data>
+  <data name="ChargeTopUpButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>单次充满，然后恢复上限。</value>
+  </data>
+  <data name="ChargeTopUpStop.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>立即停止临时充满</value>
+  </data>
+  <data name="ChargeTopUpStop.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>结束临时充满并恢复上限。</value>
+  </data>
+  <data name="ChargeRestoreButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>恢复笔记本电脑默认设置</value>
+  </data>
+  <data name="ChargeRestoreButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>恢复原来的充电设置。</value>
+  </data>
+  <data name="ChargeResetButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>重置已保存的应用状态</value>
+  </data>
+  <data name="ChargeResetButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>重命名已保存的状态文件；不会删除任何内容。</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>将温度上限降低一档。</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>将温度上限提高一档。</value>
+  </data>
+  <data name="SupportCheckAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>重新检查设备支持</value>
+  </data>
+  <data name="SupportCheckAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>再次运行只读支持检查。</value>
+  </data>
+  <data name="SupportCopyReport.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>复制诊断报告</value>
+  </data>
+  <data name="SupportCopyReport.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>复制只读诊断报告。</value>
+  </data>
+  <data name="SupportSaveReport.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>保存诊断报告</value>
+  </data>
+  <data name="SupportSaveReport.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>将诊断报告保存到文件。</value>
+  </data>
+  <data name="PpmOpen.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>打开 Power Plan Manager</value>
+  </data>
+  <data name="PpmOpen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>打开 Power Plan Manager 应用。</value>
+  </data>
+  <data name="PpmGet.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>获取 Power Plan Manager</value>
+  </data>
+  <data name="PpmGet.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>打开 Power Plan Manager 的商店页面。</value>
+  </data>
+  <data name="SettingsAppearanceReset.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>重置外观设置</value>
+  </data>
+  <data name="SettingsAppearanceReset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>恢复默认主题和颜色。</value>
+  </data>
+  <data name="SettingsWelcomeAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>再次显示欢迎页面</value>
+  </data>
+  <data name="SettingsWelcomeAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>重新打开欢迎引导。</value>
+  </data>
+  <data name="SettingsCopyVersionBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>复制版本详情</value>
+  </data>
+  <data name="SettingsCopyVersionBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>将应用版本复制到剪贴板。</value>
+  </data>
+  <data name="SettingsWhatsNewBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>查看新功能</value>
+  </data>
+  <data name="SettingsWhatsNewBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>显示最新更改。</value>
+  </data>
+  <data name="SettingsFeedbackBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>在线发送反馈</value>
+  </data>
+  <data name="SettingsFeedbackBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>打开反馈页面。</value>
+  </data>
+  <data name="SettingsEmailBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>通过邮件联系支持</value>
+  </data>
+  <data name="SettingsEmailBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>打开一封发送给支持团队的新邮件。</value>
+  </data>
+  <data name="SettingsPrivacyBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>阅读隐私政策</value>
+  </data>
+  <data name="SettingsPrivacyBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>打开隐私政策。</value>
+  </data>
+  <data name="SettingsDataFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>打开数据文件夹</value>
+  </data>
+  <data name="SettingsDataFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>在资源管理器中打开应用数据文件夹。</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>查看发送的内容</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>显示崩溃报告包含的内容。</value>
+  </data>
+  <data name="WhatsNewCloseTip" xml:space="preserve">
+    <value>关闭此窗口</value>
+  </data>
+  <data name="WhatsNewCloseHelp" xml:space="preserve">
+    <value>关闭新功能窗口。</value>
+  </data>
+  <data name="WhatsNewShowMeTip" xml:space="preserve">
+    <value>打开 {0}</value>
+  </data>
+  <data name="SettingsLanguageTitle.Text" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Language_PickerAccessible" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Language_Sheet_Title" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Language_Sheet_Open" xml:space="preserve">
+    <value>更改语言</value>
+  </data>
+  <data name="Language_Sheet_Open_Tip" xml:space="preserve">
+    <value>从列表中选择另一种语言</value>
+  </data>
+  <data name="Language_Sheet_Current" xml:space="preserve">
+    <value>这是正在使用的语言。选择另一种语言即可切换；Battery Care Portal 会重新启动以应用。</value>
+  </data>
+  <data name="Language_Sheet_Choice" xml:space="preserve">
+    <value>Battery Care Portal 将重新启动以切换到{0}。你可以在 30 秒内返回。</value>
+  </data>
+  <data name="Language_Sheet_Blocked" xml:space="preserve">
+    <value>设置文件来自更新的 Battery Care Portal 时，无法更改语言。</value>
+  </data>
+  <data name="Language_ApplyButton" xml:space="preserve">
+    <value>应用</value>
+  </data>
+  <data name="Language_SwitchBody" xml:space="preserve">
+    <value>Battery Care Portal 将重新启动。之后会问你是否保留新语言,如果 30 秒内没有回应,会自动恢复原来的语言。</value>
+  </data>
+  <data name="Language_Keep_Title" xml:space="preserve">
+    <value>保留此语言?</value>
+  </data>
+  <data name="Language_Keep_Body" xml:space="preserve">
+    <value>Battery Care Portal 现在显示为{0}。</value>
+  </data>
+  <data name="Language_Keep_Countdown" xml:space="preserve">
+    <value>{0} 秒后恢复。</value>
+  </data>
+  <data name="Language_Keep_Button" xml:space="preserve">
+    <value>保留</value>
+  </data>
+  <data name="Language_GoBack_Button" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="Language_Close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Language_Close_Tip" xml:space="preserve">
+    <value>关闭此面板</value>
+  </data>
+</root>

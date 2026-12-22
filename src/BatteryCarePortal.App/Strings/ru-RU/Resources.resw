@@ -1,0 +1,1530 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppName" xml:space="preserve">
+    <value>Battery Care Portal</value>
+  </data>
+  <data name="TrayOpen" xml:space="preserve">
+    <value>Открыть Battery Care</value>
+  </data>
+  <data name="TrayQuit" xml:space="preserve">
+    <value>Выход</value>
+  </data>
+  <data name="NotifyLimitOffTitle" xml:space="preserve">
+    <value>Ограничение заряда отключено — нажмите, чтобы вернуть</value>
+  </data>
+  <data name="NotifyLimitOffText" xml:space="preserve">
+    <value>Battery Care не удалось самостоятельно вернуть ограничение заряда. Нажмите, чтобы открыть страницу «Зарядка».</value>
+  </data>
+  <data name="NavOverview.Content" xml:space="preserve">
+    <value>Обзор</value>
+  </data>
+  <data name="NavCharging.Content" xml:space="preserve">
+    <value>Зарядка</value>
+  </data>
+  <data name="NavHeat.Content" xml:space="preserve">
+    <value>Защита от перегрева</value>
+  </data>
+  <data name="NavPowerFlow.Content" xml:space="preserve">
+    <value>Потоки питания</value>
+  </data>
+  <data name="NavHistory.Content" xml:space="preserve">
+    <value>История</value>
+  </data>
+  <data name="NavSettings.Content" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="TitleOverview.Text" xml:space="preserve">
+    <value>Обзор</value>
+  </data>
+  <data name="TitleCharging.Text" xml:space="preserve">
+    <value>Зарядка</value>
+  </data>
+  <data name="TitleHeatProtection.Text" xml:space="preserve">
+    <value>Защита от перегрева</value>
+  </data>
+  <data name="TitlePowerFlow.Text" xml:space="preserve">
+    <value>Потоки питания</value>
+  </data>
+  <data name="TitleHistory.Text" xml:space="preserve">
+    <value>История</value>
+  </data>
+  <data name="TitleSettings.Text" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="TrayTipLevel" xml:space="preserve">
+    <value>Battery Care Portal: {0}%</value>
+  </data>
+  <data name="TrayTipCharging" xml:space="preserve">
+    <value>Battery Care Portal: {0}%, заряжается</value>
+  </data>
+  <data name="OverviewSimulated.Text" xml:space="preserve">
+    <value>Имитация батареи</value>
+  </data>
+  <data name="BatteryCharging" xml:space="preserve">
+    <value>Заряжается</value>
+  </data>
+  <data name="BatteryPluggedIn" xml:space="preserve">
+    <value>Подключён к сети, не заряжается</value>
+  </data>
+  <data name="BatteryOnBattery" xml:space="preserve">
+    <value>От батареи</value>
+  </data>
+  <data name="BatteryRateIn" xml:space="preserve">
+    <value>Зарядка: {0}</value>
+  </data>
+  <data name="BatteryRateOut" xml:space="preserve">
+    <value>Расход: {0}</value>
+  </data>
+  <data name="SupportCardTitle.Text" xml:space="preserve">
+    <value>Поддержка устройства</value>
+  </data>
+  <data name="SupportCheckAgain.Content" xml:space="preserve">
+    <value>Проверить снова</value>
+  </data>
+  <data name="SupportCopyReport.Content" xml:space="preserve">
+    <value>Копировать диагностический отчёт</value>
+  </data>
+  <data name="SupportSaveReport.Content" xml:space="preserve">
+    <value>Сохранить диагностический отчёт</value>
+  </data>
+  <data name="SupportChecking" xml:space="preserve">
+    <value>Проверка</value>
+  </data>
+  <data name="SupportCheckingNote" xml:space="preserve">
+    <value>Проверяем, что поддерживает ваш ноутбук. Ничего не изменяется.</value>
+  </data>
+  <data name="SupportStateSupported" xml:space="preserve">
+    <value>Поддерживается</value>
+  </data>
+  <data name="SupportStateOnTestList" xml:space="preserve">
+    <value>В списке тестирования</value>
+  </data>
+  <data name="SupportStateMonitorMode" xml:space="preserve">
+    <value>Режим мониторинга</value>
+  </data>
+  <data name="SupportStateOneStepMissing" xml:space="preserve">
+    <value>Не хватает одного шага</value>
+  </data>
+  <data name="SupportStateNoBattery" xml:space="preserve">
+    <value>Нет батареи</value>
+  </data>
+  <data name="SupportTextSupported" xml:space="preserve">
+    <value>Ограничение заряда работает на этом ноутбуке.</value>
+  </data>
+  <data name="SupportTextOnTestList" xml:space="preserve">
+    <value>Режим мониторинга. Ваш {0} находится в нашем списке тестирования. Ограничение заряда остаётся выключенным, пока поддержка этой модели не будет подтверждена.</value>
+  </data>
+  <data name="SupportTextMonitorMode" xml:space="preserve">
+    <value>Этот ноутбук не предоставляет ограничение заряда, которое приложение может безопасно использовать. Вам по-прежнему доступны состояние батареи, потоки питания, история и напоминание об отключении от сети на выбранном уровне.</value>
+  </data>
+  <data name="SupportTextOneStepMissing" xml:space="preserve">
+    <value>Ваш ноутбук поддерживает ограничение заряда, но драйвер управления энергопотреблением от производителя не установлен. Установите его с сайта поддержки производителя, затем проверьте снова.</value>
+  </data>
+  <data name="SupportTextNoBattery" xml:space="preserve">
+    <value>На этом ПК нет батареи. Battery Care предназначен для ноутбуков.</value>
+  </data>
+  <data name="SupportBrandFallback" xml:space="preserve">
+    <value>ноутбук</value>
+  </data>
+  <data name="SupportLimitValue" xml:space="preserve">
+    <value>Текущее ограничение заряда: {0}%</value>
+  </data>
+  <data name="SupportLimitNone" xml:space="preserve">
+    <value>Ограничение заряда сейчас не задано</value>
+  </data>
+  <data name="SupportReportCopied" xml:space="preserve">
+    <value>Диагностический отчёт скопирован. Это только чтение; на вашем ноутбуке ничего не изменялось.</value>
+  </data>
+  <data name="SupportReportSaved" xml:space="preserve">
+    <value>Диагностический отчёт сохранён в {0}</value>
+  </data>
+  <data name="SupportReportFailed" xml:space="preserve">
+    <value>Не удалось создать отчёт: {0}</value>
+  </data>
+  <data name="SupportTextOnTestListBeta" xml:space="preserve">
+    <value>Бета-тестирование включено. Ваш {0} ещё не проверен, поэтому относитесь к ограничению заряда как к тесту: убедитесь, что зарядка останавливается на ожидаемом уровне, и используйте «Восстановить настройки ноутбука по умолчанию», если что-то пойдёт не так.</value>
+  </data>
+  <data name="DialogCancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="ChargeLimitTitle.Text" xml:space="preserve">
+    <value>Ограничение заряда</value>
+  </data>
+  <data name="ChargeBetaChip.Text" xml:space="preserve">
+    <value>Бета</value>
+  </data>
+  <data name="ChargeLimitSwitch.Header" xml:space="preserve">
+    <value>Ограничивать зарядку</value>
+  </data>
+  <data name="ChargeLimitSwitch.OnContent" xml:space="preserve">
+    <value>Вкл.</value>
+  </data>
+  <data name="ChargeLimitSwitch.OffContent" xml:space="preserve">
+    <value>Выкл.</value>
+  </data>
+  <data name="ChargeApplyValue.Content" xml:space="preserve">
+    <value>Применить</value>
+  </data>
+  <data name="ChargeCapConservation" xml:space="preserve">
+    <value>Режим сбережения батареи вашего ноутбука удерживает заряд около {0}%. Он либо включён, либо выключен; уровень задаётся прошивкой.</value>
+  </data>
+  <data name="ChargeCapRange" xml:space="preserve">
+    <value>Ваш ноутбук может останавливать зарядку на любом уровне от {0}% до {1}%.</value>
+  </data>
+  <data name="ChargeCapFixed" xml:space="preserve">
+    <value>Ваш ноутбук предлагает следующие ограничения заряда.</value>
+  </data>
+  <data name="ChargeReadBackOn" xml:space="preserve">
+    <value>Ваш ноутбук сообщает: зарядка останавливается на {0}%.</value>
+  </data>
+  <data name="ChargeReadBackConservationOn" xml:space="preserve">
+    <value>Ваш ноутбук сообщает: режим сбережения батареи включён (удерживает около {0}%).</value>
+  </data>
+  <data name="ChargeReadBackOff" xml:space="preserve">
+    <value>Ваш ноутбук сообщает: ограничения заряда нет.</value>
+  </data>
+  <data name="ChargeReadBackUnknown" xml:space="preserve">
+    <value>Приложению не удалось прочитать текущую настройку. {0}</value>
+  </data>
+  <data name="ChargeRestoreTitle.Text" xml:space="preserve">
+    <value>Восстановить настройки ноутбука по умолчанию</value>
+  </data>
+  <data name="ChargeRestoreText.Text" xml:space="preserve">
+    <value>Возвращает параметры зарядки, которые были на вашем ноутбуке до первого изменения этим приложением, а затем считывает их обратно. Сделайте это перед удалением приложения.</value>
+  </data>
+  <data name="ChargeRestoreButton.Content" xml:space="preserve">
+    <value>Восстановить настройки ноутбука по умолчанию</value>
+  </data>
+  <data name="ChargeRestoreConfirmTitle" xml:space="preserve">
+    <value>Восстановить настройки ноутбука по умолчанию?</value>
+  </data>
+  <data name="ChargeRestoreConfirmText" xml:space="preserve">
+    <value>Параметры зарядки вернутся к состоянию, которое было на ноутбуке до первого изменения этим приложением. После этого приложение перестанет управлять ограничением заряда, пока вы не включите его снова.</value>
+  </data>
+  <data name="ChargeRestoreConfirmYes" xml:space="preserve">
+    <value>Восстановить</value>
+  </data>
+  <data name="ChargeStatusBetaOff" xml:space="preserve">
+    <value>Эта модель ноутбука ещё не проверена, а бета-тестирование выключено, поэтому приложение не меняет ограничение заряда. Чтобы помочь с проверкой, включите бета-тестирование в Настройках.</value>
+  </data>
+  <data name="ChargeStatusNotVerified" xml:space="preserve">
+    <value>Эта модель ноутбука не проверена, и приложение не может считать её ограничение заряда обратно, поэтому ограничение заряда остаётся доступным только для чтения даже при включённом бета-тестировании.</value>
+  </data>
+  <data name="ChargeStatusNotDetected" xml:space="preserve">
+    <value>Интерфейс ограничения заряда для этого ноутбука не найден, поэтому ничего нельзя изменить.</value>
+  </data>
+  <data name="ChargeStatusPpmOwns" xml:space="preserve">
+    <value>На этом ПК ограничением заряда управляет Power Plan Manager, поэтому это приложение его не меняет. Управлять ограничением должно только одно приложение: отключите заботу о батарее в Power Plan Manager или продолжайте использовать её там.</value>
+  </data>
+  <data name="ChargeStatusPpmUnconfirmed" xml:space="preserve">
+    <value>Не удалось подтвердить, что управление зарядом в Power Plan Manager отключено, поэтому это приложение не меняет ограничение. Откройте Power Plan Manager, убедитесь, что забота о батарее в нём отключена, и попробуйте снова.</value>
+  </data>
+  <data name="ChargeStatusNoBattery" xml:space="preserve">
+    <value>На этом ПК нет батареи. Battery Care предназначен для ноутбуков.</value>
+  </data>
+  <data name="ChargeStatusMonitorMode" xml:space="preserve">
+    <value>Режим мониторинга. Этот ноутбук не предоставляет ограничение заряда, которое приложение может безопасно использовать, поэтому ничего не изменяется. Состояние батареи, потоки питания и история продолжают работать.</value>
+  </data>
+  <data name="ChargeStatusOneStepMissing" xml:space="preserve">
+    <value>Ваш ноутбук поддерживает ограничение заряда, но драйвер управления энергопотреблением от производителя не установлен. Установите его и проверьте снова.</value>
+  </data>
+  <data name="ChargeStatusStateFileUnusable" xml:space="preserve">
+    <value>Сохранённые настройки зарядки приложения не удаётся прочитать, поэтому оно ничего не меняет. Сбросьте состояние приложения ниже, чтобы начать с чистого листа. Собственные настройки ноутбука не затрагиваются.</value>
+  </data>
+  <data name="ChargeStatusWriting" xml:space="preserve">
+    <value>Изменяем ограничение заряда и проверяем, что ноутбук принял его.</value>
+  </data>
+  <data name="ChargeStatusNeedsElevation" xml:space="preserve">
+    <value>Для последнего изменения требуется подтверждение администратора. Ничего не изменено.</value>
+  </data>
+  <data name="ChargeStatusCancelled" xml:space="preserve">
+    <value>Запрос прав администратора был отменён. Ничего не изменено.</value>
+  </data>
+  <data name="ChargeStatusReadBackMismatch" xml:space="preserve">
+    <value>После изменения ноутбук не сообщил новую настройку, поэтому ограничение может не работать. Приложение не повторяло попытку.</value>
+  </data>
+  <data name="ChargeStatusChangedElsewhere" xml:space="preserve">
+    <value>Ограничение заряда вашего ноутбука было изменено вне этого приложения. Выберите, какую настройку сохранить.</value>
+  </data>
+  <data name="ChargeStatusReapplyFailed" xml:space="preserve">
+    <value>Приложение попыталось вернуть ограничение заряда, но ноутбук его не принял. Приложение не будет повторять попытку само.</value>
+  </data>
+  <data name="ChargeStatusNeedsReapply" xml:space="preserve">
+    <value>Ваше ограничение заряда ещё не включено обратно. Верните его, когда будете готовы.</value>
+  </data>
+  <data name="ChargeStatusTopUp" xml:space="preserve">
+    <value>Дозарядка до 100%. Пока приложение работает, ваше ограничение {0}% вернётся, когда батарея полностью зарядится или в {1}.</value>
+  </data>
+  <data name="ChargeStatusUnreadable" xml:space="preserve">
+    <value>Приложение сейчас не может прочитать ограничение заряда с вашего ноутбука, поэтому не может сказать, включено ли оно.</value>
+  </data>
+  <data name="ChargeStatusOn" xml:space="preserve">
+    <value>Ограничение заряда включено. Ноутбук прекращает зарядку около {0}% и удерживает этот уровень, даже когда приложение закрыто.</value>
+  </data>
+  <data name="ChargeStatusOff" xml:space="preserve">
+    <value>Ограничение заряда выключено. Ноутбук заряжается до 100%.</value>
+  </data>
+  <data name="OverviewLimitTick" xml:space="preserve">
+    <value>Лимит {0}%</value>
+  </data>
+  <data name="OverviewTodayTitle.Text" xml:space="preserve">
+    <value>Сегодня</value>
+  </data>
+  <data name="OverviewTodayEmptyTitle" xml:space="preserve">
+    <value>Пока спокойный день</value>
+  </data>
+  <data name="OverviewTodayEmpty" xml:space="preserve">
+    <value>Моменты зарядки, подключения к сети и низкого заряда будут появляться здесь по мере их наступления.</value>
+  </data>
+  <data name="OverviewTodayEmptyAction" xml:space="preserve">
+    <value>Посмотреть историю</value>
+  </data>
+  <data name="TodayUnplugged" xml:space="preserve">
+    <value>Отключён от сети в {0}</value>
+  </data>
+  <data name="TodayPluggedIn" xml:space="preserve">
+    <value>Подключён к сети в {0}</value>
+  </data>
+  <data name="TodayChargingStarted" xml:space="preserve">
+    <value>Зарядка началась в {0}</value>
+  </data>
+  <data name="TodayChargingStopped" xml:space="preserve">
+    <value>Зарядка остановилась в {0}</value>
+  </data>
+  <data name="ChargeResultApplied" xml:space="preserve">
+    <value>Готово. Ваш ноутбук сообщает о новой настройке.</value>
+  </data>
+  <data name="ChargeResultNotConfirmed" xml:space="preserve">
+    <value>Изменение было выполнено и проверено с правами администратора, но само приложение не смогло считать его обратно.</value>
+  </data>
+  <data name="ChargeResultNeedsElevation" xml:space="preserve">
+    <value>Для этого изменения требуется подтверждение администратора. Ничего не изменено.</value>
+  </data>
+  <data name="ChargeResultCancelled" xml:space="preserve">
+    <value>Запрос прав администратора был отменён. Ничего не изменено.</value>
+  </data>
+  <data name="ChargeResultMismatch" xml:space="preserve">
+    <value>После изменения ноутбук не сообщил о новой настройке, поэтому оно могло не сработать. Приложение не повторяло попытку. {0}</value>
+  </data>
+  <data name="ChargeResultBusy" xml:space="preserve">
+    <value>Другое изменение ещё выполняется.</value>
+  </data>
+  <data name="ChargeResultNothingToRestore" xml:space="preserve">
+    <value>Это приложение не меняло настройки зарядки вашего ноутбука, поэтому восстанавливать нечего.</value>
+  </data>
+  <data name="ChargeResultFailed" xml:space="preserve">
+    <value>Изменение не прошло. {0}</value>
+  </data>
+  <data name="ChargeNoticeReapplyTitle" xml:space="preserve">
+    <value>Ограничение заряда ещё не возвращено</value>
+  </data>
+  <data name="ChargeNoticeReapplyText" xml:space="preserve">
+    <value>Приложению не удалось самостоятельно вернуть ограничение заряда. Возможно, требуется подтверждение администратора.</value>
+  </data>
+  <data name="ChargeNoticeReapplyFailedText" xml:space="preserve">
+    <value>Приложение попыталось вернуть ограничение заряда, но ноутбук не принял изменение. Приложение не повторяет попытку само.</value>
+  </data>
+  <data name="ChargeNoticePutBack" xml:space="preserve">
+    <value>Вернуть</value>
+  </data>
+  <data name="ChargeResetText.Text" xml:space="preserve">
+    <value>Сохранённое состояние ограничения заряда приложения не удаётся прочитать. Восстановление настроек ноутбука по умолчанию по-прежнему работает. Чтобы начать с чистого листа, сбросьте состояние приложения: файл сохранится под новым именем, ничего не удаляется и настройки ноутбука не меняются.</value>
+  </data>
+  <data name="ChargeResetButton.Content" xml:space="preserve">
+    <value>Сбросить состояние приложения</value>
+  </data>
+  <data name="ChargeNoticeChangedTitle" xml:space="preserve">
+    <value>Ограничение заряда было изменено вне этого приложения</value>
+  </data>
+  <data name="ChargeNoticeUseApp" xml:space="preserve">
+    <value>Использовать настройку приложения</value>
+  </data>
+  <data name="ChargeNoticeKeepLaptop" xml:space="preserve">
+    <value>Оставить настройку ноутбука</value>
+  </data>
+  <data name="SettingsDeviceSupportTitle.Text" xml:space="preserve">
+    <value>Поддержка устройства</value>
+  </data>
+  <data name="SettingsCrashTitle.Text" xml:space="preserve">
+    <value>Конфиденциальность</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.Content" xml:space="preserve">
+    <value>Что отправляется</value>
+  </data>
+  <data name="CrashWhatsSent" xml:space="preserve">
+    <value>Что отправляется</value>
+  </data>
+  <data name="SettingsCrashSwitch.Header" xml:space="preserve">
+    <value>Отправлять анонимные отчёты о сбоях</value>
+  </data>
+  <data name="SettingsCrashSwitch.OnContent" xml:space="preserve">
+    <value>Вкл.</value>
+  </data>
+  <data name="SettingsCrashSwitch.OffContent" xml:space="preserve">
+    <value>Выкл.</value>
+  </data>
+  <data name="SettingsCrashNote.Text" xml:space="preserve">
+    <value>Включено по умолчанию, и вы можете отключить это в любой момент. Отчёт содержит ошибку и место в приложении, где она произошла. Он никогда не содержит имена файлов или пути, ваше имя, имя ПК, IP-адрес, серийные номера батареи или историю батареи. Отчёты хранятся 90 дней.</value>
+  </data>
+  <data name="SettingsBetaSwitch.Header" xml:space="preserve">
+    <value>Помочь с проверкой ограничения заряда на других марках (бета)</value>
+  </data>
+  <data name="SettingsBetaSwitch.OnContent" xml:space="preserve">
+    <value>Вкл.</value>
+  </data>
+  <data name="SettingsBetaSwitch.OffContent" xml:space="preserve">
+    <value>Выкл.</value>
+  </data>
+  <data name="SettingsBetaWarning.Text" xml:space="preserve">
+    <value>Бета-тестирование позволяет приложению менять ограничение заряда на ноутбуках, которые ещё не проверены. Оно использует собственные параметры прошивки производителя, считывает обратно каждое изменение и отклоняет изменение, которое не может прочитать обратно. Пароль прошивки останавливает его. Отменить изменение можно через «Восстановить настройки ноутбука по умолчанию» или в настройках прошивки ноутбука.</value>
+  </data>
+  <data name="SettingsBetaReadOnly.Text" xml:space="preserve">
+    <value>Ноутбуки ASUS остаются в режиме только для чтения даже в бета-версии, потому что их прошивка не может сообщить текущее ограничение.</value>
+  </data>
+  <data name="SettingsBetaConfirmTitle" xml:space="preserve">
+    <value>Включить бета-тестирование?</value>
+  </data>
+  <data name="SettingsBetaConfirmText" xml:space="preserve">
+    <value>Ваша модель ноутбука не прошла проверку с этим приложением. Включение этой функции позволяет приложению менять параметр заряда в прошивке, который проверялся только на других моделях. Приложение сначала сохраняет исходные значения, считывает обратно каждое изменение и никогда не повторяет неудавшееся изменение. Если что-то выглядит неправильно, используйте «Восстановить настройки ноутбука по умолчанию» или настройки прошивки ноутбука.</value>
+  </data>
+  <data name="SettingsBetaConfirmYes" xml:space="preserve">
+    <value>Включить бета-тестирование</value>
+  </data>
+  <data name="SettingsBetaOffTitle" xml:space="preserve">
+    <value>Отключить бета-тестирование?</value>
+  </data>
+  <data name="SettingsBetaOffText" xml:space="preserve">
+    <value>Изменения, сделанные приложением во время бета-тестирования, останутся на вашем ноутбуке. Чтобы отменить их, используйте «Восстановить настройки ноутбука по умолчанию» на странице «Зарядка» перед отключением бета-тестирования.</value>
+  </data>
+  <data name="SettingsBetaOffYes" xml:space="preserve">
+    <value>Отключить</value>
+  </data>
+  <data name="SettingsBetaFailed" xml:space="preserve">
+    <value>Не удалось изменить настройку. {0}</value>
+  </data>
+  <data name="WindowTitleSimulated" xml:space="preserve">
+    <value>Имитация батареи</value>
+  </data>
+  <data name="FlyoutLimitTitle" xml:space="preserve">
+    <value>Ограничение заряда</value>
+  </data>
+  <data name="FlyoutLimitOn" xml:space="preserve">
+    <value>Удерживает около {0}% на этом ноутбуке</value>
+  </data>
+  <data name="FlyoutLimitOff" xml:space="preserve">
+    <value>Заряжается до 100%</value>
+  </data>
+  <data name="FlyoutLimitFailed" xml:space="preserve">
+    <value>Ограничение не было изменено. Откройте Battery Care Portal для подробностей.</value>
+  </data>
+  <data name="FlyoutBusy" xml:space="preserve">
+    <value>Другое изменение ещё выполняется. Попробуйте снова через мгновение.</value>
+  </data>
+  <data name="FlyoutMayHaveChanged" xml:space="preserve">
+    <value>Изменение не завершилось, поэтому ограничение могло измениться. Откройте Battery Care Portal, чтобы проверить его.</value>
+  </data>
+  <data name="FlyoutOpen" xml:space="preserve">
+    <value>Открыть Battery Care Portal</value>
+  </data>
+  <data name="FlyoutNoBattery" xml:space="preserve">
+    <value>Батарея не найдена.</value>
+  </data>
+  <data name="TrayTipSentence" xml:space="preserve">
+    <value>{0}% · {1}</value>
+  </data>
+  <data name="ChargeTopUpTitle.Text" xml:space="preserve">
+    <value>Дозарядка</value>
+  </data>
+  <data name="ChargeTopUpText" xml:space="preserve">
+    <value>Зарядить до 100% один раз, затем вернуться к ограничению. Пока приложение работает в трее, ограничение возвращается, когда батарея заряжена полностью или через {0} ч.</value>
+  </data>
+  <data name="ChargeTopUpRunning" xml:space="preserve">
+    <value>Идёт дозарядка. Пока приложение работает, ограничение вернётся, когда батарея зарядится полностью или в {0}. «Остановить дозарядку» вернёт его сейчас.</value>
+  </data>
+  <data name="ChargeTopUpButton.Content" xml:space="preserve">
+    <value>Дозарядить до 100%</value>
+  </data>
+  <data name="ChargeTopUpStop.Content" xml:space="preserve">
+    <value>Остановить дозарядку</value>
+  </data>
+  <data name="FlyoutTopUp" xml:space="preserve">
+    <value>Дозарядить до 100%</value>
+  </data>
+  <data name="FlyoutStopTopUp" xml:space="preserve">
+    <value>Остановить дозарядку</value>
+  </data>
+  <data name="ToastLimitReachedTitle" xml:space="preserve">
+    <value>Удержание на {0}%</value>
+  </data>
+  <data name="ToastLimitReachedText" xml:space="preserve">
+    <value>Ноутбук остановил зарядку на заданном пределе. Батарея отдыхает, пока вы подключены к сети.</value>
+  </data>
+  <data name="ToastUnplugTitle" xml:space="preserve">
+    <value>Батарея: {0}%</value>
+  </data>
+  <data name="ToastUnplugText" xml:space="preserve">
+    <value>Можно отключить от сети. Этот ноутбук продолжает заряжаться, потому что у него нет ограничения заряда, которым приложение может управлять.</value>
+  </data>
+  <data name="ToastPlugInTitle" xml:space="preserve">
+    <value>Батарея: {0}%</value>
+  </data>
+  <data name="ToastPlugInText" xml:space="preserve">
+    <value>Скоро подключите к сети.</value>
+  </data>
+  <data name="ToastTopUpFullTitle" xml:space="preserve">
+    <value>Батарея заряжена</value>
+  </data>
+  <data name="ToastTopUpFullText" xml:space="preserve">
+    <value>Дозарядка завершена. Ограничение {0}% снова включено.</value>
+  </data>
+  <data name="ToastTopUpEndedTitle" xml:space="preserve">
+    <value>Дозарядка завершена</value>
+  </data>
+  <data name="ToastTopUpEndedText" xml:space="preserve">
+    <value>Время дозарядки истекло при {1}%. Ограничение {0}% снова включено.</value>
+  </data>
+  <data name="SettingsNotificationsTitle.Text" xml:space="preserve">
+    <value>Уведомления</value>
+  </data>
+  <data name="SettingsNotifyLimit.Header" xml:space="preserve">
+    <value>Достигнут предел</value>
+  </data>
+  <data name="SettingsNotifyPlugIn" xml:space="preserve">
+    <value>Подключить к сети при {0}%</value>
+  </data>
+  <data name="SettingsNotifyTopUp.Header" xml:space="preserve">
+    <value>Дозарядка завершена</value>
+  </data>
+  <data name="SettingsNotificationsNote.Text" xml:space="preserve">
+    <value>Для уведомлений приложение должно работать в трее. Они беззвучны, и каждый вид показывается не чаще одного раза в 30 минут. На ноутбуке без ограничения заряда, которым может управлять приложение, уведомление «Достигнут предел» вместо этого напоминает отключить зарядку.</value>
+  </data>
+  <data name="SettingsNotifyFailed" xml:space="preserve">
+    <value>Не удалось сохранить настройку. {0}</value>
+  </data>
+  <data name="PFStateCharging" xml:space="preserve">
+    <value>Заряжается</value>
+  </data>
+  <data name="PFStatePluggedIn" xml:space="preserve">
+    <value>От сети</value>
+  </data>
+  <data name="PFStateOnBattery" xml:space="preserve">
+    <value>От батареи</value>
+  </data>
+  <data name="PFStateNoBattery" xml:space="preserve">
+    <value>Нет батареи</value>
+  </data>
+  <data name="PFLineCharging" xml:space="preserve">
+    <value>Зарядное устройство передаёт батарее {0}.</value>
+  </data>
+  <data name="PFLinePluggedIn" xml:space="preserve">
+    <value>Зарядное устройство подключено, батарея не принимает заряд.</value>
+  </data>
+  <data name="PFLineOnBattery" xml:space="preserve">
+    <value>Батарея передаёт ноутбуку {0}.</value>
+  </data>
+  <data name="PFLineNoBattery" xml:space="preserve">
+    <value>На этом ПК нет батареи, поэтому потоки питания не отображаются.</value>
+  </data>
+  <data name="PFSystemNotReported" xml:space="preserve">
+    <value>Этот ноутбук не сообщает мощность, поступающую к ноутбуку.</value>
+  </data>
+  <data name="PFBatteryNotReported" xml:space="preserve">
+    <value>Батарея не сообщает свою мощность.</value>
+  </data>
+  <data name="PFTimeLeft" xml:space="preserve">
+    <value>Осталось {0} от батареи.</value>
+  </data>
+  <data name="HeatSwitchHeader" xml:space="preserve">
+    <value>Щадящая зарядка при нагреве батареи</value>
+  </data>
+  <data name="HeatNow" xml:space="preserve">
+    <value>Батарея сейчас {0} · срабатывает выше {1} · возврат к норме при {2}</value>
+  </data>
+  <data name="HeatNoReading" xml:space="preserve">
+    <value>Этот ноутбук не сообщает температуру батареи, поэтому защита от перегрева здесь недоступна.</value>
+  </data>
+  <data name="HeatThresholdTitle" xml:space="preserve">
+    <value>Порог</value>
+  </data>
+  <data name="HeatThresholdRange" xml:space="preserve">
+    <value>От 30 до 60 °C</value>
+  </data>
+  <data name="HeatWhatTitle" xml:space="preserve">
+    <value>Что это делает на этом ноутбуке</value>
+  </data>
+  <data name="HeatBehPause" xml:space="preserve">
+    <value>Когда выполняется дозарядка и температура батареи остаётся выше порога при двух проверках подряд, функция досрочно завершает дозарядку, возвращает ограничение заряда и сообщает вам об этом. Она не ставит зарядку на паузу и не меняет ничего другого.</value>
+  </data>
+  <data name="HeatBehTopUp" xml:space="preserve">
+    <value>Когда выполняется дозарядка и температура батареи остаётся выше порога при двух проверках подряд, функция досрочно завершает дозарядку, возвращает ограничение заряда и сообщает вам об этом. Этот ноутбук не умеет ставить зарядку на паузу, поэтому приложение не утверждает обратного и ничего другого не делает.</value>
+  </data>
+  <data name="HeatBehMonitor" xml:space="preserve">
+    <value>Приложение не может менять ограничение заряда на этом ноутбуке, поэтому оно может только показывать температуру и напоминать вам.</value>
+  </data>
+  <data name="HeatEndTopUpSwitch.Header" xml:space="preserve">
+    <value>Досрочно завершать дозарядку, когда батарея тёплая</value>
+  </data>
+  <data name="ToastTopUpHotTitle" xml:space="preserve">
+    <value>Дозарядка завершена досрочно, так как батарея нагрелась</value>
+  </data>
+  <data name="ToastTopUpHotText" xml:space="preserve">
+    <value>Ваше ограничение {0}% снова включено.</value>
+  </data>
+  <data name="HeatNotActive" xml:space="preserve">
+    <value>Это единственное автоматическое действие. Вне дозарядки приложение только показывает температуру и сохраняет ваш порог.</value>
+  </data>
+  <data name="HeatScaleNow" xml:space="preserve">
+    <value>Сейчас {0}</value>
+  </data>
+  <data name="HeatScaleThreshold" xml:space="preserve">
+    <value>Порог {0}</value>
+  </data>
+  <data name="HeatScaleAria" xml:space="preserve">
+    <value>Шкала температуры от 20 до 60 градусов, батарея {0}, порог {1}</value>
+  </data>
+  <data name="HeatUnknown" xml:space="preserve">
+    <value>неизвестно</value>
+  </data>
+  <data name="HistoryRangeDay" xml:space="preserve">
+    <value>Последние 24 часа</value>
+  </data>
+  <data name="HistoryRangeWeek" xml:space="preserve">
+    <value>Последние 7 дней</value>
+  </data>
+  <data name="HistoryRangeMonth" xml:space="preserve">
+    <value>Последние 30 дней</value>
+  </data>
+  <data name="HistoryLevelTitle" xml:space="preserve">
+    <value>Уровень заряда</value>
+  </data>
+  <data name="HistoryWattsTitle" xml:space="preserve">
+    <value>Мощность батареи</value>
+  </data>
+  <data name="HistoryHealthTitle" xml:space="preserve">
+    <value>Состояние батареи</value>
+  </data>
+  <data name="HistoryShowTable" xml:space="preserve">
+    <value>Показать таблицей</value>
+  </data>
+  <data name="HistoryShowChart" xml:space="preserve">
+    <value>Показать графиком</value>
+  </data>
+  <data name="HistoryNoData" xml:space="preserve">
+    <value>За это время ещё ничего не записано. Приложение записывает данные раз в минуту, пока работает.</value>
+  </data>
+  <data name="HistoryNoWatts" xml:space="preserve">
+    <value>Этот ноутбук не сообщает мощность батареи, поэтому строить график не по чему.</value>
+  </data>
+  <data name="HistoryNoHealth" xml:space="preserve">
+    <value>Значение состояния батареи ещё не записано. Оно сохраняется раз в день, когда ноутбук его сообщает.</value>
+  </data>
+  <data name="HistoryStartedNote" xml:space="preserve">
+    <value>История начинается {0}. Более раннее время пустое.</value>
+  </data>
+  <data name="HistorySimulatedNote" xml:space="preserve">
+    <value>Тестовые данные для имитации батареи. Они не сохраняются.</value>
+  </data>
+  <data name="HistoryLevelSummary" xml:space="preserve">
+    <value>Уровень заряда, {0}. Последний {1}, минимальный {2}, максимальный {3}.</value>
+  </data>
+  <data name="HistoryWattsSummary" xml:space="preserve">
+    <value>Мощность батареи, {0}. Последняя {1}, минимальная {2}, максимальная {3}. Выше нуля батарея заряжается, ниже нуля — питает ноутбук.</value>
+  </data>
+  <data name="HistoryHealthSummary" xml:space="preserve">
+    <value>Состояние батареи с {0}: {1}, сейчас {2}, изменение на {3} п.{4}.</value>
+  </data>
+  <data name="HistoryHealthSingle" xml:space="preserve">
+    <value>Состояние батареи: {0} ({1}). Для динамики нужно минимум два дня.</value>
+  </data>
+  <data name="HistoryHealthNote" xml:space="preserve">
+    <value>Состояние — это собственная оценка батареи: текущая ёмкость при полном заряде по сравнению с проектной ёмкостью. График специально использует полную шкалу от 0 до 100, поэтому небольшая потеря выглядит небольшой. Небольшие колебания вверх и вниз нормальны.</value>
+  </data>
+  <data name="HistoryCyclesPart" xml:space="preserve">
+    <value>, {0} циклов</value>
+  </data>
+  <data name="HistoryColTime" xml:space="preserve">
+    <value>Время</value>
+  </data>
+  <data name="HistoryColDate" xml:space="preserve">
+    <value>Дата</value>
+  </data>
+  <data name="HistoryColAverage" xml:space="preserve">
+    <value>Среднее</value>
+  </data>
+  <data name="HistoryColLowest" xml:space="preserve">
+    <value>Мин.</value>
+  </data>
+  <data name="HistoryColHighest" xml:space="preserve">
+    <value>Макс.</value>
+  </data>
+  <data name="HistoryColHealth" xml:space="preserve">
+    <value>Состояние</value>
+  </data>
+  <data name="HistoryColCycles" xml:space="preserve">
+    <value>Циклы</value>
+  </data>
+  <data name="HistoryCharging" xml:space="preserve">
+    <value>зарядка</value>
+  </data>
+  <data name="HistoryDischarging" xml:space="preserve">
+    <value>разрядка</value>
+  </data>
+  <data name="HistoryTableName" xml:space="preserve">
+    <value>{0} в виде таблицы</value>
+  </data>
+  <data name="PpmCardTitle.Text" xml:space="preserve">
+    <value>Схемы электропитания</value>
+  </data>
+  <data name="PpmCardText.Text" xml:space="preserve">
+    <value>Battery Care Portal отвечает за зарядку. Power Plan Manager отвечает за схемы электропитания и вентиляторы.</value>
+  </data>
+  <data name="PpmOpen.Content" xml:space="preserve">
+    <value>Открыть Power Plan Manager</value>
+  </data>
+  <data name="PpmGet.Content" xml:space="preserve">
+    <value>Получить Power Plan Manager</value>
+  </data>
+  <data name="PpmOpenFailed" xml:space="preserve">
+    <value>Не удалось открыть Power Plan Manager. {0}</value>
+  </data>
+  <data name="SettingsWelcomeAgain.Content" xml:space="preserve">
+    <value>Показать приветствие снова</value>
+  </data>
+  <data name="WelcomeHelloTitle" xml:space="preserve">
+    <value>Здравствуйте, добро пожаловать в Battery Care Portal</value>
+  </data>
+  <data name="WelcomeWhyBody" xml:space="preserve">
+    <value>Поддержание заряда батареи ниже 100% большую часть дня замедляет её износ, чтобы она служила дольше. Ничего не изменится, пока вы сами это не выберете.</value>
+  </data>
+  <data name="WelcomeLimitTitle" xml:space="preserve">
+    <value>Выберите ограничение заряда</value>
+  </data>
+  <data name="WelcomeLimitTitleOff" xml:space="preserve">
+    <value>Об ограничении заряда</value>
+  </data>
+  <data name="WelcomeLimitBody" xml:space="preserve">
+    <value>80% — хороший вариант на каждый день: батарея остаётся не полностью заряженной, но заряда всё ещё хватает надолго. Вы можете изменить это значение в любое время и дозарядить до 100%, когда понадобится больше.</value>
+  </data>
+  <data name="WelcomeLimitBodyOff" xml:space="preserve">
+    <value>Сейчас на этом ноутбуке нет ограничения, которое можно выбрать. Приложение по-прежнему показывает состояние батареи и отправляет напоминания.</value>
+  </data>
+  <data name="WelcomeLimitValue" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="WelcomeLimitValueCaption" xml:space="preserve">
+    <value>Ограничение, которое будет использовать приложение. Ничего не применится, пока вы не нажмёте кнопку.</value>
+  </data>
+  <data name="WelcomeLimitUnavailableTitle" xml:space="preserve">
+    <value>Почему нет кнопки</value>
+  </data>
+  <data name="WelcomeTrayTitle" xml:space="preserve">
+    <value>Найти нас в трее</value>
+  </data>
+  <data name="WelcomeTrayBody" xml:space="preserve">
+    <value>Значок батареи находится рядом с часами. Нажмите на него для быстрого просмотра, нажмите правой кнопкой для меню.</value>
+  </data>
+  <data name="WelcomeTrayIllustration" xml:space="preserve">
+    <value>Иллюстрация угла панели задач со значком Battery Care Portal рядом с часами</value>
+  </data>
+  <data name="WelcomeCrashLine" xml:space="preserve">
+    <value>Отправляйте отчёты о сбоях, чтобы проблемы исправлялись быстрее. Они никогда не содержат ваши файлы или имя.</value>
+  </data>
+  <data name="WelcomeCrashLinkName" xml:space="preserve">
+    <value>Что отправляется в отчётах о сбоях</value>
+  </data>
+  <data name="WelcomeCrashSent" xml:space="preserve">
+    <value>Отправляется: технический отчёт о неполадке с версиями приложения и Windows.</value>
+  </data>
+  <data name="WelcomeCrashNotSent" xml:space="preserve">
+    <value>Никогда не отправляется: ваши файлы, имена файлов или папок, ваше имя или учётная запись, а также ваш IP-адрес.</value>
+  </data>
+  <data name="WelcomeCrashRetention" xml:space="preserve">
+    <value>Отчёты хранятся 90 дней. Отключить это можно переключателем — сейчас или позже в Настройках.</value>
+  </data>
+  <data name="WelcomeCrashPrivacy" xml:space="preserve">
+    <value>Прочитать страницу конфиденциальности</value>
+  </data>
+  <data name="WelcomeStartupText" xml:space="preserve">
+    <value>Открывать в трее при входе в систему. Выключено, пока вы сами не включите.</value>
+  </data>
+  <data name="WelcomeRemindersTitle" xml:space="preserve">
+    <value>Напоминания</value>
+  </data>
+  <data name="WelcomeRemindersText" xml:space="preserve">
+    <value>Достигнут предел, подключить при низком заряде, дозарядка завершена. Выберите нужные в Настройках.</value>
+  </data>
+  <data name="WelcomeFreeLine" xml:space="preserve">
+    <value>Всё в приложении бесплатно.</value>
+  </data>
+  <data name="WelcomeMoreBelow" xml:space="preserve">
+    <value>Ниже есть ещё</value>
+  </data>
+  <data name="FirstRunSkip" xml:space="preserve">
+    <value>Пропустить пока</value>
+  </data>
+  <data name="FirstRunRecommended" xml:space="preserve">
+    <value>Начать с рекомендуемыми настройками</value>
+  </data>
+  <data name="FirstRunWindowTitle" xml:space="preserve">
+    <value>Добро пожаловать в Battery Care Portal</value>
+  </data>
+  <data name="FirstRunPrefsTitle" xml:space="preserve">
+    <value>Настройте под себя</value>
+  </data>
+  <data name="FirstRunTrayText" xml:space="preserve">
+    <value>Battery Care Portal находится в системном трее рядом с часами. Если значка батареи не видно, нажмите стрелку скрытых значков. Нажмите на значок для быстрого окна или правой кнопкой для меню.</value>
+  </data>
+  <data name="FirstRunFreeText" xml:space="preserve">
+    <value>Всё в приложении бесплатно. Ничего не нужно покупать и разблокировать.</value>
+  </data>
+  <data name="FirstRunBack" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="FirstRunNext" xml:space="preserve">
+    <value>Далее</value>
+  </data>
+  <data name="FirstRunDone" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="FirstRunStepOf" xml:space="preserve">
+    <value>Шаг {0} из {1}</value>
+  </data>
+  <data name="FirstRunWelcomeTitle" xml:space="preserve">
+    <value>Добро пожаловать в Battery Care Portal</value>
+  </data>
+  <data name="FirstRunWelcomeText" xml:space="preserve">
+    <value>Это приложение заботится о здоровье батареи вашего ноутбука. Оно может удерживать заряд на более низком уровне, напоминать об отключении от сети и показывать состояние батареи. Ничего не меняется, пока вы сами не выберете, и любой шаг можно пропустить.</value>
+  </data>
+  <data name="FirstRunCheckTitle" xml:space="preserve">
+    <value>Ваш ноутбук</value>
+  </data>
+  <data name="FirstRunChecking" xml:space="preserve">
+    <value>Проверяем, что поддерживает ваш ноутбук. Ничего не изменяется.</value>
+  </data>
+  <data name="FirstRunActionOfferChargeLimit" xml:space="preserve">
+    <value>Хорошая новость: ограничение заряда работает на этом ноутбуке. На следующем шаге его можно включить.</value>
+  </data>
+  <data name="FirstRunActionPowerPlanManagerOwnsCharging" xml:space="preserve">
+    <value>Ограничение заряда работает на этом ноутбуке, но зарядкой уже управляет Power Plan Manager. Задавать ограничение должно только одно приложение, поэтому это приложение оставляет управление за Power Plan Manager.</value>
+  </data>
+  <data name="FirstRunActionInstallMakerDriver" xml:space="preserve">
+    <value>Не хватает одного шага: не найдена программа или драйвер батареи от производителя. Установите его с сайта производителя ноутбука или через Windows Update, затем нажмите «Проверить снова» на странице «Обзор». До тех пор приложение показывает состояние батареи и отправляет напоминания.</value>
+  </data>
+  <data name="FirstRunActionConsiderBetaTesting" xml:space="preserve">
+    <value>Ваш ноутбук в нашем списке тестирования, поэтому ограничение заряда пока выключено. Вы можете помочь с проверкой в Настройках. До тех пор приложение показывает состояние батареи и отправляет напоминания.</value>
+  </data>
+  <data name="FirstRunActionUseReminders" xml:space="preserve">
+    <value>У этого ноутбука нет ограничения заряда, которым может управлять приложение. Оно будет показывать состояние батареи и напоминать об отключении от сети.</value>
+  </data>
+  <data name="FirstRunActionNothingToDo" xml:space="preserve">
+    <value>Батарея не найдена, поэтому на этом устройстве не за чем следить.</value>
+  </data>
+  <data name="FirstRunLimitTitle" xml:space="preserve">
+    <value>Включить ограничение заряда?</value>
+  </data>
+  <data name="FirstRunLimitText" xml:space="preserve">
+    <value>Ноутбук удерживает ограничение самостоятельно, даже когда приложение закрыто. В любой момент можно дозарядить до 100%, а «Восстановить настройки ноутбука по умолчанию» доступно всегда. Windows может запросить разрешение.</value>
+  </data>
+  <data name="FirstRunLimitTurnOn" xml:space="preserve">
+    <value>Включить ограничение заряда</value>
+  </data>
+  <data name="FirstRunLimitDone" xml:space="preserve">
+    <value>Ограничение заряда включено.</value>
+  </data>
+  <data name="FirstRunLimitNotDone" xml:space="preserve">
+    <value>Ограничение не было изменено. {0} Вы можете попробовать снова на странице «Зарядка».</value>
+  </data>
+  <data name="FirstRunLimitNotDoneNoReason" xml:space="preserve">
+    <value>Ограничение не было изменено. Вы можете попробовать снова на странице «Зарядка».</value>
+  </data>
+  <data name="FirstRunPpmTitle" xml:space="preserve">
+    <value>Power Plan Manager</value>
+  </data>
+  <data name="FirstRunPpmText" xml:space="preserve">
+    <value>Power Plan Manager установлен, и в нём включена забота о батарее, поэтому ограничение заряда задаёт он. Пока он это делает, Battery Care Portal не будет записывать ограничение. Вы можете отключить это в Power Plan Manager, если хотите передать управление этому приложению.</value>
+  </data>
+  <data name="FirstRunStartupTitle" xml:space="preserve">
+    <value>Запускать вместе с Windows?</value>
+  </data>
+  <data name="FirstRunStartupText" xml:space="preserve">
+    <value>Запускаться в трее при входе в систему, чтобы следить за напоминаниями и ограничением заряда. Отключено, пока вы не включите.</value>
+  </data>
+  <data name="FirstRunStartupSwitch" xml:space="preserve">
+    <value>Запускать вместе с Windows</value>
+  </data>
+  <data name="FirstRunStartupBlocked" xml:space="preserve">
+    <value>Windows отключила это в параметрах автозагрузки, поэтому включить отсюда нельзя.</value>
+  </data>
+  <data name="FirstRunStartupFailed" xml:space="preserve">
+    <value>Не удалось включить запуск вместе с Windows. {0}</value>
+  </data>
+  <data name="FirstRunNotifyTitle" xml:space="preserve">
+    <value>Уведомления</value>
+  </data>
+  <data name="FirstRunNotifyText" xml:space="preserve">
+    <value>Выберите нужные напоминания. Они работают без звука.</value>
+  </data>
+  <data name="FirstRunNotifyLimit" xml:space="preserve">
+    <value>Достигнут предел</value>
+  </data>
+  <data name="FirstRunNotifyPlugIn" xml:space="preserve">
+    <value>Подключить к сети при низком заряде</value>
+  </data>
+  <data name="FirstRunNotifyTopUp" xml:space="preserve">
+    <value>Дозарядка завершена</value>
+  </data>
+  <data name="FirstRunCrashTitle" xml:space="preserve">
+    <value>Отчёты о сбоях</value>
+  </data>
+  <data name="FirstRunCrashText" xml:space="preserve">
+    <value>Отправлять анонимные отчёты о сбоях, чтобы проблемы исправлялись быстрее. Ничего личного не отправляется, и вы можете отключить это в любое время.</value>
+  </data>
+  <data name="FirstRunCrashSwitch" xml:space="preserve">
+    <value>Отправлять анонимные отчёты о сбоях</value>
+  </data>
+  <data name="FirstRunFinishTitle" xml:space="preserve">
+    <value>Всё готово</value>
+  </data>
+  <data name="FirstRunFinishText" xml:space="preserve">
+    <value>Приложение всегда доступно в трее. Всё можно изменить в Настройках, там же есть кнопка «Показать приветствие снова».</value>
+  </data>
+  <data name="SettingsAboutTitle.Text" xml:space="preserve">
+    <value>О программе</value>
+  </data>
+  <data name="SettingsAboutVersion" xml:space="preserve">
+    <value>Версия {0}</value>
+  </data>
+  <data name="SettingsAboutLicence" xml:space="preserve">
+    <value>Бесплатно — все функции включены</value>
+  </data>
+  <data name="SettingsAboutCopy" xml:space="preserve">
+    <value>Копировать</value>
+  </data>
+  <data name="SettingsAboutCopyName" xml:space="preserve">
+    <value>Копировать версию</value>
+  </data>
+  <data name="SettingsAboutWhatsNew" xml:space="preserve">
+    <value>Что нового</value>
+  </data>
+  <data name="SettingsAboutEmail" xml:space="preserve">
+    <value>Написать нам</value>
+  </data>
+  <data name="SettingsAboutFeedback" xml:space="preserve">
+    <value>Отправить отзыв</value>
+  </data>
+  <data name="SettingsAboutPrivacy" xml:space="preserve">
+    <value>Политика конфиденциальности</value>
+  </data>
+  <data name="SettingsAboutDataFolder" xml:space="preserve">
+    <value>Открыть папку данных</value>
+  </data>
+  <data name="SettingsAboutFailed" xml:space="preserve">
+    <value>Не удалось открыть. {0}</value>
+  </data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>Что нового</value>
+  </data>
+  <data name="WhatsNewHeading" xml:space="preserve">
+    <value>Что нового в {0}</value>
+  </data>
+  <data name="WhatsNewClose" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="WhatsNewShowMe" xml:space="preserve">
+    <value>Показать</value>
+  </data>
+  <data name="WhatsNewShowMeNamed" xml:space="preserve">
+    <value>Показать: {0}</value>
+  </data>
+  <data name="SettingsAppearanceTitle.Text" xml:space="preserve">
+    <value>Внешний вид</value>
+  </data>
+  <data name="AppearanceThemeSystem.Content" xml:space="preserve">
+    <value>Как в Windows</value>
+  </data>
+  <data name="AppearanceThemeLight.Content" xml:space="preserve">
+    <value>Светлая</value>
+  </data>
+  <data name="AppearanceThemeDark.Content" xml:space="preserve">
+    <value>Тёмная</value>
+  </data>
+  <data name="AppearanceThemeTitle.Text" xml:space="preserve">
+    <value>Тема</value>
+  </data>
+  <data name="AppearanceThemeDesc.Text" xml:space="preserve">
+    <value>Светлая, тёмная или как в Windows.</value>
+  </data>
+  <data name="AppearanceThemeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Тема</value>
+  </data>
+  <data name="AppearanceAccentWindows.Content" xml:space="preserve">
+    <value>Цвет выделения Windows</value>
+  </data>
+  <data name="AppearanceAccentBlue.Content" xml:space="preserve">
+    <value>Синий</value>
+  </data>
+  <data name="AppearanceAccentTeal.Content" xml:space="preserve">
+    <value>Бирюзовый</value>
+  </data>
+  <data name="AppearanceAccentGreen.Content" xml:space="preserve">
+    <value>Зелёный</value>
+  </data>
+  <data name="AppearanceAccentPurple.Content" xml:space="preserve">
+    <value>Фиолетовый</value>
+  </data>
+  <data name="AppearanceAccentOrange.Content" xml:space="preserve">
+    <value>Оранжевый</value>
+  </data>
+  <data name="AppearanceAccentTitle.Text" xml:space="preserve">
+    <value>Цвет выделения</value>
+  </data>
+  <data name="AppearanceAccentDesc.Text" xml:space="preserve">
+    <value>Следовать акценту Windows или выбрать готовый цвет.</value>
+  </data>
+  <data name="AppearanceAccentCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Цвет выделения</value>
+  </data>
+  <data name="AppearanceMaterialMica.Content" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+  <data name="AppearanceMaterialAcrylic.Content" xml:space="preserve">
+    <value>Акрил</value>
+  </data>
+  <data name="AppearanceMaterialSolid.Content" xml:space="preserve">
+    <value>Сплошной</value>
+  </data>
+  <data name="AppearanceMaterialTitle.Text" xml:space="preserve">
+    <value>Материал окна</value>
+  </data>
+  <data name="AppearanceMaterialDesc.Text" xml:space="preserve">
+    <value>Что отображается за окном приложения. Если прозрачность отключена, используется сплошной фон.</value>
+  </data>
+  <data name="AppearanceMaterialCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Материал окна</value>
+  </data>
+  <data name="AppearanceCornersRounded.Content" xml:space="preserve">
+    <value>Скруглённые</value>
+  </data>
+  <data name="AppearanceCornersSquare.Content" xml:space="preserve">
+    <value>Прямые</value>
+  </data>
+  <data name="AppearanceCornersExtraRound.Content" xml:space="preserve">
+    <value>Сильно скруглённые</value>
+  </data>
+  <data name="AppearanceCornersTitle.Text" xml:space="preserve">
+    <value>Углы</value>
+  </data>
+  <data name="AppearanceCornersDesc.Text" xml:space="preserve">
+    <value>Насколько скруглены карточки и элементы управления.</value>
+  </data>
+  <data name="AppearanceCornersCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Углы</value>
+  </data>
+  <data name="AppearanceDensityStandard.Content" xml:space="preserve">
+    <value>Стандартная</value>
+  </data>
+  <data name="AppearanceDensityCompact.Content" xml:space="preserve">
+    <value>Компактная</value>
+  </data>
+  <data name="AppearanceDensityTitle.Text" xml:space="preserve">
+    <value>Плотность</value>
+  </data>
+  <data name="AppearanceDensityDesc.Text" xml:space="preserve">
+    <value>Компактный режим вмещает больше на экране.</value>
+  </data>
+  <data name="AppearanceDensityCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Плотность</value>
+  </data>
+  <data name="AppearanceTextSizeStandard.Content" xml:space="preserve">
+    <value>Стандартный (100%)</value>
+  </data>
+  <data name="AppearanceTextSizeLarger.Content" xml:space="preserve">
+    <value>Крупнее (115%)</value>
+  </data>
+  <data name="AppearanceTextSizeLargest.Content" xml:space="preserve">
+    <value>Самый крупный (130%)</value>
+  </data>
+  <data name="AppearanceTextSizeTitle.Text" xml:space="preserve">
+    <value>Размер текста</value>
+  </data>
+  <data name="AppearanceTextSizeDesc.Text" xml:space="preserve">
+    <value>Добавляет шаг поверх системного размера текста в Windows.</value>
+  </data>
+  <data name="AppearanceTextSizeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Размер текста</value>
+  </data>
+  <data name="AppearanceMotionFollowWindows.Content" xml:space="preserve">
+    <value>Как в Windows</value>
+  </data>
+  <data name="AppearanceMotionReduced.Content" xml:space="preserve">
+    <value>Уменьшенная</value>
+  </data>
+  <data name="AppearanceMotionOff.Content" xml:space="preserve">
+    <value>Выкл.</value>
+  </data>
+  <data name="AppearanceMotionTitle.Text" xml:space="preserve">
+    <value>Анимация</value>
+  </data>
+  <data name="AppearanceMotionDesc.Text" xml:space="preserve">
+    <value>Уменьшенная оставляет только плавные переходы; Выкл. отключает необязательную анимацию.</value>
+  </data>
+  <data name="AppearanceMotionCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Анимация</value>
+  </data>
+  <data name="SettingsAppearanceReset.Content" xml:space="preserve">
+    <value>Сбросить оформление</value>
+  </data>
+  <data name="SettingsAppearanceFailed" xml:space="preserve">
+    <value>Не удалось сохранить оформление: {0}</value>
+  </data>
+  <data name="ChargeValueSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Ограничение заряда</value>
+  </data>
+  <data name="ChargeValueCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Ограничение заряда</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Понизить температурный порог</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Понизить температурный порог</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Повысить температурный порог</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Повысить температурный порог</value>
+  </data>
+  <data name="TrayOpenApp" xml:space="preserve">
+    <value>Открыть приложение</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Выход</value>
+  </data>
+  <data name="TrayEditWidgets" xml:space="preserve">
+    <value>Изменить виджеты</value>
+  </data>
+  <data name="TrayDoneEditing" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="TrayTileBattery" xml:space="preserve">
+    <value>Батарея</value>
+  </data>
+  <data name="TrayTileTopUp" xml:space="preserve">
+    <value>Дозарядка</value>
+  </data>
+  <data name="TrayTileHeat" xml:space="preserve">
+    <value>Защита от перегрева</value>
+  </data>
+  <data name="TrayTileHealth" xml:space="preserve">
+    <value>Состояние батареи</value>
+  </data>
+  <data name="TrayStateCharging" xml:space="preserve">
+    <value>Заряжается</value>
+  </data>
+  <data name="TrayStatePlugged" xml:space="preserve">
+    <value>От сети</value>
+  </data>
+  <data name="TrayStateBattery" xml:space="preserve">
+    <value>От батареи</value>
+  </data>
+  <data name="TrayHeaderHolding" xml:space="preserve">
+    <value>Удержание на {0}% · ограничение заряда вкл.</value>
+  </data>
+  <data name="TrayHeaderCharging" xml:space="preserve">
+    <value>Зарядка до {0}% · ограничение заряда вкл.</value>
+  </data>
+  <data name="TrayHeaderOn" xml:space="preserve">
+    <value>{0} · ограничение заряда вкл.</value>
+  </data>
+  <data name="TrayHeaderOff" xml:space="preserve">
+    <value>{0} · ограничение заряда выкл.</value>
+  </data>
+  <data name="TrayHeaderTopUp" xml:space="preserve">
+    <value>{0} · идёт дозарядка</value>
+  </data>
+  <data name="TrayValueOff" xml:space="preserve">
+    <value>Выкл.</value>
+  </data>
+  <data name="TrayTopUpRunning" xml:space="preserve">
+    <value>Выполняется</value>
+  </data>
+  <data name="TrayTopUpReady" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="TrayHeatOn" xml:space="preserve">
+    <value>Защита вкл.</value>
+  </data>
+  <data name="TrayHeatOff" xml:space="preserve">
+    <value>Защита выкл.</value>
+  </data>
+  <data name="TrayHeatHot" xml:space="preserve">
+    <value>Слишком тёплая</value>
+  </data>
+  <data name="TrayHealthCycles" xml:space="preserve">
+    <value>{0} циклов зарядки</value>
+  </data>
+  <data name="TrayShowTile" xml:space="preserve">
+    <value>Показать: {0}</value>
+  </data>
+  <data name="ChargeLimitSlider_HelpText" xml:space="preserve">
+    <value>Ограничивает зарядку ниже 100% на поддерживаемых ноутбуках, чтобы снизить износ батареи.</value>
+  </data>
+  <data name="ChargeLimitSlider_Tooltip" xml:space="preserve">
+    <value>Установить максимальный предел заряда батареи (20–100%)</value>
+  </data>
+  <data name="HealthChart_HelpText" xml:space="preserve">
+    <value>Сравнивает текущую ёмкость при полном заряде с заводской проектной ёмкостью.</value>
+  </data>
+  <data name="HealthChart_Tooltip" xml:space="preserve">
+    <value>Посмотреть историю ёмкости батареи за время</value>
+  </data>
+  <data name="Settings_DefaultChargeLimit_Description" xml:space="preserve">
+    <value>Целевой максимальный процент заряда.</value>
+  </data>
+  <data name="Settings_DefaultChargeLimit_DisplayName" xml:space="preserve">
+    <value>Ограничение заряда по умолчанию (%)</value>
+  </data>
+  <data name="Settings_EnableChargeLimit_Description" xml:space="preserve">
+    <value>Ограничивать максимальный уровень заряда батареи на поддерживаемом оборудовании.</value>
+  </data>
+  <data name="Settings_EnableChargeLimit_DisplayName" xml:space="preserve">
+    <value>Включить ограничение заряда</value>
+  </data>
+  <data name="Settings_LowBatteryLevel_Description" xml:space="preserve">
+    <value>Порог в процентах для предупреждений о низком заряде батареи.</value>
+  </data>
+  <data name="Settings_LowBatteryLevel_DisplayName" xml:space="preserve">
+    <value>Предупреждение о низком заряде (%)</value>
+  </data>
+  <data name="Error_AccessDenied_Message" xml:space="preserve">
+    <value>У вас нет разрешения на доступ к этому файлу или папке.</value>
+  </data>
+  <data name="Error_AccessDenied_Recovery" xml:space="preserve">
+    <value>Проверьте разрешения папки или войдите с учётной записью администратора.</value>
+  </data>
+  <data name="Error_AccessDenied_Title" xml:space="preserve">
+    <value>Доступ запрещён</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Message" xml:space="preserve">
+    <value>Прошивка вашего ноутбука не предоставляет программное управление ограничением заряда.</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Recovery" xml:space="preserve">
+    <value>Вы всё равно можете использовать Battery Care Portal для отслеживания ёмкости и износа со временем.</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Title" xml:space="preserve">
+    <value>Ограничение заряда не поддерживается</value>
+  </data>
+  <data name="Error_DiskFull_Message" xml:space="preserve">
+    <value>На целевом диске недостаточно свободного места для завершения этой операции.</value>
+  </data>
+  <data name="Error_DiskFull_Recovery" xml:space="preserve">
+    <value>Освободите место на диске или выберите другой диск.</value>
+  </data>
+  <data name="Error_DiskFull_Title" xml:space="preserve">
+    <value>Недостаточно места на диске</value>
+  </data>
+  <data name="Error_FileInUse_Message" xml:space="preserve">
+    <value>Этот файл сейчас используется другим приложением.</value>
+  </data>
+  <data name="Error_FileInUse_Recovery" xml:space="preserve">
+    <value>Закройте другое приложение и попробуйте снова.</value>
+  </data>
+  <data name="Error_FileInUse_Title" xml:space="preserve">
+    <value>Файл используется</value>
+  </data>
+  <data name="Error_FileNotFound_Message" xml:space="preserve">
+    <value>Этот файл был перемещён или удалён с тех пор, как был показан в списке.</value>
+  </data>
+  <data name="Error_FileNotFound_Recovery" xml:space="preserve">
+    <value>Перейдите к новому расположению или проверьте Корзину.</value>
+  </data>
+  <data name="Error_FileNotFound_Title" xml:space="preserve">
+    <value>Файл не найден</value>
+  </data>
+  <data name="Error_GpuFallback_Message" xml:space="preserve">
+    <value>Совместимый GPU не обнаружен, поэтому обработка переключена на ваш CPU.</value>
+  </data>
+  <data name="Error_GpuFallback_Recovery" xml:space="preserve">
+    <value>Производительность может снизиться. Обновите драйверы GPU или выберите модель поменьше.</value>
+  </data>
+  <data name="Error_GpuFallback_Title" xml:space="preserve">
+    <value>Работа на CPU</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Message" xml:space="preserve">
+    <value>Ваш файл настроек не удалось прочитать, и он был сброшен к значениям по умолчанию.</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Recovery" xml:space="preserve">
+    <value>Проверьте ваши предпочтения в Настройках.</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Title" xml:space="preserve">
+    <value>Настройки сброшены</value>
+  </data>
+  <data name="Shortcut_RefreshBatteryHealth_Tooltip" xml:space="preserve">
+    <value>Обновить состояние батареи (F5)</value>
+  </data>
+  <data name="ChargeLimitSlider_AutomationName" xml:space="preserve">
+    <value>ползунок ограничения заряда</value>
+  </data>
+  <data name="HealthChart_AutomationName" xml:space="preserve">
+    <value>график состояния батареи</value>
+  </data>
+  <data name="TrayOpenAppBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Открыть Battery Care Portal</value>
+  </data>
+  <data name="TrayOpenAppBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Открывает главное окно приложения.</value>
+  </data>
+  <data name="TrayEditWidgetsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Изменить виджеты трея</value>
+  </data>
+  <data name="TrayEditWidgetsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Переключает виджеты трея в режим редактирования.</value>
+  </data>
+  <data name="WelcomeActionBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Включить ограничение заряда</value>
+  </data>
+  <data name="WelcomeActionBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Включает рекомендуемое ограничение заряда.</value>
+  </data>
+  <data name="WelcomeCrashLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Посмотреть, что отправляется</value>
+  </data>
+  <data name="WelcomeCrashLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Показывает, что содержит отчёт о сбое.</value>
+  </data>
+  <data name="WelcomeCrashPrivacyLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Прочитать сведения о конфиденциальности</value>
+  </data>
+  <data name="WelcomeCrashPrivacyLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Открывает сведения о конфиденциальности отчётов о сбоях.</value>
+  </data>
+  <data name="WelcomeSkipBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Пропустить приветствие</value>
+  </data>
+  <data name="WelcomeSkipBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Пропускает настройку и оставляет параметры по умолчанию.</value>
+  </data>
+  <data name="WelcomeRecommendedBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Использовать рекомендуемые настройки</value>
+  </data>
+  <data name="WelcomeRecommendedBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Применяет рекомендуемые настройки и завершает настройку.</value>
+  </data>
+  <data name="WelcomeBackBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Предыдущий шаг приветствия</value>
+  </data>
+  <data name="WelcomeBackBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Возвращает к предыдущему шагу.</value>
+  </data>
+  <data name="WelcomeNextBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Следующий шаг приветствия</value>
+  </data>
+  <data name="WelcomeNextBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Переходит к следующему шагу.</value>
+  </data>
+  <data name="ChargeNoticePrimaryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Подтвердить этот выбор</value>
+  </data>
+  <data name="ChargeNoticePrimaryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Подтверждает основной выбор в этом уведомлении.</value>
+  </data>
+  <data name="ChargeNoticeSecondaryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Выбрать другой вариант</value>
+  </data>
+  <data name="ChargeNoticeSecondaryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Выбирает альтернативный вариант в этом уведомлении.</value>
+  </data>
+  <data name="ChargeApplyValue.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Применить введённое ограничение заряда</value>
+  </data>
+  <data name="ChargeApplyValue.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Применяет введённое вами ограничение заряда.</value>
+  </data>
+  <data name="ChargeTopUpButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Зарядить до 100% один раз</value>
+  </data>
+  <data name="ChargeTopUpButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Заряжает полностью один раз, затем восстанавливает ограничение.</value>
+  </data>
+  <data name="ChargeTopUpStop.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Остановить дозарядку сейчас</value>
+  </data>
+  <data name="ChargeTopUpStop.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Завершает дозарядку и возвращает ограничение.</value>
+  </data>
+  <data name="ChargeRestoreButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Восстановить настройки ноутбука по умолчанию</value>
+  </data>
+  <data name="ChargeRestoreButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Возвращает исходные параметры зарядки.</value>
+  </data>
+  <data name="ChargeResetButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Сбросить сохранённое состояние приложения</value>
+  </data>
+  <data name="ChargeResetButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Переименовывает файл сохранённого состояния; ничего не удаляется.</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Понижает температурный порог на один шаг.</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Повышает температурный порог на один шаг.</value>
+  </data>
+  <data name="SupportCheckAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Повторно проверить поддержку устройства</value>
+  </data>
+  <data name="SupportCheckAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Снова запускает проверку поддержки только для чтения.</value>
+  </data>
+  <data name="SupportCopyReport.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Копировать диагностический отчёт</value>
+  </data>
+  <data name="SupportCopyReport.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Копирует диагностический отчёт только для чтения.</value>
+  </data>
+  <data name="SupportSaveReport.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Сохранить диагностический отчёт</value>
+  </data>
+  <data name="SupportSaveReport.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Сохраняет диагностический отчёт в файл.</value>
+  </data>
+  <data name="PpmOpen.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Открыть Power Plan Manager</value>
+  </data>
+  <data name="PpmOpen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Открывает приложение Power Plan Manager.</value>
+  </data>
+  <data name="PpmGet.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Получить Power Plan Manager</value>
+  </data>
+  <data name="PpmGet.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Открывает страницу Power Plan Manager в Store.</value>
+  </data>
+  <data name="SettingsAppearanceReset.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Сбросить настройки внешнего вида</value>
+  </data>
+  <data name="SettingsAppearanceReset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Восстанавливает тему и цвета по умолчанию.</value>
+  </data>
+  <data name="SettingsWelcomeAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Показать приветствие снова</value>
+  </data>
+  <data name="SettingsWelcomeAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Повторно открывает вводный обзор.</value>
+  </data>
+  <data name="SettingsCopyVersionBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Копировать сведения о версии</value>
+  </data>
+  <data name="SettingsCopyVersionBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Копирует версию приложения в буфер обмена.</value>
+  </data>
+  <data name="SettingsWhatsNewBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Посмотреть, что нового</value>
+  </data>
+  <data name="SettingsWhatsNewBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Показывает последние изменения.</value>
+  </data>
+  <data name="SettingsFeedbackBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Отправить отзыв онлайн</value>
+  </data>
+  <data name="SettingsFeedbackBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Открывает страницу отзывов.</value>
+  </data>
+  <data name="SettingsEmailBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Написать в поддержку</value>
+  </data>
+  <data name="SettingsEmailBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Открывает новое письмо в службу поддержки.</value>
+  </data>
+  <data name="SettingsPrivacyBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Прочитать политику конфиденциальности</value>
+  </data>
+  <data name="SettingsPrivacyBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Открывает политику конфиденциальности.</value>
+  </data>
+  <data name="SettingsDataFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Открыть папку данных</value>
+  </data>
+  <data name="SettingsDataFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Открывает папку данных приложения в Проводнике.</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Посмотреть, что отправляется</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Показывает, что содержит отчёт о сбое.</value>
+  </data>
+  <data name="WhatsNewCloseTip" xml:space="preserve">
+    <value>Закрыть это окно</value>
+  </data>
+  <data name="WhatsNewCloseHelp" xml:space="preserve">
+    <value>Закрывает окно «Что нового».</value>
+  </data>
+  <data name="WhatsNewShowMeTip" xml:space="preserve">
+    <value>Открыть: {0}</value>
+  </data>
+  <data name="SettingsLanguageTitle.Text" xml:space="preserve">
+    <value>Язык</value>
+  </data>
+  <data name="Language_PickerAccessible" xml:space="preserve">
+    <value>Язык</value>
+  </data>
+  <data name="Language_Sheet_Title" xml:space="preserve">
+    <value>Язык</value>
+  </data>
+  <data name="Language_Sheet_Open" xml:space="preserve">
+    <value>Сменить язык</value>
+  </data>
+  <data name="Language_Sheet_Open_Tip" xml:space="preserve">
+    <value>Выберите другой язык из списка</value>
+  </data>
+  <data name="Language_Sheet_Current" xml:space="preserve">
+    <value>Это текущий язык. Выберите другой, чтобы переключиться; Battery Care Portal перезапустится.</value>
+  </data>
+  <data name="Language_Sheet_Choice" xml:space="preserve">
+    <value>Battery Care Portal перезапустится, чтобы переключиться на {0}. Вернуться можно в течение 30 секунд.</value>
+  </data>
+  <data name="Language_Sheet_Blocked" xml:space="preserve">
+    <value>Язык нельзя сменить, пока файл настроек создан более новым Battery Care Portal.</value>
+  </data>
+  <data name="Language_ApplyButton" xml:space="preserve">
+    <value>Применить</value>
+  </data>
+  <data name="Language_SwitchBody" xml:space="preserve">
+    <value>Battery Care Portal перезапустится. Тебя спросят, оставить ли новый язык; если не ответишь, через 30 секунд он сам вернётся к прежнему.</value>
+  </data>
+  <data name="Language_Keep_Title" xml:space="preserve">
+    <value>Оставить этот язык?</value>
+  </data>
+  <data name="Language_Keep_Body" xml:space="preserve">
+    <value>Теперь Battery Care Portal на языке: {0}.</value>
+  </data>
+  <data name="Language_Keep_Countdown" xml:space="preserve">
+    <value>Возврат через {0} с.</value>
+  </data>
+  <data name="Language_Keep_Button" xml:space="preserve">
+    <value>Оставить</value>
+  </data>
+  <data name="Language_GoBack_Button" xml:space="preserve">
+    <value>Вернуть</value>
+  </data>
+  <data name="Language_Close" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="Language_Close_Tip" xml:space="preserve">
+    <value>Закрыть эту панель</value>
+  </data>
+</root>

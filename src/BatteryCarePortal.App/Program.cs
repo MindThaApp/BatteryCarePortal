@@ -14,6 +14,7 @@ public static class Program
         if (args.Contains("--crash-test")) return CrashReporting.RunCrashTest();
 #endif
         WinRT.ComWrappersSupport.InitializeComWrappers();
+        AppRestart.WaitForPreviousInstance();
         if (RedirectToRunningInstance()) return 0;
 
         Application.Start(p =>

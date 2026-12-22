@@ -1,0 +1,1530 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppName" xml:space="preserve">
+    <value>Battery Care Portal</value>
+  </data>
+  <data name="TrayOpen" xml:space="preserve">
+    <value>Battery Care 열기</value>
+  </data>
+  <data name="TrayQuit" xml:space="preserve">
+    <value>종료</value>
+  </data>
+  <data name="NotifyLimitOffTitle" xml:space="preserve">
+    <value>충전 제한이 꺼져 있습니다 — 클릭하여 다시 켜기</value>
+  </data>
+  <data name="NotifyLimitOffText" xml:space="preserve">
+    <value>Battery Care가 충전 제한을 자동으로 되돌리지 못했습니다. 클릭하여 충전 페이지를 여세요.</value>
+  </data>
+  <data name="NavOverview.Content" xml:space="preserve">
+    <value>개요</value>
+  </data>
+  <data name="NavCharging.Content" xml:space="preserve">
+    <value>충전</value>
+  </data>
+  <data name="NavHeat.Content" xml:space="preserve">
+    <value>발열 보호</value>
+  </data>
+  <data name="NavPowerFlow.Content" xml:space="preserve">
+    <value>전력 흐름</value>
+  </data>
+  <data name="NavHistory.Content" xml:space="preserve">
+    <value>기록</value>
+  </data>
+  <data name="NavSettings.Content" xml:space="preserve">
+    <value>설정</value>
+  </data>
+  <data name="TitleOverview.Text" xml:space="preserve">
+    <value>개요</value>
+  </data>
+  <data name="TitleCharging.Text" xml:space="preserve">
+    <value>충전</value>
+  </data>
+  <data name="TitleHeatProtection.Text" xml:space="preserve">
+    <value>발열 보호</value>
+  </data>
+  <data name="TitlePowerFlow.Text" xml:space="preserve">
+    <value>전력 흐름</value>
+  </data>
+  <data name="TitleHistory.Text" xml:space="preserve">
+    <value>기록</value>
+  </data>
+  <data name="TitleSettings.Text" xml:space="preserve">
+    <value>설정</value>
+  </data>
+  <data name="TrayTipLevel" xml:space="preserve">
+    <value>Battery Care Portal: {0}%</value>
+  </data>
+  <data name="TrayTipCharging" xml:space="preserve">
+    <value>Battery Care Portal: {0}%, 충전 중</value>
+  </data>
+  <data name="OverviewSimulated.Text" xml:space="preserve">
+    <value>시뮬레이션된 배터리</value>
+  </data>
+  <data name="BatteryCharging" xml:space="preserve">
+    <value>충전 중</value>
+  </data>
+  <data name="BatteryPluggedIn" xml:space="preserve">
+    <value>전원 연결됨, 충전 안 함</value>
+  </data>
+  <data name="BatteryOnBattery" xml:space="preserve">
+    <value>배터리 사용 중</value>
+  </data>
+  <data name="BatteryRateIn" xml:space="preserve">
+    <value>{0}(으)로 충전 중</value>
+  </data>
+  <data name="BatteryRateOut" xml:space="preserve">
+    <value>{0} 사용 중</value>
+  </data>
+  <data name="SupportCardTitle.Text" xml:space="preserve">
+    <value>장치 지원</value>
+  </data>
+  <data name="SupportCheckAgain.Content" xml:space="preserve">
+    <value>다시 확인</value>
+  </data>
+  <data name="SupportCopyReport.Content" xml:space="preserve">
+    <value>진단 보고서 복사</value>
+  </data>
+  <data name="SupportSaveReport.Content" xml:space="preserve">
+    <value>진단 보고서 저장</value>
+  </data>
+  <data name="SupportChecking" xml:space="preserve">
+    <value>확인 중</value>
+  </data>
+  <data name="SupportCheckingNote" xml:space="preserve">
+    <value>노트북이 지원하는 기능을 확인하고 있습니다. 아무것도 변경되지 않습니다.</value>
+  </data>
+  <data name="SupportStateSupported" xml:space="preserve">
+    <value>지원됨</value>
+  </data>
+  <data name="SupportStateOnTestList" xml:space="preserve">
+    <value>테스트 목록에 있음</value>
+  </data>
+  <data name="SupportStateMonitorMode" xml:space="preserve">
+    <value>모니터 모드</value>
+  </data>
+  <data name="SupportStateOneStepMissing" xml:space="preserve">
+    <value>한 단계가 빠짐</value>
+  </data>
+  <data name="SupportStateNoBattery" xml:space="preserve">
+    <value>배터리 없음</value>
+  </data>
+  <data name="SupportTextSupported" xml:space="preserve">
+    <value>이 노트북에서 충전 제한이 작동합니다.</value>
+  </data>
+  <data name="SupportTextOnTestList" xml:space="preserve">
+    <value>모니터 모드입니다. 사용 중인 {0} 모델이 테스트 목록에 있습니다. 이 모델에서 확인될 때까지 충전 제한은 꺼진 상태로 유지됩니다.</value>
+  </data>
+  <data name="SupportTextMonitorMode" xml:space="preserve">
+    <value>이 노트북은 앱이 안전하게 사용할 수 있는 충전 제한 기능을 제공하지 않습니다. 상태 확인, 전력 흐름, 기록 및 설정한 수준에서의 충전기 분리 알림은 계속 사용할 수 있습니다.</value>
+  </data>
+  <data name="SupportTextOneStepMissing" xml:space="preserve">
+    <value>노트북이 충전 제한을 지원하지만 제조사의 에너지 관리 드라이버가 설치되어 있지 않습니다. 제조사 지원 사이트에서 설치한 뒤 다시 확인하세요.</value>
+  </data>
+  <data name="SupportTextNoBattery" xml:space="preserve">
+    <value>이 PC에는 배터리가 없습니다. Battery Care는 노트북용입니다.</value>
+  </data>
+  <data name="SupportBrandFallback" xml:space="preserve">
+    <value>노트북</value>
+  </data>
+  <data name="SupportLimitValue" xml:space="preserve">
+    <value>현재 충전 제한: {0}%</value>
+  </data>
+  <data name="SupportLimitNone" xml:space="preserve">
+    <value>현재 설정된 충전 제한 없음</value>
+  </data>
+  <data name="SupportReportCopied" xml:space="preserve">
+    <value>진단 보고서를 복사했습니다. 읽기 전용이며 노트북에서 아무것도 변경되지 않았습니다.</value>
+  </data>
+  <data name="SupportReportSaved" xml:space="preserve">
+    <value>진단 보고서를 {0}에 저장했습니다</value>
+  </data>
+  <data name="SupportReportFailed" xml:space="preserve">
+    <value>보고서를 만들지 못했습니다: {0}</value>
+  </data>
+  <data name="SupportTextOnTestListBeta" xml:space="preserve">
+    <value>베타 테스트가 켜져 있습니다. 사용 중인 {0} 모델은 아직 검증되지 않았으므로 충전 제한을 테스트로 취급하세요. 예상한 위치에서 충전이 멈추는지 확인하고, 이상이 보이면 '노트북 기본값 복원'을 사용하세요.</value>
+  </data>
+  <data name="DialogCancel" xml:space="preserve">
+    <value>취소</value>
+  </data>
+  <data name="ChargeLimitTitle.Text" xml:space="preserve">
+    <value>충전 제한</value>
+  </data>
+  <data name="ChargeBetaChip.Text" xml:space="preserve">
+    <value>베타</value>
+  </data>
+  <data name="ChargeLimitSwitch.Header" xml:space="preserve">
+    <value>충전 제한하기</value>
+  </data>
+  <data name="ChargeLimitSwitch.OnContent" xml:space="preserve">
+    <value>켜짐</value>
+  </data>
+  <data name="ChargeLimitSwitch.OffContent" xml:space="preserve">
+    <value>꺼짐</value>
+  </data>
+  <data name="ChargeApplyValue.Content" xml:space="preserve">
+    <value>적용</value>
+  </data>
+  <data name="ChargeCapConservation" xml:space="preserve">
+    <value>노트북의 보존 모드는 배터리를 {0}% 부근으로 유지합니다. 켜거나 끄는 것만 가능하며, 수준은 펌웨어가 정합니다.</value>
+  </data>
+  <data name="ChargeCapRange" xml:space="preserve">
+    <value>이 노트북은 {0}%에서 {1}% 사이의 원하는 수준에서 충전을 멈출 수 있습니다.</value>
+  </data>
+  <data name="ChargeCapFixed" xml:space="preserve">
+    <value>이 노트북은 다음 충전 제한 값을 제공합니다.</value>
+  </data>
+  <data name="ChargeReadBackOn" xml:space="preserve">
+    <value>노트북 보고: {0}%에서 충전이 멈춥니다.</value>
+  </data>
+  <data name="ChargeReadBackConservationOn" xml:space="preserve">
+    <value>노트북 보고: 보존 모드가 켜져 있습니다({0}% 부근 유지).</value>
+  </data>
+  <data name="ChargeReadBackOff" xml:space="preserve">
+    <value>노트북 보고: 충전 제한 없음.</value>
+  </data>
+  <data name="ChargeReadBackUnknown" xml:space="preserve">
+    <value>앱이 현재 설정을 읽을 수 없습니다. {0}</value>
+  </data>
+  <data name="ChargeRestoreTitle.Text" xml:space="preserve">
+    <value>노트북 기본값 복원</value>
+  </data>
+  <data name="ChargeRestoreText.Text" xml:space="preserve">
+    <value>이 앱이 처음 변경하기 전 노트북의 원래 충전 설정을 되돌린 뒤 다시 읽어 확인합니다. 앱을 제거하기 전에 실행하세요.</value>
+  </data>
+  <data name="ChargeRestoreButton.Content" xml:space="preserve">
+    <value>노트북 기본값 복원</value>
+  </data>
+  <data name="ChargeRestoreConfirmTitle" xml:space="preserve">
+    <value>노트북 기본값을 복원할까요?</value>
+  </data>
+  <data name="ChargeRestoreConfirmText" xml:space="preserve">
+    <value>충전 설정이 이 앱이 처음 변경하기 전 노트북 상태로 돌아갑니다. 그런 다음 다시 켤 때까지 앱이 충전 제한 관리를 중단합니다.</value>
+  </data>
+  <data name="ChargeRestoreConfirmYes" xml:space="preserve">
+    <value>복원</value>
+  </data>
+  <data name="ChargeStatusBetaOff" xml:space="preserve">
+    <value>이 노트북 모델은 아직 검증되지 않았고 베타 테스트도 꺼져 있어 앱이 충전 제한을 변경하지 않습니다. 테스트를 도우려면 설정에서 베타 테스트를 켜세요.</value>
+  </data>
+  <data name="ChargeStatusNotVerified" xml:space="preserve">
+    <value>이 노트북 모델은 검증되지 않았으며 앱이 충전 제한 값을 다시 읽어올 수 없으므로, 베타 테스트를 켜더라도 충전 제한은 읽기 전용으로 유지됩니다.</value>
+  </data>
+  <data name="ChargeStatusNotDetected" xml:space="preserve">
+    <value>이 노트북의 충전 제한 인터페이스를 찾지 못해 아무것도 변경할 수 없습니다.</value>
+  </data>
+  <data name="ChargeStatusPpmOwns" xml:space="preserve">
+    <value>이 PC에서는 Power Plan Manager가 충전 제한을 관리하므로 이 앱이 변경하지 않습니다. 한 앱만 제한을 제어해야 하므로 Power Plan Manager에서 배터리 보호를 끄거나 그쪽을 계속 사용하세요.</value>
+  </data>
+  <data name="ChargeStatusPpmUnconfirmed" xml:space="preserve">
+    <value>Power Plan Manager의 충전 제어가 꺼져 있는지 확인하지 못해 이 앱이 제한을 변경하지 않습니다. Power Plan Manager를 열어 배터리 보호가 꺼져 있는지 확인한 뒤 다시 시도하세요.</value>
+  </data>
+  <data name="ChargeStatusNoBattery" xml:space="preserve">
+    <value>이 PC에는 배터리가 없습니다. Battery Care는 노트북용입니다.</value>
+  </data>
+  <data name="ChargeStatusMonitorMode" xml:space="preserve">
+    <value>모니터 모드입니다. 이 노트북은 앱이 안전하게 사용할 수 있는 충전 제한을 제공하지 않아 아무것도 변경되지 않습니다. 상태, 전력 흐름 및 기록은 계속 작동합니다.</value>
+  </data>
+  <data name="ChargeStatusOneStepMissing" xml:space="preserve">
+    <value>노트북이 충전 제한을 지원하지만 제조사의 에너지 관리 드라이버가 설치되어 있지 않습니다. 설치한 뒤 다시 확인하세요.</value>
+  </data>
+  <data name="ChargeStatusStateFileUnusable" xml:space="preserve">
+    <value>앱에 저장된 충전 설정을 읽을 수 없어 아무것도 변경하지 않습니다. 새로 시작하려면 아래에서 앱 상태를 재설정하세요. 노트북 자체의 설정은 건드리지 않습니다.</value>
+  </data>
+  <data name="ChargeStatusWriting" xml:space="preserve">
+    <value>충전 제한을 변경하고 노트북이 적용했는지 확인하는 중입니다.</value>
+  </data>
+  <data name="ChargeStatusNeedsElevation" xml:space="preserve">
+    <value>마지막 변경에는 관리자 승인이 필요합니다. 아무것도 변경되지 않았습니다.</value>
+  </data>
+  <data name="ChargeStatusCancelled" xml:space="preserve">
+    <value>관리자 권한 요청이 취소되었습니다. 아무것도 변경되지 않았습니다.</value>
+  </data>
+  <data name="ChargeStatusReadBackMismatch" xml:space="preserve">
+    <value>변경 후 노트북이 새 설정을 보고하지 않아 제한이 작동하지 않을 수 있습니다. 앱은 다시 시도하지 않았습니다.</value>
+  </data>
+  <data name="ChargeStatusChangedElsewhere" xml:space="preserve">
+    <value>노트북의 충전 제한이 이 앱 외부에서 변경되었습니다. 유지할 설정을 선택하세요.</value>
+  </data>
+  <data name="ChargeStatusReapplyFailed" xml:space="preserve">
+    <value>앱이 충전 제한을 다시 적용하려 했지만 노트북이 받아들이지 않았습니다. 앱이 스스로 다시 시도하지는 않습니다.</value>
+  </data>
+  <data name="ChargeStatusNeedsReapply" xml:space="preserve">
+    <value>충전 제한이 아직 다시 켜지지 않았습니다. 준비되면 되돌리세요.</value>
+  </data>
+  <data name="ChargeStatusTopUp" xml:space="preserve">
+    <value>100%까지 추가 충전 중입니다. 앱이 실행되는 동안 배터리가 가득 차거나 {1}이 되면 {0}% 제한으로 돌아갑니다.</value>
+  </data>
+  <data name="ChargeStatusUnreadable" xml:space="preserve">
+    <value>지금 노트북에서 충전 제한을 읽을 수 없어 켜져 있는지 여부를 알 수 없습니다.</value>
+  </data>
+  <data name="ChargeStatusOn" xml:space="preserve">
+    <value>충전 제한이 켜져 있습니다. 이 앱이 닫혀 있어도 노트북은 {0}% 부근에서 충전을 멈추고 유지합니다.</value>
+  </data>
+  <data name="ChargeStatusOff" xml:space="preserve">
+    <value>충전 제한이 꺼져 있습니다. 노트북이 100%까지 충전됩니다.</value>
+  </data>
+  <data name="OverviewLimitTick" xml:space="preserve">
+    <value>제한 {0}%</value>
+  </data>
+  <data name="OverviewTodayTitle.Text" xml:space="preserve">
+    <value>오늘</value>
+  </data>
+  <data name="OverviewTodayEmptyTitle" xml:space="preserve">
+    <value>오늘은 아직 조용합니다</value>
+  </data>
+  <data name="OverviewTodayEmpty" xml:space="preserve">
+    <value>충전, 전원 연결, 배터리 부족 순간이 발생하면 여기에 표시됩니다.</value>
+  </data>
+  <data name="OverviewTodayEmptyAction" xml:space="preserve">
+    <value>기록 보기</value>
+  </data>
+  <data name="TodayUnplugged" xml:space="preserve">
+    <value>{0}에 전원 분리됨</value>
+  </data>
+  <data name="TodayPluggedIn" xml:space="preserve">
+    <value>{0}에 전원 연결됨</value>
+  </data>
+  <data name="TodayChargingStarted" xml:space="preserve">
+    <value>{0}에 충전 시작됨</value>
+  </data>
+  <data name="TodayChargingStopped" xml:space="preserve">
+    <value>{0}에 충전 중지됨</value>
+  </data>
+  <data name="ChargeResultApplied" xml:space="preserve">
+    <value>완료되었습니다. 노트북이 새 설정을 보고합니다.</value>
+  </data>
+  <data name="ChargeResultNotConfirmed" xml:space="preserve">
+    <value>관리자 권한으로 변경하고 확인했지만, 앱 자체에서는 값을 다시 읽을 수 없었습니다.</value>
+  </data>
+  <data name="ChargeResultNeedsElevation" xml:space="preserve">
+    <value>이 변경에는 관리자 승인이 필요합니다. 아무것도 변경되지 않았습니다.</value>
+  </data>
+  <data name="ChargeResultCancelled" xml:space="preserve">
+    <value>관리자 권한 요청이 취소되었습니다. 아무것도 변경되지 않았습니다.</value>
+  </data>
+  <data name="ChargeResultMismatch" xml:space="preserve">
+    <value>변경 후 노트북이 새 설정을 보고하지 않아 작동하지 않았을 수 있습니다. 앱은 다시 시도하지 않았습니다. {0}</value>
+  </data>
+  <data name="ChargeResultBusy" xml:space="preserve">
+    <value>다른 변경 작업이 아직 실행 중입니다.</value>
+  </data>
+  <data name="ChargeResultNothingToRestore" xml:space="preserve">
+    <value>이 앱이 노트북의 충전 설정을 변경한 적이 없어 복원할 항목이 없습니다.</value>
+  </data>
+  <data name="ChargeResultFailed" xml:space="preserve">
+    <value>변경에 실패했습니다. {0}</value>
+  </data>
+  <data name="ChargeNoticeReapplyTitle" xml:space="preserve">
+    <value>충전 제한이 아직 복원되지 않았습니다</value>
+  </data>
+  <data name="ChargeNoticeReapplyText" xml:space="preserve">
+    <value>앱이 충전 제한을 자동으로 다시 켜지 못했습니다. 관리자 승인이 필요할 수 있습니다.</value>
+  </data>
+  <data name="ChargeNoticeReapplyFailedText" xml:space="preserve">
+    <value>앱이 충전 제한을 되돌리려 했지만 노트북이 변경을 받아들이지 않았습니다. 앱은 스스로 다시 시도하지 않습니다.</value>
+  </data>
+  <data name="ChargeNoticePutBack" xml:space="preserve">
+    <value>되돌리기</value>
+  </data>
+  <data name="ChargeResetText.Text" xml:space="preserve">
+    <value>앱에 저장된 충전 제한 상태를 읽을 수 없습니다. 노트북 기본값 복원은 계속 작동합니다. 새로 시작하려면 앱 상태를 재설정하세요. 파일은 새 이름으로 보관되며 아무것도 삭제되지 않고 노트북 설정도 변경되지 않습니다.</value>
+  </data>
+  <data name="ChargeResetButton.Content" xml:space="preserve">
+    <value>앱 상태 재설정</value>
+  </data>
+  <data name="ChargeNoticeChangedTitle" xml:space="preserve">
+    <value>충전 제한이 이 앱 외부에서 변경되었습니다</value>
+  </data>
+  <data name="ChargeNoticeUseApp" xml:space="preserve">
+    <value>앱 설정 사용</value>
+  </data>
+  <data name="ChargeNoticeKeepLaptop" xml:space="preserve">
+    <value>노트북 설정 유지</value>
+  </data>
+  <data name="SettingsDeviceSupportTitle.Text" xml:space="preserve">
+    <value>장치 지원</value>
+  </data>
+  <data name="SettingsCrashTitle.Text" xml:space="preserve">
+    <value>개인정보</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.Content" xml:space="preserve">
+    <value>전송되는 내용</value>
+  </data>
+  <data name="CrashWhatsSent" xml:space="preserve">
+    <value>전송되는 내용</value>
+  </data>
+  <data name="SettingsCrashSwitch.Header" xml:space="preserve">
+    <value>익명 충돌 보고서 보내기</value>
+  </data>
+  <data name="SettingsCrashSwitch.OnContent" xml:space="preserve">
+    <value>켜짐</value>
+  </data>
+  <data name="SettingsCrashSwitch.OffContent" xml:space="preserve">
+    <value>꺼짐</value>
+  </data>
+  <data name="SettingsCrashNote.Text" xml:space="preserve">
+    <value>기본적으로 켜져 있으며 언제든 끌 수 있습니다. 보고서에는 오류와 앱 내 발생 위치가 담깁니다. 파일 이름이나 경로, 사용자 이름, PC 이름, IP 주소, 배터리 일련번호 또는 배터리 기록은 절대 포함되지 않습니다. 보고서는 90일간 보관됩니다.</value>
+  </data>
+  <data name="SettingsBetaSwitch.Header" xml:space="preserve">
+    <value>다른 브랜드 충전 제한 테스트 돕기 (베타)</value>
+  </data>
+  <data name="SettingsBetaSwitch.OnContent" xml:space="preserve">
+    <value>켜짐</value>
+  </data>
+  <data name="SettingsBetaSwitch.OffContent" xml:space="preserve">
+    <value>꺼짐</value>
+  </data>
+  <data name="SettingsBetaWarning.Text" xml:space="preserve">
+    <value>베타 테스트를 켜면 아직 검증되지 않은 노트북에서도 앱이 충전 제한을 변경할 수 있습니다. 제조사 자체 펌웨어 설정을 사용하며, 모든 변경을 다시 읽어 확인하고, 다시 읽을 수 없는 변경은 거부합니다. 펌웨어 암호가 설정되어 있으면 중단됩니다. 변경을 되돌리려면 '노트북 기본값 복원'이나 노트북 펌웨어 설정을 이용하세요.</value>
+  </data>
+  <data name="SettingsBetaReadOnly.Text" xml:space="preserve">
+    <value>ASUS 노트북은 펌웨어가 현재 제한 값을 보고할 수 없기 때문에 베타에서도 읽기 전용으로 유지됩니다.</value>
+  </data>
+  <data name="SettingsBetaConfirmTitle" xml:space="preserve">
+    <value>베타 테스트를 켤까요?</value>
+  </data>
+  <data name="SettingsBetaConfirmText" xml:space="preserve">
+    <value>이 노트북 모델은 아직 이 앱에서 검증되지 않았습니다. 이 옵션을 켜면 다른 모델에서만 확인된 펌웨어 충전 설정을 앱이 변경할 수 있게 됩니다. 앱은 먼저 원래 값을 저장하고 모든 변경 사항을 다시 읽어 확인하며 실패한 변경은 절대 재시도하지 않습니다. 문제가 보이면 '노트북 기본값 복원'이나 노트북 펌웨어 설정을 사용하세요.</value>
+  </data>
+  <data name="SettingsBetaConfirmYes" xml:space="preserve">
+    <value>베타 테스트 켜기</value>
+  </data>
+  <data name="SettingsBetaOffTitle" xml:space="preserve">
+    <value>베타 테스트를 끌까요?</value>
+  </data>
+  <data name="SettingsBetaOffText" xml:space="preserve">
+    <value>베타 테스트 중 앱이 적용한 변경 사항은 노트북에 유지됩니다. 이를 되돌리려면 베타 테스트를 끄기 전에 충전 페이지에서 '노트북 기본값 복원'을 사용하세요.</value>
+  </data>
+  <data name="SettingsBetaOffYes" xml:space="preserve">
+    <value>끄기</value>
+  </data>
+  <data name="SettingsBetaFailed" xml:space="preserve">
+    <value>설정을 변경할 수 없습니다. {0}</value>
+  </data>
+  <data name="WindowTitleSimulated" xml:space="preserve">
+    <value>시뮬레이션된 배터리</value>
+  </data>
+  <data name="FlyoutLimitTitle" xml:space="preserve">
+    <value>충전 제한</value>
+  </data>
+  <data name="FlyoutLimitOn" xml:space="preserve">
+    <value>이 노트북에서 {0}% 부근 유지</value>
+  </data>
+  <data name="FlyoutLimitOff" xml:space="preserve">
+    <value>100%까지 충전</value>
+  </data>
+  <data name="FlyoutLimitFailed" xml:space="preserve">
+    <value>제한이 변경되지 않았습니다. 자세한 내용은 Battery Care Portal을 여세요.</value>
+  </data>
+  <data name="FlyoutBusy" xml:space="preserve">
+    <value>다른 변경 작업이 아직 실행 중입니다. 잠시 후 다시 시도하세요.</value>
+  </data>
+  <data name="FlyoutMayHaveChanged" xml:space="preserve">
+    <value>변경이 완료되지 않아 제한이 바뀌었을 수 있습니다. Battery Care Portal을 열어 확인하세요.</value>
+  </data>
+  <data name="FlyoutOpen" xml:space="preserve">
+    <value>Battery Care Portal 열기</value>
+  </data>
+  <data name="FlyoutNoBattery" xml:space="preserve">
+    <value>배터리를 찾을 수 없습니다.</value>
+  </data>
+  <data name="TrayTipSentence" xml:space="preserve">
+    <value>{0}% · {1}</value>
+  </data>
+  <data name="ChargeTopUpTitle.Text" xml:space="preserve">
+    <value>추가 충전</value>
+  </data>
+  <data name="ChargeTopUpText" xml:space="preserve">
+    <value>한 번만 100%까지 충전한 뒤 제한으로 돌아갑니다. 앱이 트레이에서 실행되는 동안 배터리가 가득 차거나 {0}시간이 지나면 제한으로 복귀합니다.</value>
+  </data>
+  <data name="ChargeTopUpRunning" xml:space="preserve">
+    <value>지금 추가 충전 중입니다. 앱이 실행되는 동안 배터리가 가득 차거나 {0}이 되면 제한으로 돌아갑니다. '추가 충전 중지'를 누르면 지금 바로 복귀합니다.</value>
+  </data>
+  <data name="ChargeTopUpButton.Content" xml:space="preserve">
+    <value>100%까지 추가 충전</value>
+  </data>
+  <data name="ChargeTopUpStop.Content" xml:space="preserve">
+    <value>추가 충전 중지</value>
+  </data>
+  <data name="FlyoutTopUp" xml:space="preserve">
+    <value>100%까지 추가 충전</value>
+  </data>
+  <data name="FlyoutStopTopUp" xml:space="preserve">
+    <value>추가 충전 중지</value>
+  </data>
+  <data name="ToastLimitReachedTitle" xml:space="preserve">
+    <value>{0}%에서 유지 중</value>
+  </data>
+  <data name="ToastLimitReachedText" xml:space="preserve">
+    <value>노트북이 제한에 도달해 충전을 멈췄습니다. 전원을 연결한 채로 배터리가 휴식합니다.</value>
+  </data>
+  <data name="ToastUnplugTitle" xml:space="preserve">
+    <value>배터리 {0}%</value>
+  </data>
+  <data name="ToastUnplugText" xml:space="preserve">
+    <value>이제 전원을 뽑아도 됩니다. 이 노트북에는 앱이 사용할 수 있는 충전 제한이 없어 계속 충전됩니다.</value>
+  </data>
+  <data name="ToastPlugInTitle" xml:space="preserve">
+    <value>배터리 {0}%</value>
+  </data>
+  <data name="ToastPlugInText" xml:space="preserve">
+    <value>곧 전원을 연결하세요.</value>
+  </data>
+  <data name="ToastTopUpFullTitle" xml:space="preserve">
+    <value>배터리 완충됨</value>
+  </data>
+  <data name="ToastTopUpFullText" xml:space="preserve">
+    <value>추가 충전이 완료되었습니다. {0}% 제한이 다시 켜졌습니다.</value>
+  </data>
+  <data name="ToastTopUpEndedTitle" xml:space="preserve">
+    <value>추가 충전 종료됨</value>
+  </data>
+  <data name="ToastTopUpEndedText" xml:space="preserve">
+    <value>{1}%에서 추가 충전 시간이 만료되었습니다. {0}% 제한이 다시 켜졌습니다.</value>
+  </data>
+  <data name="SettingsNotificationsTitle.Text" xml:space="preserve">
+    <value>알림</value>
+  </data>
+  <data name="SettingsNotifyLimit.Header" xml:space="preserve">
+    <value>제한 도달</value>
+  </data>
+  <data name="SettingsNotifyPlugIn" xml:space="preserve">
+    <value>{0}%일 때 전원 연결 알림</value>
+  </data>
+  <data name="SettingsNotifyTopUp.Header" xml:space="preserve">
+    <value>추가 충전 완료</value>
+  </data>
+  <data name="SettingsNotificationsNote.Text" xml:space="preserve">
+    <value>알림을 받으려면 앱이 트레이에서 실행 중이어야 합니다. 알림은 소리가 나지 않으며 종류별로 30분에 최대 한 번만 표시됩니다. 앱이 사용할 수 있는 충전 제한이 없는 노트북에서는 '제한 도달' 대신 전원 뽑기 알림이 표시됩니다.</value>
+  </data>
+  <data name="SettingsNotifyFailed" xml:space="preserve">
+    <value>설정을 저장할 수 없습니다. {0}</value>
+  </data>
+  <data name="PFStateCharging" xml:space="preserve">
+    <value>충전 중</value>
+  </data>
+  <data name="PFStatePluggedIn" xml:space="preserve">
+    <value>전원 연결됨</value>
+  </data>
+  <data name="PFStateOnBattery" xml:space="preserve">
+    <value>배터리 사용 중</value>
+  </data>
+  <data name="PFStateNoBattery" xml:space="preserve">
+    <value>배터리 없음</value>
+  </data>
+  <data name="PFLineCharging" xml:space="preserve">
+    <value>충전기가 배터리로 {0}를 보냅니다.</value>
+  </data>
+  <data name="PFLinePluggedIn" xml:space="preserve">
+    <value>충전기가 연결되어 있으며 배터리가 충전되지 않고 있습니다.</value>
+  </data>
+  <data name="PFLineOnBattery" xml:space="preserve">
+    <value>배터리가 노트북으로 {0}를 보냅니다.</value>
+  </data>
+  <data name="PFLineNoBattery" xml:space="preserve">
+    <value>이 PC에는 배터리가 없어 표시할 전력 흐름이 없습니다.</value>
+  </data>
+  <data name="PFSystemNotReported" xml:space="preserve">
+    <value>이 노트북은 노트북으로 가는 전력을 보고하지 않습니다.</value>
+  </data>
+  <data name="PFBatteryNotReported" xml:space="preserve">
+    <value>배터리가 전력을 보고하지 않습니다.</value>
+  </data>
+  <data name="PFTimeLeft" xml:space="preserve">
+    <value>배터리 잔여 시간: {0}.</value>
+  </data>
+  <data name="HeatSwitchHeader" xml:space="preserve">
+    <value>배터리가 뜨거울 때 충전 부담 줄이기</value>
+  </data>
+  <data name="HeatNow" xml:space="preserve">
+    <value>현재 배터리 {0} · {1} 초과 시 작동 · {2}에서 정상 복귀</value>
+  </data>
+  <data name="HeatNoReading" xml:space="preserve">
+    <value>이 노트북은 배터리 온도를 보고하지 않아 여기서는 발열 보호를 사용할 수 없습니다.</value>
+  </data>
+  <data name="HeatThresholdTitle" xml:space="preserve">
+    <value>임계값</value>
+  </data>
+  <data name="HeatThresholdRange" xml:space="preserve">
+    <value>30~60 °C</value>
+  </data>
+  <data name="HeatWhatTitle" xml:space="preserve">
+    <value>이 노트북에서의 동작</value>
+  </data>
+  <data name="HeatBehPause" xml:space="preserve">
+    <value>추가 충전 중에 배터리 온도가 두 번 연속 임계값을 넘으면 추가 충전을 일찍 끝내고 충전 제한을 다시 켠 뒤 알려드립니다. 충전을 일시 중지하거나 다른 항목을 바꾸지는 않습니다.</value>
+  </data>
+  <data name="HeatBehTopUp" xml:space="preserve">
+    <value>추가 충전 중에 배터리 온도가 두 번 연속 임계값을 넘으면 추가 충전을 일찍 끝내고 충전 제한을 다시 켠 뒤 알려드립니다. 이 노트북은 충전을 일시 중지할 수 없으므로 앱도 그렇다고 주장하지 않으며 다른 동작은 하지 않습니다.</value>
+  </data>
+  <data name="HeatBehMonitor" xml:space="preserve">
+    <value>앱이 이 노트북의 충전 제한을 바꿀 수 없으므로 온도 표시와 알림만 제공할 수 있습니다.</value>
+  </data>
+  <data name="HeatEndTopUpSwitch.Header" xml:space="preserve">
+    <value>배터리가 따뜻하면 추가 충전을 일찍 종료</value>
+  </data>
+  <data name="ToastTopUpHotTitle" xml:space="preserve">
+    <value>배터리가 따뜻해 추가 충전을 일찍 종료했습니다</value>
+  </data>
+  <data name="ToastTopUpHotText" xml:space="preserve">
+    <value>{0}% 제한이 다시 켜졌습니다.</value>
+  </data>
+  <data name="HeatNotActive" xml:space="preserve">
+    <value>이것이 유일한 자동 동작입니다. 추가 충전 중이 아닐 때는 앱이 온도만 표시하고 임계값을 유지합니다.</value>
+  </data>
+  <data name="HeatScaleNow" xml:space="preserve">
+    <value>현재 {0}</value>
+  </data>
+  <data name="HeatScaleThreshold" xml:space="preserve">
+    <value>임계값 {0}</value>
+  </data>
+  <data name="HeatScaleAria" xml:space="preserve">
+    <value>20~60도 온도 눈금, 현재 배터리 {0}, 임계값 {1}</value>
+  </data>
+  <data name="HeatUnknown" xml:space="preserve">
+    <value>알 수 없음</value>
+  </data>
+  <data name="HistoryRangeDay" xml:space="preserve">
+    <value>최근 24시간</value>
+  </data>
+  <data name="HistoryRangeWeek" xml:space="preserve">
+    <value>최근 7일</value>
+  </data>
+  <data name="HistoryRangeMonth" xml:space="preserve">
+    <value>최근 30일</value>
+  </data>
+  <data name="HistoryLevelTitle" xml:space="preserve">
+    <value>충전 수준</value>
+  </data>
+  <data name="HistoryWattsTitle" xml:space="preserve">
+    <value>배터리 전력</value>
+  </data>
+  <data name="HistoryHealthTitle" xml:space="preserve">
+    <value>배터리 상태</value>
+  </data>
+  <data name="HistoryShowTable" xml:space="preserve">
+    <value>표로 보기</value>
+  </data>
+  <data name="HistoryShowChart" xml:space="preserve">
+    <value>차트로 보기</value>
+  </data>
+  <data name="HistoryNoData" xml:space="preserve">
+    <value>이 기간에 기록된 내용이 아직 없습니다. 앱이 실행되는 동안 1분마다 기록합니다.</value>
+  </data>
+  <data name="HistoryNoWatts" xml:space="preserve">
+    <value>이 노트북은 배터리 전력을 보고하지 않아 차트로 표시할 내용이 없습니다.</value>
+  </data>
+  <data name="HistoryNoHealth" xml:space="preserve">
+    <value>아직 기록된 상태 값이 없습니다. 노트북이 보고할 때 하루에 한 번 저장됩니다.</value>
+  </data>
+  <data name="HistoryStartedNote" xml:space="preserve">
+    <value>기록 시작 시점은 {0}입니다. 그 이전 시간은 비어 있습니다.</value>
+  </data>
+  <data name="HistorySimulatedNote" xml:space="preserve">
+    <value>시뮬레이션된 배터리의 샘플 데이터입니다. 저장되지 않습니다.</value>
+  </data>
+  <data name="HistoryLevelSummary" xml:space="preserve">
+    <value>충전 수준({0}). 최신 {1}, 최저 {2}, 최고 {3}.</value>
+  </data>
+  <data name="HistoryWattsSummary" xml:space="preserve">
+    <value>배터리 전력({0}). 최신 {1}, 최저 {2}, 최고 {3}. 0보다 크면 충전 중이고 0보다 작으면 노트북에 전력을 공급 중입니다.</value>
+  </data>
+  <data name="HistoryHealthSummary" xml:space="preserve">
+    <value>{0} 이후 배터리 상태: {1}, 현재 {2}, 변화 {3}포인트{4}.</value>
+  </data>
+  <data name="HistoryHealthSingle" xml:space="preserve">
+    <value>배터리 상태: {1} 기준 {0}. 추세를 보려면 최소 이틀이 필요합니다.</value>
+  </data>
+  <data name="HistoryHealthNote" xml:space="preserve">
+    <value>상태는 배터리 자체 추정치로, 설계 용량 대비 현재 완전 충전 용량입니다. 작은 손실이 과장되지 않도록 차트에 의도적으로 0~100 전체 눈금을 사용합니다. 소폭의 오르내림은 정상입니다.</value>
+  </data>
+  <data name="HistoryCyclesPart" xml:space="preserve">
+    <value>, {0}사이클</value>
+  </data>
+  <data name="HistoryColTime" xml:space="preserve">
+    <value>시간</value>
+  </data>
+  <data name="HistoryColDate" xml:space="preserve">
+    <value>날짜</value>
+  </data>
+  <data name="HistoryColAverage" xml:space="preserve">
+    <value>평균</value>
+  </data>
+  <data name="HistoryColLowest" xml:space="preserve">
+    <value>최저</value>
+  </data>
+  <data name="HistoryColHighest" xml:space="preserve">
+    <value>최고</value>
+  </data>
+  <data name="HistoryColHealth" xml:space="preserve">
+    <value>상태</value>
+  </data>
+  <data name="HistoryColCycles" xml:space="preserve">
+    <value>사이클</value>
+  </data>
+  <data name="HistoryCharging" xml:space="preserve">
+    <value>충전 중</value>
+  </data>
+  <data name="HistoryDischarging" xml:space="preserve">
+    <value>방전 중</value>
+  </data>
+  <data name="HistoryTableName" xml:space="preserve">
+    <value>{0} 표</value>
+  </data>
+  <data name="PpmCardTitle.Text" xml:space="preserve">
+    <value>전원 관리 옵션</value>
+  </data>
+  <data name="PpmCardText.Text" xml:space="preserve">
+    <value>Battery Care Portal은 충전을 담당합니다. Power Plan Manager는 전원 관리 옵션과 팬을 담당합니다.</value>
+  </data>
+  <data name="PpmOpen.Content" xml:space="preserve">
+    <value>Power Plan Manager 열기</value>
+  </data>
+  <data name="PpmGet.Content" xml:space="preserve">
+    <value>Power Plan Manager 받기</value>
+  </data>
+  <data name="PpmOpenFailed" xml:space="preserve">
+    <value>Power Plan Manager를 열 수 없습니다. {0}</value>
+  </data>
+  <data name="SettingsWelcomeAgain.Content" xml:space="preserve">
+    <value>환영 화면 다시 보기</value>
+  </data>
+  <data name="WelcomeHelloTitle" xml:space="preserve">
+    <value>안녕하세요, Battery Care Portal에 오신 것을 환영합니다</value>
+  </data>
+  <data name="WelcomeWhyBody" xml:space="preserve">
+    <value>하루 대부분 배터리를 완충 미만으로 유지하면 마모가 느려져 더 오래 사용할 수 있습니다. 직접 선택하기 전까지는 아무것도 바뀌지 않습니다.</value>
+  </data>
+  <data name="WelcomeLimitTitle" xml:space="preserve">
+    <value>충전 제한 선택</value>
+  </data>
+  <data name="WelcomeLimitTitleOff" xml:space="preserve">
+    <value>충전 제한 정보</value>
+  </data>
+  <data name="WelcomeLimitBody" xml:space="preserve">
+    <value>일상에서는 80%가 좋은 선택입니다. 배터리를 완충 미만으로 유지하면서도 충분히 사용할 수 있습니다. 언제든 바꿀 수 있고, 더 필요할 때는 100%까지 추가 충전할 수 있습니다.</value>
+  </data>
+  <data name="WelcomeLimitBodyOff" xml:space="preserve">
+    <value>지금 이 노트북에서는 선택할 수 있는 제한이 없습니다. 앱은 여전히 배터리 정보를 보여주고 알림을 보냅니다.</value>
+  </data>
+  <data name="WelcomeLimitValue" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="WelcomeLimitValueCaption" xml:space="preserve">
+    <value>이 앱이 사용할 제한 값입니다. 버튼을 누르기 전에는 아무것도 설정되지 않습니다.</value>
+  </data>
+  <data name="WelcomeLimitUnavailableTitle" xml:space="preserve">
+    <value>버튼이 없는 이유</value>
+  </data>
+  <data name="WelcomeTrayTitle" xml:space="preserve">
+    <value>트레이에서 찾기</value>
+  </data>
+  <data name="WelcomeTrayBody" xml:space="preserve">
+    <value>배터리 아이콘이 시계 옆에 있습니다. 클릭하면 빠르게 볼 수 있고, 오른쪽 클릭하면 메뉴가 열립니다.</value>
+  </data>
+  <data name="WelcomeTrayIllustration" xml:space="preserve">
+    <value>시계 옆에 Battery Care Portal 아이콘이 있는 작업 표시줄 모서리 일러스트</value>
+  </data>
+  <data name="WelcomeCrashLine" xml:space="preserve">
+    <value>문제를 빠르게 고칠 수 있도록 충돌 보고서를 보내주세요. 파일이나 이름은 절대 포함되지 않습니다.</value>
+  </data>
+  <data name="WelcomeCrashLinkName" xml:space="preserve">
+    <value>충돌 보고서에 포함되는 내용</value>
+  </data>
+  <data name="WelcomeCrashSent" xml:space="preserve">
+    <value>전송됨: 문제가 발생한 원인의 기술 보고서와 앱 및 Windows 버전.</value>
+  </data>
+  <data name="WelcomeCrashNotSent" xml:space="preserve">
+    <value>전송되지 않음: 파일, 파일 이름 또는 폴더, 사용자 이름이나 계정, IP 주소.</value>
+  </data>
+  <data name="WelcomeCrashRetention" xml:space="preserve">
+    <value>보고서는 90일간 보관됩니다. 지금이나 나중에 설정에서 스위치로 끌 수 있습니다.</value>
+  </data>
+  <data name="WelcomeCrashPrivacy" xml:space="preserve">
+    <value>개인정보 보호 페이지 읽기</value>
+  </data>
+  <data name="WelcomeStartupText" xml:space="preserve">
+    <value>로그인할 때 트레이에서 열기. 켜기 전까지는 꺼져 있습니다.</value>
+  </data>
+  <data name="WelcomeRemindersTitle" xml:space="preserve">
+    <value>알림</value>
+  </data>
+  <data name="WelcomeRemindersText" xml:space="preserve">
+    <value>제한 도달, 배터리 부족 시 전원 연결, 추가 충전 완료. 설정에서 원하는 항목을 선택하세요.</value>
+  </data>
+  <data name="WelcomeFreeLine" xml:space="preserve">
+    <value>앱의 모든 기능은 무료입니다.</value>
+  </data>
+  <data name="WelcomeMoreBelow" xml:space="preserve">
+    <value>아래에 더 있습니다</value>
+  </data>
+  <data name="FirstRunSkip" xml:space="preserve">
+    <value>나중에 하기</value>
+  </data>
+  <data name="FirstRunRecommended" xml:space="preserve">
+    <value>권장 설정으로 시작</value>
+  </data>
+  <data name="FirstRunWindowTitle" xml:space="preserve">
+    <value>Battery Care Portal에 오신 것을 환영합니다</value>
+  </data>
+  <data name="FirstRunPrefsTitle" xml:space="preserve">
+    <value>나에게 맞게 설정</value>
+  </data>
+  <data name="FirstRunTrayText" xml:space="preserve">
+    <value>Battery Care Portal은 시계 옆 시스템 트레이에 있습니다. 배터리 아이콘이 보이지 않으면 숨겨진 아이콘 화살표를 여세요. 클릭하면 빠른 팝업이 열리고, 오른쪽 클릭하면 메뉴가 나옵니다.</value>
+  </data>
+  <data name="FirstRunFreeText" xml:space="preserve">
+    <value>앱의 모든 기능은 무료입니다. 구매하거나 잠금 해제할 항목이 없습니다.</value>
+  </data>
+  <data name="FirstRunBack" xml:space="preserve">
+    <value>이전</value>
+  </data>
+  <data name="FirstRunNext" xml:space="preserve">
+    <value>다음</value>
+  </data>
+  <data name="FirstRunDone" xml:space="preserve">
+    <value>완료</value>
+  </data>
+  <data name="FirstRunStepOf" xml:space="preserve">
+    <value>{1}단계 중 {0}단계</value>
+  </data>
+  <data name="FirstRunWelcomeTitle" xml:space="preserve">
+    <value>Battery Care Portal에 오신 것을 환영합니다</value>
+  </data>
+  <data name="FirstRunWelcomeText" xml:space="preserve">
+    <value>이 앱은 노트북 배터리를 건강하게 유지합니다. 충전을 더 낮은 수준으로 유지하고, 전원을 뽑을 때를 알려주며, 배터리 상태를 보여줍니다. 선택하기 전에는 아무것도 바뀌지 않으며, 어느 단계든 건너뛸 수 있습니다.</value>
+  </data>
+  <data name="FirstRunCheckTitle" xml:space="preserve">
+    <value>내 노트북</value>
+  </data>
+  <data name="FirstRunChecking" xml:space="preserve">
+    <value>노트북이 지원하는 기능을 확인하고 있습니다. 아무것도 변경되지 않습니다.</value>
+  </data>
+  <data name="FirstRunActionOfferChargeLimit" xml:space="preserve">
+    <value>좋은 소식입니다: 이 노트북에서 충전 제한이 작동합니다. 다음 단계에서 켤 수 있습니다.</value>
+  </data>
+  <data name="FirstRunActionPowerPlanManagerOwnsCharging" xml:space="preserve">
+    <value>이 노트북에서 충전 제한이 작동하지만, Power Plan Manager가 이미 충전을 관리하고 있습니다. 한 앱만 제한을 설정해야 하므로 이 앱은 Power Plan Manager에 맡깁니다.</value>
+  </data>
+  <data name="FirstRunActionInstallMakerDriver" xml:space="preserve">
+    <value>한 단계가 빠졌습니다: 제조사의 배터리 소프트웨어 또는 드라이버를 찾지 못했습니다. 노트북 제조사나 Windows Update에서 설치한 뒤, 개요 페이지에서 '다시 확인'을 사용하세요. 그전까지 앱은 배터리를 표시하고 알림을 보냅니다.</value>
+  </data>
+  <data name="FirstRunActionConsiderBetaTesting" xml:space="preserve">
+    <value>노트북이 테스트 목록에 있어 지금은 충전 제한이 꺼져 있습니다. 설정에서 테스트를 도울 수 있습니다. 그전까지 앱은 배터리를 표시하고 알림을 보냅니다.</value>
+  </data>
+  <data name="FirstRunActionUseReminders" xml:space="preserve">
+    <value>이 노트북에는 앱이 사용할 수 있는 충전 제한이 없습니다. 배터리를 표시하고 전원을 뽑도록 알려드립니다.</value>
+  </data>
+  <data name="FirstRunActionNothingToDo" xml:space="preserve">
+    <value>배터리를 찾지 못해 이 장치에서 관리할 항목이 없습니다.</value>
+  </data>
+  <data name="FirstRunLimitTitle" xml:space="preserve">
+    <value>충전 제한을 켤까요?</value>
+  </data>
+  <data name="FirstRunLimitText" xml:space="preserve">
+    <value>이 앱이 닫혀 있어도 노트북이 제한을 스스로 유지합니다. 언제든 100%까지 추가 충전할 수 있고, '노트북 기본값 복원'도 항상 사용할 수 있습니다. Windows가 권한을 요청할 수 있습니다.</value>
+  </data>
+  <data name="FirstRunLimitTurnOn" xml:space="preserve">
+    <value>충전 제한 켜기</value>
+  </data>
+  <data name="FirstRunLimitDone" xml:space="preserve">
+    <value>충전 제한이 켜졌습니다.</value>
+  </data>
+  <data name="FirstRunLimitNotDone" xml:space="preserve">
+    <value>제한이 변경되지 않았습니다. {0} 충전 페이지에서 다시 시도할 수 있습니다.</value>
+  </data>
+  <data name="FirstRunLimitNotDoneNoReason" xml:space="preserve">
+    <value>제한이 변경되지 않았습니다. 충전 페이지에서 다시 시도할 수 있습니다.</value>
+  </data>
+  <data name="FirstRunPpmTitle" xml:space="preserve">
+    <value>Power Plan Manager</value>
+  </data>
+  <data name="FirstRunPpmText" xml:space="preserve">
+    <value>Power Plan Manager가 설치되어 있고 배터리 보호 기능이 켜져 있어 충전 제한을 설정하고 있습니다. 그동안 Battery Care Portal은 제한 값을 쓰지 않습니다. 이 앱이 대신 관리하게 하려면 Power Plan Manager에서 해당 기능을 끌 수 있습니다.</value>
+  </data>
+  <data name="FirstRunStartupTitle" xml:space="preserve">
+    <value>Windows와 함께 시작할까요?</value>
+  </data>
+  <data name="FirstRunStartupText" xml:space="preserve">
+    <value>로그인할 때 트레이에서 시작해 알림과 충전 제한을 챙깁니다. 직접 켜기 전까지는 꺼져 있습니다.</value>
+  </data>
+  <data name="FirstRunStartupSwitch" xml:space="preserve">
+    <value>Windows와 함께 시작</value>
+  </data>
+  <data name="FirstRunStartupBlocked" xml:space="preserve">
+    <value>Windows 시작 앱 설정에서 꺼져 있어 여기에서 켤 수 없습니다.</value>
+  </data>
+  <data name="FirstRunStartupFailed" xml:space="preserve">
+    <value>Windows와 함께 시작을 켤 수 없습니다. {0}</value>
+  </data>
+  <data name="FirstRunNotifyTitle" xml:space="preserve">
+    <value>알림</value>
+  </data>
+  <data name="FirstRunNotifyText" xml:space="preserve">
+    <value>원하는 알림을 선택하세요. 소리는 나지 않습니다.</value>
+  </data>
+  <data name="FirstRunNotifyLimit" xml:space="preserve">
+    <value>제한 도달</value>
+  </data>
+  <data name="FirstRunNotifyPlugIn" xml:space="preserve">
+    <value>배터리 부족 시 전원 연결</value>
+  </data>
+  <data name="FirstRunNotifyTopUp" xml:space="preserve">
+    <value>추가 충전 완료</value>
+  </data>
+  <data name="FirstRunCrashTitle" xml:space="preserve">
+    <value>충돌 보고서</value>
+  </data>
+  <data name="FirstRunCrashText" xml:space="preserve">
+    <value>문제를 더 빨리 해결할 수 있도록 익명 충돌 보고서를 보냅니다. 개인 정보는 전송되지 않으며 언제든 끌 수 있습니다.</value>
+  </data>
+  <data name="FirstRunCrashSwitch" xml:space="preserve">
+    <value>익명 충돌 보고서 보내기</value>
+  </data>
+  <data name="FirstRunFinishTitle" xml:space="preserve">
+    <value>준비 완료</value>
+  </data>
+  <data name="FirstRunFinishText" xml:space="preserve">
+    <value>언제든 트레이에서 앱을 찾을 수 있습니다. 설정에서 모든 항목을 바꿀 수 있으며 '환영 화면 다시 보기'도 거기에 있습니다.</value>
+  </data>
+  <data name="SettingsAboutTitle.Text" xml:space="preserve">
+    <value>정보</value>
+  </data>
+  <data name="SettingsAboutVersion" xml:space="preserve">
+    <value>버전 {0}</value>
+  </data>
+  <data name="SettingsAboutLicence" xml:space="preserve">
+    <value>무료 - 모든 기능 포함</value>
+  </data>
+  <data name="SettingsAboutCopy" xml:space="preserve">
+    <value>복사</value>
+  </data>
+  <data name="SettingsAboutCopyName" xml:space="preserve">
+    <value>버전 복사</value>
+  </data>
+  <data name="SettingsAboutWhatsNew" xml:space="preserve">
+    <value>새로운 기능</value>
+  </data>
+  <data name="SettingsAboutEmail" xml:space="preserve">
+    <value>이메일 보내기</value>
+  </data>
+  <data name="SettingsAboutFeedback" xml:space="preserve">
+    <value>피드백 보내기</value>
+  </data>
+  <data name="SettingsAboutPrivacy" xml:space="preserve">
+    <value>개인정보 처리방침</value>
+  </data>
+  <data name="SettingsAboutDataFolder" xml:space="preserve">
+    <value>데이터 폴더 열기</value>
+  </data>
+  <data name="SettingsAboutFailed" xml:space="preserve">
+    <value>열 수 없습니다. {0}</value>
+  </data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>새로운 기능</value>
+  </data>
+  <data name="WhatsNewHeading" xml:space="preserve">
+    <value>{0}의 새로운 기능</value>
+  </data>
+  <data name="WhatsNewClose" xml:space="preserve">
+    <value>닫기</value>
+  </data>
+  <data name="WhatsNewShowMe" xml:space="preserve">
+    <value>보여주기</value>
+  </data>
+  <data name="WhatsNewShowMeNamed" xml:space="preserve">
+    <value>보여주기: {0}</value>
+  </data>
+  <data name="SettingsAppearanceTitle.Text" xml:space="preserve">
+    <value>모양</value>
+  </data>
+  <data name="AppearanceThemeSystem.Content" xml:space="preserve">
+    <value>Windows 설정 사용</value>
+  </data>
+  <data name="AppearanceThemeLight.Content" xml:space="preserve">
+    <value>밝게</value>
+  </data>
+  <data name="AppearanceThemeDark.Content" xml:space="preserve">
+    <value>어둡게</value>
+  </data>
+  <data name="AppearanceThemeTitle.Text" xml:space="preserve">
+    <value>테마</value>
+  </data>
+  <data name="AppearanceThemeDesc.Text" xml:space="preserve">
+    <value>밝게, 어둡게 또는 Windows 설정을 따릅니다.</value>
+  </data>
+  <data name="AppearanceThemeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>테마</value>
+  </data>
+  <data name="AppearanceAccentWindows.Content" xml:space="preserve">
+    <value>Windows 강조 색</value>
+  </data>
+  <data name="AppearanceAccentBlue.Content" xml:space="preserve">
+    <value>파랑</value>
+  </data>
+  <data name="AppearanceAccentTeal.Content" xml:space="preserve">
+    <value>청록</value>
+  </data>
+  <data name="AppearanceAccentGreen.Content" xml:space="preserve">
+    <value>초록</value>
+  </data>
+  <data name="AppearanceAccentPurple.Content" xml:space="preserve">
+    <value>보라</value>
+  </data>
+  <data name="AppearanceAccentOrange.Content" xml:space="preserve">
+    <value>주황</value>
+  </data>
+  <data name="AppearanceAccentTitle.Text" xml:space="preserve">
+    <value>강조 색</value>
+  </data>
+  <data name="AppearanceAccentDesc.Text" xml:space="preserve">
+    <value>Windows 강조 색을 따르거나 사전 설정을 선택합니다.</value>
+  </data>
+  <data name="AppearanceAccentCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>강조 색</value>
+  </data>
+  <data name="AppearanceMaterialMica.Content" xml:space="preserve">
+    <value>마이카</value>
+  </data>
+  <data name="AppearanceMaterialAcrylic.Content" xml:space="preserve">
+    <value>아크릴</value>
+  </data>
+  <data name="AppearanceMaterialSolid.Content" xml:space="preserve">
+    <value>단색</value>
+  </data>
+  <data name="AppearanceMaterialTitle.Text" xml:space="preserve">
+    <value>창 재질</value>
+  </data>
+  <data name="AppearanceMaterialDesc.Text" xml:space="preserve">
+    <value>앱 뒤에 비치는 효과입니다. 투명 효과가 꺼지면 단색이 사용됩니다.</value>
+  </data>
+  <data name="AppearanceMaterialCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>창 재질</value>
+  </data>
+  <data name="AppearanceCornersRounded.Content" xml:space="preserve">
+    <value>둥글게</value>
+  </data>
+  <data name="AppearanceCornersSquare.Content" xml:space="preserve">
+    <value>각지게</value>
+  </data>
+  <data name="AppearanceCornersExtraRound.Content" xml:space="preserve">
+    <value>매우 둥글게</value>
+  </data>
+  <data name="AppearanceCornersTitle.Text" xml:space="preserve">
+    <value>모서리</value>
+  </data>
+  <data name="AppearanceCornersDesc.Text" xml:space="preserve">
+    <value>카드와 컨트롤의 둥근 정도입니다.</value>
+  </data>
+  <data name="AppearanceCornersCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>모서리</value>
+  </data>
+  <data name="AppearanceDensityStandard.Content" xml:space="preserve">
+    <value>표준</value>
+  </data>
+  <data name="AppearanceDensityCompact.Content" xml:space="preserve">
+    <value>간결하게</value>
+  </data>
+  <data name="AppearanceDensityTitle.Text" xml:space="preserve">
+    <value>밀도</value>
+  </data>
+  <data name="AppearanceDensityDesc.Text" xml:space="preserve">
+    <value>간결하게는 화면에 더 많은 내용을 표시합니다.</value>
+  </data>
+  <data name="AppearanceDensityCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>밀도</value>
+  </data>
+  <data name="AppearanceTextSizeStandard.Content" xml:space="preserve">
+    <value>표준 (100%)</value>
+  </data>
+  <data name="AppearanceTextSizeLarger.Content" xml:space="preserve">
+    <value>크게 (115%)</value>
+  </data>
+  <data name="AppearanceTextSizeLargest.Content" xml:space="preserve">
+    <value>가장 크게 (130%)</value>
+  </data>
+  <data name="AppearanceTextSizeTitle.Text" xml:space="preserve">
+    <value>텍스트 크기</value>
+  </data>
+  <data name="AppearanceTextSizeDesc.Text" xml:space="preserve">
+    <value>Windows 텍스트 크기 설정 위에 한 단계를 더합니다.</value>
+  </data>
+  <data name="AppearanceTextSizeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>텍스트 크기</value>
+  </data>
+  <data name="AppearanceMotionFollowWindows.Content" xml:space="preserve">
+    <value>Windows 따르기</value>
+  </data>
+  <data name="AppearanceMotionReduced.Content" xml:space="preserve">
+    <value>줄임</value>
+  </data>
+  <data name="AppearanceMotionOff.Content" xml:space="preserve">
+    <value>꺼짐</value>
+  </data>
+  <data name="AppearanceMotionTitle.Text" xml:space="preserve">
+    <value>모션</value>
+  </data>
+  <data name="AppearanceMotionDesc.Text" xml:space="preserve">
+    <value>줄임은 페이드만 유지하고, 꺼짐은 선택적 애니메이션을 끕니다.</value>
+  </data>
+  <data name="AppearanceMotionCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>모션</value>
+  </data>
+  <data name="SettingsAppearanceReset.Content" xml:space="preserve">
+    <value>모양 재설정</value>
+  </data>
+  <data name="SettingsAppearanceFailed" xml:space="preserve">
+    <value>모양을 저장할 수 없습니다: {0}</value>
+  </data>
+  <data name="ChargeValueSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>충전 제한</value>
+  </data>
+  <data name="ChargeValueCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>충전 제한</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>온도 제한 낮추기</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>온도 제한 낮추기</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>온도 제한 높이기</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>온도 제한 높이기</value>
+  </data>
+  <data name="TrayOpenApp" xml:space="preserve">
+    <value>앱 열기</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>종료</value>
+  </data>
+  <data name="TrayEditWidgets" xml:space="preserve">
+    <value>위젯 편집</value>
+  </data>
+  <data name="TrayDoneEditing" xml:space="preserve">
+    <value>편집 완료</value>
+  </data>
+  <data name="TrayTileBattery" xml:space="preserve">
+    <value>배터리</value>
+  </data>
+  <data name="TrayTileTopUp" xml:space="preserve">
+    <value>추가 충전</value>
+  </data>
+  <data name="TrayTileHeat" xml:space="preserve">
+    <value>발열 보호</value>
+  </data>
+  <data name="TrayTileHealth" xml:space="preserve">
+    <value>배터리 상태</value>
+  </data>
+  <data name="TrayStateCharging" xml:space="preserve">
+    <value>충전 중</value>
+  </data>
+  <data name="TrayStatePlugged" xml:space="preserve">
+    <value>전원 연결됨</value>
+  </data>
+  <data name="TrayStateBattery" xml:space="preserve">
+    <value>배터리 사용 중</value>
+  </data>
+  <data name="TrayHeaderHolding" xml:space="preserve">
+    <value>{0}% 유지 중 · 충전 제한 켜짐</value>
+  </data>
+  <data name="TrayHeaderCharging" xml:space="preserve">
+    <value>{0}%까지 충전 중 · 충전 제한 켜짐</value>
+  </data>
+  <data name="TrayHeaderOn" xml:space="preserve">
+    <value>{0} · 충전 제한 켜짐</value>
+  </data>
+  <data name="TrayHeaderOff" xml:space="preserve">
+    <value>{0} · 충전 제한 꺼짐</value>
+  </data>
+  <data name="TrayHeaderTopUp" xml:space="preserve">
+    <value>{0} · 추가 충전 중</value>
+  </data>
+  <data name="TrayValueOff" xml:space="preserve">
+    <value>꺼짐</value>
+  </data>
+  <data name="TrayTopUpRunning" xml:space="preserve">
+    <value>실행 중</value>
+  </data>
+  <data name="TrayTopUpReady" xml:space="preserve">
+    <value>준비됨</value>
+  </data>
+  <data name="TrayHeatOn" xml:space="preserve">
+    <value>보호 켜짐</value>
+  </data>
+  <data name="TrayHeatOff" xml:space="preserve">
+    <value>보호 꺼짐</value>
+  </data>
+  <data name="TrayHeatHot" xml:space="preserve">
+    <value>너무 따뜻함</value>
+  </data>
+  <data name="TrayHealthCycles" xml:space="preserve">
+    <value>충전 사이클 {0}회</value>
+  </data>
+  <data name="TrayShowTile" xml:space="preserve">
+    <value>{0} 표시</value>
+  </data>
+  <data name="ChargeLimitSlider_HelpText" xml:space="preserve">
+    <value>지원되는 노트북에서 충전을 100% 미만으로 제한해 배터리 마모를 줄입니다.</value>
+  </data>
+  <data name="ChargeLimitSlider_Tooltip" xml:space="preserve">
+    <value>최대 배터리 충전 제한 설정 (20–100%)</value>
+  </data>
+  <data name="HealthChart_HelpText" xml:space="preserve">
+    <value>현재 완충 용량을 공장 출고 시 설계 용량과 비교합니다.</value>
+  </data>
+  <data name="HealthChart_Tooltip" xml:space="preserve">
+    <value>시간 경과에 따른 배터리 용량 기록 보기</value>
+  </data>
+  <data name="Settings_DefaultChargeLimit_Description" xml:space="preserve">
+    <value>목표 최대 충전 백분율입니다.</value>
+  </data>
+  <data name="Settings_DefaultChargeLimit_DisplayName" xml:space="preserve">
+    <value>기본 충전 제한 (%)</value>
+  </data>
+  <data name="Settings_EnableChargeLimit_Description" xml:space="preserve">
+    <value>지원되는 하드웨어에서 최대 배터리 충전 수준을 제한합니다.</value>
+  </data>
+  <data name="Settings_EnableChargeLimit_DisplayName" xml:space="preserve">
+    <value>충전 제한 사용</value>
+  </data>
+  <data name="Settings_LowBatteryLevel_Description" xml:space="preserve">
+    <value>배터리 부족 알림을 표시할 백분율 임계값입니다.</value>
+  </data>
+  <data name="Settings_LowBatteryLevel_DisplayName" xml:space="preserve">
+    <value>배터리 부족 경고 (%)</value>
+  </data>
+  <data name="Error_AccessDenied_Message" xml:space="preserve">
+    <value>이 파일 또는 폴더에 액세스할 권한이 없습니다.</value>
+  </data>
+  <data name="Error_AccessDenied_Recovery" xml:space="preserve">
+    <value>폴더 권한을 확인하거나 관리자 계정으로 로그인하세요.</value>
+  </data>
+  <data name="Error_AccessDenied_Title" xml:space="preserve">
+    <value>액세스 거부됨</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Message" xml:space="preserve">
+    <value>노트북 펌웨어가 소프트웨어 충전 제한 제어를 제공하지 않습니다.</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Recovery" xml:space="preserve">
+    <value>Battery Care Portal을 계속 사용하여 시간에 따른 용량과 마모를 모니터링할 수 있습니다.</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Title" xml:space="preserve">
+    <value>충전 제한 미지원</value>
+  </data>
+  <data name="Error_DiskFull_Message" xml:space="preserve">
+    <value>대상 드라이브에 여유 공간이 부족하여 이 작업을 완료할 수 없습니다.</value>
+  </data>
+  <data name="Error_DiskFull_Recovery" xml:space="preserve">
+    <value>디스크 공간을 확보하거나 다른 드라이브를 선택하세요.</value>
+  </data>
+  <data name="Error_DiskFull_Title" xml:space="preserve">
+    <value>디스크 공간 부족</value>
+  </data>
+  <data name="Error_FileInUse_Message" xml:space="preserve">
+    <value>다른 앱이 현재 이 파일을 사용 중입니다.</value>
+  </data>
+  <data name="Error_FileInUse_Recovery" xml:space="preserve">
+    <value>다른 앱을 닫고 다시 시도하세요.</value>
+  </data>
+  <data name="Error_FileInUse_Title" xml:space="preserve">
+    <value>파일 사용 중</value>
+  </data>
+  <data name="Error_FileNotFound_Message" xml:space="preserve">
+    <value>이 파일은 마지막으로 표시된 이후 이동되거나 삭제되었습니다.</value>
+  </data>
+  <data name="Error_FileNotFound_Recovery" xml:space="preserve">
+    <value>새 위치로 이동하거나 휴지통을 확인하세요.</value>
+  </data>
+  <data name="Error_FileNotFound_Title" xml:space="preserve">
+    <value>파일을 찾을 수 없음</value>
+  </data>
+  <data name="Error_GpuFallback_Message" xml:space="preserve">
+    <value>호환되는 GPU가 감지되지 않아 처리가 CPU로 전환되었습니다.</value>
+  </data>
+  <data name="Error_GpuFallback_Recovery" xml:space="preserve">
+    <value>성능이 느려질 수 있습니다. GPU 드라이버를 업데이트하거나 더 작은 모델을 선택하세요.</value>
+  </data>
+  <data name="Error_GpuFallback_Title" xml:space="preserve">
+    <value>CPU에서 실행 중</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Message" xml:space="preserve">
+    <value>설정 파일을 읽을 수 없어 기본값으로 복원되었습니다.</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Recovery" xml:space="preserve">
+    <value>설정에서 기본 설정을 검토하세요.</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Title" xml:space="preserve">
+    <value>설정 재설정됨</value>
+  </data>
+  <data name="Shortcut_RefreshBatteryHealth_Tooltip" xml:space="preserve">
+    <value>배터리 상태 새로 고침 (F5)</value>
+  </data>
+  <data name="ChargeLimitSlider_AutomationName" xml:space="preserve">
+    <value>충전 제한 슬라이더</value>
+  </data>
+  <data name="HealthChart_AutomationName" xml:space="preserve">
+    <value>상태 차트</value>
+  </data>
+  <data name="TrayOpenAppBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Battery Care Portal 열기</value>
+  </data>
+  <data name="TrayOpenAppBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>기본 앱 창을 엽니다.</value>
+  </data>
+  <data name="TrayEditWidgetsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>트레이 위젯 편집</value>
+  </data>
+  <data name="TrayEditWidgetsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>트레이 위젯을 편집 모드로 전환합니다.</value>
+  </data>
+  <data name="WelcomeActionBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>충전 제한 켜기</value>
+  </data>
+  <data name="WelcomeActionBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>권장 충전 제한을 켭니다.</value>
+  </data>
+  <data name="WelcomeCrashLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>전송되는 내용 보기</value>
+  </data>
+  <data name="WelcomeCrashLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>충돌 보고서에 포함되는 내용을 표시합니다.</value>
+  </data>
+  <data name="WelcomeCrashPrivacyLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>개인정보 세부 정보 읽기</value>
+  </data>
+  <data name="WelcomeCrashPrivacyLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>충돌 보고서 개인정보 세부 정보를 엽니다.</value>
+  </data>
+  <data name="WelcomeSkipBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>환영 안내 건너뛰기</value>
+  </data>
+  <data name="WelcomeSkipBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>설정을 건너뛰고 기본 설정을 유지합니다.</value>
+  </data>
+  <data name="WelcomeRecommendedBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>권장 설정 사용</value>
+  </data>
+  <data name="WelcomeRecommendedBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>권장 설정을 적용하고 마칩니다.</value>
+  </data>
+  <data name="WelcomeBackBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>이전 환영 단계</value>
+  </data>
+  <data name="WelcomeBackBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>이전 단계로 돌아갑니다.</value>
+  </data>
+  <data name="WelcomeNextBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>다음 환영 단계</value>
+  </data>
+  <data name="WelcomeNextBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>다음 단계로 진행합니다.</value>
+  </data>
+  <data name="ChargeNoticePrimaryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>이 선택 확인</value>
+  </data>
+  <data name="ChargeNoticePrimaryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>이 알림의 기본 선택을 확정합니다.</value>
+  </data>
+  <data name="ChargeNoticeSecondaryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>다른 옵션 선택</value>
+  </data>
+  <data name="ChargeNoticeSecondaryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>이 알림의 대체 선택을 고릅니다.</value>
+  </data>
+  <data name="ChargeApplyValue.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>입력한 충전 제한 적용</value>
+  </data>
+  <data name="ChargeApplyValue.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>입력한 충전 제한을 적용합니다.</value>
+  </data>
+  <data name="ChargeTopUpButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>한 번만 100%까지 충전</value>
+  </data>
+  <data name="ChargeTopUpButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>한 번 완충한 뒤 제한을 복원합니다.</value>
+  </data>
+  <data name="ChargeTopUpStop.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>지금 추가 충전 중지</value>
+  </data>
+  <data name="ChargeTopUpStop.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>추가 충전을 끝내고 제한을 되돌립니다.</value>
+  </data>
+  <data name="ChargeRestoreButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>노트북 기본값 복원</value>
+  </data>
+  <data name="ChargeRestoreButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>원래 충전 설정을 되돌립니다.</value>
+  </data>
+  <data name="ChargeResetButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>저장된 앱 상태 재설정</value>
+  </data>
+  <data name="ChargeResetButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>저장된 상태 파일의 이름을 바꿉니다. 아무것도 삭제되지 않습니다.</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>온도 제한을 한 단계 낮춥니다.</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>온도 제한을 한 단계 높입니다.</value>
+  </data>
+  <data name="SupportCheckAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>장치 지원 다시 확인</value>
+  </data>
+  <data name="SupportCheckAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>읽기 전용 지원 확인을 다시 실행합니다.</value>
+  </data>
+  <data name="SupportCopyReport.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>진단 보고서 복사</value>
+  </data>
+  <data name="SupportCopyReport.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>읽기 전용 진단 보고서를 복사합니다.</value>
+  </data>
+  <data name="SupportSaveReport.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>진단 보고서 저장</value>
+  </data>
+  <data name="SupportSaveReport.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>진단 보고서를 파일로 저장합니다.</value>
+  </data>
+  <data name="PpmOpen.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Power Plan Manager 열기</value>
+  </data>
+  <data name="PpmOpen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Power Plan Manager 앱을 엽니다.</value>
+  </data>
+  <data name="PpmGet.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Power Plan Manager 받기</value>
+  </data>
+  <data name="PpmGet.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Power Plan Manager의 Store 페이지를 엽니다.</value>
+  </data>
+  <data name="SettingsAppearanceReset.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>모양 설정 재설정</value>
+  </data>
+  <data name="SettingsAppearanceReset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>기본 테마와 색상을 복원합니다.</value>
+  </data>
+  <data name="SettingsWelcomeAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>환영 화면 다시 보기</value>
+  </data>
+  <data name="SettingsWelcomeAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>환영 안내를 다시 엽니다.</value>
+  </data>
+  <data name="SettingsCopyVersionBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>버전 정보 복사</value>
+  </data>
+  <data name="SettingsCopyVersionBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>앱 버전을 클립보드에 복사합니다.</value>
+  </data>
+  <data name="SettingsWhatsNewBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>새로운 기능 보기</value>
+  </data>
+  <data name="SettingsWhatsNewBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>최신 변경 사항을 보여줍니다.</value>
+  </data>
+  <data name="SettingsFeedbackBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>온라인으로 피드백 보내기</value>
+  </data>
+  <data name="SettingsFeedbackBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>피드백 페이지를 엽니다.</value>
+  </data>
+  <data name="SettingsEmailBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>지원팀에 이메일 보내기</value>
+  </data>
+  <data name="SettingsEmailBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>지원팀에 보낼 새 이메일을 엽니다.</value>
+  </data>
+  <data name="SettingsPrivacyBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>개인정보 처리방침 읽기</value>
+  </data>
+  <data name="SettingsPrivacyBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>개인정보 처리방침을 엽니다.</value>
+  </data>
+  <data name="SettingsDataFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>데이터 폴더 열기</value>
+  </data>
+  <data name="SettingsDataFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>파일 탐색기에서 앱 데이터 폴더를 엽니다.</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>전송되는 내용 보기</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>충돌 보고서에 포함되는 내용을 표시합니다.</value>
+  </data>
+  <data name="WhatsNewCloseTip" xml:space="preserve">
+    <value>이 창 닫기</value>
+  </data>
+  <data name="WhatsNewCloseHelp" xml:space="preserve">
+    <value>새로운 기능 창을 닫습니다.</value>
+  </data>
+  <data name="WhatsNewShowMeTip" xml:space="preserve">
+    <value>{0} 열기</value>
+  </data>
+  <data name="SettingsLanguageTitle.Text" xml:space="preserve">
+    <value>언어</value>
+  </data>
+  <data name="Language_PickerAccessible" xml:space="preserve">
+    <value>언어</value>
+  </data>
+  <data name="Language_Sheet_Title" xml:space="preserve">
+    <value>언어</value>
+  </data>
+  <data name="Language_Sheet_Open" xml:space="preserve">
+    <value>언어 변경</value>
+  </data>
+  <data name="Language_Sheet_Open_Tip" xml:space="preserve">
+    <value>목록에서 다른 언어를 선택합니다</value>
+  </data>
+  <data name="Language_Sheet_Current" xml:space="preserve">
+    <value>현재 사용 중인 언어입니다. 다른 언어를 고르면 전환되며, 적용을 위해 Battery Care Portal이 다시 시작됩니다.</value>
+  </data>
+  <data name="Language_Sheet_Choice" xml:space="preserve">
+    <value>Battery Care Portal이 다시 시작되어 {0}(으)로 전환합니다. 30초 안에 되돌릴 수 있습니다.</value>
+  </data>
+  <data name="Language_Sheet_Blocked" xml:space="preserve">
+    <value>설정 파일이 더 최신 Battery Care Portal의 것인 동안에는 언어를 바꿀 수 없습니다.</value>
+  </data>
+  <data name="Language_ApplyButton" xml:space="preserve">
+    <value>적용</value>
+  </data>
+  <data name="Language_SwitchBody" xml:space="preserve">
+    <value>Battery Care Portal이 다시 시작돼요. 새 언어를 유지할지 물어보고, 30초 안에 답하지 않으면 자동으로 이전 언어로 돌아가요.</value>
+  </data>
+  <data name="Language_Keep_Title" xml:space="preserve">
+    <value>이 언어를 유지할까요?</value>
+  </data>
+  <data name="Language_Keep_Body" xml:space="preserve">
+    <value>Battery Care Portal이 이제 {0}(으)로 표시돼요.</value>
+  </data>
+  <data name="Language_Keep_Countdown" xml:space="preserve">
+    <value>{0}초 후에 되돌아가요.</value>
+  </data>
+  <data name="Language_Keep_Button" xml:space="preserve">
+    <value>유지</value>
+  </data>
+  <data name="Language_GoBack_Button" xml:space="preserve">
+    <value>되돌리기</value>
+  </data>
+  <data name="Language_Close" xml:space="preserve">
+    <value>닫기</value>
+  </data>
+  <data name="Language_Close_Tip" xml:space="preserve">
+    <value>이 패널 닫기</value>
+  </data>
+</root>

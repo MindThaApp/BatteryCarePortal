@@ -9,6 +9,21 @@
                 <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
             </ResourceDictionary.MergedDictionaries>
             <CornerRadius x:Key="BcpCardRadius">8</CornerRadius>
+            <Style x:Key="SecondaryTextStyle" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+            </Style>
+            <Style x:Key="DividerStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource DividerStrokeColorDefaultBrush}" />
+            </Style>
+            <Style x:Key="BcpScrimStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource SmokeFillColorDefaultBrush}" />
+            </Style>
+            <Style x:Key="BcpSheetCardStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource SolidBackgroundFillColorSecondaryBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="{ThemeResource BcpCardRadius}" />
+            </Style>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

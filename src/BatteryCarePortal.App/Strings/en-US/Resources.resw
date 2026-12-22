@@ -395,7 +395,7 @@
     <value>Caps charging below 100% on supported laptops to reduce battery wear.</value>
   </data>
   <data name="ChargeLimitSlider_Tooltip" xml:space="preserve">
-    <value>Set maximum battery charge limit (20â€“100%)</value>
+    <value>Set maximum battery charge limit (20–100%)</value>
   </data>
   <data name="HealthChart_HelpText" xml:space="preserve">
     <value>Compares current full-charge capacity against factory design capacity.</value>
@@ -559,4 +559,21 @@
   <data name="WhatsNewCloseTip" xml:space="preserve"><value>Close this window</value></data>
   <data name="WhatsNewCloseHelp" xml:space="preserve"><value>Closes the what is new window.</value></data>
   <data name="WhatsNewShowMeTip" xml:space="preserve"><value>Open {0}</value></data>
+  <data name="SettingsLanguageTitle.Text" xml:space="preserve"><value>Language</value></data>
+  <data name="Language_PickerAccessible" xml:space="preserve"><value>Language</value></data>
+  <data name="Language_Sheet_Title" xml:space="preserve"><value>Language</value></data>
+  <data name="Language_Sheet_Open" xml:space="preserve"><value>Change language</value></data>
+  <data name="Language_Sheet_Open_Tip" xml:space="preserve"><value>Choose another language from the list</value></data>
+  <data name="Language_Sheet_Current" xml:space="preserve"><value>This is the language in use. Pick another to switch; Battery Care Portal restarts to apply it.</value></data>
+  <data name="Language_Sheet_Choice" xml:space="preserve"><value>Battery Care Portal restarts to switch to {0}. You can go back within 30 seconds.</value></data>
+  <data name="Language_Sheet_Blocked" xml:space="preserve"><value>The language can't change while the settings file comes from a newer Battery Care Portal.</value></data>
+  <data name="Language_ApplyButton" xml:space="preserve"><value>Apply</value></data>
+  <data name="Language_SwitchBody" xml:space="preserve"><value>Battery Care Portal will restart. You will be asked to keep the new language, and it goes back by itself after 30 seconds if you don't.</value></data>
+  <data name="Language_Keep_Title" xml:space="preserve"><value>Keep this language?</value></data>
+  <data name="Language_Keep_Body" xml:space="preserve"><value>Battery Care Portal now shows {0}.</value></data>
+  <data name="Language_Keep_Countdown" xml:space="preserve"><value>Going back in {0} seconds.</value></data>
+  <data name="Language_Keep_Button" xml:space="preserve"><value>Keep</value></data>
+  <data name="Language_GoBack_Button" xml:space="preserve"><value>Go back</value></data>
+  <data name="Language_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Language_Close_Tip" xml:space="preserve"><value>Close this panel</value></data>
 </root>

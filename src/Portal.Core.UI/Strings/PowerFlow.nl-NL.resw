@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="PowerFlowCharger" xml:space="preserve">
+    <value>Oplader</value>
+  </data>
+  <data name="PowerFlowSystem" xml:space="preserve">
+    <value>Systeem</value>
+  </data>
+  <data name="PowerFlowBattery" xml:space="preserve">
+    <value>Batterij</value>
+  </data>
+  <data name="PowerFlowWatts" xml:space="preserve">
+    <value>{0:0.0} W</value>
+  </data>
+  <data name="PowerFlowWattsEstimated" xml:space="preserve">
+    <value>≈ {0:0.0} W</value>
+  </data>
+  <data name="PowerFlowNoValue" xml:space="preserve">
+    <value>—</value>
+  </data>
+  <data name="PowerFlowAdapterRated" xml:space="preserve">
+    <value>Oplader van {0:0} W</value>
+  </data>
+  <data name="PowerFlowLineFormat" xml:space="preserve">
+    <value>{0} → {1}: {2} ({3})</value>
+  </data>
+  <data name="PowerFlowQualityMeasured" xml:space="preserve">
+    <value>gemeten</value>
+  </data>
+  <data name="PowerFlowQualityEstimated" xml:space="preserve">
+    <value>geschat</value>
+  </data>
+  <data name="PowerFlowQualityUnavailable" xml:space="preserve">
+    <value>niet gemeld door deze pc</value>
+  </data>
+  <data name="PowerFlowLegend" xml:space="preserve">
+    <value>Gemeten waarden komen rechtstreeks van de batterij of de energiemeter van de pc. ≈ geeft een schatting aan op basis van andere metingen. — betekent dat deze pc de waarde niet doorgeeft.</value>
+  </data>
+  <data name="PowerWattsWhole" xml:space="preserve">
+    <value>{0:0} W</value>
+  </data>
+  <data name="PowerSharePercent" xml:space="preserve">
+    <value>{0:0}%</value>
+  </data>
+  <data name="PowerQualityMeasured" xml:space="preserve">
+    <value>Gemeten</value>
+  </data>
+  <data name="PowerQualityEstimated" xml:space="preserve">
+    <value>Geschat</value>
+  </data>
+  <data name="PowerQualityCalibrated" xml:space="preserve">
+    <value>Gekalibreerd</value>
+  </data>
+  <data name="PowerQualityUnavailable" xml:space="preserve">
+    <value>Niet beschikbaar</value>
+  </data>
+  <data name="PowerCategoryTotal" xml:space="preserve">
+    <value>Hele pc</value>
+  </data>
+  <data name="PowerCategoryCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="PowerCategoryGpu" xml:space="preserve">
+    <value>Grafisch</value>
+  </data>
+  <data name="PowerCategoryMemory" xml:space="preserve">
+    <value>Geheugen</value>
+  </data>
+  <data name="PowerCategoryStorage" xml:space="preserve">
+    <value>Opslag</value>
+  </data>
+  <data name="PowerCategoryFans" xml:space="preserve">
+    <value>Ventilatoren</value>
+  </data>
+  <data name="PowerCategoryMotherboard" xml:space="preserve">
+    <value>Moederbord</value>
+  </data>
+  <data name="PowerCategoryPeripherals" xml:space="preserve">
+    <value>Randapparatuur</value>
+  </data>
+  <data name="PowerCategoryPsuLoss" xml:space="preserve">
+    <value>Voedingsverlies</value>
+  </data>
+  <data name="PowerCategoryUnaccounted" xml:space="preserve">
+    <value>Niet verklaard</value>
+  </data>
+  <data name="PowerRowCollapsed" xml:space="preserve">
+    <value>samengevouwen</value>
+  </data>
+  <data name="PowerRowExpanded" xml:space="preserve">
+    <value>uitgevouwen</value>
+  </data>
+  <data name="PowerPartWholePc" xml:space="preserve">
+    <value>Hele pc</value>
+  </data>
+  <data name="PowerPartCores" xml:space="preserve">
+    <value>Kernen</value>
+  </data>
+  <data name="PowerPartCore" xml:space="preserve">
+    <value>Kern</value>
+  </data>
+  <data name="PowerPartSoc" xml:space="preserve">
+    <value>SoC</value>
+  </data>
+  <data name="PowerPartMemoryController" xml:space="preserve">
+    <value>Geheugencontroller</value>
+  </data>
+  <data name="PowerPartIntegratedGraphics" xml:space="preserve">
+    <value>Geïntegreerde graphics</value>
+  </data>
+  <data name="PowerPartOtherCpu" xml:space="preserve">
+    <value>Overige CPU</value>
+  </data>
+  <data name="PowerPartOtherGpu" xml:space="preserve">
+    <value>Overige graphics</value>
+  </data>
+  <data name="PowerPartGpuMemory" xml:space="preserve">
+    <value>Grafisch geheugen</value>
+  </data>
+  <data name="PowerPartUsbDevices" xml:space="preserve">
+    <value>USB-apparaten</value>
+  </data>
+  <data name="PowerPartChipset" xml:space="preserve">
+    <value>Chipset en moederbord</value>
+  </data>
+  <data name="PowerPartWiredNetwork" xml:space="preserve">
+    <value>Bekabeld netwerk</value>
+  </data>
+  <data name="PowerPartWifi" xml:space="preserve">
+    <value>Wi-Fi en Bluetooth</value>
+  </data>
+  <data name="PowerPartAudio" xml:space="preserve">
+    <value>Audio</value>
+  </data>
+  <data name="PowerFlowLockedComponents" xml:space="preserve">
+    <value>Onderdelen</value>
+  </data>
+  <data name="PowerFlowListLocked" xml:space="preserve">
+    <value>De exacte waarden voor elk onderdeel horen bij Pro.</value>
+  </data>
+  <data name="PowerFlowListUnlock" xml:space="preserve">
+    <value>Ontgrendelen met Pro</value>
+  </data>
+  <data name="TipPowerQualityChip" xml:space="preserve">
+    <value>Of het totaal uit een meter wordt gelezen of door de app wordt berekend.</value>
+  </data>
+  <data name="TipPowerQualityMeasured" xml:space="preserve">
+    <value>Uitgelezen via een sensor of meter, dus een echte meting.</value>
+  </data>
+  <data name="TipPowerQualityEstimated" xml:space="preserve">
+    <value>Berekend door de app op basis van het type onderdeel en de belasting. Niet uitgelezen via een sensor.</value>
+  </data>
+  <data name="TipPowerQualityCalibrated" xml:space="preserve">
+    <value>Een schatting die is gecorrigeerd met metingen van je wandmeter, zodat deze dichter bij de werkelijkheid ligt.</value>
+  </data>
+  <data name="TipPowerQualityUnavailable" xml:space="preserve">
+    <value>Deze pc geeft geen meting door voor dit onderdeel.</value>
+  </data>
+  <data name="PowerRiverTitle" xml:space="preserve">
+    <value>Waar de energie naartoe stroomt</value>
+  </data>
+  <data name="PowerRiverHint" xml:space="preserve">
+    <value>Elke stroom is zo breed als het vermogen dat erdoorheen gaat. Selecteer een stroom om te zien waarin deze opsplitst, en selecteer nogmaals om te sluiten. Lichter water met een stippelrand is een schatting.</value>
+  </data>
+  <data name="PowerRiverSourceWall" xml:space="preserve">
+    <value>Stopcontact</value>
+  </data>
+  <data name="PowerRiverSourceEstimated" xml:space="preserve">
+    <value>Totaal (geschat)</value>
+  </data>
+  <data name="PowerRiverSourceLabel" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="PowerRiverLabel" xml:space="preserve">
+    <value>{0} {1} · {2}</value>
+  </data>
+  <data name="PowerRiverEmpty" xml:space="preserve">
+    <value>Wachten op de eerste vermogensmetingen.</value>
+  </data>
+  <data name="PowerRiverListHeader" xml:space="preserve">
+    <value>Als lijst tonen</value>
+  </data>
+  <data name="PowerRiverAutomation" xml:space="preserve">
+    <value>Energiestroomdiagram</value>
+  </data>
+  <data name="PowerRiverTipOpen" xml:space="preserve">
+    <value>Selecteer om te zien waarin het opsplitst.</value>
+  </data>
+  <data name="PowerRiverTipClose" xml:space="preserve">
+    <value>Selecteer om te sluiten.</value>
+  </data>
+  <data name="PowerCategoryBattery" xml:space="preserve">
+    <value>Batterij</value>
+  </data>
+  <data name="PowerRiverSourceBattery" xml:space="preserve">
+    <value>Batterij</value>
+  </data>
+  <data name="PowerRiverBatterySourceLabel" xml:space="preserve">
+    <value>Batterij −{0:0} W</value>
+  </data>
+  <data name="PowerRiverFold" xml:space="preserve">
+    <value>Diagram samenvouwen</value>
+  </data>
+  <data name="PowerRiverUnfold" xml:space="preserve">
+    <value>Diagram tonen</value>
+  </data>
+  <data name="TrayPowerFlowOther" xml:space="preserve">
+    <value>Overig</value>
+  </data>
+  <data name="TrayPowerFlowStream" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="TrayPowerFlowOpen" xml:space="preserve">
+    <value>De pagina Energie openen</value>
+  </data>
+  <data name="PowerFlowMains" xml:space="preserve">
+    <value>Netstroom</value>
+  </data>
+  <data name="PowerFlowIncoming" xml:space="preserve">
+    <value>Inkomend</value>
+  </data>
+  <data name="PowerFlowDevicePc" xml:space="preserve">
+    <value>Pc</value>
+  </data>
+  <data name="PowerFlowDeviceLaptop" xml:space="preserve">
+    <value>Laptop</value>
+  </data>
+  <data name="PowerFlowPsuLoss" xml:space="preserve">
+    <value>PSU-verlies</value>
+  </data>
+  <data name="PowerFlowAdapterLoss" xml:space="preserve">
+    <value>Adapterverlies</value>
+  </data>
+  <data name="PowerFlowCharging" xml:space="preserve">
+    <value>Opladen</value>
+  </data>
+  <data name="PowerRiverHintColumns" xml:space="preserve">
+    <value>Energie komt links binnen en stroomt door je pc naar de onderdelen rechts. Elk lint is zo breed als het vermogen dat het draagt. Selecteer een onderdeel om te zien waaruit het bestaat, en selecteer het nogmaals om te sluiten. Lichtere linten zijn schattingen.</value>
+  </data>
+  <data name="PowerFlowChargingEndpoint" xml:space="preserve">
+    <value>Batterij laadt op</value>
+  </data>
+  <data name="PowerRiverTipBattery" xml:space="preserve">
+    <value>Selecteer om de batterijdetails te bekijken.</value>
+  </data>
+  <data name="PowerRiverHintContinuous" xml:space="preserve">
+    <value>Energie komt links binnen, loopt door je pc en splitst rechts op naar de onderdelen. Elke stroom is zo breed als het vermogen dat hij draagt. Selecteer een onderdeel om te zien waaruit het bestaat, en selecteer het nogmaals om te sluiten. Selecteer de batterij voor de details. Lichtere stromen zijn schattingen.</value>
+  </data>
+</root>

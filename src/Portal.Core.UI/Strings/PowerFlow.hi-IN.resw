@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="PowerFlowCharger" xml:space="preserve">
+    <value>चार्जर</value>
+  </data>
+  <data name="PowerFlowSystem" xml:space="preserve">
+    <value>सिस्टम</value>
+  </data>
+  <data name="PowerFlowBattery" xml:space="preserve">
+    <value>बैटरी</value>
+  </data>
+  <data name="PowerFlowWatts" xml:space="preserve">
+    <value>{0:0.0} W</value>
+  </data>
+  <data name="PowerFlowWattsEstimated" xml:space="preserve">
+    <value>≈ {0:0.0} W</value>
+  </data>
+  <data name="PowerFlowNoValue" xml:space="preserve">
+    <value>—</value>
+  </data>
+  <data name="PowerFlowAdapterRated" xml:space="preserve">
+    <value>{0:0} W चार्जर</value>
+  </data>
+  <data name="PowerFlowLineFormat" xml:space="preserve">
+    <value>{0} → {1}: {2} ({3})</value>
+  </data>
+  <data name="PowerFlowQualityMeasured" xml:space="preserve">
+    <value>मापा गया</value>
+  </data>
+  <data name="PowerFlowQualityEstimated" xml:space="preserve">
+    <value>अनुमानित</value>
+  </data>
+  <data name="PowerFlowQualityUnavailable" xml:space="preserve">
+    <value>इस पीसी द्वारा रिपोर्ट नहीं किया गया</value>
+  </data>
+  <data name="PowerFlowLegend" xml:space="preserve">
+    <value>मापे गए मान सीधे बैटरी या पीसी के ऊर्जा मीटर से आते हैं। ≈ अन्य रीडिंग से निकाले गए अनुमान को दर्शाता है। — का अर्थ है कि यह पीसी यह मान रिपोर्ट नहीं करता।</value>
+  </data>
+  <data name="PowerWattsWhole" xml:space="preserve">
+    <value>{0:0} W</value>
+  </data>
+  <data name="PowerSharePercent" xml:space="preserve">
+    <value>{0:0}%</value>
+  </data>
+  <data name="PowerQualityMeasured" xml:space="preserve">
+    <value>मापा गया</value>
+  </data>
+  <data name="PowerQualityEstimated" xml:space="preserve">
+    <value>अनुमानित</value>
+  </data>
+  <data name="PowerQualityCalibrated" xml:space="preserve">
+    <value>कैलिब्रेटेड</value>
+  </data>
+  <data name="PowerQualityUnavailable" xml:space="preserve">
+    <value>उपलब्ध नहीं</value>
+  </data>
+  <data name="PowerCategoryTotal" xml:space="preserve">
+    <value>पूरा पीसी</value>
+  </data>
+  <data name="PowerCategoryCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="PowerCategoryGpu" xml:space="preserve">
+    <value>ग्राफ़िक्स</value>
+  </data>
+  <data name="PowerCategoryMemory" xml:space="preserve">
+    <value>मेमोरी</value>
+  </data>
+  <data name="PowerCategoryStorage" xml:space="preserve">
+    <value>स्टोरेज</value>
+  </data>
+  <data name="PowerCategoryFans" xml:space="preserve">
+    <value>पंखे</value>
+  </data>
+  <data name="PowerCategoryMotherboard" xml:space="preserve">
+    <value>मदरबोर्ड</value>
+  </data>
+  <data name="PowerCategoryPeripherals" xml:space="preserve">
+    <value>पेरिफ़ेरल्स</value>
+  </data>
+  <data name="PowerCategoryPsuLoss" xml:space="preserve">
+    <value>पावर सप्लाई हानि</value>
+  </data>
+  <data name="PowerCategoryUnaccounted" xml:space="preserve">
+    <value>अगणित</value>
+  </data>
+  <data name="PowerRowCollapsed" xml:space="preserve">
+    <value>संक्षिप्त</value>
+  </data>
+  <data name="PowerRowExpanded" xml:space="preserve">
+    <value>विस्तारित</value>
+  </data>
+  <data name="PowerPartWholePc" xml:space="preserve">
+    <value>पूरा पीसी</value>
+  </data>
+  <data name="PowerPartCores" xml:space="preserve">
+    <value>कोर</value>
+  </data>
+  <data name="PowerPartCore" xml:space="preserve">
+    <value>कोर</value>
+  </data>
+  <data name="PowerPartSoc" xml:space="preserve">
+    <value>SoC</value>
+  </data>
+  <data name="PowerPartMemoryController" xml:space="preserve">
+    <value>मेमोरी नियंत्रक</value>
+  </data>
+  <data name="PowerPartIntegratedGraphics" xml:space="preserve">
+    <value>एकीकृत ग्राफ़िक्स</value>
+  </data>
+  <data name="PowerPartOtherCpu" xml:space="preserve">
+    <value>अन्य CPU</value>
+  </data>
+  <data name="PowerPartOtherGpu" xml:space="preserve">
+    <value>अन्य ग्राफ़िक्स</value>
+  </data>
+  <data name="PowerPartGpuMemory" xml:space="preserve">
+    <value>ग्राफ़िक्स मेमोरी</value>
+  </data>
+  <data name="PowerPartUsbDevices" xml:space="preserve">
+    <value>USB डिवाइस</value>
+  </data>
+  <data name="PowerPartChipset" xml:space="preserve">
+    <value>चिपसेट और बोर्ड</value>
+  </data>
+  <data name="PowerPartWiredNetwork" xml:space="preserve">
+    <value>वायर्ड नेटवर्क</value>
+  </data>
+  <data name="PowerPartWifi" xml:space="preserve">
+    <value>Wi-Fi और Bluetooth</value>
+  </data>
+  <data name="PowerPartAudio" xml:space="preserve">
+    <value>ऑडियो</value>
+  </data>
+  <data name="PowerFlowLockedComponents" xml:space="preserve">
+    <value>घटक</value>
+  </data>
+  <data name="PowerFlowListLocked" xml:space="preserve">
+    <value>प्रत्येक हिस्से के सटीक आँकड़े Pro का हिस्सा हैं।</value>
+  </data>
+  <data name="PowerFlowListUnlock" xml:space="preserve">
+    <value>Pro से अनलॉक करें</value>
+  </data>
+  <data name="TipPowerQualityChip" xml:space="preserve">
+    <value>कुल मान मीटर से पढ़ा गया है या ऐप द्वारा निकाला गया है।</value>
+  </data>
+  <data name="TipPowerQualityMeasured" xml:space="preserve">
+    <value>सेंसर या मीटर से पढ़ा गया, इसलिए यह वास्तविक रीडिंग है।</value>
+  </data>
+  <data name="TipPowerQualityEstimated" xml:space="preserve">
+    <value>ऐप द्वारा हिस्से के प्रकार और उसकी व्यस्तता के आधार पर निकाला गया। सेंसर से नहीं पढ़ा गया।</value>
+  </data>
+  <data name="TipPowerQualityCalibrated" xml:space="preserve">
+    <value>एक अनुमान जिसे आपके वॉल मीटर की रीडिंग से सुधारा गया है, इसलिए यह वास्तविक के अधिक करीब होना चाहिए।</value>
+  </data>
+  <data name="TipPowerQualityUnavailable" xml:space="preserve">
+    <value>यह पीसी इस हिस्से के लिए रीडिंग नहीं देता।</value>
+  </data>
+  <data name="PowerRiverTitle" xml:space="preserve">
+    <value>बिजली कहाँ प्रवाहित होती है</value>
+  </data>
+  <data name="PowerRiverHint" xml:space="preserve">
+    <value>हर धारा उतनी ही चौड़ी है जितनी बिजली वह ले जाती है। यह देखने के लिए कि वह किन हिस्सों में बँटती है, धारा चुनें, और बंद करने के लिए फिर से चुनें। टूटी हुई किनारी वाली हल्की धारा अनुमान है।</value>
+  </data>
+  <data name="PowerRiverSourceWall" xml:space="preserve">
+    <value>वॉल आउटलेट</value>
+  </data>
+  <data name="PowerRiverSourceEstimated" xml:space="preserve">
+    <value>कुल (अनुमानित)</value>
+  </data>
+  <data name="PowerRiverSourceLabel" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="PowerRiverLabel" xml:space="preserve">
+    <value>{0} {1} · {2}</value>
+  </data>
+  <data name="PowerRiverEmpty" xml:space="preserve">
+    <value>पहली पावर रीडिंग की प्रतीक्षा है।</value>
+  </data>
+  <data name="PowerRiverListHeader" xml:space="preserve">
+    <value>सूची के रूप में दिखाएँ</value>
+  </data>
+  <data name="PowerRiverAutomation" xml:space="preserve">
+    <value>पावर फ़्लो आरेख</value>
+  </data>
+  <data name="PowerRiverTipOpen" xml:space="preserve">
+    <value>यह देखने के लिए चुनें कि यह किन हिस्सों में बँटती है।</value>
+  </data>
+  <data name="PowerRiverTipClose" xml:space="preserve">
+    <value>बंद करने के लिए चुनें।</value>
+  </data>
+  <data name="PowerCategoryBattery" xml:space="preserve">
+    <value>बैटरी</value>
+  </data>
+  <data name="PowerRiverSourceBattery" xml:space="preserve">
+    <value>बैटरी</value>
+  </data>
+  <data name="PowerRiverBatterySourceLabel" xml:space="preserve">
+    <value>बैटरी −{0:0} W</value>
+  </data>
+  <data name="PowerRiverFold" xml:space="preserve">
+    <value>आरेख समेटें</value>
+  </data>
+  <data name="PowerRiverUnfold" xml:space="preserve">
+    <value>आरेख दिखाएँ</value>
+  </data>
+  <data name="TrayPowerFlowOther" xml:space="preserve">
+    <value>अन्य</value>
+  </data>
+  <data name="TrayPowerFlowStream" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="TrayPowerFlowOpen" xml:space="preserve">
+    <value>पावर पृष्ठ खोलें</value>
+  </data>
+  <data name="PowerFlowMains" xml:space="preserve">
+    <value>मेन्स</value>
+  </data>
+  <data name="PowerFlowIncoming" xml:space="preserve">
+    <value>आवक</value>
+  </data>
+  <data name="PowerFlowDevicePc" xml:space="preserve">
+    <value>पीसी</value>
+  </data>
+  <data name="PowerFlowDeviceLaptop" xml:space="preserve">
+    <value>लैपटॉप</value>
+  </data>
+  <data name="PowerFlowPsuLoss" xml:space="preserve">
+    <value>PSU हानि</value>
+  </data>
+  <data name="PowerFlowAdapterLoss" xml:space="preserve">
+    <value>एडॉप्टर हानि</value>
+  </data>
+  <data name="PowerFlowCharging" xml:space="preserve">
+    <value>चार्जिंग</value>
+  </data>
+  <data name="PowerRiverHintColumns" xml:space="preserve">
+    <value>बिजली बाईं ओर से आती है और आपके पीसी से होते हुए दाईं ओर उसके हिस्सों तक जाती है। प्रत्येक रिबन उतना ही चौड़ा है जितनी बिजली वह ले जाता है। यह देखने के लिए कि कोई हिस्सा किससे बना है, उसे चुनें, और बंद करने के लिए फिर से चुनें। हल्के रंग के रिबन अनुमान हैं।</value>
+  </data>
+  <data name="PowerFlowChargingEndpoint" xml:space="preserve">
+    <value>बैटरी चार्जिंग</value>
+  </data>
+  <data name="PowerRiverTipBattery" xml:space="preserve">
+    <value>बैटरी का विवरण देखने के लिए चुनें।</value>
+  </data>
+  <data name="PowerRiverHintContinuous" xml:space="preserve">
+    <value>बिजली बाईं ओर से आती है, आपके पीसी से होकर बहती है और दाईं ओर उसके हिस्सों में बँटती है। प्रत्येक धारा उतनी ही चौड़ी है जितनी बिजली वह ले जाती है। यह देखने के लिए कि कोई हिस्सा किससे बना है, उसे चुनें, और बंद करने के लिए फिर से चुनें। बैटरी का विवरण देखने के लिए बैटरी चुनें। हल्की धाराएँ अनुमान हैं।</value>
+  </data>
+</root>

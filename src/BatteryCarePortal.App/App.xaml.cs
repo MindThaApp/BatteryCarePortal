@@ -5,6 +5,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.Windows.AppLifecycle;
 using Portal.Core.Battery;
+using Portal.Core.Localization;
 
 namespace BatteryCarePortal;
 
@@ -14,6 +15,7 @@ public partial class App : Application
     private Icon? _trayGlyph;
     private MainWindow? _mainWindow;
     private TrayFlyoutWindow? _flyout;
+    private LanguageKeepWindow? _keepWindow;
     private ToggleMenuFlyoutItem? _limitItem;
     private bool _exiting;
     private bool _limitOffNoticeShown;
@@ -31,6 +33,15 @@ public partial class App : Application
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
+        BatterySettings settings = AppServices.Settings.Load();
+        RevertDecision revert = LanguageRevert.Evaluate(settings, DateTimeOffset.Now);
+        if (revert.Action == RevertAction.RevertNow)
+        {
+            LanguageRevert.Revert(settings);
+            try { AppServices.Settings.Save(settings); } catch (Exception) { }
+        }
+        Strings.Apply(settings.Language);
+        Portal.Core.UI.Localization.Resolver = Strings.TryGet;
         try { CrashReporting.Apply(AppServices.Settings.LoadLastGood().SendCrashReports); } catch (Exception) { }
         _mainWindow = new MainWindow();
         _flyout = new TrayFlyoutWindow();
@@ -50,6 +61,7 @@ public partial class App : Application
         AppActivationArguments activation = AppInstance.GetCurrent().GetActivatedEventArgs();
         if (AppToasts.PageFromActivation(activation) is { } page) ShowPage(page);
         else if (activation.Kind != ExtendedActivationKind.StartupTask) ShowMainWindow();
+        ShowKeepLanguagePrompt();
     }
 
     /// <summary>Shows the main window on a page (the Show me links in What's new).</summary>
@@ -192,11 +204,56 @@ public partial class App : Application
         CrashReporting.Shutdown();
     }
 
+    public void ChangeLanguage(string tag)
+    {
+        string newName = SupportedLanguages.All.FirstOrDefault(l => l.Tag == tag)?.NativeName ?? tag;
+        var oldText = new LanguagePromptText
+        {
+            Title = Strings.Get("Language_Keep_Title"),
+            Body = Strings.Format("Language_Keep_Body", newName),
+            Countdown = Strings.Get("Language_Keep_Countdown"),
+            Keep = Strings.Get("Language_Keep_Button"),
+            GoBack = Strings.Get("Language_GoBack_Button"),
+        };
+        AppServices.Settings.Update(s => LanguageRevert.Begin(s, tag, DateTimeOffset.Now, oldText));
+        RestartForLanguage();
+    }
+
+    private void ShowKeepLanguagePrompt()
+    {
+        if (TestMode.Quiet) return;
+        BatterySettings settings = AppServices.Settings.Load();
+        RevertDecision decision = LanguageRevert.Evaluate(settings, DateTimeOffset.Now);
+        if (decision.Action != RevertAction.AskToKeep) return;
+        _keepWindow = new LanguageKeepWindow(settings,
+            keep: () =>
+            {
+                AppServices.Settings.Update(LanguageRevert.Confirm);
+                _keepWindow?.Quit();
+                _keepWindow = null;
+            },
+            goBack: () =>
+            {
+                AppServices.Settings.Update(LanguageRevert.Revert);
+                RestartForLanguage();
+            });
+        _keepWindow.ShowPrompt(decision.Remaining);
+    }
+
+    private void RestartForLanguage()
+    {
+        _keepWindow?.Quit();
+        _keepWindow = null;
+        AppRestart.Launch(AppRestart.LanguageSwitchedArg);
+        ExitApplication();
+    }
+
     public void ExitApplication()
     {
         if (_exiting) return;
         _exiting = true;
         OnAppExiting();
+        _keepWindow?.Quit();
         _trayIcon?.Dispose();
         _trayGlyph?.Dispose();
         _flyout?.Close();

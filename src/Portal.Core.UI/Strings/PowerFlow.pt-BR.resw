@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="PowerFlowCharger" xml:space="preserve">
+    <value>Carregador</value>
+  </data>
+  <data name="PowerFlowSystem" xml:space="preserve">
+    <value>Sistema</value>
+  </data>
+  <data name="PowerFlowBattery" xml:space="preserve">
+    <value>Bateria</value>
+  </data>
+  <data name="PowerFlowWatts" xml:space="preserve">
+    <value>{0:0.0} W</value>
+  </data>
+  <data name="PowerFlowWattsEstimated" xml:space="preserve">
+    <value>≈ {0:0.0} W</value>
+  </data>
+  <data name="PowerFlowNoValue" xml:space="preserve">
+    <value>—</value>
+  </data>
+  <data name="PowerFlowAdapterRated" xml:space="preserve">
+    <value>Carregador de {0:0} W</value>
+  </data>
+  <data name="PowerFlowLineFormat" xml:space="preserve">
+    <value>{0} → {1}: {2} ({3})</value>
+  </data>
+  <data name="PowerFlowQualityMeasured" xml:space="preserve">
+    <value>medido</value>
+  </data>
+  <data name="PowerFlowQualityEstimated" xml:space="preserve">
+    <value>estimado</value>
+  </data>
+  <data name="PowerFlowQualityUnavailable" xml:space="preserve">
+    <value>não informado por este PC</value>
+  </data>
+  <data name="PowerFlowLegend" xml:space="preserve">
+    <value>Os valores medidos vêm diretamente da bateria ou do medidor de energia do PC. ≈ indica uma estimativa calculada a partir de outras leituras. — significa que este PC não informa o valor.</value>
+  </data>
+  <data name="PowerWattsWhole" xml:space="preserve">
+    <value>{0:0} W</value>
+  </data>
+  <data name="PowerSharePercent" xml:space="preserve">
+    <value>{0:0}%</value>
+  </data>
+  <data name="PowerQualityMeasured" xml:space="preserve">
+    <value>Medido</value>
+  </data>
+  <data name="PowerQualityEstimated" xml:space="preserve">
+    <value>Estimado</value>
+  </data>
+  <data name="PowerQualityCalibrated" xml:space="preserve">
+    <value>Calibrado</value>
+  </data>
+  <data name="PowerQualityUnavailable" xml:space="preserve">
+    <value>Indisponível</value>
+  </data>
+  <data name="PowerCategoryTotal" xml:space="preserve">
+    <value>PC inteiro</value>
+  </data>
+  <data name="PowerCategoryCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="PowerCategoryGpu" xml:space="preserve">
+    <value>Gráficos</value>
+  </data>
+  <data name="PowerCategoryMemory" xml:space="preserve">
+    <value>Memória</value>
+  </data>
+  <data name="PowerCategoryStorage" xml:space="preserve">
+    <value>Armazenamento</value>
+  </data>
+  <data name="PowerCategoryFans" xml:space="preserve">
+    <value>Ventoinhas</value>
+  </data>
+  <data name="PowerCategoryMotherboard" xml:space="preserve">
+    <value>Placa-mãe</value>
+  </data>
+  <data name="PowerCategoryPeripherals" xml:space="preserve">
+    <value>Periféricos</value>
+  </data>
+  <data name="PowerCategoryPsuLoss" xml:space="preserve">
+    <value>Perda da fonte de alimentação</value>
+  </data>
+  <data name="PowerCategoryUnaccounted" xml:space="preserve">
+    <value>Não contabilizado</value>
+  </data>
+  <data name="PowerRowCollapsed" xml:space="preserve">
+    <value>recolhido</value>
+  </data>
+  <data name="PowerRowExpanded" xml:space="preserve">
+    <value>expandido</value>
+  </data>
+  <data name="PowerPartWholePc" xml:space="preserve">
+    <value>PC inteiro</value>
+  </data>
+  <data name="PowerPartCores" xml:space="preserve">
+    <value>Núcleos</value>
+  </data>
+  <data name="PowerPartCore" xml:space="preserve">
+    <value>Núcleo</value>
+  </data>
+  <data name="PowerPartSoc" xml:space="preserve">
+    <value>SoC</value>
+  </data>
+  <data name="PowerPartMemoryController" xml:space="preserve">
+    <value>Controlador de memória</value>
+  </data>
+  <data name="PowerPartIntegratedGraphics" xml:space="preserve">
+    <value>Gráficos integrados</value>
+  </data>
+  <data name="PowerPartOtherCpu" xml:space="preserve">
+    <value>Outra CPU</value>
+  </data>
+  <data name="PowerPartOtherGpu" xml:space="preserve">
+    <value>Outros gráficos</value>
+  </data>
+  <data name="PowerPartGpuMemory" xml:space="preserve">
+    <value>Memória gráfica</value>
+  </data>
+  <data name="PowerPartUsbDevices" xml:space="preserve">
+    <value>Dispositivos USB</value>
+  </data>
+  <data name="PowerPartChipset" xml:space="preserve">
+    <value>Chipset e placa</value>
+  </data>
+  <data name="PowerPartWiredNetwork" xml:space="preserve">
+    <value>Rede cabeada</value>
+  </data>
+  <data name="PowerPartWifi" xml:space="preserve">
+    <value>Wi-Fi e Bluetooth</value>
+  </data>
+  <data name="PowerPartAudio" xml:space="preserve">
+    <value>Áudio</value>
+  </data>
+  <data name="PowerFlowLockedComponents" xml:space="preserve">
+    <value>Componentes</value>
+  </data>
+  <data name="PowerFlowListLocked" xml:space="preserve">
+    <value>Os números exatos de cada peça fazem parte do Pro.</value>
+  </data>
+  <data name="PowerFlowListUnlock" xml:space="preserve">
+    <value>Desbloquear com Pro</value>
+  </data>
+  <data name="TipPowerQualityChip" xml:space="preserve">
+    <value>Se o total é lido de um medidor ou calculado pelo aplicativo.</value>
+  </data>
+  <data name="TipPowerQualityMeasured" xml:space="preserve">
+    <value>Lido de um sensor ou medidor, então é uma leitura real.</value>
+  </data>
+  <data name="TipPowerQualityEstimated" xml:space="preserve">
+    <value>Calculado pelo aplicativo com base no tipo de peça e no quanto ela está ocupada. Não lido de um sensor.</value>
+  </data>
+  <data name="TipPowerQualityCalibrated" xml:space="preserve">
+    <value>Uma estimativa corrigida usando leituras do seu medidor de tomada, então deve estar mais próxima do real.</value>
+  </data>
+  <data name="TipPowerQualityUnavailable" xml:space="preserve">
+    <value>Este PC não fornece uma leitura para esta peça.</value>
+  </data>
+  <data name="PowerRiverTitle" xml:space="preserve">
+    <value>Para onde a energia flui</value>
+  </data>
+  <data name="PowerRiverHint" xml:space="preserve">
+    <value>Cada fluxo é tão largo quanto a potência que transporta. Selecione um fluxo para ver no que ele se divide e selecione novamente para fechar. Água mais clara com borda tracejada é uma estimativa.</value>
+  </data>
+  <data name="PowerRiverSourceWall" xml:space="preserve">
+    <value>Tomada</value>
+  </data>
+  <data name="PowerRiverSourceEstimated" xml:space="preserve">
+    <value>Total (estimado)</value>
+  </data>
+  <data name="PowerRiverSourceLabel" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="PowerRiverLabel" xml:space="preserve">
+    <value>{0} {1} · {2}</value>
+  </data>
+  <data name="PowerRiverEmpty" xml:space="preserve">
+    <value>Aguardando as primeiras leituras de energia.</value>
+  </data>
+  <data name="PowerRiverListHeader" xml:space="preserve">
+    <value>Mostrar como lista</value>
+  </data>
+  <data name="PowerRiverAutomation" xml:space="preserve">
+    <value>Diagrama de fluxo de energia</value>
+  </data>
+  <data name="PowerRiverTipOpen" xml:space="preserve">
+    <value>Selecione para ver no que ele se divide.</value>
+  </data>
+  <data name="PowerRiverTipClose" xml:space="preserve">
+    <value>Selecione para fechar.</value>
+  </data>
+  <data name="PowerCategoryBattery" xml:space="preserve">
+    <value>Bateria</value>
+  </data>
+  <data name="PowerRiverSourceBattery" xml:space="preserve">
+    <value>Bateria</value>
+  </data>
+  <data name="PowerRiverBatterySourceLabel" xml:space="preserve">
+    <value>Bateria −{0:0} W</value>
+  </data>
+  <data name="PowerRiverFold" xml:space="preserve">
+    <value>Recolher o diagrama</value>
+  </data>
+  <data name="PowerRiverUnfold" xml:space="preserve">
+    <value>Mostrar o diagrama</value>
+  </data>
+  <data name="TrayPowerFlowOther" xml:space="preserve">
+    <value>Outros</value>
+  </data>
+  <data name="TrayPowerFlowStream" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="TrayPowerFlowOpen" xml:space="preserve">
+    <value>Abrir a página Energia</value>
+  </data>
+  <data name="PowerFlowMains" xml:space="preserve">
+    <value>Rede elétrica</value>
+  </data>
+  <data name="PowerFlowIncoming" xml:space="preserve">
+    <value>Entrada</value>
+  </data>
+  <data name="PowerFlowDevicePc" xml:space="preserve">
+    <value>PC</value>
+  </data>
+  <data name="PowerFlowDeviceLaptop" xml:space="preserve">
+    <value>Notebook</value>
+  </data>
+  <data name="PowerFlowPsuLoss" xml:space="preserve">
+    <value>Perda da PSU</value>
+  </data>
+  <data name="PowerFlowAdapterLoss" xml:space="preserve">
+    <value>Perda do adaptador</value>
+  </data>
+  <data name="PowerFlowCharging" xml:space="preserve">
+    <value>Carregando</value>
+  </data>
+  <data name="PowerRiverHintColumns" xml:space="preserve">
+    <value>A energia entra pela esquerda e flui pelo seu PC até as peças à direita. Cada faixa é tão larga quanto a potência que transporta. Selecione uma peça para ver do que ela é feita e selecione novamente para fechar. Faixas mais claras são estimativas.</value>
+  </data>
+  <data name="PowerFlowChargingEndpoint" xml:space="preserve">
+    <value>Carregamento da bateria</value>
+  </data>
+  <data name="PowerRiverTipBattery" xml:space="preserve">
+    <value>Selecione para ver os detalhes da bateria.</value>
+  </data>
+  <data name="PowerRiverHintContinuous" xml:space="preserve">
+    <value>A energia entra pela esquerda, percorre seu PC e se divide nas peças à direita. Cada fluxo é tão largo quanto a potência que transporta. Selecione uma peça para ver do que ela é feita e selecione novamente para fechar. Selecione a bateria para ver seus detalhes. Fluxos mais claros são estimativas.</value>
+  </data>
+</root>

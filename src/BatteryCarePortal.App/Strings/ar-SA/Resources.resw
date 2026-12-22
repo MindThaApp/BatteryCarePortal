@@ -1,0 +1,1530 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppName" xml:space="preserve">
+    <value>Battery Care Portal</value>
+  </data>
+  <data name="TrayOpen" xml:space="preserve">
+    <value>فتح Battery Care</value>
+  </data>
+  <data name="TrayQuit" xml:space="preserve">
+    <value>إنهاء</value>
+  </data>
+  <data name="NotifyLimitOffTitle" xml:space="preserve">
+    <value>حد الشحن متوقف — انقر لإعادته</value>
+  </data>
+  <data name="NotifyLimitOffText" xml:space="preserve">
+    <value>تعذر على Battery Care إعادة حد الشحن تلقائيًا. انقر لفتح صفحة الشحن.</value>
+  </data>
+  <data name="NavOverview.Content" xml:space="preserve">
+    <value>نظرة عامة</value>
+  </data>
+  <data name="NavCharging.Content" xml:space="preserve">
+    <value>الشحن</value>
+  </data>
+  <data name="NavHeat.Content" xml:space="preserve">
+    <value>الحماية من الحرارة</value>
+  </data>
+  <data name="NavPowerFlow.Content" xml:space="preserve">
+    <value>تدفق الطاقة</value>
+  </data>
+  <data name="NavHistory.Content" xml:space="preserve">
+    <value>السجل</value>
+  </data>
+  <data name="NavSettings.Content" xml:space="preserve">
+    <value>الإعدادات</value>
+  </data>
+  <data name="TitleOverview.Text" xml:space="preserve">
+    <value>نظرة عامة</value>
+  </data>
+  <data name="TitleCharging.Text" xml:space="preserve">
+    <value>الشحن</value>
+  </data>
+  <data name="TitleHeatProtection.Text" xml:space="preserve">
+    <value>الحماية من الحرارة</value>
+  </data>
+  <data name="TitlePowerFlow.Text" xml:space="preserve">
+    <value>تدفق الطاقة</value>
+  </data>
+  <data name="TitleHistory.Text" xml:space="preserve">
+    <value>السجل</value>
+  </data>
+  <data name="TitleSettings.Text" xml:space="preserve">
+    <value>الإعدادات</value>
+  </data>
+  <data name="TrayTipLevel" xml:space="preserve">
+    <value>Battery Care Portal: {0}%</value>
+  </data>
+  <data name="TrayTipCharging" xml:space="preserve">
+    <value>Battery Care Portal: {0}%، قيد الشحن</value>
+  </data>
+  <data name="OverviewSimulated.Text" xml:space="preserve">
+    <value>بطارية محاكاة</value>
+  </data>
+  <data name="BatteryCharging" xml:space="preserve">
+    <value>قيد الشحن</value>
+  </data>
+  <data name="BatteryPluggedIn" xml:space="preserve">
+    <value>متصل بالشاحن، لا يشحن</value>
+  </data>
+  <data name="BatteryOnBattery" xml:space="preserve">
+    <value>على البطارية</value>
+  </data>
+  <data name="BatteryRateIn" xml:space="preserve">
+    <value>الشحن بمعدل {0}</value>
+  </data>
+  <data name="BatteryRateOut" xml:space="preserve">
+    <value>الاستهلاك بمعدل {0}</value>
+  </data>
+  <data name="SupportCardTitle.Text" xml:space="preserve">
+    <value>دعم الجهاز</value>
+  </data>
+  <data name="SupportCheckAgain.Content" xml:space="preserve">
+    <value>التحقق مرة أخرى</value>
+  </data>
+  <data name="SupportCopyReport.Content" xml:space="preserve">
+    <value>نسخ تقرير التشخيص</value>
+  </data>
+  <data name="SupportSaveReport.Content" xml:space="preserve">
+    <value>حفظ تقرير التشخيص</value>
+  </data>
+  <data name="SupportChecking" xml:space="preserve">
+    <value>جارٍ التحقق</value>
+  </data>
+  <data name="SupportCheckingNote" xml:space="preserve">
+    <value>جارٍ التحقق مما يدعمه جهازك المحمول. لا يتم تغيير أي شيء.</value>
+  </data>
+  <data name="SupportStateSupported" xml:space="preserve">
+    <value>مدعوم</value>
+  </data>
+  <data name="SupportStateOnTestList" xml:space="preserve">
+    <value>في قائمة الاختبار</value>
+  </data>
+  <data name="SupportStateMonitorMode" xml:space="preserve">
+    <value>وضع المراقبة</value>
+  </data>
+  <data name="SupportStateOneStepMissing" xml:space="preserve">
+    <value>خطوة واحدة مفقودة</value>
+  </data>
+  <data name="SupportStateNoBattery" xml:space="preserve">
+    <value>لا توجد بطارية</value>
+  </data>
+  <data name="SupportTextSupported" xml:space="preserve">
+    <value>حد الشحن يعمل على هذا الجهاز المحمول.</value>
+  </data>
+  <data name="SupportTextOnTestList" xml:space="preserve">
+    <value>وضع المراقبة. جهازك {0} موجود في قائمة الاختبار لدينا. يبقى حد الشحن متوقفًا حتى يتم تأكيده على هذا الطراز.</value>
+  </data>
+  <data name="SupportTextMonitorMode" xml:space="preserve">
+    <value>لا يوفر هذا الجهاز المحمول حد شحن يمكن للتطبيق استخدامه بأمان. لا يزال بإمكانك متابعة صحة البطارية وتدفق الطاقة والسجل وتلقي تذكير بفصل الشاحن عند المستوى الذي تختاره.</value>
+  </data>
+  <data name="SupportTextOneStepMissing" xml:space="preserve">
+    <value>يدعم جهازك المحمول حد الشحن، لكن برنامج تشغيل إدارة الطاقة الخاص بالشركة المصنعة غير مثبّت. ثبّته من موقع دعم الشركة المصنعة، ثم تحقق مرة أخرى.</value>
+  </data>
+  <data name="SupportTextNoBattery" xml:space="preserve">
+    <value>لا يحتوي هذا الكمبيوتر على بطارية. تطبيق Battery Care مخصص للأجهزة المحمولة.</value>
+  </data>
+  <data name="SupportBrandFallback" xml:space="preserve">
+    <value>الجهاز المحمول</value>
+  </data>
+  <data name="SupportLimitValue" xml:space="preserve">
+    <value>حد الشحن الحالي: {0}%</value>
+  </data>
+  <data name="SupportLimitNone" xml:space="preserve">
+    <value>لم يتم تعيين حد شحن حاليًا</value>
+  </data>
+  <data name="SupportReportCopied" xml:space="preserve">
+    <value>تم نسخ تقرير التشخيص. كان للقراءة فقط؛ لم يتم تغيير أي شيء على جهازك المحمول.</value>
+  </data>
+  <data name="SupportReportSaved" xml:space="preserve">
+    <value>تم حفظ تقرير التشخيص في {0}</value>
+  </data>
+  <data name="SupportReportFailed" xml:space="preserve">
+    <value>تعذر إنشاء التقرير: {0}</value>
+  </data>
+  <data name="SupportTextOnTestListBeta" xml:space="preserve">
+    <value>الاختبار التجريبي قيد التشغيل. لم يتم التحقق من جهازك {0} بعد، لذا تعامل مع حد الشحن كتجربة: تأكد من توقف الشحن عند المستوى المتوقع، واستخدم «استعادة افتراضيات الجهاز» إذا بدا أي شيء غير صحيح.</value>
+  </data>
+  <data name="DialogCancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="ChargeLimitTitle.Text" xml:space="preserve">
+    <value>حد الشحن</value>
+  </data>
+  <data name="ChargeBetaChip.Text" xml:space="preserve">
+    <value>تجريبي</value>
+  </data>
+  <data name="ChargeLimitSwitch.Header" xml:space="preserve">
+    <value>تحديد الشحن</value>
+  </data>
+  <data name="ChargeLimitSwitch.OnContent" xml:space="preserve">
+    <value>تشغيل</value>
+  </data>
+  <data name="ChargeLimitSwitch.OffContent" xml:space="preserve">
+    <value>إيقاف</value>
+  </data>
+  <data name="ChargeApplyValue.Content" xml:space="preserve">
+    <value>تطبيق</value>
+  </data>
+  <data name="ChargeCapConservation" xml:space="preserve">
+    <value>يحافظ وضع الحماية في جهازك المحمول على شحن البطارية قرب {0}%. وهو إما قيد التشغيل أو الإيقاف؛ حيث يحدد البرنامج الثابت المستوى.</value>
+  </data>
+  <data name="ChargeCapRange" xml:space="preserve">
+    <value>يمكن لجهازك المحمول إيقاف الشحن عند أي مستوى من {0}% إلى {1}%.</value>
+  </data>
+  <data name="ChargeCapFixed" xml:space="preserve">
+    <value>يوفر جهازك المحمول حدود الشحن التالية.</value>
+  </data>
+  <data name="ChargeReadBackOn" xml:space="preserve">
+    <value>يُبلغ جهازك المحمول: يتوقف الشحن عند {0}%.</value>
+  </data>
+  <data name="ChargeReadBackConservationOn" xml:space="preserve">
+    <value>يُبلغ جهازك المحمول: وضع الحماية قيد التشغيل (يحافظ قرب {0}%).</value>
+  </data>
+  <data name="ChargeReadBackOff" xml:space="preserve">
+    <value>يُبلغ جهازك المحمول: لا يوجد حد للشحن.</value>
+  </data>
+  <data name="ChargeReadBackUnknown" xml:space="preserve">
+    <value>تعذر على التطبيق قراءة الإعداد الحالي. {0}</value>
+  </data>
+  <data name="ChargeRestoreTitle.Text" xml:space="preserve">
+    <value>استعادة افتراضيات الجهاز</value>
+  </data>
+  <data name="ChargeRestoreText.Text" xml:space="preserve">
+    <value>يعيد إعدادات الشحن التي كانت على جهازك المحمول قبل أن يغيرها هذا التطبيق لأول مرة، ثم يعيد قراءتها. افعل ذلك قبل إلغاء تثبيت التطبيق.</value>
+  </data>
+  <data name="ChargeRestoreButton.Content" xml:space="preserve">
+    <value>استعادة افتراضيات الجهاز</value>
+  </data>
+  <data name="ChargeRestoreConfirmTitle" xml:space="preserve">
+    <value>استعادة افتراضيات الجهاز؟</value>
+  </data>
+  <data name="ChargeRestoreConfirmText" xml:space="preserve">
+    <value>ستعود إعدادات الشحن إلى ما كانت عليه على جهازك المحمول قبل أن يغيرها هذا التطبيق لأول مرة. وسيتوقف التطبيق بعد ذلك عن إدارة حد الشحن حتى تشغّله مرة أخرى.</value>
+  </data>
+  <data name="ChargeRestoreConfirmYes" xml:space="preserve">
+    <value>استعادة</value>
+  </data>
+  <data name="ChargeStatusBetaOff" xml:space="preserve">
+    <value>لم يتم التحقق من طراز هذا الجهاز المحمول بعد، والاختبار التجريبي متوقف، لذا لا يغيّر التطبيق حد الشحن. للمساعدة في اختباره، شغّل الاختبار التجريبي من الإعدادات.</value>
+  </data>
+  <data name="ChargeStatusNotVerified" xml:space="preserve">
+    <value>لم يتم التحقق من طراز هذا الجهاز المحمول، ولا يمكن للتطبيق إعادة قراءة حد الشحن الخاص به، لذا يبقى حد الشحن للقراءة فقط حتى مع تشغيل الاختبار التجريبي.</value>
+  </data>
+  <data name="ChargeStatusNotDetected" xml:space="preserve">
+    <value>لم يتم العثور على واجهة حد الشحن لهذا الجهاز المحمول، لذا لا يمكن تغيير أي شيء.</value>
+  </data>
+  <data name="ChargeStatusPpmOwns" xml:space="preserve">
+    <value>يتولى Power Plan Manager إدارة حد الشحن على هذا الكمبيوتر، لذا لا يغيّره هذا التطبيق. يجب أن يتحكم تطبيق واحد فقط في الحد: أوقف العناية بالبطارية في Power Plan Manager، أو استمر في استخدامها هناك.</value>
+  </data>
+  <data name="ChargeStatusPpmUnconfirmed" xml:space="preserve">
+    <value>تعذر التأكد من إيقاف التحكم في الشحن داخل Power Plan Manager، لذا لا يغيّر هذا التطبيق الحد. افتح Power Plan Manager وتأكد من إيقاف العناية بالبطارية فيه، ثم حاول مرة أخرى.</value>
+  </data>
+  <data name="ChargeStatusNoBattery" xml:space="preserve">
+    <value>لا يحتوي هذا الكمبيوتر على بطارية. تطبيق Battery Care مخصص للأجهزة المحمولة.</value>
+  </data>
+  <data name="ChargeStatusMonitorMode" xml:space="preserve">
+    <value>وضع المراقبة. لا يوفر هذا الجهاز المحمول حد شحن يمكن للتطبيق استخدامه بأمان، لذا لم يتم تغيير أي شيء. لا تزال الصحة وتدفق الطاقة والسجل تعمل.</value>
+  </data>
+  <data name="ChargeStatusOneStepMissing" xml:space="preserve">
+    <value>يدعم جهازك المحمول حد الشحن، لكن برنامج تشغيل إدارة الطاقة الخاص بالشركة المصنعة غير مثبّت. ثبّته، ثم تحقق مرة أخرى.</value>
+  </data>
+  <data name="ChargeStatusStateFileUnusable" xml:space="preserve">
+    <value>تعذر قراءة إعدادات الشحن المحفوظة للتطبيق، لذا لا يغيّر أي شيء. أعد ضبط حالة التطبيق أدناه للبدء من جديد. لا يتم المساس بإعدادات جهازك المحمول.</value>
+  </data>
+  <data name="ChargeStatusWriting" xml:space="preserve">
+    <value>جارٍ تغيير حد الشحن والتحقق من استجابة جهازك المحمول له.</value>
+  </data>
+  <data name="ChargeStatusNeedsElevation" xml:space="preserve">
+    <value>يتطلب التغيير الأخير موافقة المسؤول. لم يتم تغيير أي شيء.</value>
+  </data>
+  <data name="ChargeStatusCancelled" xml:space="preserve">
+    <value>تم إلغاء مطالبة المسؤول. لم يتم تغيير أي شيء.</value>
+  </data>
+  <data name="ChargeStatusReadBackMismatch" xml:space="preserve">
+    <value>لم يُبلغ جهازك المحمول عن الإعداد الجديد بعد التغيير، لذا قد لا يعمل الحد. لم يُعد التطبيق المحاولة.</value>
+  </data>
+  <data name="ChargeStatusChangedElsewhere" xml:space="preserve">
+    <value>تم تغيير حد الشحن لجهازك المحمول من خارج هذا التطبيق. اختر الإعداد الذي تريد الاحتفاظ به.</value>
+  </data>
+  <data name="ChargeStatusReapplyFailed" xml:space="preserve">
+    <value>حاول التطبيق إعادة حد الشحن لكن جهازك المحمول لم يقبله. لن يعيد التطبيق المحاولة من تلقاء نفسه.</value>
+  </data>
+  <data name="ChargeStatusNeedsReapply" xml:space="preserve">
+    <value>لم يُعد تشغيل حد الشحن بعد. أعده عندما تكون مستعدًا.</value>
+  </data>
+  <data name="ChargeStatusTopUp" xml:space="preserve">
+    <value>جارٍ الشحن الكامل حتى 100%. أثناء تشغيل التطبيق، يعود حد {0}% عندما تمتلئ البطارية أو عند {1}.</value>
+  </data>
+  <data name="ChargeStatusUnreadable" xml:space="preserve">
+    <value>لا يمكن للتطبيق قراءة حد الشحن من جهازك المحمول حاليًا، لذا لا يمكنه تحديد ما إذا كان قيد التشغيل.</value>
+  </data>
+  <data name="ChargeStatusOn" xml:space="preserve">
+    <value>حد الشحن قيد التشغيل. يتوقف جهازك المحمول عن الشحن قرب {0}% ويثبت عنده، حتى عند إغلاق هذا التطبيق.</value>
+  </data>
+  <data name="ChargeStatusOff" xml:space="preserve">
+    <value>حد الشحن متوقف. يشحن جهازك المحمول حتى 100%.</value>
+  </data>
+  <data name="OverviewLimitTick" xml:space="preserve">
+    <value>الحد {0}%</value>
+  </data>
+  <data name="OverviewTodayTitle.Text" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="OverviewTodayEmptyTitle" xml:space="preserve">
+    <value>يوم هادئ حتى الآن</value>
+  </data>
+  <data name="OverviewTodayEmpty" xml:space="preserve">
+    <value>ستظهر هنا لحظات الشحن والتوصيل بالكهرباء وانخفاض البطارية فور حدوثها.</value>
+  </data>
+  <data name="OverviewTodayEmptyAction" xml:space="preserve">
+    <value>عرض السجل</value>
+  </data>
+  <data name="TodayUnplugged" xml:space="preserve">
+    <value>تم فصل الشاحن عند {0}</value>
+  </data>
+  <data name="TodayPluggedIn" xml:space="preserve">
+    <value>تم توصيل الشاحن عند {0}</value>
+  </data>
+  <data name="TodayChargingStarted" xml:space="preserve">
+    <value>بدأ الشحن عند {0}</value>
+  </data>
+  <data name="TodayChargingStopped" xml:space="preserve">
+    <value>توقف الشحن عند {0}</value>
+  </data>
+  <data name="ChargeResultApplied" xml:space="preserve">
+    <value>تم. يُبلغ جهازك المحمول عن الإعداد الجديد.</value>
+  </data>
+  <data name="ChargeResultNotConfirmed" xml:space="preserve">
+    <value>تم إجراء التغيير والتحقق منه بصلاحيات المسؤول، لكن التطبيق لم يتمكن من إعادة قراءته بنفسه.</value>
+  </data>
+  <data name="ChargeResultNeedsElevation" xml:space="preserve">
+    <value>يتطلب هذا التغيير موافقة المسؤول. لم يتم تغيير أي شيء.</value>
+  </data>
+  <data name="ChargeResultCancelled" xml:space="preserve">
+    <value>تم إلغاء مطالبة المسؤول. لم يتم تغيير أي شيء.</value>
+  </data>
+  <data name="ChargeResultMismatch" xml:space="preserve">
+    <value>لم يُبلغ جهازك المحمول عن الإعداد الجديد بعد التغيير، لذا قد لا يكون قد نجح. لم يُعد التطبيق المحاولة. {0}</value>
+  </data>
+  <data name="ChargeResultBusy" xml:space="preserve">
+    <value>لا يزال هناك تغيير آخر قيد التنفيذ.</value>
+  </data>
+  <data name="ChargeResultNothingToRestore" xml:space="preserve">
+    <value>لم يغيّر هذا التطبيق إعدادات الشحن لجهازك المحمول، لذا لا يوجد شيء لاستعادته.</value>
+  </data>
+  <data name="ChargeResultFailed" xml:space="preserve">
+    <value>لم ينجح التغيير. {0}</value>
+  </data>
+  <data name="ChargeNoticeReapplyTitle" xml:space="preserve">
+    <value>لم يعد حد الشحن بعد</value>
+  </data>
+  <data name="ChargeNoticeReapplyText" xml:space="preserve">
+    <value>تعذر على التطبيق إعادة حد الشحن من تلقاء نفسه. قد يحتاج إلى موافقة المسؤول.</value>
+  </data>
+  <data name="ChargeNoticeReapplyFailedText" xml:space="preserve">
+    <value>حاول التطبيق إعادة حد الشحن، لكن جهازك المحمول لم يقبل التغيير. لا يعيد التطبيق المحاولة من تلقاء نفسه.</value>
+  </data>
+  <data name="ChargeNoticePutBack" xml:space="preserve">
+    <value>أعده</value>
+  </data>
+  <data name="ChargeResetText.Text" xml:space="preserve">
+    <value>تعذر قراءة حالة حد الشحن المحفوظة للتطبيق. لا تزال استعادة افتراضيات الجهاز تعمل. للبدء من جديد، أعد ضبط حالة التطبيق: يُحفظ الملف باسم جديد، ولا يُحذف أي شيء، ولا تتغير إعدادات جهازك المحمول.</value>
+  </data>
+  <data name="ChargeResetButton.Content" xml:space="preserve">
+    <value>إعادة ضبط حالة التطبيق</value>
+  </data>
+  <data name="ChargeNoticeChangedTitle" xml:space="preserve">
+    <value>تم تغيير حد الشحن من خارج هذا التطبيق</value>
+  </data>
+  <data name="ChargeNoticeUseApp" xml:space="preserve">
+    <value>استخدام إعداد التطبيق</value>
+  </data>
+  <data name="ChargeNoticeKeepLaptop" xml:space="preserve">
+    <value>الاحتفاظ بإعداد الجهاز</value>
+  </data>
+  <data name="SettingsDeviceSupportTitle.Text" xml:space="preserve">
+    <value>دعم الجهاز</value>
+  </data>
+  <data name="SettingsCrashTitle.Text" xml:space="preserve">
+    <value>الخصوصية</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.Content" xml:space="preserve">
+    <value>ما الذي يُرسل</value>
+  </data>
+  <data name="CrashWhatsSent" xml:space="preserve">
+    <value>ما الذي يُرسل</value>
+  </data>
+  <data name="SettingsCrashSwitch.Header" xml:space="preserve">
+    <value>إرسال تقارير الأعطال المجهولة</value>
+  </data>
+  <data name="SettingsCrashSwitch.OnContent" xml:space="preserve">
+    <value>تشغيل</value>
+  </data>
+  <data name="SettingsCrashSwitch.OffContent" xml:space="preserve">
+    <value>إيقاف</value>
+  </data>
+  <data name="SettingsCrashNote.Text" xml:space="preserve">
+    <value>مفعّل افتراضيًا، ويمكنك إيقافه في أي وقت. يحتوي التقرير على الخطأ وموضع حدوثه في التطبيق. لا يتضمن أبدًا أسماء الملفات أو المسارات، أو اسمك، أو اسم الكمبيوتر، أو عنوان IP، أو الأرقام التسلسلية للبطارية، أو سجل البطارية. تُحفظ التقارير لمدة 90 يومًا.</value>
+  </data>
+  <data name="SettingsBetaSwitch.Header" xml:space="preserve">
+    <value>المساعدة في اختبار حد الشحن على علامات تجارية أخرى (تجريبي)</value>
+  </data>
+  <data name="SettingsBetaSwitch.OnContent" xml:space="preserve">
+    <value>تشغيل</value>
+  </data>
+  <data name="SettingsBetaSwitch.OffContent" xml:space="preserve">
+    <value>إيقاف</value>
+  </data>
+  <data name="SettingsBetaWarning.Text" xml:space="preserve">
+    <value>يتيح الاختبار التجريبي للتطبيق تغيير حد الشحن على الأجهزة المحمولة التي لم يتم التحقق منها بعد. يستخدم إعدادات البرنامج الثابت الخاصة بالشركة المصنعة، ويعيد قراءة كل تغيير، ويرفض أي تغيير يتعذر إعادة قراءته. وجود كلمة مرور للبرنامج الثابت يوقف ذلك. تراجع عن أي تغيير عبر «استعادة افتراضيات الجهاز»، أو من إعدادات البرنامج الثابت لجهازك.</value>
+  </data>
+  <data name="SettingsBetaReadOnly.Text" xml:space="preserve">
+    <value>تبقى أجهزة ASUS المحمولة للقراءة فقط حتى في الوضع التجريبي، لأن برنامجها الثابت لا يمكنه الإبلاغ عن الحد الحالي.</value>
+  </data>
+  <data name="SettingsBetaConfirmTitle" xml:space="preserve">
+    <value>تشغيل الاختبار التجريبي؟</value>
+  </data>
+  <data name="SettingsBetaConfirmText" xml:space="preserve">
+    <value>لم يتم التحقق من طراز جهازك المحمول مع هذا التطبيق. يتيح تشغيل هذا الخيار للتطبيق تغيير إعداد شحن في البرنامج الثابت لم يتم التحقق منه إلا على طرز أخرى. يحفظ التطبيق القيم الأصلية أولًا، ويعيد قراءة كل تغيير، ولا يعيد أبدًا محاولة تغيير فاشل. إذا بدا أي شيء غير صحيح، استخدم «استعادة افتراضيات الجهاز» أو إعدادات البرنامج الثابت لجهازك.</value>
+  </data>
+  <data name="SettingsBetaConfirmYes" xml:space="preserve">
+    <value>تشغيل الاختبار التجريبي</value>
+  </data>
+  <data name="SettingsBetaOffTitle" xml:space="preserve">
+    <value>إيقاف الاختبار التجريبي؟</value>
+  </data>
+  <data name="SettingsBetaOffText" xml:space="preserve">
+    <value>تبقى التغييرات التي أجراها التطبيق أثناء الاختبار التجريبي على جهازك المحمول. للتراجع عنها، استخدم «استعادة افتراضيات الجهاز» في صفحة الشحن قبل إيقاف الاختبار التجريبي.</value>
+  </data>
+  <data name="SettingsBetaOffYes" xml:space="preserve">
+    <value>إيقاف</value>
+  </data>
+  <data name="SettingsBetaFailed" xml:space="preserve">
+    <value>تعذر تغيير الإعداد. {0}</value>
+  </data>
+  <data name="WindowTitleSimulated" xml:space="preserve">
+    <value>بطارية محاكاة</value>
+  </data>
+  <data name="FlyoutLimitTitle" xml:space="preserve">
+    <value>حد الشحن</value>
+  </data>
+  <data name="FlyoutLimitOn" xml:space="preserve">
+    <value>يثبت قرب {0}% على هذا الجهاز المحمول</value>
+  </data>
+  <data name="FlyoutLimitOff" xml:space="preserve">
+    <value>يشحن حتى 100%</value>
+  </data>
+  <data name="FlyoutLimitFailed" xml:space="preserve">
+    <value>لم يتم تغيير الحد. افتح Battery Care Portal للتفاصيل.</value>
+  </data>
+  <data name="FlyoutBusy" xml:space="preserve">
+    <value>لا يزال هناك تغيير آخر قيد التنفيذ. حاول مرة أخرى بعد لحظة.</value>
+  </data>
+  <data name="FlyoutMayHaveChanged" xml:space="preserve">
+    <value>لم يكتمل التغيير، لذا ربما تغيّر الحد. افتح Battery Care Portal للتحقق منه.</value>
+  </data>
+  <data name="FlyoutOpen" xml:space="preserve">
+    <value>فتح Battery Care Portal</value>
+  </data>
+  <data name="FlyoutNoBattery" xml:space="preserve">
+    <value>لم يتم العثور على بطارية.</value>
+  </data>
+  <data name="TrayTipSentence" xml:space="preserve">
+    <value>{0}% · {1}</value>
+  </data>
+  <data name="ChargeTopUpTitle.Text" xml:space="preserve">
+    <value>شحن كامل مؤقت</value>
+  </data>
+  <data name="ChargeTopUpText" xml:space="preserve">
+    <value>اشحن إلى 100% لمرة واحدة، ثم عد إلى الحد. أثناء عمل التطبيق في شريط النظام، يعود الحد عند امتلاء البطارية أو بعد {0} ساعات.</value>
+  </data>
+  <data name="ChargeTopUpRunning" xml:space="preserve">
+    <value>جارٍ الشحن الكامل الآن. أثناء عمل التطبيق، يعود الحد عند امتلاء البطارية أو عند {0}. «إيقاف الشحن الكامل» يعيده الآن.</value>
+  </data>
+  <data name="ChargeTopUpButton.Content" xml:space="preserve">
+    <value>شحن حتى 100%</value>
+  </data>
+  <data name="ChargeTopUpStop.Content" xml:space="preserve">
+    <value>إيقاف الشحن الكامل</value>
+  </data>
+  <data name="FlyoutTopUp" xml:space="preserve">
+    <value>شحن حتى 100%</value>
+  </data>
+  <data name="FlyoutStopTopUp" xml:space="preserve">
+    <value>إيقاف الشحن الكامل</value>
+  </data>
+  <data name="ToastLimitReachedTitle" xml:space="preserve">
+    <value>التثبيت عند {0}%</value>
+  </data>
+  <data name="ToastLimitReachedText" xml:space="preserve">
+    <value>أوقف جهازك المحمول الشحن عند الحد. تستريح البطارية أثناء بقائك متصلًا بالشاحن.</value>
+  </data>
+  <data name="ToastUnplugTitle" xml:space="preserve">
+    <value>البطارية عند {0}%</value>
+  </data>
+  <data name="ToastUnplugText" xml:space="preserve">
+    <value>يمكنك فصل الشاحن الآن. يواصل هذا الجهاز المحمول الشحن لأنه لا يملك حد شحن يمكن للتطبيق استخدامه.</value>
+  </data>
+  <data name="ToastPlugInTitle" xml:space="preserve">
+    <value>البطارية عند {0}%</value>
+  </data>
+  <data name="ToastPlugInText" xml:space="preserve">
+    <value>صِل الشاحن قريبًا.</value>
+  </data>
+  <data name="ToastTopUpFullTitle" xml:space="preserve">
+    <value>البطارية ممتلئة</value>
+  </data>
+  <data name="ToastTopUpFullText" xml:space="preserve">
+    <value>اكتمل الشحن الكامل. عاد حد {0}% للعمل.</value>
+  </data>
+  <data name="ToastTopUpEndedTitle" xml:space="preserve">
+    <value>انتهى الشحن الكامل</value>
+  </data>
+  <data name="ToastTopUpEndedText" xml:space="preserve">
+    <value>انتهى وقت الشحن الكامل عند {1}%. عاد حد {0}% للعمل.</value>
+  </data>
+  <data name="SettingsNotificationsTitle.Text" xml:space="preserve">
+    <value>الإشعارات</value>
+  </data>
+  <data name="SettingsNotifyLimit.Header" xml:space="preserve">
+    <value>بلوغ الحد</value>
+  </data>
+  <data name="SettingsNotifyPlugIn" xml:space="preserve">
+    <value>التوصيل بالشاحن عند {0}%</value>
+  </data>
+  <data name="SettingsNotifyTopUp.Header" xml:space="preserve">
+    <value>اكتمال الشحن الكامل</value>
+  </data>
+  <data name="SettingsNotificationsNote.Text" xml:space="preserve">
+    <value>تتطلب الإشعارات عمل التطبيق في شريط النظام. لا تصدر أي صوت، ويظهر كل نوع مرة واحدة على الأكثر كل 30 دقيقة. في الجهاز المحمول الذي لا يملك حد شحن يمكن للتطبيق استخدامه، يذكّرك إشعار «بلوغ الحد» بفصل الشاحن بدلًا من ذلك.</value>
+  </data>
+  <data name="SettingsNotifyFailed" xml:space="preserve">
+    <value>تعذر حفظ الإعداد. {0}</value>
+  </data>
+  <data name="PFStateCharging" xml:space="preserve">
+    <value>قيد الشحن</value>
+  </data>
+  <data name="PFStatePluggedIn" xml:space="preserve">
+    <value>متصل بالشاحن</value>
+  </data>
+  <data name="PFStateOnBattery" xml:space="preserve">
+    <value>على البطارية</value>
+  </data>
+  <data name="PFStateNoBattery" xml:space="preserve">
+    <value>لا توجد بطارية</value>
+  </data>
+  <data name="PFLineCharging" xml:space="preserve">
+    <value>يرسل الشاحن {0} إلى البطارية.</value>
+  </data>
+  <data name="PFLinePluggedIn" xml:space="preserve">
+    <value>الشاحن متصل والبطارية لا تستقبل شحنًا.</value>
+  </data>
+  <data name="PFLineOnBattery" xml:space="preserve">
+    <value>ترسل البطارية {0} إلى الجهاز المحمول.</value>
+  </data>
+  <data name="PFLineNoBattery" xml:space="preserve">
+    <value>لا يحتوي هذا الكمبيوتر على بطارية، لذا لا يوجد تدفق طاقة لعرضه.</value>
+  </data>
+  <data name="PFSystemNotReported" xml:space="preserve">
+    <value>لا يُبلغ هذا الجهاز المحمول عن الطاقة الواصلة إليه.</value>
+  </data>
+  <data name="PFBatteryNotReported" xml:space="preserve">
+    <value>لا تُبلغ البطارية عن طاقتها.</value>
+  </data>
+  <data name="PFTimeLeft" xml:space="preserve">
+    <value>متبقي {0} على البطارية.</value>
+  </data>
+  <data name="HeatSwitchHeader" xml:space="preserve">
+    <value>التخفيف من الشحن عند سخونة البطارية</value>
+  </data>
+  <data name="HeatNow" xml:space="preserve">
+    <value>البطارية الآن {0} · يتفعل فوق {1} · يعود للوضع الطبيعي عند {2}</value>
+  </data>
+  <data name="HeatNoReading" xml:space="preserve">
+    <value>لا يُبلغ هذا الجهاز المحمول عن درجة حرارة البطارية، لذا لا تتوفر الحماية من الحرارة هنا.</value>
+  </data>
+  <data name="HeatThresholdTitle" xml:space="preserve">
+    <value>الحد الحراري</value>
+  </data>
+  <data name="HeatThresholdRange" xml:space="preserve">
+    <value>30 إلى 60 °م</value>
+  </data>
+  <data name="HeatWhatTitle" xml:space="preserve">
+    <value>ما يفعله على هذا الجهاز المحمول</value>
+  </data>
+  <data name="HeatBehPause" xml:space="preserve">
+    <value>أثناء تشغيل الشحن الكامل وبقاء البطارية أعلى من الحد الحراري لفحصين متتاليين، يُنهي الشحن الكامل مبكرًا ويعيد تشغيل حد الشحن، ويخبرك بذلك. لا يوقف الشحن مؤقتًا ولا يغيّر أي شيء آخر.</value>
+  </data>
+  <data name="HeatBehTopUp" xml:space="preserve">
+    <value>أثناء تشغيل الشحن الكامل وبقاء البطارية أعلى من الحد الحراري لفحصين متتاليين، يُنهي الشحن الكامل مبكرًا ويعيد تشغيل حد الشحن، ويخبرك بذلك. لا يمكن لهذا الجهاز المحمول إيقاف الشحن مؤقتًا، لذا لا يدعي التطبيق ذلك ولا يفعل أي شيء آخر.</value>
+  </data>
+  <data name="HeatBehMonitor" xml:space="preserve">
+    <value>لا يمكن للتطبيق تغيير حد الشحن على هذا الجهاز المحمول، لذا يقتصر دوره على عرض درجة الحرارة وتذكيرك.</value>
+  </data>
+  <data name="HeatEndTopUpSwitch.Header" xml:space="preserve">
+    <value>إنهاء الشحن الكامل مبكرًا عندما تكون البطارية دافئة</value>
+  </data>
+  <data name="ToastTopUpHotTitle" xml:space="preserve">
+    <value>انتهى الشحن الكامل مبكرًا لأن البطارية كانت دافئة</value>
+  </data>
+  <data name="ToastTopUpHotText" xml:space="preserve">
+    <value>عاد حد {0}% للعمل.</value>
+  </data>
+  <data name="HeatNotActive" xml:space="preserve">
+    <value>هذا هو الإجراء التلقائي الوحيد. خارج الشحن الكامل يعرض التطبيق درجة الحرارة فقط ويحفظ الحد الحراري.</value>
+  </data>
+  <data name="HeatScaleNow" xml:space="preserve">
+    <value>{0} الآن</value>
+  </data>
+  <data name="HeatScaleThreshold" xml:space="preserve">
+    <value>الحد {0}</value>
+  </data>
+  <data name="HeatScaleAria" xml:space="preserve">
+    <value>مقياس الحرارة من 20 إلى 60 درجة، البطارية عند {0}، الحد عند {1}</value>
+  </data>
+  <data name="HeatUnknown" xml:space="preserve">
+    <value>غير معروف</value>
+  </data>
+  <data name="HistoryRangeDay" xml:space="preserve">
+    <value>آخر 24 ساعة</value>
+  </data>
+  <data name="HistoryRangeWeek" xml:space="preserve">
+    <value>آخر 7 أيام</value>
+  </data>
+  <data name="HistoryRangeMonth" xml:space="preserve">
+    <value>آخر 30 يومًا</value>
+  </data>
+  <data name="HistoryLevelTitle" xml:space="preserve">
+    <value>مستوى الشحن</value>
+  </data>
+  <data name="HistoryWattsTitle" xml:space="preserve">
+    <value>طاقة البطارية</value>
+  </data>
+  <data name="HistoryHealthTitle" xml:space="preserve">
+    <value>صحة البطارية</value>
+  </data>
+  <data name="HistoryShowTable" xml:space="preserve">
+    <value>عرض كجدول</value>
+  </data>
+  <data name="HistoryShowChart" xml:space="preserve">
+    <value>عرض كمخطط</value>
+  </data>
+  <data name="HistoryNoData" xml:space="preserve">
+    <value>لم يُسجل أي شيء لهذه الفترة بعد. يسجل التطبيق مرة كل دقيقة أثناء عمله.</value>
+  </data>
+  <data name="HistoryNoWatts" xml:space="preserve">
+    <value>لا يُبلغ هذا الجهاز المحمول عن طاقة البطارية، لذا لا يوجد شيء لرسمه.</value>
+  </data>
+  <data name="HistoryNoHealth" xml:space="preserve">
+    <value>لم تُسجل أي قيمة لصحة البطارية بعد. تُحفظ قيمة واحدة يوميًا عندما يُبلغ عنها الجهاز المحمول.</value>
+  </data>
+  <data name="HistoryStartedNote" xml:space="preserve">
+    <value>يبدأ السجل في {0}. الوقت الذي يسبقه فارغ.</value>
+  </data>
+  <data name="HistorySimulatedNote" xml:space="preserve">
+    <value>بيانات تجريبية للبطارية المحاكاة. لا يتم حفظها.</value>
+  </data>
+  <data name="HistoryLevelSummary" xml:space="preserve">
+    <value>مستوى الشحن، {0}. الأحدث {1}، الأدنى {2}، الأعلى {3}.</value>
+  </data>
+  <data name="HistoryWattsSummary" xml:space="preserve">
+    <value>طاقة البطارية، {0}. الأحدث {1}، الأدنى {2}، الأعلى {3}. فوق الصفر تشحن البطارية، وتحت الصفر تغذي الجهاز المحمول.</value>
+  </data>
+  <data name="HistoryHealthSummary" xml:space="preserve">
+    <value>صحة البطارية منذ {0}: {1}، والآن {2}، بتغير قدره {3} نقطة{4}.</value>
+  </data>
+  <data name="HistoryHealthSingle" xml:space="preserve">
+    <value>صحة البطارية: {0} في {1}. يتطلب الاتجاه يومين على الأقل.</value>
+  </data>
+  <data name="HistoryHealthNote" xml:space="preserve">
+    <value>الصحة هي تقدير البطارية نفسها: سعة الشحن الكامل مقارنةً بالسعة التصميمية. يستخدم المخطط مقياسًا كاملًا من 0 إلى 100 عن قصد، كي يبدو الفقد البسيط صغيرًا. التذبذبات الطفيفة صعودًا وهبوطًا طبيعية.</value>
+  </data>
+  <data name="HistoryCyclesPart" xml:space="preserve">
+    <value>، {0} دورة</value>
+  </data>
+  <data name="HistoryColTime" xml:space="preserve">
+    <value>الوقت</value>
+  </data>
+  <data name="HistoryColDate" xml:space="preserve">
+    <value>التاريخ</value>
+  </data>
+  <data name="HistoryColAverage" xml:space="preserve">
+    <value>المتوسط</value>
+  </data>
+  <data name="HistoryColLowest" xml:space="preserve">
+    <value>الأدنى</value>
+  </data>
+  <data name="HistoryColHighest" xml:space="preserve">
+    <value>الأعلى</value>
+  </data>
+  <data name="HistoryColHealth" xml:space="preserve">
+    <value>الصحة</value>
+  </data>
+  <data name="HistoryColCycles" xml:space="preserve">
+    <value>الدورات</value>
+  </data>
+  <data name="HistoryCharging" xml:space="preserve">
+    <value>شحن</value>
+  </data>
+  <data name="HistoryDischarging" xml:space="preserve">
+    <value>تفريغ</value>
+  </data>
+  <data name="HistoryTableName" xml:space="preserve">
+    <value>{0} كجدول</value>
+  </data>
+  <data name="PpmCardTitle.Text" xml:space="preserve">
+    <value>خطط الطاقة</value>
+  </data>
+  <data name="PpmCardText.Text" xml:space="preserve">
+    <value>يتولى Battery Care Portal الشحن. ويتولى Power Plan Manager خطط الطاقة والمراوح.</value>
+  </data>
+  <data name="PpmOpen.Content" xml:space="preserve">
+    <value>فتح Power Plan Manager</value>
+  </data>
+  <data name="PpmGet.Content" xml:space="preserve">
+    <value>الحصول على Power Plan Manager</value>
+  </data>
+  <data name="PpmOpenFailed" xml:space="preserve">
+    <value>تعذر فتح Power Plan Manager. {0}</value>
+  </data>
+  <data name="SettingsWelcomeAgain.Content" xml:space="preserve">
+    <value>عرض شاشة الترحيب مرة أخرى</value>
+  </data>
+  <data name="WelcomeHelloTitle" xml:space="preserve">
+    <value>مرحبًا بك في Battery Care Portal</value>
+  </data>
+  <data name="WelcomeWhyBody" xml:space="preserve">
+    <value>إبقاء البطارية دون الامتلاء الكامل لمعظم اليوم يبطئ تآكلها، لتخدمك لفترة أطول. لا يتغير أي شيء حتى تختاره.</value>
+  </data>
+  <data name="WelcomeLimitTitle" xml:space="preserve">
+    <value>اختر حد الشحن</value>
+  </data>
+  <data name="WelcomeLimitTitleOff" xml:space="preserve">
+    <value>حول حد الشحن</value>
+  </data>
+  <data name="WelcomeLimitBody" xml:space="preserve">
+    <value>تُعد نسبة 80% خيارًا جيدًا للاستخدام اليومي: تبقى البطارية دون الامتلاء مع بقاء شحن وفير للاستخدام. يمكنك تغييرها في أي وقت، والشحن حتى 100% عندما تحتاج إلى شحن إضافي.</value>
+  </data>
+  <data name="WelcomeLimitBodyOff" xml:space="preserve">
+    <value>لا يوجد حد شحن للاختيار منه على هذا الجهاز المحمول حاليًا. لا يزال التطبيق يعرض بطاريتك ويرسل التذكيرات.</value>
+  </data>
+  <data name="WelcomeLimitValue" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="WelcomeLimitValueCaption" xml:space="preserve">
+    <value>الحد الذي سيستخدمه هذا التطبيق. لن يتم ضبط أي شيء حتى تضغط على الزر.</value>
+  </data>
+  <data name="WelcomeLimitUnavailableTitle" xml:space="preserve">
+    <value>لماذا لا يوجد زر</value>
+  </data>
+  <data name="WelcomeTrayTitle" xml:space="preserve">
+    <value>اعثر علينا في شريط النظام</value>
+  </data>
+  <data name="WelcomeTrayBody" xml:space="preserve">
+    <value>تظهر أيقونة البطارية بجانب الساعة. انقر عليها لإلقاء نظرة سريعة، أو انقر بزر الماوس الأيمن لفتح القائمة.</value>
+  </data>
+  <data name="WelcomeTrayIllustration" xml:space="preserve">
+    <value>رسم توضيحي لزاوية شريط المهام مع أيقونة Battery Care Portal بجانب الساعة</value>
+  </data>
+  <data name="WelcomeCrashLine" xml:space="preserve">
+    <value>أرسل تقارير الأعطال ليتم إصلاح المشاكل بسرعة. لا تتضمن أبدًا ملفاتك أو اسمك.</value>
+  </data>
+  <data name="WelcomeCrashLinkName" xml:space="preserve">
+    <value>ما الذي يُرسل في تقارير الأعطال</value>
+  </data>
+  <data name="WelcomeCrashSent" xml:space="preserve">
+    <value>ما يُرسل: تقرير تقني عما حدث، مع إصداري التطبيق وWindows.</value>
+  </data>
+  <data name="WelcomeCrashNotSent" xml:space="preserve">
+    <value>لا يُرسل أبدًا: ملفاتك، أو أسماء الملفات أو المجلدات، أو اسمك أو حسابك، أو عنوان IP الخاص بك.</value>
+  </data>
+  <data name="WelcomeCrashRetention" xml:space="preserve">
+    <value>تُحفظ التقارير لمدة 90 يومًا. يمكنك إيقاف ذلك بالمفتاح الآن أو لاحقًا من الإعدادات.</value>
+  </data>
+  <data name="WelcomeCrashPrivacy" xml:space="preserve">
+    <value>اقرأ صفحة الخصوصية</value>
+  </data>
+  <data name="WelcomeStartupText" xml:space="preserve">
+    <value>الفتح في شريط النظام عند تسجيل الدخول. متوقف ما لم تشغّله.</value>
+  </data>
+  <data name="WelcomeRemindersTitle" xml:space="preserve">
+    <value>التذكيرات</value>
+  </data>
+  <data name="WelcomeRemindersText" xml:space="preserve">
+    <value>بلوغ الحد، التوصيل عند انخفاض البطارية، اكتمال الشحن الكامل. اختر ما يناسبك من الإعدادات.</value>
+  </data>
+  <data name="WelcomeFreeLine" xml:space="preserve">
+    <value>كل ما في التطبيق مجاني.</value>
+  </data>
+  <data name="WelcomeMoreBelow" xml:space="preserve">
+    <value>المزيد بالأسفل</value>
+  </data>
+  <data name="FirstRunSkip" xml:space="preserve">
+    <value>تخطي الآن</value>
+  </data>
+  <data name="FirstRunRecommended" xml:space="preserve">
+    <value>ابدأ بالإعدادات الموصى بها</value>
+  </data>
+  <data name="FirstRunWindowTitle" xml:space="preserve">
+    <value>مرحبًا بك في Battery Care Portal</value>
+  </data>
+  <data name="FirstRunPrefsTitle" xml:space="preserve">
+    <value>اجعله لك</value>
+  </data>
+  <data name="FirstRunTrayText" xml:space="preserve">
+    <value>يعمل Battery Care Portal في شريط النظام، بجانب الساعة. إذا لم ترَ أيقونة البطارية، فافتح سهم الأيقونات المخفية. انقر عليها للنافذة السريعة، أو بزر الماوس الأيمن للقائمة.</value>
+  </data>
+  <data name="FirstRunFreeText" xml:space="preserve">
+    <value>كل ما في التطبيق مجاني. لا شيء للشراء ولا شيء لفتحه.</value>
+  </data>
+  <data name="FirstRunBack" xml:space="preserve">
+    <value>السابق</value>
+  </data>
+  <data name="FirstRunNext" xml:space="preserve">
+    <value>التالي</value>
+  </data>
+  <data name="FirstRunDone" xml:space="preserve">
+    <value>تم</value>
+  </data>
+  <data name="FirstRunStepOf" xml:space="preserve">
+    <value>الخطوة {0} من {1}</value>
+  </data>
+  <data name="FirstRunWelcomeTitle" xml:space="preserve">
+    <value>مرحبًا بك في Battery Care Portal</value>
+  </data>
+  <data name="FirstRunWelcomeText" xml:space="preserve">
+    <value>يحافظ هذا التطبيق على صحة بطارية جهازك المحمول. يمكنه إبقاء الشحن عند مستوى أقل، وتذكيرك بوقت فصل الشاحن، وعرض حالة البطارية. لا يتغير أي شيء حتى تختاره، ويمكنك تخطي أي خطوة.</value>
+  </data>
+  <data name="FirstRunCheckTitle" xml:space="preserve">
+    <value>جهازك المحمول</value>
+  </data>
+  <data name="FirstRunChecking" xml:space="preserve">
+    <value>جارٍ التحقق مما يدعمه جهازك المحمول. لا يتم تغيير أي شيء.</value>
+  </data>
+  <data name="FirstRunActionOfferChargeLimit" xml:space="preserve">
+    <value>خبر سار: حد الشحن يعمل على هذا الجهاز المحمول. تتيح لك الخطوة التالية تشغيله.</value>
+  </data>
+  <data name="FirstRunActionPowerPlanManagerOwnsCharging" xml:space="preserve">
+    <value>حد الشحن يعمل على هذا الجهاز المحمول، لكن Power Plan Manager يدير الشحن بالفعل. يجب أن يضبط الحد تطبيق واحد فقط، لذا يتركه هذا التطبيق لـ Power Plan Manager.</value>
+  </data>
+  <data name="FirstRunActionInstallMakerDriver" xml:space="preserve">
+    <value>تبقى خطوة واحدة مفقودة: لم يتم العثور على برنامج البطارية أو برنامج التشغيل الخاص بالشركة المصنعة. ثبّته من الشركة المصنعة لجهازك أو عبر Windows Update، ثم استخدم «التحقق مرة أخرى» في صفحة نظرة عامة. وحتى ذلك الحين يعرض التطبيق بطاريتك ويرسل التذكيرات.</value>
+  </data>
+  <data name="FirstRunActionConsiderBetaTesting" xml:space="preserve">
+    <value>جهازك المحمول موجود في قائمة الاختبار لدينا، لذا يبقى حد الشحن متوقفًا حاليًا. يمكنك المساعدة في اختباره من الإعدادات. وحتى ذلك الحين يعرض التطبيق بطاريتك ويرسل التذكيرات.</value>
+  </data>
+  <data name="FirstRunActionUseReminders" xml:space="preserve">
+    <value>لا يحتوي هذا الجهاز المحمول على حد شحن يمكن للتطبيق استخدامه. سيعرض بطاريتك ويذكّرك بفصل الشاحن.</value>
+  </data>
+  <data name="FirstRunActionNothingToDo" xml:space="preserve">
+    <value>لم يتم العثور على بطارية، لذا لا يوجد ما تتم العناية به على هذا الجهاز.</value>
+  </data>
+  <data name="FirstRunLimitTitle" xml:space="preserve">
+    <value>تشغيل حد الشحن؟</value>
+  </data>
+  <data name="FirstRunLimitText" xml:space="preserve">
+    <value>يحفظ الجهاز المحمول الحد بنفسه، حتى عند إغلاق هذا التطبيق. يمكنك الشحن حتى 100% في أي وقت، كما تتوفر «استعادة افتراضيات الجهاز» دائمًا. قد يطلب Windows الإذن.</value>
+  </data>
+  <data name="FirstRunLimitTurnOn" xml:space="preserve">
+    <value>تشغيل حد الشحن</value>
+  </data>
+  <data name="FirstRunLimitDone" xml:space="preserve">
+    <value>تم تشغيل حد الشحن.</value>
+  </data>
+  <data name="FirstRunLimitNotDone" xml:space="preserve">
+    <value>لم يتم تغيير الحد. {0} يمكنك المحاولة مرة أخرى في صفحة الشحن.</value>
+  </data>
+  <data name="FirstRunLimitNotDoneNoReason" xml:space="preserve">
+    <value>لم يتم تغيير الحد. يمكنك المحاولة مرة أخرى في صفحة الشحن.</value>
+  </data>
+  <data name="FirstRunPpmTitle" xml:space="preserve">
+    <value>Power Plan Manager</value>
+  </data>
+  <data name="FirstRunPpmText" xml:space="preserve">
+    <value>تطبيق Power Plan Manager مثبّت ووضع العناية بالبطارية فيه قيد التشغيل، لذا هو من يضبط حد الشحن. لن يكتب Battery Care Portal الحد ما دام يفعل ذلك. يمكنك إيقاف ذلك من Power Plan Manager إذا أردت أن يتولى هذا التطبيق المهمة.</value>
+  </data>
+  <data name="FirstRunStartupTitle" xml:space="preserve">
+    <value>البدء مع Windows؟</value>
+  </data>
+  <data name="FirstRunStartupText" xml:space="preserve">
+    <value>ابدأ في شريط النظام عند تسجيل الدخول لمتابعة التذكيرات وحد الشحن. هذا الخيار متوقف ما لم تشغّله.</value>
+  </data>
+  <data name="FirstRunStartupSwitch" xml:space="preserve">
+    <value>البدء مع Windows</value>
+  </data>
+  <data name="FirstRunStartupBlocked" xml:space="preserve">
+    <value>أوقف Windows هذا الخيار في إعدادات بدء التشغيل، لذا لا يمكن تشغيله من هنا.</value>
+  </data>
+  <data name="FirstRunStartupFailed" xml:space="preserve">
+    <value>تعذر تشغيل البدء مع Windows. {0}</value>
+  </data>
+  <data name="FirstRunNotifyTitle" xml:space="preserve">
+    <value>الإشعارات</value>
+  </data>
+  <data name="FirstRunNotifyText" xml:space="preserve">
+    <value>اختر التذكيرات التي تريدها. لا تصدر أي صوت.</value>
+  </data>
+  <data name="FirstRunNotifyLimit" xml:space="preserve">
+    <value>بلوغ الحد</value>
+  </data>
+  <data name="FirstRunNotifyPlugIn" xml:space="preserve">
+    <value>التوصيل بالشاحن عند انخفاض البطارية</value>
+  </data>
+  <data name="FirstRunNotifyTopUp" xml:space="preserve">
+    <value>اكتمال الشحن الكامل</value>
+  </data>
+  <data name="FirstRunCrashTitle" xml:space="preserve">
+    <value>تقارير الأعطال</value>
+  </data>
+  <data name="FirstRunCrashText" xml:space="preserve">
+    <value>أرسل تقارير أعطال مجهولة لإصلاح المشاكل بشكل أسرع. لا يُرسل أي شيء شخصي، ويمكنك إيقاف ذلك في أي وقت.</value>
+  </data>
+  <data name="FirstRunCrashSwitch" xml:space="preserve">
+    <value>إرسال تقارير الأعطال المجهولة</value>
+  </data>
+  <data name="FirstRunFinishTitle" xml:space="preserve">
+    <value>أنت جاهز</value>
+  </data>
+  <data name="FirstRunFinishText" xml:space="preserve">
+    <value>اعثر على التطبيق في شريط النظام في أي وقت. يمكنك تغيير كل شيء في الإعدادات، كما يتوفر هناك خيار «عرض شاشة الترحيب مرة أخرى».</value>
+  </data>
+  <data name="SettingsAboutTitle.Text" xml:space="preserve">
+    <value>حول</value>
+  </data>
+  <data name="SettingsAboutVersion" xml:space="preserve">
+    <value>الإصدار {0}</value>
+  </data>
+  <data name="SettingsAboutLicence" xml:space="preserve">
+    <value>مجاني — جميع الميزات مشمولة</value>
+  </data>
+  <data name="SettingsAboutCopy" xml:space="preserve">
+    <value>نسخ</value>
+  </data>
+  <data name="SettingsAboutCopyName" xml:space="preserve">
+    <value>نسخ الإصدار</value>
+  </data>
+  <data name="SettingsAboutWhatsNew" xml:space="preserve">
+    <value>الجديد</value>
+  </data>
+  <data name="SettingsAboutEmail" xml:space="preserve">
+    <value>راسلنا</value>
+  </data>
+  <data name="SettingsAboutFeedback" xml:space="preserve">
+    <value>إرسال ملاحظات</value>
+  </data>
+  <data name="SettingsAboutPrivacy" xml:space="preserve">
+    <value>سياسة الخصوصية</value>
+  </data>
+  <data name="SettingsAboutDataFolder" xml:space="preserve">
+    <value>فتح مجلد البيانات</value>
+  </data>
+  <data name="SettingsAboutFailed" xml:space="preserve">
+    <value>تعذر فتح ذلك. {0}</value>
+  </data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>الجديد</value>
+  </data>
+  <data name="WhatsNewHeading" xml:space="preserve">
+    <value>الجديد في {0}</value>
+  </data>
+  <data name="WhatsNewClose" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="WhatsNewShowMe" xml:space="preserve">
+    <value>أرني</value>
+  </data>
+  <data name="WhatsNewShowMeNamed" xml:space="preserve">
+    <value>أرني: {0}</value>
+  </data>
+  <data name="SettingsAppearanceTitle.Text" xml:space="preserve">
+    <value>المظهر</value>
+  </data>
+  <data name="AppearanceThemeSystem.Content" xml:space="preserve">
+    <value>استخدام إعداد Windows</value>
+  </data>
+  <data name="AppearanceThemeLight.Content" xml:space="preserve">
+    <value>فاتحة</value>
+  </data>
+  <data name="AppearanceThemeDark.Content" xml:space="preserve">
+    <value>داكنة</value>
+  </data>
+  <data name="AppearanceThemeTitle.Text" xml:space="preserve">
+    <value>السمة</value>
+  </data>
+  <data name="AppearanceThemeDesc.Text" xml:space="preserve">
+    <value>فاتحة أو داكنة أو حسب Windows.</value>
+  </data>
+  <data name="AppearanceThemeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>السمة</value>
+  </data>
+  <data name="AppearanceAccentWindows.Content" xml:space="preserve">
+    <value>لون تمييز Windows</value>
+  </data>
+  <data name="AppearanceAccentBlue.Content" xml:space="preserve">
+    <value>أزرق</value>
+  </data>
+  <data name="AppearanceAccentTeal.Content" xml:space="preserve">
+    <value>أزرق مخضر</value>
+  </data>
+  <data name="AppearanceAccentGreen.Content" xml:space="preserve">
+    <value>أخضر</value>
+  </data>
+  <data name="AppearanceAccentPurple.Content" xml:space="preserve">
+    <value>أرجواني</value>
+  </data>
+  <data name="AppearanceAccentOrange.Content" xml:space="preserve">
+    <value>برتقالي</value>
+  </data>
+  <data name="AppearanceAccentTitle.Text" xml:space="preserve">
+    <value>لون التمييز</value>
+  </data>
+  <data name="AppearanceAccentDesc.Text" xml:space="preserve">
+    <value>اتبع لون تمييز Windows أو اختر لونًا جاهزًا.</value>
+  </data>
+  <data name="AppearanceAccentCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>لون التمييز</value>
+  </data>
+  <data name="AppearanceMaterialMica.Content" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+  <data name="AppearanceMaterialAcrylic.Content" xml:space="preserve">
+    <value>أكريليك</value>
+  </data>
+  <data name="AppearanceMaterialSolid.Content" xml:space="preserve">
+    <value>صلبة</value>
+  </data>
+  <data name="AppearanceMaterialTitle.Text" xml:space="preserve">
+    <value>مادة النافذة</value>
+  </data>
+  <data name="AppearanceMaterialDesc.Text" xml:space="preserve">
+    <value>ما يظهر خلف التطبيق. تُستخدم المادة الصلبة عند إيقاف الشفافية.</value>
+  </data>
+  <data name="AppearanceMaterialCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>مادة النافذة</value>
+  </data>
+  <data name="AppearanceCornersRounded.Content" xml:space="preserve">
+    <value>مستديرة</value>
+  </data>
+  <data name="AppearanceCornersSquare.Content" xml:space="preserve">
+    <value>مربعة</value>
+  </data>
+  <data name="AppearanceCornersExtraRound.Content" xml:space="preserve">
+    <value>شديدة الاستدارة</value>
+  </data>
+  <data name="AppearanceCornersTitle.Text" xml:space="preserve">
+    <value>الزوايا</value>
+  </data>
+  <data name="AppearanceCornersDesc.Text" xml:space="preserve">
+    <value>مدى استدارة البطاقات وعناصر التحكم.</value>
+  </data>
+  <data name="AppearanceCornersCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>الزوايا</value>
+  </data>
+  <data name="AppearanceDensityStandard.Content" xml:space="preserve">
+    <value>عادية</value>
+  </data>
+  <data name="AppearanceDensityCompact.Content" xml:space="preserve">
+    <value>مدمجة</value>
+  </data>
+  <data name="AppearanceDensityTitle.Text" xml:space="preserve">
+    <value>الكثافة</value>
+  </data>
+  <data name="AppearanceDensityDesc.Text" xml:space="preserve">
+    <value>تُظهر الكثافة المدمجة محتوى أكبر على الشاشة.</value>
+  </data>
+  <data name="AppearanceDensityCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>الكثافة</value>
+  </data>
+  <data name="AppearanceTextSizeStandard.Content" xml:space="preserve">
+    <value>عادي (100%)</value>
+  </data>
+  <data name="AppearanceTextSizeLarger.Content" xml:space="preserve">
+    <value>أكبر (115%)</value>
+  </data>
+  <data name="AppearanceTextSizeLargest.Content" xml:space="preserve">
+    <value>الأكبر (130%)</value>
+  </data>
+  <data name="AppearanceTextSizeTitle.Text" xml:space="preserve">
+    <value>حجم النص</value>
+  </data>
+  <data name="AppearanceTextSizeDesc.Text" xml:space="preserve">
+    <value>يضيف خطوة إضافية فوق إعداد حجم النص في Windows.</value>
+  </data>
+  <data name="AppearanceTextSizeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>حجم النص</value>
+  </data>
+  <data name="AppearanceMotionFollowWindows.Content" xml:space="preserve">
+    <value>اتباع Windows</value>
+  </data>
+  <data name="AppearanceMotionReduced.Content" xml:space="preserve">
+    <value>مخفضة</value>
+  </data>
+  <data name="AppearanceMotionOff.Content" xml:space="preserve">
+    <value>إيقاف</value>
+  </data>
+  <data name="AppearanceMotionTitle.Text" xml:space="preserve">
+    <value>الحركة</value>
+  </data>
+  <data name="AppearanceMotionDesc.Text" xml:space="preserve">
+    <value>تُبقي الحركة المخفضة التلاشي فقط؛ والإيقاف يعطّل الحركات الاختيارية.</value>
+  </data>
+  <data name="AppearanceMotionCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>الحركة</value>
+  </data>
+  <data name="SettingsAppearanceReset.Content" xml:space="preserve">
+    <value>إعادة ضبط المظهر</value>
+  </data>
+  <data name="SettingsAppearanceFailed" xml:space="preserve">
+    <value>تعذر حفظ المظهر: {0}</value>
+  </data>
+  <data name="ChargeValueSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>حد الشحن</value>
+  </data>
+  <data name="ChargeValueCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>حد الشحن</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>خفض حد الحرارة</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>خفض حد الحرارة</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>رفع حد الحرارة</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>رفع حد الحرارة</value>
+  </data>
+  <data name="TrayOpenApp" xml:space="preserve">
+    <value>فتح التطبيق</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>إنهاء</value>
+  </data>
+  <data name="TrayEditWidgets" xml:space="preserve">
+    <value>تحرير الأدوات</value>
+  </data>
+  <data name="TrayDoneEditing" xml:space="preserve">
+    <value>تم التحرير</value>
+  </data>
+  <data name="TrayTileBattery" xml:space="preserve">
+    <value>البطارية</value>
+  </data>
+  <data name="TrayTileTopUp" xml:space="preserve">
+    <value>شحن كامل</value>
+  </data>
+  <data name="TrayTileHeat" xml:space="preserve">
+    <value>الحماية من الحرارة</value>
+  </data>
+  <data name="TrayTileHealth" xml:space="preserve">
+    <value>صحة البطارية</value>
+  </data>
+  <data name="TrayStateCharging" xml:space="preserve">
+    <value>قيد الشحن</value>
+  </data>
+  <data name="TrayStatePlugged" xml:space="preserve">
+    <value>متصل بالشاحن</value>
+  </data>
+  <data name="TrayStateBattery" xml:space="preserve">
+    <value>على البطارية</value>
+  </data>
+  <data name="TrayHeaderHolding" xml:space="preserve">
+    <value>التثبيت عند {0}% · حد الشحن قيد التشغيل</value>
+  </data>
+  <data name="TrayHeaderCharging" xml:space="preserve">
+    <value>الشحن إلى {0}% · حد الشحن قيد التشغيل</value>
+  </data>
+  <data name="TrayHeaderOn" xml:space="preserve">
+    <value>{0} · حد الشحن قيد التشغيل</value>
+  </data>
+  <data name="TrayHeaderOff" xml:space="preserve">
+    <value>{0} · حد الشحن متوقف</value>
+  </data>
+  <data name="TrayHeaderTopUp" xml:space="preserve">
+    <value>{0} · الشحن الكامل قيد التشغيل</value>
+  </data>
+  <data name="TrayValueOff" xml:space="preserve">
+    <value>إيقاف</value>
+  </data>
+  <data name="TrayTopUpRunning" xml:space="preserve">
+    <value>قيد التشغيل</value>
+  </data>
+  <data name="TrayTopUpReady" xml:space="preserve">
+    <value>جاهز</value>
+  </data>
+  <data name="TrayHeatOn" xml:space="preserve">
+    <value>الحماية قيد التشغيل</value>
+  </data>
+  <data name="TrayHeatOff" xml:space="preserve">
+    <value>الحماية متوقفة</value>
+  </data>
+  <data name="TrayHeatHot" xml:space="preserve">
+    <value>دافئة جدًا</value>
+  </data>
+  <data name="TrayHealthCycles" xml:space="preserve">
+    <value>{0} دورة شحن</value>
+  </data>
+  <data name="TrayShowTile" xml:space="preserve">
+    <value>إظهار {0}</value>
+  </data>
+  <data name="ChargeLimitSlider_HelpText" xml:space="preserve">
+    <value>يحدّ الشحن دون 100% على الأجهزة المحمولة المدعومة لتقليل تآكل البطارية.</value>
+  </data>
+  <data name="ChargeLimitSlider_Tooltip" xml:space="preserve">
+    <value>ضبط الحد الأقصى لشحن البطارية (20–100%)</value>
+  </data>
+  <data name="HealthChart_HelpText" xml:space="preserve">
+    <value>يقارن سعة الشحن الكامل الحالية بالسعة التصميمية للمصنع.</value>
+  </data>
+  <data name="HealthChart_Tooltip" xml:space="preserve">
+    <value>عرض سجل سعة البطارية عبر الزمن</value>
+  </data>
+  <data name="Settings_DefaultChargeLimit_Description" xml:space="preserve">
+    <value>نسبة الشحن القصوى المستهدفة.</value>
+  </data>
+  <data name="Settings_DefaultChargeLimit_DisplayName" xml:space="preserve">
+    <value>حد الشحن الافتراضي (%)</value>
+  </data>
+  <data name="Settings_EnableChargeLimit_Description" xml:space="preserve">
+    <value>تحديد مستوى شحن البطارية الأقصى على الأجهزة المدعومة.</value>
+  </data>
+  <data name="Settings_EnableChargeLimit_DisplayName" xml:space="preserve">
+    <value>تمكين حد الشحن</value>
+  </data>
+  <data name="Settings_LowBatteryLevel_Description" xml:space="preserve">
+    <value>الحد المئوي لتنبيهات انخفاض البطارية.</value>
+  </data>
+  <data name="Settings_LowBatteryLevel_DisplayName" xml:space="preserve">
+    <value>تحذير انخفاض البطارية (%)</value>
+  </data>
+  <data name="Error_AccessDenied_Message" xml:space="preserve">
+    <value>ليس لديك إذن للوصول إلى هذا الملف أو المجلد.</value>
+  </data>
+  <data name="Error_AccessDenied_Recovery" xml:space="preserve">
+    <value>تحقق من أذونات المجلد أو سجّل الدخول بحساب مسؤول.</value>
+  </data>
+  <data name="Error_AccessDenied_Title" xml:space="preserve">
+    <value>تم رفض الوصول</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Message" xml:space="preserve">
+    <value>لا يكشف البرنامج الثابت لجهازك المحمول عن تحكم برمجي لحد الشحن.</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Recovery" xml:space="preserve">
+    <value>لا يزال بإمكانك استخدام Battery Care Portal لمراقبة السعة والتآكل بمرور الوقت.</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Title" xml:space="preserve">
+    <value>حد الشحن غير مدعوم</value>
+  </data>
+  <data name="Error_DiskFull_Message" xml:space="preserve">
+    <value>لا توجد مساحة حرة كافية على محرك الأقراص الوجهة لإكمال هذه العملية.</value>
+  </data>
+  <data name="Error_DiskFull_Recovery" xml:space="preserve">
+    <value>حرّر مساحة على القرص أو اختر محرك أقراص آخر.</value>
+  </data>
+  <data name="Error_DiskFull_Title" xml:space="preserve">
+    <value>مساحة القرص غير كافية</value>
+  </data>
+  <data name="Error_FileInUse_Message" xml:space="preserve">
+    <value>يستخدم تطبيق آخر هذا الملف حاليًا.</value>
+  </data>
+  <data name="Error_FileInUse_Recovery" xml:space="preserve">
+    <value>أغلق التطبيق الآخر وحاول مرة أخرى.</value>
+  </data>
+  <data name="Error_FileInUse_Title" xml:space="preserve">
+    <value>الملف قيد الاستخدام</value>
+  </data>
+  <data name="Error_FileNotFound_Message" xml:space="preserve">
+    <value>تم نقل هذا الملف أو حذفه منذ آخر مرة ظهر فيها في القائمة.</value>
+  </data>
+  <data name="Error_FileNotFound_Recovery" xml:space="preserve">
+    <value>انتقل إلى الموقع الجديد أو تحقق من سلة المحذوفات.</value>
+  </data>
+  <data name="Error_FileNotFound_Title" xml:space="preserve">
+    <value>لم يتم العثور على الملف</value>
+  </data>
+  <data name="Error_GpuFallback_Message" xml:space="preserve">
+    <value>لم يتم اكتشاف GPU متوافق، لذا عادت المعالجة إلى CPU.</value>
+  </data>
+  <data name="Error_GpuFallback_Recovery" xml:space="preserve">
+    <value>قد يكون الأداء أبطأ. حدّث برامج تشغيل GPU أو اختر نموذجًا أصغر.</value>
+  </data>
+  <data name="Error_GpuFallback_Title" xml:space="preserve">
+    <value>يعمل على CPU</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Message" xml:space="preserve">
+    <value>تعذر قراءة ملف الإعدادات الخاص بك وتمت استعادته إلى الإعدادات الافتراضية.</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Recovery" xml:space="preserve">
+    <value>راجع تفضيلاتك في الإعدادات.</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Title" xml:space="preserve">
+    <value>إعادة ضبط الإعدادات</value>
+  </data>
+  <data name="Shortcut_RefreshBatteryHealth_Tooltip" xml:space="preserve">
+    <value>تحديث صحة البطارية (F5)</value>
+  </data>
+  <data name="ChargeLimitSlider_AutomationName" xml:space="preserve">
+    <value>شريط تمرير حد الشحن</value>
+  </data>
+  <data name="HealthChart_AutomationName" xml:space="preserve">
+    <value>مخطط صحة البطارية</value>
+  </data>
+  <data name="TrayOpenAppBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>فتح Battery Care Portal</value>
+  </data>
+  <data name="TrayOpenAppBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>يفتح نافذة التطبيق الرئيسية.</value>
+  </data>
+  <data name="TrayEditWidgetsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>تحرير أدوات شريط النظام</value>
+  </data>
+  <data name="TrayEditWidgetsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>يحوّل أدوات شريط النظام إلى وضع التحرير.</value>
+  </data>
+  <data name="WelcomeActionBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>تشغيل حد الشحن</value>
+  </data>
+  <data name="WelcomeActionBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>يشغّل حد الشحن الموصى به.</value>
+  </data>
+  <data name="WelcomeCrashLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>معرفة ما يُرسل</value>
+  </data>
+  <data name="WelcomeCrashLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>يعرض ما يحتويه تقرير الأعطال.</value>
+  </data>
+  <data name="WelcomeCrashPrivacyLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>قراءة تفاصيل الخصوصية</value>
+  </data>
+  <data name="WelcomeCrashPrivacyLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>يفتح تفاصيل الخصوصية لتقارير الأعطال.</value>
+  </data>
+  <data name="WelcomeSkipBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>تخطي الترحيب</value>
+  </data>
+  <data name="WelcomeSkipBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>يتخطى الإعداد ويحتفظ بالإعدادات الافتراضية.</value>
+  </data>
+  <data name="WelcomeRecommendedBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>استخدام الإعدادات الموصى بها</value>
+  </data>
+  <data name="WelcomeRecommendedBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>يطبق الإعدادات الموصى بها ويُنهي الإعداد.</value>
+  </data>
+  <data name="WelcomeBackBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>خطوة الترحيب السابقة</value>
+  </data>
+  <data name="WelcomeBackBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>يرجع إلى الخطوة السابقة.</value>
+  </data>
+  <data name="WelcomeNextBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>خطوة الترحيب التالية</value>
+  </data>
+  <data name="WelcomeNextBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>ينتقل إلى الخطوة التالية.</value>
+  </data>
+  <data name="ChargeNoticePrimaryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>تأكيد هذا الخيار</value>
+  </data>
+  <data name="ChargeNoticePrimaryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>يؤكد الخيار الرئيسي في هذا الإشعار.</value>
+  </data>
+  <data name="ChargeNoticeSecondaryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>اختيار البديل الآخر</value>
+  </data>
+  <data name="ChargeNoticeSecondaryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>يختار الخيار البديل في هذا الإشعار.</value>
+  </data>
+  <data name="ChargeApplyValue.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>تطبيق حد الشحن المكتوب</value>
+  </data>
+  <data name="ChargeApplyValue.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>يطبق حد الشحن الذي كتبته.</value>
+  </data>
+  <data name="ChargeTopUpButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>شحن حتى 100% مرة واحدة</value>
+  </data>
+  <data name="ChargeTopUpButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>يشحن بالكامل مرة واحدة ثم يستعيد الحد.</value>
+  </data>
+  <data name="ChargeTopUpStop.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>إيقاف الشحن الكامل الآن</value>
+  </data>
+  <data name="ChargeTopUpStop.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>يُنهي الشحن الكامل ويعيد الحد.</value>
+  </data>
+  <data name="ChargeRestoreButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>استعادة افتراضيات الجهاز</value>
+  </data>
+  <data name="ChargeRestoreButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>يعيد إعدادات الشحن الأصلية.</value>
+  </data>
+  <data name="ChargeResetButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>إعادة ضبط حالة التطبيق المحفوظة</value>
+  </data>
+  <data name="ChargeResetButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>يعيد تسمية ملف الحالة المحفوظة؛ لا يُحذف أي شيء.</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>يخفض حد الحرارة بمقدار خطوة واحدة.</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>يرفع حد الحرارة بمقدار خطوة واحدة.</value>
+  </data>
+  <data name="SupportCheckAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>إعادة التحقق من دعم الجهاز</value>
+  </data>
+  <data name="SupportCheckAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>يشغّل فحص الدعم للقراءة فقط مرة أخرى.</value>
+  </data>
+  <data name="SupportCopyReport.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>نسخ تقرير التشخيص</value>
+  </data>
+  <data name="SupportCopyReport.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>ينسخ تقرير التشخيص للقراءة فقط.</value>
+  </data>
+  <data name="SupportSaveReport.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>حفظ تقرير التشخيص</value>
+  </data>
+  <data name="SupportSaveReport.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>يحفظ تقرير التشخيص في ملف.</value>
+  </data>
+  <data name="PpmOpen.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>فتح Power Plan Manager</value>
+  </data>
+  <data name="PpmOpen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>يفتح تطبيق Power Plan Manager.</value>
+  </data>
+  <data name="PpmGet.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>الحصول على Power Plan Manager</value>
+  </data>
+  <data name="PpmGet.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>يفتح صفحة Store لتطبيق Power Plan Manager.</value>
+  </data>
+  <data name="SettingsAppearanceReset.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>إعادة ضبط إعدادات المظهر</value>
+  </data>
+  <data name="SettingsAppearanceReset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>يستعيد السمة والألوان الافتراضية.</value>
+  </data>
+  <data name="SettingsWelcomeAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>عرض الترحيب مرة أخرى</value>
+  </data>
+  <data name="SettingsWelcomeAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>يعيد فتح جولة الترحيب.</value>
+  </data>
+  <data name="SettingsCopyVersionBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>نسخ تفاصيل الإصدار</value>
+  </data>
+  <data name="SettingsCopyVersionBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>ينسخ إصدار التطبيق إلى الحافظة.</value>
+  </data>
+  <data name="SettingsWhatsNewBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>معرفة الجديد</value>
+  </data>
+  <data name="SettingsWhatsNewBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>يعرض أحدث التغييرات.</value>
+  </data>
+  <data name="SettingsFeedbackBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>إرسال ملاحظات عبر الإنترنت</value>
+  </data>
+  <data name="SettingsFeedbackBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>يفتح صفحة الملاحظات.</value>
+  </data>
+  <data name="SettingsEmailBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>مراسلة الدعم</value>
+  </data>
+  <data name="SettingsEmailBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>يفتح رسالة بريد إلكتروني جديدة إلى الدعم.</value>
+  </data>
+  <data name="SettingsPrivacyBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>قراءة سياسة الخصوصية</value>
+  </data>
+  <data name="SettingsPrivacyBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>يفتح سياسة الخصوصية.</value>
+  </data>
+  <data name="SettingsDataFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>فتح مجلد البيانات</value>
+  </data>
+  <data name="SettingsDataFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>يفتح مجلد بيانات التطبيق في المستكشف.</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>معرفة ما يُرسل</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>يعرض ما يحتويه تقرير الأعطال.</value>
+  </data>
+  <data name="WhatsNewCloseTip" xml:space="preserve">
+    <value>إغلاق هذه النافذة</value>
+  </data>
+  <data name="WhatsNewCloseHelp" xml:space="preserve">
+    <value>يغلق نافذة الجديد.</value>
+  </data>
+  <data name="WhatsNewShowMeTip" xml:space="preserve">
+    <value>فتح {0}</value>
+  </data>
+  <data name="SettingsLanguageTitle.Text" xml:space="preserve">
+    <value>اللغة</value>
+  </data>
+  <data name="Language_PickerAccessible" xml:space="preserve">
+    <value>اللغة</value>
+  </data>
+  <data name="Language_Sheet_Title" xml:space="preserve">
+    <value>اللغة</value>
+  </data>
+  <data name="Language_Sheet_Open" xml:space="preserve">
+    <value>تغيير اللغة</value>
+  </data>
+  <data name="Language_Sheet_Open_Tip" xml:space="preserve">
+    <value>اختر لغة أخرى من القائمة</value>
+  </data>
+  <data name="Language_Sheet_Current" xml:space="preserve">
+    <value>هذه هي اللغة المستخدمة. اختر لغة أخرى للتبديل؛ يعيد Battery Care Portal التشغيل لتطبيقها.</value>
+  </data>
+  <data name="Language_Sheet_Choice" xml:space="preserve">
+    <value>سيعيد Battery Care Portal التشغيل للتبديل إلى {0}. يمكنك الرجوع خلال 30 ثانية.</value>
+  </data>
+  <data name="Language_Sheet_Blocked" xml:space="preserve">
+    <value>لا يمكن تغيير اللغة ما دام ملف الإعدادات من إصدار أحدث من Battery Care Portal.</value>
+  </data>
+  <data name="Language_ApplyButton" xml:space="preserve">
+    <value>تطبيق</value>
+  </data>
+  <data name="Language_SwitchBody" xml:space="preserve">
+    <value>سيُعاد تشغيل Battery Care Portal. سيُطلب منك الاحتفاظ باللغة الجديدة، وستعود تلقائيًا بعد 30 ثانية إن لم تفعل.</value>
+  </data>
+  <data name="Language_Keep_Title" xml:space="preserve">
+    <value>هل تريد الاحتفاظ بهذه اللغة؟</value>
+  </data>
+  <data name="Language_Keep_Body" xml:space="preserve">
+    <value>يعرض Battery Care Portal الآن {0}.</value>
+  </data>
+  <data name="Language_Keep_Countdown" xml:space="preserve">
+    <value>سيتم الرجوع خلال {0} ثانية.</value>
+  </data>
+  <data name="Language_Keep_Button" xml:space="preserve">
+    <value>احتفاظ</value>
+  </data>
+  <data name="Language_GoBack_Button" xml:space="preserve">
+    <value>رجوع</value>
+  </data>
+  <data name="Language_Close" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="Language_Close_Tip" xml:space="preserve">
+    <value>إغلاق هذه اللوحة</value>
+  </data>
+</root>

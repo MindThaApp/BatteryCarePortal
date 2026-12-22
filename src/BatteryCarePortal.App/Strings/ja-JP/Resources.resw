@@ -1,0 +1,1530 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppName" xml:space="preserve">
+    <value>Battery Care Portal</value>
+  </data>
+  <data name="TrayOpen" xml:space="preserve">
+    <value>Battery Care を開く</value>
+  </data>
+  <data name="TrayQuit" xml:space="preserve">
+    <value>終了</value>
+  </data>
+  <data name="NotifyLimitOffTitle" xml:space="preserve">
+    <value>充電上限がオフです — クリックして元に戻す</value>
+  </data>
+  <data name="NotifyLimitOffText" xml:space="preserve">
+    <value>Battery Care は充電上限を自動で元に戻せませんでした。クリックして「充電」ページを開きます。</value>
+  </data>
+  <data name="NavOverview.Content" xml:space="preserve">
+    <value>概要</value>
+  </data>
+  <data name="NavCharging.Content" xml:space="preserve">
+    <value>充電</value>
+  </data>
+  <data name="NavHeat.Content" xml:space="preserve">
+    <value>発熱保護</value>
+  </data>
+  <data name="NavPowerFlow.Content" xml:space="preserve">
+    <value>電力フロー</value>
+  </data>
+  <data name="NavHistory.Content" xml:space="preserve">
+    <value>履歴</value>
+  </data>
+  <data name="NavSettings.Content" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="TitleOverview.Text" xml:space="preserve">
+    <value>概要</value>
+  </data>
+  <data name="TitleCharging.Text" xml:space="preserve">
+    <value>充電</value>
+  </data>
+  <data name="TitleHeatProtection.Text" xml:space="preserve">
+    <value>発熱保護</value>
+  </data>
+  <data name="TitlePowerFlow.Text" xml:space="preserve">
+    <value>電力フロー</value>
+  </data>
+  <data name="TitleHistory.Text" xml:space="preserve">
+    <value>履歴</value>
+  </data>
+  <data name="TitleSettings.Text" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="TrayTipLevel" xml:space="preserve">
+    <value>Battery Care Portal: {0}%</value>
+  </data>
+  <data name="TrayTipCharging" xml:space="preserve">
+    <value>Battery Care Portal: {0}%、充電中</value>
+  </data>
+  <data name="OverviewSimulated.Text" xml:space="preserve">
+    <value>シミュレートされたバッテリー</value>
+  </data>
+  <data name="BatteryCharging" xml:space="preserve">
+    <value>充電中</value>
+  </data>
+  <data name="BatteryPluggedIn" xml:space="preserve">
+    <value>電源接続中（充電停止中）</value>
+  </data>
+  <data name="BatteryOnBattery" xml:space="preserve">
+    <value>バッテリー駆動中</value>
+  </data>
+  <data name="BatteryRateIn" xml:space="preserve">
+    <value>{0} で充電中</value>
+  </data>
+  <data name="BatteryRateOut" xml:space="preserve">
+    <value>{0} を消費中</value>
+  </data>
+  <data name="SupportCardTitle.Text" xml:space="preserve">
+    <value>デバイスの対応状況</value>
+  </data>
+  <data name="SupportCheckAgain.Content" xml:space="preserve">
+    <value>再確認</value>
+  </data>
+  <data name="SupportCopyReport.Content" xml:space="preserve">
+    <value>診断レポートをコピー</value>
+  </data>
+  <data name="SupportSaveReport.Content" xml:space="preserve">
+    <value>診断レポートを保存</value>
+  </data>
+  <data name="SupportChecking" xml:space="preserve">
+    <value>確認中</value>
+  </data>
+  <data name="SupportCheckingNote" xml:space="preserve">
+    <value>ノート PC の対応状況を確認しています。設定は変更されません。</value>
+  </data>
+  <data name="SupportStateSupported" xml:space="preserve">
+    <value>対応</value>
+  </data>
+  <data name="SupportStateOnTestList" xml:space="preserve">
+    <value>テスト対象リスト掲載</value>
+  </data>
+  <data name="SupportStateMonitorMode" xml:space="preserve">
+    <value>モニターモード</value>
+  </data>
+  <data name="SupportStateOneStepMissing" xml:space="preserve">
+    <value>あと 1 ステップ必要</value>
+  </data>
+  <data name="SupportStateNoBattery" xml:space="preserve">
+    <value>バッテリーなし</value>
+  </data>
+  <data name="SupportTextSupported" xml:space="preserve">
+    <value>このノート PC では充電上限が機能します。</value>
+  </data>
+  <data name="SupportTextOnTestList" xml:space="preserve">
+    <value>モニターモードです。お使いの {0} はテスト対象リストに掲載されています。この機種で動作確認されるまで、充電上限はオフのままになります。</value>
+  </data>
+  <data name="SupportTextMonitorMode" xml:space="preserve">
+    <value>このノート PC は、アプリから安全に使用できる充電上限を提供していません。バッテリーの状態、電力フロー、履歴の確認、および設定した残量での電源プラグ抜き取りリマインダーは引き続き利用できます。</value>
+  </data>
+  <data name="SupportTextOneStepMissing" xml:space="preserve">
+    <value>このノート PC は充電上限に対応していますが、メーカーの電源管理ドライバーがインストールされていません。メーカーのサポートサイトからインストールして、もう一度確認してください。</value>
+  </data>
+  <data name="SupportTextNoBattery" xml:space="preserve">
+    <value>この PC にはバッテリーがありません。Battery Care はノート PC 向けです。</value>
+  </data>
+  <data name="SupportBrandFallback" xml:space="preserve">
+    <value>ノート PC</value>
+  </data>
+  <data name="SupportLimitValue" xml:space="preserve">
+    <value>現在の充電上限: {0}%</value>
+  </data>
+  <data name="SupportLimitNone" xml:space="preserve">
+    <value>現在、充電上限は設定されていません</value>
+  </data>
+  <data name="SupportReportCopied" xml:space="preserve">
+    <value>診断レポートをコピーしました。読み取り専用であり、ノート PC の設定は変更されていません。</value>
+  </data>
+  <data name="SupportReportSaved" xml:space="preserve">
+    <value>診断レポートを {0} に保存しました</value>
+  </data>
+  <data name="SupportReportFailed" xml:space="preserve">
+    <value>レポートを作成できませんでした: {0}</value>
+  </data>
+  <data name="SupportTextOnTestListBeta" xml:space="preserve">
+    <value>ベータテストがオンです。お使いの {0} はまだ検証済みではないため、充電上限はテストとして扱ってください。想定どおりの位置で充電が止まるか確認し、おかしな点があれば「ノート PC の既定値に戻す」を使用してください。</value>
+  </data>
+  <data name="DialogCancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="ChargeLimitTitle.Text" xml:space="preserve">
+    <value>充電上限</value>
+  </data>
+  <data name="ChargeBetaChip.Text" xml:space="preserve">
+    <value>ベータ</value>
+  </data>
+  <data name="ChargeLimitSwitch.Header" xml:space="preserve">
+    <value>充電を制限する</value>
+  </data>
+  <data name="ChargeLimitSwitch.OnContent" xml:space="preserve">
+    <value>オン</value>
+  </data>
+  <data name="ChargeLimitSwitch.OffContent" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="ChargeApplyValue.Content" xml:space="preserve">
+    <value>適用</value>
+  </data>
+  <data name="ChargeCapConservation" xml:space="preserve">
+    <value>このノート PC の保護モードはバッテリー残量を {0}% 付近に保ちます。オンまたはオフのみ切り替え可能で、水準はファームウェアによって決まります。</value>
+  </data>
+  <data name="ChargeCapRange" xml:space="preserve">
+    <value>このノート PC は {0}% から {1}% の間の任意の残量で充電を停止できます。</value>
+  </data>
+  <data name="ChargeCapFixed" xml:space="preserve">
+    <value>このノート PC では次の充電上限を選択できます。</value>
+  </data>
+  <data name="ChargeReadBackOn" xml:space="preserve">
+    <value>ノート PC からの報告: {0}% で充電を停止します。</value>
+  </data>
+  <data name="ChargeReadBackConservationOn" xml:space="preserve">
+    <value>ノート PC からの報告: 保護モードがオンです（{0}% 付近に保持）。</value>
+  </data>
+  <data name="ChargeReadBackOff" xml:space="preserve">
+    <value>ノート PC からの報告: 充電上限はありません。</value>
+  </data>
+  <data name="ChargeReadBackUnknown" xml:space="preserve">
+    <value>アプリが現在の設定を読み取れませんでした。{0}</value>
+  </data>
+  <data name="ChargeRestoreTitle.Text" xml:space="preserve">
+    <value>ノート PC の既定値に戻す</value>
+  </data>
+  <data name="ChargeRestoreText.Text" xml:space="preserve">
+    <value>このアプリが初めて変更する前の充電設定にノート PC を戻し、その設定を読み取って確認します。アプリをアンインストールする前に実行してください。</value>
+  </data>
+  <data name="ChargeRestoreButton.Content" xml:space="preserve">
+    <value>ノート PC の既定値に戻す</value>
+  </data>
+  <data name="ChargeRestoreConfirmTitle" xml:space="preserve">
+    <value>ノート PC の既定値に戻しますか？</value>
+  </data>
+  <data name="ChargeRestoreConfirmText" xml:space="preserve">
+    <value>充電設定がこのアプリで最初に変更する前の状態に戻ります。その後、再度オンにするまでアプリによる充電上限の管理は停止します。</value>
+  </data>
+  <data name="ChargeRestoreConfirmYes" xml:space="preserve">
+    <value>復元</value>
+  </data>
+  <data name="ChargeStatusBetaOff" xml:space="preserve">
+    <value>このノート PC のモデルは未検証であり、ベータテストもオフのため、アプリは充電上限を変更しません。テストに協力するには、設定でベータテストをオンにしてください。</value>
+  </data>
+  <data name="ChargeStatusNotVerified" xml:space="preserve">
+    <value>このノート PC のモデルは未検証であり、アプリから充電上限を読み戻すこともできないため、ベータテストをオンにしても充電上限は読み取り専用のままになります。</value>
+  </data>
+  <data name="ChargeStatusNotDetected" xml:space="preserve">
+    <value>このノート PC の充電上限インターフェイスが見つからないため、何も変更できません。</value>
+  </data>
+  <data name="ChargeStatusPpmOwns" xml:space="preserve">
+    <value>この PC では Power Plan Manager が充電上限を管理しているため、このアプリは変更しません。上限を制御するアプリは 1 つだけにする必要があるため、Power Plan Manager でバッテリーケアをオフにするか、そちらをそのままお使いください。</value>
+  </data>
+  <data name="ChargeStatusPpmUnconfirmed" xml:space="preserve">
+    <value>Power Plan Manager の充電制御がオフになっていることを確認できなかったため、このアプリは上限を変更しません。Power Plan Manager を開いてバッテリーケアがオフになっていることを確認してから、もう一度お試しください。</value>
+  </data>
+  <data name="ChargeStatusNoBattery" xml:space="preserve">
+    <value>この PC にはバッテリーがありません。Battery Care はノート PC 向けです。</value>
+  </data>
+  <data name="ChargeStatusMonitorMode" xml:space="preserve">
+    <value>モニターモードです。このノート PC はアプリが安全に使用できる充電上限を提供していないため、何も変更されません。バッテリーの状態、電力フロー、履歴は引き続き利用できます。</value>
+  </data>
+  <data name="ChargeStatusOneStepMissing" xml:space="preserve">
+    <value>このノート PC は充電上限に対応していますが、メーカーの電源管理ドライバーがインストールされていません。インストールしてから、もう一度確認してください。</value>
+  </data>
+  <data name="ChargeStatusStateFileUnusable" xml:space="preserve">
+    <value>アプリに保存された充電設定を読み取れないため、何も変更しません。やり直すには下のアプリの状態をリセットしてください。ノート PC 自体の設定には触れません。</value>
+  </data>
+  <data name="ChargeStatusWriting" xml:space="preserve">
+    <value>充電上限を変更し、ノート PC に反映されたか確認しています。</value>
+  </data>
+  <data name="ChargeStatusNeedsElevation" xml:space="preserve">
+    <value>前回の変更には管理者の承認が必要です。何も変更されませんでした。</value>
+  </data>
+  <data name="ChargeStatusCancelled" xml:space="preserve">
+    <value>管理者確認のプロンプトがキャンセルされました。何も変更されませんでした。</value>
+  </data>
+  <data name="ChargeStatusReadBackMismatch" xml:space="preserve">
+    <value>変更後にノート PC が新しい設定を報告しなかったため、上限が機能していない可能性があります。アプリは再試行しませんでした。</value>
+  </data>
+  <data name="ChargeStatusChangedElsewhere" xml:space="preserve">
+    <value>ノート PC の充電上限がこのアプリの外部で変更されました。どちらの設定を維持するか選んでください。</value>
+  </data>
+  <data name="ChargeStatusReapplyFailed" xml:space="preserve">
+    <value>アプリが充電上限を元に戻そうとしましたが、ノート PC に反映されませんでした。アプリが自動で再試行することはありません。</value>
+  </data>
+  <data name="ChargeStatusNeedsReapply" xml:space="preserve">
+    <value>充電上限はまだオンに戻っていません。準備ができたら元に戻してください。</value>
+  </data>
+  <data name="ChargeStatusTopUp" xml:space="preserve">
+    <value>100% まで一時充電中です。アプリが起動している間は、満充電になるか {1} になると {0}% の上限に戻ります。</value>
+  </data>
+  <data name="ChargeStatusUnreadable" xml:space="preserve">
+    <value>現在、ノート PC から充電上限を読み取れないため、オンになっているかどうかを判断できません。</value>
+  </data>
+  <data name="ChargeStatusOn" xml:space="preserve">
+    <value>充電上限はオンです。このアプリを閉じていても、ノート PC は {0}% 付近で充電を停止し、その状態を維持します。</value>
+  </data>
+  <data name="ChargeStatusOff" xml:space="preserve">
+    <value>充電上限はオフです。ノート PC は 100% まで充電されます。</value>
+  </data>
+  <data name="OverviewLimitTick" xml:space="preserve">
+    <value>上限 {0}%</value>
+  </data>
+  <data name="OverviewTodayTitle.Text" xml:space="preserve">
+    <value>今日</value>
+  </data>
+  <data name="OverviewTodayEmptyTitle" xml:space="preserve">
+    <value>今日はまだ記録がありません</value>
+  </data>
+  <data name="OverviewTodayEmpty" xml:space="preserve">
+    <value>充電、電源の接続、バッテリー残量低下のタイミングが発生すると、ここに表示されます。</value>
+  </data>
+  <data name="OverviewTodayEmptyAction" xml:space="preserve">
+    <value>履歴を見る</value>
+  </data>
+  <data name="TodayUnplugged" xml:space="preserve">
+    <value>{0} に電源を切断</value>
+  </data>
+  <data name="TodayPluggedIn" xml:space="preserve">
+    <value>{0} に電源を接続</value>
+  </data>
+  <data name="TodayChargingStarted" xml:space="preserve">
+    <value>{0} に充電を開始</value>
+  </data>
+  <data name="TodayChargingStopped" xml:space="preserve">
+    <value>{0} に充電を停止</value>
+  </data>
+  <data name="ChargeResultApplied" xml:space="preserve">
+    <value>完了しました。ノート PC が新しい設定を報告しています。</value>
+  </data>
+  <data name="ChargeResultNotConfirmed" xml:space="preserve">
+    <value>管理者権限で変更と確認を行いましたが、アプリ自身では設定を読み戻すことができませんでした。</value>
+  </data>
+  <data name="ChargeResultNeedsElevation" xml:space="preserve">
+    <value>この変更には管理者の承認が必要です。何も変更されませんでした。</value>
+  </data>
+  <data name="ChargeResultCancelled" xml:space="preserve">
+    <value>管理者確認のプロンプトがキャンセルされました。何も変更されませんでした。</value>
+  </data>
+  <data name="ChargeResultMismatch" xml:space="preserve">
+    <value>変更後にノート PC が新しい設定を報告しなかったため、機能していない可能性があります。アプリは再試行しませんでした。{0}</value>
+  </data>
+  <data name="ChargeResultBusy" xml:space="preserve">
+    <value>別の変更がまだ実行中です。</value>
+  </data>
+  <data name="ChargeResultNothingToRestore" xml:space="preserve">
+    <value>このアプリはまだノート PC の充電設定を変更していないため、復元する内容がありません。</value>
+  </data>
+  <data name="ChargeResultFailed" xml:space="preserve">
+    <value>変更を適用できませんでした。{0}</value>
+  </data>
+  <data name="ChargeNoticeReapplyTitle" xml:space="preserve">
+    <value>充電上限はまだ戻っていません</value>
+  </data>
+  <data name="ChargeNoticeReapplyText" xml:space="preserve">
+    <value>アプリが自動で充電上限を元に戻せませんでした。管理者の承認が必要になる場合があります。</value>
+  </data>
+  <data name="ChargeNoticeReapplyFailedText" xml:space="preserve">
+    <value>アプリが充電上限を元に戻そうとしましたが、ノート PC に反映されませんでした。アプリが自動で再試行することはありません。</value>
+  </data>
+  <data name="ChargeNoticePutBack" xml:space="preserve">
+    <value>戻す</value>
+  </data>
+  <data name="ChargeResetText.Text" xml:space="preserve">
+    <value>アプリに保存された充電上限の状態を読み取れません。「ノート PC の既定値に戻す」は引き続き使用できます。やり直すにはアプリの状態をリセットしてください。ファイルは別名で保持され、何も削除されず、ノート PC の設定も変更されません。</value>
+  </data>
+  <data name="ChargeResetButton.Content" xml:space="preserve">
+    <value>アプリの状態をリセット</value>
+  </data>
+  <data name="ChargeNoticeChangedTitle" xml:space="preserve">
+    <value>充電上限がアプリの外部で変更されました</value>
+  </data>
+  <data name="ChargeNoticeUseApp" xml:space="preserve">
+    <value>アプリの設定を使う</value>
+  </data>
+  <data name="ChargeNoticeKeepLaptop" xml:space="preserve">
+    <value>ノート PC の設定を保つ</value>
+  </data>
+  <data name="SettingsDeviceSupportTitle.Text" xml:space="preserve">
+    <value>デバイスの対応状況</value>
+  </data>
+  <data name="SettingsCrashTitle.Text" xml:space="preserve">
+    <value>プライバシー</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.Content" xml:space="preserve">
+    <value>送信される内容</value>
+  </data>
+  <data name="CrashWhatsSent" xml:space="preserve">
+    <value>送信される内容</value>
+  </data>
+  <data name="SettingsCrashSwitch.Header" xml:space="preserve">
+    <value>匿名のクラッシュレポートを送信</value>
+  </data>
+  <data name="SettingsCrashSwitch.OnContent" xml:space="preserve">
+    <value>オン</value>
+  </data>
+  <data name="SettingsCrashSwitch.OffContent" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="SettingsCrashNote.Text" xml:space="preserve">
+    <value>既定ではオンですが、いつでもオフにできます。レポートにはエラー内容とアプリ内の発生箇所が含まれます。ファイル名やパス、お名前、PC 名、IP アドレス、バッテリーのシリアル番号、バッテリー履歴は一切含まれません。レポートは 90 日間保存されます。</value>
+  </data>
+  <data name="SettingsBetaSwitch.Header" xml:space="preserve">
+    <value>他ブランドの充電上限テストに協力する（ベータ）</value>
+  </data>
+  <data name="SettingsBetaSwitch.OnContent" xml:space="preserve">
+    <value>オン</value>
+  </data>
+  <data name="SettingsBetaSwitch.OffContent" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="SettingsBetaWarning.Text" xml:space="preserve">
+    <value>ベータテストをオンにすると、未検証のノート PC でも充電上限を変更できるようになります。メーカー固有のファームウェア設定を使用し、変更のたびに読み戻し確認を行い、読み戻せない変更は拒否します。ファームウェアパスワードが設定されている場合は動作しません。変更を元に戻すには「ノート PC の既定値に戻す」か、ノート PC のファームウェア設定をご利用ください。</value>
+  </data>
+  <data name="SettingsBetaReadOnly.Text" xml:space="preserve">
+    <value>ASUS 製ノート PC は現在の制限値をファームウェアから取得できないため、ベータでも読み取り専用のままになります。</value>
+  </data>
+  <data name="SettingsBetaConfirmTitle" xml:space="preserve">
+    <value>ベータテストをオンにしますか？</value>
+  </data>
+  <data name="SettingsBetaConfirmText" xml:space="preserve">
+    <value>お使いのノート PC のモデルはこのアプリでまだ検証されていません。オンにすると、他のモデルでのみ確認されているファームウェアの充電設定をアプリが変更できるようになります。アプリは最初に元の値を保存し、すべての変更を読み戻して確認し、失敗した変更を再試行することはありません。おかしな点がある場合は、「ノート PC の既定値に戻す」またはノート PC のファームウェア設定をご利用ください。</value>
+  </data>
+  <data name="SettingsBetaConfirmYes" xml:space="preserve">
+    <value>ベータテストをオンにする</value>
+  </data>
+  <data name="SettingsBetaOffTitle" xml:space="preserve">
+    <value>ベータテストをオフにしますか？</value>
+  </data>
+  <data name="SettingsBetaOffText" xml:space="preserve">
+    <value>ベータテスト中にアプリが行った変更はノート PC に残ります。元に戻すには、ベータテストをオフにする前に「充電」ページで「ノート PC の既定値に戻す」を使用してください。</value>
+  </data>
+  <data name="SettingsBetaOffYes" xml:space="preserve">
+    <value>オフにする</value>
+  </data>
+  <data name="SettingsBetaFailed" xml:space="preserve">
+    <value>設定を変更できませんでした。{0}</value>
+  </data>
+  <data name="WindowTitleSimulated" xml:space="preserve">
+    <value>シミュレートされたバッテリー</value>
+  </data>
+  <data name="FlyoutLimitTitle" xml:space="preserve">
+    <value>充電上限</value>
+  </data>
+  <data name="FlyoutLimitOn" xml:space="preserve">
+    <value>このノート PC で {0}% 付近に保持</value>
+  </data>
+  <data name="FlyoutLimitOff" xml:space="preserve">
+    <value>100% まで充電</value>
+  </data>
+  <data name="FlyoutLimitFailed" xml:space="preserve">
+    <value>上限は変更されませんでした。詳しくは Battery Care Portal を開いてください。</value>
+  </data>
+  <data name="FlyoutBusy" xml:space="preserve">
+    <value>別の変更がまだ実行中です。しばらくしてからもう一度お試しください。</value>
+  </data>
+  <data name="FlyoutMayHaveChanged" xml:space="preserve">
+    <value>変更が完了しなかったため、上限が変わっている可能性があります。Battery Care Portal を開いて確認してください。</value>
+  </data>
+  <data name="FlyoutOpen" xml:space="preserve">
+    <value>Battery Care Portal を開く</value>
+  </data>
+  <data name="FlyoutNoBattery" xml:space="preserve">
+    <value>バッテリーが見つかりません。</value>
+  </data>
+  <data name="TrayTipSentence" xml:space="preserve">
+    <value>{0}% · {1}</value>
+  </data>
+  <data name="ChargeTopUpTitle.Text" xml:space="preserve">
+    <value>一時充電</value>
+  </data>
+  <data name="ChargeTopUpText" xml:space="preserve">
+    <value>一度だけ 100% まで充電し、その後上限に戻ります。トレイでアプリが起動している間は、満充電になるか {0} 時間後に上限へ戻ります。</value>
+  </data>
+  <data name="ChargeTopUpRunning" xml:space="preserve">
+    <value>現在一時充電中です。アプリが起動している間は、満充電になるか {0} になると上限に戻ります。「一時充電を停止」を押すと今すぐ元に戻ります。</value>
+  </data>
+  <data name="ChargeTopUpButton.Content" xml:space="preserve">
+    <value>100% まで一時充電</value>
+  </data>
+  <data name="ChargeTopUpStop.Content" xml:space="preserve">
+    <value>一時充電を停止</value>
+  </data>
+  <data name="FlyoutTopUp" xml:space="preserve">
+    <value>100% まで一時充電</value>
+  </data>
+  <data name="FlyoutStopTopUp" xml:space="preserve">
+    <value>一時充電を停止</value>
+  </data>
+  <data name="ToastLimitReachedTitle" xml:space="preserve">
+    <value>{0}% で保持中</value>
+  </data>
+  <data name="ToastLimitReachedText" xml:space="preserve">
+    <value>ノート PC が上限で充電を停止しました。電源に接続したままでもバッテリーを休ませます。</value>
+  </data>
+  <data name="ToastUnplugTitle" xml:space="preserve">
+    <value>バッテリー残量 {0}%</value>
+  </data>
+  <data name="ToastUnplugText" xml:space="preserve">
+    <value>電源プラグを抜いても構いません。このノート PC にはアプリから利用できる充電上限がないため、充電が継続されます。</value>
+  </data>
+  <data name="ToastPlugInTitle" xml:space="preserve">
+    <value>バッテリー残量 {0}%</value>
+  </data>
+  <data name="ToastPlugInText" xml:space="preserve">
+    <value>まもなく充電が必要です。</value>
+  </data>
+  <data name="ToastTopUpFullTitle" xml:space="preserve">
+    <value>バッテリー満充電</value>
+  </data>
+  <data name="ToastTopUpFullText" xml:space="preserve">
+    <value>一時充電が完了しました。{0}% の上限が再びオンになりました。</value>
+  </data>
+  <data name="ToastTopUpEndedTitle" xml:space="preserve">
+    <value>一時充電が終了しました</value>
+  </data>
+  <data name="ToastTopUpEndedText" xml:space="preserve">
+    <value>{1}% の時点で一時充電の時間が終了しました。{0}% の上限が再びオンになりました。</value>
+  </data>
+  <data name="SettingsNotificationsTitle.Text" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="SettingsNotifyLimit.Header" xml:space="preserve">
+    <value>上限に到達</value>
+  </data>
+  <data name="SettingsNotifyPlugIn" xml:space="preserve">
+    <value>{0}% で電源接続を促す</value>
+  </data>
+  <data name="SettingsNotifyTopUp.Header" xml:space="preserve">
+    <value>一時充電が完了</value>
+  </data>
+  <data name="SettingsNotificationsNote.Text" xml:space="preserve">
+    <value>通知を表示するにはアプリがトレイで起動している必要があります。通知音は鳴らず、種類ごとに 30 分に最大 1 回のみ表示されます。アプリが使える充電上限がないノート PC では、「上限に到達」の代わりに電源を抜くようお知らせします。</value>
+  </data>
+  <data name="SettingsNotifyFailed" xml:space="preserve">
+    <value>設定を保存できませんでした。{0}</value>
+  </data>
+  <data name="PFStateCharging" xml:space="preserve">
+    <value>充電中</value>
+  </data>
+  <data name="PFStatePluggedIn" xml:space="preserve">
+    <value>電源接続中</value>
+  </data>
+  <data name="PFStateOnBattery" xml:space="preserve">
+    <value>バッテリー駆動中</value>
+  </data>
+  <data name="PFStateNoBattery" xml:space="preserve">
+    <value>バッテリーなし</value>
+  </data>
+  <data name="PFLineCharging" xml:space="preserve">
+    <value>充電器からバッテリーへ {0} を供給しています。</value>
+  </data>
+  <data name="PFLinePluggedIn" xml:space="preserve">
+    <value>充電器が接続されていますが、バッテリーへの充電は行われていません。</value>
+  </data>
+  <data name="PFLineOnBattery" xml:space="preserve">
+    <value>バッテリーからノート PC へ {0} を供給しています。</value>
+  </data>
+  <data name="PFLineNoBattery" xml:space="preserve">
+    <value>この PC にはバッテリーがないため、表示する電力フローがありません。</value>
+  </data>
+  <data name="PFSystemNotReported" xml:space="preserve">
+    <value>ノート PC への供給電力はこの機種から報告されません。</value>
+  </data>
+  <data name="PFBatteryNotReported" xml:space="preserve">
+    <value>バッテリーから電力値が報告されません。</value>
+  </data>
+  <data name="PFTimeLeft" xml:space="preserve">
+    <value>バッテリー駆動の残り時間: {0}。</value>
+  </data>
+  <data name="HeatSwitchHeader" xml:space="preserve">
+    <value>バッテリーが高温のときは充電を控える</value>
+  </data>
+  <data name="HeatNow" xml:space="preserve">
+    <value>現在のバッテリー {0} · {1} を超えると動作 · {2} で通常に戻る</value>
+  </data>
+  <data name="HeatNoReading" xml:space="preserve">
+    <value>このノート PC はバッテリー温度を報告しないため、発熱保護は利用できません。</value>
+  </data>
+  <data name="HeatThresholdTitle" xml:space="preserve">
+    <value>しきい値</value>
+  </data>
+  <data name="HeatThresholdRange" xml:space="preserve">
+    <value>30〜60 °C</value>
+  </data>
+  <data name="HeatWhatTitle" xml:space="preserve">
+    <value>このノート PC での動作</value>
+  </data>
+  <data name="HeatBehPause" xml:space="preserve">
+    <value>一時充電の実行中にバッテリー温度が 2 回連続でしきい値を超えたままになると、一時充電を早めに終了して充電上限を戻し、通知でお知らせします。充電の一時停止や、その他の変更は行いません。</value>
+  </data>
+  <data name="HeatBehTopUp" xml:space="preserve">
+    <value>一時充電の実行中にバッテリー温度が 2 回連続でしきい値を超えたままになると、一時充電を早めに終了して充電上限を戻し、通知でお知らせします。このノート PC は充電を一時停止できないため、アプリはそれを謳わず、それ以外の操作も行いません。</value>
+  </data>
+  <data name="HeatBehMonitor" xml:space="preserve">
+    <value>このノート PC ではアプリから充電上限を変更できないため、温度の表示とリマインダーのみを行います。</value>
+  </data>
+  <data name="HeatEndTopUpSwitch.Header" xml:space="preserve">
+    <value>バッテリーが熱いときは一時充電を早めに終了する</value>
+  </data>
+  <data name="ToastTopUpHotTitle" xml:space="preserve">
+    <value>バッテリー温度が高いため一時充電を早めに終了しました</value>
+  </data>
+  <data name="ToastTopUpHotText" xml:space="preserve">
+    <value>{0}% の上限が再びオンになりました。</value>
+  </data>
+  <data name="HeatNotActive" xml:space="preserve">
+    <value>自動で行われる動作はこれだけです。一時充電中以外は、アプリは温度を表示してしきい値を保持するのみです。</value>
+  </data>
+  <data name="HeatScaleNow" xml:space="preserve">
+    <value>現在 {0}</value>
+  </data>
+  <data name="HeatScaleThreshold" xml:space="preserve">
+    <value>しきい値 {0}</value>
+  </data>
+  <data name="HeatScaleAria" xml:space="preserve">
+    <value>20 から 60 度の温度目盛り、現在のバッテリーは {0}、しきい値は {1}</value>
+  </data>
+  <data name="HeatUnknown" xml:space="preserve">
+    <value>不明</value>
+  </data>
+  <data name="HistoryRangeDay" xml:space="preserve">
+    <value>過去 24 時間</value>
+  </data>
+  <data name="HistoryRangeWeek" xml:space="preserve">
+    <value>過去7日間</value>
+  </data>
+  <data name="HistoryRangeMonth" xml:space="preserve">
+    <value>過去 30 日間</value>
+  </data>
+  <data name="HistoryLevelTitle" xml:space="preserve">
+    <value>充電残量</value>
+  </data>
+  <data name="HistoryWattsTitle" xml:space="preserve">
+    <value>バッテリー電力</value>
+  </data>
+  <data name="HistoryHealthTitle" xml:space="preserve">
+    <value>バッテリーの健康度</value>
+  </data>
+  <data name="HistoryShowTable" xml:space="preserve">
+    <value>表として表示</value>
+  </data>
+  <data name="HistoryShowChart" xml:space="preserve">
+    <value>グラフとして表示</value>
+  </data>
+  <data name="HistoryNoData" xml:space="preserve">
+    <value>この期間のデータはまだ記録されていません。アプリが起動している間、1 分ごとに記録されます。</value>
+  </data>
+  <data name="HistoryNoWatts" xml:space="preserve">
+    <value>このノート PC はバッテリー電力を報告しないため、グラフを表示できません。</value>
+  </data>
+  <data name="HistoryNoHealth" xml:space="preserve">
+    <value>健康度の値はまだ記録されていません。ノート PC が報告したときに 1 日 1 回保存されます。</value>
+  </data>
+  <data name="HistoryStartedNote" xml:space="preserve">
+    <value>履歴の記録開始は {0} です。それより前の時間帯は空欄になります。</value>
+  </data>
+  <data name="HistorySimulatedNote" xml:space="preserve">
+    <value>シミュレートされたバッテリー用のサンプルデータです。保存はされません。</value>
+  </data>
+  <data name="HistoryLevelSummary" xml:space="preserve">
+    <value>充電残量（{0}）。最新 {1}、最低 {2}、最高 {3}。</value>
+  </data>
+  <data name="HistoryWattsSummary" xml:space="preserve">
+    <value>バッテリー電力（{0}）。最新 {1}、最低 {2}、最高 {3}。0 より上は充電中、0 より下はノート PC への給電中を示します。</value>
+  </data>
+  <data name="HistoryHealthSummary" xml:space="preserve">
+    <value>{0} 以降のバッテリー健康度: {1}、現在 {2}、変化 {3} ポイント{4}。</value>
+  </data>
+  <data name="HistoryHealthSingle" xml:space="preserve">
+    <value>バッテリー健康度: {1} 時点で {0}。傾向を見るには少なくとも 2 日分のデータが必要です。</value>
+  </data>
+  <data name="HistoryHealthNote" xml:space="preserve">
+    <value>健康度はバッテリー自身の推定値で、設計容量に対する現在の満充電容量の割合です。わずかな低下が小さく見えるよう、グラフは意図的に 0〜100 の全範囲で表示しています。小さな上下の変動は正常です。</value>
+  </data>
+  <data name="HistoryCyclesPart" xml:space="preserve">
+    <value>、{0} サイクル</value>
+  </data>
+  <data name="HistoryColTime" xml:space="preserve">
+    <value>時刻</value>
+  </data>
+  <data name="HistoryColDate" xml:space="preserve">
+    <value>日付</value>
+  </data>
+  <data name="HistoryColAverage" xml:space="preserve">
+    <value>平均</value>
+  </data>
+  <data name="HistoryColLowest" xml:space="preserve">
+    <value>最低</value>
+  </data>
+  <data name="HistoryColHighest" xml:space="preserve">
+    <value>最高</value>
+  </data>
+  <data name="HistoryColHealth" xml:space="preserve">
+    <value>健康度</value>
+  </data>
+  <data name="HistoryColCycles" xml:space="preserve">
+    <value>サイクル数</value>
+  </data>
+  <data name="HistoryCharging" xml:space="preserve">
+    <value>充電中</value>
+  </data>
+  <data name="HistoryDischarging" xml:space="preserve">
+    <value>放電中</value>
+  </data>
+  <data name="HistoryTableName" xml:space="preserve">
+    <value>{0}の表</value>
+  </data>
+  <data name="PpmCardTitle.Text" xml:space="preserve">
+    <value>電源プラン</value>
+  </data>
+  <data name="PpmCardText.Text" xml:space="preserve">
+    <value>Battery Care Portal は充電を管理します。Power Plan Manager は電源プランとファンを管理します。</value>
+  </data>
+  <data name="PpmOpen.Content" xml:space="preserve">
+    <value>Power Plan Manager を開く</value>
+  </data>
+  <data name="PpmGet.Content" xml:space="preserve">
+    <value>Power Plan Manager を入手</value>
+  </data>
+  <data name="PpmOpenFailed" xml:space="preserve">
+    <value>Power Plan Manager を開けませんでした。{0}</value>
+  </data>
+  <data name="SettingsWelcomeAgain.Content" xml:space="preserve">
+    <value>ようこそ画面をもう一度表示</value>
+  </data>
+  <data name="WelcomeHelloTitle" xml:space="preserve">
+    <value>Battery Care Portal へようこそ</value>
+  </data>
+  <data name="WelcomeWhyBody" xml:space="preserve">
+    <value>一日の大半でバッテリーを満充電未満に保つと劣化が遅くなり、長く使えるようになります。ご自身で選択するまで設定は何も変わりません。</value>
+  </data>
+  <data name="WelcomeLimitTitle" xml:space="preserve">
+    <value>充電上限を選ぶ</value>
+  </data>
+  <data name="WelcomeLimitTitleOff" xml:space="preserve">
+    <value>充電上限について</value>
+  </data>
+  <data name="WelcomeLimitBody" xml:space="preserve">
+    <value>普段使いには 80% が適しています。満充電を避けつつ十分な残量を確保できます。いつでも変更でき、必要なときは一時的に 100% まで充電することもできます。</value>
+  </data>
+  <data name="WelcomeLimitBodyOff" xml:space="preserve">
+    <value>このノート PC では現在選択できる上限がありません。アプリは引き続きバッテリーの状態表示とリマインダー通知を行います。</value>
+  </data>
+  <data name="WelcomeLimitValue" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="WelcomeLimitValueCaption" xml:space="preserve">
+    <value>このアプリで使用される上限です。ボタンを押すまで設定は適用されません。</value>
+  </data>
+  <data name="WelcomeLimitUnavailableTitle" xml:space="preserve">
+    <value>ボタンが表示されない理由</value>
+  </data>
+  <data name="WelcomeTrayTitle" xml:space="preserve">
+    <value>システムトレイにあります</value>
+  </data>
+  <data name="WelcomeTrayBody" xml:space="preserve">
+    <value>時計の横にバッテリーアイコンが表示されます。クリックで概要を確認、右クリックでメニューを開けます。</value>
+  </data>
+  <data name="WelcomeTrayIllustration" xml:space="preserve">
+    <value>時計の横に Battery Care Portal アイコンが並んだタスクバー右端のイラスト</value>
+  </data>
+  <data name="WelcomeCrashLine" xml:space="preserve">
+    <value>問題の迅速な修正のため、クラッシュレポートを送信します。ファイルやお名前は一切含まれません。</value>
+  </data>
+  <data name="WelcomeCrashLinkName" xml:space="preserve">
+    <value>クラッシュレポートで送信される内容</value>
+  </data>
+  <data name="WelcomeCrashSent" xml:space="preserve">
+    <value>送信される内容: 発生した問題の技術レポートと、アプリおよび Windows のバージョン。</value>
+  </data>
+  <data name="WelcomeCrashNotSent" xml:space="preserve">
+    <value>送信されない内容: ファイル、ファイル名やフォルダー、お名前やアカウント、IP アドレス。</value>
+  </data>
+  <data name="WelcomeCrashRetention" xml:space="preserve">
+    <value>レポートは 90 日間保存されます。スイッチで今すぐ、または後で設定からオフにできます。</value>
+  </data>
+  <data name="WelcomeCrashPrivacy" xml:space="preserve">
+    <value>プライバシーページを読む</value>
+  </data>
+  <data name="WelcomeStartupText" xml:space="preserve">
+    <value>サインイン時にトレイで開きます。オンにしない限り無効です。</value>
+  </data>
+  <data name="WelcomeRemindersTitle" xml:space="preserve">
+    <value>リマインダー</value>
+  </data>
+  <data name="WelcomeRemindersText" xml:space="preserve">
+    <value>上限到達、低残量での電源接続、一時充電完了。通知する項目は設定で選べます。</value>
+  </data>
+  <data name="WelcomeFreeLine" xml:space="preserve">
+    <value>アプリ内のすべての機能が無料です。</value>
+  </data>
+  <data name="WelcomeMoreBelow" xml:space="preserve">
+    <value>下に続きがあります</value>
+  </data>
+  <data name="FirstRunSkip" xml:space="preserve">
+    <value>今はスキップ</value>
+  </data>
+  <data name="FirstRunRecommended" xml:space="preserve">
+    <value>おすすめの設定ではじめる</value>
+  </data>
+  <data name="FirstRunWindowTitle" xml:space="preserve">
+    <value>Battery Care Portal へようこそ</value>
+  </data>
+  <data name="FirstRunPrefsTitle" xml:space="preserve">
+    <value>自分好みに設定</value>
+  </data>
+  <data name="FirstRunTrayText" xml:space="preserve">
+    <value>Battery Care Portal は時計の隣のシステムトレイに常駐します。バッテリーアイコンが見当たらない場合は、隠れているインジケーターの矢印を開いてください。クリックでクイックポップアップ、右クリックでメニューを開けます。</value>
+  </data>
+  <data name="FirstRunFreeText" xml:space="preserve">
+    <value>アプリ内の機能はすべて無料です。購入やロック解除は不要です。</value>
+  </data>
+  <data name="FirstRunBack" xml:space="preserve">
+    <value>戻る</value>
+  </data>
+  <data name="FirstRunNext" xml:space="preserve">
+    <value>次へ</value>
+  </data>
+  <data name="FirstRunDone" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="FirstRunStepOf" xml:space="preserve">
+    <value>ステップ {0}/{1}</value>
+  </data>
+  <data name="FirstRunWelcomeTitle" xml:space="preserve">
+    <value>Battery Care Portal へようこそ</value>
+  </data>
+  <data name="FirstRunWelcomeText" xml:space="preserve">
+    <value>このアプリはノート PC のバッテリーを健康に保ちます。充電を低めの水準で止めたり、電源を抜くタイミングをお知らせしたり、バッテリーの状態を表示したりできます。ご自身で選ぶまで何も変更されず、どのステップもスキップできます。</value>
+  </data>
+  <data name="FirstRunCheckTitle" xml:space="preserve">
+    <value>お使いのノート PC</value>
+  </data>
+  <data name="FirstRunChecking" xml:space="preserve">
+    <value>ノート PC の対応状況を確認しています。設定は変更されません。</value>
+  </data>
+  <data name="FirstRunActionOfferChargeLimit" xml:space="preserve">
+    <value>朗報です。このノート PC では充電上限が利用できます。次のステップでオンにできます。</value>
+  </data>
+  <data name="FirstRunActionPowerPlanManagerOwnsCharging" xml:space="preserve">
+    <value>このノート PC では充電上限が利用できますが、すでに Power Plan Manager が充電を管理しています。上限を設定するアプリは 1 つだけにする必要があるため、このアプリは Power Plan Manager に任せます。</value>
+  </data>
+  <data name="FirstRunActionInstallMakerDriver" xml:space="preserve">
+    <value>あと 1 ステップ必要です。メーカーのバッテリー用ソフトウェアまたはドライバーが見つかりませんでした。ノート PC メーカーまたは Windows Update からインストールしてから、「概要」ページで「再確認」を使ってください。それまではバッテリー表示とリマインダーのみ動作します。</value>
+  </data>
+  <data name="FirstRunActionConsiderBetaTesting" xml:space="preserve">
+    <value>お使いのノート PC はテスト対象リストに掲載されているため、充電上限は今のところオフになっています。設定からテストにご協力いただけます。それまではバッテリー表示とリマインダーが動作します。</value>
+  </data>
+  <data name="FirstRunActionUseReminders" xml:space="preserve">
+    <value>このノート PC にはアプリから使える充電上限がありません。バッテリー状態の表示と、電源を抜くタイミングのリマインダーを行います。</value>
+  </data>
+  <data name="FirstRunActionNothingToDo" xml:space="preserve">
+    <value>バッテリーが見つからないため、このデバイスで管理する対象はありません。</value>
+  </data>
+  <data name="FirstRunLimitTitle" xml:space="preserve">
+    <value>充電上限をオンにしますか？</value>
+  </data>
+  <data name="FirstRunLimitText" xml:space="preserve">
+    <value>このアプリを閉じていても、ノート PC 側で上限を維持します。いつでも 100% まで一時充電でき、「ノート PC の既定値に戻す」も常に利用可能です。Windows から許可を求められる場合があります。</value>
+  </data>
+  <data name="FirstRunLimitTurnOn" xml:space="preserve">
+    <value>充電上限をオンにする</value>
+  </data>
+  <data name="FirstRunLimitDone" xml:space="preserve">
+    <value>充電上限がオンになりました。</value>
+  </data>
+  <data name="FirstRunLimitNotDone" xml:space="preserve">
+    <value>上限は変更されませんでした。{0}「充電」ページからもう一度お試しいただけます。</value>
+  </data>
+  <data name="FirstRunLimitNotDoneNoReason" xml:space="preserve">
+    <value>上限は変更されませんでした。「充電」ページからもう一度お試しいただけます。</value>
+  </data>
+  <data name="FirstRunPpmTitle" xml:space="preserve">
+    <value>Power Plan Manager</value>
+  </data>
+  <data name="FirstRunPpmText" xml:space="preserve">
+    <value>Power Plan Manager がインストールされており、バッテリーケアがオンになっているため、そちらが充電上限を設定しています。その間、Battery Care Portal は上限を書き込みません。このアプリに切り替えたい場合は、Power Plan Manager 側で設定をオフにできます。</value>
+  </data>
+  <data name="FirstRunStartupTitle" xml:space="preserve">
+    <value>Windows とともに起動しますか？</value>
+  </data>
+  <data name="FirstRunStartupText" xml:space="preserve">
+    <value>サインイン時にトレイで自動起動し、リマインダーや充電上限を管理します。オンにしない限り無効です。</value>
+  </data>
+  <data name="FirstRunStartupSwitch" xml:space="preserve">
+    <value>Windows とともに起動</value>
+  </data>
+  <data name="FirstRunStartupBlocked" xml:space="preserve">
+    <value>Windows のスタートアップ設定でオフにされているため、ここからはオンにできません。</value>
+  </data>
+  <data name="FirstRunStartupFailed" xml:space="preserve">
+    <value>Windows とともに起動をオンにできませんでした。{0}</value>
+  </data>
+  <data name="FirstRunNotifyTitle" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="FirstRunNotifyText" xml:space="preserve">
+    <value>受け取りたいリマインダーを選んでください。通知音は鳴りません。</value>
+  </data>
+  <data name="FirstRunNotifyLimit" xml:space="preserve">
+    <value>上限に到達</value>
+  </data>
+  <data name="FirstRunNotifyPlugIn" xml:space="preserve">
+    <value>バッテリー残量低下時に電源接続を通知</value>
+  </data>
+  <data name="FirstRunNotifyTopUp" xml:space="preserve">
+    <value>一時充電が完了</value>
+  </data>
+  <data name="FirstRunCrashTitle" xml:space="preserve">
+    <value>クラッシュレポート</value>
+  </data>
+  <data name="FirstRunCrashText" xml:space="preserve">
+    <value>問題を早く修正できるよう、匿名のクラッシュレポートを送信します。個人情報は一切送信されず、いつでもオフにできます。</value>
+  </data>
+  <data name="FirstRunCrashSwitch" xml:space="preserve">
+    <value>匿名のクラッシュレポートを送信</value>
+  </data>
+  <data name="FirstRunFinishTitle" xml:space="preserve">
+    <value>準備が整いました</value>
+  </data>
+  <data name="FirstRunFinishText" xml:space="preserve">
+    <value>アプリはいつでもトレイから開けます。すべての設定は「設定」で変更でき、「ようこそ画面をもう一度表示」もそこにあります。</value>
+  </data>
+  <data name="SettingsAboutTitle.Text" xml:space="preserve">
+    <value>情報</value>
+  </data>
+  <data name="SettingsAboutVersion" xml:space="preserve">
+    <value>バージョン {0}</value>
+  </data>
+  <data name="SettingsAboutLicence" xml:space="preserve">
+    <value>無料 — 全機能利用可能</value>
+  </data>
+  <data name="SettingsAboutCopy" xml:space="preserve">
+    <value>コピー</value>
+  </data>
+  <data name="SettingsAboutCopyName" xml:space="preserve">
+    <value>バージョンをコピー</value>
+  </data>
+  <data name="SettingsAboutWhatsNew" xml:space="preserve">
+    <value>新機能</value>
+  </data>
+  <data name="SettingsAboutEmail" xml:space="preserve">
+    <value>メールで問い合わせ</value>
+  </data>
+  <data name="SettingsAboutFeedback" xml:space="preserve">
+    <value>フィードバックを送信</value>
+  </data>
+  <data name="SettingsAboutPrivacy" xml:space="preserve">
+    <value>プライバシーポリシー</value>
+  </data>
+  <data name="SettingsAboutDataFolder" xml:space="preserve">
+    <value>データフォルダーを開く</value>
+  </data>
+  <data name="SettingsAboutFailed" xml:space="preserve">
+    <value>開けませんでした。{0}</value>
+  </data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>新機能</value>
+  </data>
+  <data name="WhatsNewHeading" xml:space="preserve">
+    <value>{0} の新機能</value>
+  </data>
+  <data name="WhatsNewClose" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="WhatsNewShowMe" xml:space="preserve">
+    <value>表示する</value>
+  </data>
+  <data name="WhatsNewShowMeNamed" xml:space="preserve">
+    <value>表示する: {0}</value>
+  </data>
+  <data name="SettingsAppearanceTitle.Text" xml:space="preserve">
+    <value>外観</value>
+  </data>
+  <data name="AppearanceThemeSystem.Content" xml:space="preserve">
+    <value>Windows の設定を使う</value>
+  </data>
+  <data name="AppearanceThemeLight.Content" xml:space="preserve">
+    <value>ライト</value>
+  </data>
+  <data name="AppearanceThemeDark.Content" xml:space="preserve">
+    <value>ダーク</value>
+  </data>
+  <data name="AppearanceThemeTitle.Text" xml:space="preserve">
+    <value>テーマ</value>
+  </data>
+  <data name="AppearanceThemeDesc.Text" xml:space="preserve">
+    <value>ライト、ダーク、または Windows の設定に合わせます。</value>
+  </data>
+  <data name="AppearanceThemeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>テーマ</value>
+  </data>
+  <data name="AppearanceAccentWindows.Content" xml:space="preserve">
+    <value>Windows のアクセント カラー</value>
+  </data>
+  <data name="AppearanceAccentBlue.Content" xml:space="preserve">
+    <value>ブルー</value>
+  </data>
+  <data name="AppearanceAccentTeal.Content" xml:space="preserve">
+    <value>ティール</value>
+  </data>
+  <data name="AppearanceAccentGreen.Content" xml:space="preserve">
+    <value>グリーン</value>
+  </data>
+  <data name="AppearanceAccentPurple.Content" xml:space="preserve">
+    <value>パープル</value>
+  </data>
+  <data name="AppearanceAccentOrange.Content" xml:space="preserve">
+    <value>オレンジ</value>
+  </data>
+  <data name="AppearanceAccentTitle.Text" xml:space="preserve">
+    <value>アクセント カラー</value>
+  </data>
+  <data name="AppearanceAccentDesc.Text" xml:space="preserve">
+    <value>Windows のアクセントカラーに合わせるか、プリセットを選びます。</value>
+  </data>
+  <data name="AppearanceAccentCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>アクセント カラー</value>
+  </data>
+  <data name="AppearanceMaterialMica.Content" xml:space="preserve">
+    <value>マイカ</value>
+  </data>
+  <data name="AppearanceMaterialAcrylic.Content" xml:space="preserve">
+    <value>アクリル</value>
+  </data>
+  <data name="AppearanceMaterialSolid.Content" xml:space="preserve">
+    <value>単色</value>
+  </data>
+  <data name="AppearanceMaterialTitle.Text" xml:space="preserve">
+    <value>ウィンドウの素材</value>
+  </data>
+  <data name="AppearanceMaterialDesc.Text" xml:space="preserve">
+    <value>アプリの背後に透けて見える質感です。透明効果がオフのときは単色が使われます。</value>
+  </data>
+  <data name="AppearanceMaterialCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>ウィンドウの素材</value>
+  </data>
+  <data name="AppearanceCornersRounded.Content" xml:space="preserve">
+    <value>丸い</value>
+  </data>
+  <data name="AppearanceCornersSquare.Content" xml:space="preserve">
+    <value>四角</value>
+  </data>
+  <data name="AppearanceCornersExtraRound.Content" xml:space="preserve">
+    <value>大きく丸い</value>
+  </data>
+  <data name="AppearanceCornersTitle.Text" xml:space="preserve">
+    <value>角</value>
+  </data>
+  <data name="AppearanceCornersDesc.Text" xml:space="preserve">
+    <value>カードやコントロールの丸さ。</value>
+  </data>
+  <data name="AppearanceCornersCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>角</value>
+  </data>
+  <data name="AppearanceDensityStandard.Content" xml:space="preserve">
+    <value>標準</value>
+  </data>
+  <data name="AppearanceDensityCompact.Content" xml:space="preserve">
+    <value>コンパクト</value>
+  </data>
+  <data name="AppearanceDensityTitle.Text" xml:space="preserve">
+    <value>密度</value>
+  </data>
+  <data name="AppearanceDensityDesc.Text" xml:space="preserve">
+    <value>コンパクトにすると画面により多くの情報を表示できます。</value>
+  </data>
+  <data name="AppearanceDensityCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>密度</value>
+  </data>
+  <data name="AppearanceTextSizeStandard.Content" xml:space="preserve">
+    <value>標準 (100%)</value>
+  </data>
+  <data name="AppearanceTextSizeLarger.Content" xml:space="preserve">
+    <value>大 (115%)</value>
+  </data>
+  <data name="AppearanceTextSizeLargest.Content" xml:space="preserve">
+    <value>特大 (130%)</value>
+  </data>
+  <data name="AppearanceTextSizeTitle.Text" xml:space="preserve">
+    <value>テキスト サイズ</value>
+  </data>
+  <data name="AppearanceTextSizeDesc.Text" xml:space="preserve">
+    <value>Windows のテキストサイズ設定に一段階上乗せします。</value>
+  </data>
+  <data name="AppearanceTextSizeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>テキスト サイズ</value>
+  </data>
+  <data name="AppearanceMotionFollowWindows.Content" xml:space="preserve">
+    <value>Windows に従う</value>
+  </data>
+  <data name="AppearanceMotionReduced.Content" xml:space="preserve">
+    <value>控えめ</value>
+  </data>
+  <data name="AppearanceMotionOff.Content" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="AppearanceMotionTitle.Text" xml:space="preserve">
+    <value>モーション</value>
+  </data>
+  <data name="AppearanceMotionDesc.Text" xml:space="preserve">
+    <value>「控えめ」はフェードのみを残し、「オフ」は任意のアニメーションを無効にします。</value>
+  </data>
+  <data name="AppearanceMotionCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>モーション</value>
+  </data>
+  <data name="SettingsAppearanceReset.Content" xml:space="preserve">
+    <value>外観をリセット</value>
+  </data>
+  <data name="SettingsAppearanceFailed" xml:space="preserve">
+    <value>外観を保存できませんでした: {0}</value>
+  </data>
+  <data name="ChargeValueSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>充電上限</value>
+  </data>
+  <data name="ChargeValueCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>充電上限</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>温度上限を下げる</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>温度上限を下げる</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>温度上限を上げる</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>温度上限を上げる</value>
+  </data>
+  <data name="TrayOpenApp" xml:space="preserve">
+    <value>アプリを開く</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>終了</value>
+  </data>
+  <data name="TrayEditWidgets" xml:space="preserve">
+    <value>ウィジェットを編集</value>
+  </data>
+  <data name="TrayDoneEditing" xml:space="preserve">
+    <value>編集を完了</value>
+  </data>
+  <data name="TrayTileBattery" xml:space="preserve">
+    <value>バッテリー</value>
+  </data>
+  <data name="TrayTileTopUp" xml:space="preserve">
+    <value>一時充電</value>
+  </data>
+  <data name="TrayTileHeat" xml:space="preserve">
+    <value>発熱保護</value>
+  </data>
+  <data name="TrayTileHealth" xml:space="preserve">
+    <value>バッテリーの健康度</value>
+  </data>
+  <data name="TrayStateCharging" xml:space="preserve">
+    <value>充電中</value>
+  </data>
+  <data name="TrayStatePlugged" xml:space="preserve">
+    <value>電源接続中</value>
+  </data>
+  <data name="TrayStateBattery" xml:space="preserve">
+    <value>バッテリー駆動</value>
+  </data>
+  <data name="TrayHeaderHolding" xml:space="preserve">
+    <value>{0}% で保持中 · 充電上限オン</value>
+  </data>
+  <data name="TrayHeaderCharging" xml:space="preserve">
+    <value>{0}% まで充電中 · 充電上限オン</value>
+  </data>
+  <data name="TrayHeaderOn" xml:space="preserve">
+    <value>{0} · 充電上限オン</value>
+  </data>
+  <data name="TrayHeaderOff" xml:space="preserve">
+    <value>{0} · 充電上限オフ</value>
+  </data>
+  <data name="TrayHeaderTopUp" xml:space="preserve">
+    <value>{0} · 一時充電中</value>
+  </data>
+  <data name="TrayValueOff" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="TrayTopUpRunning" xml:space="preserve">
+    <value>実行中</value>
+  </data>
+  <data name="TrayTopUpReady" xml:space="preserve">
+    <value>準備完了</value>
+  </data>
+  <data name="TrayHeatOn" xml:space="preserve">
+    <value>保護オン</value>
+  </data>
+  <data name="TrayHeatOff" xml:space="preserve">
+    <value>保護オフ</value>
+  </data>
+  <data name="TrayHeatHot" xml:space="preserve">
+    <value>高温</value>
+  </data>
+  <data name="TrayHealthCycles" xml:space="preserve">
+    <value>{0} 充電サイクル</value>
+  </data>
+  <data name="TrayShowTile" xml:space="preserve">
+    <value>{0} を表示</value>
+  </data>
+  <data name="ChargeLimitSlider_HelpText" xml:space="preserve">
+    <value>対応しているノート PC で充電を 100% 未満に抑え、バッテリーの劣化を軽減します。</value>
+  </data>
+  <data name="ChargeLimitSlider_Tooltip" xml:space="preserve">
+    <value>最大充電上限を設定 (20–100%)</value>
+  </data>
+  <data name="HealthChart_HelpText" xml:space="preserve">
+    <value>現在の満充電容量と工場出荷時の設計容量を比較します。</value>
+  </data>
+  <data name="HealthChart_Tooltip" xml:space="preserve">
+    <value>バッテリー容量の推移履歴を表示</value>
+  </data>
+  <data name="Settings_DefaultChargeLimit_Description" xml:space="preserve">
+    <value>目標とする最大充電率（パーセント）。</value>
+  </data>
+  <data name="Settings_DefaultChargeLimit_DisplayName" xml:space="preserve">
+    <value>既定の充電上限 (%)</value>
+  </data>
+  <data name="Settings_EnableChargeLimit_Description" xml:space="preserve">
+    <value>対応ハードウェアでバッテリーの最大充電残量を制限します。</value>
+  </data>
+  <data name="Settings_EnableChargeLimit_DisplayName" xml:space="preserve">
+    <value>充電上限を有効にする</value>
+  </data>
+  <data name="Settings_LowBatteryLevel_Description" xml:space="preserve">
+    <value>バッテリー残量低下を警告するしきい値（パーセント）。</value>
+  </data>
+  <data name="Settings_LowBatteryLevel_DisplayName" xml:space="preserve">
+    <value>低バッテリー警告 (%)</value>
+  </data>
+  <data name="Error_AccessDenied_Message" xml:space="preserve">
+    <value>このファイルまたはフォルダーにアクセスする権限がありません。</value>
+  </data>
+  <data name="Error_AccessDenied_Recovery" xml:space="preserve">
+    <value>フォルダーのアクセス許可を確認するか、管理者アカウントでサインインしてください。</value>
+  </data>
+  <data name="Error_AccessDenied_Title" xml:space="preserve">
+    <value>アクセスが拒否されました</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Message" xml:space="preserve">
+    <value>お使いのノート PC のファームウェアは、ソフトウェアからの充電上限制御を公開していません。</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Recovery" xml:space="preserve">
+    <value>Battery Care Portal で容量や劣化の推移を引き続き監視できます。</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Title" xml:space="preserve">
+    <value>充電上限は未対応です</value>
+  </data>
+  <data name="Error_DiskFull_Message" xml:space="preserve">
+    <value>保存先のドライブに十分な空き容量がないため、この操作を完了できません。</value>
+  </data>
+  <data name="Error_DiskFull_Recovery" xml:space="preserve">
+    <value>ディスクの空き容量を増やすか、別のドライブを選択してください。</value>
+  </data>
+  <data name="Error_DiskFull_Title" xml:space="preserve">
+    <value>ディスク容量不足</value>
+  </data>
+  <data name="Error_FileInUse_Message" xml:space="preserve">
+    <value>現在、別のアプリがこのファイルを使用しています。</value>
+  </data>
+  <data name="Error_FileInUse_Recovery" xml:space="preserve">
+    <value>他のアプリを閉じてからもう一度お試しください。</value>
+  </data>
+  <data name="Error_FileInUse_Title" xml:space="preserve">
+    <value>ファイルは使用中です</value>
+  </data>
+  <data name="Error_FileNotFound_Message" xml:space="preserve">
+    <value>このファイルは一覧に表示された後、移動または削除されました。</value>
+  </data>
+  <data name="Error_FileNotFound_Recovery" xml:space="preserve">
+    <value>移動先を参照するか、ごみ箱を確認してください。</value>
+  </data>
+  <data name="Error_FileNotFound_Title" xml:space="preserve">
+    <value>ファイルが見つかりません</value>
+  </data>
+  <data name="Error_GpuFallback_Message" xml:space="preserve">
+    <value>互換性のある GPU が検出されなかったため、処理は CPU にフォールバックしました。</value>
+  </data>
+  <data name="Error_GpuFallback_Recovery" xml:space="preserve">
+    <value>処理速度が低下する場合があります。GPU ドライバーを更新するか、より小さいモデルを選択してください。</value>
+  </data>
+  <data name="Error_GpuFallback_Title" xml:space="preserve">
+    <value>CPU で実行中</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Message" xml:space="preserve">
+    <value>設定ファイルを読み取れなかったため、既定値に復元されました。</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Recovery" xml:space="preserve">
+    <value>「設定」で環境設定を見直してください。</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Title" xml:space="preserve">
+    <value>設定がリセットされました</value>
+  </data>
+  <data name="Shortcut_RefreshBatteryHealth_Tooltip" xml:space="preserve">
+    <value>バッテリーの健康度を更新 (F5)</value>
+  </data>
+  <data name="ChargeLimitSlider_AutomationName" xml:space="preserve">
+    <value>充電上限スライダー</value>
+  </data>
+  <data name="HealthChart_AutomationName" xml:space="preserve">
+    <value>健康度グラフ</value>
+  </data>
+  <data name="TrayOpenAppBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Battery Care Portal を開く</value>
+  </data>
+  <data name="TrayOpenAppBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>アプリのメインウィンドウを開きます。</value>
+  </data>
+  <data name="TrayEditWidgetsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>トレイウィジェットを編集</value>
+  </data>
+  <data name="TrayEditWidgetsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>トレイウィジェットを編集モードに切り替えます。</value>
+  </data>
+  <data name="WelcomeActionBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>充電上限をオンにする</value>
+  </data>
+  <data name="WelcomeActionBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>推奨の充電上限をオンにします。</value>
+  </data>
+  <data name="WelcomeCrashLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>送信される内容を見る</value>
+  </data>
+  <data name="WelcomeCrashLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>クラッシュレポートに含まれる内容を表示します。</value>
+  </data>
+  <data name="WelcomeCrashPrivacyLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>プライバシーの詳細を読む</value>
+  </data>
+  <data name="WelcomeCrashPrivacyLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>クラッシュレポートのプライバシー詳細を開きます。</value>
+  </data>
+  <data name="WelcomeSkipBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>ようこそ画面をスキップ</value>
+  </data>
+  <data name="WelcomeSkipBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>セットアップをスキップして既定の設定を保持します。</value>
+  </data>
+  <data name="WelcomeRecommendedBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>おすすめの設定を使う</value>
+  </data>
+  <data name="WelcomeRecommendedBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>おすすめの設定を適用して完了します。</value>
+  </data>
+  <data name="WelcomeBackBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>前のようこそステップ</value>
+  </data>
+  <data name="WelcomeBackBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>前のステップに戻ります。</value>
+  </data>
+  <data name="WelcomeNextBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>次のようこそステップ</value>
+  </data>
+  <data name="WelcomeNextBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>次のステップに進みます。</value>
+  </data>
+  <data name="ChargeNoticePrimaryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>この選択を確定</value>
+  </data>
+  <data name="ChargeNoticePrimaryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>この通知の主な選択肢を確定します。</value>
+  </data>
+  <data name="ChargeNoticeSecondaryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>別の選択肢を選ぶ</value>
+  </data>
+  <data name="ChargeNoticeSecondaryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>この通知の代替選択肢を選びます。</value>
+  </data>
+  <data name="ChargeApplyValue.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>入力した充電上限を適用</value>
+  </data>
+  <data name="ChargeApplyValue.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>入力した充電上限を適用します。</value>
+  </data>
+  <data name="ChargeTopUpButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>一度だけ 100% まで充電</value>
+  </data>
+  <data name="ChargeTopUpButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>一度だけ満充電にし、その後上限を復元します。</value>
+  </data>
+  <data name="ChargeTopUpStop.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>今すぐ一時充電を停止</value>
+  </data>
+  <data name="ChargeTopUpStop.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>一時充電を終了し、上限を元に戻します。</value>
+  </data>
+  <data name="ChargeRestoreButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>ノート PC の既定値に戻す</value>
+  </data>
+  <data name="ChargeRestoreButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>元の充電設定に戻します。</value>
+  </data>
+  <data name="ChargeResetButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>保存されたアプリの状態をリセット</value>
+  </data>
+  <data name="ChargeResetButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>保存済みの状態ファイルの名前を変更します。何も削除されません。</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>温度上限を 1 段階下げます。</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>温度上限を 1 段階上げます。</value>
+  </data>
+  <data name="SupportCheckAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>デバイスの対応状況を再確認</value>
+  </data>
+  <data name="SupportCheckAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>読み取り専用の対応状況確認を再実行します。</value>
+  </data>
+  <data name="SupportCopyReport.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>診断レポートをコピー</value>
+  </data>
+  <data name="SupportCopyReport.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>読み取り専用の診断レポートをコピーします。</value>
+  </data>
+  <data name="SupportSaveReport.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>診断レポートを保存</value>
+  </data>
+  <data name="SupportSaveReport.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>診断レポートをファイルに保存します。</value>
+  </data>
+  <data name="PpmOpen.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Power Plan Manager を開く</value>
+  </data>
+  <data name="PpmOpen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Power Plan Manager アプリを開きます。</value>
+  </data>
+  <data name="PpmGet.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Power Plan Manager を入手</value>
+  </data>
+  <data name="PpmGet.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Power Plan Manager のストアページを開きます。</value>
+  </data>
+  <data name="SettingsAppearanceReset.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>外観設定をリセット</value>
+  </data>
+  <data name="SettingsAppearanceReset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>既定のテーマと色を復元します。</value>
+  </data>
+  <data name="SettingsWelcomeAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>ようこそ画面をもう一度表示</value>
+  </data>
+  <data name="SettingsWelcomeAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>ようこそガイドを再度開きます。</value>
+  </data>
+  <data name="SettingsCopyVersionBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>バージョン情報をコピー</value>
+  </data>
+  <data name="SettingsCopyVersionBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>アプリのバージョンをクリップボードにコピーします。</value>
+  </data>
+  <data name="SettingsWhatsNewBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>新機能を見る</value>
+  </data>
+  <data name="SettingsWhatsNewBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>最新の変更点を表示します。</value>
+  </data>
+  <data name="SettingsFeedbackBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>オンラインでフィードバックを送信</value>
+  </data>
+  <data name="SettingsFeedbackBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>フィードバックページを開きます。</value>
+  </data>
+  <data name="SettingsEmailBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>サポートにメール</value>
+  </data>
+  <data name="SettingsEmailBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>サポート宛ての新しいメールを開きます。</value>
+  </data>
+  <data name="SettingsPrivacyBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>プライバシーポリシーを読む</value>
+  </data>
+  <data name="SettingsPrivacyBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>プライバシーポリシーを開きます。</value>
+  </data>
+  <data name="SettingsDataFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>データフォルダーを開く</value>
+  </data>
+  <data name="SettingsDataFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>エクスプローラーでアプリのデータフォルダーを開きます。</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>送信される内容を見る</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>クラッシュレポートに含まれる内容を表示します。</value>
+  </data>
+  <data name="WhatsNewCloseTip" xml:space="preserve">
+    <value>このウィンドウを閉じる</value>
+  </data>
+  <data name="WhatsNewCloseHelp" xml:space="preserve">
+    <value>新機能ウィンドウを閉じます。</value>
+  </data>
+  <data name="WhatsNewShowMeTip" xml:space="preserve">
+    <value>{0} を開く</value>
+  </data>
+  <data name="SettingsLanguageTitle.Text" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Language_PickerAccessible" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Language_Sheet_Title" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Language_Sheet_Open" xml:space="preserve">
+    <value>言語を変更</value>
+  </data>
+  <data name="Language_Sheet_Open_Tip" xml:space="preserve">
+    <value>一覧から別の言語を選びます</value>
+  </data>
+  <data name="Language_Sheet_Current" xml:space="preserve">
+    <value>現在使用中の言語です。別の言語を選ぶと切り替わります。適用のため Battery Care Portal が再起動します。</value>
+  </data>
+  <data name="Language_Sheet_Choice" xml:space="preserve">
+    <value>Battery Care Portal を再起動して{0}に切り替えます。30 秒以内なら元に戻せます。</value>
+  </data>
+  <data name="Language_Sheet_Blocked" xml:space="preserve">
+    <value>設定ファイルがより新しい Battery Care Portal のものである間は、言語を変更できません。</value>
+  </data>
+  <data name="Language_ApplyButton" xml:space="preserve">
+    <value>適用</value>
+  </data>
+  <data name="Language_SwitchBody" xml:space="preserve">
+    <value>Battery Care Portalが再起動します。新しい言語を使い続けるか確認があり、30秒以内に答えないと自動で元の言語に戻ります。</value>
+  </data>
+  <data name="Language_Keep_Title" xml:space="preserve">
+    <value>この言語を使い続けますか?</value>
+  </data>
+  <data name="Language_Keep_Body" xml:space="preserve">
+    <value>Battery Care Portalは今、{0}で表示されています。</value>
+  </data>
+  <data name="Language_Keep_Countdown" xml:space="preserve">
+    <value>{0}秒後に元に戻ります。</value>
+  </data>
+  <data name="Language_Keep_Button" xml:space="preserve">
+    <value>使い続ける</value>
+  </data>
+  <data name="Language_GoBack_Button" xml:space="preserve">
+    <value>戻す</value>
+  </data>
+  <data name="Language_Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="Language_Close_Tip" xml:space="preserve">
+    <value>このパネルを閉じる</value>
+  </data>
+</root>

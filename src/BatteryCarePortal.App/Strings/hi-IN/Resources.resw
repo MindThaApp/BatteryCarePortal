@@ -1,0 +1,1530 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppName" xml:space="preserve">
+    <value>Battery Care Portal</value>
+  </data>
+  <data name="TrayOpen" xml:space="preserve">
+    <value>Battery Care खोलें</value>
+  </data>
+  <data name="TrayQuit" xml:space="preserve">
+    <value>बाहर निकलें</value>
+  </data>
+  <data name="NotifyLimitOffTitle" xml:space="preserve">
+    <value>चार्ज सीमा बंद है — वापस चालू करने के लिए क्लिक करें</value>
+  </data>
+  <data name="NotifyLimitOffText" xml:space="preserve">
+    <value>Battery Care अपने आप आपकी चार्ज सीमा वापस चालू नहीं कर सका। चार्जिंग पृष्ठ खोलने के लिए क्लिक करें।</value>
+  </data>
+  <data name="NavOverview.Content" xml:space="preserve">
+    <value>सारांश</value>
+  </data>
+  <data name="NavCharging.Content" xml:space="preserve">
+    <value>चार्जिंग</value>
+  </data>
+  <data name="NavHeat.Content" xml:space="preserve">
+    <value>गर्मी से सुरक्षा</value>
+  </data>
+  <data name="NavPowerFlow.Content" xml:space="preserve">
+    <value>पावर फ़्लो</value>
+  </data>
+  <data name="NavHistory.Content" xml:space="preserve">
+    <value>इतिहास</value>
+  </data>
+  <data name="NavSettings.Content" xml:space="preserve">
+    <value>सेटिंग</value>
+  </data>
+  <data name="TitleOverview.Text" xml:space="preserve">
+    <value>सारांश</value>
+  </data>
+  <data name="TitleCharging.Text" xml:space="preserve">
+    <value>चार्जिंग</value>
+  </data>
+  <data name="TitleHeatProtection.Text" xml:space="preserve">
+    <value>गर्मी से सुरक्षा</value>
+  </data>
+  <data name="TitlePowerFlow.Text" xml:space="preserve">
+    <value>पावर फ़्लो</value>
+  </data>
+  <data name="TitleHistory.Text" xml:space="preserve">
+    <value>इतिहास</value>
+  </data>
+  <data name="TitleSettings.Text" xml:space="preserve">
+    <value>सेटिंग</value>
+  </data>
+  <data name="TrayTipLevel" xml:space="preserve">
+    <value>Battery Care Portal: {0}%</value>
+  </data>
+  <data name="TrayTipCharging" xml:space="preserve">
+    <value>Battery Care Portal: {0}%, चार्ज हो रहा है</value>
+  </data>
+  <data name="OverviewSimulated.Text" xml:space="preserve">
+    <value>सिम्युलेटेड बैटरी</value>
+  </data>
+  <data name="BatteryCharging" xml:space="preserve">
+    <value>चार्ज हो रहा है</value>
+  </data>
+  <data name="BatteryPluggedIn" xml:space="preserve">
+    <value>प्लग इन है, चार्ज नहीं हो रहा</value>
+  </data>
+  <data name="BatteryOnBattery" xml:space="preserve">
+    <value>बैटरी पर</value>
+  </data>
+  <data name="BatteryRateIn" xml:space="preserve">
+    <value>{0} की दर से चार्ज हो रहा है</value>
+  </data>
+  <data name="BatteryRateOut" xml:space="preserve">
+    <value>{0} की खपत</value>
+  </data>
+  <data name="SupportCardTitle.Text" xml:space="preserve">
+    <value>डिवाइस सहायता</value>
+  </data>
+  <data name="SupportCheckAgain.Content" xml:space="preserve">
+    <value>फिर से जाँचें</value>
+  </data>
+  <data name="SupportCopyReport.Content" xml:space="preserve">
+    <value>डायग्नोस्टिक्स रिपोर्ट कॉपी करें</value>
+  </data>
+  <data name="SupportSaveReport.Content" xml:space="preserve">
+    <value>डायग्नोस्टिक्स रिपोर्ट सहेजें</value>
+  </data>
+  <data name="SupportChecking" xml:space="preserve">
+    <value>जाँच हो रही है</value>
+  </data>
+  <data name="SupportCheckingNote" xml:space="preserve">
+    <value>जाँच की जा रही है कि आपका लैपटॉप क्या सपोर्ट करता है। कुछ भी बदला नहीं गया है।</value>
+  </data>
+  <data name="SupportStateSupported" xml:space="preserve">
+    <value>समर्थित</value>
+  </data>
+  <data name="SupportStateOnTestList" xml:space="preserve">
+    <value>परीक्षण सूची में</value>
+  </data>
+  <data name="SupportStateMonitorMode" xml:space="preserve">
+    <value>निगरानी मोड</value>
+  </data>
+  <data name="SupportStateOneStepMissing" xml:space="preserve">
+    <value>एक चरण अधूरा</value>
+  </data>
+  <data name="SupportStateNoBattery" xml:space="preserve">
+    <value>कोई बैटरी नहीं</value>
+  </data>
+  <data name="SupportTextSupported" xml:space="preserve">
+    <value>इस लैपटॉप पर चार्ज सीमा काम करती है।</value>
+  </data>
+  <data name="SupportTextOnTestList" xml:space="preserve">
+    <value>निगरानी मोड। आपका {0} हमारी परीक्षण सूची में है। जब तक इस मॉडल पर इसकी पुष्टि नहीं हो जाती, तब तक चार्ज सीमा बंद रहेगी।</value>
+  </data>
+  <data name="SupportTextMonitorMode" xml:space="preserve">
+    <value>यह लैपटॉप ऐसी चार्ज सीमा प्रदान नहीं करता जिसका उपयोग ऐप सुरक्षित रूप से कर सके। फिर भी आपको बैटरी स्वास्थ्य, पावर फ़्लो, इतिहास और आपके चुने गए स्तर पर चार्जर निकालने का रिमाइंडर मिलता है।</value>
+  </data>
+  <data name="SupportTextOneStepMissing" xml:space="preserve">
+    <value>आपका लैपटॉप चार्ज सीमा सपोर्ट करता है, लेकिन निर्माता का ऊर्जा-प्रबंधन ड्राइवर इंस्टॉल नहीं है। इसे निर्माता की सहायता साइट से इंस्टॉल करें, फिर फिर से जाँचें।</value>
+  </data>
+  <data name="SupportTextNoBattery" xml:space="preserve">
+    <value>इस पीसी में कोई बैटरी नहीं है। Battery Care लैपटॉप के लिए है।</value>
+  </data>
+  <data name="SupportBrandFallback" xml:space="preserve">
+    <value>लैपटॉप</value>
+  </data>
+  <data name="SupportLimitValue" xml:space="preserve">
+    <value>वर्तमान चार्ज सीमा: {0}%</value>
+  </data>
+  <data name="SupportLimitNone" xml:space="preserve">
+    <value>अभी कोई चार्ज सीमा सेट नहीं है</value>
+  </data>
+  <data name="SupportReportCopied" xml:space="preserve">
+    <value>डायग्नोस्टिक्स रिपोर्ट कॉपी हो गई। यह केवल पढ़ने के लिए थी; आपके लैपटॉप में कुछ भी बदला नहीं गया।</value>
+  </data>
+  <data name="SupportReportSaved" xml:space="preserve">
+    <value>डायग्नोस्टिक्स रिपोर्ट {0} में सहेजी गई</value>
+  </data>
+  <data name="SupportReportFailed" xml:space="preserve">
+    <value>रिपोर्ट नहीं बनाई जा सकी: {0}</value>
+  </data>
+  <data name="SupportTextOnTestListBeta" xml:space="preserve">
+    <value>बीटा परीक्षण चालू है। आपका {0} अभी सत्यापित नहीं है, इसलिए चार्ज सीमा को एक परीक्षण मानें: जाँचें कि चार्जिंग आपकी अपेक्षा के अनुसार रुकती है या नहीं, और कुछ भी गलत दिखे तो «लैपटॉप के डिफ़ॉल्ट वापस लाएँ» का उपयोग करें।</value>
+  </data>
+  <data name="DialogCancel" xml:space="preserve">
+    <value>रद्द करें</value>
+  </data>
+  <data name="ChargeLimitTitle.Text" xml:space="preserve">
+    <value>चार्ज सीमा</value>
+  </data>
+  <data name="ChargeBetaChip.Text" xml:space="preserve">
+    <value>बीटा</value>
+  </data>
+  <data name="ChargeLimitSwitch.Header" xml:space="preserve">
+    <value>चार्जिंग सीमित करें</value>
+  </data>
+  <data name="ChargeLimitSwitch.OnContent" xml:space="preserve">
+    <value>चालू</value>
+  </data>
+  <data name="ChargeLimitSwitch.OffContent" xml:space="preserve">
+    <value>बंद</value>
+  </data>
+  <data name="ChargeApplyValue.Content" xml:space="preserve">
+    <value>लागू करें</value>
+  </data>
+  <data name="ChargeCapConservation" xml:space="preserve">
+    <value>आपके लैपटॉप का संरक्षण मोड बैटरी को लगभग {0}% के आसपास रखता है। यह या तो चालू होता है या बंद; स्तर फ़र्मवेयर द्वारा तय होता है।</value>
+  </data>
+  <data name="ChargeCapRange" xml:space="preserve">
+    <value>आपका लैपटॉप {0}% से {1}% तक किसी भी स्तर पर चार्जिंग रोक सकता है।</value>
+  </data>
+  <data name="ChargeCapFixed" xml:space="preserve">
+    <value>आपका लैपटॉप ये चार्ज सीमाएँ प्रदान करता है।</value>
+  </data>
+  <data name="ChargeReadBackOn" xml:space="preserve">
+    <value>आपका लैपटॉप बताता है: चार्जिंग {0}% पर रुकती है।</value>
+  </data>
+  <data name="ChargeReadBackConservationOn" xml:space="preserve">
+    <value>आपका लैपटॉप बताता है: संरक्षण मोड चालू है (लगभग {0}% के आसपास रखता है)।</value>
+  </data>
+  <data name="ChargeReadBackOff" xml:space="preserve">
+    <value>आपका लैपटॉप बताता है: कोई चार्ज सीमा नहीं।</value>
+  </data>
+  <data name="ChargeReadBackUnknown" xml:space="preserve">
+    <value>ऐप वर्तमान सेटिंग नहीं पढ़ सका। {0}</value>
+  </data>
+  <data name="ChargeRestoreTitle.Text" xml:space="preserve">
+    <value>लैपटॉप के डिफ़ॉल्ट वापस लाएँ</value>
+  </data>
+  <data name="ChargeRestoreText.Text" xml:space="preserve">
+    <value>इस ऐप द्वारा पहली बार बदले जाने से पहले आपके लैपटॉप में जो चार्ज सेटिंग थीं, उन्हें वापस रखता है और फिर उन्हें पढ़कर जाँचता है। ऐप अनइंस्टॉल करने से पहले ऐसा करें।</value>
+  </data>
+  <data name="ChargeRestoreButton.Content" xml:space="preserve">
+    <value>लैपटॉप के डिफ़ॉल्ट वापस लाएँ</value>
+  </data>
+  <data name="ChargeRestoreConfirmTitle" xml:space="preserve">
+    <value>लैपटॉप के डिफ़ॉल्ट वापस लाएँ?</value>
+  </data>
+  <data name="ChargeRestoreConfirmText" xml:space="preserve">
+    <value>चार्ज सेटिंग इस ऐप द्वारा पहली बार बदले जाने से पहले की स्थिति में लौट जाएँगी। इसके बाद जब तक आप इसे फिर से चालू नहीं करते, ऐप चार्ज सीमा का प्रबंधन बंद कर देता है।</value>
+  </data>
+  <data name="ChargeRestoreConfirmYes" xml:space="preserve">
+    <value>वापस लाएँ</value>
+  </data>
+  <data name="ChargeStatusBetaOff" xml:space="preserve">
+    <value>यह लैपटॉप मॉडल अभी सत्यापित नहीं है और बीटा परीक्षण बंद है, इसलिए ऐप चार्ज सीमा नहीं बदलता। इसे परखने में मदद के लिए सेटिंग में बीटा परीक्षण चालू करें।</value>
+  </data>
+  <data name="ChargeStatusNotVerified" xml:space="preserve">
+    <value>यह लैपटॉप मॉडल सत्यापित नहीं है और ऐप इसकी चार्ज सीमा वापस पढ़ नहीं सकता, इसलिए बीटा परीक्षण चालू होने पर भी चार्ज सीमा केवल पढ़ने के लिए रहती है।</value>
+  </data>
+  <data name="ChargeStatusNotDetected" xml:space="preserve">
+    <value>इस लैपटॉप के लिए चार्ज-सीमा इंटरफ़ेस नहीं मिला, इसलिए कुछ भी बदला नहीं जा सकता।</value>
+  </data>
+  <data name="ChargeStatusPpmOwns" xml:space="preserve">
+    <value>इस पीसी पर Power Plan Manager चार्ज सीमा का प्रबंधन करता है, इसलिए यह ऐप इसे नहीं बदलता। सीमा को केवल एक ही ऐप को नियंत्रित करना चाहिए: Power Plan Manager में बैटरी देखभाल बंद करें, या वहीं इसका उपयोग जारी रखें।</value>
+  </data>
+  <data name="ChargeStatusPpmUnconfirmed" xml:space="preserve">
+    <value>यह पुष्टि नहीं हो सकी कि Power Plan Manager में चार्ज नियंत्रण बंद है, इसलिए यह ऐप सीमा नहीं बदलता। Power Plan Manager खोलकर जाँचें कि उसकी बैटरी देखभाल बंद है, फिर दोबारा प्रयास करें।</value>
+  </data>
+  <data name="ChargeStatusNoBattery" xml:space="preserve">
+    <value>इस पीसी में कोई बैटरी नहीं है। Battery Care लैपटॉप के लिए है।</value>
+  </data>
+  <data name="ChargeStatusMonitorMode" xml:space="preserve">
+    <value>निगरानी मोड। यह लैपटॉप ऐसी चार्ज सीमा प्रदान नहीं करता जिसका उपयोग ऐप सुरक्षित रूप से कर सके, इसलिए कुछ भी बदला नहीं जाता। स्वास्थ्य, पावर फ़्लो और इतिहास अभी भी काम करते हैं।</value>
+  </data>
+  <data name="ChargeStatusOneStepMissing" xml:space="preserve">
+    <value>आपका लैपटॉप चार्ज सीमा सपोर्ट करता है, लेकिन निर्माता का ऊर्जा-प्रबंधन ड्राइवर इंस्टॉल नहीं है। इसे इंस्टॉल करें, फिर फिर से जाँचें।</value>
+  </data>
+  <data name="ChargeStatusStateFileUnusable" xml:space="preserve">
+    <value>ऐप की सहेजी गई चार्ज सेटिंग पढ़ी नहीं जा सकतीं, इसलिए यह कुछ भी नहीं बदलता। नए सिरे से शुरू करने के लिए नीचे ऐप की स्थिति रीसेट करें। आपके लैपटॉप की अपनी सेटिंग को छुआ नहीं गया है।</value>
+  </data>
+  <data name="ChargeStatusWriting" xml:space="preserve">
+    <value>चार्ज सीमा बदली जा रही है और जाँचा जा रहा है कि आपके लैपटॉप ने इसे स्वीकार किया या नहीं।</value>
+  </data>
+  <data name="ChargeStatusNeedsElevation" xml:space="preserve">
+    <value>पिछले बदलाव के लिए व्यवस्थापक की स्वीकृति आवश्यक है। कुछ भी बदला नहीं गया।</value>
+  </data>
+  <data name="ChargeStatusCancelled" xml:space="preserve">
+    <value>व्यवस्थापक प्रॉम्प्ट रद्द कर दिया गया। कुछ भी बदला नहीं गया।</value>
+  </data>
+  <data name="ChargeStatusReadBackMismatch" xml:space="preserve">
+    <value>बदलाव के बाद आपके लैपटॉप ने नई सेटिंग की सूचना नहीं दी, इसलिए हो सकता है सीमा काम न कर रही हो। ऐप ने अपने आप दोबारा प्रयास नहीं किया।</value>
+  </data>
+  <data name="ChargeStatusChangedElsewhere" xml:space="preserve">
+    <value>आपके लैपटॉप की चार्ज सीमा इस ऐप के बाहर से बदली गई थी। चुनें कि कौन-सी सेटिंग रखनी है।</value>
+  </data>
+  <data name="ChargeStatusReapplyFailed" xml:space="preserve">
+    <value>ऐप ने आपकी चार्ज सीमा वापस चालू करने की कोशिश की, लेकिन आपके लैपटॉप ने इसे स्वीकार नहीं किया। ऐप अपने आप फिर से कोशिश नहीं करेगा।</value>
+  </data>
+  <data name="ChargeStatusNeedsReapply" xml:space="preserve">
+    <value>आपकी चार्ज सीमा अभी वापस चालू नहीं हुई है। तैयार होने पर इसे वापस रखें।</value>
+  </data>
+  <data name="ChargeStatusTopUp" xml:space="preserve">
+    <value>100% तक टॉप-अप हो रहा है। जब तक ऐप चल रहा है, बैटरी भरने पर या {1} पर आपकी {0}% सीमा वापस आ जाएगी।</value>
+  </data>
+  <data name="ChargeStatusUnreadable" xml:space="preserve">
+    <value>ऐप अभी आपके लैपटॉप से चार्ज सीमा नहीं पढ़ सकता, इसलिए वह यह नहीं बता सकता कि यह चालू है या नहीं।</value>
+  </data>
+  <data name="ChargeStatusOn" xml:space="preserve">
+    <value>चार्ज सीमा चालू है। आपका लैपटॉप {0}% के आसपास चार्जिंग रोक देता है और वहीं बनाए रखता है, तब भी जब यह ऐप बंद हो।</value>
+  </data>
+  <data name="ChargeStatusOff" xml:space="preserve">
+    <value>चार्ज सीमा बंद है। आपका लैपटॉप 100% तक चार्ज होता है।</value>
+  </data>
+  <data name="OverviewLimitTick" xml:space="preserve">
+    <value>सीमा {0}%</value>
+  </data>
+  <data name="OverviewTodayTitle.Text" xml:space="preserve">
+    <value>आज</value>
+  </data>
+  <data name="OverviewTodayEmptyTitle" xml:space="preserve">
+    <value>अब तक शांत दिन</value>
+  </data>
+  <data name="OverviewTodayEmpty" xml:space="preserve">
+    <value>चार्जिंग, प्लग इन करने और कम बैटरी के पल जैसे ही होंगे, यहाँ दिखाई देंगे।</value>
+  </data>
+  <data name="OverviewTodayEmptyAction" xml:space="preserve">
+    <value>इतिहास देखें</value>
+  </data>
+  <data name="TodayUnplugged" xml:space="preserve">
+    <value>{0} पर अनप्लग किया गया</value>
+  </data>
+  <data name="TodayPluggedIn" xml:space="preserve">
+    <value>{0} पर प्लग इन किया गया</value>
+  </data>
+  <data name="TodayChargingStarted" xml:space="preserve">
+    <value>{0} पर चार्जिंग शुरू हुई</value>
+  </data>
+  <data name="TodayChargingStopped" xml:space="preserve">
+    <value>{0} पर चार्जिंग रुकी</value>
+  </data>
+  <data name="ChargeResultApplied" xml:space="preserve">
+    <value>हो गया। आपका लैपटॉप नई सेटिंग की सूचना दे रहा है।</value>
+  </data>
+  <data name="ChargeResultNotConfirmed" xml:space="preserve">
+    <value>बदलाव व्यवस्थापक अधिकारों से किया और जाँचा गया, लेकिन ऐप स्वयं इसे वापस नहीं पढ़ सका।</value>
+  </data>
+  <data name="ChargeResultNeedsElevation" xml:space="preserve">
+    <value>इस बदलाव के लिए व्यवस्थापक की स्वीकृति आवश्यक है। कुछ भी बदला नहीं गया।</value>
+  </data>
+  <data name="ChargeResultCancelled" xml:space="preserve">
+    <value>व्यवस्थापक प्रॉम्प्ट रद्द कर दिया गया। कुछ भी बदला नहीं गया।</value>
+  </data>
+  <data name="ChargeResultMismatch" xml:space="preserve">
+    <value>बदलाव के बाद आपके लैपटॉप ने नई सेटिंग की सूचना नहीं दी, इसलिए हो सकता है यह काम न करे। ऐप ने दोबारा प्रयास नहीं किया। {0}</value>
+  </data>
+  <data name="ChargeResultBusy" xml:space="preserve">
+    <value>एक अन्य बदलाव अभी चल रहा है।</value>
+  </data>
+  <data name="ChargeResultNothingToRestore" xml:space="preserve">
+    <value>इस ऐप ने आपके लैपटॉप की चार्ज सेटिंग नहीं बदली हैं, इसलिए वापस लाने के लिए कुछ नहीं है।</value>
+  </data>
+  <data name="ChargeResultFailed" xml:space="preserve">
+    <value>बदलाव लागू नहीं हो सका। {0}</value>
+  </data>
+  <data name="ChargeNoticeReapplyTitle" xml:space="preserve">
+    <value>चार्ज सीमा अभी वापस नहीं आई है</value>
+  </data>
+  <data name="ChargeNoticeReapplyText" xml:space="preserve">
+    <value>ऐप अपने आप आपकी चार्ज सीमा वापस चालू नहीं कर सका। इसके लिए व्यवस्थापक की स्वीकृति की आवश्यकता हो सकती है।</value>
+  </data>
+  <data name="ChargeNoticeReapplyFailedText" xml:space="preserve">
+    <value>ऐप ने आपकी चार्ज सीमा वापस चालू करने की कोशिश की, लेकिन आपके लैपटॉप ने बदलाव स्वीकार नहीं किया। ऐप अपने आप फिर से कोशिश नहीं करता।</value>
+  </data>
+  <data name="ChargeNoticePutBack" xml:space="preserve">
+    <value>वापस रखें</value>
+  </data>
+  <data name="ChargeResetText.Text" xml:space="preserve">
+    <value>ऐप की सहेजी गई चार्ज-सीमा स्थिति पढ़ी नहीं जा सकती। «लैपटॉप के डिफ़ॉल्ट वापस लाएँ» अभी भी काम करता है। नए सिरे से शुरू करने के लिए ऐप की स्थिति रीसेट करें: फ़ाइल नए नाम से सहेजी जाती है, कुछ भी हटाया नहीं जाता और आपके लैपटॉप की सेटिंग नहीं बदली जातीं।</value>
+  </data>
+  <data name="ChargeResetButton.Content" xml:space="preserve">
+    <value>ऐप की स्थिति रीसेट करें</value>
+  </data>
+  <data name="ChargeNoticeChangedTitle" xml:space="preserve">
+    <value>चार्ज सीमा इस ऐप के बाहर से बदली गई थी</value>
+  </data>
+  <data name="ChargeNoticeUseApp" xml:space="preserve">
+    <value>ऐप की सेटिंग उपयोग करें</value>
+  </data>
+  <data name="ChargeNoticeKeepLaptop" xml:space="preserve">
+    <value>लैपटॉप की सेटिंग रखें</value>
+  </data>
+  <data name="SettingsDeviceSupportTitle.Text" xml:space="preserve">
+    <value>डिवाइस सहायता</value>
+  </data>
+  <data name="SettingsCrashTitle.Text" xml:space="preserve">
+    <value>गोपनीयता</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.Content" xml:space="preserve">
+    <value>क्या भेजा जाता है</value>
+  </data>
+  <data name="CrashWhatsSent" xml:space="preserve">
+    <value>क्या भेजा जाता है</value>
+  </data>
+  <data name="SettingsCrashSwitch.Header" xml:space="preserve">
+    <value>गुमनाम क्रैश रिपोर्ट भेजें</value>
+  </data>
+  <data name="SettingsCrashSwitch.OnContent" xml:space="preserve">
+    <value>चालू</value>
+  </data>
+  <data name="SettingsCrashSwitch.OffContent" xml:space="preserve">
+    <value>बंद</value>
+  </data>
+  <data name="SettingsCrashNote.Text" xml:space="preserve">
+    <value>यह डिफ़ॉल्ट रूप से चालू है और आप इसे कभी भी बंद कर सकते हैं। रिपोर्ट में त्रुटि और वह ऐप में कहाँ हुई, यह जानकारी होती है। इसमें कभी भी फ़ाइल नाम या पथ, आपका नाम, पीसी का नाम, आईपी पता, बैटरी सीरियल नंबर या बैटरी इतिहास शामिल नहीं होता। रिपोर्ट 90 दिनों तक रखी जाती हैं।</value>
+  </data>
+  <data name="SettingsBetaSwitch.Header" xml:space="preserve">
+    <value>अन्य ब्रांड पर चार्ज सीमा का परीक्षण करने में मदद करें (बीटा)</value>
+  </data>
+  <data name="SettingsBetaSwitch.OnContent" xml:space="preserve">
+    <value>चालू</value>
+  </data>
+  <data name="SettingsBetaSwitch.OffContent" xml:space="preserve">
+    <value>बंद</value>
+  </data>
+  <data name="SettingsBetaWarning.Text" xml:space="preserve">
+    <value>बीटा परीक्षण ऐप को उन लैपटॉप पर भी चार्ज सीमा बदलने देता है जो अभी सत्यापित नहीं हैं। यह निर्माता की अपनी फ़र्मवेयर सेटिंग का उपयोग करता है, हर बदलाव को वापस पढ़ता है, और जिस बदलाव को वापस नहीं पढ़ पाता उसे अस्वीकार कर देता है। फ़र्मवेयर पासवर्ड होने पर यह रुक जाता है। बदलाव को «लैपटॉप के डिफ़ॉल्ट वापस लाएँ» से या अपने लैपटॉप के फ़र्मवेयर सेटअप से वापस लें।</value>
+  </data>
+  <data name="SettingsBetaReadOnly.Text" xml:space="preserve">
+    <value>बीटा में भी ASUS लैपटॉप केवल पढ़ने के लिए ही रहते हैं, क्योंकि उनका फ़र्मवेयर वर्तमान सीमा की सूचना नहीं दे सकता।</value>
+  </data>
+  <data name="SettingsBetaConfirmTitle" xml:space="preserve">
+    <value>बीटा परीक्षण चालू करें?</value>
+  </data>
+  <data name="SettingsBetaConfirmText" xml:space="preserve">
+    <value>आपका लैपटॉप मॉडल इस ऐप के साथ सत्यापित नहीं हुआ है। इसे चालू करने से ऐप को ऐसी फ़र्मवेयर चार्ज सेटिंग बदलने की अनुमति मिलती है जिसे केवल अन्य मॉडल पर जाँचा गया है। ऐप पहले मूल मान सहेजता है, हर बदलाव को वापस पढ़ता है और विफल बदलाव को कभी दोबारा नहीं दोहराता। यदि कुछ भी गलत दिखे, तो «लैपटॉप के डिफ़ॉल्ट वापस लाएँ» या अपने लैपटॉप के फ़र्मवेयर सेटअप का उपयोग करें।</value>
+  </data>
+  <data name="SettingsBetaConfirmYes" xml:space="preserve">
+    <value>बीटा परीक्षण चालू करें</value>
+  </data>
+  <data name="SettingsBetaOffTitle" xml:space="preserve">
+    <value>बीटा परीक्षण बंद करें?</value>
+  </data>
+  <data name="SettingsBetaOffText" xml:space="preserve">
+    <value>बीटा परीक्षण के दौरान ऐप द्वारा किए गए बदलाव आपके लैपटॉप पर बने रहते हैं। उन्हें वापस लेने के लिए, बीटा परीक्षण बंद करने से पहले चार्जिंग पृष्ठ पर «लैपटॉप के डिफ़ॉल्ट वापस लाएँ» का उपयोग करें।</value>
+  </data>
+  <data name="SettingsBetaOffYes" xml:space="preserve">
+    <value>बंद करें</value>
+  </data>
+  <data name="SettingsBetaFailed" xml:space="preserve">
+    <value>सेटिंग बदली नहीं जा सकी। {0}</value>
+  </data>
+  <data name="WindowTitleSimulated" xml:space="preserve">
+    <value>सिम्युलेटेड बैटरी</value>
+  </data>
+  <data name="FlyoutLimitTitle" xml:space="preserve">
+    <value>चार्ज सीमा</value>
+  </data>
+  <data name="FlyoutLimitOn" xml:space="preserve">
+    <value>इस लैपटॉप पर लगभग {0}% पर रखता है</value>
+  </data>
+  <data name="FlyoutLimitOff" xml:space="preserve">
+    <value>100% तक चार्ज होता है</value>
+  </data>
+  <data name="FlyoutLimitFailed" xml:space="preserve">
+    <value>सीमा नहीं बदली गई। विवरण के लिए Battery Care Portal खोलें।</value>
+  </data>
+  <data name="FlyoutBusy" xml:space="preserve">
+    <value>एक अन्य बदलाव अभी चल रहा है। कुछ क्षण बाद फिर प्रयास करें।</value>
+  </data>
+  <data name="FlyoutMayHaveChanged" xml:space="preserve">
+    <value>बदलाव पूरा नहीं हुआ, इसलिए हो सकता है सीमा बदल गई हो। इसे जाँचने के लिए Battery Care Portal खोलें।</value>
+  </data>
+  <data name="FlyoutOpen" xml:space="preserve">
+    <value>Battery Care Portal खोलें</value>
+  </data>
+  <data name="FlyoutNoBattery" xml:space="preserve">
+    <value>कोई बैटरी नहीं मिली।</value>
+  </data>
+  <data name="TrayTipSentence" xml:space="preserve">
+    <value>{0}% · {1}</value>
+  </data>
+  <data name="ChargeTopUpTitle.Text" xml:space="preserve">
+    <value>टॉप-अप</value>
+  </data>
+  <data name="ChargeTopUpText" xml:space="preserve">
+    <value>एक बार 100% तक चार्ज करें, फिर वापस सीमा पर लौटें। जब तक ऐप ट्रे में चलता रहता है, बैटरी भरने पर या {0} घंटे बाद सीमा वापस आ जाती है।</value>
+  </data>
+  <data name="ChargeTopUpRunning" xml:space="preserve">
+    <value>अभी टॉप-अप हो रहा है। जब तक ऐप चल रहा है, बैटरी भरने पर या {0} पर सीमा वापस आ जाएगी। «टॉप-अप रोकें» इसे अभी वापस लगा देता है।</value>
+  </data>
+  <data name="ChargeTopUpButton.Content" xml:space="preserve">
+    <value>100% तक टॉप-अप करें</value>
+  </data>
+  <data name="ChargeTopUpStop.Content" xml:space="preserve">
+    <value>टॉप-अप रोकें</value>
+  </data>
+  <data name="FlyoutTopUp" xml:space="preserve">
+    <value>100% तक टॉप-अप करें</value>
+  </data>
+  <data name="FlyoutStopTopUp" xml:space="preserve">
+    <value>टॉप-अप रोकें</value>
+  </data>
+  <data name="ToastLimitReachedTitle" xml:space="preserve">
+    <value>{0}% पर रुका है</value>
+  </data>
+  <data name="ToastLimitReachedText" xml:space="preserve">
+    <value>आपके लैपटॉप ने सीमा पर चार्जिंग रोक दी है। प्लग इन रहने के दौरान बैटरी आराम करती है।</value>
+  </data>
+  <data name="ToastUnplugTitle" xml:space="preserve">
+    <value>बैटरी {0}% पर</value>
+  </data>
+  <data name="ToastUnplugText" xml:space="preserve">
+    <value>आप अभी अनप्लग कर सकते हैं। यह लैपटॉप चार्ज होता रहता है, क्योंकि इसमें ऐसी चार्ज सीमा नहीं है जिसका उपयोग ऐप कर सके।</value>
+  </data>
+  <data name="ToastPlugInTitle" xml:space="preserve">
+    <value>बैटरी {0}% पर</value>
+  </data>
+  <data name="ToastPlugInText" xml:space="preserve">
+    <value>जल्द ही प्लग इन करें।</value>
+  </data>
+  <data name="ToastTopUpFullTitle" xml:space="preserve">
+    <value>बैटरी भर गई</value>
+  </data>
+  <data name="ToastTopUpFullText" xml:space="preserve">
+    <value>टॉप-अप पूरा हुआ। आपकी {0}% सीमा फिर से चालू है।</value>
+  </data>
+  <data name="ToastTopUpEndedTitle" xml:space="preserve">
+    <value>टॉप-अप समाप्त हुआ</value>
+  </data>
+  <data name="ToastTopUpEndedText" xml:space="preserve">
+    <value>टॉप-अप का समय {1}% पर समाप्त हो गया। आपकी {0}% सीमा फिर से चालू है।</value>
+  </data>
+  <data name="SettingsNotificationsTitle.Text" xml:space="preserve">
+    <value>सूचनाएँ</value>
+  </data>
+  <data name="SettingsNotifyLimit.Header" xml:space="preserve">
+    <value>सीमा पूरी हुई</value>
+  </data>
+  <data name="SettingsNotifyPlugIn" xml:space="preserve">
+    <value>{0}% पर प्लग इन करें</value>
+  </data>
+  <data name="SettingsNotifyTopUp.Header" xml:space="preserve">
+    <value>टॉप-अप पूरा हुआ</value>
+  </data>
+  <data name="SettingsNotificationsNote.Text" xml:space="preserve">
+    <value>सूचनाओं के लिए ऐप का ट्रे में चलते रहना ज़रूरी है। इनमें कोई आवाज़ नहीं होती, और प्रत्येक प्रकार की सूचना 30 मिनट में अधिक से अधिक एक बार दिखती है। जिस लैपटॉप में ऐप के उपयोग लायक चार्ज सीमा नहीं है, उसमें «सीमा पूरी हुई» आपको अनप्लग करने की याद दिलाता है।</value>
+  </data>
+  <data name="SettingsNotifyFailed" xml:space="preserve">
+    <value>सेटिंग सहेजी नहीं जा सकी। {0}</value>
+  </data>
+  <data name="PFStateCharging" xml:space="preserve">
+    <value>चार्ज हो रहा है</value>
+  </data>
+  <data name="PFStatePluggedIn" xml:space="preserve">
+    <value>प्लग इन</value>
+  </data>
+  <data name="PFStateOnBattery" xml:space="preserve">
+    <value>बैटरी पर</value>
+  </data>
+  <data name="PFStateNoBattery" xml:space="preserve">
+    <value>कोई बैटरी नहीं</value>
+  </data>
+  <data name="PFLineCharging" xml:space="preserve">
+    <value>चार्जर बैटरी को {0} भेज रहा है।</value>
+  </data>
+  <data name="PFLinePluggedIn" xml:space="preserve">
+    <value>चार्जर जुड़ा हुआ है और बैटरी चार्ज नहीं ले रही है।</value>
+  </data>
+  <data name="PFLineOnBattery" xml:space="preserve">
+    <value>बैटरी लैपटॉप को {0} दे रही है।</value>
+  </data>
+  <data name="PFLineNoBattery" xml:space="preserve">
+    <value>इस पीसी में कोई बैटरी नहीं है, इसलिए दिखाने के लिए कोई पावर फ़्लो नहीं है।</value>
+  </data>
+  <data name="PFSystemNotReported" xml:space="preserve">
+    <value>यह लैपटॉप, लैपटॉप को मिलने वाली बिजली की जानकारी नहीं देता।</value>
+  </data>
+  <data name="PFBatteryNotReported" xml:space="preserve">
+    <value>बैटरी अपनी बिजली की जानकारी नहीं देती।</value>
+  </data>
+  <data name="PFTimeLeft" xml:space="preserve">
+    <value>बैटरी पर {0} शेष।</value>
+  </data>
+  <data name="HeatSwitchHeader" xml:space="preserve">
+    <value>बैटरी गर्म होने पर चार्जिंग हल्की रखें</value>
+  </data>
+  <data name="HeatNow" xml:space="preserve">
+    <value>बैटरी अभी {0} · {1} से ऊपर सक्रिय · {2} पर सामान्य</value>
+  </data>
+  <data name="HeatNoReading" xml:space="preserve">
+    <value>यह लैपटॉप बैटरी तापमान की जानकारी नहीं देता, इसलिए यहाँ गर्मी से सुरक्षा उपलब्ध नहीं है।</value>
+  </data>
+  <data name="HeatThresholdTitle" xml:space="preserve">
+    <value>सीमा</value>
+  </data>
+  <data name="HeatThresholdRange" xml:space="preserve">
+    <value>30 से 60 °C</value>
+  </data>
+  <data name="HeatWhatTitle" xml:space="preserve">
+    <value>यह इस लैपटॉप पर क्या करता है</value>
+  </data>
+  <data name="HeatBehPause" xml:space="preserve">
+    <value>जब टॉप-अप चल रहा हो और लगातार दो जाँचों में बैटरी आपकी सीमा से ऊपर रहे, तो यह टॉप-अप को समय से पहले समाप्त कर देता है, आपकी चार्ज सीमा वापस चालू कर देता है, और आपको सूचित करता है। यह चार्जिंग को रोकता नहीं है और कुछ भी अन्य नहीं बदलता।</value>
+  </data>
+  <data name="HeatBehTopUp" xml:space="preserve">
+    <value>जब टॉप-अप चल रहा हो और लगातार दो जाँचों में बैटरी आपकी सीमा से ऊपर रहे, तो यह टॉप-अप को समय से पहले समाप्त कर देता है, आपकी चार्ज सीमा वापस चालू कर देता है, और आपको सूचित करता है। यह लैपटॉप चार्जिंग को रोक (पॉज़) नहीं सकता, इसलिए ऐप इसका दावा नहीं करता और कुछ भी अन्य नहीं करता।</value>
+  </data>
+  <data name="HeatBehMonitor" xml:space="preserve">
+    <value>ऐप इस लैपटॉप पर चार्ज सीमा नहीं बदल सकता, इसलिए यह केवल तापमान दिखा सकता है और आपको याद दिला सकता है।</value>
+  </data>
+  <data name="HeatEndTopUpSwitch.Header" xml:space="preserve">
+    <value>बैटरी गर्म होने पर टॉप-अप समय से पहले समाप्त करें</value>
+  </data>
+  <data name="ToastTopUpHotTitle" xml:space="preserve">
+    <value>बैटरी गर्म होने के कारण टॉप-अप समय से पहले समाप्त हुआ</value>
+  </data>
+  <data name="ToastTopUpHotText" xml:space="preserve">
+    <value>आपकी {0}% सीमा फिर से चालू है।</value>
+  </data>
+  <data name="HeatNotActive" xml:space="preserve">
+    <value>यही एकमात्र स्वचालित क्रिया है। टॉप-अप के बाहर ऐप केवल तापमान दिखाता है और आपकी सीमा सहेज कर रखता है।</value>
+  </data>
+  <data name="HeatScaleNow" xml:space="preserve">
+    <value>अभी {0}</value>
+  </data>
+  <data name="HeatScaleThreshold" xml:space="preserve">
+    <value>सीमा {0}</value>
+  </data>
+  <data name="HeatScaleAria" xml:space="preserve">
+    <value>20 से 60 डिग्री तक तापमान पैमाना, बैटरी {0} पर, सीमा {1} पर</value>
+  </data>
+  <data name="HeatUnknown" xml:space="preserve">
+    <value>अज्ञात</value>
+  </data>
+  <data name="HistoryRangeDay" xml:space="preserve">
+    <value>पिछले 24 घंटे</value>
+  </data>
+  <data name="HistoryRangeWeek" xml:space="preserve">
+    <value>पिछले 7 दिन</value>
+  </data>
+  <data name="HistoryRangeMonth" xml:space="preserve">
+    <value>पिछले 30 दिन</value>
+  </data>
+  <data name="HistoryLevelTitle" xml:space="preserve">
+    <value>चार्ज स्तर</value>
+  </data>
+  <data name="HistoryWattsTitle" xml:space="preserve">
+    <value>बैटरी पावर</value>
+  </data>
+  <data name="HistoryHealthTitle" xml:space="preserve">
+    <value>बैटरी स्वास्थ्य</value>
+  </data>
+  <data name="HistoryShowTable" xml:space="preserve">
+    <value>तालिका के रूप में दिखाएँ</value>
+  </data>
+  <data name="HistoryShowChart" xml:space="preserve">
+    <value>चार्ट के रूप में दिखाएँ</value>
+  </data>
+  <data name="HistoryNoData" xml:space="preserve">
+    <value>इस समय के लिए अभी कुछ भी रिकॉर्ड नहीं हुआ है। ऐप चलते समय हर मिनट एक बार रिकॉर्ड करता है।</value>
+  </data>
+  <data name="HistoryNoWatts" xml:space="preserve">
+    <value>यह लैपटॉप बैटरी पावर की जानकारी नहीं देता, इसलिए चार्ट बनाने के लिए कुछ नहीं है।</value>
+  </data>
+  <data name="HistoryNoHealth" xml:space="preserve">
+    <value>अभी कोई स्वास्थ्य मान रिकॉर्ड नहीं हुआ है। जब लैपटॉप इसकी सूचना देता है, तो दिन में एक बार इसे सहेजा जाता है।</value>
+  </data>
+  <data name="HistoryStartedNote" xml:space="preserve">
+    <value>इतिहास {0} से शुरू होता है। उससे पहले का समय खाली है।</value>
+  </data>
+  <data name="HistorySimulatedNote" xml:space="preserve">
+    <value>सिम्युलेटेड बैटरी के लिए नमूना डेटा। इसे सहेजा नहीं जाता।</value>
+  </data>
+  <data name="HistoryLevelSummary" xml:space="preserve">
+    <value>चार्ज स्तर, {0}। नवीनतम {1}, न्यूनतम {2}, उच्चतम {3}।</value>
+  </data>
+  <data name="HistoryWattsSummary" xml:space="preserve">
+    <value>बैटरी पावर, {0}। नवीनतम {1}, न्यूनतम {2}, उच्चतम {3}। शून्य से ऊपर बैटरी चार्ज हो रही है, शून्य से नीचे यह लैपटॉप चला रही है।</value>
+  </data>
+  <data name="HistoryHealthSummary" xml:space="preserve">
+    <value>{0} से बैटरी स्वास्थ्य: {1}, अभी {2}, {3} अंक का बदलाव{4}।</value>
+  </data>
+  <data name="HistoryHealthSingle" xml:space="preserve">
+    <value>बैटरी स्वास्थ्य: {1} को {0}। रुझान के लिए कम से कम दो दिन चाहिए।</value>
+  </data>
+  <data name="HistoryHealthNote" xml:space="preserve">
+    <value>स्वास्थ्य बैटरी का अपना अनुमान है: डिज़ाइन क्षमता की तुलना में पूर्ण-चार्ज क्षमता। चार्ट जानबूझकर 0 से 100 का पूरा पैमाना दिखाता है, ताकि छोटी गिरावट छोटी ही दिखे। थोड़ा ऊपर-नीचे होना सामान्य है।</value>
+  </data>
+  <data name="HistoryCyclesPart" xml:space="preserve">
+    <value>, {0} चक्र</value>
+  </data>
+  <data name="HistoryColTime" xml:space="preserve">
+    <value>समय</value>
+  </data>
+  <data name="HistoryColDate" xml:space="preserve">
+    <value>दिनांक</value>
+  </data>
+  <data name="HistoryColAverage" xml:space="preserve">
+    <value>औसत</value>
+  </data>
+  <data name="HistoryColLowest" xml:space="preserve">
+    <value>न्यूनतम</value>
+  </data>
+  <data name="HistoryColHighest" xml:space="preserve">
+    <value>उच्चतम</value>
+  </data>
+  <data name="HistoryColHealth" xml:space="preserve">
+    <value>स्वास्थ्य</value>
+  </data>
+  <data name="HistoryColCycles" xml:space="preserve">
+    <value>चक्र</value>
+  </data>
+  <data name="HistoryCharging" xml:space="preserve">
+    <value>चार्जिंग</value>
+  </data>
+  <data name="HistoryDischarging" xml:space="preserve">
+    <value>डिस्चार्जिंग</value>
+  </data>
+  <data name="HistoryTableName" xml:space="preserve">
+    <value>तालिका के रूप में {0}</value>
+  </data>
+  <data name="PpmCardTitle.Text" xml:space="preserve">
+    <value>पावर प्लान</value>
+  </data>
+  <data name="PpmCardText.Text" xml:space="preserve">
+    <value>Battery Care Portal चार्जिंग संभालता है। Power Plan Manager पावर प्लान और पंखे संभालता है।</value>
+  </data>
+  <data name="PpmOpen.Content" xml:space="preserve">
+    <value>Power Plan Manager खोलें</value>
+  </data>
+  <data name="PpmGet.Content" xml:space="preserve">
+    <value>Power Plan Manager प्राप्त करें</value>
+  </data>
+  <data name="PpmOpenFailed" xml:space="preserve">
+    <value>Power Plan Manager खोला नहीं जा सका। {0}</value>
+  </data>
+  <data name="SettingsWelcomeAgain.Content" xml:space="preserve">
+    <value>स्वागत फिर से दिखाएँ</value>
+  </data>
+  <data name="WelcomeHelloTitle" xml:space="preserve">
+    <value>नमस्ते, Battery Care Portal में आपका स्वागत है</value>
+  </data>
+  <data name="WelcomeWhyBody" xml:space="preserve">
+    <value>दिन के अधिकांश समय बैटरी को पूरा भरने से नीचे रखने से उसकी घिसावट धीमी होती है, ताकि वह लंबे समय तक आपका साथ दे सके। जब तक आप न चुनें, कुछ नहीं बदलता।</value>
+  </data>
+  <data name="WelcomeLimitTitle" xml:space="preserve">
+    <value>चार्ज सीमा चुनें</value>
+  </data>
+  <data name="WelcomeLimitTitleOff" xml:space="preserve">
+    <value>चार्ज सीमा के बारे में</value>
+  </data>
+  <data name="WelcomeLimitBody" xml:space="preserve">
+    <value>रोज़मर्रा के लिए 80% एक अच्छा विकल्प है: बैटरी पूरी तरह भरने से नीचे रहती है और उपयोग के लिए पर्याप्त चार्ज भी रहता है। आप इसे कभी भी बदल सकते हैं, और अतिरिक्त चार्ज की ज़रूरत होने पर 100% तक टॉप-अप कर सकते हैं।</value>
+  </data>
+  <data name="WelcomeLimitBodyOff" xml:space="preserve">
+    <value>अभी इस लैपटॉप पर चुनने के लिए कोई सीमा नहीं है। ऐप फिर भी आपकी बैटरी दिखाता है और रिमाइंडर भेजता है।</value>
+  </data>
+  <data name="WelcomeLimitValue" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="WelcomeLimitValueCaption" xml:space="preserve">
+    <value>यह ऐप यही सीमा उपयोग करेगा। जब तक आप बटन नहीं दबाते, कुछ भी सेट नहीं होगा।</value>
+  </data>
+  <data name="WelcomeLimitUnavailableTitle" xml:space="preserve">
+    <value>बटन क्यों नहीं है</value>
+  </data>
+  <data name="WelcomeTrayTitle" xml:space="preserve">
+    <value>हमें ट्रे में खोजें</value>
+  </data>
+  <data name="WelcomeTrayBody" xml:space="preserve">
+    <value>घड़ी के पास बैटरी आइकन रहता है। झटपट देखने के लिए उस पर क्लिक करें, मेनू के लिए राइट-क्लिक करें।</value>
+  </data>
+  <data name="WelcomeTrayIllustration" xml:space="preserve">
+    <value>घड़ी के बगल में Battery Care Portal आइकन के साथ टास्कबार कोने का चित्रण</value>
+  </data>
+  <data name="WelcomeCrashLine" xml:space="preserve">
+    <value>क्रैश रिपोर्ट भेजें ताकि समस्याएँ जल्दी ठीक हों। इनमें आपकी फ़ाइलें या आपका नाम कभी शामिल नहीं होते।</value>
+  </data>
+  <data name="WelcomeCrashLinkName" xml:space="preserve">
+    <value>क्रैश रिपोर्ट में क्या भेजा जाता है</value>
+  </data>
+  <data name="WelcomeCrashSent" xml:space="preserve">
+    <value>भेजा जाता है: क्या गड़बड़ हुई इसकी तकनीकी रिपोर्ट, ऐप और Windows के संस्करणों के साथ।</value>
+  </data>
+  <data name="WelcomeCrashNotSent" xml:space="preserve">
+    <value>कभी नहीं भेजा जाता: आपकी फ़ाइलें, फ़ाइल नाम या फ़ोल्डर, आपका नाम या खाता, या आपका आईपी पता।</value>
+  </data>
+  <data name="WelcomeCrashRetention" xml:space="preserve">
+    <value>रिपोर्ट 90 दिनों तक रखी जाती हैं। इसे स्विच से अभी या बाद में सेटिंग में बंद करें।</value>
+  </data>
+  <data name="WelcomeCrashPrivacy" xml:space="preserve">
+    <value>गोपनीयता पृष्ठ पढ़ें</value>
+  </data>
+  <data name="WelcomeStartupText" xml:space="preserve">
+    <value>साइन इन करने पर ट्रे में खोलें। जब तक आप चालू न करें, यह बंद रहता है।</value>
+  </data>
+  <data name="WelcomeRemindersTitle" xml:space="preserve">
+    <value>रिमाइंडर</value>
+  </data>
+  <data name="WelcomeRemindersText" xml:space="preserve">
+    <value>सीमा पूरी हुई, कम बैटरी पर प्लग इन करें, टॉप-अप पूरा हुआ। सेटिंग में चुनें कि कौन-से चाहिए।</value>
+  </data>
+  <data name="WelcomeFreeLine" xml:space="preserve">
+    <value>ऐप में सब कुछ मुफ़्त है।</value>
+  </data>
+  <data name="WelcomeMoreBelow" xml:space="preserve">
+    <value>नीचे और भी है</value>
+  </data>
+  <data name="FirstRunSkip" xml:space="preserve">
+    <value>अभी छोड़ें</value>
+  </data>
+  <data name="FirstRunRecommended" xml:space="preserve">
+    <value>अनुशंसित सेटिंग से शुरू करें</value>
+  </data>
+  <data name="FirstRunWindowTitle" xml:space="preserve">
+    <value>Battery Care Portal में आपका स्वागत है</value>
+  </data>
+  <data name="FirstRunPrefsTitle" xml:space="preserve">
+    <value>इसे अपना बनाएँ</value>
+  </data>
+  <data name="FirstRunTrayText" xml:space="preserve">
+    <value>Battery Care Portal सिस्टम ट्रे में घड़ी के बगल में रहता है। यदि आपको इसका बैटरी आइकन न दिखे, तो छिपे हुए आइकन वाला तीर खोलें। त्वरित पॉप-अप के लिए क्लिक करें, या मेनू के लिए राइट-क्लिक करें।</value>
+  </data>
+  <data name="FirstRunFreeText" xml:space="preserve">
+    <value>ऐप में सब कुछ मुफ़्त है। कुछ भी खरीदना या अनलॉक करना नहीं है।</value>
+  </data>
+  <data name="FirstRunBack" xml:space="preserve">
+    <value>पीछे</value>
+  </data>
+  <data name="FirstRunNext" xml:space="preserve">
+    <value>आगे</value>
+  </data>
+  <data name="FirstRunDone" xml:space="preserve">
+    <value>हो गया</value>
+  </data>
+  <data name="FirstRunStepOf" xml:space="preserve">
+    <value>चरण {0} / {1}</value>
+  </data>
+  <data name="FirstRunWelcomeTitle" xml:space="preserve">
+    <value>Battery Care Portal में आपका स्वागत है</value>
+  </data>
+  <data name="FirstRunWelcomeText" xml:space="preserve">
+    <value>यह ऐप आपके लैपटॉप की बैटरी को स्वस्थ रखता है। यह चार्ज को कम स्तर पर रोक सकता है, अनप्लग करने का समय याद दिला सकता है और बैटरी की स्थिति दिखा सकता है। जब तक आप न चुनें तब तक कुछ भी नहीं बदलता, और आप कोई भी चरण छोड़ सकते हैं।</value>
+  </data>
+  <data name="FirstRunCheckTitle" xml:space="preserve">
+    <value>आपका लैपटॉप</value>
+  </data>
+  <data name="FirstRunChecking" xml:space="preserve">
+    <value>जाँच की जा रही है कि आपका लैपटॉप क्या सपोर्ट करता है। कुछ भी बदला नहीं गया है।</value>
+  </data>
+  <data name="FirstRunActionOfferChargeLimit" xml:space="preserve">
+    <value>अच्छी खबर: इस लैपटॉप पर चार्ज सीमा काम करती है। अगले चरण में आप इसे चालू कर सकते हैं।</value>
+  </data>
+  <data name="FirstRunActionPowerPlanManagerOwnsCharging" xml:space="preserve">
+    <value>इस लैपटॉप पर चार्ज सीमा काम करती है, लेकिन Power Plan Manager पहले से ही चार्जिंग संभाल रहा है। सीमा केवल एक ही ऐप को तय करनी चाहिए, इसलिए यह ऐप इसे Power Plan Manager पर छोड़ देता है।</value>
+  </data>
+  <data name="FirstRunActionInstallMakerDriver" xml:space="preserve">
+    <value>एक चरण अधूरा है: निर्माता का बैटरी सॉफ़्टवेयर या ड्राइवर नहीं मिला। इसे अपने लैपटॉप निर्माता या Windows Update से इंस्टॉल करें, फिर सारांश पृष्ठ पर «फिर से जाँचें» का उपयोग करें। तब तक ऐप आपकी बैटरी दिखाता है और रिमाइंडर भेजता है।</value>
+  </data>
+  <data name="FirstRunActionConsiderBetaTesting" xml:space="preserve">
+    <value>आपका लैपटॉप हमारी परीक्षण सूची में है, इसलिए चार्ज सीमा अभी बंद रहती है। आप सेटिंग में इसे परखने में मदद कर सकते हैं। तब तक ऐप आपकी बैटरी दिखाता है और रिमाइंडर भेजता है।</value>
+  </data>
+  <data name="FirstRunActionUseReminders" xml:space="preserve">
+    <value>इस लैपटॉप में कोई ऐसी चार्ज सीमा नहीं है जिसका उपयोग ऐप कर सके। यह आपकी बैटरी दिखाएगा और अनप्लग करने की याद दिलाएगा।</value>
+  </data>
+  <data name="FirstRunActionNothingToDo" xml:space="preserve">
+    <value>कोई बैटरी नहीं मिली, इसलिए इस डिवाइस पर देखभाल करने के लिए कुछ नहीं है।</value>
+  </data>
+  <data name="FirstRunLimitTitle" xml:space="preserve">
+    <value>चार्ज सीमा चालू करें?</value>
+  </data>
+  <data name="FirstRunLimitText" xml:space="preserve">
+    <value>लैपटॉप इस सीमा को अपने आप बनाए रखता है, तब भी जब यह ऐप बंद हो। आप कभी भी 100% तक टॉप-अप कर सकते हैं, और «लैपटॉप के डिफ़ॉल्ट वापस लाएँ» हमेशा उपलब्ध है। Windows अनुमति माँग सकता है।</value>
+  </data>
+  <data name="FirstRunLimitTurnOn" xml:space="preserve">
+    <value>चार्ज सीमा चालू करें</value>
+  </data>
+  <data name="FirstRunLimitDone" xml:space="preserve">
+    <value>चार्ज सीमा चालू है।</value>
+  </data>
+  <data name="FirstRunLimitNotDone" xml:space="preserve">
+    <value>सीमा नहीं बदली गई। {0} आप चार्जिंग पृष्ठ पर फिर से प्रयास कर सकते हैं।</value>
+  </data>
+  <data name="FirstRunLimitNotDoneNoReason" xml:space="preserve">
+    <value>सीमा नहीं बदली गई। आप चार्जिंग पृष्ठ पर फिर से प्रयास कर सकते हैं।</value>
+  </data>
+  <data name="FirstRunPpmTitle" xml:space="preserve">
+    <value>Power Plan Manager</value>
+  </data>
+  <data name="FirstRunPpmText" xml:space="preserve">
+    <value>Power Plan Manager इंस्टॉल है और उसकी बैटरी देखभाल चालू है, इसलिए वही चार्ज सीमा तय करता है। जब तक वह ऐसा करता है, Battery Care Portal सीमा नहीं लिखेगा। यदि आप चाहते हैं कि यह ऐप कमान संभाले, तो आप Power Plan Manager में उसे बंद कर सकते हैं।</value>
+  </data>
+  <data name="FirstRunStartupTitle" xml:space="preserve">
+    <value>Windows के साथ शुरू करें?</value>
+  </data>
+  <data name="FirstRunStartupText" xml:space="preserve">
+    <value>साइन इन करने पर ट्रे में शुरू करें, ताकि रिमाइंडर और चार्ज सीमा का ध्यान रखा जा सके। जब तक आप इसे चालू न करें, यह बंद रहता है।</value>
+  </data>
+  <data name="FirstRunStartupSwitch" xml:space="preserve">
+    <value>Windows के साथ शुरू करें</value>
+  </data>
+  <data name="FirstRunStartupBlocked" xml:space="preserve">
+    <value>Windows ने इसे स्टार्टअप सेटिंग में बंद कर रखा है, इसलिए इसे यहाँ से चालू नहीं किया जा सकता।</value>
+  </data>
+  <data name="FirstRunStartupFailed" xml:space="preserve">
+    <value>Windows के साथ शुरू करना चालू नहीं हो सका। {0}</value>
+  </data>
+  <data name="FirstRunNotifyTitle" xml:space="preserve">
+    <value>सूचनाएँ</value>
+  </data>
+  <data name="FirstRunNotifyText" xml:space="preserve">
+    <value>चुनें कि आपको कौन-से रिमाइंडर चाहिए। इनमें कोई आवाज़ नहीं होती।</value>
+  </data>
+  <data name="FirstRunNotifyLimit" xml:space="preserve">
+    <value>सीमा पूरी हुई</value>
+  </data>
+  <data name="FirstRunNotifyPlugIn" xml:space="preserve">
+    <value>कम बैटरी पर प्लग इन करें</value>
+  </data>
+  <data name="FirstRunNotifyTopUp" xml:space="preserve">
+    <value>टॉप-अप पूरा हुआ</value>
+  </data>
+  <data name="FirstRunCrashTitle" xml:space="preserve">
+    <value>क्रैश रिपोर्ट</value>
+  </data>
+  <data name="FirstRunCrashText" xml:space="preserve">
+    <value>गुमनाम क्रैश रिपोर्ट भेजें ताकि समस्याएँ जल्दी ठीक हों। कोई भी व्यक्तिगत जानकारी नहीं भेजी जाती, और आप इसे कभी भी बंद कर सकते हैं।</value>
+  </data>
+  <data name="FirstRunCrashSwitch" xml:space="preserve">
+    <value>गुमनाम क्रैश रिपोर्ट भेजें</value>
+  </data>
+  <data name="FirstRunFinishTitle" xml:space="preserve">
+    <value>आप तैयार हैं</value>
+  </data>
+  <data name="FirstRunFinishText" xml:space="preserve">
+    <value>ऐप को कभी भी ट्रे में खोजें। आप सेटिंग में सब कुछ बदल सकते हैं, और «स्वागत फिर से दिखाएँ» भी वहीं है।</value>
+  </data>
+  <data name="SettingsAboutTitle.Text" xml:space="preserve">
+    <value>परिचय</value>
+  </data>
+  <data name="SettingsAboutVersion" xml:space="preserve">
+    <value>संस्करण {0}</value>
+  </data>
+  <data name="SettingsAboutLicence" xml:space="preserve">
+    <value>मुफ़्त — सभी सुविधाएँ शामिल हैं</value>
+  </data>
+  <data name="SettingsAboutCopy" xml:space="preserve">
+    <value>कॉपी करें</value>
+  </data>
+  <data name="SettingsAboutCopyName" xml:space="preserve">
+    <value>संस्करण कॉपी करें</value>
+  </data>
+  <data name="SettingsAboutWhatsNew" xml:space="preserve">
+    <value>नया क्या है</value>
+  </data>
+  <data name="SettingsAboutEmail" xml:space="preserve">
+    <value>हमें ईमेल करें</value>
+  </data>
+  <data name="SettingsAboutFeedback" xml:space="preserve">
+    <value>प्रतिक्रिया भेजें</value>
+  </data>
+  <data name="SettingsAboutPrivacy" xml:space="preserve">
+    <value>गोपनीयता नीति</value>
+  </data>
+  <data name="SettingsAboutDataFolder" xml:space="preserve">
+    <value>डेटा फ़ोल्डर खोलें</value>
+  </data>
+  <data name="SettingsAboutFailed" xml:space="preserve">
+    <value>वह खोला नहीं जा सका। {0}</value>
+  </data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>नया क्या है</value>
+  </data>
+  <data name="WhatsNewHeading" xml:space="preserve">
+    <value>{0} में नया क्या है</value>
+  </data>
+  <data name="WhatsNewClose" xml:space="preserve">
+    <value>बंद करें</value>
+  </data>
+  <data name="WhatsNewShowMe" xml:space="preserve">
+    <value>दिखाइए</value>
+  </data>
+  <data name="WhatsNewShowMeNamed" xml:space="preserve">
+    <value>दिखाइए: {0}</value>
+  </data>
+  <data name="SettingsAppearanceTitle.Text" xml:space="preserve">
+    <value>दिखावट</value>
+  </data>
+  <data name="AppearanceThemeSystem.Content" xml:space="preserve">
+    <value>Windows सेटिंग उपयोग करें</value>
+  </data>
+  <data name="AppearanceThemeLight.Content" xml:space="preserve">
+    <value>लाइट</value>
+  </data>
+  <data name="AppearanceThemeDark.Content" xml:space="preserve">
+    <value>डार्क</value>
+  </data>
+  <data name="AppearanceThemeTitle.Text" xml:space="preserve">
+    <value>थीम</value>
+  </data>
+  <data name="AppearanceThemeDesc.Text" xml:space="preserve">
+    <value>लाइट, डार्क या Windows के अनुसार।</value>
+  </data>
+  <data name="AppearanceThemeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>थीम</value>
+  </data>
+  <data name="AppearanceAccentWindows.Content" xml:space="preserve">
+    <value>Windows एक्सेंट</value>
+  </data>
+  <data name="AppearanceAccentBlue.Content" xml:space="preserve">
+    <value>नीला</value>
+  </data>
+  <data name="AppearanceAccentTeal.Content" xml:space="preserve">
+    <value>हरा-नीला</value>
+  </data>
+  <data name="AppearanceAccentGreen.Content" xml:space="preserve">
+    <value>हरा</value>
+  </data>
+  <data name="AppearanceAccentPurple.Content" xml:space="preserve">
+    <value>बैंगनी</value>
+  </data>
+  <data name="AppearanceAccentOrange.Content" xml:space="preserve">
+    <value>नारंगी</value>
+  </data>
+  <data name="AppearanceAccentTitle.Text" xml:space="preserve">
+    <value>एक्सेंट रंग</value>
+  </data>
+  <data name="AppearanceAccentDesc.Text" xml:space="preserve">
+    <value>Windows एक्सेंट का अनुसरण करें या कोई प्रीसेट चुनें।</value>
+  </data>
+  <data name="AppearanceAccentCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>एक्सेंट रंग</value>
+  </data>
+  <data name="AppearanceMaterialMica.Content" xml:space="preserve">
+    <value>माइका</value>
+  </data>
+  <data name="AppearanceMaterialAcrylic.Content" xml:space="preserve">
+    <value>ऐक्रिलिक</value>
+  </data>
+  <data name="AppearanceMaterialSolid.Content" xml:space="preserve">
+    <value>सॉलिड</value>
+  </data>
+  <data name="AppearanceMaterialTitle.Text" xml:space="preserve">
+    <value>विंडो मटीरियल</value>
+  </data>
+  <data name="AppearanceMaterialDesc.Text" xml:space="preserve">
+    <value>ऐप के पीछे क्या दिखता है। पारदर्शिता बंद होने पर सॉलिड का उपयोग होता है।</value>
+  </data>
+  <data name="AppearanceMaterialCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>विंडो मटीरियल</value>
+  </data>
+  <data name="AppearanceCornersRounded.Content" xml:space="preserve">
+    <value>गोल</value>
+  </data>
+  <data name="AppearanceCornersSquare.Content" xml:space="preserve">
+    <value>चौकोर</value>
+  </data>
+  <data name="AppearanceCornersExtraRound.Content" xml:space="preserve">
+    <value>बहुत गोल</value>
+  </data>
+  <data name="AppearanceCornersTitle.Text" xml:space="preserve">
+    <value>कोने</value>
+  </data>
+  <data name="AppearanceCornersDesc.Text" xml:space="preserve">
+    <value>कार्ड और नियंत्रण कितने गोल हों।</value>
+  </data>
+  <data name="AppearanceCornersCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>कोने</value>
+  </data>
+  <data name="AppearanceDensityStandard.Content" xml:space="preserve">
+    <value>मानक</value>
+  </data>
+  <data name="AppearanceDensityCompact.Content" xml:space="preserve">
+    <value>सघन</value>
+  </data>
+  <data name="AppearanceDensityTitle.Text" xml:space="preserve">
+    <value>घनत्व</value>
+  </data>
+  <data name="AppearanceDensityDesc.Text" xml:space="preserve">
+    <value>सघन मोड स्क्रीन पर अधिक सामग्री फ़िट करता है।</value>
+  </data>
+  <data name="AppearanceDensityCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>घनत्व</value>
+  </data>
+  <data name="AppearanceTextSizeStandard.Content" xml:space="preserve">
+    <value>मानक (100%)</value>
+  </data>
+  <data name="AppearanceTextSizeLarger.Content" xml:space="preserve">
+    <value>बड़ा (115%)</value>
+  </data>
+  <data name="AppearanceTextSizeLargest.Content" xml:space="preserve">
+    <value>सबसे बड़ा (130%)</value>
+  </data>
+  <data name="AppearanceTextSizeTitle.Text" xml:space="preserve">
+    <value>टेक्स्ट का आकार</value>
+  </data>
+  <data name="AppearanceTextSizeDesc.Text" xml:space="preserve">
+    <value>Windows टेक्स्ट आकार सेटिंग के ऊपर एक और चरण जोड़ता है।</value>
+  </data>
+  <data name="AppearanceTextSizeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>टेक्स्ट का आकार</value>
+  </data>
+  <data name="AppearanceMotionFollowWindows.Content" xml:space="preserve">
+    <value>Windows के अनुसार</value>
+  </data>
+  <data name="AppearanceMotionReduced.Content" xml:space="preserve">
+    <value>कम</value>
+  </data>
+  <data name="AppearanceMotionOff.Content" xml:space="preserve">
+    <value>बंद</value>
+  </data>
+  <data name="AppearanceMotionTitle.Text" xml:space="preserve">
+    <value>मोशन</value>
+  </data>
+  <data name="AppearanceMotionDesc.Text" xml:space="preserve">
+    <value>कम मोड केवल फ़ेड रखता है; बंद विकल्प सभी वैकल्पिक एनीमेशन बंद कर देता है।</value>
+  </data>
+  <data name="AppearanceMotionCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>मोशन</value>
+  </data>
+  <data name="SettingsAppearanceReset.Content" xml:space="preserve">
+    <value>दिखावट रीसेट करें</value>
+  </data>
+  <data name="SettingsAppearanceFailed" xml:space="preserve">
+    <value>दिखावट सहेजी नहीं जा सकी: {0}</value>
+  </data>
+  <data name="ChargeValueSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>चार्ज सीमा</value>
+  </data>
+  <data name="ChargeValueCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>चार्ज सीमा</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>तापमान सीमा घटाएँ</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>तापमान सीमा घटाएँ</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>तापमान सीमा बढ़ाएँ</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>तापमान सीमा बढ़ाएँ</value>
+  </data>
+  <data name="TrayOpenApp" xml:space="preserve">
+    <value>ऐप खोलें</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>बाहर निकलें</value>
+  </data>
+  <data name="TrayEditWidgets" xml:space="preserve">
+    <value>विजेट संपादित करें</value>
+  </data>
+  <data name="TrayDoneEditing" xml:space="preserve">
+    <value>संपादन पूर्ण</value>
+  </data>
+  <data name="TrayTileBattery" xml:space="preserve">
+    <value>बैटरी</value>
+  </data>
+  <data name="TrayTileTopUp" xml:space="preserve">
+    <value>टॉप-अप</value>
+  </data>
+  <data name="TrayTileHeat" xml:space="preserve">
+    <value>गर्मी से सुरक्षा</value>
+  </data>
+  <data name="TrayTileHealth" xml:space="preserve">
+    <value>बैटरी स्वास्थ्य</value>
+  </data>
+  <data name="TrayStateCharging" xml:space="preserve">
+    <value>चार्ज हो रहा है</value>
+  </data>
+  <data name="TrayStatePlugged" xml:space="preserve">
+    <value>प्लग इन</value>
+  </data>
+  <data name="TrayStateBattery" xml:space="preserve">
+    <value>बैटरी पर</value>
+  </data>
+  <data name="TrayHeaderHolding" xml:space="preserve">
+    <value>{0}% पर रुका है · चार्ज सीमा चालू</value>
+  </data>
+  <data name="TrayHeaderCharging" xml:space="preserve">
+    <value>{0}% तक चार्ज हो रहा है · चार्ज सीमा चालू</value>
+  </data>
+  <data name="TrayHeaderOn" xml:space="preserve">
+    <value>{0} · चार्ज सीमा चालू</value>
+  </data>
+  <data name="TrayHeaderOff" xml:space="preserve">
+    <value>{0} · चार्ज सीमा बंद</value>
+  </data>
+  <data name="TrayHeaderTopUp" xml:space="preserve">
+    <value>{0} · टॉप-अप चल रहा है</value>
+  </data>
+  <data name="TrayValueOff" xml:space="preserve">
+    <value>बंद</value>
+  </data>
+  <data name="TrayTopUpRunning" xml:space="preserve">
+    <value>चल रहा है</value>
+  </data>
+  <data name="TrayTopUpReady" xml:space="preserve">
+    <value>तैयार</value>
+  </data>
+  <data name="TrayHeatOn" xml:space="preserve">
+    <value>सुरक्षा चालू</value>
+  </data>
+  <data name="TrayHeatOff" xml:space="preserve">
+    <value>सुरक्षा बंद</value>
+  </data>
+  <data name="TrayHeatHot" xml:space="preserve">
+    <value>बहुत गर्म</value>
+  </data>
+  <data name="TrayHealthCycles" xml:space="preserve">
+    <value>{0} चार्ज चक्र</value>
+  </data>
+  <data name="TrayShowTile" xml:space="preserve">
+    <value>{0} दिखाएँ</value>
+  </data>
+  <data name="ChargeLimitSlider_HelpText" xml:space="preserve">
+    <value>बैटरी की घिसावट कम करने के लिए समर्थित लैपटॉप पर चार्जिंग को 100% से नीचे सीमित करता है।</value>
+  </data>
+  <data name="ChargeLimitSlider_Tooltip" xml:space="preserve">
+    <value>अधिकतम बैटरी चार्ज सीमा सेट करें (20–100%)</value>
+  </data>
+  <data name="HealthChart_HelpText" xml:space="preserve">
+    <value>वर्तमान पूर्ण-चार्ज क्षमता की तुलना फ़ैक्टरी डिज़ाइन क्षमता से करता है।</value>
+  </data>
+  <data name="HealthChart_Tooltip" xml:space="preserve">
+    <value>समय के साथ बैटरी क्षमता का इतिहास देखें</value>
+  </data>
+  <data name="Settings_DefaultChargeLimit_Description" xml:space="preserve">
+    <value>लक्षित अधिकतम चार्ज प्रतिशत।</value>
+  </data>
+  <data name="Settings_DefaultChargeLimit_DisplayName" xml:space="preserve">
+    <value>डिफ़ॉल्ट चार्ज सीमा (%)</value>
+  </data>
+  <data name="Settings_EnableChargeLimit_Description" xml:space="preserve">
+    <value>समर्थित हार्डवेयर पर अधिकतम बैटरी चार्ज स्तर सीमित करें।</value>
+  </data>
+  <data name="Settings_EnableChargeLimit_DisplayName" xml:space="preserve">
+    <value>चार्ज सीमा सक्षम करें</value>
+  </data>
+  <data name="Settings_LowBatteryLevel_Description" xml:space="preserve">
+    <value>कम बैटरी अलर्ट के लिए प्रतिशत सीमा।</value>
+  </data>
+  <data name="Settings_LowBatteryLevel_DisplayName" xml:space="preserve">
+    <value>कम बैटरी चेतावनी (%)</value>
+  </data>
+  <data name="Error_AccessDenied_Message" xml:space="preserve">
+    <value>आपको इस फ़ाइल या फ़ोल्डर तक पहुँचने की अनुमति नहीं है।</value>
+  </data>
+  <data name="Error_AccessDenied_Recovery" xml:space="preserve">
+    <value>फ़ोल्डर की अनुमतियाँ जाँचें या व्यवस्थापक खाते से साइन इन करें।</value>
+  </data>
+  <data name="Error_AccessDenied_Title" xml:space="preserve">
+    <value>पहुँच अस्वीकृत</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Message" xml:space="preserve">
+    <value>आपके लैपटॉप का फ़र्मवेयर सॉफ़्टवेयर चार्ज-सीमा नियंत्रण उपलब्ध नहीं कराता।</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Recovery" xml:space="preserve">
+    <value>आप समय के साथ क्षमता और घिसावट की निगरानी के लिए अभी भी Battery Care Portal का उपयोग कर सकते हैं।</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Title" xml:space="preserve">
+    <value>चार्ज सीमा समर्थित नहीं है</value>
+  </data>
+  <data name="Error_DiskFull_Message" xml:space="preserve">
+    <value>इस कार्रवाई को पूरा करने के लिए गंतव्य ड्राइव पर पर्याप्त खाली स्थान नहीं है।</value>
+  </data>
+  <data name="Error_DiskFull_Recovery" xml:space="preserve">
+    <value>डिस्क स्थान खाली करें या कोई अन्य ड्राइव चुनें।</value>
+  </data>
+  <data name="Error_DiskFull_Title" xml:space="preserve">
+    <value>डिस्क स्थान पर्याप्त नहीं</value>
+  </data>
+  <data name="Error_FileInUse_Message" xml:space="preserve">
+    <value>कोई अन्य ऐप अभी इस फ़ाइल का उपयोग कर रहा है।</value>
+  </data>
+  <data name="Error_FileInUse_Recovery" xml:space="preserve">
+    <value>दूसरा ऐप बंद करें और फिर प्रयास करें।</value>
+  </data>
+  <data name="Error_FileInUse_Title" xml:space="preserve">
+    <value>फ़ाइल उपयोग में है</value>
+  </data>
+  <data name="Error_FileNotFound_Message" xml:space="preserve">
+    <value>पिछली बार सूची में दिखाए जाने के बाद से यह फ़ाइल स्थानांतरित हो गई है या हटा दी गई है।</value>
+  </data>
+  <data name="Error_FileNotFound_Recovery" xml:space="preserve">
+    <value>नए स्थान पर ब्राउज़ करें या रीसायकल बिन जाँचें।</value>
+  </data>
+  <data name="Error_FileNotFound_Title" xml:space="preserve">
+    <value>फ़ाइल नहीं मिली</value>
+  </data>
+  <data name="Error_GpuFallback_Message" xml:space="preserve">
+    <value>कोई संगत GPU नहीं मिला, इसलिए प्रोसेसिंग आपके CPU पर वापस आ गई है।</value>
+  </data>
+  <data name="Error_GpuFallback_Recovery" xml:space="preserve">
+    <value>प्रदर्शन धीमा हो सकता है। GPU ड्राइवर अपडेट करें या छोटा मॉडल चुनें।</value>
+  </data>
+  <data name="Error_GpuFallback_Title" xml:space="preserve">
+    <value>CPU पर चल रहा है</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Message" xml:space="preserve">
+    <value>आपकी सेटिंग फ़ाइल पढ़ी नहीं जा सकी और इसे डिफ़ॉल्ट पर रीसेट कर दिया गया है।</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Recovery" xml:space="preserve">
+    <value>सेटिंग में अपनी प्राथमिकताएँ जाँचें।</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Title" xml:space="preserve">
+    <value>सेटिंग रीसेट</value>
+  </data>
+  <data name="Shortcut_RefreshBatteryHealth_Tooltip" xml:space="preserve">
+    <value>बैटरी स्वास्थ्य ताज़ा करें (F5)</value>
+  </data>
+  <data name="ChargeLimitSlider_AutomationName" xml:space="preserve">
+    <value>चार्ज सीमा स्लाइडर</value>
+  </data>
+  <data name="HealthChart_AutomationName" xml:space="preserve">
+    <value>स्वास्थ्य चार्ट</value>
+  </data>
+  <data name="TrayOpenAppBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Battery Care Portal खोलें</value>
+  </data>
+  <data name="TrayOpenAppBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>मुख्य ऐप विंडो खोलता है।</value>
+  </data>
+  <data name="TrayEditWidgetsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>ट्रे विजेट संपादित करें</value>
+  </data>
+  <data name="TrayEditWidgetsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>ट्रे विजेट को संपादन मोड में बदलता है।</value>
+  </data>
+  <data name="WelcomeActionBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>चार्ज सीमा चालू करें</value>
+  </data>
+  <data name="WelcomeActionBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>अनुशंसित चार्ज सीमा चालू करता है।</value>
+  </data>
+  <data name="WelcomeCrashLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>देखें कि क्या भेजा जाता है</value>
+  </data>
+  <data name="WelcomeCrashLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>दिखाता है कि क्रैश रिपोर्ट में क्या होता है।</value>
+  </data>
+  <data name="WelcomeCrashPrivacyLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>गोपनीयता विवरण पढ़ें</value>
+  </data>
+  <data name="WelcomeCrashPrivacyLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>क्रैश रिपोर्ट गोपनीयता विवरण खोलता है।</value>
+  </data>
+  <data name="WelcomeSkipBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>स्वागत छोड़ें</value>
+  </data>
+  <data name="WelcomeSkipBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>सेटअप छोड़ता है और डिफ़ॉल्ट सेटिंग रखता है।</value>
+  </data>
+  <data name="WelcomeRecommendedBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>अनुशंसित सेटिंग उपयोग करें</value>
+  </data>
+  <data name="WelcomeRecommendedBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>अनुशंसित सेटिंग लागू करता है और सेटअप पूरा करता है।</value>
+  </data>
+  <data name="WelcomeBackBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>पिछला स्वागत चरण</value>
+  </data>
+  <data name="WelcomeBackBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>पिछले चरण पर वापस जाता है।</value>
+  </data>
+  <data name="WelcomeNextBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>अगला स्वागत चरण</value>
+  </data>
+  <data name="WelcomeNextBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>अगले चरण पर जाता है।</value>
+  </data>
+  <data name="ChargeNoticePrimaryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>इस विकल्प की पुष्टि करें</value>
+  </data>
+  <data name="ChargeNoticePrimaryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>इस सूचना में मुख्य विकल्प की पुष्टि करता है।</value>
+  </data>
+  <data name="ChargeNoticeSecondaryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>दूसरा विकल्प चुनें</value>
+  </data>
+  <data name="ChargeNoticeSecondaryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>इस सूचना में वैकल्पिक चयन चुनता है।</value>
+  </data>
+  <data name="ChargeApplyValue.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>टाइप की गई चार्ज सीमा लागू करें</value>
+  </data>
+  <data name="ChargeApplyValue.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>आपके द्वारा टाइप की गई चार्ज सीमा लागू करता है।</value>
+  </data>
+  <data name="ChargeTopUpButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>एक बार 100% तक चार्ज करें</value>
+  </data>
+  <data name="ChargeTopUpButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>एक बार पूरी तरह चार्ज करता है, फिर सीमा वापस लगाता है।</value>
+  </data>
+  <data name="ChargeTopUpStop.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>अभी टॉप-अप रोकें</value>
+  </data>
+  <data name="ChargeTopUpStop.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>टॉप-अप समाप्त करता है और सीमा वापस लगाता है।</value>
+  </data>
+  <data name="ChargeRestoreButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>लैपटॉप के डिफ़ॉल्ट वापस लाएँ</value>
+  </data>
+  <data name="ChargeRestoreButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>मूल चार्ज सेटिंग वापस रखता है।</value>
+  </data>
+  <data name="ChargeResetButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>सहेजी गई ऐप स्थिति रीसेट करें</value>
+  </data>
+  <data name="ChargeResetButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>सहेजी गई स्थिति फ़ाइल का नाम बदलता है; कुछ भी हटाया नहीं जाता।</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>तापमान सीमा एक चरण कम करता है।</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>तापमान सीमा एक चरण बढ़ाता है।</value>
+  </data>
+  <data name="SupportCheckAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>डिवाइस सहायता फिर से जाँचें</value>
+  </data>
+  <data name="SupportCheckAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>केवल-पठन सहायता जाँच फिर से चलाता है।</value>
+  </data>
+  <data name="SupportCopyReport.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>डायग्नोस्टिक्स रिपोर्ट कॉपी करें</value>
+  </data>
+  <data name="SupportCopyReport.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>केवल-पठन डायग्नोस्टिक्स रिपोर्ट कॉपी करता है।</value>
+  </data>
+  <data name="SupportSaveReport.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>डायग्नोस्टिक्स रिपोर्ट सहेजें</value>
+  </data>
+  <data name="SupportSaveReport.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>डायग्नोस्टिक्स रिपोर्ट को फ़ाइल में सहेजता है।</value>
+  </data>
+  <data name="PpmOpen.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Power Plan Manager खोलें</value>
+  </data>
+  <data name="PpmOpen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Power Plan Manager ऐप खोलता है।</value>
+  </data>
+  <data name="PpmGet.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Power Plan Manager प्राप्त करें</value>
+  </data>
+  <data name="PpmGet.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Power Plan Manager के लिए Store पृष्ठ खोलता है।</value>
+  </data>
+  <data name="SettingsAppearanceReset.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>दिखावट सेटिंग रीसेट करें</value>
+  </data>
+  <data name="SettingsAppearanceReset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>डिफ़ॉल्ट थीम और रंग वापस लाता है।</value>
+  </data>
+  <data name="SettingsWelcomeAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>स्वागत फिर से दिखाएँ</value>
+  </data>
+  <data name="SettingsWelcomeAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>स्वागत परिचय फिर से खोलता है।</value>
+  </data>
+  <data name="SettingsCopyVersionBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>संस्करण विवरण कॉपी करें</value>
+  </data>
+  <data name="SettingsCopyVersionBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>ऐप संस्करण को क्लिपबोर्ड पर कॉपी करता है।</value>
+  </data>
+  <data name="SettingsWhatsNewBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>नया क्या है देखें</value>
+  </data>
+  <data name="SettingsWhatsNewBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>नवीनतम बदलाव दिखाता है।</value>
+  </data>
+  <data name="SettingsFeedbackBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>ऑनलाइन प्रतिक्रिया भेजें</value>
+  </data>
+  <data name="SettingsFeedbackBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>प्रतिक्रिया पृष्ठ खोलता है।</value>
+  </data>
+  <data name="SettingsEmailBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>सहायता को ईमेल करें</value>
+  </data>
+  <data name="SettingsEmailBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>सहायता के लिए नया ईमेल खोलता है।</value>
+  </data>
+  <data name="SettingsPrivacyBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>गोपनीयता नीति पढ़ें</value>
+  </data>
+  <data name="SettingsPrivacyBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>गोपनीयता नीति खोलता है।</value>
+  </data>
+  <data name="SettingsDataFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>डेटा फ़ोल्डर खोलें</value>
+  </data>
+  <data name="SettingsDataFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>एक्सप्लोरर में ऐप डेटा फ़ोल्डर खोलता है।</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>देखें कि क्या भेजा जाता है</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>दिखाता है कि क्रैश रिपोर्ट में क्या होता है।</value>
+  </data>
+  <data name="WhatsNewCloseTip" xml:space="preserve">
+    <value>यह विंडो बंद करें</value>
+  </data>
+  <data name="WhatsNewCloseHelp" xml:space="preserve">
+    <value>«नया क्या है» विंडो बंद करता है।</value>
+  </data>
+  <data name="WhatsNewShowMeTip" xml:space="preserve">
+    <value>{0} खोलें</value>
+  </data>
+  <data name="SettingsLanguageTitle.Text" xml:space="preserve">
+    <value>भाषा</value>
+  </data>
+  <data name="Language_PickerAccessible" xml:space="preserve">
+    <value>भाषा</value>
+  </data>
+  <data name="Language_Sheet_Title" xml:space="preserve">
+    <value>भाषा</value>
+  </data>
+  <data name="Language_Sheet_Open" xml:space="preserve">
+    <value>भाषा बदलें</value>
+  </data>
+  <data name="Language_Sheet_Open_Tip" xml:space="preserve">
+    <value>सूची से दूसरी भाषा चुनें</value>
+  </data>
+  <data name="Language_Sheet_Current" xml:space="preserve">
+    <value>यह उपयोग में आ रही भाषा है। बदलने के लिए दूसरी चुनें; लागू करने के लिए Battery Care Portal फिर से शुरू होगा।</value>
+  </data>
+  <data name="Language_Sheet_Choice" xml:space="preserve">
+    <value>{0} पर जाने के लिए Battery Care Portal फिर से शुरू होगा। आप 30 सेकंड में वापस जा सकते हैं।</value>
+  </data>
+  <data name="Language_Sheet_Blocked" xml:space="preserve">
+    <value>जब तक सेटिंग फ़ाइल नए Battery Care Portal की है, भाषा नहीं बदली जा सकती।</value>
+  </data>
+  <data name="Language_ApplyButton" xml:space="preserve">
+    <value>लागू करें</value>
+  </data>
+  <data name="Language_SwitchBody" xml:space="preserve">
+    <value>Battery Care Portal फिर से शुरू होगा। आपसे नई भाषा रखने के बारे में पूछा जाएगा, और अगर आप जवाब नहीं देते तो 30 सेकंड बाद वह अपने आप पहले जैसी हो जाएगी।</value>
+  </data>
+  <data name="Language_Keep_Title" xml:space="preserve">
+    <value>यह भाषा रखें?</value>
+  </data>
+  <data name="Language_Keep_Body" xml:space="preserve">
+    <value>Battery Care Portal अब {0} में दिख रहा है।</value>
+  </data>
+  <data name="Language_Keep_Countdown" xml:space="preserve">
+    <value>{0} सेकंड में वापस जा रहा है।</value>
+  </data>
+  <data name="Language_Keep_Button" xml:space="preserve">
+    <value>रखें</value>
+  </data>
+  <data name="Language_GoBack_Button" xml:space="preserve">
+    <value>वापस जाएँ</value>
+  </data>
+  <data name="Language_Close" xml:space="preserve">
+    <value>बंद करें</value>
+  </data>
+  <data name="Language_Close_Tip" xml:space="preserve">
+    <value>इस पैनल को बंद करें</value>
+  </data>
+</root>

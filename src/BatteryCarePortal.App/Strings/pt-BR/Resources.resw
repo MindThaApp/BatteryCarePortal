@@ -1,0 +1,1530 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppName" xml:space="preserve">
+    <value>Battery Care Portal</value>
+  </data>
+  <data name="TrayOpen" xml:space="preserve">
+    <value>Abrir Battery Care</value>
+  </data>
+  <data name="TrayQuit" xml:space="preserve">
+    <value>Sair</value>
+  </data>
+  <data name="NotifyLimitOffTitle" xml:space="preserve">
+    <value>O limite de carga está desligado — clique para colocar de volta</value>
+  </data>
+  <data name="NotifyLimitOffText" xml:space="preserve">
+    <value>O Battery Care não conseguiu colocar seu limite de carga de volta sozinho. Clique para abrir a página Carregamento.</value>
+  </data>
+  <data name="NavOverview.Content" xml:space="preserve">
+    <value>Visão geral</value>
+  </data>
+  <data name="NavCharging.Content" xml:space="preserve">
+    <value>Carregamento</value>
+  </data>
+  <data name="NavHeat.Content" xml:space="preserve">
+    <value>Proteção contra calor</value>
+  </data>
+  <data name="NavPowerFlow.Content" xml:space="preserve">
+    <value>Fluxo de energia</value>
+  </data>
+  <data name="NavHistory.Content" xml:space="preserve">
+    <value>Histórico</value>
+  </data>
+  <data name="NavSettings.Content" xml:space="preserve">
+    <value>Configurações</value>
+  </data>
+  <data name="TitleOverview.Text" xml:space="preserve">
+    <value>Visão geral</value>
+  </data>
+  <data name="TitleCharging.Text" xml:space="preserve">
+    <value>Carregamento</value>
+  </data>
+  <data name="TitleHeatProtection.Text" xml:space="preserve">
+    <value>Proteção contra calor</value>
+  </data>
+  <data name="TitlePowerFlow.Text" xml:space="preserve">
+    <value>Fluxo de energia</value>
+  </data>
+  <data name="TitleHistory.Text" xml:space="preserve">
+    <value>Histórico</value>
+  </data>
+  <data name="TitleSettings.Text" xml:space="preserve">
+    <value>Configurações</value>
+  </data>
+  <data name="TrayTipLevel" xml:space="preserve">
+    <value>Battery Care Portal: {0}%</value>
+  </data>
+  <data name="TrayTipCharging" xml:space="preserve">
+    <value>Battery Care Portal: {0}%, carregando</value>
+  </data>
+  <data name="OverviewSimulated.Text" xml:space="preserve">
+    <value>Bateria simulada</value>
+  </data>
+  <data name="BatteryCharging" xml:space="preserve">
+    <value>Carregando</value>
+  </data>
+  <data name="BatteryPluggedIn" xml:space="preserve">
+    <value>Conectado, sem carregar</value>
+  </data>
+  <data name="BatteryOnBattery" xml:space="preserve">
+    <value>Na bateria</value>
+  </data>
+  <data name="BatteryRateIn" xml:space="preserve">
+    <value>Carregando a {0}</value>
+  </data>
+  <data name="BatteryRateOut" xml:space="preserve">
+    <value>Usando {0}</value>
+  </data>
+  <data name="SupportCardTitle.Text" xml:space="preserve">
+    <value>Suporte do dispositivo</value>
+  </data>
+  <data name="SupportCheckAgain.Content" xml:space="preserve">
+    <value>Verificar novamente</value>
+  </data>
+  <data name="SupportCopyReport.Content" xml:space="preserve">
+    <value>Copiar relatório de diagnóstico</value>
+  </data>
+  <data name="SupportSaveReport.Content" xml:space="preserve">
+    <value>Salvar relatório de diagnóstico</value>
+  </data>
+  <data name="SupportChecking" xml:space="preserve">
+    <value>Verificando</value>
+  </data>
+  <data name="SupportCheckingNote" xml:space="preserve">
+    <value>Verificando o que seu notebook suporta. Nada é alterado.</value>
+  </data>
+  <data name="SupportStateSupported" xml:space="preserve">
+    <value>Compatível</value>
+  </data>
+  <data name="SupportStateOnTestList" xml:space="preserve">
+    <value>Na lista de testes</value>
+  </data>
+  <data name="SupportStateMonitorMode" xml:space="preserve">
+    <value>Modo monitor</value>
+  </data>
+  <data name="SupportStateOneStepMissing" xml:space="preserve">
+    <value>Falta uma etapa</value>
+  </data>
+  <data name="SupportStateNoBattery" xml:space="preserve">
+    <value>Sem bateria</value>
+  </data>
+  <data name="SupportTextSupported" xml:space="preserve">
+    <value>O limite de carga funciona neste notebook.</value>
+  </data>
+  <data name="SupportTextOnTestList" xml:space="preserve">
+    <value>Modo monitor. Seu {0} está na nossa lista de testes. O limite de carga fica desligado até ser confirmado neste modelo.</value>
+  </data>
+  <data name="SupportTextMonitorMode" xml:space="preserve">
+    <value>Este notebook não oferece um limite de carga que o aplicativo possa usar com segurança. Você ainda tem saúde da bateria, fluxo de energia, histórico e um lembrete para desconectar no nível que escolher.</value>
+  </data>
+  <data name="SupportTextOneStepMissing" xml:space="preserve">
+    <value>Seu notebook suporta um limite de carga, mas o driver de gerenciamento de energia do fabricante não está instalado. Instale-o no site de suporte do fabricante e verifique novamente.</value>
+  </data>
+  <data name="SupportTextNoBattery" xml:space="preserve">
+    <value>Este PC não tem bateria. O Battery Care é para notebooks.</value>
+  </data>
+  <data name="SupportBrandFallback" xml:space="preserve">
+    <value>notebook</value>
+  </data>
+  <data name="SupportLimitValue" xml:space="preserve">
+    <value>Limite de carga atual: {0}%</value>
+  </data>
+  <data name="SupportLimitNone" xml:space="preserve">
+    <value>Nenhum limite de carga está definido no momento</value>
+  </data>
+  <data name="SupportReportCopied" xml:space="preserve">
+    <value>Relatório de diagnóstico copiado. Foi somente leitura; nada foi alterado no seu notebook.</value>
+  </data>
+  <data name="SupportReportSaved" xml:space="preserve">
+    <value>Relatório de diagnóstico salvo em {0}</value>
+  </data>
+  <data name="SupportReportFailed" xml:space="preserve">
+    <value>Não foi possível criar o relatório: {0}</value>
+  </data>
+  <data name="SupportTextOnTestListBeta" xml:space="preserve">
+    <value>Os testes beta estão ligados. Seu {0} ainda não foi verificado, então trate o limite de carga como um teste: confira se o carregamento para onde você espera e use Restaurar padrões do notebook se algo parecer errado.</value>
+  </data>
+  <data name="DialogCancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="ChargeLimitTitle.Text" xml:space="preserve">
+    <value>Limite de carga</value>
+  </data>
+  <data name="ChargeBetaChip.Text" xml:space="preserve">
+    <value>Beta</value>
+  </data>
+  <data name="ChargeLimitSwitch.Header" xml:space="preserve">
+    <value>Limitar carregamento</value>
+  </data>
+  <data name="ChargeLimitSwitch.OnContent" xml:space="preserve">
+    <value>Ligado</value>
+  </data>
+  <data name="ChargeLimitSwitch.OffContent" xml:space="preserve">
+    <value>Desligado</value>
+  </data>
+  <data name="ChargeApplyValue.Content" xml:space="preserve">
+    <value>Aplicar</value>
+  </data>
+  <data name="ChargeCapConservation" xml:space="preserve">
+    <value>O modo de conservação do seu notebook mantém a bateria perto de {0}%. Ele fica ligado ou desligado; o firmware define o nível.</value>
+  </data>
+  <data name="ChargeCapRange" xml:space="preserve">
+    <value>Seu notebook pode parar de carregar em qualquer nível de {0}% a {1}%.</value>
+  </data>
+  <data name="ChargeCapFixed" xml:space="preserve">
+    <value>Seu notebook oferece estes limites de carga.</value>
+  </data>
+  <data name="ChargeReadBackOn" xml:space="preserve">
+    <value>Seu notebook informa: o carregamento para em {0}%.</value>
+  </data>
+  <data name="ChargeReadBackConservationOn" xml:space="preserve">
+    <value>Seu notebook informa: o modo de conservação está ligado (mantém perto de {0}%).</value>
+  </data>
+  <data name="ChargeReadBackOff" xml:space="preserve">
+    <value>Seu notebook informa: sem limite de carga.</value>
+  </data>
+  <data name="ChargeReadBackUnknown" xml:space="preserve">
+    <value>O aplicativo não conseguiu ler a configuração atual. {0}</value>
+  </data>
+  <data name="ChargeRestoreTitle.Text" xml:space="preserve">
+    <value>Restaurar padrões do notebook</value>
+  </data>
+  <data name="ChargeRestoreText.Text" xml:space="preserve">
+    <value>Coloca de volta as configurações de carga que seu notebook tinha antes de este aplicativo alterá-las pela primeira vez e as lê novamente. Faça isso antes de desinstalar o aplicativo.</value>
+  </data>
+  <data name="ChargeRestoreButton.Content" xml:space="preserve">
+    <value>Restaurar padrões do notebook</value>
+  </data>
+  <data name="ChargeRestoreConfirmTitle" xml:space="preserve">
+    <value>Restaurar padrões do notebook?</value>
+  </data>
+  <data name="ChargeRestoreConfirmText" xml:space="preserve">
+    <value>As configurações de carga voltam ao que seu notebook tinha antes de este aplicativo alterá-las pela primeira vez. O aplicativo então para de gerenciar o limite de carga até que você o ligue novamente.</value>
+  </data>
+  <data name="ChargeRestoreConfirmYes" xml:space="preserve">
+    <value>Restaurar</value>
+  </data>
+  <data name="ChargeStatusBetaOff" xml:space="preserve">
+    <value>Este modelo de notebook ainda não foi verificado e os testes beta estão desligados, portanto o aplicativo não altera o limite de carga. Para ajudar a testar, ligue os testes beta em Configurações.</value>
+  </data>
+  <data name="ChargeStatusNotVerified" xml:space="preserve">
+    <value>Este modelo de notebook não foi verificado e o aplicativo não consegue ler o limite de carga de volta, portanto o limite de carga continua somente leitura mesmo com os testes beta ligados.</value>
+  </data>
+  <data name="ChargeStatusNotDetected" xml:space="preserve">
+    <value>A interface de limite de carga deste notebook não foi encontrada, portanto nada pode ser alterado.</value>
+  </data>
+  <data name="ChargeStatusPpmOwns" xml:space="preserve">
+    <value>O Power Plan Manager gerencia o limite de carga neste PC, portanto este aplicativo não o altera. Apenas um aplicativo deve controlar o limite: desligue o cuidado com a bateria no Power Plan Manager ou continue usando por lá.</value>
+  </data>
+  <data name="ChargeStatusPpmUnconfirmed" xml:space="preserve">
+    <value>Não foi possível confirmar se o Power Plan Manager desligou o controle de carga, portanto este aplicativo não altera o limite. Abra o Power Plan Manager e verifique se o cuidado com a bateria está desligado, depois tente novamente.</value>
+  </data>
+  <data name="ChargeStatusNoBattery" xml:space="preserve">
+    <value>Este PC não tem bateria. O Battery Care é para notebooks.</value>
+  </data>
+  <data name="ChargeStatusMonitorMode" xml:space="preserve">
+    <value>Modo monitor. Este notebook não oferece um limite de carga que o aplicativo possa usar com segurança, portanto nada é alterado. Saúde da bateria, fluxo de energia e histórico continuam funcionando.</value>
+  </data>
+  <data name="ChargeStatusOneStepMissing" xml:space="preserve">
+    <value>Seu notebook suporta um limite de carga, mas o driver de gerenciamento de energia do fabricante não está instalado. Instale-o e verifique novamente.</value>
+  </data>
+  <data name="ChargeStatusStateFileUnusable" xml:space="preserve">
+    <value>As configurações de carga salvas do aplicativo não podem ser lidas, portanto ele não altera nada. Redefina o estado do aplicativo abaixo para começar limpo. A configuração própria do seu notebook não é tocada.</value>
+  </data>
+  <data name="ChargeStatusWriting" xml:space="preserve">
+    <value>Alterando o limite de carga e verificando se seu notebook o aceitou.</value>
+  </data>
+  <data name="ChargeStatusNeedsElevation" xml:space="preserve">
+    <value>A última alteração precisa de aprovação de administrador. Nada foi alterado.</value>
+  </data>
+  <data name="ChargeStatusCancelled" xml:space="preserve">
+    <value>A solicitação de administrador foi cancelada. Nada foi alterado.</value>
+  </data>
+  <data name="ChargeStatusReadBackMismatch" xml:space="preserve">
+    <value>Seu notebook não informou a nova configuração após a alteração, portanto o limite pode não estar funcionando. O aplicativo não tentou novamente.</value>
+  </data>
+  <data name="ChargeStatusChangedElsewhere" xml:space="preserve">
+    <value>O limite de carga do seu notebook foi alterado fora deste aplicativo. Escolha qual configuração manter.</value>
+  </data>
+  <data name="ChargeStatusReapplyFailed" xml:space="preserve">
+    <value>O aplicativo tentou colocar seu limite de carga de volta e seu notebook não o aceitou. O aplicativo não tentará novamente sozinho.</value>
+  </data>
+  <data name="ChargeStatusNeedsReapply" xml:space="preserve">
+    <value>Seu limite de carga ainda não voltou a ficar ligado. Coloque-o de volta quando estiver pronto.</value>
+  </data>
+  <data name="ChargeStatusTopUp" xml:space="preserve">
+    <value>Completando até 100%. Enquanto o aplicativo estiver rodando, seu limite de {0}% volta quando a bateria estiver cheia ou às {1}.</value>
+  </data>
+  <data name="ChargeStatusUnreadable" xml:space="preserve">
+    <value>O aplicativo não consegue ler o limite de carga do seu notebook agora, portanto não pode dizer se está ligado.</value>
+  </data>
+  <data name="ChargeStatusOn" xml:space="preserve">
+    <value>O limite de carga está ligado. Seu notebook para de carregar perto de {0}% e mantém aí, mesmo com este aplicativo fechado.</value>
+  </data>
+  <data name="ChargeStatusOff" xml:space="preserve">
+    <value>O limite de carga está desligado. Seu notebook carrega até 100%.</value>
+  </data>
+  <data name="OverviewLimitTick" xml:space="preserve">
+    <value>Limite {0}%</value>
+  </data>
+  <data name="OverviewTodayTitle.Text" xml:space="preserve">
+    <value>Hoje</value>
+  </data>
+  <data name="OverviewTodayEmptyTitle" xml:space="preserve">
+    <value>Um dia tranquilo até agora</value>
+  </data>
+  <data name="OverviewTodayEmpty" xml:space="preserve">
+    <value>Momentos de carregamento, conexão na tomada e bateria fraca aparecerão aqui conforme acontecerem.</value>
+  </data>
+  <data name="OverviewTodayEmptyAction" xml:space="preserve">
+    <value>Ver histórico</value>
+  </data>
+  <data name="TodayUnplugged" xml:space="preserve">
+    <value>Desconectado às {0}</value>
+  </data>
+  <data name="TodayPluggedIn" xml:space="preserve">
+    <value>Conectado às {0}</value>
+  </data>
+  <data name="TodayChargingStarted" xml:space="preserve">
+    <value>Carregamento iniciado às {0}</value>
+  </data>
+  <data name="TodayChargingStopped" xml:space="preserve">
+    <value>Carregamento parado às {0}</value>
+  </data>
+  <data name="ChargeResultApplied" xml:space="preserve">
+    <value>Pronto. Seu notebook informa a nova configuração.</value>
+  </data>
+  <data name="ChargeResultNotConfirmed" xml:space="preserve">
+    <value>A alteração foi feita e verificada com direitos de administrador, mas o aplicativo não conseguiu lê-la de volta sozinho.</value>
+  </data>
+  <data name="ChargeResultNeedsElevation" xml:space="preserve">
+    <value>Esta alteração precisa de aprovação de administrador. Nada foi alterado.</value>
+  </data>
+  <data name="ChargeResultCancelled" xml:space="preserve">
+    <value>A solicitação de administrador foi cancelada. Nada foi alterado.</value>
+  </data>
+  <data name="ChargeResultMismatch" xml:space="preserve">
+    <value>Seu notebook não informou a nova configuração após a alteração, portanto pode não ter funcionado. O aplicativo não tentou novamente. {0}</value>
+  </data>
+  <data name="ChargeResultBusy" xml:space="preserve">
+    <value>Outra alteração ainda está em andamento.</value>
+  </data>
+  <data name="ChargeResultNothingToRestore" xml:space="preserve">
+    <value>Este aplicativo não alterou as configurações de carga do seu notebook, portanto não há nada a restaurar.</value>
+  </data>
+  <data name="ChargeResultFailed" xml:space="preserve">
+    <value>A alteração não foi concluída. {0}</value>
+  </data>
+  <data name="ChargeNoticeReapplyTitle" xml:space="preserve">
+    <value>O limite de carga ainda não voltou</value>
+  </data>
+  <data name="ChargeNoticeReapplyText" xml:space="preserve">
+    <value>O aplicativo não conseguiu ligar seu limite de carga de volta sozinho. Pode precisar de aprovação de administrador.</value>
+  </data>
+  <data name="ChargeNoticeReapplyFailedText" xml:space="preserve">
+    <value>O aplicativo tentou colocar seu limite de carga de volta, mas seu notebook não aceitou a alteração. O aplicativo não tenta novamente sozinho.</value>
+  </data>
+  <data name="ChargeNoticePutBack" xml:space="preserve">
+    <value>Colocar de volta</value>
+  </data>
+  <data name="ChargeResetText.Text" xml:space="preserve">
+    <value>O estado salvo do limite de carga do aplicativo não pode ser lido. Restaurar padrões do notebook ainda funciona. Para começar limpo, redefina o estado do aplicativo: o arquivo é mantido com um novo nome, nada é excluído e as configurações do seu notebook não são alteradas.</value>
+  </data>
+  <data name="ChargeResetButton.Content" xml:space="preserve">
+    <value>Redefinir estado do aplicativo</value>
+  </data>
+  <data name="ChargeNoticeChangedTitle" xml:space="preserve">
+    <value>O limite de carga foi alterado fora deste aplicativo</value>
+  </data>
+  <data name="ChargeNoticeUseApp" xml:space="preserve">
+    <value>Usar a configuração do aplicativo</value>
+  </data>
+  <data name="ChargeNoticeKeepLaptop" xml:space="preserve">
+    <value>Manter a configuração do notebook</value>
+  </data>
+  <data name="SettingsDeviceSupportTitle.Text" xml:space="preserve">
+    <value>Suporte do dispositivo</value>
+  </data>
+  <data name="SettingsCrashTitle.Text" xml:space="preserve">
+    <value>Privacidade</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.Content" xml:space="preserve">
+    <value>O que é enviado</value>
+  </data>
+  <data name="CrashWhatsSent" xml:space="preserve">
+    <value>O que é enviado</value>
+  </data>
+  <data name="SettingsCrashSwitch.Header" xml:space="preserve">
+    <value>Enviar relatórios anônimos de falha</value>
+  </data>
+  <data name="SettingsCrashSwitch.OnContent" xml:space="preserve">
+    <value>Ligado</value>
+  </data>
+  <data name="SettingsCrashSwitch.OffContent" xml:space="preserve">
+    <value>Desligado</value>
+  </data>
+  <data name="SettingsCrashNote.Text" xml:space="preserve">
+    <value>Ligado por padrão, e você pode desligar a qualquer momento. Um relatório contém o erro e onde no aplicativo ele aconteceu. Nunca contém nomes ou caminhos de arquivos, seu nome, o nome do seu PC, seu endereço IP, números de série ou histórico da bateria. Os relatórios são mantidos por 90 dias.</value>
+  </data>
+  <data name="SettingsBetaSwitch.Header" xml:space="preserve">
+    <value>Ajudar a testar o limite de carga em outras marcas (beta)</value>
+  </data>
+  <data name="SettingsBetaSwitch.OnContent" xml:space="preserve">
+    <value>Ligado</value>
+  </data>
+  <data name="SettingsBetaSwitch.OffContent" xml:space="preserve">
+    <value>Desligado</value>
+  </data>
+  <data name="SettingsBetaWarning.Text" xml:space="preserve">
+    <value>Os testes beta permitem que o aplicativo altere o limite de carga em notebooks que ainda não foram verificados. Ele usa as próprias configurações de firmware do fabricante, lê cada alteração de volta e recusa qualquer alteração que não consiga ler de volta. Uma senha de firmware impede isso. Desfaça uma alteração com Restaurar padrões do notebook ou na configuração de firmware do seu notebook.</value>
+  </data>
+  <data name="SettingsBetaReadOnly.Text" xml:space="preserve">
+    <value>Notebooks ASUS continuam somente leitura mesmo no beta, porque seu firmware não consegue informar o limite atual.</value>
+  </data>
+  <data name="SettingsBetaConfirmTitle" xml:space="preserve">
+    <value>Ligar testes beta?</value>
+  </data>
+  <data name="SettingsBetaConfirmText" xml:space="preserve">
+    <value>O modelo do seu notebook não foi verificado com este aplicativo. Ligar isso permite que o aplicativo altere uma configuração de carga do firmware que só foi verificada em outros modelos. O aplicativo salva os valores originais primeiro, lê cada alteração de volta e nunca tenta novamente uma alteração que falhou. Se algo parecer errado, use Restaurar padrões do notebook ou a configuração de firmware do seu notebook.</value>
+  </data>
+  <data name="SettingsBetaConfirmYes" xml:space="preserve">
+    <value>Ligar testes beta</value>
+  </data>
+  <data name="SettingsBetaOffTitle" xml:space="preserve">
+    <value>Desligar testes beta?</value>
+  </data>
+  <data name="SettingsBetaOffText" xml:space="preserve">
+    <value>As alterações feitas pelo aplicativo durante os testes beta permanecem no seu notebook. Para desfazê-las, use Restaurar padrões do notebook na página Carregamento antes de desligar os testes beta.</value>
+  </data>
+  <data name="SettingsBetaOffYes" xml:space="preserve">
+    <value>Desligar</value>
+  </data>
+  <data name="SettingsBetaFailed" xml:space="preserve">
+    <value>Não foi possível alterar a configuração. {0}</value>
+  </data>
+  <data name="WindowTitleSimulated" xml:space="preserve">
+    <value>Bateria simulada</value>
+  </data>
+  <data name="FlyoutLimitTitle" xml:space="preserve">
+    <value>Limite de carga</value>
+  </data>
+  <data name="FlyoutLimitOn" xml:space="preserve">
+    <value>Mantém perto de {0}% neste notebook</value>
+  </data>
+  <data name="FlyoutLimitOff" xml:space="preserve">
+    <value>Carrega até 100%</value>
+  </data>
+  <data name="FlyoutLimitFailed" xml:space="preserve">
+    <value>O limite não foi alterado. Abra o Battery Care Portal para ver detalhes.</value>
+  </data>
+  <data name="FlyoutBusy" xml:space="preserve">
+    <value>Outra alteração ainda está em andamento. Tente novamente em um instante.</value>
+  </data>
+  <data name="FlyoutMayHaveChanged" xml:space="preserve">
+    <value>A alteração não terminou, então o limite pode ter mudado. Abra o Battery Care Portal para conferir.</value>
+  </data>
+  <data name="FlyoutOpen" xml:space="preserve">
+    <value>Abrir Battery Care Portal</value>
+  </data>
+  <data name="FlyoutNoBattery" xml:space="preserve">
+    <value>Nenhuma bateria encontrada.</value>
+  </data>
+  <data name="TrayTipSentence" xml:space="preserve">
+    <value>{0}% · {1}</value>
+  </data>
+  <data name="ChargeTopUpTitle.Text" xml:space="preserve">
+    <value>Carga completa</value>
+  </data>
+  <data name="ChargeTopUpText" xml:space="preserve">
+    <value>Carregue até 100% uma vez e depois volte ao limite. Enquanto o aplicativo estiver rodando na bandeja, o limite volta quando a bateria estiver cheia ou após {0} horas.</value>
+  </data>
+  <data name="ChargeTopUpRunning" xml:space="preserve">
+    <value>Completando até 100% agora. Enquanto o aplicativo estiver rodando, o limite volta quando a bateria estiver cheia ou às {0}. Parar carga completa coloca o limite de volta agora.</value>
+  </data>
+  <data name="ChargeTopUpButton.Content" xml:space="preserve">
+    <value>Completar até 100%</value>
+  </data>
+  <data name="ChargeTopUpStop.Content" xml:space="preserve">
+    <value>Parar carga completa</value>
+  </data>
+  <data name="FlyoutTopUp" xml:space="preserve">
+    <value>Completar até 100%</value>
+  </data>
+  <data name="FlyoutStopTopUp" xml:space="preserve">
+    <value>Parar carga completa</value>
+  </data>
+  <data name="ToastLimitReachedTitle" xml:space="preserve">
+    <value>Mantendo em {0}%</value>
+  </data>
+  <data name="ToastLimitReachedText" xml:space="preserve">
+    <value>Seu notebook parou de carregar no limite. A bateria descansa enquanto você fica na tomada.</value>
+  </data>
+  <data name="ToastUnplugTitle" xml:space="preserve">
+    <value>Bateria em {0}%</value>
+  </data>
+  <data name="ToastUnplugText" xml:space="preserve">
+    <value>Você já pode desconectar. Este notebook continua carregando porque não tem um limite de carga que o aplicativo possa usar.</value>
+  </data>
+  <data name="ToastPlugInTitle" xml:space="preserve">
+    <value>Bateria em {0}%</value>
+  </data>
+  <data name="ToastPlugInText" xml:space="preserve">
+    <value>Conecte na tomada em breve.</value>
+  </data>
+  <data name="ToastTopUpFullTitle" xml:space="preserve">
+    <value>Bateria cheia</value>
+  </data>
+  <data name="ToastTopUpFullText" xml:space="preserve">
+    <value>Carga completa concluída. Seu limite de {0}% voltou a ficar ligado.</value>
+  </data>
+  <data name="ToastTopUpEndedTitle" xml:space="preserve">
+    <value>Carga completa encerrada</value>
+  </data>
+  <data name="ToastTopUpEndedText" xml:space="preserve">
+    <value>O tempo da carga completa acabou em {1}%. Seu limite de {0}% voltou a ficar ligado.</value>
+  </data>
+  <data name="SettingsNotificationsTitle.Text" xml:space="preserve">
+    <value>Notificações</value>
+  </data>
+  <data name="SettingsNotifyLimit.Header" xml:space="preserve">
+    <value>Limite atingido</value>
+  </data>
+  <data name="SettingsNotifyPlugIn" xml:space="preserve">
+    <value>Conectar aos {0}%</value>
+  </data>
+  <data name="SettingsNotifyTopUp.Header" xml:space="preserve">
+    <value>Carga completa concluída</value>
+  </data>
+  <data name="SettingsNotificationsNote.Text" xml:space="preserve">
+    <value>As notificações precisam do aplicativo rodando na bandeja. Elas não fazem som, e cada tipo aparece no máximo uma vez a cada 30 minutos. Em um notebook sem limite de carga que o aplicativo possa usar, "Limite atingido" lembra você de desconectar.</value>
+  </data>
+  <data name="SettingsNotifyFailed" xml:space="preserve">
+    <value>Não foi possível salvar a configuração. {0}</value>
+  </data>
+  <data name="PFStateCharging" xml:space="preserve">
+    <value>Carregando</value>
+  </data>
+  <data name="PFStatePluggedIn" xml:space="preserve">
+    <value>Conectado</value>
+  </data>
+  <data name="PFStateOnBattery" xml:space="preserve">
+    <value>Na bateria</value>
+  </data>
+  <data name="PFStateNoBattery" xml:space="preserve">
+    <value>Sem bateria</value>
+  </data>
+  <data name="PFLineCharging" xml:space="preserve">
+    <value>O carregador envia {0} para a bateria.</value>
+  </data>
+  <data name="PFLinePluggedIn" xml:space="preserve">
+    <value>O carregador está conectado e a bateria não está recebendo carga.</value>
+  </data>
+  <data name="PFLineOnBattery" xml:space="preserve">
+    <value>A bateria envia {0} para o notebook.</value>
+  </data>
+  <data name="PFLineNoBattery" xml:space="preserve">
+    <value>Este PC não tem bateria, portanto não há fluxo de energia para mostrar.</value>
+  </data>
+  <data name="PFSystemNotReported" xml:space="preserve">
+    <value>A energia enviada para o notebook não é informada por este notebook.</value>
+  </data>
+  <data name="PFBatteryNotReported" xml:space="preserve">
+    <value>A bateria não informa sua potência.</value>
+  </data>
+  <data name="PFTimeLeft" xml:space="preserve">
+    <value>{0} restantes na bateria.</value>
+  </data>
+  <data name="HeatSwitchHeader" xml:space="preserve">
+    <value>Poupar o carregamento quando a bateria estiver quente</value>
+  </data>
+  <data name="HeatNow" xml:space="preserve">
+    <value>Bateria agora em {0} · age acima de {1} · volta ao normal em {2}</value>
+  </data>
+  <data name="HeatNoReading" xml:space="preserve">
+    <value>Este notebook não informa a temperatura da bateria, portanto a proteção contra calor não está disponível aqui.</value>
+  </data>
+  <data name="HeatThresholdTitle" xml:space="preserve">
+    <value>Limite</value>
+  </data>
+  <data name="HeatThresholdRange" xml:space="preserve">
+    <value>30 a 60 °C</value>
+  </data>
+  <data name="HeatWhatTitle" xml:space="preserve">
+    <value>O que isso faz neste notebook</value>
+  </data>
+  <data name="HeatBehPause" xml:space="preserve">
+    <value>Enquanto uma carga completa estiver em andamento e a bateria ficar acima do seu limite por duas verificações seguidas, o aplicativo encerra a carga completa mais cedo, coloca seu limite de carga de volta e avisa você. Ele não pausa o carregamento nem altera mais nada.</value>
+  </data>
+  <data name="HeatBehTopUp" xml:space="preserve">
+    <value>Enquanto uma carga completa estiver em andamento e a bateria ficar acima do seu limite por duas verificações seguidas, o aplicativo encerra a carga completa mais cedo, coloca seu limite de carga de volta e avisa você. Este notebook não pode pausar o carregamento, portanto o aplicativo não afirma fazer isso e não faz mais nada.</value>
+  </data>
+  <data name="HeatBehMonitor" xml:space="preserve">
+    <value>O aplicativo não pode alterar o limite de carga neste notebook, portanto só pode mostrar a temperatura e lembrar você.</value>
+  </data>
+  <data name="HeatEndTopUpSwitch.Header" xml:space="preserve">
+    <value>Encerrar uma carga completa mais cedo quando a bateria estiver quente</value>
+  </data>
+  <data name="ToastTopUpHotTitle" xml:space="preserve">
+    <value>Carga completa encerrada mais cedo porque a bateria estava quente</value>
+  </data>
+  <data name="ToastTopUpHotText" xml:space="preserve">
+    <value>Seu limite de {0}% voltou a ficar ligado.</value>
+  </data>
+  <data name="HeatNotActive" xml:space="preserve">
+    <value>Esta é a única ação automática. Fora de uma carga completa, o aplicativo apenas mostra a temperatura e guarda o seu limite.</value>
+  </data>
+  <data name="HeatScaleNow" xml:space="preserve">
+    <value>{0} agora</value>
+  </data>
+  <data name="HeatScaleThreshold" xml:space="preserve">
+    <value>Limite de {0}</value>
+  </data>
+  <data name="HeatScaleAria" xml:space="preserve">
+    <value>Escala de temperatura de 20 a 60 graus, bateria em {0}, limite em {1}</value>
+  </data>
+  <data name="HeatUnknown" xml:space="preserve">
+    <value>desconhecida</value>
+  </data>
+  <data name="HistoryRangeDay" xml:space="preserve">
+    <value>Últimas 24 horas</value>
+  </data>
+  <data name="HistoryRangeWeek" xml:space="preserve">
+    <value>Últimos 7 dias</value>
+  </data>
+  <data name="HistoryRangeMonth" xml:space="preserve">
+    <value>Últimos 30 dias</value>
+  </data>
+  <data name="HistoryLevelTitle" xml:space="preserve">
+    <value>Nível de carga</value>
+  </data>
+  <data name="HistoryWattsTitle" xml:space="preserve">
+    <value>Potência da bateria</value>
+  </data>
+  <data name="HistoryHealthTitle" xml:space="preserve">
+    <value>Saúde da bateria</value>
+  </data>
+  <data name="HistoryShowTable" xml:space="preserve">
+    <value>Mostrar como tabela</value>
+  </data>
+  <data name="HistoryShowChart" xml:space="preserve">
+    <value>Mostrar como gráfico</value>
+  </data>
+  <data name="HistoryNoData" xml:space="preserve">
+    <value>Nada foi registrado para este período ainda. O aplicativo registra uma vez por minuto enquanto estiver rodando.</value>
+  </data>
+  <data name="HistoryNoWatts" xml:space="preserve">
+    <value>Este notebook não informa a potência da bateria, portanto não há nada para colocar no gráfico.</value>
+  </data>
+  <data name="HistoryNoHealth" xml:space="preserve">
+    <value>Nenhum valor de saúde foi registrado ainda. Um é salvo por dia quando o notebook o informa.</value>
+  </data>
+  <data name="HistoryStartedNote" xml:space="preserve">
+    <value>O histórico começa em {0}. O tempo anterior está vazio.</value>
+  </data>
+  <data name="HistorySimulatedNote" xml:space="preserve">
+    <value>Dados de exemplo para a bateria simulada. Eles não são salvos.</value>
+  </data>
+  <data name="HistoryLevelSummary" xml:space="preserve">
+    <value>Nível de carga, {0}. Mais recente {1}, menor {2}, maior {3}.</value>
+  </data>
+  <data name="HistoryWattsSummary" xml:space="preserve">
+    <value>Potência da bateria, {0}. Mais recente {1}, menor {2}, maior {3}. Acima de zero a bateria está carregando; abaixo de zero está alimentando o notebook.</value>
+  </data>
+  <data name="HistoryHealthSummary" xml:space="preserve">
+    <value>Saúde da bateria desde {0}: {1}, agora {2}, uma variação de {3} pontos{4}.</value>
+  </data>
+  <data name="HistoryHealthSingle" xml:space="preserve">
+    <value>Saúde da bateria: {0} em {1}. Uma tendência precisa de pelo menos dois dias.</value>
+  </data>
+  <data name="HistoryHealthNote" xml:space="preserve">
+    <value>Saúde é a própria estimativa da bateria: capacidade de carga total comparada à capacidade de projeto. O gráfico usa uma escala completa de 0 a 100 de propósito, para que uma perda pequena pareça pequena. Pequenas oscilações para cima e para baixo são normais.</value>
+  </data>
+  <data name="HistoryCyclesPart" xml:space="preserve">
+    <value>, {0} ciclos</value>
+  </data>
+  <data name="HistoryColTime" xml:space="preserve">
+    <value>Hora</value>
+  </data>
+  <data name="HistoryColDate" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="HistoryColAverage" xml:space="preserve">
+    <value>Média</value>
+  </data>
+  <data name="HistoryColLowest" xml:space="preserve">
+    <value>Menor</value>
+  </data>
+  <data name="HistoryColHighest" xml:space="preserve">
+    <value>Maior</value>
+  </data>
+  <data name="HistoryColHealth" xml:space="preserve">
+    <value>Saúde</value>
+  </data>
+  <data name="HistoryColCycles" xml:space="preserve">
+    <value>Ciclos</value>
+  </data>
+  <data name="HistoryCharging" xml:space="preserve">
+    <value>carregando</value>
+  </data>
+  <data name="HistoryDischarging" xml:space="preserve">
+    <value>descarregando</value>
+  </data>
+  <data name="HistoryTableName" xml:space="preserve">
+    <value>{0} como tabela</value>
+  </data>
+  <data name="PpmCardTitle.Text" xml:space="preserve">
+    <value>Planos de energia</value>
+  </data>
+  <data name="PpmCardText.Text" xml:space="preserve">
+    <value>O Battery Care Portal cuida do carregamento. O Power Plan Manager cuida dos planos de energia e das ventoinhas.</value>
+  </data>
+  <data name="PpmOpen.Content" xml:space="preserve">
+    <value>Abrir Power Plan Manager</value>
+  </data>
+  <data name="PpmGet.Content" xml:space="preserve">
+    <value>Obter Power Plan Manager</value>
+  </data>
+  <data name="PpmOpenFailed" xml:space="preserve">
+    <value>Não foi possível abrir o Power Plan Manager. {0}</value>
+  </data>
+  <data name="SettingsWelcomeAgain.Content" xml:space="preserve">
+    <value>Mostrar boas-vindas novamente</value>
+  </data>
+  <data name="WelcomeHelloTitle" xml:space="preserve">
+    <value>Olá, e bem-vindo ao Battery Care Portal</value>
+  </data>
+  <data name="WelcomeWhyBody" xml:space="preserve">
+    <value>Manter uma bateria abaixo da carga total na maior parte do dia desacelera seu desgaste, para que ela dure mais tempo para você. Nada muda até você escolher.</value>
+  </data>
+  <data name="WelcomeLimitTitle" xml:space="preserve">
+    <value>Escolha um limite de carga</value>
+  </data>
+  <data name="WelcomeLimitTitleOff" xml:space="preserve">
+    <value>Sobre o limite de carga</value>
+  </data>
+  <data name="WelcomeLimitBody" xml:space="preserve">
+    <value>80% é uma boa escolha para o dia a dia: a bateria fica abaixo do máximo e ainda sobra bastante carga para usar. Você pode mudar a qualquer momento e completar até 100% quando precisar de mais.</value>
+  </data>
+  <data name="WelcomeLimitBodyOff" xml:space="preserve">
+    <value>Não há nenhum limite para escolher neste notebook no momento. O aplicativo ainda mostra sua bateria e envia lembretes.</value>
+  </data>
+  <data name="WelcomeLimitValue" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="WelcomeLimitValueCaption" xml:space="preserve">
+    <value>O limite que este aplicativo usaria. Nada é definido até você pressionar o botão.</value>
+  </data>
+  <data name="WelcomeLimitUnavailableTitle" xml:space="preserve">
+    <value>Por que não há botão</value>
+  </data>
+  <data name="WelcomeTrayTitle" xml:space="preserve">
+    <value>Encontre-nos na bandeja</value>
+  </data>
+  <data name="WelcomeTrayBody" xml:space="preserve">
+    <value>O ícone da bateria fica perto do relógio. Clique nele para uma olhada rápida, clique com o botão direito para ver o menu.</value>
+  </data>
+  <data name="WelcomeTrayIllustration" xml:space="preserve">
+    <value>Ilustração do canto da barra de tarefas com o ícone do Battery Care Portal ao lado do relógio</value>
+  </data>
+  <data name="WelcomeCrashLine" xml:space="preserve">
+    <value>Envie relatórios de falha para que os problemas sejam corrigidos rápido. Eles nunca incluem seus arquivos ou seu nome.</value>
+  </data>
+  <data name="WelcomeCrashLinkName" xml:space="preserve">
+    <value>O que é enviado nos relatórios de falha</value>
+  </data>
+  <data name="WelcomeCrashSent" xml:space="preserve">
+    <value>Enviado: um relatório técnico do que deu errado, com as versões do aplicativo e do Windows.</value>
+  </data>
+  <data name="WelcomeCrashNotSent" xml:space="preserve">
+    <value>Nunca enviado: seus arquivos, nomes de arquivos ou pastas, seu nome ou conta, nem seu endereço IP.</value>
+  </data>
+  <data name="WelcomeCrashRetention" xml:space="preserve">
+    <value>Os relatórios são mantidos por 90 dias. Desligue isso com a chave, agora ou depois em Configurações.</value>
+  </data>
+  <data name="WelcomeCrashPrivacy" xml:space="preserve">
+    <value>Ler a página de privacidade</value>
+  </data>
+  <data name="WelcomeStartupText" xml:space="preserve">
+    <value>Abrir na bandeja ao entrar. Desligado a menos que você ligue.</value>
+  </data>
+  <data name="WelcomeRemindersTitle" xml:space="preserve">
+    <value>Lembretes</value>
+  </data>
+  <data name="WelcomeRemindersText" xml:space="preserve">
+    <value>Limite atingido, conectar com bateria fraca, carga completa concluída. Escolha quais em Configurações.</value>
+  </data>
+  <data name="WelcomeFreeLine" xml:space="preserve">
+    <value>Tudo no aplicativo é grátis.</value>
+  </data>
+  <data name="WelcomeMoreBelow" xml:space="preserve">
+    <value>Mais abaixo</value>
+  </data>
+  <data name="FirstRunSkip" xml:space="preserve">
+    <value>Pular por enquanto</value>
+  </data>
+  <data name="FirstRunRecommended" xml:space="preserve">
+    <value>Começar com as configurações recomendadas</value>
+  </data>
+  <data name="FirstRunWindowTitle" xml:space="preserve">
+    <value>Bem-vindo ao Battery Care Portal</value>
+  </data>
+  <data name="FirstRunPrefsTitle" xml:space="preserve">
+    <value>Deixe do seu jeito</value>
+  </data>
+  <data name="FirstRunTrayText" xml:space="preserve">
+    <value>O Battery Care Portal fica na bandeja do sistema, ao lado do relógio. Se você não vir o ícone da bateria, abra a seta de ícones ocultos. Clique nele para o painel rápido ou clique com o botão direito para o menu.</value>
+  </data>
+  <data name="FirstRunFreeText" xml:space="preserve">
+    <value>Tudo no aplicativo é grátis. Nada para comprar e nada para desbloquear.</value>
+  </data>
+  <data name="FirstRunBack" xml:space="preserve">
+    <value>Voltar</value>
+  </data>
+  <data name="FirstRunNext" xml:space="preserve">
+    <value>Avançar</value>
+  </data>
+  <data name="FirstRunDone" xml:space="preserve">
+    <value>Feito</value>
+  </data>
+  <data name="FirstRunStepOf" xml:space="preserve">
+    <value>Etapa {0} de {1}</value>
+  </data>
+  <data name="FirstRunWelcomeTitle" xml:space="preserve">
+    <value>Bem-vindo ao Battery Care Portal</value>
+  </data>
+  <data name="FirstRunWelcomeText" xml:space="preserve">
+    <value>Este aplicativo mantém a bateria do seu notebook saudável. Ele pode manter a carga em um nível mais baixo, lembrar você quando desconectar e mostrar como a bateria está. Nada é alterado até você escolher, e você pode pular qualquer etapa.</value>
+  </data>
+  <data name="FirstRunCheckTitle" xml:space="preserve">
+    <value>Seu notebook</value>
+  </data>
+  <data name="FirstRunChecking" xml:space="preserve">
+    <value>Verificando o que seu notebook suporta. Nada é alterado.</value>
+  </data>
+  <data name="FirstRunActionOfferChargeLimit" xml:space="preserve">
+    <value>Boa notícia: o limite de carga funciona neste notebook. A próxima etapa permite ligá-lo.</value>
+  </data>
+  <data name="FirstRunActionPowerPlanManagerOwnsCharging" xml:space="preserve">
+    <value>O limite de carga funciona neste notebook, mas o Power Plan Manager já está cuidando do carregamento. Apenas um aplicativo deve definir o limite, então este aplicativo deixa isso para o Power Plan Manager.</value>
+  </data>
+  <data name="FirstRunActionInstallMakerDriver" xml:space="preserve">
+    <value>Falta uma etapa: o software ou driver de bateria do fabricante não foi encontrado. Instale-o pelo fabricante do seu notebook ou pelo Windows Update e use Verificar novamente na página Visão geral. Até lá, o aplicativo mostra sua bateria e envia lembretes.</value>
+  </data>
+  <data name="FirstRunActionConsiderBetaTesting" xml:space="preserve">
+    <value>Seu notebook está na nossa lista de testes, portanto o limite de carga fica desligado por enquanto. Você pode ajudar a testar em Configurações. Até lá, o aplicativo mostra sua bateria e envia lembretes.</value>
+  </data>
+  <data name="FirstRunActionUseReminders" xml:space="preserve">
+    <value>Este notebook não tem um limite de carga que o aplicativo possa usar. Ele mostrará sua bateria e lembrará você de desconectar.</value>
+  </data>
+  <data name="FirstRunActionNothingToDo" xml:space="preserve">
+    <value>Nenhuma bateria foi encontrada, portanto não há nada para cuidar neste dispositivo.</value>
+  </data>
+  <data name="FirstRunLimitTitle" xml:space="preserve">
+    <value>Ligar o limite de carga?</value>
+  </data>
+  <data name="FirstRunLimitText" xml:space="preserve">
+    <value>O notebook mantém o limite sozinho, mesmo com este aplicativo fechado. Você pode completar até 100% a qualquer momento, e Restaurar padrões do notebook está sempre disponível. O Windows pode pedir permissão.</value>
+  </data>
+  <data name="FirstRunLimitTurnOn" xml:space="preserve">
+    <value>Ligar o limite de carga</value>
+  </data>
+  <data name="FirstRunLimitDone" xml:space="preserve">
+    <value>O limite de carga está ligado.</value>
+  </data>
+  <data name="FirstRunLimitNotDone" xml:space="preserve">
+    <value>O limite não foi alterado. {0} Você pode tentar novamente na página Carregamento.</value>
+  </data>
+  <data name="FirstRunLimitNotDoneNoReason" xml:space="preserve">
+    <value>O limite não foi alterado. Você pode tentar novamente na página Carregamento.</value>
+  </data>
+  <data name="FirstRunPpmTitle" xml:space="preserve">
+    <value>Power Plan Manager</value>
+  </data>
+  <data name="FirstRunPpmText" xml:space="preserve">
+    <value>O Power Plan Manager está instalado e com o cuidado da bateria ligado, portanto ele define o limite de carga. O Battery Care Portal não gravará o limite enquanto ele fizer isso. Você pode desligar isso no Power Plan Manager se quiser que este aplicativo assuma o controle.</value>
+  </data>
+  <data name="FirstRunStartupTitle" xml:space="preserve">
+    <value>Iniciar com o Windows?</value>
+  </data>
+  <data name="FirstRunStartupText" xml:space="preserve">
+    <value>Iniciar na bandeja quando você entrar, para cuidar dos lembretes e do limite de carga. Isso fica desligado a menos que você ligue.</value>
+  </data>
+  <data name="FirstRunStartupSwitch" xml:space="preserve">
+    <value>Iniciar com o Windows</value>
+  </data>
+  <data name="FirstRunStartupBlocked" xml:space="preserve">
+    <value>O Windows desativou isso nas configurações de Inicialização, portanto não pode ser ligado por aqui.</value>
+  </data>
+  <data name="FirstRunStartupFailed" xml:space="preserve">
+    <value>Não foi possível ligar Iniciar com o Windows. {0}</value>
+  </data>
+  <data name="FirstRunNotifyTitle" xml:space="preserve">
+    <value>Notificações</value>
+  </data>
+  <data name="FirstRunNotifyText" xml:space="preserve">
+    <value>Escolha quais lembretes você quer. Eles não fazem som.</value>
+  </data>
+  <data name="FirstRunNotifyLimit" xml:space="preserve">
+    <value>Limite atingido</value>
+  </data>
+  <data name="FirstRunNotifyPlugIn" xml:space="preserve">
+    <value>Conectar com bateria fraca</value>
+  </data>
+  <data name="FirstRunNotifyTopUp" xml:space="preserve">
+    <value>Carga completa concluída</value>
+  </data>
+  <data name="FirstRunCrashTitle" xml:space="preserve">
+    <value>Relatórios de falha</value>
+  </data>
+  <data name="FirstRunCrashText" xml:space="preserve">
+    <value>Envie relatórios anônimos de falha para que os problemas sejam corrigidos mais rápido. Nada pessoal é enviado e você pode desligar isso a qualquer momento.</value>
+  </data>
+  <data name="FirstRunCrashSwitch" xml:space="preserve">
+    <value>Enviar relatórios anônimos de falha</value>
+  </data>
+  <data name="FirstRunFinishTitle" xml:space="preserve">
+    <value>Tudo pronto</value>
+  </data>
+  <data name="FirstRunFinishText" xml:space="preserve">
+    <value>Encontre o aplicativo na bandeja a qualquer momento. Você pode mudar tudo em Configurações, onde também está Mostrar boas-vindas novamente.</value>
+  </data>
+  <data name="SettingsAboutTitle.Text" xml:space="preserve">
+    <value>Sobre</value>
+  </data>
+  <data name="SettingsAboutVersion" xml:space="preserve">
+    <value>Versão {0}</value>
+  </data>
+  <data name="SettingsAboutLicence" xml:space="preserve">
+    <value>Grátis - todos os recursos incluídos</value>
+  </data>
+  <data name="SettingsAboutCopy" xml:space="preserve">
+    <value>Copiar</value>
+  </data>
+  <data name="SettingsAboutCopyName" xml:space="preserve">
+    <value>Copiar versão</value>
+  </data>
+  <data name="SettingsAboutWhatsNew" xml:space="preserve">
+    <value>Novidades</value>
+  </data>
+  <data name="SettingsAboutEmail" xml:space="preserve">
+    <value>Enviar e-mail</value>
+  </data>
+  <data name="SettingsAboutFeedback" xml:space="preserve">
+    <value>Enviar comentários</value>
+  </data>
+  <data name="SettingsAboutPrivacy" xml:space="preserve">
+    <value>Política de privacidade</value>
+  </data>
+  <data name="SettingsAboutDataFolder" xml:space="preserve">
+    <value>Abrir pasta de dados</value>
+  </data>
+  <data name="SettingsAboutFailed" xml:space="preserve">
+    <value>Não foi possível abrir isso. {0}</value>
+  </data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>Novidades</value>
+  </data>
+  <data name="WhatsNewHeading" xml:space="preserve">
+    <value>Novidades em {0}</value>
+  </data>
+  <data name="WhatsNewClose" xml:space="preserve">
+    <value>Fechar</value>
+  </data>
+  <data name="WhatsNewShowMe" xml:space="preserve">
+    <value>Mostrar</value>
+  </data>
+  <data name="WhatsNewShowMeNamed" xml:space="preserve">
+    <value>Mostrar: {0}</value>
+  </data>
+  <data name="SettingsAppearanceTitle.Text" xml:space="preserve">
+    <value>Aparência</value>
+  </data>
+  <data name="AppearanceThemeSystem.Content" xml:space="preserve">
+    <value>Usar configuração do Windows</value>
+  </data>
+  <data name="AppearanceThemeLight.Content" xml:space="preserve">
+    <value>Claro</value>
+  </data>
+  <data name="AppearanceThemeDark.Content" xml:space="preserve">
+    <value>Escuro</value>
+  </data>
+  <data name="AppearanceThemeTitle.Text" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="AppearanceThemeDesc.Text" xml:space="preserve">
+    <value>Claro, escuro ou seguir o Windows.</value>
+  </data>
+  <data name="AppearanceThemeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="AppearanceAccentWindows.Content" xml:space="preserve">
+    <value>Cor de destaque do Windows</value>
+  </data>
+  <data name="AppearanceAccentBlue.Content" xml:space="preserve">
+    <value>Azul</value>
+  </data>
+  <data name="AppearanceAccentTeal.Content" xml:space="preserve">
+    <value>Azul-petróleo</value>
+  </data>
+  <data name="AppearanceAccentGreen.Content" xml:space="preserve">
+    <value>Verde</value>
+  </data>
+  <data name="AppearanceAccentPurple.Content" xml:space="preserve">
+    <value>Roxo</value>
+  </data>
+  <data name="AppearanceAccentOrange.Content" xml:space="preserve">
+    <value>Laranja</value>
+  </data>
+  <data name="AppearanceAccentTitle.Text" xml:space="preserve">
+    <value>Cor de destaque</value>
+  </data>
+  <data name="AppearanceAccentDesc.Text" xml:space="preserve">
+    <value>Seguir a cor de destaque do Windows ou escolher uma predefinição.</value>
+  </data>
+  <data name="AppearanceAccentCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Cor de destaque</value>
+  </data>
+  <data name="AppearanceMaterialMica.Content" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+  <data name="AppearanceMaterialAcrylic.Content" xml:space="preserve">
+    <value>Acrílico</value>
+  </data>
+  <data name="AppearanceMaterialSolid.Content" xml:space="preserve">
+    <value>Sólido</value>
+  </data>
+  <data name="AppearanceMaterialTitle.Text" xml:space="preserve">
+    <value>Material da janela</value>
+  </data>
+  <data name="AppearanceMaterialDesc.Text" xml:space="preserve">
+    <value>O que aparece atrás do aplicativo. Sólido é usado quando a transparência está desligada.</value>
+  </data>
+  <data name="AppearanceMaterialCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Material da janela</value>
+  </data>
+  <data name="AppearanceCornersRounded.Content" xml:space="preserve">
+    <value>Arredondados</value>
+  </data>
+  <data name="AppearanceCornersSquare.Content" xml:space="preserve">
+    <value>Quadrados</value>
+  </data>
+  <data name="AppearanceCornersExtraRound.Content" xml:space="preserve">
+    <value>Bem arredondados</value>
+  </data>
+  <data name="AppearanceCornersTitle.Text" xml:space="preserve">
+    <value>Cantos</value>
+  </data>
+  <data name="AppearanceCornersDesc.Text" xml:space="preserve">
+    <value>O quão arredondados são os cartões e controles.</value>
+  </data>
+  <data name="AppearanceCornersCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Cantos</value>
+  </data>
+  <data name="AppearanceDensityStandard.Content" xml:space="preserve">
+    <value>Padrão</value>
+  </data>
+  <data name="AppearanceDensityCompact.Content" xml:space="preserve">
+    <value>Compacto</value>
+  </data>
+  <data name="AppearanceDensityTitle.Text" xml:space="preserve">
+    <value>Densidade</value>
+  </data>
+  <data name="AppearanceDensityDesc.Text" xml:space="preserve">
+    <value>Compacto exibe mais itens na tela.</value>
+  </data>
+  <data name="AppearanceDensityCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Densidade</value>
+  </data>
+  <data name="AppearanceTextSizeStandard.Content" xml:space="preserve">
+    <value>Padrão (100%)</value>
+  </data>
+  <data name="AppearanceTextSizeLarger.Content" xml:space="preserve">
+    <value>Maior (115%)</value>
+  </data>
+  <data name="AppearanceTextSizeLargest.Content" xml:space="preserve">
+    <value>Máximo (130%)</value>
+  </data>
+  <data name="AppearanceTextSizeTitle.Text" xml:space="preserve">
+    <value>Tamanho do texto</value>
+  </data>
+  <data name="AppearanceTextSizeDesc.Text" xml:space="preserve">
+    <value>Adiciona um nível acima da configuração de tamanho do texto do Windows.</value>
+  </data>
+  <data name="AppearanceTextSizeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Tamanho do texto</value>
+  </data>
+  <data name="AppearanceMotionFollowWindows.Content" xml:space="preserve">
+    <value>Seguir o Windows</value>
+  </data>
+  <data name="AppearanceMotionReduced.Content" xml:space="preserve">
+    <value>Reduzido</value>
+  </data>
+  <data name="AppearanceMotionOff.Content" xml:space="preserve">
+    <value>Desligado</value>
+  </data>
+  <data name="AppearanceMotionTitle.Text" xml:space="preserve">
+    <value>Movimento</value>
+  </data>
+  <data name="AppearanceMotionDesc.Text" xml:space="preserve">
+    <value>Reduzido mantém apenas esmaecimentos; Desligado desativa animações opcionais.</value>
+  </data>
+  <data name="AppearanceMotionCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Movimento</value>
+  </data>
+  <data name="SettingsAppearanceReset.Content" xml:space="preserve">
+    <value>Redefinir aparência</value>
+  </data>
+  <data name="SettingsAppearanceFailed" xml:space="preserve">
+    <value>Não foi possível salvar a aparência: {0}</value>
+  </data>
+  <data name="ChargeValueSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Limite de carga</value>
+  </data>
+  <data name="ChargeValueCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Limite de carga</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Diminuir o limite de temperatura</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Diminuir o limite de temperatura</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Aumentar o limite de temperatura</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Aumentar o limite de temperatura</value>
+  </data>
+  <data name="TrayOpenApp" xml:space="preserve">
+    <value>Abrir aplicativo</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Sair</value>
+  </data>
+  <data name="TrayEditWidgets" xml:space="preserve">
+    <value>Editar widgets</value>
+  </data>
+  <data name="TrayDoneEditing" xml:space="preserve">
+    <value>Concluir edição</value>
+  </data>
+  <data name="TrayTileBattery" xml:space="preserve">
+    <value>Bateria</value>
+  </data>
+  <data name="TrayTileTopUp" xml:space="preserve">
+    <value>Carga completa</value>
+  </data>
+  <data name="TrayTileHeat" xml:space="preserve">
+    <value>Proteção contra calor</value>
+  </data>
+  <data name="TrayTileHealth" xml:space="preserve">
+    <value>Saúde da bateria</value>
+  </data>
+  <data name="TrayStateCharging" xml:space="preserve">
+    <value>Carregando</value>
+  </data>
+  <data name="TrayStatePlugged" xml:space="preserve">
+    <value>Conectado</value>
+  </data>
+  <data name="TrayStateBattery" xml:space="preserve">
+    <value>Na bateria</value>
+  </data>
+  <data name="TrayHeaderHolding" xml:space="preserve">
+    <value>Mantendo em {0}% · limite de carga ligado</value>
+  </data>
+  <data name="TrayHeaderCharging" xml:space="preserve">
+    <value>Carregando até {0}% · limite de carga ligado</value>
+  </data>
+  <data name="TrayHeaderOn" xml:space="preserve">
+    <value>{0} · limite de carga ligado</value>
+  </data>
+  <data name="TrayHeaderOff" xml:space="preserve">
+    <value>{0} · limite de carga desligado</value>
+  </data>
+  <data name="TrayHeaderTopUp" xml:space="preserve">
+    <value>{0} · carga completa em andamento</value>
+  </data>
+  <data name="TrayValueOff" xml:space="preserve">
+    <value>Desligado</value>
+  </data>
+  <data name="TrayTopUpRunning" xml:space="preserve">
+    <value>Em andamento</value>
+  </data>
+  <data name="TrayTopUpReady" xml:space="preserve">
+    <value>Pronto</value>
+  </data>
+  <data name="TrayHeatOn" xml:space="preserve">
+    <value>Proteção ligada</value>
+  </data>
+  <data name="TrayHeatOff" xml:space="preserve">
+    <value>Proteção desligada</value>
+  </data>
+  <data name="TrayHeatHot" xml:space="preserve">
+    <value>Muito quente</value>
+  </data>
+  <data name="TrayHealthCycles" xml:space="preserve">
+    <value>{0} ciclos de carga</value>
+  </data>
+  <data name="TrayShowTile" xml:space="preserve">
+    <value>Mostrar {0}</value>
+  </data>
+  <data name="ChargeLimitSlider_HelpText" xml:space="preserve">
+    <value>Limita o carregamento abaixo de 100% em notebooks compatíveis para reduzir o desgaste da bateria.</value>
+  </data>
+  <data name="ChargeLimitSlider_Tooltip" xml:space="preserve">
+    <value>Definir limite máximo de carga da bateria (20–100%)</value>
+  </data>
+  <data name="HealthChart_HelpText" xml:space="preserve">
+    <value>Compara a capacidade atual de carga completa com a capacidade de projeto de fábrica.</value>
+  </data>
+  <data name="HealthChart_Tooltip" xml:space="preserve">
+    <value>Ver o histórico da capacidade da bateria ao longo do tempo</value>
+  </data>
+  <data name="Settings_DefaultChargeLimit_Description" xml:space="preserve">
+    <value>Percentual máximo de carga desejado.</value>
+  </data>
+  <data name="Settings_DefaultChargeLimit_DisplayName" xml:space="preserve">
+    <value>Limite de carga padrão (%)</value>
+  </data>
+  <data name="Settings_EnableChargeLimit_Description" xml:space="preserve">
+    <value>Limitar o nível máximo de carga da bateria em hardware compatível.</value>
+  </data>
+  <data name="Settings_EnableChargeLimit_DisplayName" xml:space="preserve">
+    <value>Ativar limite de carga</value>
+  </data>
+  <data name="Settings_LowBatteryLevel_Description" xml:space="preserve">
+    <value>Limite percentual para alertas de bateria fraca.</value>
+  </data>
+  <data name="Settings_LowBatteryLevel_DisplayName" xml:space="preserve">
+    <value>Aviso de bateria fraca (%)</value>
+  </data>
+  <data name="Error_AccessDenied_Message" xml:space="preserve">
+    <value>Você não tem permissão para acessar este arquivo ou pasta.</value>
+  </data>
+  <data name="Error_AccessDenied_Recovery" xml:space="preserve">
+    <value>Verifique as permissões da pasta ou entre com uma conta de administrador.</value>
+  </data>
+  <data name="Error_AccessDenied_Title" xml:space="preserve">
+    <value>Acesso negado</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Message" xml:space="preserve">
+    <value>O firmware do seu notebook não expõe um controle por software do limite de carga.</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Recovery" xml:space="preserve">
+    <value>Você ainda pode usar o Battery Care Portal para acompanhar a capacidade e o desgaste ao longo do tempo.</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Title" xml:space="preserve">
+    <value>Limite de carga não suportado</value>
+  </data>
+  <data name="Error_DiskFull_Message" xml:space="preserve">
+    <value>Não há espaço livre suficiente na unidade de destino para concluir esta operação.</value>
+  </data>
+  <data name="Error_DiskFull_Recovery" xml:space="preserve">
+    <value>Libere espaço em disco ou escolha outra unidade.</value>
+  </data>
+  <data name="Error_DiskFull_Title" xml:space="preserve">
+    <value>Espaço em disco insuficiente</value>
+  </data>
+  <data name="Error_FileInUse_Message" xml:space="preserve">
+    <value>Outro aplicativo está usando este arquivo no momento.</value>
+  </data>
+  <data name="Error_FileInUse_Recovery" xml:space="preserve">
+    <value>Feche o outro aplicativo e tente novamente.</value>
+  </data>
+  <data name="Error_FileInUse_Title" xml:space="preserve">
+    <value>O arquivo está em uso</value>
+  </data>
+  <data name="Error_FileNotFound_Message" xml:space="preserve">
+    <value>Este arquivo foi movido ou excluído desde a última listagem.</value>
+  </data>
+  <data name="Error_FileNotFound_Recovery" xml:space="preserve">
+    <value>Navegue até o novo local ou verifique a Lixeira.</value>
+  </data>
+  <data name="Error_FileNotFound_Title" xml:space="preserve">
+    <value>Arquivo não encontrado</value>
+  </data>
+  <data name="Error_GpuFallback_Message" xml:space="preserve">
+    <value>Nenhuma GPU compatível foi detectada, portanto o processamento passou para a CPU.</value>
+  </data>
+  <data name="Error_GpuFallback_Recovery" xml:space="preserve">
+    <value>O desempenho pode ficar mais lento. Atualize os drivers da GPU ou selecione um modelo menor.</value>
+  </data>
+  <data name="Error_GpuFallback_Title" xml:space="preserve">
+    <value>Executando na CPU</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Message" xml:space="preserve">
+    <value>Não foi possível ler seu arquivo de configurações e ele foi restaurado para os padrões.</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Recovery" xml:space="preserve">
+    <value>Revise suas preferências em Configurações.</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Title" xml:space="preserve">
+    <value>Configurações redefinidas</value>
+  </data>
+  <data name="Shortcut_RefreshBatteryHealth_Tooltip" xml:space="preserve">
+    <value>Atualizar saúde da bateria (F5)</value>
+  </data>
+  <data name="ChargeLimitSlider_AutomationName" xml:space="preserve">
+    <value>controle deslizante de limite de carga</value>
+  </data>
+  <data name="HealthChart_AutomationName" xml:space="preserve">
+    <value>gráfico de saúde da bateria</value>
+  </data>
+  <data name="TrayOpenAppBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Abrir Battery Care Portal</value>
+  </data>
+  <data name="TrayOpenAppBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Abre a janela principal do aplicativo.</value>
+  </data>
+  <data name="TrayEditWidgetsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Editar widgets da bandeja</value>
+  </data>
+  <data name="TrayEditWidgetsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Alterna os widgets da bandeja para o modo de edição.</value>
+  </data>
+  <data name="WelcomeActionBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Ligar limite de carga</value>
+  </data>
+  <data name="WelcomeActionBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Liga o limite de carga recomendado.</value>
+  </data>
+  <data name="WelcomeCrashLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Ver o que é enviado</value>
+  </data>
+  <data name="WelcomeCrashLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Mostra o que um relatório de falha contém.</value>
+  </data>
+  <data name="WelcomeCrashPrivacyLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Ler os detalhes de privacidade</value>
+  </data>
+  <data name="WelcomeCrashPrivacyLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Abre os detalhes de privacidade dos relatórios de falha.</value>
+  </data>
+  <data name="WelcomeSkipBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Pular boas-vindas</value>
+  </data>
+  <data name="WelcomeSkipBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Pula a configuração e mantém os ajustes padrão.</value>
+  </data>
+  <data name="WelcomeRecommendedBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Usar configurações recomendadas</value>
+  </data>
+  <data name="WelcomeRecommendedBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Aplica as configurações recomendadas e conclui.</value>
+  </data>
+  <data name="WelcomeBackBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Etapa anterior das boas-vindas</value>
+  </data>
+  <data name="WelcomeBackBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Volta para a etapa anterior.</value>
+  </data>
+  <data name="WelcomeNextBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Próxima etapa das boas-vindas</value>
+  </data>
+  <data name="WelcomeNextBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Avança para a próxima etapa.</value>
+  </data>
+  <data name="ChargeNoticePrimaryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Confirmar esta escolha</value>
+  </data>
+  <data name="ChargeNoticePrimaryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Confirma a escolha principal neste aviso.</value>
+  </data>
+  <data name="ChargeNoticeSecondaryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Escolher a outra opção</value>
+  </data>
+  <data name="ChargeNoticeSecondaryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Seleciona a opção alternativa neste aviso.</value>
+  </data>
+  <data name="ChargeApplyValue.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Aplicar limite de carga digitado</value>
+  </data>
+  <data name="ChargeApplyValue.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Aplica o limite de carga que você digitou.</value>
+  </data>
+  <data name="ChargeTopUpButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Carregar até 100% uma vez</value>
+  </data>
+  <data name="ChargeTopUpButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Carrega totalmente uma vez e depois restaura o limite.</value>
+  </data>
+  <data name="ChargeTopUpStop.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Parar carga completa agora</value>
+  </data>
+  <data name="ChargeTopUpStop.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Encerra a carga completa e coloca o limite de volta.</value>
+  </data>
+  <data name="ChargeRestoreButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Restaurar padrões do notebook</value>
+  </data>
+  <data name="ChargeRestoreButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Coloca de volta as configurações originais de carga.</value>
+  </data>
+  <data name="ChargeResetButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Redefinir estado salvo do aplicativo</value>
+  </data>
+  <data name="ChargeResetButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Renomeia o arquivo de estado salvo; nada é excluído.</value>
+  </data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Diminui o limite de temperatura em uma etapa.</value>
+  </data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Aumenta o limite de temperatura em uma etapa.</value>
+  </data>
+  <data name="SupportCheckAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Verificar novamente suporte do dispositivo</value>
+  </data>
+  <data name="SupportCheckAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Executa novamente a verificação de suporte somente leitura.</value>
+  </data>
+  <data name="SupportCopyReport.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Copiar relatório de diagnóstico</value>
+  </data>
+  <data name="SupportCopyReport.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Copia o relatório de diagnóstico somente leitura.</value>
+  </data>
+  <data name="SupportSaveReport.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Salvar relatório de diagnóstico</value>
+  </data>
+  <data name="SupportSaveReport.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Salva o relatório de diagnóstico em um arquivo.</value>
+  </data>
+  <data name="PpmOpen.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Abrir Power Plan Manager</value>
+  </data>
+  <data name="PpmOpen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Abre o aplicativo Power Plan Manager.</value>
+  </data>
+  <data name="PpmGet.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Obter Power Plan Manager</value>
+  </data>
+  <data name="PpmGet.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Abre a página da Loja para o Power Plan Manager.</value>
+  </data>
+  <data name="SettingsAppearanceReset.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Redefinir configurações de aparência</value>
+  </data>
+  <data name="SettingsAppearanceReset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Restaura o tema e as cores padrão.</value>
+  </data>
+  <data name="SettingsWelcomeAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Mostrar boas-vindas novamente</value>
+  </data>
+  <data name="SettingsWelcomeAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Reabre o guia de boas-vindas.</value>
+  </data>
+  <data name="SettingsCopyVersionBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Copiar detalhes da versão</value>
+  </data>
+  <data name="SettingsCopyVersionBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Copia a versão do aplicativo para a área de transferência.</value>
+  </data>
+  <data name="SettingsWhatsNewBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Ver novidades</value>
+  </data>
+  <data name="SettingsWhatsNewBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Mostra as alterações mais recentes.</value>
+  </data>
+  <data name="SettingsFeedbackBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Enviar comentários online</value>
+  </data>
+  <data name="SettingsFeedbackBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Abre a página de comentários.</value>
+  </data>
+  <data name="SettingsEmailBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Enviar e-mail para o suporte</value>
+  </data>
+  <data name="SettingsEmailBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Abre um novo e-mail para o suporte.</value>
+  </data>
+  <data name="SettingsPrivacyBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Ler política de privacidade</value>
+  </data>
+  <data name="SettingsPrivacyBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Abre a política de privacidade.</value>
+  </data>
+  <data name="SettingsDataFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Abrir pasta de dados</value>
+  </data>
+  <data name="SettingsDataFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Abre a pasta de dados do aplicativo no Explorador.</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Ver o que é enviado</value>
+  </data>
+  <data name="SettingsCrashWhatsSent.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Mostra o que um relatório de falha contém.</value>
+  </data>
+  <data name="WhatsNewCloseTip" xml:space="preserve">
+    <value>Fechar esta janela</value>
+  </data>
+  <data name="WhatsNewCloseHelp" xml:space="preserve">
+    <value>Fecha a janela de novidades.</value>
+  </data>
+  <data name="WhatsNewShowMeTip" xml:space="preserve">
+    <value>Abrir {0}</value>
+  </data>
+  <data name="SettingsLanguageTitle.Text" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="Language_PickerAccessible" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="Language_Sheet_Title" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="Language_Sheet_Open" xml:space="preserve">
+    <value>Mudar idioma</value>
+  </data>
+  <data name="Language_Sheet_Open_Tip" xml:space="preserve">
+    <value>Escolha outro idioma da lista</value>
+  </data>
+  <data name="Language_Sheet_Current" xml:space="preserve">
+    <value>Este é o idioma em uso. Escolha outro para trocar; o Battery Care Portal reinicia para aplicá-lo.</value>
+  </data>
+  <data name="Language_Sheet_Choice" xml:space="preserve">
+    <value>O Battery Care Portal reinicia para mudar para {0}. Você pode voltar em até 30 segundos.</value>
+  </data>
+  <data name="Language_Sheet_Blocked" xml:space="preserve">
+    <value>O idioma não pode mudar enquanto o arquivo de configurações for de um Battery Care Portal mais novo.</value>
+  </data>
+  <data name="Language_ApplyButton" xml:space="preserve">
+    <value>Aplicar</value>
+  </data>
+  <data name="Language_SwitchBody" xml:space="preserve">
+    <value>O Battery Care Portal vai reiniciar. Você será perguntado se quer manter o novo idioma; se não responder, ele volta sozinho após 30 segundos.</value>
+  </data>
+  <data name="Language_Keep_Title" xml:space="preserve">
+    <value>Manter este idioma?</value>
+  </data>
+  <data name="Language_Keep_Body" xml:space="preserve">
+    <value>O Battery Care Portal agora está em {0}.</value>
+  </data>
+  <data name="Language_Keep_Countdown" xml:space="preserve">
+    <value>Voltando em {0} segundos.</value>
+  </data>
+  <data name="Language_Keep_Button" xml:space="preserve">
+    <value>Manter</value>
+  </data>
+  <data name="Language_GoBack_Button" xml:space="preserve">
+    <value>Voltar</value>
+  </data>
+  <data name="Language_Close" xml:space="preserve">
+    <value>Fechar</value>
+  </data>
+  <data name="Language_Close_Tip" xml:space="preserve">
+    <value>Fechar este painel</value>
+  </data>
+</root>
