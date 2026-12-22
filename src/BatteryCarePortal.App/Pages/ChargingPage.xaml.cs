@@ -1,6 +1,8 @@
+using BatteryCarePortal.Controls;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Portal.Core.Battery;
+using Portal.Core.Services;
 
 namespace BatteryCarePortal.Pages;
 
@@ -13,11 +15,19 @@ public sealed partial class ChargingPage : Page
     private bool _gateAllowed;
     private Notice _notice;
     private ChargeActionStatus? _lastAction;
+    private bool _isErrorStatus;
 
     public ChargingPage()
     {
         InitializeComponent();
         LayoutHelper.AlignToStart(Column);
+        ErrorNoticeHelper.ConfigureCopyDetailsButton(CopyErrorDetailsButton, () =>
+            ErrorDetailsFormatter.Format(
+                Strings.Get("TitleCharging.Text"),
+                UnavailableText.Text,
+                ReadBackText.Visibility == Visibility.Visible ? ReadBackText.Text : null,
+                AppVersion.Short));
+        StatusInfo.Closed += (_, _) => UpdateCopyErrorButton();
         Loaded += (_, _) =>
         {
             AppServices.SupportChanged += Refresh;
@@ -42,7 +52,11 @@ public sealed partial class ChargingPage : Page
 
     private void ShowError(Exception ex)
     {
-        try { ShowStatus(InfoBarSeverity.Error, string.Format(Strings.Get("ChargeResultFailed"), ex.Message)); }
+        try
+        {
+            ShowStatus(InfoBarSeverity.Error, string.Format(Strings.Get("ChargeResultFailed"), ex.Message),
+                showCopyDetails: true, details: ErrorDetailsFormatter.ExceptionDetails(ex));
+        }
         catch (Exception) { }
     }
 
@@ -67,6 +81,7 @@ public sealed partial class ChargingPage : Page
         _gateAllowed = gate.Allowed;
         UnavailableText.Text = view.Sentence;
         UnavailableText.Visibility = Visibility.Visible;
+        _isErrorStatus = ErrorDetailsFormatter.IsErrorStatus(view.Kind);
         BetaChip.Visibility = gate.Decision == WriteGateDecision.BetaOptIn ? Visibility.Visible : Visibility.Collapsed;
 
         ConfigureCapabilities(controller.Capabilities, state, intent);
@@ -74,6 +89,7 @@ public sealed partial class ChargingPage : Page
         ShowNotice(intent);
         ShowTopUp(view);
         UpdateEnabled();
+        UpdateCopyErrorButton();
     }
 
     private void ShowTopUp(ChargeStatusView view)
@@ -90,9 +106,12 @@ public sealed partial class ChargingPage : Page
     {
         UnavailableText.Text = message;
         UnavailableText.Visibility = Visibility.Visible;
+        _isErrorStatus = false;
         LimitCard.Visibility = RestoreCard.Visibility = TopUpCard.Visibility = Visibility.Collapsed;
         _notice = Notice.None;
         NoticeInfo.IsOpen = false;
+        NoticeInfo.ActionButton = null;
+        UpdateCopyErrorButton();
     }
 
     // The value control appears only when the firmware takes a value; conservation mode is on/off at a fixed level.
@@ -151,19 +170,30 @@ public sealed partial class ChargingPage : Page
         {
             case Notice.NeedsReapply:
                 NoticeInfo.Title = Strings.Get("ChargeNoticeReapplyTitle");
-                NoticeInfo.Message = Strings.Get(intent!.ReapplyFailed ? "ChargeNoticeReapplyFailedText" : "ChargeNoticeReapplyText");
+                NoticeInfo.Message = string.Empty;
+                NoticeInfoText.Text = Strings.Get(intent!.ReapplyFailed ? "ChargeNoticeReapplyFailedText" : "ChargeNoticeReapplyText");
                 NoticePrimaryButton.Content = Strings.Get("ChargeNoticePutBack");
                 NoticeSecondaryButton.Visibility = Visibility.Collapsed;
+                NoticeInfo.ActionButton = intent.ReapplyFailed
+                    ? ErrorNoticeHelper.CreateCopyDetailsButton(() =>
+                        ErrorDetailsFormatter.Format(NoticeInfo.Title, NoticeInfoText.Text, appVersion: AppVersion.Short))
+                    : null;
                 break;
             case Notice.ChangedElsewhere:
                 NoticeInfo.Title = Strings.Get("ChargeNoticeChangedTitle");
-                NoticeInfo.Message = AppServices.LastReapply?.Message ?? string.Empty;
+                NoticeInfo.Message = string.Empty;
+                NoticeInfoText.Text = AppServices.LastReapply?.Message ?? string.Empty;
                 NoticePrimaryButton.Content = Strings.Get("ChargeNoticeUseApp");
                 NoticeSecondaryButton.Content = Strings.Get("ChargeNoticeKeepLaptop");
                 NoticeSecondaryButton.Visibility = Visibility.Visible;
+                NoticeInfo.ActionButton = null;
+                break;
+            default:
+                NoticeInfo.ActionButton = null;
                 break;
         }
         NoticeInfo.IsOpen = _notice != Notice.None;
+        UpdateCopyErrorButton();
     }
 
     private int? CurrentValue() => AppServices.Charge?.Capabilities.Kind switch
@@ -200,7 +230,7 @@ public sealed partial class ChargingPage : Page
         {
             XamlRoot = XamlRoot,
             Title = Strings.Get("ChargeRestoreConfirmTitle"),
-            Content = Strings.Get("ChargeRestoreConfirmText"),
+            Content = new TextBlock { Text = Strings.Get("ChargeRestoreConfirmText"), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true },
             PrimaryButtonText = Strings.Get("ChargeRestoreConfirmYes"),
             CloseButtonText = Strings.Get("DialogCancel"),
             DefaultButton = ContentDialogButton.Close,
@@ -243,7 +273,8 @@ public sealed partial class ChargingPage : Page
         }
         catch (Exception ex)
         {
-            ShowStatus(InfoBarSeverity.Error, string.Format(Strings.Get("ChargeResultFailed"), ex.Message));
+            ShowStatus(InfoBarSeverity.Error, string.Format(Strings.Get("ChargeResultFailed"), ex.Message),
+                showCopyDetails: true, details: ErrorDetailsFormatter.ExceptionDetails(ex));
         }
         finally
         {
@@ -294,11 +325,19 @@ public sealed partial class ChargingPage : Page
         }
     }
 
-    private void ShowStatus(InfoBarSeverity severity, string message)
+    private void ShowStatus(InfoBarSeverity severity, string message, bool showCopyDetails = false, string? details = null)
     {
-        StatusInfo.Severity = severity;
-        StatusInfo.Message = message;
-        StatusInfo.IsOpen = true;
+        ErrorNoticeHelper.ShowInfoBar(StatusInfo, StatusInfoText, severity, message, showCopyDetails: showCopyDetails, details: details);
+        UpdateCopyErrorButton();
+    }
+
+    private void UpdateCopyErrorButton()
+    {
+        bool bannerHasCopy = (StatusInfo.IsOpen && StatusInfo.ActionButton is not null)
+            || (NoticeInfo.IsOpen && NoticeInfo.ActionButton is not null);
+        bool show = _isErrorStatus && !bannerHasCopy;
+        if (show) ErrorNoticeHelper.ResetCopyDetailsButton(CopyErrorDetailsButton);
+        CopyErrorDetailsButton.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void SetBusy(bool busy)

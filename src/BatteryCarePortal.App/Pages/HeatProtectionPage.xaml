@@ -10,29 +10,29 @@
 
     <ScrollViewer>
         <StackPanel x:Name="Column" Padding="32,24" Spacing="16" MaxWidth="720">
-            <TextBlock x:Uid="TitleHeatProtection" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock x:Uid="TitleHeatProtection" Style="{StaticResource TitleTextBlockStyle}" IsTextSelectionEnabled="True" />
 
             <Border x:Name="ReadingCard" Padding="20" CornerRadius="{ThemeResource BcpCardRadius}"
                     Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                 <StackPanel Spacing="12">
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <TextBlock x:Name="SwitchTitle" Style="{StaticResource SubtitleTextBlockStyle}" />
+                        <TextBlock x:Name="SwitchTitle" Style="{StaticResource SubtitleTextBlockStyle}" IsTextSelectionEnabled="True" />
                         <Border x:Name="SimulatedChip" Visibility="Collapsed" Padding="8,2" CornerRadius="4" VerticalAlignment="Center"
                                 Background="{ThemeResource SystemFillColorCautionBackgroundBrush}">
-                            <TextBlock x:Uid="OverviewSimulated" Style="{StaticResource CaptionTextBlockStyle}" />
+                            <TextBlock x:Uid="OverviewSimulated" Style="{StaticResource CaptionTextBlockStyle}" IsTextSelectionEnabled="True" />
                         </Border>
                     </StackPanel>
-                    <TextBlock x:Name="NowText" TextWrapping="Wrap" />
+                    <TextBlock x:Name="NowText" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                     <Canvas x:Name="Scale" Height="86" />
                     <StackPanel x:Name="ThresholdRow" Orientation="Horizontal" Spacing="12">
                         <StackPanel VerticalAlignment="Center">
-                            <TextBlock x:Name="ThresholdTitle" />
+                            <TextBlock x:Name="ThresholdTitle" IsTextSelectionEnabled="True" />
                             <TextBlock x:Name="ThresholdRange" Style="{StaticResource CaptionTextBlockStyle}"
-                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" IsTextSelectionEnabled="True" />
                         </StackPanel>
                         <Button x:Name="LessButton" x:Uid="HeatLess" Content="−" Click="OnLess" MinWidth="40" />
-                        <TextBlock x:Name="ThresholdValue" VerticalAlignment="Center" MinWidth="56" TextAlignment="Center" />
+                        <TextBlock x:Name="ThresholdValue" VerticalAlignment="Center" MinWidth="56" TextAlignment="Center" IsTextSelectionEnabled="True" />
                         <Button x:Name="MoreButton" x:Uid="HeatMore" Content="+" Click="OnMore" MinWidth="40" />
                     </StackPanel>
                 </StackPanel>
@@ -42,10 +42,10 @@
                     Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                 <StackPanel Spacing="8">
-                    <TextBlock x:Name="WhatTitle" Style="{StaticResource SubtitleTextBlockStyle}" />
-                    <TextBlock x:Name="WhatText" TextWrapping="Wrap" />
+                    <TextBlock x:Name="WhatTitle" Style="{StaticResource SubtitleTextBlockStyle}" IsTextSelectionEnabled="True" />
+                    <TextBlock x:Name="WhatText" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                     <ToggleSwitch x:Name="EndTopUpSwitch" x:Uid="HeatEndTopUpSwitch" Toggled="OnEndTopUpToggled" />
-                    <TextBlock x:Name="NotActiveText" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock x:Name="NotActiveText" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" IsTextSelectionEnabled="True" />
                 </StackPanel>
             </Border>
         </StackPanel>

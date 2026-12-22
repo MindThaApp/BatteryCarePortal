@@ -19,10 +19,11 @@ internal static class EmptyState
             HorizontalAlignment = HorizontalAlignment.Center,
             Foreground = (Brush)Application.Current.Resources["TextFillColorSecondaryBrush"],
         });
-        panel.Children.Add(new TextBlock { Text = title, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center, TextWrapping = TextWrapping.Wrap });
+        panel.Children.Add(new TextBlock { Text = title, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true });
         panel.Children.Add(new TextBlock
         {
             Text = body, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, MaxWidth = 420,
+            IsTextSelectionEnabled = true,
             Foreground = (Brush)Application.Current.Resources["TextFillColorSecondaryBrush"],
         });
         if (actionLabel is not null && action is not null)

@@ -559,4 +559,9 @@
   <data name="WhatsNewCloseTip" xml:space="preserve"><value>Close this window</value></data>
   <data name="WhatsNewCloseHelp" xml:space="preserve"><value>Closes the what is new window.</value></data>
   <data name="WhatsNewShowMeTip" xml:space="preserve"><value>Open {0}</value></data>
+  <data name="CopyDetails" xml:space="preserve"><value>Copy details</value></data>
+  <data name="CopyDetailsTip" xml:space="preserve"><value>Copy error details to the clipboard</value></data>
+  <data name="CopyDetailsHelp" xml:space="preserve"><value>Copies the error message and details to the clipboard.</value></data>
+  <data name="CopyDetailsCopied" xml:space="preserve"><value>Copied</value></data>
+  <data name="CopyDetailsFailed" xml:space="preserve"><value>Could not copy</value></data>
 </root>

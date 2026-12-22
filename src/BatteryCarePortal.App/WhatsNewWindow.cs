@@ -34,6 +34,7 @@ internal sealed class WhatsNewWindow : Window
             Text = string.Format(Strings.Get("WhatsNewHeading"), release.Version),
             Style = (Style)Application.Current.Resources["TitleTextBlockStyle"],
             TextWrapping = TextWrapping.Wrap,
+            IsTextSelectionEnabled = true,
         });
         var scroll = new ScrollViewer { Content = cards };
         Grid.SetRow(scroll, 1);
@@ -54,8 +55,8 @@ internal sealed class WhatsNewWindow : Window
     private static Border BuildCard(WhatsNewCard card)
     {
         var body = new StackPanel { Spacing = 4 };
-        body.Children.Add(new TextBlock { Text = card.Title, Style = (Style)Application.Current.Resources["BodyStrongTextBlockStyle"], TextWrapping = TextWrapping.Wrap });
-        body.Children.Add(new TextBlock { Text = card.Text, TextWrapping = TextWrapping.Wrap });
+        body.Children.Add(new TextBlock { Text = card.Title, Style = (Style)Application.Current.Resources["BodyStrongTextBlockStyle"], TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true });
+        body.Children.Add(new TextBlock { Text = card.Text, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true });
         if (card.Page.Length > 0)
         {
             var show = new HyperlinkButton { Content = Strings.Get("WhatsNewShowMe"), Padding = new Thickness(0) };

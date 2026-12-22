@@ -5,33 +5,41 @@
 
     <ScrollViewer>
         <StackPanel x:Name="Column" Padding="32,24" Spacing="16" MaxWidth="720">
-            <TextBlock x:Uid="TitleCharging" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock x:Uid="TitleCharging" Style="{StaticResource TitleTextBlockStyle}" IsTextSelectionEnabled="True" />
 
             <InfoBar x:Name="NoticeInfo" IsOpen="False" IsClosable="False" Severity="Warning">
                 <InfoBar.Content>
-                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,12">
-                        <Button x:Name="NoticePrimaryButton" x:Uid="ChargeNoticePrimaryBtn" Click="OnNoticePrimary" />
-                        <Button x:Name="NoticeSecondaryButton" x:Uid="ChargeNoticeSecondaryBtn" Click="OnNoticeSecondary" />
+                    <StackPanel Spacing="8" Margin="0,0,0,12">
+                        <TextBlock x:Name="NoticeInfoText" IsTextSelectionEnabled="True" TextWrapping="Wrap" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button x:Name="NoticePrimaryButton" x:Uid="ChargeNoticePrimaryBtn" Click="OnNoticePrimary" />
+                            <Button x:Name="NoticeSecondaryButton" x:Uid="ChargeNoticeSecondaryBtn" Click="OnNoticeSecondary" />
+                        </StackPanel>
                     </StackPanel>
                 </InfoBar.Content>
             </InfoBar>
 
-            <InfoBar x:Name="StatusInfo" IsOpen="False" IsClosable="True" />
+            <InfoBar x:Name="StatusInfo" IsOpen="False" IsClosable="True">
+                <InfoBar.Content>
+                    <TextBlock x:Name="StatusInfoText" IsTextSelectionEnabled="True" TextWrapping="Wrap" Margin="0,0,0,12" />
+                </InfoBar.Content>
+            </InfoBar>
 
-            <TextBlock x:Name="UnavailableText" TextWrapping="Wrap" Visibility="Collapsed" />
+            <TextBlock x:Name="UnavailableText" TextWrapping="Wrap" Visibility="Collapsed" IsTextSelectionEnabled="True" />
+            <Button x:Name="CopyErrorDetailsButton" Visibility="Collapsed" HorizontalAlignment="Left" />
 
             <Border x:Name="LimitCard" Padding="20" CornerRadius="{ThemeResource BcpCardRadius}" Visibility="Collapsed"
                     Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                 <StackPanel Spacing="8">
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <TextBlock x:Uid="ChargeLimitTitle" Style="{StaticResource SubtitleTextBlockStyle}" />
+                        <TextBlock x:Uid="ChargeLimitTitle" Style="{StaticResource SubtitleTextBlockStyle}" IsTextSelectionEnabled="True" />
                         <Border x:Name="BetaChip" Visibility="Collapsed" Padding="8,2" CornerRadius="4" VerticalAlignment="Center"
                                 Background="{ThemeResource SystemFillColorCautionBackgroundBrush}">
-                            <TextBlock x:Uid="ChargeBetaChip" Style="{StaticResource CaptionTextBlockStyle}" />
+                            <TextBlock x:Uid="ChargeBetaChip" Style="{StaticResource CaptionTextBlockStyle}" IsTextSelectionEnabled="True" />
                         </Border>
                     </StackPanel>
-                    <TextBlock x:Name="CapabilityText" TextWrapping="Wrap" />
+                    <TextBlock x:Name="CapabilityText" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                     <StackPanel Orientation="Horizontal" Spacing="12">
                         <ToggleSwitch x:Name="LimitSwitch" x:Uid="ChargeLimitSwitch" Toggled="OnLimitToggled" />
                         <ProgressRing x:Name="BusyRing" IsActive="False" Width="20" Height="20" VerticalAlignment="Center" />
@@ -41,7 +49,7 @@
                         <ComboBox x:Name="ValueCombo" x:Uid="ChargeValueCombo" MinWidth="120" Visibility="Collapsed" />
                         <Button x:Name="ApplyValueButton" x:Uid="ChargeApplyValue" Click="OnApplyValue" VerticalAlignment="Center" />
                     </StackPanel>
-                    <TextBlock x:Name="ReadBackText" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock x:Name="ReadBackText" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" IsTextSelectionEnabled="True" />
                 </StackPanel>
             </Border>
 
@@ -49,8 +57,8 @@
                     Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                 <StackPanel Spacing="8">
-                    <TextBlock x:Uid="ChargeTopUpTitle" Style="{StaticResource SubtitleTextBlockStyle}" />
-                    <TextBlock x:Name="TopUpText" TextWrapping="Wrap" />
+                    <TextBlock x:Uid="ChargeTopUpTitle" Style="{StaticResource SubtitleTextBlockStyle}" IsTextSelectionEnabled="True" />
+                    <TextBlock x:Name="TopUpText" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <Button x:Name="TopUpButton" x:Uid="ChargeTopUpButton" Style="{StaticResource AccentButtonStyle}" Click="OnTopUp" />
                         <Button x:Name="StopTopUpButton" x:Uid="ChargeTopUpStop" Click="OnStopTopUp" />
@@ -62,11 +70,11 @@
                     Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                 <StackPanel Spacing="8">
-                    <TextBlock x:Uid="ChargeRestoreTitle" Style="{StaticResource SubtitleTextBlockStyle}" />
-                    <TextBlock x:Uid="ChargeRestoreText" TextWrapping="Wrap" />
+                    <TextBlock x:Uid="ChargeRestoreTitle" Style="{StaticResource SubtitleTextBlockStyle}" IsTextSelectionEnabled="True" />
+                    <TextBlock x:Uid="ChargeRestoreText" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                     <Button x:Name="RestoreButton" x:Uid="ChargeRestoreButton" Click="OnRestore" />
                     <StackPanel x:Name="ResetPanel" Spacing="8" Visibility="Collapsed">
-                        <TextBlock x:Uid="ChargeResetText" TextWrapping="Wrap" />
+                        <TextBlock x:Uid="ChargeResetText" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                         <Button x:Name="ResetStateButton" x:Uid="ChargeResetButton" Click="OnResetState" />
                     </StackPanel>
                 </StackPanel>

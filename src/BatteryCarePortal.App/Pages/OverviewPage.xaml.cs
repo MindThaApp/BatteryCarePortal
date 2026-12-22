@@ -1,8 +1,9 @@
+using BatteryCarePortal.Controls;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Portal.Core.Battery;
-using Windows.ApplicationModel.DataTransfer;
+using Portal.Core.Services;
 
 namespace BatteryCarePortal.Pages;
 
@@ -154,14 +155,13 @@ public sealed partial class OverviewPage : Page
         try
         {
             string report = await Task.Run(BatteryDiagnostics.BuildReport);
-            var package = new DataPackage();
-            package.SetText(report);
-            Clipboard.SetContent(package);
+            ErrorNoticeHelper.CopyToClipboard(report);
             ShowInfo(InfoBarSeverity.Success, Strings.Get("SupportReportCopied"));
         }
         catch (Exception ex)
         {
-            ShowInfo(InfoBarSeverity.Error, string.Format(Strings.Get("SupportReportFailed"), ex.Message));
+            ShowInfo(InfoBarSeverity.Error, string.Format(Strings.Get("SupportReportFailed"), ex.Message),
+                ErrorDetailsFormatter.ExceptionDetails(ex));
         }
         finally { SetBusy(false); }
     }
@@ -183,7 +183,8 @@ public sealed partial class OverviewPage : Page
         }
         catch (Exception ex)
         {
-            ShowInfo(InfoBarSeverity.Error, string.Format(Strings.Get("SupportReportFailed"), ex.Message));
+            ShowInfo(InfoBarSeverity.Error, string.Format(Strings.Get("SupportReportFailed"), ex.Message),
+                ErrorDetailsFormatter.ExceptionDetails(ex));
         }
         finally { SetBusy(false); }
     }
@@ -215,8 +216,9 @@ public sealed partial class OverviewPage : Page
         }
         catch (Exception ex)
         {
-            PpmInfo.Message = string.Format(Strings.Get("PpmOpenFailed"), ex.Message);
-            PpmInfo.IsOpen = true;
+            ErrorNoticeHelper.ShowInfoBar(PpmInfo, PpmInfoText, InfoBarSeverity.Warning,
+                string.Format(Strings.Get("PpmOpenFailed"), ex.Message),
+                showCopyDetails: true, details: ErrorDetailsFormatter.ExceptionDetails(ex));
         }
     }
 
@@ -226,8 +228,9 @@ public sealed partial class OverviewPage : Page
         try { await Windows.System.Launcher.LaunchUriAsync(new Uri(PowerPlanManagerLink.StoreUri)); }
         catch (Exception ex)
         {
-            PpmInfo.Message = string.Format(Strings.Get("PpmOpenFailed"), ex.Message);
-            PpmInfo.IsOpen = true;
+            ErrorNoticeHelper.ShowInfoBar(PpmInfo, PpmInfoText, InfoBarSeverity.Warning,
+                string.Format(Strings.Get("PpmOpenFailed"), ex.Message),
+                showCopyDetails: true, details: ErrorDetailsFormatter.ExceptionDetails(ex));
         }
     }
 
@@ -237,11 +240,7 @@ public sealed partial class OverviewPage : Page
         CopyButton.IsEnabled = SaveButton.IsEnabled = CheckAgainButton.IsEnabled = !busy;
     }
 
-    private void ShowInfo(InfoBarSeverity severity, string message)
-    {
-        ReportInfo.Severity = severity;
-        ReportInfo.Message = message;
-        ReportInfo.IsOpen = true;
-    }
+    private void ShowInfo(InfoBarSeverity severity, string message, string? details = null) =>
+        ErrorNoticeHelper.ShowInfoBar(ReportInfo, ReportInfoText, severity, message, details: details);
 }
 

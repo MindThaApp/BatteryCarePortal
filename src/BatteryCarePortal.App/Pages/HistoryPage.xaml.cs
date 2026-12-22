@@ -175,7 +175,7 @@ public sealed partial class HistoryPage : Page
             int col = 0;
             foreach (string cell in cells)
             {
-                var t = new TextBlock { Text = cell, TextWrapping = TextWrapping.Wrap, FontWeight = header ? FontWeights.SemiBold : FontWeights.Normal };
+                var t = new TextBlock { Text = cell, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true, FontWeight = header ? FontWeights.SemiBold : FontWeights.Normal };
                 Grid.SetRow(t, row);
                 Grid.SetColumn(t, col++);
                 grid.Children.Add(t);
@@ -193,15 +193,15 @@ public sealed partial class HistoryPage : Page
     private sealed class Card
     {
         private readonly HistoryChartView _chart = new();
-        private readonly TextBlock _message = new() { TextWrapping = TextWrapping.Wrap };
-        private readonly TextBlock _note = new() { TextWrapping = TextWrapping.Wrap, Style = (Style)Application.Current.Resources["CaptionTextBlockStyle"], Foreground = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["TextFillColorSecondaryBrush"] };
+        private readonly TextBlock _message = new() { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
+        private readonly TextBlock _note = new() { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true, Style = (Style)Application.Current.Resources["CaptionTextBlockStyle"], Foreground = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["TextFillColorSecondaryBrush"] };
         private readonly ToggleButton _toggle = new();
         private readonly ContentControl _table = new() { HorizontalContentAlignment = HorizontalAlignment.Stretch, Visibility = Visibility.Collapsed };
         private Func<UIElement>? _buildTable;
 
         public Card(string titleKey)
         {
-            var title = new TextBlock { Text = Strings.Get(titleKey), Style = (Style)Application.Current.Resources["SubtitleTextBlockStyle"] };
+            var title = new TextBlock { Text = Strings.Get(titleKey), IsTextSelectionEnabled = true, Style = (Style)Application.Current.Resources["SubtitleTextBlockStyle"] };
             var stack = new StackPanel { Spacing = 12 };
             stack.Children.Add(title);
             stack.Children.Add(_message);

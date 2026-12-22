@@ -5,23 +5,23 @@
 
     <ScrollViewer>
         <StackPanel x:Name="Column" Padding="32,24" Spacing="16" MaxWidth="720">
-            <TextBlock x:Uid="TitlePowerFlow" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock x:Uid="TitlePowerFlow" Style="{StaticResource TitleTextBlockStyle}" IsTextSelectionEnabled="True" />
 
             <Border Padding="20" CornerRadius="{ThemeResource BcpCardRadius}"
                     Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                 <StackPanel Spacing="12">
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <TextBlock x:Name="StateText" Style="{StaticResource SubtitleTextBlockStyle}" />
+                        <TextBlock x:Name="StateText" Style="{StaticResource SubtitleTextBlockStyle}" IsTextSelectionEnabled="True" />
                         <Border x:Name="SimulatedChip" Visibility="Collapsed" Padding="8,2" CornerRadius="4" VerticalAlignment="Center"
                                 Background="{ThemeResource SystemFillColorCautionBackgroundBrush}">
-                            <TextBlock x:Uid="OverviewSimulated" Style="{StaticResource CaptionTextBlockStyle}" />
+                            <TextBlock x:Uid="OverviewSimulated" Style="{StaticResource CaptionTextBlockStyle}" IsTextSelectionEnabled="True" />
                         </Border>
                     </StackPanel>
                     <Border x:Name="FlowHost" MinHeight="190" />
-                    <TextBlock x:Name="SummaryText" TextWrapping="Wrap" />
+                    <TextBlock x:Name="SummaryText" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                     <TextBlock x:Name="LegendText" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}"
-                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" IsTextSelectionEnabled="True" />
                 </StackPanel>
             </Border>
         </StackPanel>

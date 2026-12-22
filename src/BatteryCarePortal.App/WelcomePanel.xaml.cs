@@ -1,4 +1,5 @@
 using System.Numerics;
+using BatteryCarePortal.Controls;
 using Microsoft.UI.Composition;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
@@ -8,6 +9,7 @@ using Microsoft.UI.Xaml.Hosting;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Portal.Core.Battery;
+using Portal.Core.Services;
 using Portal.Core.UI;
 using Windows.ApplicationModel;
 
@@ -372,19 +374,11 @@ public sealed partial class WelcomePanel : UserControl
     }
     private void UpdateEnabled() => BackButton.IsEnabled = NextButton.IsEnabled = SkipButton.IsEnabled = RecommendedButton.IsEnabled = ActionButton.IsEnabled = !_busy;
 
-    private void ShowResult(InfoBarSeverity severity, string message)
-    {
-        ResultInfo.Severity = severity;
-        ResultInfo.Message = message;
-        ResultInfo.IsOpen = true;
-    }
+    private void ShowResult(InfoBarSeverity severity, string message, bool showCopyDetails = false, string? details = null) =>
+        ErrorNoticeHelper.ShowInfoBar(ResultInfo, ResultInfoText, severity, message, showCopyDetails: showCopyDetails, details: details);
 
-    private void ShowPrefsResult(InfoBarSeverity severity, string message)
-    {
-        PrefsInfo.Severity = severity;
-        PrefsInfo.Message = message;
-        PrefsInfo.IsOpen = true;
-    }
+    private void ShowPrefsResult(InfoBarSeverity severity, string message, bool showCopyDetails = false, string? details = null) =>
+        ErrorNoticeHelper.ShowInfoBar(PrefsInfo, PrefsInfoText, severity, message, showCopyDetails: showCopyDetails, details: details);
     // The only place the first-run flow can start a firmware change: user pressed the button, the controller gates and reads back.
     private async void OnAction(object sender, RoutedEventArgs e)
     {
@@ -411,12 +405,13 @@ public sealed partial class WelcomePanel : UserControl
                 string reason = result.Status == ChargeActionStatus.Refused ? ChargeStatusView.RefusalText(result.Refusal, result.Message) : result.Message ?? string.Empty;
                 ShowResult(InfoBarSeverity.Warning, reason.Length > 0
                     ? string.Format(Strings.Get("FirstRunLimitNotDone"), reason)
-                    : Strings.Get("FirstRunLimitNotDoneNoReason"));
+                    : Strings.Get("FirstRunLimitNotDoneNoReason"), showCopyDetails: true);
             }
         }
         catch (Exception ex)
         {
-            ShowResult(InfoBarSeverity.Error, string.Format(Strings.Get("FirstRunLimitNotDone"), ex.Message));
+            ShowResult(InfoBarSeverity.Error, string.Format(Strings.Get("FirstRunLimitNotDone"), ex.Message),
+                showCopyDetails: true, details: ErrorDetailsFormatter.ExceptionDetails(ex));
         }
         finally
         {
@@ -478,12 +473,13 @@ public sealed partial class WelcomePanel : UserControl
             _startupState = state;
             if (state is StartupTaskState.Enabled or StartupTaskState.EnabledByPolicy) return;
             SetSwitchQuietly(StartupSwitch, false);
-            ShowPrefsResult(InfoBarSeverity.Warning, Strings.Get("FirstRunStartupBlocked"));
+            ShowPrefsResult(InfoBarSeverity.Warning, Strings.Get("FirstRunStartupBlocked"), showCopyDetails: true);
         }
         catch (Exception ex)
         {
             SetSwitchQuietly(StartupSwitch, false);
-            ShowPrefsResult(InfoBarSeverity.Warning, string.Format(Strings.Get("FirstRunStartupFailed"), ex.Message));
+            ShowPrefsResult(InfoBarSeverity.Warning, string.Format(Strings.Get("FirstRunStartupFailed"), ex.Message),
+                showCopyDetails: true, details: ErrorDetailsFormatter.ExceptionDetails(ex));
         }
     }
 
@@ -497,7 +493,7 @@ public sealed partial class WelcomePanel : UserControl
     {
         if (_loading) return;
         try { SaveNotifications(); }
-        catch (Exception ex) { ShowPrefsResult(InfoBarSeverity.Error, ex.Message); }
+        catch (Exception ex) { ShowPrefsResult(InfoBarSeverity.Error, ex.Message, showCopyDetails: true, details: ErrorDetailsFormatter.ExceptionDetails(ex)); }
     }
 
     private async void OnCrashWhatsSent(object sender, RoutedEventArgs e)
@@ -510,7 +506,7 @@ public sealed partial class WelcomePanel : UserControl
     {
         if (_loading) return;
         try { SaveCrashReports(); }
-        catch (Exception ex) { ShowPrefsResult(InfoBarSeverity.Error, ex.Message); }
+        catch (Exception ex) { ShowPrefsResult(InfoBarSeverity.Error, ex.Message, showCopyDetails: true, details: ErrorDetailsFormatter.ExceptionDetails(ex)); }
     }
 
     private void SaveNotifications()

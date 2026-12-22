@@ -8,10 +8,12 @@
             <Setter Property="FontSize" Value="28" />
             <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="IsTextSelectionEnabled" Value="True" />
         </Style>
         <Style x:Key="WelcomeBodyStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextBlockStyle}">
             <Setter Property="TextWrapping" Value="Wrap" />
             <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+            <Setter Property="IsTextSelectionEnabled" Value="True" />
         </Style>
         <Style x:Key="WelcomeCardStyle" TargetType="Border">
             <Setter Property="Padding" Value="16" />
@@ -43,10 +45,10 @@
                     <TextBlock x:Name="BodyText" Style="{StaticResource WelcomeBodyStyle}" />
                     <Border Style="{StaticResource WelcomeCardStyle}">
                         <StackPanel Spacing="4">
-                            <TextBlock x:Name="DeviceTitle" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap"
+                            <TextBlock x:Name="DeviceTitle" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                            <TextBlock x:Name="DeviceText" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                            <TextBlock x:Name="DetailText" TextWrapping="Wrap" />
+                            <TextBlock x:Name="DeviceText" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                            <TextBlock x:Name="DetailText" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                         </StackPanel>
                     </Border>
                 </StackPanel></Grid>
@@ -68,29 +70,33 @@
                     <Border x:Name="LimitPanel" Style="{StaticResource WelcomeCardStyle}" Visibility="Collapsed">
                         <StackPanel Spacing="10">
                             <StackPanel Orientation="Horizontal" Spacing="12">
-                                <TextBlock x:Name="LimitValue" FontSize="40" FontWeight="SemiBold" VerticalAlignment="Center"
+                                <TextBlock x:Name="LimitValue" FontSize="40" FontWeight="SemiBold" VerticalAlignment="Center" IsTextSelectionEnabled="True"
                                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
-                                <TextBlock x:Name="LimitValueCaption" TextWrapping="Wrap" MaxWidth="360" VerticalAlignment="Center"
+                                <TextBlock x:Name="LimitValueCaption" TextWrapping="Wrap" MaxWidth="360" VerticalAlignment="Center" IsTextSelectionEnabled="True"
                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                             </StackPanel>
-                            <TextBlock x:Name="LimitText" TextWrapping="Wrap" />
+                            <TextBlock x:Name="LimitText" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                             <StackPanel Orientation="Horizontal" Spacing="12">
                                 <Button x:Name="ActionButton" x:Uid="WelcomeActionBtn" Click="OnAction" />
                                 <ProgressRing x:Name="BusyRing" IsActive="False" Width="20" Height="20" />
                             </StackPanel>
-                            <InfoBar x:Name="ResultInfo" IsOpen="False" IsClosable="False" />
+                            <InfoBar x:Name="ResultInfo" IsOpen="False" IsClosable="False">
+                                <InfoBar.Content>
+                                    <TextBlock x:Name="ResultInfoText" IsTextSelectionEnabled="True" TextWrapping="Wrap" Margin="0,0,0,12" />
+                                </InfoBar.Content>
+                            </InfoBar>
                         </StackPanel>
                     </Border>
                     <Border x:Name="UnavailablePanel" Style="{StaticResource WelcomeCardStyle}" Visibility="Collapsed">
                         <StackPanel Spacing="4">
-                            <TextBlock x:Name="UnavailableTitle" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                            <TextBlock x:Name="UnavailableText" TextWrapping="Wrap" />
+                            <TextBlock x:Name="UnavailableTitle" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                            <TextBlock x:Name="UnavailableText" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                         </StackPanel>
                     </Border>
                     <Border x:Name="PpmPanel" Style="{StaticResource WelcomeCardStyle}" Visibility="Collapsed">
                         <StackPanel Spacing="4">
-                            <TextBlock x:Name="PpmTitle" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                            <TextBlock x:Name="PpmText" TextWrapping="Wrap" />
+                            <TextBlock x:Name="PpmTitle" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                            <TextBlock x:Name="PpmText" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                         </StackPanel>
                     </Border>
                 </StackPanel>
@@ -130,16 +136,16 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock x:Name="CrashLine" TextWrapping="Wrap" />
+                                <TextBlock x:Name="CrashLine" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                                 <HyperlinkButton x:Name="CrashLink" x:Uid="WelcomeCrashLink" Padding="0" HorizontalAlignment="Left"
                                                  AutomationProperties.Name="What's sent">
                                     <FlyoutBase.AttachedFlyout>
                                         <Flyout Placement="Bottom" ShouldConstrainToRootBounds="True">
                                             <StackPanel Spacing="10" Width="340" Padding="4">
-                                                <TextBlock x:Name="CrashFlyoutTitle" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                                                <TextBlock x:Name="CrashSentText" TextWrapping="Wrap" />
-                                                <TextBlock x:Name="CrashNotSentText" TextWrapping="Wrap" />
-                                                <TextBlock x:Name="CrashRetentionText" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                                                <TextBlock x:Name="CrashFlyoutTitle" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                                <TextBlock x:Name="CrashSentText" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                                <TextBlock x:Name="CrashNotSentText" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                                <TextBlock x:Name="CrashRetentionText" TextWrapping="Wrap" IsTextSelectionEnabled="True" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
                                                 <HyperlinkButton x:Name="CrashPrivacyLink" x:Uid="WelcomeCrashPrivacyLink" Padding="0" HorizontalAlignment="Left" Click="OnCrashWhatsSent" />
                                             </StackPanel>
                                         </Flyout>
@@ -157,10 +163,10 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock x:Name="StartupTitle" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                                <TextBlock x:Name="StartupText" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}"
+                                <TextBlock x:Name="StartupTitle" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                <TextBlock x:Name="StartupText" TextWrapping="Wrap" IsTextSelectionEnabled="True" Style="{StaticResource CaptionTextBlockStyle}"
                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                                <TextBlock x:Name="StartupDetail" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}"
+                                <TextBlock x:Name="StartupDetail" TextWrapping="Wrap" IsTextSelectionEnabled="True" Style="{StaticResource CaptionTextBlockStyle}"
                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                             </StackPanel>
                             <ToggleSwitch x:Name="StartupSwitch" Grid.Column="1" MinWidth="0" OnContent="" OffContent="" Toggled="OnStartupToggled" />
@@ -176,15 +182,19 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock x:Name="NotifyTitle" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                                <TextBlock x:Name="NotifyText" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}"
+                                <TextBlock x:Name="NotifyTitle" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                <TextBlock x:Name="NotifyText" TextWrapping="Wrap" IsTextSelectionEnabled="True" Style="{StaticResource CaptionTextBlockStyle}"
                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                             </StackPanel>
                             <ToggleSwitch x:Name="NotifySwitch" Grid.Column="1" MinWidth="0" OnContent="" OffContent="" Toggled="OnNotifyToggled" />
                         </Grid>
                     </Border>
-                    <InfoBar x:Name="PrefsInfo" IsOpen="False" IsClosable="False" />
-                    <TextBlock x:Name="FreeText" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}"
+                    <InfoBar x:Name="PrefsInfo" IsOpen="False" IsClosable="False">
+                        <InfoBar.Content>
+                            <TextBlock x:Name="PrefsInfoText" IsTextSelectionEnabled="True" TextWrapping="Wrap" Margin="0,0,0,12" />
+                        </InfoBar.Content>
+                    </InfoBar>
+                    <TextBlock x:Name="FreeText" TextWrapping="Wrap" IsTextSelectionEnabled="True" Style="{StaticResource CaptionTextBlockStyle}"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                 </StackPanel>
             </ScrollViewer>

@@ -1,3 +1,4 @@
+using BatteryCarePortal.Controls;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
@@ -5,6 +6,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Portal.Core.Battery;
+using Portal.Core.Services;
 using Portal.Core.Theming;
 using Portal.Core.Tray;
 using VirtualKey = Windows.System.VirtualKey;
@@ -34,7 +36,8 @@ public sealed partial class TrayFlyoutPanel : UserControl
     private readonly Dictionary<string, Tile> _tiles = new();
     private readonly ToggleSwitch _limitSwitch = new() { OnContent = "", OffContent = "", MinWidth = 0 };
     private readonly ProgressRing _busyRing = new() { IsActive = false, Width = 20, Height = 20 };
-    private readonly TextBlock _failedText = new();
+    private readonly TextBlock _failedText = new() { IsTextSelectionEnabled = true };
+    private readonly Button _copyFailedButton;
     private readonly Button _topUpButton = new() { HorizontalAlignment = HorizontalAlignment.Stretch };
     private readonly Button _stopTopUpButton = new() { HorizontalAlignment = HorizontalAlignment.Stretch };
     private readonly DispatcherQueueTimer _timer;
@@ -88,11 +91,17 @@ public sealed partial class TrayFlyoutPanel : UserControl
         _limitSwitch.Toggled += OnLimitToggled;
         AutomationProperties.SetName(_limitSwitch, Strings.Get("FlyoutLimitTitle"));
         _failedText.Style = (Style)Resources["TrayTileError"];
+        _failedText.IsTextSelectionEnabled = true;
         _failedText.Visibility = Visibility.Collapsed;
+        _copyFailedButton = ErrorNoticeHelper.CreateCopyDetailsButton(() =>
+            ErrorDetailsFormatter.Format(Strings.Get("FlyoutLimitTitle"), _failedText.Text, appVersion: AppVersion.Short));
+        _copyFailedButton.HorizontalAlignment = HorizontalAlignment.Left;
+        _copyFailedButton.Visibility = Visibility.Collapsed;
 
         var limitExtra = new StackPanel { Spacing = 6 };
         limitExtra.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _limitSwitch, _busyRing } });
         limitExtra.Children.Add(_failedText);
+        limitExtra.Children.Add(_copyFailedButton);
         var topUpExtra = new StackPanel { Spacing = 6 };
         topUpExtra.Children.Add(_topUpButton);
         topUpExtra.Children.Add(_stopTopUpButton);
@@ -510,6 +519,7 @@ public sealed partial class TrayFlyoutPanel : UserControl
         if (_busy || AppServices.Charge is not { } controller) return;
         _busy = true;
         _failedText.Visibility = Visibility.Collapsed;
+        _copyFailedButton.Visibility = Visibility.Collapsed;
         _busyRing.IsActive = true;
         UpdateEnabled();
         try
@@ -550,6 +560,8 @@ public sealed partial class TrayFlyoutPanel : UserControl
         }
         _failedText.Text = text;
         _failedText.Visibility = Visibility.Visible;
+        ErrorNoticeHelper.ResetCopyDetailsButton(_copyFailedButton);
+        _copyFailedButton.Visibility = Visibility.Visible;
     }
 
     private void OnOpen(object sender, RoutedEventArgs e) => OpenRequested?.Invoke();

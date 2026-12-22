@@ -5,20 +5,24 @@
 
     <ScrollViewer>
         <StackPanel x:Name="Column" Padding="32,24" Spacing="16" MaxWidth="720">
-            <TextBlock x:Uid="TitleSettings" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock x:Uid="TitleSettings" Style="{StaticResource TitleTextBlockStyle}" IsTextSelectionEnabled="True" />
 
-            <InfoBar x:Name="StatusInfo" IsOpen="False" IsClosable="True" />
+            <InfoBar x:Name="StatusInfo" IsOpen="False" IsClosable="True">
+                <InfoBar.Content>
+                    <TextBlock x:Name="StatusInfoText" IsTextSelectionEnabled="True" TextWrapping="Wrap" Margin="0,0,0,12" />
+                </InfoBar.Content>
+            </InfoBar>
 
             <StackPanel Spacing="8">
-                <TextBlock x:Uid="SettingsAppearanceTitle" Style="{StaticResource SubtitleTextBlockStyle}" />
+                <TextBlock x:Uid="SettingsAppearanceTitle" Style="{StaticResource SubtitleTextBlockStyle}" IsTextSelectionEnabled="True" />
                 <Border Padding="16,12" CornerRadius="{ThemeResource BcpCardRadius}"
                         Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                         BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                         <StackPanel VerticalAlignment="Center">
-                            <TextBlock x:Uid="AppearanceThemeTitle" />
-                            <TextBlock x:Uid="AppearanceThemeDesc" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock x:Uid="AppearanceThemeTitle" IsTextSelectionEnabled="True" />
+                            <TextBlock x:Uid="AppearanceThemeDesc" TextWrapping="Wrap" IsTextSelectionEnabled="True" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         </StackPanel>
                         <ComboBox x:Name="ThemeCombo" x:Uid="AppearanceThemeCombo" Grid.Column="1" MinWidth="160" SelectionChanged="OnAppearanceChanged">
                             <ComboBoxItem x:Uid="AppearanceThemeSystem" Tag="0" />
@@ -33,8 +37,8 @@
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                         <StackPanel VerticalAlignment="Center">
-                            <TextBlock x:Uid="AppearanceAccentTitle" />
-                            <TextBlock x:Uid="AppearanceAccentDesc" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock x:Uid="AppearanceAccentTitle" IsTextSelectionEnabled="True" />
+                            <TextBlock x:Uid="AppearanceAccentDesc" TextWrapping="Wrap" IsTextSelectionEnabled="True" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         </StackPanel>
                         <ComboBox x:Name="AccentCombo" x:Uid="AppearanceAccentCombo" Grid.Column="1" MinWidth="160" SelectionChanged="OnAppearanceChanged">
                             <ComboBoxItem x:Uid="AppearanceAccentWindows" Tag="0" />
@@ -52,8 +56,8 @@
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                         <StackPanel VerticalAlignment="Center">
-                            <TextBlock x:Uid="AppearanceMaterialTitle" />
-                            <TextBlock x:Uid="AppearanceMaterialDesc" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock x:Uid="AppearanceMaterialTitle" IsTextSelectionEnabled="True" />
+                            <TextBlock x:Uid="AppearanceMaterialDesc" TextWrapping="Wrap" IsTextSelectionEnabled="True" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         </StackPanel>
                         <ComboBox x:Name="MaterialCombo" x:Uid="AppearanceMaterialCombo" Grid.Column="1" MinWidth="160" SelectionChanged="OnAppearanceChanged">
                             <ComboBoxItem x:Uid="AppearanceMaterialMica" Tag="0" />
@@ -68,8 +72,8 @@
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                         <StackPanel VerticalAlignment="Center">
-                            <TextBlock x:Uid="AppearanceCornersTitle" />
-                            <TextBlock x:Uid="AppearanceCornersDesc" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock x:Uid="AppearanceCornersTitle" IsTextSelectionEnabled="True" />
+                            <TextBlock x:Uid="AppearanceCornersDesc" TextWrapping="Wrap" IsTextSelectionEnabled="True" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         </StackPanel>
                         <ComboBox x:Name="CornersCombo" x:Uid="AppearanceCornersCombo" Grid.Column="1" MinWidth="160" SelectionChanged="OnAppearanceChanged">
                             <ComboBoxItem x:Uid="AppearanceCornersRounded" Tag="0" />
@@ -84,8 +88,8 @@
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                         <StackPanel VerticalAlignment="Center">
-                            <TextBlock x:Uid="AppearanceDensityTitle" />
-                            <TextBlock x:Uid="AppearanceDensityDesc" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock x:Uid="AppearanceDensityTitle" IsTextSelectionEnabled="True" />
+                            <TextBlock x:Uid="AppearanceDensityDesc" TextWrapping="Wrap" IsTextSelectionEnabled="True" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         </StackPanel>
                         <ComboBox x:Name="DensityCombo" x:Uid="AppearanceDensityCombo" Grid.Column="1" MinWidth="160" SelectionChanged="OnAppearanceChanged">
                             <ComboBoxItem x:Uid="AppearanceDensityStandard" Tag="0" />
@@ -99,8 +103,8 @@
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                         <StackPanel VerticalAlignment="Center">
-                            <TextBlock x:Uid="AppearanceMotionTitle" />
-                            <TextBlock x:Uid="AppearanceMotionDesc" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock x:Uid="AppearanceMotionTitle" IsTextSelectionEnabled="True" />
+                            <TextBlock x:Uid="AppearanceMotionDesc" TextWrapping="Wrap" IsTextSelectionEnabled="True" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         </StackPanel>
                         <ComboBox x:Name="MotionCombo" x:Uid="AppearanceMotionCombo" Grid.Column="1" MinWidth="160" SelectionChanged="OnAppearanceChanged">
                             <ComboBoxItem x:Uid="AppearanceMotionFollowWindows" Tag="0" />
@@ -115,8 +119,8 @@
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                         <StackPanel VerticalAlignment="Center">
-                            <TextBlock x:Uid="AppearanceTextSizeTitle" />
-                            <TextBlock x:Uid="AppearanceTextSizeDesc" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock x:Uid="AppearanceTextSizeTitle" IsTextSelectionEnabled="True" />
+                            <TextBlock x:Uid="AppearanceTextSizeDesc" TextWrapping="Wrap" IsTextSelectionEnabled="True" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         </StackPanel>
                         <ComboBox x:Name="TextSizeCombo" x:Uid="AppearanceTextSizeCombo" Grid.Column="1" MinWidth="160" SelectionChanged="OnAppearanceChanged">
                             <ComboBoxItem x:Uid="AppearanceTextSizeStandard" Tag="0" />
@@ -132,11 +136,11 @@
                     Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                 <StackPanel Spacing="8">
-                    <TextBlock x:Uid="SettingsNotificationsTitle" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <TextBlock x:Uid="SettingsNotificationsTitle" Style="{StaticResource SubtitleTextBlockStyle}" IsTextSelectionEnabled="True" />
                     <ToggleSwitch x:Name="NotifyLimitSwitch" x:Uid="SettingsNotifyLimit" Toggled="OnNotifyToggled" />
                     <ToggleSwitch x:Name="NotifyPlugInSwitch" Toggled="OnNotifyToggled" />
                     <ToggleSwitch x:Name="NotifyTopUpSwitch" x:Uid="SettingsNotifyTopUp" Toggled="OnNotifyToggled" />
-                    <TextBlock x:Uid="SettingsNotificationsNote" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock x:Uid="SettingsNotificationsNote" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" IsTextSelectionEnabled="True" />
                 </StackPanel>
             </Border>
 
@@ -144,19 +148,19 @@
                     Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                 <StackPanel Spacing="8">
-                    <TextBlock x:Uid="SettingsDeviceSupportTitle" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <TextBlock x:Uid="SettingsDeviceSupportTitle" Style="{StaticResource SubtitleTextBlockStyle}" IsTextSelectionEnabled="True" />
                     <ToggleSwitch x:Name="BetaSwitch" x:Uid="SettingsBetaSwitch" Toggled="OnBetaToggled" />
-                    <TextBlock x:Uid="SettingsBetaWarning" TextWrapping="Wrap" />
-                    <TextBlock x:Uid="SettingsBetaReadOnly" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock x:Uid="SettingsBetaWarning" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                    <TextBlock x:Uid="SettingsBetaReadOnly" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" IsTextSelectionEnabled="True" />
                 </StackPanel>
             </Border>
             <Border Padding="20" CornerRadius="{ThemeResource BcpCardRadius}"
                     Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                 <StackPanel Spacing="8">
-                    <TextBlock x:Uid="SettingsCrashTitle" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <TextBlock x:Uid="SettingsCrashTitle" Style="{StaticResource SubtitleTextBlockStyle}" IsTextSelectionEnabled="True" />
                     <ToggleSwitch x:Name="CrashSwitch" x:Uid="SettingsCrashSwitch" Toggled="OnCrashToggled" />
-                    <TextBlock x:Uid="SettingsCrashNote" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock x:Uid="SettingsCrashNote" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" IsTextSelectionEnabled="True" />
                     <HyperlinkButton x:Uid="SettingsCrashWhatsSent" Padding="0" HorizontalAlignment="Left" Click="OnPrivacy" />
                 </StackPanel>
             </Border>
@@ -166,13 +170,13 @@
                     Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                 <StackPanel Spacing="8">
-                    <TextBlock x:Uid="SettingsAboutTitle" Style="{StaticResource SubtitleTextBlockStyle}" />
-                    <TextBlock x:Name="AboutName" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    <TextBlock x:Uid="SettingsAboutTitle" Style="{StaticResource SubtitleTextBlockStyle}" IsTextSelectionEnabled="True" />
+                    <TextBlock x:Name="AboutName" Style="{StaticResource BodyStrongTextBlockStyle}" IsTextSelectionEnabled="True" />
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <TextBlock x:Name="AboutVersion" VerticalAlignment="Center" IsTextSelectionEnabled="True" />
                         <Button x:Name="CopyVersionButton" x:Uid="SettingsCopyVersionBtn" Click="OnCopyVersion" />
                     </StackPanel>
-                    <TextBlock x:Name="AboutLicence" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock x:Name="AboutLicence" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" IsTextSelectionEnabled="True" />
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <Button x:Name="WhatsNewButton" x:Uid="SettingsWhatsNewBtn" Click="OnWhatsNew" />
                         <Button x:Name="FeedbackButton" x:Uid="SettingsFeedbackBtn" Click="OnFeedback" />

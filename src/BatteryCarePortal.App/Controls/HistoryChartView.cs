@@ -30,7 +30,7 @@ internal sealed class HistoryChartView : Grid
     private const double PlotHeight = 180;
     private const double TickLabelWidth = 56;
 
-    private readonly TextBlock _hover = new() { TextWrapping = TextWrapping.Wrap, Style = (Style)Application.Current.Resources["CaptionTextBlockStyle"] };
+    private readonly TextBlock _hover = new() { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true, Style = (Style)Application.Current.Resources["CaptionTextBlockStyle"] };
     private readonly Canvas _labels = new() { Height = PlotHeight, Width = TickLabelWidth };
     private readonly Canvas _plot = new() { Height = PlotHeight, Background = new SolidColorBrush(Windows.UI.Color.FromArgb(1, 0, 0, 0)) };
     private readonly TextBlock _start = new(), _middle = new() { HorizontalAlignment = HorizontalAlignment.Center }, _end = new() { HorizontalAlignment = HorizontalAlignment.Right };
@@ -57,6 +57,7 @@ internal sealed class HistoryChartView : Grid
         {
             t.Style = (Style)Application.Current.Resources["CaptionTextBlockStyle"];
             t.Foreground = Secondary();
+            t.IsTextSelectionEnabled = true;
         }
         SetColumn(_start, 0); SetColumn(_middle, 1); SetColumn(_end, 2);
         axis.Children.Add(_start); axis.Children.Add(_middle); axis.Children.Add(_end);
