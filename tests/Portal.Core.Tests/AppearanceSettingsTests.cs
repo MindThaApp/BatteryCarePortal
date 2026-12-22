@@ -95,6 +95,24 @@ public class AppearanceSettingsTests
         Assert.True(ColorMath.ContrastRatio(accent, Rgb.White) >= 4.5);
     }
 
+    // Links in the accent colour sit on cards and on the page, not only on the window colour: the contrast check measured
+    // dark cards (#2B2B2B), the selected row (#2D2D2D) and the light page (#F3F3F3), and the text must read on all of them.
+    [Theory]
+    [InlineData(AccentChoice.Blue)]
+    [InlineData(AccentChoice.Teal)]
+    [InlineData(AccentChoice.Green)]
+    [InlineData(AccentChoice.Purple)]
+    [InlineData(AccentChoice.Orange)]
+    public void Accent_text_reads_on_every_card_and_page_surface(AccentChoice choice)
+    {
+        Rgb dark = AccentPalette.Resolve(choice, darkTheme: true)!.Value;
+        Rgb light = AccentPalette.Resolve(choice, darkTheme: false)!.Value;
+        foreach (Rgb surface in new[] { new Rgb(0x20, 0x20, 0x20), new Rgb(0x2B, 0x2B, 0x2B), new Rgb(0x2D, 0x2D, 0x2D) })
+            Assert.True(ColorMath.ContrastRatio(dark, surface) >= 4.5, $"{choice} dark on {surface}");
+        foreach (Rgb surface in new[] { Rgb.White, new Rgb(0xFB, 0xFB, 0xFB), new Rgb(0xF3, 0xF3, 0xF3) })
+            Assert.True(ColorMath.ContrastRatio(light, surface) >= 4.5, $"{choice} light on {surface}");
+    }
+
     [Fact]
     public void Windows_accent_has_no_override()
     {
