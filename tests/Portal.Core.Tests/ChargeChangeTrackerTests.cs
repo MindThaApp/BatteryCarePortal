@@ -13,7 +13,11 @@ public sealed class ChargeChangeTrackerTests
     private sealed class ManualTime : TimeProvider
     {
         public DateTimeOffset Now { get; set; } = new(2026, 12, 22, 12, 0, 0, TimeSpan.Zero);
-        public override DateTimeOffset GetUtcNow() => Now;
+        /// <summary>A wall-clock jump (clock change, time sync, resume): moves the date only, not the monotonic clock.</summary>
+        public TimeSpan WallClockJump { get; set; }
+        public override DateTimeOffset GetUtcNow() => Now + WallClockJump;
+        public override long GetTimestamp() => Now.UtcTicks;
+        public override long TimestampFrequency => TimeSpan.TicksPerSecond;
     }
 
     private static readonly ChargeActionResult Applied = new(ChargeActionStatus.Applied, "Applied (simulated).");
@@ -87,7 +91,7 @@ public sealed class ChargeChangeTrackerTests
     }
 
     [Fact]
-    public void A_change_that_never_reports_back_ends_busy_at_the_timeout()
+    public void A_change_that_never_reports_back_ends_busy_at_the_timeout_when_nothing_writes_any_more()
     {
         var time = new ManualTime();
         var tracker = new ChargeChangeTracker(time);
@@ -106,7 +110,7 @@ public sealed class ChargeChangeTrackerTests
     }
 
     [Fact]
-    public void After_the_timeout_a_write_that_is_really_still_running_is_shown_as_running()
+    public void Right_after_the_timeout_a_write_that_is_really_still_running_is_shown_as_running()
     {
         var time = new ManualTime();
         var tracker = new ChargeChangeTracker(time);
@@ -134,6 +138,60 @@ public sealed class ChargeChangeTrackerTests
 
         Assert.False(view.Busy);
         Assert.Equal(ChargeChangeOutcome.Result, view.Outcome);
+    }
+
+    [Fact]
+    public void A_wall_clock_jump_neither_ends_nor_stretches_the_wait()
+    {
+        var time = new ManualTime();
+        var tracker = new ChargeChangeTracker(time);
+        tracker.TryBegin();
+
+        time.WallClockJump = TimeSpan.FromHours(2);
+        Assert.True(tracker.IsChanging);
+        Assert.True(tracker.Evaluate(controllerBusy: false).Busy);
+        Assert.False(tracker.TryBegin());
+
+        time.WallClockJump = TimeSpan.FromHours(-2);
+        time.Now += ChargeChangeTracker.Timeout;
+        Assert.False(tracker.Evaluate(controllerBusy: false).Busy);
+    }
+
+    /// <summary>The way out of a write that hangs inside the lock: no "Changing" for ever, no result claimed, nothing written.</summary>
+    [Fact]
+    public void A_write_holding_the_lock_past_the_timeout_is_shown_as_not_answered_then_its_late_answer()
+    {
+        var time = new ManualTime();
+        var tracker = new ChargeChangeTracker(time);
+        tracker.TryBegin();
+        Assert.True(tracker.Evaluate(controllerBusy: true).Busy);
+
+        time.Now += ChargeChangeTracker.Timeout + TimeSpan.FromSeconds(1);
+        ChargeChangeView waiting = tracker.Evaluate(controllerBusy: true);
+
+        Assert.False(waiting.Busy);
+        Assert.True(waiting.NotAnswered);
+        Assert.Equal(ChargeChangeOutcome.None, waiting.Outcome);
+        Assert.Null(waiting.Result);
+
+        tracker.Finish(Applied);
+        ChargeChangeView answered = tracker.Evaluate(controllerBusy: false);
+        Assert.False(answered.NotAnswered);
+        Assert.Equal(ChargeChangeOutcome.Result, answered.Outcome);
+    }
+
+    [Fact]
+    public void Another_writer_holding_the_lock_past_the_timeout_is_not_answered_too()
+    {
+        var time = new ManualTime();
+        var tracker = new ChargeChangeTracker(time);
+        ChargeChangeView first = tracker.Evaluate(controllerBusy: true);
+        Assert.True(first.Busy);
+        Assert.Equal(ChargeChangeTracker.Timeout, first.RecheckIn);
+
+        time.Now += ChargeChangeTracker.Timeout;
+        Assert.True(tracker.Evaluate(controllerBusy: true).NotAnswered);
+        Assert.False(tracker.Evaluate(controllerBusy: false).NotAnswered);
     }
 
     [Fact]

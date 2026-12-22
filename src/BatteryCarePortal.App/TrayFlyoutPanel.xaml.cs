@@ -360,6 +360,9 @@ public sealed partial class TrayFlyoutPanel : UserControl
                         settings?.Enabled == true);
                 });
             }
+            // Refreshes run one at a time and one asked for meanwhile runs afterwards, so the last one applied started
+            // after the change ended. A busy state that changed during the reads also asks for that next refresh.
+            if (busy != (_runner.IsBusy || controller?.IsBusy == true)) _again = true;
 
             DeviceText.Text = support is null ? string.Empty : DeviceNameText.Join(support.Device.Manufacturer,
                 support.Device.Family.Length > 0 ? support.Device.Family : support.Device.Model);
@@ -532,10 +535,10 @@ public sealed partial class TrayFlyoutPanel : UserControl
         if (_updating || _runner.IsBusy) return;
         bool on = _limitSwitch.IsOn;
         Run(
-            async controller =>
+            async (controller, number) =>
             {
                 int? value = ChargeLimitChoice.PreferredValue(controller.Capabilities, controller.ReadState(), controller.LoadIntent());
-                return await controller.SetLimitAsync(on, value);
+                return await controller.SetLimitAsync(on, value, change: number);
             },
             rollback: () =>
             {
@@ -548,23 +551,25 @@ public sealed partial class TrayFlyoutPanel : UserControl
     /// <summary>The tray icon menu's Charge limit item: flips the limit with the same controller call as the switch.</summary>
     public void ToggleLimitFromMenu()
     {
-        Run(async controller =>
+        Run(async (controller, number) =>
         {
             ChargeLimitState current = controller.ReadState();
             bool on = !(current.Limit is int l && l < 100);
             int? value = ChargeLimitChoice.PreferredValue(controller.Capabilities, current, controller.LoadIntent());
-            return await controller.SetLimitAsync(on, value);
+            return await controller.SetLimitAsync(on, value, change: number);
         });
     }
 
-    private void OnTopUp(object sender, RoutedEventArgs e) => Run(c => c.StartTopUpAsync(TopUpPolicy.MaxDuration));
+    private void OnTopUp(object sender, RoutedEventArgs e) => Run((c, n) => c.StartTopUpAsync(TopUpPolicy.MaxDuration, change: n));
 
-    private void OnStopTopUp(object sender, RoutedEventArgs e) => Run(c => c.EndTopUpAsync());
+    private void OnStopTopUp(object sender, RoutedEventArgs e) => Run((c, n) => c.EndTopUpAsync(change: n));
 
     // Same controller methods as the Charging page; one change at a time.
-    private async void Run(Func<ChargeLimitController, Task<ChargeActionResult>> action, Action? rollback = null)
+    private async void Run(Func<ChargeLimitController, long, Task<ChargeActionResult>> action, Action? rollback = null)
     {
         if (_runner.IsBusy || AppServices.Charge is not { } controller) return;
+        // Numbered on the click: the controller never writes it after a newer change from any surface.
+        long number = controller.IssueChange();
         try
         {
             VisualCommandOutcome<bool, ChargeActionResult> outcome = await _runner.ExecuteAsync(
@@ -576,7 +581,7 @@ public sealed partial class TrayFlyoutPanel : UserControl
                     _busyRing.IsActive = true;
                     UpdateEnabled();
                 },
-                workAsync: () => Task.Run(() => action(controller)),
+                workAsync: () => Task.Run(() => action(controller, number)),
                 isSuccess: r => r.Succeeded,
                 rollbackVisual: _ => rollback?.Invoke());
 

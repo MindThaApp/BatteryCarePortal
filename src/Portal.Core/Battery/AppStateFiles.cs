@@ -31,8 +31,19 @@ public sealed class ChargeWriteLock
     public static ChargeWriteLock Process { get; } = new();
 
     private readonly SemaphoreSlim _semaphore = new(1, 1);
+    private long _issued;
 
     public bool IsHeld => _semaphore.CurrentCount == 0;
+
+    /// <summary>
+    /// The number of a new user change, taken on the click (before the change waits for anything). A numbered change
+    /// writes only while its number is still the newest, checked after it holds this lock, so an older change that was
+    /// held up can never write after a newer one.
+    /// </summary>
+    public long IssueChange() => Interlocked.Increment(ref _issued);
+
+    /// <summary>True for an unnumbered change (unattended work) and for the newest numbered one.</summary>
+    public bool IsNewest(long? change) => change is not long number || number == Interlocked.Read(ref _issued);
 
     /// <summary>Raised with the new held state when a write starts or ends, on the thread that took or released the lock. Handlers must not block.</summary>
     public event Action<bool>? HeldChanged;

@@ -21,6 +21,8 @@ public enum ChargingPageState
     /// <summary>The saved original firmware values are damaged, or gone while the app's own limit is on.</summary>
     OriginalsUnusable,
     Busy,
+    /// <summary>A write has held the laptop's write lock past the timeout: no "Changing" for ever, no result claimed, no write.</summary>
+    NotAnswered,
     Ready,
 }
 
@@ -48,6 +50,8 @@ public sealed record ChargingPageStateInput
     public bool HasController { get; init; }
     public bool BetaOptIn { get; init; }
     public bool Busy { get; init; }
+    /// <summary>A write has held the write lock past the timeout (see <see cref="ChargeChangeView.NotAnswered"/>).</summary>
+    public bool NotAnswered { get; init; }
     public WriteRefusal Refusal { get; init; } = WriteRefusal.None;
     public IntentFileState IntentState { get; init; } = IntentFileState.Ok;
     /// <summary>How the saved original firmware values stand (see <c>ChargeLimitController.OriginalsState</c>).</summary>
@@ -214,6 +218,25 @@ public static class ChargingPageStateModel
         if (RefusalView(input.Refusal) is { } refusal) return refusal;
 
         bool showTopUp = input.CanStartTopUp || input.CanStopTopUp;
+        if (input.NotAnswered)
+        {
+            // The way out of a write that hangs: the line says the laptop has not answered and shows the last reading as
+            // such; every write stays off with that reason; the one action reads the laptop again and never writes.
+            return new ChargingPageStateView
+            {
+                State = ChargingPageState.NotAnswered,
+                StatusKey = "ChargeStatusNotAnswered",
+                PrimaryAction = ChargingPrimaryAction.CheckAgain,
+                PrimaryActionLabelKey = "ChargeActionCheckAgain",
+                PrimaryActionTooltipKey = "ChargeActionReadAgainTip",
+                ShowLimitCard = true,
+                ShowTopUpCard = showTopUp,
+                ShowRestoreCard = true,
+                ControlsDisabledReasonKey = "ChargeDisabledNotAnswered",
+                ApplyDisabledReasonKey = "ChargeDisabledNotAnswered",
+            };
+        }
+
         if (input.Busy)
         {
             return new ChargingPageStateView

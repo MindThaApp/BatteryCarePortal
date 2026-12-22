@@ -447,10 +447,12 @@ public sealed partial class WelcomePanel : UserControl
         UpdateEnabled();
         try
         {
+            // Numbered on the click: the controller never writes it after a newer change from any surface.
+            long number = controller.IssueChange();
             ChargeActionResult result = await Task.Run(() =>
             {
                 int? value = ChargeLimitChoice.PreferredValue(controller.Capabilities, controller.ReadState(), controller.LoadIntent());
-                return controller.SetLimitAsync(true, value);
+                return controller.SetLimitAsync(true, value, change: number);
             });
             if (result.Succeeded)
             {
