@@ -13,7 +13,7 @@ namespace Portal.Core.UI;
 /// </summary>
 public static class ThemeBrushes
 {
-    private static readonly UISettings Ui = new();
+    private static UISettings? _ui;
     private static readonly Brush Fallback = new SolidColorBrush(Microsoft.UI.Colors.Gray);
 
     /// <summary>The app's accent choice; set by the app at start and whenever it changes.</summary>
@@ -56,7 +56,7 @@ public static class ThemeBrushes
     {
         try
         {
-            Color c = Ui.UIElementColor(UIElementType.Highlight);
+            Color c = (_ui ??= new UISettings()).UIElementColor(UIElementType.Highlight);
             return new Argb(c.A, c.R, c.G, c.B);
         }
         catch (Exception) { return Read(UIColorType.Accent, new Argb(0xFF, 0x1A, 0xEB, 0xFF)); }
@@ -66,7 +66,7 @@ public static class ThemeBrushes
     {
         try
         {
-            Color c = Ui.GetColorValue(type);
+            Color c = (_ui ??= new UISettings()).GetColorValue(type);
             return new Argb(c.A, c.R, c.G, c.B);
         }
         catch (Exception) { return fallback; }

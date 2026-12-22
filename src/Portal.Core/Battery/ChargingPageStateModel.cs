@@ -166,8 +166,16 @@ public static class ChargingPageStateModel
             // A limit the laptop does not report is neither: the one action is to read it again.
             // Turn off goes through the write gate; when the gate refuses it, the page offers that cause's own action
             // (Open Power Plan Manager, Open Settings, Check again) and never a Turn off that is certain to be refused.
+            // A change the laptop did not confirm has no action of its own; here the user can still read the laptop again.
             if (input.LimitIsOn && !input.LimitReportedOff && RefusalView(input.Refusal) is { } refused)
-                return refused with { State = ChargingPageState.OriginalsUnusable, SavedStateBlocked = true };
+                return (refused.PrimaryAction == ChargingPrimaryAction.None
+                    ? refused with
+                    {
+                        PrimaryAction = ChargingPrimaryAction.CheckAgain,
+                        PrimaryActionLabelKey = "ChargeActionCheckAgain",
+                        PrimaryActionTooltipKey = "ChargeActionCheckAgainTip",
+                    }
+                    : refused) with { State = ChargingPageState.OriginalsUnusable, SavedStateBlocked = true };
 
             string? busyReason = input.Busy ? "ChargeDisabledBusy" : null;
             string sentenceKey = ChargeStatusSentence.ResourceKey(ChargeStatusKind.OriginalsUnusable);

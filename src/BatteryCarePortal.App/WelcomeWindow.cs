@@ -22,13 +22,6 @@ internal sealed class WelcomeWindow : Window
         AppAppearance.AttachExtra(this, _panel);
         if (AppWindow.Presenter is OverlappedPresenter presenter) presenter.IsMaximizable = false;
         _panel.Finished += Close;
-        // An open tooltip left to the XAML shutdown crashes the process, so it is closed first, always.
-        Closed += (_, _) =>
-        {
-            Portal.Core.UI.WindowTeardown.CloseOpenToolTips(Content?.XamlRoot);
-            StoreFlag();
-        };
-
         // Screenshot runs only: simulated battery plus a flag file; reads, never writes.
         WelcomeCaptureOptions? capture = WelcomeCapture.Read(AppServices.StateFolder, BatteryEnvironment.IsFakeBatteryEnabled);
         if (capture is not null)
@@ -40,6 +33,12 @@ internal sealed class WelcomeWindow : Window
         double factor = WelcomePanel.EffectiveTextFactor(capture?.TextScale);
         WindowPlacement.CenterOn(this, owner, WidthDip, (int)Math.Round(HeightDip * Math.Max(1.0, factor)), marginDip: 48);
         _ = _panel.StartAsync(capture is null ? 0 : capture.Step - 1);
+        // Registered last, and the last call in it: an open tooltip left to the XAML shutdown crashes the process.
+        Closed += (_, _) =>
+        {
+            StoreFlag();
+            Portal.Core.UI.WindowTeardown.CloseOpenToolTips(Content?.XamlRoot);
+        };
     }
 
     private static void StoreFlag()

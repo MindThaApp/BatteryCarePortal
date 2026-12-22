@@ -48,7 +48,7 @@ public sealed class AppDataPaths
     /// <summary>A check run: everything under <paramref name="dataRoot"/> (already checked by <see cref="LaunchGuard"/>).</summary>
     public static AppDataPaths ForCheckRun(string dataRoot)
     {
-        string root = Path.TrimEndingDirectorySeparator(Path.GetFullPath(dataRoot));
+        string root = LaunchGuard.DriveLetterPath(dataRoot) ?? Path.TrimEndingDirectorySeparator(Path.GetFullPath(dataRoot));
         return new(root, checkRun: true, Path.Combine(root, "documents"), Path.Combine(root, "probe-localappdata"));
     }
 

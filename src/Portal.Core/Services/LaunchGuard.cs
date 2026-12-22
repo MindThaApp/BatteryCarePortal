@@ -105,19 +105,37 @@ public static class LaunchGuard
         if (!Path.IsPathFullyQualified(root))
             return "Battery Care Portal will not start a check run: --data-root must be a full path.";
 
-        // Judged twice: as written, and as the real target (no \\?\ prefix, every folder link followed), so neither a
-        // device path nor a junction or symbolic link can point a check run at the real data.
-        string full;
-        try { full = Normalize(root); }
-        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException or IOException)
-        {
-            return "Battery Care Portal will not start a check run: --data-root is not a usable path.";
-        }
-        foreach (string candidate in new[] { full, ResolveRealPath(full) }.Distinct(StringComparer.OrdinalIgnoreCase))
+        // Only a folder on a drive letter: device-namespace (GLOBALROOT), volume (Volume{GUID}) and network (UNC) forms
+        // can name the real data without looking like it, so they are refused outright.
+        if (DriveLetterPath(root) is not { } full)
+            return "Battery Care Portal will not start a check run: --data-root must be a folder on a drive letter, like D:\\checks\\run1.";
+
+        // Judged twice: as written, and as the real target (every folder link followed), so neither a device path prefix
+        // nor a junction or symbolic link can point a check run at the real data. A link that cannot be followed to a
+        // drive-letter folder (a volume mount, a loop, an unreadable link) refuses the launch.
+        if (ResolveRealPathOrNull(full) is not { } real)
+            return "Battery Care Portal will not start a check run: --data-root goes through a folder link that cannot be followed.";
+        foreach (string candidate in new[] { full, real }.Distinct(StringComparer.OrdinalIgnoreCase))
         {
             if (Judge(candidate, realLocalFolder, realLocalAppData) is { } refusal) return refusal;
         }
         return null;
+    }
+
+    /// <summary>
+    /// The path as a full drive-letter path (C:\...), without a \\?\, \\.\ or \??\ prefix, or null for any other form:
+    /// UNC shares, \\?\UNC\, \\?\GLOBALROOT\, \\?\Volume{GUID}\, or a bare drive.
+    /// </summary>
+    public static string? DriveLetterPath(string path)
+    {
+        string p = path.Trim().Replace('/', '\\');
+        foreach (string prefix in new[] { @"\\?\", @"\\.\", @"\??\" })
+        {
+            if (p.StartsWith(prefix, StringComparison.Ordinal)) { p = p[prefix.Length..]; break; }
+        }
+        if (p.Length < 3 || !char.IsAsciiLetter(p[0]) || p[1] != ':' || p[2] != '\\') return null;
+        try { return Path.TrimEndingDirectorySeparator(Path.GetFullPath(p)); }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException or IOException) { return null; }
     }
 
     private static string? Judge(string full, string? realLocalFolder, string realLocalAppData)
@@ -147,32 +165,44 @@ public static class LaunchGuard
     /// (junction or symbolic link) on the way followed to its final target. Parts that do not exist yet are kept as
     /// written. Read-only; never throws.
     /// </summary>
-    public static string ResolveRealPath(string path)
+    public static string ResolveRealPath(string path) => ResolveRealPathOrNull(path) ?? path;
+
+    /// <summary>
+    /// Like <see cref="ResolveRealPath"/>, but fails closed: null when the path is not a drive-letter path, or when a
+    /// folder on the way is a reparse point that cannot be followed to a drive-letter folder (a volume mount, a network
+    /// target, a loop or a link that cannot be read).
+    /// </summary>
+    public static string? ResolveRealPathOrNull(string path)
     {
-        string current;
-        try { current = Normalize(path); }
-        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException or IOException) { return path; }
+        if (DriveLetterPath(path) is not { } current) return null;
 
         // Each pass follows the first link found from the root down; a chain of links is followed at most this often.
         for (int pass = 0; pass < 32; pass++)
         {
-            string? root = Path.GetPathRoot(current);
-            if (string.IsNullOrEmpty(root)) return current;
+            string root = Path.GetPathRoot(current)!;
             string[] parts = current[root.Length..].Split('\\', StringSplitOptions.RemoveEmptyEntries);
             string built = root;
             string? resolved = null;
             for (int i = 0; i < parts.Length; i++)
             {
                 built = Path.Combine(built, parts[i]);
-                string? target = LinkTargetOf(built);
-                if (target is null) continue;
-                resolved = Normalize(Path.Combine([target, .. parts[(i + 1)..]]));
+                LinkStep step = LinkTargetOf(built);
+                if (step == LinkStep.Unresolvable) return null;
+                if (step.Target is not { } target) continue;
+                resolved = DriveLetterPath(Path.Combine([target, .. parts[(i + 1)..]]));
+                if (resolved is null) return null;
                 break;
             }
             if (resolved is null) return ExpandShortNames(current);
             current = resolved;
         }
-        return ExpandShortNames(current);
+        return null; // still following links after 32 passes: a loop
+    }
+
+    private readonly record struct LinkStep(string? Target, bool Failed)
+    {
+        public static readonly LinkStep None = new(null, false);
+        public static readonly LinkStep Unresolvable = new(null, true);
     }
 
     /// <summary>Expands 8.3 short names (C:\Users\ABCDEF~1) in the part of the path that exists. Read-only.</summary>
@@ -197,18 +227,24 @@ public static class LaunchGuard
     [System.Runtime.InteropServices.DllImport("kernel32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode, SetLastError = true)]
     private static extern uint GetLongPathNameW(string shortPath, System.Text.StringBuilder longPath, uint bufferLength);
 
-    private static string? LinkTargetOf(string folder)
+    // One step: a plain folder (or one that does not exist yet), a link with its drive-letter target, or a reparse point
+    // that cannot be followed to a drive-letter folder.
+    private static LinkStep LinkTargetOf(string folder)
     {
         try
         {
             var info = new DirectoryInfo(folder);
-            if (!info.Exists || info.LinkTarget is null) return null;
-            FileSystemInfo? final = info.ResolveLinkTarget(returnFinalTarget: true);
-            return final is null ? null : StripDevicePrefix(final.FullName);
+            if (!info.Exists) return LinkStep.None;
+            if (!info.Attributes.HasFlag(FileAttributes.ReparsePoint)) return LinkStep.None;
+            string? raw = info.LinkTarget;
+            // Only an absolute drive-letter target is followed. A volume mount (Volume{GUID}\), a network or device
+            // target and a relative link are not: the check run is refused rather than guessing where they lead.
+            if (string.IsNullOrEmpty(raw)) return LinkStep.Unresolvable;
+            return DriveLetterPath(raw) is { } target ? new LinkStep(target, false) : LinkStep.Unresolvable;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException or System.Security.SecurityException)
         {
-            return null;
+            return LinkStep.Unresolvable;
         }
     }
 

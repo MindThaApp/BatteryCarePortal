@@ -11,7 +11,9 @@ never activated. It works from the unpackaged build output:
 
 - `--data-root` (or the `BCP_DATA_ROOT` environment variable) is required. Every settings, history, intent and log
   file goes under it. A folder at or inside `%LOCALAPPDATA%\Packages`, `%LOCALAPPDATA%\BatteryCarePortal`, the
-  package's LocalFolder, or `%LOCALAPPDATA%` itself is refused.
+  package's LocalFolder, or `%LOCALAPPDATA%` itself is refused. The folder must be on a drive letter (`D:\checks\run1`,
+  with or without a `\\?\` prefix): network (UNC), `\\?\GLOBALROOT\` and `\\?\Volume{...}\` paths are refused, and so is
+  a path through a folder link that cannot be followed to a drive-letter folder (a volume mount, a loop).
 - Any check-run switch without a usable data root exits with code 2 before anything starts. A check run that would
   create a real hardware provider (WMI, battery driver, vendor backend, elevated helper, energy meter, Store) exits with
   code 3.

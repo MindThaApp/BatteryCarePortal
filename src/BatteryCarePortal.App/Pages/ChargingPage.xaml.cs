@@ -255,6 +255,7 @@ public sealed partial class ChargingPage : Page
                 NoticeInfo.Title = Strings.Get("ChargeNoticeReapplyTitle");
                 NoticeInfo.Message = Strings.Get(intent!.ReapplyFailed ? "ChargeNoticeReapplyFailedText" : "ChargeNoticeReapplyText");
                 NoticePrimaryButton.Content = Strings.Get("ChargeNoticePutBack");
+                SetOwnHint(NoticePrimaryButton, ChargingNoticeHints.Primary(reapply: true));
                 NoticeSecondaryButton.Visibility = Visibility.Collapsed;
                 break;
             case Notice.ChangedElsewhere:
@@ -262,6 +263,8 @@ public sealed partial class ChargingPage : Page
                 NoticeInfo.Message = AppServices.LastReapply?.Message ?? string.Empty;
                 NoticePrimaryButton.Content = Strings.Get("ChargeNoticeUseApp");
                 NoticeSecondaryButton.Content = Strings.Get("ChargeNoticeKeepLaptop");
+                SetOwnHint(NoticePrimaryButton, ChargingNoticeHints.Primary(reapply: false));
+                SetOwnHint(NoticeSecondaryButton, ChargingNoticeHints.Secondary);
                 NoticeSecondaryButton.Visibility = Visibility.Visible;
                 break;
         }
@@ -483,24 +486,28 @@ public sealed partial class ChargingPage : Page
     }
 
     /// <summary>Each control's own tooltip and help text from its resources, read once before any refresh replaces them.</summary>
-    private readonly Dictionary<Control, (string? ToolTip, string? HelpText)> _ownHints = new();
+    private readonly Dictionary<Control, (object? ToolTip, string? HelpText)> _ownHints = new();
 
     private void RememberHints()
     {
         foreach (Control control in new Control[] { LimitSwitch, ValueSlider, ValueCombo, ApplyValueButton, RestoreButton, ResetStateButton,
                      NoticePrimaryButton, NoticeSecondaryButton, TopUpButton, StopTopUpButton })
         {
-            string? tip = ToolTipService.GetToolTip(control) as string;
+            object? tip = ToolTipService.GetToolTip(control);
             string? help = AutomationProperties.GetHelpText(control);
             _ownHints[control] = (tip, string.IsNullOrEmpty(help) ? null : help);
         }
     }
 
+    // The notice buttons change their action with the notice, so their own tooltip and help text change with it.
+    private void SetOwnHint(Control control, (string ToolTipKey, string HelpKey) keys) =>
+        _ownHints[control] = (Strings.Get(keys.ToolTipKey), Strings.Get(keys.HelpKey));
+
     // Every refresh sets both from the current state: a disabled control says why, an enabled one gets its own text back.
     private void SetControlState(Control control, bool enabled, string? disabledReasonKey)
     {
         control.IsEnabled = enabled;
-        (string? ownTip, string? ownHelp) = _ownHints.TryGetValue(control, out var own) ? own : (null, null);
+        (object? ownTip, string? ownHelp) = _ownHints.TryGetValue(control, out var own) ? own : (null, null);
         ControlHint hint = ControlHints.For(enabled, disabledReasonKey is { } key ? Strings.Get(key) : null, ownTip, ownHelp);
         ToolTipService.SetToolTip(control, hint.ToolTip);
         AutomationProperties.SetHelpText(control, hint.HelpText);

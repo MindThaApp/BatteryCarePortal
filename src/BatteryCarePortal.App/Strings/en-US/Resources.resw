@@ -539,6 +539,24 @@
   <data name="WelcomeBackBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Goes back to the previous step.</value></data>
   <data name="WelcomeNextBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Next welcome step</value></data>
   <data name="WelcomeNextBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Goes on to the next step.</value></data>
+  <data name="ChargeNoticePutBackTip" xml:space="preserve">
+    <value>Put the charge limit back on</value>
+  </data>
+  <data name="ChargeNoticePutBackHelp" xml:space="preserve">
+    <value>Tries again to set your laptop&apos;s charge limit to the app&apos;s setting.</value>
+  </data>
+  <data name="ChargeNoticeUseAppTip" xml:space="preserve">
+    <value>Use the app&apos;s charge limit again</value>
+  </data>
+  <data name="ChargeNoticeUseAppHelp" xml:space="preserve">
+    <value>Sets your laptop&apos;s charge limit back to the app&apos;s setting.</value>
+  </data>
+  <data name="ChargeNoticeKeepLaptopTip" xml:space="preserve">
+    <value>Keep the limit your laptop has now</value>
+  </data>
+  <data name="ChargeNoticeKeepLaptopHelp" xml:space="preserve">
+    <value>Keeps the charge limit your laptop has now. Nothing is written to the laptop.</value>
+  </data>
   <data name="ChargeNoticePrimaryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Confirm this choice</value></data>
   <data name="ChargeNoticePrimaryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Confirms the main choice in this notice.</value></data>
   <data name="ChargeNoticeSecondaryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Choose the other option</value></data>

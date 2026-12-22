@@ -34,9 +34,7 @@ public sealed class TrayFlyoutWindow : Window
     {
         AppIcon.Apply(this);
         Content = _panel;
-        // Last step of every close: an open tooltip left to the XAML shutdown crashes the process.
-        Closed += (_, _) => Portal.Core.UI.WindowTeardown.CloseOpenToolTips(Content?.XamlRoot);
-        _hwnd =WinRT.Interop.WindowNative.GetWindowHandle(this);
+        _hwnd = WinRT.Interop.WindowNative.GetWindowHandle(this);
         _grace = DispatcherQueue.GetForCurrentThread().CreateTimer();
         _grace.Interval = TimeSpan.FromMilliseconds(FocusLossGraceMs);
         _grace.IsRepeating = false;
@@ -70,6 +68,8 @@ public sealed class TrayFlyoutWindow : Window
             }
             else _grace.Stop();
         };
+        // Registered last, so it is the last step of every close: an open tooltip left to the XAML shutdown crashes the process.
+        Closed += (_, _) => Portal.Core.UI.WindowTeardown.CloseOpenToolTips(Content?.XamlRoot);
     }
 
     // Acrylic, then Mica Base Alt, then a solid pane.
