@@ -426,6 +426,8 @@ public sealed partial class ChargingPage : Page
 
     private void ShowResult(ChargeActionResult r)
     {
+        // Tried again by itself: nothing to tell yet.
+        if (!ChargeResultDisplay.Shows(r)) return;
         switch (r.Status)
         {
             case ChargeActionStatus.Applied:

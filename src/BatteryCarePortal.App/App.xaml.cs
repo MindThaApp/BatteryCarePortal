@@ -121,13 +121,15 @@ public partial class App : Application
         }
     }
 
-    // The user puts the limit back from the Charging page; the app never raises an administrator prompt by itself.
-    private void ShowLimitOffNotification(ChargeActionResult result)
+    // The user fixes it from the Charging page; the app never raises an administrator prompt by itself. The text names the
+    // cause (limit off, saved settings missing or damaged, in use, or from a newer version) and never a button.
+    private void ShowLimitOffNotification(ReapplyNotice notice)
     {
         if (_exiting || _trayIcon is null) return;
+        if (LimitOffNoticeText.TitleKey(notice) is not { } titleKey || LimitOffNoticeText.TextKey(notice) is not { } textKey) return;
         try
         {
-            _trayIcon.ShowNotification(Strings.Get("NotifyLimitOffTitle"), Strings.Get("NotifyLimitOffText"));
+            _trayIcon.ShowNotification(Strings.Get(titleKey), Strings.Get(textKey));
             _limitOffNoticeShown = true;
         }
         catch (Exception) { }

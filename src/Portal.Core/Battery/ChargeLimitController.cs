@@ -591,7 +591,8 @@ public sealed class ChargeLimitController
     /// As <see cref="LoadOriginalsFile"/>, and missing originals count as lost when the app's own limit may be on: the
     /// originals are always saved before the first intent, so an intent without them means they are gone, and capturing now
     /// could save the app's limit as the original. That holds while the app manages the limit, and also when it does not but
-    /// the laptop still reports a limit (a restore that never reached the firmware). An intent that cannot be read says nothing.
+    /// the laptop still reports a limit or cannot be read (a turn-off or restore that never reached the firmware). An intent
+    /// that cannot be read says nothing.
     /// </summary>
     private IntentFileState LoadOriginals(out BackendOriginalState? original)
     {
@@ -599,7 +600,7 @@ public sealed class ChargeLimitController
         if (state != IntentFileState.Ok || original is not null) return state;
         state = LoadChecked(out ChargeIntent? intent);
         if (state != IntentFileState.Ok || intent is null) return state;
-        return intent.Managed || ReadLimitOrNull() < 100 ? IntentFileState.Unusable : IntentFileState.Ok;
+        return intent.Managed || ReadLimitOrNull() is not 100 ? IntentFileState.Unusable : IntentFileState.Ok;
     }
 
     private IntentFileState LoadChecked(out ChargeIntent? intent)

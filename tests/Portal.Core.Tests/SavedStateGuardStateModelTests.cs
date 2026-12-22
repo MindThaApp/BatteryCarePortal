@@ -198,7 +198,8 @@ public sealed class SavedStateGuardStateModelTests
         Assert.Equal(ChargingPrimaryAction.TurnOffLimit, on.PrimaryAction);
         Assert.Null(on.PrimaryActionDisabledReasonKey);
         Assert.False(unknown.CanResetState);
-        Assert.Equal(ChargingPrimaryAction.TurnOffLimit, unknown.PrimaryAction);
+        // A limit the laptop does not report: Turn off is never offered, only reading it again.
+        Assert.Equal(ChargingPrimaryAction.CheckAgain, unknown.PrimaryAction);
         Assert.Equal(ChargingPrimaryAction.ResetAppState, off.PrimaryAction);
         Assert.True(off.CanResetState);
         Assert.Null(off.PrimaryActionDisabledReasonKey);

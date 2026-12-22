@@ -9,6 +9,10 @@
   <data name="TrayQuit" xml:space="preserve"><value>Quit</value></data>
   <data name="NotifyLimitOffTitle" xml:space="preserve"><value>Charge limit is off — click to put it back</value></data>
   <data name="NotifyLimitOffText" xml:space="preserve"><value>Battery Care could not put your charge limit back by itself. Click to open the Charging page.</value></data>
+  <data name="NotifyLimitNotPutBackTitle" xml:space="preserve"><value>Charge limit not put back</value></data>
+  <data name="NotifyOriginalsUnusableText" xml:space="preserve"><value>Battery Care could not put your charge limit back because the app's saved charge settings are missing or damaged. Click to open the Charging page.</value></data>
+  <data name="NotifyStateFileLockedText" xml:space="preserve"><value>Battery Care could not put your charge limit back because another program is using the app's saved charge settings. Click to open the Charging page.</value></data>
+  <data name="NotifyStateFileNewerText" xml:space="preserve"><value>Battery Care could not put your charge limit back because the app's saved charge settings come from a newer version of this app. Click to open the Charging page.</value></data>
   <data name="NavOverview.Content" xml:space="preserve"><value>Overview</value></data>
   <data name="NavCharging.Content" xml:space="preserve"><value>Charging</value></data>
   <data name="NavHeat.Content" xml:space="preserve"><value>Heat protection</value></data>
@@ -84,6 +88,7 @@
   <data name="ChargeStatusOriginalsUnusable" xml:space="preserve"><value>The charge settings your laptop had before this app are missing or damaged in the app's saved file, so the app does not change anything by itself. Open the Charging page to fix it.</value></data>
   <data name="ChargeStatusOriginalsUnusableLimitOn" xml:space="preserve"><value>The charge settings your laptop had before this app are missing or damaged, so the app does not change anything by itself. Select Turn off to set the charge limit to 100 %. Without the saved settings, the exact factory setting can't be restored.</value></data>
   <data name="ChargeStatusOriginalsUnusableLimitOff" xml:space="preserve"><value>The charge settings your laptop had before this app are missing or damaged. Your laptop reports no charge limit, so you can reset the app state to start clean.</value></data>
+  <data name="ChargeStatusOriginalsUnusableLimitUnknown" xml:space="preserve"><value>The charge settings your laptop had before this app are missing or damaged, and the app can't read your laptop's charge limit right now, so it does not change anything. Select Check again to read it again.</value></data>
   <data name="ChargeActionTurnOff" xml:space="preserve"><value>Turn off</value></data>
   <data name="ChargeActionTurnOffTip" xml:space="preserve"><value>Sets the charge limit to 100 % now. Without the saved settings, your laptop's exact factory setting can't be restored.</value></data>
   <data name="ChargeStatusStateFileLocked" xml:space="preserve"><value>Another program is using the app's saved charge settings, so the app does not change anything. Check again in a moment.</value></data>

@@ -150,13 +150,17 @@ public static class ChargingPageStateModel
             // The reset sets damaged originals aside only while the laptop reports no limit: a limit that is still on may
             // be the app's own, and the next capture would save it as the original. Until then the one action is the
             // user's own Turn off (limit 100 %); it is never done automatically. Limit setting and top-up stay hidden.
+            // A limit the laptop does not report is neither: the one action is to read it again.
             string? busyReason = input.Busy ? "ChargeDisabledBusy" : null;
             string sentenceKey = ChargeStatusSentence.ResourceKey(ChargeStatusKind.OriginalsUnusable);
             ChargingPageStateView view = input.LimitReportedOff
                 ? Blocked(ChargingPageState.OriginalsUnusable, sentenceKey + "LimitOff",
                     ChargingPrimaryAction.ResetAppState, "ChargeActionResetState", "ChargeActionResetOriginalsTip") with { CanResetState = !input.Busy }
-                : Blocked(ChargingPageState.OriginalsUnusable, sentenceKey + "LimitOn",
-                    ChargingPrimaryAction.TurnOffLimit, "ChargeActionTurnOff", "ChargeActionTurnOffTip");
+                : input.LimitIsOn
+                    ? Blocked(ChargingPageState.OriginalsUnusable, sentenceKey + "LimitOn",
+                        ChargingPrimaryAction.TurnOffLimit, "ChargeActionTurnOff", "ChargeActionTurnOffTip")
+                    : Blocked(ChargingPageState.OriginalsUnusable, sentenceKey + "LimitUnknown",
+                        ChargingPrimaryAction.CheckAgain, "ChargeActionCheckAgain", "ChargeActionCheckAgainTip");
             return view with
             {
                 SavedStateBlocked = true,

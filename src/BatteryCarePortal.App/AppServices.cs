@@ -55,8 +55,13 @@ internal static class AppServices
     /// <summary>Raised on the UI thread after an unattended re-apply.</summary>
     public static event Action? ChargeStateChanged;
 
-    /// <summary>Raised on the UI thread when an unattended re-apply left the limit off and the user has to put it back.</summary>
-    public static event Action<ChargeActionResult>? ReapplyNeedsUser;
+    /// <summary>
+    /// Raised on the UI thread when an unattended re-apply or top-up end left the limit off and the user is needed. Once per
+    /// cause: the same problem found again at the next wake is not raised again.
+    /// </summary>
+    public static event Action<ReapplyNotice>? ReapplyNeedsUser;
+
+    private static readonly ReapplyReporter Reporter = new();
 
     /// <summary>Raised on the UI thread when a battery notification is due (already rate-limited and allowed by the settings).</summary>
     public static event Action<BatteryToast>? ToastDue;
@@ -112,7 +117,7 @@ internal static class AppServices
         if (Lifetime.Stopping) return;
 
         DateTimeOffset now = DateTimeOffset.UtcNow;
-        if (ended is not null)
+        if (ended is not null && ChargeResultDisplay.Shows(ended.Result))
         {
             ReportTopUpEnded(ended);
             if (Toasts.TopUpEnded(ended, snapshot.Percent, settings, now) is { } finished) ToastDue?.Invoke(finished);
@@ -143,13 +148,16 @@ internal static class AppServices
 
     /// <summary>
     /// On the UI thread. A limit that could not be put back without a prompt is left to the user, like a failed re-apply;
-    /// a limit another tool set during the top-up is shown on the Charging page like one found at start or wake.
+    /// a limit another tool set during the top-up is shown on the Charging page like one found at start or wake. A result
+    /// that is tried again by itself shows nothing.
     /// </summary>
     private static void ReportTopUpEnded(TopUpCheckResult ended)
     {
-        if (ended.Result.Status == ChargeActionStatus.ChangedElsewhere) LastReapply = ended.Result;
+        if (!ChargeResultDisplay.Shows(ended.Result)) return;
+        ReapplyReport report = Reporter.TopUpEnded(ended);
+        if (report.KeepForPage) LastReapply = ended.Result;
         ChargeStateChanged?.Invoke();
-        if (ended.NeedsUser) ReapplyNeedsUser?.Invoke(ended.Result);
+        if (report.Notice != ReapplyNotice.None) ReapplyNeedsUser?.Invoke(report.Notice);
     }
 
     /// <summary>
@@ -243,12 +251,17 @@ internal static class AppServices
         });
     }
 
-    /// <summary>On the UI thread.</summary>
+    /// <summary>
+    /// On the UI thread. A result that is tried again by itself (a passing lock during a top-up) shows nothing: it is not kept
+    /// for the page and raises no notification. Otherwise a notification only when the cause is new.
+    /// </summary>
     private static void ReportReapply(ChargeActionResult result)
     {
+        ReapplyReport report = Reporter.Reapplied(result);
+        if (!report.KeepForPage) return;
         LastReapply = result;
         ChargeStateChanged?.Invoke();
-        if (StartupRecovery.NeedsUserNotice(result)) ReapplyNeedsUser?.Invoke(result);
+        if (report.Notice != ReapplyNotice.None) ReapplyNeedsUser?.Invoke(report.Notice);
     }
 
     private static void OnPowerModeChanged(object? sender, PowerModeChangedEventArgs e)
