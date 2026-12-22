@@ -1,124 +1,162 @@
+using System.Text.RegularExpressions;
+using System.Xml.Linq;
 using Portal.Core.Theming;
 using Xunit;
 
 namespace Portal.Core.Tests;
 
 /// <summary>
-/// The custom accent is written into the app's own Light and Dark theme dictionaries, each with that theme's colours, so
-/// it wins over the per-theme WinUI entries in every theme combination (app theme different from the Windows theme too).
-/// Nothing goes to the top level, and nothing at all in high contrast.
+/// The custom accent lives in the app's own accent dictionary, made once before the first window, with its own Light and
+/// Dark brushes: it wins over the Fluent brushes in every theme combination (app theme different from the Windows theme
+/// too). A later change only recolours those brushes. High contrast and the Windows accent leave the system colours. The
+/// framework's dictionaries are never read or changed while the app runs. Title bar buttons follow the app theme.
 /// </summary>
 public sealed class AccentThemeResourcesTests
 {
-    private sealed record Written(AccentResourceValue Value);
+    private static readonly XNamespace X = "http://schemas.microsoft.com/winfx/2006/xaml";
 
-    private static (Dictionary<object, object> Top, Dictionary<object, object> Themes) Apply(AccentChoice choice, bool highContrast,
-        Dictionary<object, object>? top = null, Dictionary<object, object>? themes = null)
+    private static string Root => ChargingPageRecoveryActionsTests.RepoRoot();
+
+    public static TheoryData<AccentChoice, bool> PresetsAndThemes()
     {
-        top ??= new Dictionary<object, object>();
-        themes ??= new Dictionary<object, object>();
-        AccentThemeResources.Write(AccentThemeResources.Plan(choice, highContrast), top, themes,
-            () => new Dictionary<object, object>(), v => new Written(v));
-        return (top, themes);
+        var data = new TheoryData<AccentChoice, bool>();
+        foreach (AccentChoice choice in new[] { AccentChoice.Blue, AccentChoice.Teal, AccentChoice.Green, AccentChoice.Purple, AccentChoice.Orange })
+            foreach (bool dark in new[] { false, true }) data.Add(choice, dark);
+        return data;
     }
 
-    private static AccentResourceValue Get(Dictionary<object, object> themes, string theme, string key) =>
-        Assert.IsType<Written>(((IDictionary<object, object>)themes[theme])[key]).Value;
-
-    public static TheoryData<AccentChoice> Presets() => new() { AccentChoice.Blue, AccentChoice.Teal, AccentChoice.Green, AccentChoice.Purple, AccentChoice.Orange };
+    // ---- shades -------------------------------------------------------------------------------------------------------
 
     [Theory]
-    [MemberData(nameof(Presets))]
-    public void Light_dictionary_gets_the_light_colours_and_dark_dictionary_the_dark_colours(AccentChoice choice)
+    [MemberData(nameof(PresetsAndThemes))]
+    public void Each_theme_gets_its_own_readable_accent(AccentChoice choice, bool dark)
     {
-        (Dictionary<object, object> top, Dictionary<object, object> themes) = Apply(choice, highContrast: false);
+        AccentShades shades = AccentShades.For(choice, dark)!;
+        Rgb expected = AccentPalette.Resolve(choice, dark)!.Value;
 
-        Rgb light = AccentPalette.Resolve(choice, darkTheme: false)!.Value;
-        Rgb dark = AccentPalette.Resolve(choice, darkTheme: true)!.Value;
-        foreach (string key in new[] { "SystemAccentColor", "AccentFillColorDefaultBrush", "SystemControlHighlightAccentBrush", "AccentTextFillColorPrimaryBrush" })
-        {
-            Assert.Equal(light, Get(themes, "Light", key).Color);
-            Assert.Equal(dark, Get(themes, "Dark", key).Color);
-        }
-        Assert.Equal(ColorMath.ChooseOnAccent(light), Get(themes, "Light", "TextOnAccentFillColorPrimaryBrush").Color);
-        Assert.Equal(ColorMath.ChooseOnAccent(dark), Get(themes, "Dark", "TextOnAccentFillColorPrimaryBrush").Color);
-        Assert.True(Get(themes, "Light", "AccentFillColorDefaultBrush").IsBrush);
-        Assert.False(Get(themes, "Light", "SystemAccentColor").IsBrush);
-
-        // Every owned key, in both themes, and nothing at the top level.
-        foreach (string key in AccentThemeResources.Keys)
-        {
-            Assert.False(top.ContainsKey(key));
-            Assert.True(((IDictionary<object, object>)themes["Light"]).ContainsKey(key), $"Light misses {key}");
-            Assert.True(((IDictionary<object, object>)themes["Dark"]).ContainsKey(key), $"Dark misses {key}");
-        }
-        Assert.Empty(top);
+        Assert.Equal(expected, shades[AccentShades.Fill(dark)]);
+        Assert.Equal(expected, shades[AccentShades.Text(dark)]);
+        Assert.True(ColorMath.ContrastRatio(shades.OnAccent, shades[AccentShades.Fill(dark)]) >= ColorMath.AaTextRatio);
+        foreach (AccentShade shade in Enum.GetValues<AccentShade>()) _ = shades[shade];
     }
 
     [Fact]
-    public void Orange_and_purple_differ_between_the_light_and_dark_dictionaries()
+    public void Orange_and_purple_differ_between_light_and_dark()
     {
         foreach (AccentChoice choice in new[] { AccentChoice.Orange, AccentChoice.Purple })
+            Assert.NotEqual(AccentShades.For(choice, dark: false)![AccentShades.Fill(false)], AccentShades.For(choice, dark: true)![AccentShades.Fill(true)]);
+    }
+
+    [Fact]
+    public void The_windows_accent_and_high_contrast_keep_the_system_colours()
+    {
+        Assert.Null(AccentShades.For(AccentChoice.Windows, dark: false));
+        Assert.Null(AccentShades.For(AccentChoice.Windows, dark: true));
+        Assert.False(AccentShades.UsesAppDictionary(AccentChoice.Windows, highContrast: false));
+        Assert.False(AccentShades.UsesAppDictionary(AccentChoice.Orange, highContrast: true));
+        Assert.True(AccentShades.UsesAppDictionary(AccentChoice.Orange, highContrast: false));
+    }
+
+    // ---- the brush table follows the WinUI version the app is built with -----------------------------------------------
+
+    private static IEnumerable<string> Names() => AccentBrushTable.Brushes.Select(b => b.Key)
+        .Append(AccentBrushTable.OnAccent).Append(AccentBrushTable.FocusedTextBorder).Concat(AccentBrushTable.Aliases.Values.SelectMany(a => a));
+
+    [Fact]
+    public void No_name_is_listed_twice()
+    {
+        List<string> names = Names().ToList();
+        Assert.Equal(names.Count, names.Distinct(StringComparer.Ordinal).Count());
+    }
+
+    [Fact]
+    public void The_list_matches_the_WinUI_package()
+    {
+        string? file = GenericXaml();
+        Assert.True(file is not null, "generic.xaml of the Windows App SDK package the app uses was not found in the local package folder.");
+        List<XElement> themes = XDocument.Load(file!).Root!.Elements().Single(e => e.Name.LocalName == "ResourceDictionary.ThemeDictionaries").Elements().ToList();
+        HashSet<string> listed = Names().Concat(AccentBrushTable.NotUsed).ToHashSet(StringComparer.Ordinal);
+        foreach ((string theme, bool dark) in new[] { ("Default", true), ("Light", false) })
         {
-            (_, Dictionary<object, object> themes) = Apply(choice, false);
-            Assert.NotEqual(Get(themes, "Light", "AccentFillColorDefaultBrush").Color, Get(themes, "Dark", "AccentFillColorDefaultBrush").Color);
+            Dictionary<string, XElement> entries = themes.Single(d => (string?)d.Attribute(X + "Key") == theme).Elements()
+                .Where(e => e.Attribute(X + "Key") is not null && e.Name.LocalName != "Style")
+                .GroupBy(e => (string)e.Attribute(X + "Key")!, StringComparer.Ordinal)
+                .ToDictionary(g => g.Key, g => g.Last(), StringComparer.Ordinal);
+            HashSet<string> accent = entries.Keys.Where(k => ShowsAccent(entries, k, 0)).ToHashSet(StringComparer.Ordinal);
+            Assert.True(accent.Count > 50, $"only {accent.Count} accent names found in {theme}");
+            Assert.Equal(Array.Empty<string>(), accent.Except(listed).OrderBy(k => k, StringComparer.Ordinal).ToArray());
+            Assert.Equal(Array.Empty<string>(), listed.Except(entries.Keys).OrderBy(k => k, StringComparer.Ordinal).ToArray());
+
+            foreach (AccentBrush brush in AccentBrushTable.Brushes)
+            {
+                AccentShade shade = dark ? brush.Dark : brush.Light;
+                Assert.Equal($"{brush.Key}: {{ThemeResource SystemAccentColor{(shade == AccentShade.Accent ? "" : shade.ToString())}}}",
+                    $"{brush.Key}: {(string?)entries[brush.Key].Attribute("Color")}");
+                Assert.Equal(dark ? brush.DarkOpacity : brush.LightOpacity, (double?)entries[brush.Key].Attribute("Opacity") ?? 1);
+            }
+
+            foreach ((string key, string[] aliases) in AccentBrushTable.Aliases)
+                foreach (string alias in aliases) Assert.Equal($"{alias} -> {key}", $"{alias} -> {Target(entries, alias)}");
         }
     }
 
-    [Theory]
-    [MemberData(nameof(Presets))]
-    public void High_contrast_writes_nothing_and_removes_earlier_overrides(AccentChoice choice)
+    private static string Target(Dictionary<string, XElement> entries, string key)
     {
-        (Dictionary<object, object> top, Dictionary<object, object> themes) = Apply(choice, highContrast: false);
-        Apply(choice, highContrast: true, top, themes);
+        while (entries[key].Name.LocalName == "StaticResource") key = (string)entries[key].Attribute("ResourceKey")!;
+        return key;
+    }
 
-        Assert.Empty(top);
-        foreach (string theme in new[] { "Light", "Dark" })
-            foreach (string key in AccentThemeResources.Keys)
-                Assert.False(((IDictionary<object, object>)themes[theme]).ContainsKey(key));
-        Assert.False(themes.ContainsKey("HighContrast"));
+    private static bool ShowsAccent(Dictionary<string, XElement> entries, string key, int depth)
+    {
+        if (key.StartsWith("SystemAccentColor", StringComparison.Ordinal) || key == AccentBrushTable.OnAccent) return true;
+        if (depth > 12 || !entries.TryGetValue(key, out XElement? entry)) return false;
+        if (entry.Name.LocalName == "StaticResource") return ShowsAccent(entries, (string)entry.Attribute("ResourceKey")!, depth + 1);
+        if (entry.Name.LocalName == "Color") return false;
+        return Regex.Matches(entry.ToString(), @"(?:ThemeResource|StaticResource)\s+(\w+)").Any(m => ShowsAccent(entries, m.Groups[1].Value, depth + 1));
+    }
+
+    private static string? GenericXaml()
+    {
+        string project = File.ReadAllText(Path.Combine(Root, "src", "Portal.Core.UI", "Portal.Core.UI.csproj"));
+        string version = Regex.Match(project, "\"Microsoft\\.WindowsAppSDK\"\\s+Version=\"([^\"]+)\"").Groups[1].Value;
+        string packages = Environment.GetEnvironmentVariable("NUGET_PACKAGES") ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".nuget", "packages");
+        string package = Path.Combine(packages, "microsoft.windowsappsdk", version);
+        string sep = Path.DirectorySeparatorChar.ToString();
+        return Directory.Exists(package)
+            ? Directory.EnumerateFiles(package, "generic.xaml", SearchOption.AllDirectories)
+                .Where(f => f.Contains(sep + "lib" + sep + "net", StringComparison.Ordinal) && f.Contains("Microsoft.WinUI", StringComparison.Ordinal))
+                .OrderByDescending(f => f, StringComparer.Ordinal).FirstOrDefault()
+            : null;
+    }
+
+    // ---- the app: made once before the first window, never the framework's dictionaries --------------------------------
+
+    [Fact]
+    public void The_accent_dictionary_is_made_before_the_first_window()
+    {
+        string app = File.ReadAllText(Path.Combine(Root, "src", "BatteryCarePortal.App", "App.xaml.cs"));
+        int prepare = app.IndexOf("AppAppearance.PrepareAccent(", StringComparison.Ordinal);
+        int window = app.IndexOf("new MainWindow()", StringComparison.Ordinal);
+        Assert.True(prepare >= 0 && window >= 0 && prepare < window, "The accent dictionary must exist before the main window.");
     }
 
     [Fact]
-    public void High_contrast_from_the_start_creates_no_dictionaries()
+    public void The_app_only_recolours_its_own_brushes()
     {
-        (Dictionary<object, object> top, Dictionary<object, object> themes) = Apply(AccentChoice.Orange, highContrast: true);
-        Assert.Empty(top);
-        Assert.Empty(themes);
-        Assert.True(AccentThemeResources.Plan(AccentChoice.Orange, highContrast: true).IsEmpty);
-    }
-
-    [Fact]
-    public void The_windows_accent_writes_nothing_and_clears_a_preset()
-    {
-        (Dictionary<object, object> top, Dictionary<object, object> themes) = Apply(AccentChoice.Orange, false);
-        Apply(AccentChoice.Windows, false, top, themes);
-        foreach (string theme in new[] { "Light", "Dark" })
-            Assert.Empty((IDictionary<object, object>)themes[theme]);
-        Assert.Empty(top);
-    }
-
-    [Fact]
-    public void Leftover_top_level_overrides_from_an_older_version_are_removed_and_other_entries_kept()
-    {
-        var top = new Dictionary<object, object> { ["SystemAccentColor"] = "old", ["AccentFillColorDefaultBrush"] = "old", ["BcpCardRadius"] = 8 };
-        var themes = new Dictionary<object, object>
+        string appearance = File.ReadAllText(Path.Combine(Root, "src", "BatteryCarePortal.App", "AppAppearance.cs"));
+        string accent = File.ReadAllText(Path.Combine(Root, "src", "BatteryCarePortal.App", "AppAccent.cs"));
+        foreach (string source in new[] { appearance, accent })
         {
-            ["Light"] = new Dictionary<object, object> { ["AppPageBrush"] = "mine" },
-            ["HighContrast"] = new Dictionary<object, object> { ["AppPageBrush"] = "system" },
-        };
-        Apply(AccentChoice.Green, false, top, themes);
-
-        Assert.Equal(new object[] { "BcpCardRadius" }, top.Keys.ToArray());
-        Assert.Equal("mine", ((IDictionary<object, object>)themes["Light"])["AppPageBrush"]);
-        // The high-contrast dictionary is never written.
-        Assert.Single((IDictionary<object, object>)themes["HighContrast"]);
-    }
-
-    [Fact]
-    public void Only_the_light_and_dark_themes_are_written()
-    {
-        Assert.Equal(new[] { "Light", "Dark" }, AccentThemeResources.WrittenThemes);
+            // Never a write into, or a read from, the application's theme dictionaries while the app runs.
+            Assert.DoesNotContain("Resources.ThemeDictionaries", source, StringComparison.Ordinal);
+            Assert.DoesNotContain("resources.ThemeDictionaries", source, StringComparison.Ordinal);
+            Assert.DoesNotContain("AccentThemeResources", source, StringComparison.Ordinal);
+        }
+        // The own dictionary carries its own Light and Dark parts, made in the constructor; nothing for high contrast.
+        Assert.Contains("_dictionary.ThemeDictionaries[\"Dark\"]", accent, StringComparison.Ordinal);
+        Assert.Contains("_dictionary.ThemeDictionaries[\"Light\"]", accent, StringComparison.Ordinal);
+        Assert.DoesNotContain("HighContrast\"]", accent, StringComparison.Ordinal);
+        Assert.False(File.Exists(Path.Combine(Root, "src", "Portal.Core", "Theming", "AccentThemeResources.cs")));
     }
 
     // ---- title bar caption buttons follow the app theme ----------------------------------------------------------------
@@ -126,17 +164,15 @@ public sealed class AccentThemeResourcesTests
     [Fact]
     public void Title_bar_buttons_follow_the_app_theme_and_stay_readable()
     {
-        TitleBarButtonColors dark = AccentThemeResources.TitleBarColors(appIsDark: true, highContrast: false)!;
-        TitleBarButtonColors light = AccentThemeResources.TitleBarColors(appIsDark: false, highContrast: false)!;
+        TitleBarButtonColors dark = TitleBarTheme.Colors(appIsDark: true, highContrast: false)!;
+        TitleBarButtonColors light = TitleBarTheme.Colors(appIsDark: false, highContrast: false)!;
 
-        // Light glyphs on the dark app, dark glyphs on the light app, whatever Windows uses.
         Assert.True(Luminance(dark.Foreground) > 0.8);
         Assert.True(Luminance(light.Foreground) < 0.2);
         Assert.Equal(255, dark.Foreground.A);
         Assert.Equal(255, light.Foreground.A);
         Assert.True(Luminance(dark.HoverForeground) > 0.8 && Luminance(light.HoverForeground) < 0.2);
         Assert.True(Luminance(dark.PressedForeground) > 0.8 && Luminance(light.PressedForeground) < 0.2);
-        // The caption background stays the window's (transparent); hover and press add a faint tint of the glyph colour.
         Assert.Equal(0, dark.Background.A);
         Assert.Equal(0, light.Background.A);
         Assert.InRange(dark.HoverBackground.A, 1, 64);
@@ -147,34 +183,26 @@ public sealed class AccentThemeResourcesTests
     [Fact]
     public void High_contrast_leaves_the_title_bar_to_the_system()
     {
-        Assert.Null(AccentThemeResources.TitleBarColors(appIsDark: true, highContrast: true));
-        Assert.Null(AccentThemeResources.TitleBarColors(appIsDark: false, highContrast: true));
+        Assert.Null(TitleBarTheme.Colors(appIsDark: true, highContrast: true));
+        Assert.Null(TitleBarTheme.Colors(appIsDark: false, highContrast: true));
     }
 
     [Fact]
     public void Every_window_with_a_title_bar_gets_the_app_theme_colours()
     {
-        string source = File.ReadAllText(Path.Combine(ChargingPageRecoveryActionsTests.RepoRoot(), "src", "BatteryCarePortal.App", "AppAppearance.cs"));
-        Assert.Contains("AccentThemeResources.TitleBarColors(", source, StringComparison.Ordinal);
-        // The main window and every extra window (welcome, What's new) take them on each apply.
-        int apply = source.IndexOf("private static void Apply(AppearanceSettings settings, bool refresh)", StringComparison.Ordinal);
-        int applyExtra = source.IndexOf("private static void ApplyExtra(", StringComparison.Ordinal);
-        Assert.True(apply >= 0 && applyExtra >= 0);
-        Assert.Contains("ApplyTitleBar(_window", source[apply..source.IndexOf("\n    }", apply, StringComparison.Ordinal)], StringComparison.Ordinal);
-        Assert.Contains("ApplyTitleBar(window", source[applyExtra..source.IndexOf("\n    }", applyExtra, StringComparison.Ordinal)], StringComparison.Ordinal);
+        string source = File.ReadAllText(Path.Combine(Root, "src", "BatteryCarePortal.App", "AppAppearance.cs"));
+        Assert.Contains("TitleBarTheme.Colors(", source, StringComparison.Ordinal);
+        Assert.Contains("ApplyTitleBar(_window", Method(source, "private static void Apply(AppearanceSettings settings, bool refresh)"), StringComparison.Ordinal);
+        Assert.Contains("ApplyTitleBar(window", Method(source, "private static void ApplyExtra("), StringComparison.Ordinal);
+    }
+
+    internal static string Method(string source, string signature)
+    {
+        int start = source.IndexOf(signature, StringComparison.Ordinal);
+        Assert.True(start >= 0, signature + " not found");
+        int end = source.IndexOf("\n    }", start, StringComparison.Ordinal);
+        return source[start..end];
     }
 
     private static double Luminance(Argb c) => (0.2126 * c.R + 0.7152 * c.G + 0.0722 * c.B) / 255.0;
-
-    [Fact]
-    public void The_app_writes_the_accent_only_through_the_theme_dictionaries()
-    {
-        string source = File.ReadAllText(Path.Combine(ChargingPageRecoveryActionsTests.RepoRoot(), "src", "BatteryCarePortal.App", "AppAppearance.cs"));
-        Assert.Contains("AccentThemeResources.Write(", source, StringComparison.Ordinal);
-        Assert.DoesNotContain("resources[\"SystemAccentColor\"]", source, StringComparison.Ordinal);
-        Assert.DoesNotContain("resources[\"AccentFillColorDefaultBrush\"]", source, StringComparison.Ordinal);
-        // WinUI's own theme dictionaries are never enumerated.
-        Assert.DoesNotContain("ThemeDictionaries)", source, StringComparison.Ordinal);
-        Assert.DoesNotContain("foreach (KeyValuePair<object, object>", source, StringComparison.Ordinal);
-    }
 }
