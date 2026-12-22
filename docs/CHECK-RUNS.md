@@ -41,7 +41,7 @@ Deny read access to the file for your own account with the script, never with a 
 
 The script only ever touches `<data-root>\charge-intent.json`, and only when the data root is a check run's own
 folder. It stops with exit code 2, without changing anything, when the path is relative, uses `..` or a short `~`
-name, is not an existing folder, is a drive root, is `%LOCALAPPDATA%` or a folder above it, contains `Packages\` or
+name that can't be expanded, is not an existing folder, is a drive root, is `%LOCALAPPDATA%` or a folder above it, contains `Packages\` or
 `\BatteryCarePortal\`, is not inside `%TEMP%` or `C:\ProgramData\StreamPortalTest`, or is a link. Add `-DryRun` to
 see the `icacls` command without running it.
 

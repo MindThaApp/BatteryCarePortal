@@ -44,10 +44,10 @@ function Test-Inside([string]$Path, [string]$Parent) {
 if ([string]::IsNullOrWhiteSpace($DataRoot)) { Stop-Refused 'No data root was given.' }
 if ($DataRoot -notmatch '^[A-Za-z]:\\') { Stop-Refused "'$DataRoot' is not a full local path (like C:\...)." }
 if ($DataRoot -match '(^|\\)\.\.(\\|$)') { Stop-Refused "'$DataRoot' contains '..'." }
-# Short 8.3 names (like BATTER~1) could hide a folder name checked below.
-if ($DataRoot.Contains('~')) { Stop-Refused "'$DataRoot' uses a short folder name; give the long path." }
 
 $root = Get-Normalized $DataRoot
+# Full paths expand short 8.3 names (like BATTER~1); one that is left could hide a folder name checked below.
+if ($root.Contains('~')) { Stop-Refused "'$DataRoot' uses a short folder name that could not be expanded; give the long path." }
 if ($root.Length -le 3 -or [IO.Path]::GetPathRoot($root).TrimEnd('\') -ieq $root) { Stop-Refused "'$DataRoot' is a drive root." }
 if (-not [IO.Directory]::Exists($root)) { Stop-Refused "'$root' is not an existing folder." }
 
