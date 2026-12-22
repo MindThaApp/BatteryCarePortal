@@ -23,7 +23,27 @@ public sealed class TrayLimitItemState
     /// Off until the first status read came back, while a write holds the laptop and, after it let go, until a read came
     /// back: until then the check mark shows a reading from before the write.
     /// </summary>
-    public bool IsEnabled => _savedStateUsable && _hasController && _limitAvailable && !_lockHeld && _readSinceWrite;
+    public bool IsEnabled => _savedStateUsable && _hasController && _limitAvailable && !_lockHeld && _readSinceWrite && !_clickRunning;
+
+    private bool _clickRunning;
+
+    /// <summary>
+    /// The item was clicked: off until the click's action has ended and a read after it came back, also before its write
+    /// takes the lock (a read that comes back in that gap is older than the write).
+    /// </summary>
+    public bool Clicked()
+    {
+        _clickRunning = true;
+        _readSinceWrite = false;
+        return IsEnabled;
+    }
+
+    /// <summary>The click's action ended (written, refused or dropped); the next status read decides.</summary>
+    public bool ClickEnded()
+    {
+        _clickRunning = false;
+        return IsEnabled;
+    }
 
     /// <summary>The check mark: the laptop's limit was on in the last status read that ran while nothing wrote.</summary>
     public bool ShownOn => _shownLimit is int limit && limit < 100;
@@ -56,7 +76,7 @@ public sealed class TrayLimitItemState
     public bool StatusRead(ChargeReadWindow read, bool savedStateUsable, int? firmwareLimit)
     {
         _savedStateUsable = savedStateUsable;
-        if (read.RanWhileNothingWrote())
+        if (!_clickRunning && read.RanWhileNothingWrote())
         {
             _shownLimit = firmwareLimit;
             _lockHeld = false;

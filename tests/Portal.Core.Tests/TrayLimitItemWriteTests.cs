@@ -127,7 +127,9 @@ public sealed class TrayLimitItemWriteTests
         string app = File.ReadAllText(Path.Combine(root, "src", "BatteryCarePortal.App", "App.xaml.cs"));
 
         Assert.Contains("TrayReadRule.ReadAfterWrite(busy, busyNow, read)", flyout, StringComparison.Ordinal);
-        Assert.Contains("sawOn: _limitItemState.ShownOn", app, StringComparison.Ordinal);
+        Assert.Contains("bool sawOn = _limitItemState.ShownOn;", app, StringComparison.Ordinal);
+        Assert.Contains("_limitItemState.Clicked()", app, StringComparison.Ordinal);
+        Assert.Contains("_limitItemState.ClickEnded()", app, StringComparison.Ordinal);
         Assert.Contains("_limitItem.IsChecked = _limitItemState.ShownOn", app, StringComparison.Ordinal);
         Assert.DoesNotContain("support ? support.CurrentLimit", app, StringComparison.Ordinal);   // the glyph's old tick source
     }

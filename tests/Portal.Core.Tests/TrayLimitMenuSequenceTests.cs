@@ -59,8 +59,12 @@ public sealed class TrayLimitMenuSequenceTests : IDisposable
     private async Task ClickMenu(string step)
     {
         Assert.True(_item.IsEnabled, step + ": the item is on before the click");
+        // As the app's click handler: what the item showed, then off until the click ended and a read came back.
         bool sawOn = _item.ShownOn;
-        ChargeActionResult result = await ChargeClicks.TrayMenu(_controller, _controller.IssueChange(), sawOn).WaitAsync(Wait);
+        Assert.False(_item.Clicked());
+        ChargeActionResult result;
+        try { result = await ChargeClicks.TrayMenu(_controller, _controller.IssueChange(), sawOn).WaitAsync(Wait); }
+        finally { _item.ClickEnded(); }
         Assert.True(LaptopOn == !sawOn, $"{step}: the item showed {(sawOn ? "on" : "off")}, the click left the laptop {(LaptopOn ? "on" : "off")} ({result.Status}: {result.Message})");
 
         // Until the lock's events and a read have come back, the item is off.
@@ -105,5 +109,28 @@ public sealed class TrayLimitMenuSequenceTests : IDisposable
 
         await ClickMenu("off after the top-up");
         await ClickMenu("on after the top-up");
+    }
+
+    /// <summary>
+    /// Red before the fix: a read that came back between the click and its write's take of the lock ran while nothing
+    /// wrote, so the item came back on with the reading from before the click. Mutation red: drop the click gate.
+    /// </summary>
+    [Fact]
+    public async Task A_read_between_the_click_and_its_write_keeps_the_item_off_and_the_next_read_shows_the_write()
+    {
+        await TrayUpdates();
+        Assert.False(_item.ShownOn);
+        bool sawOn = _item.ShownOn;
+        _item.Clicked();
+
+        await TrayUpdates();                                // a battery change reads the laptop before the write starts
+        Assert.False(_item.IsEnabled);
+
+        await ChargeClicks.TrayMenu(_controller, _controller.IssueChange(), sawOn).WaitAsync(Wait);
+        _item.ClickEnded();
+        Assert.False(_item.IsEnabled);
+        await TrayUpdates();
+        ShowsTheLaptop("after the click");
+        Assert.True(_item.ShownOn);
     }
 }

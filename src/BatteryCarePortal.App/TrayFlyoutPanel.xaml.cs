@@ -342,6 +342,8 @@ public sealed partial class TrayFlyoutPanel : UserControl
             ChargeLimitController? controller = AppServices.Charge;
             bool busy = _runner.IsBusy || controller?.IsBusy == true;
             int writeEpoch = _writeEpoch;
+            // Taken right before the reads: a write that took or let go of the lock meanwhile is counted at once.
+            ChargeReadWindow? read = controller?.BeginRead();
 
             ChargeStatusView? view = null;
             ChargeLimitState? state = null;
@@ -367,9 +369,9 @@ public sealed partial class TrayFlyoutPanel : UserControl
             // after the change ended. A busy state that changed during the reads also asks for that next refresh.
             bool busyNow = _runner.IsBusy || controller?.IsBusy == true;
             if (busy != busyNow) _again = true;
-            // These reads started after the last write let go and no write started or ended meanwhile: the charge
-            // controls may follow them again.
-            if (!busyNow && writeEpoch == _writeEpoch) _readSinceWrite = true;
+            // These reads started after the last write let go (nothing busy at their start or end) and no write started or
+            // ended meanwhile: the charge controls may follow them again.
+            if (TrayReadRule.ReadAfterWrite(busy, busyNow, read) && writeEpoch == _writeEpoch) _readSinceWrite = true;
 
             DeviceText.Text = support is null ? string.Empty : DeviceNameText.Join(support.Device.Manufacturer,
                 support.Device.Family.Length > 0 ? support.Device.Family : support.Device.Model);
@@ -573,14 +575,17 @@ public sealed partial class TrayFlyoutPanel : UserControl
     /// The tray icon menu's Charge limit item: aims at the opposite of what the item showed when the user clicked it
     /// (<paramref name="sawOn"/>), never at the opposite of a reading taken later.
     /// </summary>
-    public void ToggleLimitFromMenu(bool sawOn) => Run((controller, number) => ChargeClicks.TrayMenu(controller, number, sawOn));
+    public Task ToggleLimitFromMenu(bool sawOn) => RunAsync((controller, number) => ChargeClicks.TrayMenu(controller, number, sawOn));
 
     private void OnTopUp(object sender, RoutedEventArgs e) => Run((c, n) => c.StartTopUpAsync(TopUpPolicy.MaxDuration, change: n));
 
     private void OnStopTopUp(object sender, RoutedEventArgs e) => Run((c, n) => c.EndTopUpAsync(change: n));
 
     // Same controller methods as the Charging page; one change at a time.
-    private async void Run(Func<ChargeLimitController, long, Task<ChargeActionResult>> action, Action? rollback = null)
+    private void Run(Func<ChargeLimitController, long, Task<ChargeActionResult>> action, Action? rollback = null) => _ = RunAsync(action, rollback);
+
+    /// <summary>Ends after the action and its refresh request; the tray menu waits for it before it reads the laptop again.</summary>
+    private async Task RunAsync(Func<ChargeLimitController, long, Task<ChargeActionResult>> action, Action? rollback = null)
     {
         if (_runner.IsBusy || AppServices.Charge is not { } controller) return;
         // Numbered on the click: the controller never writes it after a newer change from any surface.

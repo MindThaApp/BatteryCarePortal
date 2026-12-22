@@ -54,7 +54,7 @@ public sealed class WriteLockAgeTests
 
     public enum During { Nothing, TakeAndRelease, TakeOnly, HeldAtStart }
 
-    /// <summary>Red before the fix: only the end state was looked at. Mutation red: drop the start check or the count.</summary>
+    /// <summary>Red before the fix: only the end state was looked at. Mutation red: drop the count.</summary>
     [Theory]
     [InlineData(During.Nothing, true)]
     [InlineData(During.TakeAndRelease, false)]

@@ -9,5 +9,5 @@ public static class TrayReadRule
     /// <param name="busyNow">The same, now that the read came back.</param>
     /// <param name="read">The lock window taken right before the read; null without a controller.</param>
     public static bool ReadAfterWrite(bool busyAtStart, bool busyNow, ChargeReadWindow? read) =>
-        !busyNow && read?.RanWhileNothingWrote() != false;
+        !busyAtStart && !busyNow && read?.RanWhileNothingWrote() != false;
 }

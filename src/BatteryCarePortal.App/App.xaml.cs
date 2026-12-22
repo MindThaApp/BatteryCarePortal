@@ -124,7 +124,19 @@ public partial class App : Application
         _limitItem = new ToggleMenuFlyoutItem { Text = Strings.Get("FlyoutLimitTitle"), IsEnabled = false };
         // Aims at the opposite of what the item showed when the user clicked it (the toggle item flips its own check first):
         // the check mark of the tray's last status read that ran while nothing wrote.
-        _limitItem.Click += (_, _) => _flyout?.ToggleLimit(sawOn: _limitItemState.ShownOn);
+        // Off from the click until a read after the click's write came back, so it never offers a click on an old reading.
+        _limitItem.Click += async (_, _) =>
+        {
+            bool sawOn = _limitItemState.ShownOn;
+            _limitItem.IsEnabled = _limitItemState.Clicked();
+            try { if (_flyout is not null) await _flyout.ToggleLimit(sawOn: sawOn); }
+            catch (Exception) { }
+            finally
+            {
+                _limitItemState.ClickEnded();
+                UpdateTray();
+            }
+        };
         var open = new MenuFlyoutItem { Text = Strings.Get("TrayOpenApp") };
         open.Click += (_, _) => ShowMainWindow();
         var quit = new MenuFlyoutItem { Text = Strings.Get("TrayExit") };

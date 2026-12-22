@@ -602,6 +602,10 @@ public sealed class ChargeLimitController
     private async Task<ChargeActionResult> WriteLimitAsync(int limit, bool allowPrompt, CancellationToken cancellationToken)
     {
         var request = new ChargeLimitRequest { Limit = limit, AllowElevationPrompt = allowPrompt };
+        // For a hardware session: the real time from the click to the write's start (reads under the lock included),
+        // checked against ChargeWriteLock.ClickValidFor.
+        if (_writeLock.SinceNewestClick is TimeSpan since)
+            System.Diagnostics.Debug.WriteLine($"BatteryCarePortal: limit write starts {since.TotalMilliseconds:0} ms after the newest click (a click is good for {ChargeWriteLock.ClickValidFor.TotalSeconds:0} s)");
         BackendWriteResult result = await Backend.ApplyAsync(request, cancellationToken).ConfigureAwait(false);
         return Verify(result, state => ReadBackVerifier.Compare(request, state));
     }
