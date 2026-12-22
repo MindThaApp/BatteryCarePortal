@@ -18,16 +18,6 @@ internal static class AppAppearance
 {
     private const string CompactDensity = "ms-appx:///Microsoft.UI.Xaml/DensityStyles/Compact.xaml";
 
-    private static readonly string[] AccentKeys =
-    {
-        "SystemAccentColor", "SystemAccentColorLight1", "SystemAccentColorLight2", "SystemAccentColorLight3",
-        "SystemAccentColorDark1", "SystemAccentColorDark2", "SystemAccentColorDark3", "AccentFillColorDefault",
-        "AccentFillColorDefaultBrush", "AccentFillColorSecondaryBrush", "AccentFillColorTertiaryBrush",
-        "AccentFillColorSelectedTextBackgroundBrush", "SystemControlHighlightAccentBrush",
-        "AccentTextFillColorPrimaryBrush", "AccentTextFillColorSecondaryBrush", "AccentTextFillColorTertiaryBrush",
-        "TextOnAccentFillColorPrimaryBrush", "TextOnAccentFillColorSelectedTextBrush",
-    };
-
     private static readonly string[] CornerKeys = { "ControlCornerRadius", "OverlayCornerRadius", "BcpCardRadius" };
 
     private static Window? _window;
@@ -46,9 +36,17 @@ internal static class AppAppearance
     {
         Extras.Add((window, root));
         HookTextSize(root);
-        root.ActualThemeChanged += (_, _) => { if (!_flipping && _current.Accent != AccentChoice.Windows) Apply(_current); };
-        window.Closed += (_, _) => Extras.RemoveAll(e => e.Window == window);
+        root.ActualThemeChanged += (_, _) => OnThemeChanged(window, root);
+        window.Closed +=(_, _) => Extras.RemoveAll(e => e.Window == window);
         ApplyExtra(window, root, _current, IsHighContrast());
+    }
+
+    // The Windows theme changed under "System": the caption buttons follow at once, with or without a custom accent.
+    private static void OnThemeChanged(Window window, FrameworkElement root)
+    {
+        if (_flipping) return;
+        if (_current.Accent != AccentChoice.Windows) Apply(_current);
+        else ApplyTitleBar(window, IsDarkFor(root, _current.Theme), IsHighContrast());
     }
 
     private static ElementTheme ThemeOf(ThemeChoice theme) => theme switch
@@ -62,6 +60,7 @@ internal static class AppAppearance
     {
         root.RequestedTheme = ThemeOf(settings.Theme);
         ApplyMaterial(window, highContrast ? MaterialChoice.Solid : settings.Material);
+        ApplyTitleBar(window, IsDarkFor(root, settings.Theme), highContrast);
     }
 
     private static readonly Windows.UI.ViewManagement.AccessibilitySettings Access = new();
@@ -76,7 +75,7 @@ internal static class AppAppearance
         _window = window;
         _root = root;
         HookTextSize(root);
-        root.ActualThemeChanged += (_, _) => { if (!_flipping && _current.Accent != AccentChoice.Windows) Apply(_current); };
+        root.ActualThemeChanged += (_, _) => OnThemeChanged(window, root);
         if (!_contrastHooked)
         {
             try
@@ -108,6 +107,7 @@ internal static class AppAppearance
         ApplyCorners(settings.Corners);
         ApplyDensity(settings.Density);
         ApplyMaterial(_window, highContrast ? MaterialChoice.Solid : settings.Material);
+        ApplyTitleBar(_window, IsDark(), highContrast);
         foreach ((Window w, FrameworkElement r) in Extras.ToArray()) ApplyExtra(w, r, settings, highContrast);
         UiMotion.Mode = settings.Motion switch
         {
@@ -192,36 +192,52 @@ internal static class AppAppearance
         catch { return false; }
     }
 
+    // Into the app's own Light and Dark theme dictionaries, each with its theme's colours, so the accent also wins when the
+    // app theme differs from the Windows theme. Nothing at the top level; nothing in high contrast (system colours).
     private static void ApplyAccent(AccentChoice choice, bool highContrast)
     {
         ResourceDictionary resources = Application.Current.Resources;
-        foreach (string key in AccentKeys) resources.Remove(key);
-        if (highContrast || AccentPalette.Resolve(choice, IsDark()) is not Rgb rgb) return;
-
-        Color accent = Color.FromArgb(255, rgb.R, rgb.G, rgb.B);
-        Rgb on = ColorMath.ChooseOnAccent(rgb);
-        Color onAccent = Color.FromArgb(255, on.R, on.G, on.B);
-        Color Tint(double amount) { Rgb t = ColorMath.Mix(rgb, amount > 0 ? Rgb.White : Rgb.Black, Math.Abs(amount)); return Color.FromArgb(255, t.R, t.G, t.B); }
-
-        resources["SystemAccentColor"] = accent;
-        resources["SystemAccentColorLight1"] = Tint(0.15);
-        resources["SystemAccentColorLight2"] = Tint(0.30);
-        resources["SystemAccentColorLight3"] = Tint(0.45);
-        resources["SystemAccentColorDark1"] = Tint(-0.15);
-        resources["SystemAccentColorDark2"] = Tint(-0.30);
-        resources["SystemAccentColorDark3"] = Tint(-0.45);
-        resources["AccentFillColorDefault"] = accent;
-        resources["AccentFillColorDefaultBrush"] = new SolidColorBrush(accent);
-        resources["AccentFillColorSecondaryBrush"] = new SolidColorBrush(accent) { Opacity = 0.9 };
-        resources["AccentFillColorTertiaryBrush"] = new SolidColorBrush(accent) { Opacity = 0.8 };
-        resources["AccentFillColorSelectedTextBackgroundBrush"] = new SolidColorBrush(accent);
-        resources["SystemControlHighlightAccentBrush"] = new SolidColorBrush(accent);
-        resources["AccentTextFillColorPrimaryBrush"] = new SolidColorBrush(accent);
-        resources["AccentTextFillColorSecondaryBrush"] = new SolidColorBrush(accent);
-        resources["AccentTextFillColorTertiaryBrush"] = new SolidColorBrush(accent) { Opacity = 0.8 };
-        resources["TextOnAccentFillColorPrimaryBrush"] = new SolidColorBrush(onAccent);
-        resources["TextOnAccentFillColorSelectedTextBrush"] = new SolidColorBrush(onAccent);
+        AccentThemeResources.Write(AccentThemeResources.Plan(choice, highContrast), resources, resources.ThemeDictionaries,
+            () => new ResourceDictionary(),
+            value =>
+            {
+                Color color = Color.FromArgb(255, value.Color.R, value.Color.G, value.Color.B);
+                return value.IsBrush ? new SolidColorBrush(color) { Opacity = value.Opacity } : color;
+            });
     }
+
+    // Caption buttons follow the app's theme, not the Windows theme, so they stay visible when the two differ.
+    private static void ApplyTitleBar(Window? window, bool appIsDark, bool highContrast)
+    {
+        if (window is null) return;
+        try
+        {
+            if (!Microsoft.UI.Windowing.AppWindowTitleBar.IsCustomizationSupported()) return;
+            Microsoft.UI.Windowing.AppWindowTitleBar bar = window.AppWindow.TitleBar;
+            TitleBarButtonColors? colors = AccentThemeResources.TitleBarColors(appIsDark, highContrast);
+            static Color? C(Argb? c) => c is { } v ? Color.FromArgb(v.A, v.R, v.G, v.B) : null;
+            bar.ButtonForegroundColor = C(colors?.Foreground);
+            bar.ButtonHoverForegroundColor = C(colors?.HoverForeground);
+            bar.ButtonPressedForegroundColor = C(colors?.PressedForeground);
+            bar.ButtonInactiveForegroundColor = C(colors?.InactiveForeground);
+            bar.ButtonBackgroundColor = C(colors?.Background);
+            bar.ButtonHoverBackgroundColor = C(colors?.HoverBackground);
+            bar.ButtonPressedBackgroundColor = C(colors?.PressedBackground);
+            bar.ButtonInactiveBackgroundColor = C(colors?.InactiveBackground);
+        }
+        catch (Exception)
+        {
+            // Cosmetic: the system colours stay when the title bar cannot be customised.
+        }
+    }
+
+    private static bool IsDarkFor(FrameworkElement root, ThemeChoice theme) => theme switch
+    {
+        ThemeChoice.Dark => true,
+        ThemeChoice.Light => false,
+        _ => root.ActualTheme == ElementTheme.Dark
+            || (root.ActualTheme == ElementTheme.Default && Application.Current.RequestedTheme == ApplicationTheme.Dark),
+    };
 
     private static void ApplyCorners(CornerChoice choice)
     {
