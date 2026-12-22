@@ -24,19 +24,31 @@ rule out that its own limit is on.
 In every one of these states the limit, value, top-up and restore controls are hidden, and an unapplied limit choice
 is dropped with a note; it is never applied.
 
-The simulated battery starts with no limit, so in the two originals states **Reset app state** is enabled. With a
-real laptop that still reports a limit it stays disabled, and its tooltip says to turn the limit off first.
+In the two originals states the one action depends on what the laptop reports. With no limit (the simulated battery
+starts that way) it is **Reset app state**. With a limit still on it is **Turn off** instead: on the user's click
+only, it sets the limit to 100 % and the status line says the exact factory setting can't be restored. It never
+writes while a state file is locked or from a newer version. After it, the page offers **Reset app state**. A check run
+therefore shows **Reset app state** in these states; the test `ChargingGuardActionsTests` covers the Turn off state.
+
+**Reset app state** is shown only in the damaged and originals states, where it can work; with usable files it is
+never offered.
 
 ## Making the locked state
 
-Deny read access to the file for your own account, inside the check run's data root only:
+Deny read access to the file for your own account with the script, never with a hand-typed `icacls` command:
 
-    icacls "<data-root>\charge-intent.json" /deny "%USERNAME%:(RD)"
+    .\scripts\check-run-lock-intent.ps1 -DataRoot "<data-root>"
+
+The script only ever touches `<data-root>\charge-intent.json`, and only when the data root is a check run's own
+folder. It stops with exit code 2, without changing anything, when the path is relative, uses `..` or a short `~`
+name, is not an existing folder, is a drive root, is `%LOCALAPPDATA%` or a folder above it, contains `Packages\` or
+`\BatteryCarePortal\`, is not inside `%TEMP%` or `C:\ProgramData\StreamPortalTest`, or is a link. Add `-DryRun` to
+see the `icacls` command without running it.
 
 The app reads the file as "in use" and shows **Check again**. To end the state while the run is open, remove the rule
 and press **Check again**:
 
-    icacls "<data-root>\charge-intent.json" /remove:d "%USERNAME%"
+    .\scripts\check-run-lock-intent.ps1 -DataRoot "<data-root>" -Undo
 
 Remove the rule before deleting the data root.
 
