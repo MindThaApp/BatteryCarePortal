@@ -26,6 +26,33 @@ public class ChargeStatusTests
     [Fact] public void TopUpNeedingTheUserSaysSo() => Assert.Equal(ChargeStatusKind.NeedsReapply, ChargeStatusSentence.Resolve(Ready(100) with { ManagedLimitOn = true, TopUpActive = true, NeedsReapply = true }));
     [Fact] public void TopUpFlagWithTheLimitInPlaceReadsOn() => Assert.Equal(ChargeStatusKind.On, ChargeStatusSentence.Resolve(Ready(80) with { ManagedLimitOn = true, TopUpActive = true }));
     [Fact] public void StateFileUnusable() => Assert.Equal(ChargeStatusKind.StateFileUnusable, ChargeStatusSentence.Resolve(Ready() with { IntentState = IntentFileState.Unusable }));
+
+    [Theory]
+    [InlineData(IntentFileState.Ok, IntentFileState.Unusable, ChargeStatusKind.OriginalsUnusable, SavedStateAction.Reset)]
+    [InlineData(IntentFileState.Unusable, IntentFileState.Ok, ChargeStatusKind.StateFileUnusable, SavedStateAction.Reset)]
+    [InlineData(IntentFileState.Unusable, IntentFileState.Unusable, ChargeStatusKind.OriginalsUnusable, SavedStateAction.Reset)]
+    [InlineData(IntentFileState.Ok, IntentFileState.Locked, ChargeStatusKind.StateFileLocked, SavedStateAction.CheckAgain)]
+    [InlineData(IntentFileState.Locked, IntentFileState.Unusable, ChargeStatusKind.StateFileLocked, SavedStateAction.CheckAgain)]
+    [InlineData(IntentFileState.Ok, IntentFileState.Newer, ChargeStatusKind.StateFileNewer, SavedStateAction.UpdateApp)]
+    [InlineData(IntentFileState.Newer, IntentFileState.Locked, ChargeStatusKind.StateFileNewer, SavedStateAction.UpdateApp)]
+    [InlineData(IntentFileState.Ok, IntentFileState.Ok, ChargeStatusKind.On, SavedStateAction.None)]
+    public void Each_saved_state_problem_has_one_status_and_one_action(IntentFileState intent, IntentFileState originals, ChargeStatusKind kind, SavedStateAction action)
+    {
+        ChargeStatusKind resolved = ChargeStatusSentence.Resolve(Ready() with
+        {
+            IntentState = intent, OriginalsState = originals, ManagedLimitOn = true, NeedsReapply = kind != ChargeStatusKind.On,
+        });
+        Assert.Equal(kind, resolved);
+        Assert.Equal(action, ChargeStatusSentence.ActionFor(resolved));
+    }
+
+    [Theory]
+    [InlineData("ChargeResetOriginalsText.Text")]
+    [InlineData("ChargeCheckState.Content")]
+    [InlineData("ChargeUpdateApp.Content")]
+    public void SavedStateActionStringsExist(string key) =>
+        Assert.Contains($"name=\"{key}\"", File.ReadAllText(FindResw()));
+
     [Fact] public void NoBattery() => Assert.Equal(ChargeStatusKind.NoBattery, ChargeStatusSentence.Resolve(new() { Support = DeviceSupportState.NoBattery }));
     [Fact] public void MonitorMode() => Assert.Equal(ChargeStatusKind.MonitorMode, ChargeStatusSentence.Resolve(new() { Support = DeviceSupportState.MonitorMode }));
     [Fact] public void OneStepMissing() => Assert.Equal(ChargeStatusKind.OneStepMissing, ChargeStatusSentence.Resolve(new() { Support = DeviceSupportState.OneStepMissing }));
