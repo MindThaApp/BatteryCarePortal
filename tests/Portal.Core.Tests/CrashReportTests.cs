@@ -163,4 +163,28 @@ public class CrashReportTests
     [InlineData("", "dev")]
     [InlineData("production", "dev")]
     public void ChannelIsNormalized(string input, string expected) => Assert.Equal(expected, CrashReportPolicy.NormalizeChannel(input));
+
+    [Theory]
+    [InlineData("Could not open Photo (1).jpg", "Photo")]
+    [InlineData("Failed on my+notes[2025].pdf", "my+notes")]
+    [InlineData("Missing report.md and archive.tar.gz", "report")]
+    [InlineData("Locked secret.kdbx and data.sqlite", "secret")]
+    [InlineData("Relative Documents\\Tax 2025\\return.pdf", "Tax")]
+    [InlineData(@"Escaped \\\\filesrv02\\shared\\Tax 2025\\return.pdf", "filesrv02")]
+    [InlineData("Unix /Users/alice/Documents/tax.pdf", "alice")]
+    [InlineData("Contact alice@contoso.com or S-1-5-21-123456-7890-1001", "alice@contoso.com")]
+    [InlineData("Fetched https://example.com/private/doc?token=secret", "example.com")]
+    public void SensitiveTokensAndBareFileNamesAreScrubbed(string input, string forbidden)
+    {
+        string actual = Redactor.Redact(input)!;
+        Assert.DoesNotContain(forbidden, actual, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal(actual, Redactor.Redact(actual));
+    }
+
+    [Theory]
+    [InlineData("System.Text.Json.JsonException")]
+    [InlineData("BatteryCarePortal.Pages.SettingsPage")]
+    [InlineData(@"C:\Windows\System32\kernel32.dll")]
+    public void FrameworkAndAppIdentifiersStayIntact(string input) =>
+        Assert.Equal(input, Redactor.Redact(input));
 }
