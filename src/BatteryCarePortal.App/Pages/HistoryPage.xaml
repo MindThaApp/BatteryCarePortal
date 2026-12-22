@@ -9,13 +9,13 @@
                 <TextBlock x:Uid="TitleHistory" Style="{StaticResource TitleTextBlockStyle}" />
                 <Border x:Name="SimulatedChip" Visibility="Collapsed" Padding="8,2" CornerRadius="4" VerticalAlignment="Center"
                         Background="{ThemeResource SystemFillColorCautionBackgroundBrush}">
-                    <TextBlock x:Uid="OverviewSimulated" Style="{StaticResource CaptionTextBlockStyle}" />
+                    <TextBlock x:Uid="OverviewSimulated" Style="{StaticResource CaptionTextBlockStyle}" IsTextSelectionEnabled="True" />
                 </Border>
             </StackPanel>
 
-            <RadioButtons x:Name="RangeButtons" MaxColumns="3" SelectionChanged="OnRangeChanged" />
+            <RadioButtons x:Name="RangeButtons" x:Uid="HistoryRangeButtons" MaxColumns="3" SelectionChanged="OnRangeChanged" />
             <TextBlock x:Name="NoteText" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}"
-                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" IsTextSelectionEnabled="True" />
 
             <StackPanel x:Name="Cards" Spacing="16" />
         </StackPanel>

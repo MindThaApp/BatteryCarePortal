@@ -559,4 +559,89 @@
   <data name="WhatsNewCloseTip" xml:space="preserve"><value>Close this window</value></data>
   <data name="WhatsNewCloseHelp" xml:space="preserve"><value>Closes the what is new window.</value></data>
   <data name="WhatsNewShowMeTip" xml:space="preserve"><value>Open {0}</value></data>
+
+  <data name="WelcomePage0.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Welcome overview</value></data>
+  <data name="WelcomePage1.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Charge limit setup</value></data>
+  <data name="WelcomePage2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tray and preferences</value></data>
+  <data name="WelcomeBusyRing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Applying charge limit</value></data>
+  <data name="WelcomeBusyRing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Indicates that the charge limit change is being applied.</value></data>
+  <data name="WelcomeCrashLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>What&apos;s sent in crash reports</value></data>
+  <data name="WelcomeStartupTip" xml:space="preserve"><value>Start Battery Care Portal automatically when signing in</value></data>
+  <data name="WelcomeStartupHelp" xml:space="preserve"><value>Toggles whether the app launches in the system tray at Windows sign-in.</value></data>
+  <data name="WelcomeRemindersTip" xml:space="preserve"><value>Turn battery reminders on or off</value></data>
+  <data name="WelcomeRemindersHelp" xml:space="preserve"><value>Toggles silent notifications for charge limit, low battery, and top-up completion.</value></data>
+  <data name="WelcomeCrashSwitchTip" xml:space="preserve"><value>Send anonymous crash reports</value></data>
+  <data name="WelcomeCrashSwitchHelp" xml:space="preserve"><value>Toggles sending scrubbed crash diagnostics without personal data.</value></data>
+
+  <data name="FlyoutTopUpTip" xml:space="preserve"><value>Charge to 100% once</value></data>
+  <data name="FlyoutTopUpHelp" xml:space="preserve"><value>Temporarily lifts the charge limit until full or the top-up timer expires.</value></data>
+  <data name="FlyoutStopTopUpTip" xml:space="preserve"><value>Stop top-up now</value></data>
+  <data name="FlyoutStopTopUpHelp" xml:space="preserve"><value>Ends the top-up early and restores the charge limit.</value></data>
+  <data name="FlyoutLimitTip" xml:space="preserve"><value>Toggle charge limit</value></data>
+  <data name="FlyoutLimitHelp" xml:space="preserve"><value>Turns the laptop charge limit on or off.</value></data>
+  <data name="TrayShowTileHelp" xml:space="preserve"><value>Shows or hides the {0} tile in the tray pop-up.</value></data>
+  <data name="TrayTileReorderTip" xml:space="preserve"><value>Press Ctrl+Up or Ctrl+Down to reorder</value></data>
+  <data name="TrayTileReorderHelp" xml:space="preserve"><value>Use Ctrl+Up Arrow or Ctrl+Down Arrow to move this tile.</value></data>
+
+  <data name="OverviewTodayEmptyActionTip" xml:space="preserve"><value>Open battery history</value></data>
+  <data name="OverviewTodayEmptyActionHelp" xml:space="preserve"><value>Switches to the History page to view recorded battery data.</value></data>
+  <data name="OverviewBatteryRingHelp" xml:space="preserve"><value>Shows current battery percentage and the configured charge limit marker.</value></data>
+
+  <data name="ChargeBusyRing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Applying charge limit</value></data>
+  <data name="ChargeBusyRing.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Indicates that a charge setting change is in progress.</value></data>
+  <data name="ChargeBusyRingName" xml:space="preserve"><value>Applying charge limit</value></data>
+  <data name="ChargeBusyRingHelp" xml:space="preserve"><value>Indicates that a charge setting change is in progress.</value></data>
+  <data name="ChargeLimitSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Limit charging</value></data>
+  <data name="ChargeLimitSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Turn charge limit on or off</value></data>
+  <data name="ChargeLimitSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Enables or disables the battery charge limit on this laptop.</value></data>
+  <data name="ChargeValueSlider.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Choose charge limit percentage</value></data>
+  <data name="ChargeValueSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Selects the target charge limit percentage before pressing Apply.</value></data>
+  <data name="ChargeValueCombo.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Choose a supported charge limit</value></data>
+  <data name="ChargeValueCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Selects one of the firmware-supported charge limit percentages.</value></data>
+
+  <data name="HeatEndTopUpSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>End a top-up early when the battery is warm</value></data>
+  <data name="HeatEndTopUpSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>End top-up when battery exceeds temperature limit</value></data>
+  <data name="HeatEndTopUpSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Automatically restores the charge limit during a top-up if temperature stays above the threshold.</value></data>
+  <data name="HeatScale.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Battery temperature scale</value></data>
+  <data name="HeatScale.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Shows current battery temperature against the heat protection threshold from 20 to 60 degrees Celsius.</value></data>
+  <data name="HeatScaleHelp" xml:space="preserve"><value>Shows current battery temperature against the heat protection threshold from 20 to 60 degrees Celsius.</value></data>
+
+  <data name="HistoryRangeButtons.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>History time range</value></data>
+  <data name="HistoryRangeButtons.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Select history time range</value></data>
+  <data name="HistoryRangeButtons.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Switches all history charts between 24 hours, 7 days, and 30 days.</value></data>
+  <data name="HistoryChartHelp" xml:space="preserve"><value>Hover to inspect points, or use Show as table for full keyboard access.</value></data>
+  <data name="HistoryShowTableNamed" xml:space="preserve"><value>{0}: show as table</value></data>
+  <data name="HistoryShowChartNamed" xml:space="preserve"><value>{0}: show as chart</value></data>
+  <data name="HistoryShowTableHelp" xml:space="preserve"><value>Switches {0} to a keyboard-accessible data table.</value></data>
+  <data name="HistoryShowChartHelp" xml:space="preserve"><value>Switches {0} back to the line chart.</value></data>
+
+  <data name="AppearanceThemeCombo.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Choose app theme</value></data>
+  <data name="AppearanceThemeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Selects System, Light, or Dark theme for the app.</value></data>
+  <data name="AppearanceAccentCombo.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Choose accent colour</value></data>
+  <data name="AppearanceAccentCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Follows the Windows accent or applies a contrast-checked preset.</value></data>
+  <data name="AppearanceMaterialCombo.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Choose window material</value></data>
+  <data name="AppearanceMaterialCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Selects Mica, Acrylic, or Solid window background.</value></data>
+  <data name="AppearanceCornersCombo.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Choose corner style</value></data>
+  <data name="AppearanceCornersCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Selects Rounded, Square, or Extra round corners.</value></data>
+  <data name="AppearanceDensityCombo.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Choose layout density</value></data>
+  <data name="AppearanceDensityCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Switches between Standard and Compact control spacing.</value></data>
+  <data name="AppearanceMotionCombo.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Choose motion level</value></data>
+  <data name="AppearanceMotionCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Follows Windows animation settings, reduces motion, or turns it off.</value></data>
+  <data name="AppearanceTextSizeCombo.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Choose text size step</value></data>
+  <data name="AppearanceTextSizeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Scales app text on top of Windows text scaling.</value></data>
+
+  <data name="SettingsNotifyLimit.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Limit reached</value></data>
+  <data name="SettingsNotifyLimit.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Notify when the charge limit is reached</value></data>
+  <data name="SettingsNotifyLimit.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Shows a silent notification when charging stops at your limit.</value></data>
+  <data name="SettingsNotifyPlugInTip" xml:space="preserve"><value>Notify when battery drops to {0}%</value></data>
+  <data name="SettingsNotifyPlugInHelp" xml:space="preserve"><value>Shows a silent reminder to plug in when the battery reaches the low threshold.</value></data>
+  <data name="SettingsNotifyTopUp.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Top-up finished</value></data>
+  <data name="SettingsNotifyTopUp.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Notify when a top-up finishes</value></data>
+  <data name="SettingsNotifyTopUp.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Shows a silent notification when a top-up ends and the limit is restored.</value></data>
+  <data name="SettingsBetaSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Help test charge limit on other brands (beta)</value></data>
+  <data name="SettingsBetaSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Opt in to beta charge-limit testing</value></data>
+  <data name="SettingsBetaSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Allows experimental charge-limit writes on unverified laptops that support read-back.</value></data>
+  <data name="SettingsCrashSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Send anonymous crash reports</value></data>
+  <data name="SettingsCrashSwitch.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Toggle anonymous crash reports</value></data>
+  <data name="SettingsCrashSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Sends scrubbed technical crash reports without personal files or identifiers.</value></data>
 </root>

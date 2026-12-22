@@ -127,6 +127,7 @@ public sealed class BatteryRing : UserControl
         _text.Text = _percent is int pct ? BatteryFormat.Percent(pct, format: "0") : BatteryFormat.None;
         string name = _text.Text + (_limit is int lim ? ", " + string.Format(Strings.Get("OverviewLimitTick"), lim) : string.Empty);
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(this, name);
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(this, Strings.Get("OverviewBatteryRingHelp"));
         ToolTipService.SetToolTip(this, _limit is null ? null : string.Format(Strings.Get("OverviewLimitTick"), _limit));
     }
 

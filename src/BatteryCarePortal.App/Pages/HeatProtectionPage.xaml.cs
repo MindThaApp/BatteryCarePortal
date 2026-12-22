@@ -1,10 +1,13 @@
+using BatteryCarePortal.Controls;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
+using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Shapes;
 using Portal.Core.Battery;
+using Portal.Core.UI;
 using Windows.UI;
 
 namespace BatteryCarePortal.Pages;
@@ -25,7 +28,7 @@ public sealed partial class HeatProtectionPage : Page
         WhatTitle.Text = Strings.Get("HeatWhatTitle");
         NotActiveText.Text = Strings.Get("HeatNotActive");
         Scale.SizeChanged += (_, _) => DrawScale();
-        ActualThemeChanged += (_, _) => DrawScale();
+        ThemeBrushes.WatchThemeAndContrast(this, DrawScale);
         Loaded += (_, _) =>
         {
             AppServices.Battery.SnapshotChanged += OnSnapshotChanged;
@@ -115,12 +118,13 @@ public sealed partial class HeatProtectionPage : Page
         double w = Scale.ActualWidth;
         if (m is null || m.TemperatureC is null || w < 100) return;
 
-        var hot = (Brush)Resources["HeatHotBrush"];
-        var hotSoft = (Brush)Resources["HeatHotSoftBrush"];
-        Brush accent = BatteryCarePortal.Controls.ThemeResources.Brush(this, "AccentFillColorDefaultBrush");
-        Brush track = BatteryCarePortal.Controls.ThemeResources.Brush(this, "ControlStrongStrokeColorDefaultBrush");
-        Brush text = BatteryCarePortal.Controls.ThemeResources.Brush(this, "TextFillColorSecondaryBrush");
-        Brush surface = BatteryCarePortal.Controls.ThemeResources.Brush(this, "CardBackgroundFillColorDefaultBrush");
+        bool hc = ThemeBrushes.IsHighContrast();
+        Brush accent = ThemeResources.Brush(this, hc ? "SystemControlHighlightAccentBrush" : "AccentFillColorDefaultBrush");
+        Brush track = ThemeResources.Brush(this, "ControlStrongStrokeColorDefaultBrush");
+        Brush text = ThemeResources.Brush(this, "TextFillColorSecondaryBrush");
+        Brush surface = ThemeResources.Brush(this, "CardBackgroundFillColorDefaultBrush");
+        Brush hot = hc ? ThemeResources.Brush(this, "TextFillColorPrimaryBrush") : ThemeResources.Brush(this, "SystemFillColorCautionBrush");
+        Brush hotSoft = hc ? surface : ThemeResources.Brush(this, "SystemFillColorCautionBackgroundBrush");
 
         const double pad = 20, barY = 26, barH = 8;
         double span = w - 2 * pad;
@@ -128,7 +132,7 @@ public sealed partial class HeatProtectionPage : Page
         double limit = pad + span * m.ThresholdFraction;
         Brush fill = m.Zone == HeatZone.Hot ? hot : accent;
 
-        Add(new Rectangle { Width = span, Height = barH, RadiusX = 4, RadiusY = 4, Fill = track, Opacity = 0.35 }, pad, barY);
+        Add(new Rectangle { Width = span, Height = barH, RadiusX = 4, RadiusY = 4, Fill = track, Opacity = hc ? 1.0 : 0.35 }, pad, barY);
         Add(new Rectangle { Width = Math.Max(0, pad + span - limit), Height = barH, RadiusX = 4, RadiusY = 4, Fill = hotSoft, Stroke = hot, StrokeThickness = 1 }, limit, barY);
         Add(new Rectangle { Width = Math.Max(0, now - pad), Height = barH, RadiusX = 4, RadiusY = 4, Fill = fill }, pad, barY);
         Add(new Rectangle { Width = 2, Height = 28, Fill = hot }, limit - 1, 16);
@@ -141,8 +145,11 @@ public sealed partial class HeatProtectionPage : Page
         foreach (int t in new[] { 20, 30, 40, 50, 60 })
             AddLabel(t == 60 ? "60 °C" : t.ToString(), pad + span * HeatProtectionModel.ScaleFraction(t), 66, text, center: true);
 
-        AutomationProperties.SetName(Scale, string.Format(Strings.Get("HeatScaleAria"),
-            BatteryFormat.Temperature(m.TemperatureC), BatteryFormat.Temperature(m.ThresholdC)));
+        string aria = string.Format(Strings.Get("HeatScaleAria"),
+            BatteryFormat.Temperature(m.TemperatureC), BatteryFormat.Temperature(m.ThresholdC));
+        AutomationProperties.SetName(Scale, aria);
+        ToolTipService.SetToolTip(Scale, aria);
+        AutomationProperties.SetHelpText(Scale, Strings.Get("HeatScaleHelp"));
     }
 
     private void Add(UIElement element, double x, double y)
@@ -155,6 +162,7 @@ public sealed partial class HeatProtectionPage : Page
     private void AddLabel(string content, double x, double y, Brush brush, bool center)
     {
         var label = new TextBlock { Text = content, Foreground = brush, FontSize = 12 };
+        AutomationProperties.SetAccessibilityView(label, AccessibilityView.Raw);
         label.Measure(new Windows.Foundation.Size(double.PositiveInfinity, double.PositiveInfinity));
         Add(label, center ? x - label.DesiredSize.Width / 2 : x, y);
     }

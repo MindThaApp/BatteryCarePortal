@@ -21,11 +21,13 @@
             <Setter Property="FontSize" Value="18" />
             <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="Typography.NumeralAlignment" Value="Tabular" />
+            <Setter Property="IsTextSelectionEnabled" Value="True" />
         </Style>
         <Style x:Key="TrayTileCaption" TargetType="TextBlock">
             <Setter Property="FontSize" Value="12" />
             <Setter Property="TextWrapping" Value="Wrap" />
             <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+            <Setter Property="IsTextSelectionEnabled" Value="True" />
         </Style>
         <Style x:Key="TrayTileError" TargetType="TextBlock" BasedOn="{StaticResource TrayTileCaption}">
             <Setter Property="Foreground" Value="{ThemeResource SystemFillColorCriticalBrush}" />
@@ -34,7 +36,7 @@
     </UserControl.Resources>
 
     <Grid x:Name="PaneRoot" CornerRadius="8" XYFocusKeyboardNavigation="Enabled">
-        <Border x:Name="PaneFill" CornerRadius="8" Opacity="0.82"
+        <Border x:Name="PaneFill" CornerRadius="8" Opacity="0.94"
                 Background="{ThemeResource SolidBackgroundFillColorBaseBrush}" />
         <Grid Margin="6">
             <Grid.RowDefinitions>
@@ -44,9 +46,9 @@
             </Grid.RowDefinitions>
 
             <StackPanel Padding="12,10,12,8" Spacing="2">
-                <TextBlock x:Name="HeaderText" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                <TextBlock x:Name="HeaderText" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                 <TextBlock x:Name="DeviceText" Style="{StaticResource CaptionTextBlockStyle}"
-                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" Visibility="Collapsed" />
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" IsTextSelectionEnabled="True" Visibility="Collapsed" />
             </StackPanel>
 
             <ScrollViewer Grid.Row="1" x:Name="TileScroll" VerticalScrollBarVisibility="Auto" VerticalScrollMode="Auto">

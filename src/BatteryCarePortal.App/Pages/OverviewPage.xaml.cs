@@ -1,3 +1,4 @@
+using BatteryCarePortal.Controls;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -69,7 +70,14 @@ public sealed partial class OverviewPage : Page
                 string pct = e.Percent is int p ? BatteryFormat.Percent(p, format: "0") : BatteryFormat.None;
                 return $"{e.Time:t}  {string.Format(Strings.Get("Today" + e.Kind), pct)}";
             }).ToList();
-            TodayEmpty.Content ??= BatteryCarePortal.Controls.EmptyState.Create("\uE9D9", Strings.Get("OverviewTodayEmptyTitle"), Strings.Get("OverviewTodayEmpty"), Strings.Get("OverviewTodayEmptyAction"), () => ((App)Application.Current).OpenPage("History"));
+            TodayEmpty.Content ??= EmptyState.Create(
+                "\uE9D9",
+                Strings.Get("OverviewTodayEmptyTitle"),
+                Strings.Get("OverviewTodayEmpty"),
+                Strings.Get("OverviewTodayEmptyAction"),
+                () => ((App)Application.Current).OpenPage("History"),
+                Strings.Get("OverviewTodayEmptyActionTip"),
+                Strings.Get("OverviewTodayEmptyActionHelp"));
             TodayEmpty.Visibility = events.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         }
         catch (Exception) { }
@@ -215,8 +223,7 @@ public sealed partial class OverviewPage : Page
         }
         catch (Exception ex)
         {
-            PpmInfo.Message = string.Format(Strings.Get("PpmOpenFailed"), ex.Message);
-            PpmInfo.IsOpen = true;
+            InfoBarHelper.Show(PpmInfo, InfoBarSeverity.Warning, string.Format(Strings.Get("PpmOpenFailed"), ex.Message));
         }
     }
 
@@ -226,8 +233,7 @@ public sealed partial class OverviewPage : Page
         try { await Windows.System.Launcher.LaunchUriAsync(new Uri(PowerPlanManagerLink.StoreUri)); }
         catch (Exception ex)
         {
-            PpmInfo.Message = string.Format(Strings.Get("PpmOpenFailed"), ex.Message);
-            PpmInfo.IsOpen = true;
+            InfoBarHelper.Show(PpmInfo, InfoBarSeverity.Warning, string.Format(Strings.Get("PpmOpenFailed"), ex.Message));
         }
     }
 
@@ -237,11 +243,7 @@ public sealed partial class OverviewPage : Page
         CopyButton.IsEnabled = SaveButton.IsEnabled = CheckAgainButton.IsEnabled = !busy;
     }
 
-    private void ShowInfo(InfoBarSeverity severity, string message)
-    {
-        ReportInfo.Severity = severity;
-        ReportInfo.Message = message;
-        ReportInfo.IsOpen = true;
-    }
+    private void ShowInfo(InfoBarSeverity severity, string message) =>
+        InfoBarHelper.Show(ReportInfo, severity, message);
 }
 

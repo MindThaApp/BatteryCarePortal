@@ -1,5 +1,6 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
+using Portal.Core.UI;
 
 namespace BatteryCarePortal.Controls;
 
@@ -9,13 +10,18 @@ namespace BatteryCarePortal.Controls;
 /// </summary>
 internal static class ThemeResources
 {
-    public static Brush Brush(FrameworkElement element, string key, Brush fallback) =>
-        Known(key, element.ActualTheme) ?? Find(Application.Current.Resources, key, element.ActualTheme) as Brush ?? fallback;
+    public static Brush Brush(FrameworkElement element, string key, Brush fallback)
+    {
+        if (ThemeBrushes.IsHighContrast())
+            return ThemeBrushes.TryGet(element, key) ?? fallback;
+        return Known(key, element.ActualTheme) ?? Find(Application.Current.Resources, key, element.ActualTheme) as Brush ?? fallback;
+    }
 
     // The control library's theme dictionaries are not reachable from code, so the generic lookup can still return the
     // application theme's brush. The neutral text and stroke colours drawn in code are pinned here per theme.
     private static Brush? Known(string key, ElementTheme theme)
     {
+        if (ThemeBrushes.IsHighContrast()) return null;
         bool light = theme == ElementTheme.Light;
         Windows.UI.Color? color = key switch
         {
@@ -28,9 +34,13 @@ internal static class ThemeResources
         return color is { } c ? new SolidColorBrush(c) : null;
     }
 
-    public static Brush Brush(FrameworkElement element, string key) =>
-        Known(key, element.ActualTheme) ?? Find(Application.Current.Resources, key, element.ActualTheme) as Brush
-        ?? (Brush)Application.Current.Resources[key];
+    public static Brush Brush(FrameworkElement element, string key)
+    {
+        if (ThemeBrushes.IsHighContrast())
+            return ThemeBrushes.TryGet(element, key) ?? (Brush)Application.Current.Resources[key];
+        return Known(key, element.ActualTheme) ?? Find(Application.Current.Resources, key, element.ActualTheme) as Brush
+            ?? (Brush)Application.Current.Resources[key];
+    }
 
     private static object? Find(ResourceDictionary dictionary, string key, ElementTheme theme)
     {

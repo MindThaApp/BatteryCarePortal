@@ -4,6 +4,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Portal.Core.Battery;
+using Portal.Core.UI;
 
 namespace BatteryCarePortal;
 
@@ -17,15 +18,21 @@ internal sealed class WhatsNewWindow : Window
     {
         AppIcon.Apply(this);
         Title = Strings.Get("WhatsNewTitle");
+        var layout = new Grid { Padding = new Thickness(24), RowSpacing = 12 };
         var cards = new StackPanel { Spacing = 8 };
-        foreach (WhatsNewCard card in release.Cards) cards.Children.Add(BuildCard(card));
+        var cardBorders = new List<Border>();
+        foreach (WhatsNewCard card in release.Cards)
+        {
+            Border b = BuildCard(card);
+            cardBorders.Add(b);
+            cards.Children.Add(b);
+        }
 
         var close = new Button { Content = Strings.Get("WhatsNewClose"), Style = (Style)Application.Current.Resources["AccentButtonStyle"], HorizontalAlignment = HorizontalAlignment.Right };
         Microsoft.UI.Xaml.Controls.ToolTipService.SetToolTip(close, Strings.Get("WhatsNewCloseTip"));
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(close, Strings.Get("WhatsNewCloseHelp"));
         close.Click += (_, _) => Close();
 
-        var layout = new Grid { Padding = new Thickness(24), RowSpacing = 12 };
         layout.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Auto) });
         layout.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
         layout.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Auto) });
@@ -47,6 +54,16 @@ internal sealed class WhatsNewWindow : Window
 
         Content = layout;
         AppAppearance.AttachExtra(this, layout);
+        ThemeBrushes.WatchThemeAndContrast(layout, () =>
+        {
+            var bg = ThemeBrushes.Get(layout, "CardBackgroundFillColorDefaultBrush");
+            var stroke = ThemeBrushes.Get(layout, "CardStrokeColorDefaultBrush");
+            foreach (Border b in cardBorders)
+            {
+                b.Background = bg;
+                b.BorderBrush = stroke;
+            }
+        });
         if (AppWindow.Presenter is OverlappedPresenter presenter) { presenter.IsMaximizable = false; presenter.IsMinimizable = false; }
         WindowPlacement.CenterOn(this, owner, WidthDip, HeightDip);
     }
@@ -55,7 +72,7 @@ internal sealed class WhatsNewWindow : Window
     {
         var body = new StackPanel { Spacing = 4 };
         body.Children.Add(new TextBlock { Text = card.Title, Style = (Style)Application.Current.Resources["BodyStrongTextBlockStyle"], TextWrapping = TextWrapping.Wrap });
-        body.Children.Add(new TextBlock { Text = card.Text, TextWrapping = TextWrapping.Wrap });
+        body.Children.Add(new TextBlock { Text = card.Text, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true });
         if (card.Page.Length > 0)
         {
             var show = new HyperlinkButton { Content = Strings.Get("WhatsNewShowMe"), Padding = new Thickness(0) };
@@ -71,8 +88,6 @@ internal sealed class WhatsNewWindow : Window
             Padding = new Thickness(16, 12, 16, 12),
             CornerRadius = (CornerRadius)Application.Current.Resources["BcpCardRadius"],
             BorderThickness = new Thickness(1),
-            Background = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["CardBackgroundFillColorDefaultBrush"],
-            BorderBrush = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["CardStrokeColorDefaultBrush"],
             Child = body,
         };
     }

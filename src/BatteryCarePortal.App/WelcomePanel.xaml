@@ -31,7 +31,7 @@
 
         <Grid x:Name="Pages">
             <!-- Step 1: why a charge limit helps, and this laptop -->
-            <ScrollViewer x:Name="Page0" VerticalScrollBarVisibility="Auto" IsTabStop="True">
+            <ScrollViewer x:Name="Page0" x:Uid="WelcomePage0" VerticalScrollBarVisibility="Auto">
                 <Grid x:Name="Page0Content"><StackPanel Padding="32,24,32,16" Spacing="16" VerticalAlignment="Top">
                     <Grid x:Name="Hero0" MinHeight="104">
                         <Border x:Name="Tint0" Opacity="0.14" CornerRadius="{ThemeResource BcpCardRadius}"
@@ -40,20 +40,20 @@
                         <Viewbox x:Name="RingHost" Height="88" Margin="8" AutomationProperties.AccessibilityView="Raw" />
                     </Grid>
                     <TextBlock x:Name="TitleText" Style="{StaticResource WelcomeTitleStyle}" AutomationProperties.HeadingLevel="Level1" />
-                    <TextBlock x:Name="BodyText" Style="{StaticResource WelcomeBodyStyle}" />
+                    <TextBlock x:Name="BodyText" Style="{StaticResource WelcomeBodyStyle}" IsTextSelectionEnabled="True" />
                     <Border Style="{StaticResource WelcomeCardStyle}">
                         <StackPanel Spacing="4">
                             <TextBlock x:Name="DeviceTitle" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap"
-                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                            <TextBlock x:Name="DeviceText" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                            <TextBlock x:Name="DetailText" TextWrapping="Wrap" />
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" IsTextSelectionEnabled="True" />
+                            <TextBlock x:Name="DeviceText" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                            <TextBlock x:Name="DetailText" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                         </StackPanel>
                     </Border>
                 </StackPanel></Grid>
             </ScrollViewer>
 
             <!-- Step 2: pick a limit; nothing is applied until the button is pressed -->
-            <ScrollViewer x:Name="Page1" VerticalScrollBarVisibility="Auto" IsTabStop="True" Visibility="Collapsed">
+            <ScrollViewer x:Name="Page1" x:Uid="WelcomePage1" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
                 <StackPanel Padding="32,24,32,16" Spacing="16">
                     <Grid x:Name="Hero1" MinHeight="104">
                         <Border x:Name="Tint1" Opacity="0.14" CornerRadius="{ThemeResource BcpCardRadius}"
@@ -64,40 +64,40 @@
                                   AutomationProperties.AccessibilityView="Raw" />
                     </Grid>
                     <TextBlock x:Name="LimitHeading" Style="{StaticResource WelcomeTitleStyle}" AutomationProperties.HeadingLevel="Level1" />
-                    <TextBlock x:Name="LimitBody" Style="{StaticResource WelcomeBodyStyle}" />
+                    <TextBlock x:Name="LimitBody" Style="{StaticResource WelcomeBodyStyle}" IsTextSelectionEnabled="True" />
                     <Border x:Name="LimitPanel" Style="{StaticResource WelcomeCardStyle}" Visibility="Collapsed">
                         <StackPanel Spacing="10">
                             <StackPanel Orientation="Horizontal" Spacing="12">
                                 <TextBlock x:Name="LimitValue" FontSize="40" FontWeight="SemiBold" VerticalAlignment="Center"
-                                           Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                           Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" IsTextSelectionEnabled="True" />
                                 <TextBlock x:Name="LimitValueCaption" TextWrapping="Wrap" MaxWidth="360" VerticalAlignment="Center"
-                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" IsTextSelectionEnabled="True" />
                             </StackPanel>
-                            <TextBlock x:Name="LimitText" TextWrapping="Wrap" />
+                            <TextBlock x:Name="LimitText" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                             <StackPanel Orientation="Horizontal" Spacing="12">
                                 <Button x:Name="ActionButton" x:Uid="WelcomeActionBtn" Click="OnAction" />
-                                <ProgressRing x:Name="BusyRing" IsActive="False" Width="20" Height="20" />
+                                <ProgressRing x:Name="BusyRing" x:Uid="WelcomeBusyRing" IsActive="False" Width="20" Height="20" />
                             </StackPanel>
                             <InfoBar x:Name="ResultInfo" IsOpen="False" IsClosable="False" />
                         </StackPanel>
                     </Border>
                     <Border x:Name="UnavailablePanel" Style="{StaticResource WelcomeCardStyle}" Visibility="Collapsed">
                         <StackPanel Spacing="4">
-                            <TextBlock x:Name="UnavailableTitle" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                            <TextBlock x:Name="UnavailableText" TextWrapping="Wrap" />
+                            <TextBlock x:Name="UnavailableTitle" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                            <TextBlock x:Name="UnavailableText" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                         </StackPanel>
                     </Border>
                     <Border x:Name="PpmPanel" Style="{StaticResource WelcomeCardStyle}" Visibility="Collapsed">
                         <StackPanel Spacing="4">
-                            <TextBlock x:Name="PpmTitle" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                            <TextBlock x:Name="PpmText" TextWrapping="Wrap" />
+                            <TextBlock x:Name="PpmTitle" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                            <TextBlock x:Name="PpmText" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                         </StackPanel>
                     </Border>
                 </StackPanel>
             </ScrollViewer>
 
             <!-- Step 3: where the tray is, and your choices -->
-            <ScrollViewer x:Name="Page2" VerticalScrollBarVisibility="Auto" IsTabStop="True" Visibility="Collapsed">
+            <ScrollViewer x:Name="Page2" x:Uid="WelcomePage2" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
                 <StackPanel Padding="32,24,32,16" Spacing="12">
                     <Grid x:Name="Hero2" MinHeight="104">
                         <Border x:Name="Tint2" Opacity="0.14" CornerRadius="{ThemeResource BcpCardRadius}"
@@ -108,20 +108,20 @@
                                 Background="{ThemeResource LayerFillColorDefaultBrush}"
                                 BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}">
                             <StackPanel Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
-                                <FontIcon Glyph="&#xE70E;" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <FontIcon Glyph="&#xE70E;" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" AutomationProperties.AccessibilityView="Raw" />
                                 <Border Padding="8,6" CornerRadius="{ThemeResource BcpCardRadius}" BorderThickness="1"
                                         Background="{ThemeResource SubtleFillColorSecondaryBrush}"
                                         BorderBrush="{ThemeResource AccentFillColorDefaultBrush}">
-                                    <FontIcon Glyph="&#xE83F;" FontSize="18" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                    <FontIcon Glyph="&#xE83F;" FontSize="18" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" AutomationProperties.AccessibilityView="Raw" />
                                 </Border>
-                                <FontIcon Glyph="&#xE701;" FontSize="14" Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
-                                <FontIcon Glyph="&#xE767;" FontSize="14" Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
-                                <TextBlock Text="12:30" FontSize="12" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                                <FontIcon Glyph="&#xE701;" FontSize="14" Foreground="{ThemeResource TextFillColorPrimaryBrush}" AutomationProperties.AccessibilityView="Raw" />
+                                <FontIcon Glyph="&#xE767;" FontSize="14" Foreground="{ThemeResource TextFillColorPrimaryBrush}" AutomationProperties.AccessibilityView="Raw" />
+                                <TextBlock Text="12:30" FontSize="12" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorPrimaryBrush}" AutomationProperties.AccessibilityView="Raw" />
                             </StackPanel>
                         </Border>
                     </Grid>
                     <TextBlock x:Name="TrayTitle" Style="{StaticResource WelcomeTitleStyle}" AutomationProperties.HeadingLevel="Level1" />
-                    <TextBlock x:Name="TrayText" Style="{StaticResource WelcomeBodyStyle}" />
+                    <TextBlock x:Name="TrayText" Style="{StaticResource WelcomeBodyStyle}" IsTextSelectionEnabled="True" />
 
                     <Border x:Name="CrashPanel" Style="{StaticResource WelcomeCardStyle}" Padding="16,10">
                         <Grid ColumnSpacing="12">
@@ -130,16 +130,15 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock x:Name="CrashLine" TextWrapping="Wrap" />
-                                <HyperlinkButton x:Name="CrashLink" x:Uid="WelcomeCrashLink" Padding="0" HorizontalAlignment="Left"
-                                                 AutomationProperties.Name="What's sent">
+                                <TextBlock x:Name="CrashLine" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                <HyperlinkButton x:Name="CrashLink" x:Uid="WelcomeCrashLink" Padding="0" HorizontalAlignment="Left">
                                     <FlyoutBase.AttachedFlyout>
                                         <Flyout Placement="Bottom" ShouldConstrainToRootBounds="True">
                                             <StackPanel Spacing="10" Width="340" Padding="4">
-                                                <TextBlock x:Name="CrashFlyoutTitle" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                                                <TextBlock x:Name="CrashSentText" TextWrapping="Wrap" />
-                                                <TextBlock x:Name="CrashNotSentText" TextWrapping="Wrap" />
-                                                <TextBlock x:Name="CrashRetentionText" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                                                <TextBlock x:Name="CrashFlyoutTitle" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                                <TextBlock x:Name="CrashSentText" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                                <TextBlock x:Name="CrashNotSentText" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                                                <TextBlock x:Name="CrashRetentionText" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorPrimaryBrush}" IsTextSelectionEnabled="True" />
                                                 <HyperlinkButton x:Name="CrashPrivacyLink" x:Uid="WelcomeCrashPrivacyLink" Padding="0" HorizontalAlignment="Left" Click="OnCrashWhatsSent" />
                                             </StackPanel>
                                         </Flyout>
@@ -157,11 +156,11 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock x:Name="StartupTitle" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                                <TextBlock x:Name="StartupTitle" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                                 <TextBlock x:Name="StartupText" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}"
-                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" IsTextSelectionEnabled="True" />
                                 <TextBlock x:Name="StartupDetail" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}"
-                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" IsTextSelectionEnabled="True" />
                             </StackPanel>
                             <ToggleSwitch x:Name="StartupSwitch" Grid.Column="1" MinWidth="0" OnContent="" OffContent="" Toggled="OnStartupToggled" />
                         </Grid>
@@ -176,16 +175,16 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock x:Name="NotifyTitle" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                                <TextBlock x:Name="NotifyTitle" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                                 <TextBlock x:Name="NotifyText" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}"
-                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" IsTextSelectionEnabled="True" />
                             </StackPanel>
                             <ToggleSwitch x:Name="NotifySwitch" Grid.Column="1" MinWidth="0" OnContent="" OffContent="" Toggled="OnNotifyToggled" />
                         </Grid>
                     </Border>
                     <InfoBar x:Name="PrefsInfo" IsOpen="False" IsClosable="False" />
                     <TextBlock x:Name="FreeText" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}"
-                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" IsTextSelectionEnabled="True" />
                 </StackPanel>
             </ScrollViewer>
             <Grid x:Name="MoreCue" VerticalAlignment="Bottom" Height="56" IsHitTestVisible="False" Visibility="Collapsed">

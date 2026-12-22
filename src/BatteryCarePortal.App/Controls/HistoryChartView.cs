@@ -5,6 +5,7 @@ using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Shapes;
 using Portal.Core.Battery;
+using Portal.Core.UI;
 
 namespace BatteryCarePortal.Controls;
 
@@ -30,7 +31,7 @@ internal sealed class HistoryChartView : Grid
     private const double PlotHeight = 180;
     private const double TickLabelWidth = 56;
 
-    private readonly TextBlock _hover = new() { TextWrapping = TextWrapping.Wrap, Style = (Style)Application.Current.Resources["CaptionTextBlockStyle"] };
+    private readonly TextBlock _hover = new() { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true, Style = (Style)Application.Current.Resources["CaptionTextBlockStyle"] };
     private readonly Canvas _labels = new() { Height = PlotHeight, Width = TickLabelWidth };
     private readonly Canvas _plot = new() { Height = PlotHeight, Background = new SolidColorBrush(Windows.UI.Color.FromArgb(1, 0, 0, 0)) };
     private readonly TextBlock _start = new(), _middle = new() { HorizontalAlignment = HorizontalAlignment.Center }, _end = new() { HorizontalAlignment = HorizontalAlignment.Right };
@@ -54,10 +55,7 @@ internal sealed class HistoryChartView : Grid
         axis.ColumnDefinitions.Add(new ColumnDefinition());
         axis.ColumnDefinitions.Add(new ColumnDefinition());
         foreach (TextBlock t in new[] { _start, _middle, _end })
-        {
             t.Style = (Style)Application.Current.Resources["CaptionTextBlockStyle"];
-            t.Foreground = Secondary();
-        }
         SetColumn(_start, 0); SetColumn(_middle, 1); SetColumn(_end, 2);
         axis.Children.Add(_start); axis.Children.Add(_middle); axis.Children.Add(_end);
         Place(axis, 2, 1);
@@ -65,7 +63,7 @@ internal sealed class HistoryChartView : Grid
         _plot.SizeChanged += (_, _) => Draw();
         _plot.PointerMoved += OnPointerMoved;
         _plot.PointerExited += (_, _) => _hover.Text = _data?.Summary ?? "";
-        ActualThemeChanged += (_, _) => Draw();
+        ThemeBrushes.WatchThemeAndContrast(this, Draw);
     }
 
     public void SetData(ChartData data)
@@ -76,6 +74,8 @@ internal sealed class HistoryChartView : Grid
         _end.Text = data.EndLabel;
         _hover.Text = data.Summary;
         AutomationProperties.SetName(_plot, data.Summary);
+        ToolTipService.SetToolTip(_plot, data.Summary);
+        AutomationProperties.SetHelpText(_plot, Strings.Get("HistoryChartHelp"));
         Draw();
     }
 
@@ -92,12 +92,13 @@ internal sealed class HistoryChartView : Grid
     {
         _plot.Children.Clear();
         _labels.Children.Clear();
+        Brush text = Secondary();
+        _start.Foreground = _middle.Foreground = _end.Foreground = text;
         double w = _plot.ActualWidth;
         if (_data is not { } d || w < 40) return;
 
         Brush grid = ThemeResources.Brush(this, "ControlStrongStrokeColorDefaultBrush");
         Brush accent = ThemeResources.Brush(this, "AccentFillColorDefaultBrush");
-        Brush text = Secondary();
         const double inset = 8;
         double h = PlotHeight - 2 * inset;
         double Y(double value) => inset + h * (1 - d.Scale.Fraction(value));

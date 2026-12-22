@@ -1,12 +1,14 @@
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
+using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Portal.Core.Battery;
 using Portal.Core.Theming;
 using Portal.Core.Tray;
+using Portal.Core.UI;
 using VirtualKey = Windows.System.VirtualKey;
 
 namespace BatteryCarePortal;
@@ -34,7 +36,7 @@ public sealed partial class TrayFlyoutPanel : UserControl
     private readonly Dictionary<string, Tile> _tiles = new();
     private readonly ToggleSwitch _limitSwitch = new() { OnContent = "", OffContent = "", MinWidth = 0 };
     private readonly ProgressRing _busyRing = new() { IsActive = false, Width = 20, Height = 20 };
-    private readonly TextBlock _failedText = new();
+    private readonly TextBlock _failedText = new() { IsTextSelectionEnabled = true };
     private readonly Button _topUpButton = new() { HorizontalAlignment = HorizontalAlignment.Stretch };
     private readonly Button _stopTopUpButton = new() { HorizontalAlignment = HorizontalAlignment.Stretch };
     private readonly DispatcherQueueTimer _timer;
@@ -82,13 +84,23 @@ public sealed partial class TrayFlyoutPanel : UserControl
         _topUpButton.Style = (Style)Resources["TrayAccentButton"];
         _topUpButton.Click += OnTopUp;
         AutomationProperties.SetName(_topUpButton, Strings.Get("FlyoutTopUp"));
+        ToolTipService.SetToolTip(_topUpButton, Strings.Get("FlyoutTopUpTip"));
+        AutomationProperties.SetHelpText(_topUpButton, Strings.Get("FlyoutTopUpHelp"));
         _stopTopUpButton.Content = Strings.Get("FlyoutStopTopUp");
         _stopTopUpButton.Click += OnStopTopUp;
         AutomationProperties.SetName(_stopTopUpButton, Strings.Get("FlyoutStopTopUp"));
+        ToolTipService.SetToolTip(_stopTopUpButton, Strings.Get("FlyoutStopTopUpTip"));
+        AutomationProperties.SetHelpText(_stopTopUpButton, Strings.Get("FlyoutStopTopUpHelp"));
         _limitSwitch.Toggled += OnLimitToggled;
         AutomationProperties.SetName(_limitSwitch, Strings.Get("FlyoutLimitTitle"));
+        ToolTipService.SetToolTip(_limitSwitch, Strings.Get("FlyoutLimitTip"));
+        AutomationProperties.SetHelpText(_limitSwitch, Strings.Get("FlyoutLimitHelp"));
+        AutomationProperties.SetName(_busyRing, Strings.Get("ChargeBusyRingName"));
+        AutomationProperties.SetHelpText(_busyRing, Strings.Get("ChargeBusyRingHelp"));
         _failedText.Style = (Style)Resources["TrayTileError"];
         _failedText.Visibility = Visibility.Collapsed;
+        AutomationProperties.SetLiveSetting(_failedText, AutomationLiveSetting.Assertive);
+        ThemeBrushes.WatchThemeAndContrast(this, RefreshIfShown);
 
         var limitExtra = new StackPanel { Spacing = 6 };
         limitExtra.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _limitSwitch, _busyRing } });
@@ -124,7 +136,10 @@ public sealed partial class TrayFlyoutPanel : UserControl
         tile.Value = new TextBlock { Style = (Style)Resources["TrayTileValue"] };
         tile.Caption = new TextBlock { Style = (Style)Resources["TrayTileCaption"] };
         tile.ShowSwitch = new ToggleSwitch { OnContent = "", OffContent = "", MinWidth = 0, Visibility = Visibility.Collapsed, VerticalAlignment = VerticalAlignment.Top };
-        AutomationProperties.SetName(tile.ShowSwitch, string.Format(Strings.Get("TrayShowTile"), tile.TitleText));
+        string showName = string.Format(Strings.Get("TrayShowTile"), tile.TitleText);
+        AutomationProperties.SetName(tile.ShowSwitch, showName);
+        ToolTipService.SetToolTip(tile.ShowSwitch, showName);
+        AutomationProperties.SetHelpText(tile.ShowSwitch, string.Format(Strings.Get("TrayShowTileHelp"), tile.TitleText));
         tile.ShowSwitch.Toggled += (_, _) =>
         {
             if (_updating) return;
@@ -159,7 +174,7 @@ public sealed partial class TrayFlyoutPanel : UserControl
         tile.Host = new ContentControl
         {
             Content = tile.Card,
-            IsTabStop = true,
+            IsTabStop = false,
             UseSystemFocusVisuals = true,
             HorizontalContentAlignment = HorizontalAlignment.Stretch,
             HorizontalAlignment = HorizontalAlignment.Stretch,
@@ -187,7 +202,7 @@ public sealed partial class TrayFlyoutPanel : UserControl
             _ => ElementTheme.Default,
         };
         TextSizeStep = appearance.TextSize;
-        PaneFill.Opacity = solid ? 1 : 0.82;
+        PaneFill.Opacity = solid ? 1 : 0.94;
         double radius = appearance.Corners == CornerChoice.Square ? 0 : 8;
         PaneRoot.CornerRadius = new CornerRadius(radius);
         PaneFill.CornerRadius = new CornerRadius(radius);
@@ -217,10 +232,15 @@ public sealed partial class TrayFlyoutPanel : UserControl
     {
         EditButton.Content = Strings.Get(IsEditing ? "TrayDoneEditing" : "TrayEditWidgets");
         AutomationProperties.SetName(EditButton, Strings.Get(IsEditing ? "TrayDoneEditing" : "TrayEditWidgets"));
+        string reorderTip = Strings.Get("TrayTileReorderTip");
+        string reorderHelp = Strings.Get("TrayTileReorderHelp");
         _updating = true;
         foreach (Tile t in _tiles.Values)
         {
             bool visible = _layout.IsVisible(t.Id);
+            t.Host.IsTabStop = IsEditing;
+            ToolTipService.SetToolTip(t.Host, IsEditing ? reorderTip : null);
+            AutomationProperties.SetHelpText(t.Host, IsEditing ? reorderHelp : null);
             t.ShowSwitch.Visibility = IsEditing ? Visibility.Visible : Visibility.Collapsed;
             t.ShowSwitch.IsOn = visible;
             t.Card.Opacity = IsEditing && !visible ? 0.5 : 1;
@@ -306,11 +326,25 @@ public sealed partial class TrayFlyoutPanel : UserControl
         return null;
     }
 
-    /// <summary>First tile gets the focus when the pop-up opens, so Up/Down work straight away.</summary>
+    /// <summary>First focusable control gets the focus when the pop-up opens, so keyboard navigation works straight away.</summary>
     public void FocusFirst()
     {
+        if (IsEditing)
+        {
+            foreach ((string id, _) in _layout.Items)
+                if (_tiles[id].Host.Parent is not null && _tiles[id].Host.Focus(FocusState.Keyboard)) return;
+        }
         foreach ((string id, _) in _layout.Items)
-            if (_tiles[id].Host.Parent is not null && _tiles[id].Host.Focus(FocusState.Keyboard)) return;
+        {
+            Tile t = _tiles[id];
+            if (t.Host.Parent is null) continue;
+            if (id == TrayTileLayout.Limit && _limitSwitch.IsEnabled && _limitSwitch.Focus(FocusState.Keyboard)) return;
+            if (id == TrayTileLayout.TopUp)
+            {
+                if (_topUpButton.Visibility == Visibility.Visible && _topUpButton.IsEnabled && _topUpButton.Focus(FocusState.Keyboard)) return;
+                if (_stopTopUpButton.Visibility == Visibility.Visible && _stopTopUpButton.IsEnabled && _stopTopUpButton.Focus(FocusState.Keyboard)) return;
+            }
+        }
         OpenButton.Focus(FocusState.Keyboard);
     }
 
@@ -446,14 +480,27 @@ public sealed partial class TrayFlyoutPanel : UserControl
         AutomationProperties.SetName(t.Host, caption.Length > 0 ? $"{t.TitleText}, {value}, {caption}" : $"{t.TitleText}, {value}");
         if (selected)
         {
-            Windows.UI.Color accent = AccentColor();
-            t.Card.Background = new SolidColorBrush(accent) { Opacity = 0.18 };
-            t.Card.BorderBrush = new SolidColorBrush(accent);
+            if (ThemeBrushes.IsHighContrast())
+            {
+                t.Card.ClearValue(Border.BackgroundProperty);
+                t.Card.BorderBrush = ThemeBrushes.Get(this, "SystemControlHighlightAccentBrush");
+                t.Card.BorderThickness = new Thickness(2);
+            }
+            else
+            {
+                Windows.UI.Color accent = AccentColor();
+                bool dark = ActualTheme == ElementTheme.Dark;
+                (double opacity, Rgb borderRgb) = AccentPalette.ResolveTileSelection(new Rgb(accent.R, accent.G, accent.B), dark);
+                t.Card.Background = new SolidColorBrush(accent) { Opacity = opacity };
+                t.Card.BorderBrush = new SolidColorBrush(Windows.UI.Color.FromArgb(255, borderRgb.R, borderRgb.G, borderRgb.B));
+                t.Card.ClearValue(Border.BorderThicknessProperty);
+            }
         }
         else
         {
             t.Card.ClearValue(Border.BackgroundProperty);
             t.Card.ClearValue(Border.BorderBrushProperty);
+            t.Card.ClearValue(Border.BorderThicknessProperty);
         }
     }
 
@@ -550,6 +597,7 @@ public sealed partial class TrayFlyoutPanel : UserControl
         }
         _failedText.Text = text;
         _failedText.Visibility = Visibility.Visible;
+        FrameworkElementAutomationPeer.FromElement(_failedText)?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
     }
 
     private void OnOpen(object sender, RoutedEventArgs e) => OpenRequested?.Invoke();

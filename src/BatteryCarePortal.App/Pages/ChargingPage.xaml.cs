@@ -1,3 +1,4 @@
+using BatteryCarePortal.Controls;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Portal.Core.Battery;
@@ -151,19 +152,22 @@ public sealed partial class ChargingPage : Page
         {
             case Notice.NeedsReapply:
                 NoticeInfo.Title = Strings.Get("ChargeNoticeReapplyTitle");
-                NoticeInfo.Message = Strings.Get(intent!.ReapplyFailed ? "ChargeNoticeReapplyFailedText" : "ChargeNoticeReapplyText");
+                NoticeMessageText.Text = Strings.Get(intent!.ReapplyFailed ? "ChargeNoticeReapplyFailedText" : "ChargeNoticeReapplyText");
                 NoticePrimaryButton.Content = Strings.Get("ChargeNoticePutBack");
                 NoticeSecondaryButton.Visibility = Visibility.Collapsed;
                 break;
             case Notice.ChangedElsewhere:
                 NoticeInfo.Title = Strings.Get("ChargeNoticeChangedTitle");
-                NoticeInfo.Message = AppServices.LastReapply?.Message ?? string.Empty;
+                NoticeMessageText.Text = AppServices.LastReapply?.Message ?? string.Empty;
                 NoticePrimaryButton.Content = Strings.Get("ChargeNoticeUseApp");
                 NoticeSecondaryButton.Content = Strings.Get("ChargeNoticeKeepLaptop");
                 NoticeSecondaryButton.Visibility = Visibility.Visible;
                 break;
         }
+        NoticeInfo.Message = string.Empty;
         NoticeInfo.IsOpen = _notice != Notice.None;
+        if (_notice != Notice.None)
+            InfoBarHelper.Announce(NoticeInfo, NoticeMessageText, NoticeInfo.Severity, $"{NoticeInfo.Title}. {NoticeMessageText.Text}");
     }
 
     private int? CurrentValue() => AppServices.Charge?.Capabilities.Kind switch
@@ -200,7 +204,7 @@ public sealed partial class ChargingPage : Page
         {
             XamlRoot = XamlRoot,
             Title = Strings.Get("ChargeRestoreConfirmTitle"),
-            Content = Strings.Get("ChargeRestoreConfirmText"),
+            Content = new TextBlock { Text = Strings.Get("ChargeRestoreConfirmText"), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true },
             PrimaryButtonText = Strings.Get("ChargeRestoreConfirmYes"),
             CloseButtonText = Strings.Get("DialogCancel"),
             DefaultButton = ContentDialogButton.Close,
@@ -294,12 +298,8 @@ public sealed partial class ChargingPage : Page
         }
     }
 
-    private void ShowStatus(InfoBarSeverity severity, string message)
-    {
-        StatusInfo.Severity = severity;
-        StatusInfo.Message = message;
-        StatusInfo.IsOpen = true;
-    }
+    private void ShowStatus(InfoBarSeverity severity, string message) =>
+        InfoBarHelper.Show(StatusInfo, severity, message);
 
     private void SetBusy(bool busy)
     {

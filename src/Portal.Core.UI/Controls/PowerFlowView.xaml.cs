@@ -45,6 +45,9 @@ public sealed partial class PowerFlowView : UserControl
         ChargerCaption.Text = Localization.Get("PowerFlowCharger");
         SystemCaption.Text = Localization.Get("PowerFlowSystem");
         BatteryCaption.Text = Localization.Get("PowerFlowBattery");
+        IsTabStop = true;
+        UseSystemFocusVisuals = true;
+        AutomationProperties.SetHelpText(this, Localization.Get("PowerFlowLegend"));
 
         Loaded += OnLoaded;
         Unloaded += OnUnloaded;
@@ -239,6 +242,7 @@ public sealed partial class PowerFlowView : UserControl
         }
         string summary = string.Join("\n", lines);
         AutomationProperties.SetName(this, summary);
+        AutomationProperties.SetHelpText(this, Localization.Get("PowerFlowLegend"));
         ToolTipService.SetToolTip(this, summary + "\n\n" + Localization.Get("PowerFlowLegend"));
     }
 

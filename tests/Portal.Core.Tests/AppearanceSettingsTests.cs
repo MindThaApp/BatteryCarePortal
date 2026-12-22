@@ -100,4 +100,33 @@ public class AppearanceSettingsTests
     {
         Assert.Null(AccentPalette.Resolve(AccentChoice.Windows, darkTheme: false));
     }
+
+    [Theory]
+    [InlineData(0x00, 0x78, 0xD4, false)]
+    [InlineData(0x00, 0x78, 0xD4, true)]
+    [InlineData(0xFF, 0xF7, 0x00, false)]
+    [InlineData(0xFF, 0xF7, 0x00, true)]
+    [InlineData(0x00, 0x18, 0x40, false)]
+    [InlineData(0x00, 0x18, 0x40, true)]
+    [InlineData(0xFF, 0xFF, 0xFF, false)]
+    [InlineData(0xFF, 0xFF, 0xFF, true)]
+    [InlineData(0x00, 0x00, 0x00, false)]
+    [InlineData(0x00, 0x00, 0x00, true)]
+    public void Active_tray_tile_selection_preserves_contrast_for_secondary_and_critical_text(byte r, byte g, byte b, bool darkTheme)
+    {
+        var accent = new Rgb(r, g, b);
+        (double opacity, Rgb border) = AccentPalette.ResolveTileSelection(accent, darkTheme);
+
+        Rgb surface = darkTheme ? new Rgb(0x2D, 0x2D, 0x2D) : new Rgb(0xFC, 0xFC, 0xFC);
+        Rgb bg = ColorMath.Composite(Argb.From(accent, opacity), surface);
+        Rgb secondary = darkTheme
+            ? ColorMath.Composite(new Argb(0xC5, 0xFF, 0xFF, 0xFF), surface)
+            : ColorMath.Composite(new Argb(0x9E, 0, 0, 0), surface);
+        Rgb critical = darkTheme ? new Rgb(0xFF, 0x99, 0xA4) : new Rgb(0xC4, 0x2B, 0x1C);
+
+        Assert.True(opacity is >= 0.04 and <= 0.18);
+        Assert.True(ColorMath.ContrastRatio(secondary, bg) >= ColorMath.AaTextRatio);
+        Assert.True(ColorMath.ContrastRatio(critical, bg) >= ColorMath.AaTextRatio);
+        Assert.True(ColorMath.ContrastRatio(border, surface) >= ColorMath.AaLargeRatio);
+    }
 }

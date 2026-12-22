@@ -19,7 +19,7 @@
         <NavigationView.PaneFooter>
             <Border x:Name="SimulatedBadge" Visibility="Collapsed" Margin="12,0,12,8" Padding="8,4" CornerRadius="4"
                     Background="{ThemeResource SystemFillColorCautionBackgroundBrush}">
-                <TextBlock x:Uid="OverviewSimulated" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
+                <TextBlock x:Uid="OverviewSimulated" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
             </Border>
         </NavigationView.PaneFooter>
         <NavigationView.FooterMenuItems>

@@ -1,4 +1,6 @@
+using BatteryCarePortal.Controls;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 
 namespace BatteryCarePortal.Pages;
@@ -69,12 +71,8 @@ public sealed partial class SettingsPage : Page
         catch (Exception ex) { ShowAboutFailure(ex); }
     }
 
-    private void ShowAboutFailure(Exception ex)
-    {
-        StatusInfo.Severity = InfoBarSeverity.Warning;
-        StatusInfo.Message = string.Format(Strings.Get("SettingsAboutFailed"), ex.Message);
-        StatusInfo.IsOpen = true;
-    }
+    private void ShowAboutFailure(Exception ex) =>
+        InfoBarHelper.Show(StatusInfo, InfoBarSeverity.Warning, string.Format(Strings.Get("SettingsAboutFailed"), ex.Message));
 
     private void ShowStoredValue()
     {
@@ -83,7 +81,12 @@ public sealed partial class SettingsPage : Page
         BetaSwitch.IsOn = settings.BetaOtherBrandsOptIn;
         NotifyLimitSwitch.IsOn = settings.NotifyWhenLimitReached;
         NotifyPlugInSwitch.IsOn = settings.NotifyPlugIn;
-        NotifyPlugInSwitch.Header = string.Format(Strings.Get("SettingsNotifyPlugIn"), settings.LowReminderPercent);
+        string plugInHeader = string.Format(Strings.Get("SettingsNotifyPlugIn"), settings.LowReminderPercent);
+        NotifyPlugInSwitch.Header = plugInHeader;
+        AutomationProperties.SetName(NotifyPlugInSwitch, plugInHeader);
+        string plugInTip = string.Format(Strings.Get("SettingsNotifyPlugInTip"), settings.LowReminderPercent);
+        ToolTipService.SetToolTip(NotifyPlugInSwitch, plugInTip);
+        AutomationProperties.SetHelpText(NotifyPlugInSwitch, Strings.Get("SettingsNotifyPlugInHelp"));
         NotifyTopUpSwitch.IsOn = settings.NotifyTopUpFinished;
         CrashSwitch.IsOn = settings.SendCrashReports;
         ShowAppearance(settings.Appearance);
@@ -133,9 +136,7 @@ public sealed partial class SettingsPage : Page
         }
         catch (Exception ex)
         {
-            StatusInfo.Severity = InfoBarSeverity.Error;
-            StatusInfo.Message = string.Format(Strings.Get("SettingsAppearanceFailed"), ex.Message);
-            StatusInfo.IsOpen = true;
+            InfoBarHelper.Show(StatusInfo, InfoBarSeverity.Error, string.Format(Strings.Get("SettingsAppearanceFailed"), ex.Message));
             try { ShowStoredValue(); } catch (Exception) { }
         }
     }
@@ -157,9 +158,7 @@ public sealed partial class SettingsPage : Page
         }
         catch (Exception ex)
         {
-            StatusInfo.Severity = InfoBarSeverity.Error;
-            StatusInfo.Message = string.Format(Strings.Get("SettingsNotifyFailed"), ex.Message);
-            StatusInfo.IsOpen = true;
+            InfoBarHelper.Show(StatusInfo, InfoBarSeverity.Error, string.Format(Strings.Get("SettingsNotifyFailed"), ex.Message));
             try { ShowStoredValue(); } catch (Exception) { }
         }
     }
@@ -175,9 +174,7 @@ public sealed partial class SettingsPage : Page
         }
         catch (Exception ex)
         {
-            StatusInfo.Severity = InfoBarSeverity.Error;
-            StatusInfo.Message = string.Format(Strings.Get("SettingsNotifyFailed"), ex.Message);
-            StatusInfo.IsOpen = true;
+            InfoBarHelper.Show(StatusInfo, InfoBarSeverity.Error, string.Format(Strings.Get("SettingsNotifyFailed"), ex.Message));
             try { ShowStoredValue(); } catch (Exception) { }
         }
     }
@@ -200,9 +197,7 @@ public sealed partial class SettingsPage : Page
         }
         catch (Exception ex)
         {
-            StatusInfo.Severity = InfoBarSeverity.Error;
-            StatusInfo.Message = string.Format(Strings.Get("SettingsBetaFailed"), ex.Message);
-            StatusInfo.IsOpen = true;
+            InfoBarHelper.Show(StatusInfo, InfoBarSeverity.Error, string.Format(Strings.Get("SettingsBetaFailed"), ex.Message));
         }
         finally
         {
@@ -221,7 +216,7 @@ public sealed partial class SettingsPage : Page
         {
             XamlRoot = XamlRoot,
             Title = Strings.Get(turningOn ? "SettingsBetaConfirmTitle" : "SettingsBetaOffTitle"),
-            Content = new TextBlock { Text = Strings.Get(turningOn ? "SettingsBetaConfirmText" : "SettingsBetaOffText"), TextWrapping = TextWrapping.Wrap },
+            Content = new TextBlock { Text = Strings.Get(turningOn ? "SettingsBetaConfirmText" : "SettingsBetaOffText"), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true },
             PrimaryButtonText = Strings.Get(turningOn ? "SettingsBetaConfirmYes" : "SettingsBetaOffYes"),
             CloseButtonText = Strings.Get("DialogCancel"),
             DefaultButton = ContentDialogButton.Close,

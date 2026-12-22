@@ -9,16 +9,19 @@
 
             <InfoBar x:Name="NoticeInfo" IsOpen="False" IsClosable="False" Severity="Warning">
                 <InfoBar.Content>
-                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,12">
-                        <Button x:Name="NoticePrimaryButton" x:Uid="ChargeNoticePrimaryBtn" Click="OnNoticePrimary" />
-                        <Button x:Name="NoticeSecondaryButton" x:Uid="ChargeNoticeSecondaryBtn" Click="OnNoticeSecondary" />
+                    <StackPanel Spacing="8" Margin="0,0,0,12">
+                        <TextBlock x:Name="NoticeMessageText" IsTextSelectionEnabled="True" TextWrapping="Wrap" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button x:Name="NoticePrimaryButton" x:Uid="ChargeNoticePrimaryBtn" Click="OnNoticePrimary" />
+                            <Button x:Name="NoticeSecondaryButton" x:Uid="ChargeNoticeSecondaryBtn" Click="OnNoticeSecondary" />
+                        </StackPanel>
                     </StackPanel>
                 </InfoBar.Content>
             </InfoBar>
 
             <InfoBar x:Name="StatusInfo" IsOpen="False" IsClosable="True" />
 
-            <TextBlock x:Name="UnavailableText" TextWrapping="Wrap" Visibility="Collapsed" />
+            <TextBlock x:Name="UnavailableText" TextWrapping="Wrap" IsTextSelectionEnabled="True" Visibility="Collapsed" />
 
             <Border x:Name="LimitCard" Padding="20" CornerRadius="{ThemeResource BcpCardRadius}" Visibility="Collapsed"
                     Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
@@ -28,20 +31,20 @@
                         <TextBlock x:Uid="ChargeLimitTitle" Style="{StaticResource SubtitleTextBlockStyle}" />
                         <Border x:Name="BetaChip" Visibility="Collapsed" Padding="8,2" CornerRadius="4" VerticalAlignment="Center"
                                 Background="{ThemeResource SystemFillColorCautionBackgroundBrush}">
-                            <TextBlock x:Uid="ChargeBetaChip" Style="{StaticResource CaptionTextBlockStyle}" />
+                            <TextBlock x:Uid="ChargeBetaChip" Style="{StaticResource CaptionTextBlockStyle}" IsTextSelectionEnabled="True" />
                         </Border>
                     </StackPanel>
-                    <TextBlock x:Name="CapabilityText" TextWrapping="Wrap" />
+                    <TextBlock x:Name="CapabilityText" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                     <StackPanel Orientation="Horizontal" Spacing="12">
                         <ToggleSwitch x:Name="LimitSwitch" x:Uid="ChargeLimitSwitch" Toggled="OnLimitToggled" />
-                        <ProgressRing x:Name="BusyRing" IsActive="False" Width="20" Height="20" VerticalAlignment="Center" />
+                        <ProgressRing x:Name="BusyRing" x:Uid="ChargeBusyRing" IsActive="False" Width="20" Height="20" VerticalAlignment="Center" />
                     </StackPanel>
                     <StackPanel x:Name="ValuePanel" Orientation="Horizontal" Spacing="8" Visibility="Collapsed">
                         <Slider x:Name="ValueSlider" x:Uid="ChargeValueSlider" Width="260" StepFrequency="1" TickFrequency="5" TickPlacement="Outside" Visibility="Collapsed" />
                         <ComboBox x:Name="ValueCombo" x:Uid="ChargeValueCombo" MinWidth="120" Visibility="Collapsed" />
                         <Button x:Name="ApplyValueButton" x:Uid="ChargeApplyValue" Click="OnApplyValue" VerticalAlignment="Center" />
                     </StackPanel>
-                    <TextBlock x:Name="ReadBackText" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock x:Name="ReadBackText" TextWrapping="Wrap" IsTextSelectionEnabled="True" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                 </StackPanel>
             </Border>
 
@@ -50,7 +53,7 @@
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                 <StackPanel Spacing="8">
                     <TextBlock x:Uid="ChargeTopUpTitle" Style="{StaticResource SubtitleTextBlockStyle}" />
-                    <TextBlock x:Name="TopUpText" TextWrapping="Wrap" />
+                    <TextBlock x:Name="TopUpText" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <Button x:Name="TopUpButton" x:Uid="ChargeTopUpButton" Style="{StaticResource AccentButtonStyle}" Click="OnTopUp" />
                         <Button x:Name="StopTopUpButton" x:Uid="ChargeTopUpStop" Click="OnStopTopUp" />
@@ -63,10 +66,10 @@
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                 <StackPanel Spacing="8">
                     <TextBlock x:Uid="ChargeRestoreTitle" Style="{StaticResource SubtitleTextBlockStyle}" />
-                    <TextBlock x:Uid="ChargeRestoreText" TextWrapping="Wrap" />
+                    <TextBlock x:Uid="ChargeRestoreText" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                     <Button x:Name="RestoreButton" x:Uid="ChargeRestoreButton" Click="OnRestore" />
                     <StackPanel x:Name="ResetPanel" Spacing="8" Visibility="Collapsed">
-                        <TextBlock x:Uid="ChargeResetText" TextWrapping="Wrap" />
+                        <TextBlock x:Uid="ChargeResetText" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                         <Button x:Name="ResetStateButton" x:Uid="ChargeResetButton" Click="OnResetState" />
                     </StackPanel>
                 </StackPanel>

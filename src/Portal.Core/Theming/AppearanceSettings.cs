@@ -93,4 +93,33 @@ public static class AccentPalette
             ? ColorMath.EnsureContrast(color, new Rgb(0x20, 0x20, 0x20), MinTextRatio)
             : ColorMath.EnsureContrast(color, Rgb.White, MinTextRatio);
     }
+
+    /// <summary>
+    /// Picks a translucent tile tint opacity (up to 0.18) and border colour for an active tray tile so secondary and
+    /// critical text on top keep at least 4.5:1 contrast even with bright or dark Windows accents.
+    /// </summary>
+    public static (double Opacity, Rgb Border) ResolveTileSelection(Rgb accent, bool darkTheme)
+    {
+        Rgb surface = darkTheme ? new Rgb(0x2D, 0x2D, 0x2D) : new Rgb(0xFC, 0xFC, 0xFC);
+        Rgb secondary = darkTheme
+            ? ColorMath.Composite(new Argb(0xC5, 0xFF, 0xFF, 0xFF), surface)
+            : ColorMath.Composite(new Argb(0x9E, 0, 0, 0), surface);
+        Rgb critical = darkTheme ? new Rgb(0xFF, 0x99, 0xA4) : new Rgb(0xC4, 0x2B, 0x1C);
+
+        double chosen = 0.04;
+        for (int pct = 18; pct >= 4; pct -= 2)
+        {
+            double alpha = pct / 100.0;
+            Rgb bg = ColorMath.Composite(Argb.From(accent, alpha), surface);
+            if (ColorMath.ContrastRatio(secondary, bg) >= MinTextRatio &&
+                ColorMath.ContrastRatio(critical, bg) >= MinTextRatio)
+            {
+                chosen = alpha;
+                break;
+            }
+        }
+
+        Rgb border = ColorMath.EnsureContrast(accent, surface, ColorMath.AaLargeRatio);
+        return (chosen, border);
+    }
 }

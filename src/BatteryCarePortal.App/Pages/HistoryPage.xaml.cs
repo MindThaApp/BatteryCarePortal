@@ -8,6 +8,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Portal.Core.Battery;
 using Portal.Core.Services;
+using Portal.Core.UI;
 
 namespace BatteryCarePortal.Pages;
 
@@ -175,7 +176,7 @@ public sealed partial class HistoryPage : Page
             int col = 0;
             foreach (string cell in cells)
             {
-                var t = new TextBlock { Text = cell, TextWrapping = TextWrapping.Wrap, FontWeight = header ? FontWeights.SemiBold : FontWeights.Normal };
+                var t = new TextBlock { Text = cell, TextWrapping = TextWrapping.Wrap, FontWeight = header ? FontWeights.SemiBold : FontWeights.Normal, IsTextSelectionEnabled = true };
                 Grid.SetRow(t, row);
                 Grid.SetColumn(t, col++);
                 grid.Children.Add(t);
@@ -184,7 +185,7 @@ public sealed partial class HistoryPage : Page
         }
         AddRow(headers, true);
         foreach (string[] cells in rows) AddRow(cells, false);
-        var scroller = new ScrollViewer { MaxHeight = 360, Content = grid, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
+        var scroller = new ScrollViewer { MaxHeight = 360, Content = grid, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, IsTabStop = true, UseSystemFocusVisuals = true };
         AutomationProperties.SetName(scroller, string.Format(Strings.Get("HistoryTableName"), name));
         return scroller;
     }
@@ -192,16 +193,18 @@ public sealed partial class HistoryPage : Page
     /// <summary>A card with a title, a chart or a message, and a switch between the chart and the same data as a table.</summary>
     private sealed class Card
     {
+        private readonly string _titleText;
         private readonly HistoryChartView _chart = new();
-        private readonly TextBlock _message = new() { TextWrapping = TextWrapping.Wrap };
-        private readonly TextBlock _note = new() { TextWrapping = TextWrapping.Wrap, Style = (Style)Application.Current.Resources["CaptionTextBlockStyle"], Foreground = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["TextFillColorSecondaryBrush"] };
+        private readonly TextBlock _message = new() { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
+        private readonly TextBlock _note = new() { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true, Style = (Style)Application.Current.Resources["CaptionTextBlockStyle"] };
         private readonly ToggleButton _toggle = new();
         private readonly ContentControl _table = new() { HorizontalContentAlignment = HorizontalAlignment.Stretch, Visibility = Visibility.Collapsed };
         private Func<UIElement>? _buildTable;
 
         public Card(string titleKey)
         {
-            var title = new TextBlock { Text = Strings.Get(titleKey), Style = (Style)Application.Current.Resources["SubtitleTextBlockStyle"] };
+            _titleText = Strings.Get(titleKey);
+            var title = new TextBlock { Text = _titleText, Style = (Style)Application.Current.Resources["SubtitleTextBlockStyle"] };
             var stack = new StackPanel { Spacing = 12 };
             stack.Children.Add(title);
             stack.Children.Add(_message);
@@ -213,12 +216,16 @@ public sealed partial class HistoryPage : Page
             Root = new Border
             {
                 Padding = new Thickness(20),
-                CornerRadius = new CornerRadius(8),
+                CornerRadius = (CornerRadius)Application.Current.Resources["BcpCardRadius"],
                 BorderThickness = new Thickness(1),
-                Background = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["CardBackgroundFillColorDefaultBrush"],
-                BorderBrush = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["CardStrokeColorDefaultBrush"],
                 Child = stack,
             };
+            ThemeBrushes.WatchThemeAndContrast(Root, () =>
+            {
+                _note.Foreground = ThemeBrushes.Get(Root, "TextFillColorSecondaryBrush");
+                Root.Background = ThemeBrushes.Get(Root, "CardBackgroundFillColorDefaultBrush");
+                Root.BorderBrush = ThemeBrushes.Get(Root, "CardStrokeColorDefaultBrush");
+            });
         }
 
         public Border Root { get; }
@@ -254,6 +261,11 @@ public sealed partial class HistoryPage : Page
         {
             bool asTable = _toggle.IsChecked == true && _buildTable is not null;
             _toggle.Content = Strings.Get(asTable ? "HistoryShowChart" : "HistoryShowTable");
+            string toggleName = string.Format(Strings.Get(asTable ? "HistoryShowChartNamed" : "HistoryShowTableNamed"), _titleText);
+            string toggleHelp = string.Format(Strings.Get(asTable ? "HistoryShowChartHelp" : "HistoryShowTableHelp"), _titleText);
+            AutomationProperties.SetName(_toggle, toggleName);
+            ToolTipService.SetToolTip(_toggle, toggleName);
+            AutomationProperties.SetHelpText(_toggle, toggleHelp);
             _message.Visibility = _message.Text.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
             _table.Visibility = asTable ? Visibility.Visible : Visibility.Collapsed;
             _table.Content = asTable ? _buildTable!() : null;

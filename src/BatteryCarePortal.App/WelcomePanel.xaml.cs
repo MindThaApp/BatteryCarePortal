@@ -43,21 +43,26 @@ public sealed partial class WelcomePanel : UserControl
         InitializeComponent();
         _pages = new[] { Page0, Page1, Page2 };
         foreach (ScrollViewer page in _pages) ElementCompositionPreview.SetIsTranslationEnabled(page, true);
-        try
+        ThemeBrushes.WatchThemeAndContrast(this, () =>
         {
-            if (new Windows.UI.ViewManagement.AccessibilitySettings().HighContrast)
-                Tint0.Visibility = Tint1.Visibility = Tint2.Visibility = Visibility.Collapsed;
-        }
-        catch (Exception) { }
+            Visibility vis = ThemeBrushes.IsHighContrast() ? Visibility.Collapsed : Visibility.Visible;
+            Tint0.Visibility = Tint1.Visibility = Tint2.Visibility = vis;
+        });
         LayoutHelper.AlignToStart(BusyRing);
         BackButton.Content = Strings.Get("FirstRunBack");
         SkipButton.Content = Strings.Get("FirstRunSkip");
         RecommendedButton.Content = Strings.Get("FirstRunRecommended");
         StartupTitle.Text = Strings.Get("FirstRunStartupSwitch");
         AutomationProperties.SetName(StartupSwitch, StartupTitle.Text);
+        ToolTipService.SetToolTip(StartupSwitch, Strings.Get("WelcomeStartupTip"));
+        AutomationProperties.SetHelpText(StartupSwitch, Strings.Get("WelcomeStartupHelp"));
         AutomationProperties.SetName(NotifySwitch, Strings.Get("WelcomeRemindersTitle"));
+        ToolTipService.SetToolTip(NotifySwitch, Strings.Get("WelcomeRemindersTip"));
+        AutomationProperties.SetHelpText(NotifySwitch, Strings.Get("WelcomeRemindersHelp"));
         CrashLine.Text = Strings.Get("WelcomeCrashLine");
         AutomationProperties.SetName(CrashSwitch, CrashLine.Text);
+        ToolTipService.SetToolTip(CrashSwitch, Strings.Get("WelcomeCrashSwitchTip"));
+        AutomationProperties.SetHelpText(CrashSwitch, Strings.Get("WelcomeCrashSwitchHelp"));
         CrashLink.Content = Strings.Get("CrashWhatsSent");
         CrashFlyoutTitle.Text = Strings.Get("CrashWhatsSent");
         CrashSentText.Text = Strings.Get("WelcomeCrashSent");
@@ -321,6 +326,8 @@ public sealed partial class WelcomePanel : UserControl
     private void UpdateScrollCue()
     {
         if (_visiblePage < 0) return;
+        for (int i = 0; i < _pages.Length; i++)
+            _pages[i].IsTabStop = i == _visiblePage && _pages[i].ScrollableHeight > 4;
         ScrollViewer page = _pages[_visiblePage];
         bool more = page.ScrollableHeight - page.VerticalOffset > 4;
         MoreCue.Visibility = more ? Visibility.Visible : Visibility.Collapsed;
@@ -369,22 +376,28 @@ public sealed partial class WelcomePanel : UserControl
         Grid.SetColumnSpan(FooterRight, stack ? 3 : 1);
         _leftVertical = stack && left > available;
         if (_leftVertical) FooterLeft.Orientation = Orientation.Vertical;
+        if (stack)
+        {
+            BackButton.TabIndex = 1;
+            NextButton.TabIndex = 2;
+            SkipButton.TabIndex = 3;
+            RecommendedButton.TabIndex = 4;
+        }
+        else
+        {
+            SkipButton.TabIndex = 1;
+            RecommendedButton.TabIndex = 2;
+            BackButton.TabIndex = 3;
+            NextButton.TabIndex = 4;
+        }
     }
     private void UpdateEnabled() => BackButton.IsEnabled = NextButton.IsEnabled = SkipButton.IsEnabled = RecommendedButton.IsEnabled = ActionButton.IsEnabled = !_busy;
 
-    private void ShowResult(InfoBarSeverity severity, string message)
-    {
-        ResultInfo.Severity = severity;
-        ResultInfo.Message = message;
-        ResultInfo.IsOpen = true;
-    }
+    private void ShowResult(InfoBarSeverity severity, string message) =>
+        BatteryCarePortal.Controls.InfoBarHelper.Show(ResultInfo, severity, message);
 
-    private void ShowPrefsResult(InfoBarSeverity severity, string message)
-    {
-        PrefsInfo.Severity = severity;
-        PrefsInfo.Message = message;
-        PrefsInfo.IsOpen = true;
-    }
+    private void ShowPrefsResult(InfoBarSeverity severity, string message) =>
+        BatteryCarePortal.Controls.InfoBarHelper.Show(PrefsInfo, severity, message);
     // The only place the first-run flow can start a firmware change: user pressed the button, the controller gates and reads back.
     private async void OnAction(object sender, RoutedEventArgs e)
     {
