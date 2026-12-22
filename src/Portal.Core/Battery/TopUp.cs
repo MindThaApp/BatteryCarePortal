@@ -62,13 +62,19 @@ public sealed record TopUpCheckResult(TopUpEndReason Reason, ChargeActionResult 
 /// <summary>
 /// Ends a running top-up when the battery is full or the top-up has expired, while the app runs. It only calls
 /// <see cref="ChargeLimitController.EndTopUpAsync"/> without an elevation prompt, which can only put the steady limit back on,
-/// and tries at most once per saved top-up.
+/// and writes at most once per saved top-up. A state file that is locked at that moment is tried again at the next checks,
+/// up to <see cref="MaxLockedTries"/> times, before the user is told.
 /// </summary>
 public sealed class TopUpMonitor
 {
     private readonly ChargeLimitController _controller;
     private readonly TimeProvider _time;
+    /// <summary>Checks in a row that may find a state file locked before the user is told.</summary>
+    public const int MaxLockedTries = 5;
+
     private DateTimeOffset? _attemptedFor;
+    private DateTimeOffset? _lockedFor;
+    private int _lockedTries;
     private int _hotTicks;
 
     public TopUpMonitor(ChargeLimitController controller, TimeProvider? time = null)
@@ -94,6 +100,14 @@ public sealed class TopUpMonitor
 
         ChargeActionResult result = await _controller.EndTopUpAsync(allowPrompt: false, cancellationToken).ConfigureAwait(false);
         if (result.Status is ChargeActionStatus.Busy or ChargeActionStatus.NothingToDo) return null;
+        if (result.WillRetry || result is { Status: ChargeActionStatus.StateFileUnavailable, SavedState: IntentFileState.Locked })
+        {
+            if (_lockedFor != intent.UpdatedUtc) (_lockedFor, _lockedTries) = (intent.UpdatedUtc, 0);
+            if (++_lockedTries < MaxLockedTries) return null;
+            // The page then offers to put the limit back once the file can be read.
+            _controller.MarkNeedsReapply();
+            result = result with { WillRetry = false };
+        }
         _attemptedFor = intent.UpdatedUtc;
         _hotTicks = 0;
 

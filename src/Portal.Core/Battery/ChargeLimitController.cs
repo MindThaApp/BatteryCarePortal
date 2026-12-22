@@ -55,6 +55,12 @@ public sealed record ChargeActionResult(ChargeActionStatus Status, string Messag
 
     /// <summary>The action stopped before any firmware write was attempted.</summary>
     public bool NotAttempted { get; init; }
+
+    /// <summary>The state of the saved file that stopped the action, or Ok when no file did.</summary>
+    public IntentFileState SavedState { get; init; } = IntentFileState.Ok;
+
+    /// <summary>A file was locked when a top-up ended. Nothing changed and <see cref="TopUpMonitor"/> tries again shortly.</summary>
+    public bool WillRetry { get; init; }
 }
 
 /// <summary>
@@ -67,6 +73,10 @@ public sealed record ChargeActionResult(ChargeActionStatus Status, string Messag
 public sealed class ChargeLimitController
 {
     public static readonly TimeSpan DefaultExitBudget = TimeSpan.FromSeconds(3);
+
+    /// <summary>How often, and how far apart, locked originals are read again before a top-up end gives up for now.</summary>
+    public const int LockedRetries = 3;
+    public static readonly TimeSpan LockedRetryDelay = TimeSpan.FromMilliseconds(150);
 
     private readonly ChargeWriteLock _writeLock;
     private readonly OriginalStateStore _originals;
@@ -318,7 +328,7 @@ public sealed class ChargeLimitController
             {
                 return new(ChargeActionStatus.OriginalsUnavailable,
                     "The laptop does not report that its charge limit is off, and the app cannot tell whether that limit is its own. " +
-                    "Turn the limit off in your laptop maker's app, then reset the app state again. Nothing was changed.") { NotAttempted = true };
+                    "Turn the limit off, then reset the app state again. Nothing was changed.") { NotAttempted = true, SavedState = originalsState };
             }
 
             string? movedIntent, movedOriginals = null;
@@ -342,7 +352,12 @@ public sealed class ChargeLimitController
             string message = kept.Length == 0 ? "The app starts clean."
                 : $"The damaged state file was kept as {string.Join(" and ", kept)}.";
             message += " The app does not manage the charge limit until you turn it on again.";
-            if (originalsLost) message += " Restore laptop defaults will then put back the setting your laptop has at that moment.";
+            if (originalsLost)
+            {
+                message += LoadOriginalsFile(out BackendOriginalState? own) == IntentFileState.Ok && own is not null
+                    ? " Your laptop's saved original settings were intact and are kept."
+                    : " Restore laptop defaults will then put back the setting your laptop has at that moment.";
+            }
             return new(ChargeActionStatus.StateReset, message) { NotAttempted = true };
         }
         finally { _writeLock.Exit(); }
@@ -370,7 +385,8 @@ public sealed class ChargeLimitController
                 return new(ChargeActionStatus.NothingToDo, "The charge limit is meant to be off.");
             }
 
-            bool topUpRunning = intent.TopUpActive && intent.TopUpUntil is DateTimeOffset until && until > _time.GetUtcNow();
+            // Pending means its end was already tried, so it is over even before the saved time.
+            bool topUpRunning = intent is { TopUpActive: true, NeedsReapply: false } && intent.TopUpUntil is DateTimeOffset until && until > _time.GetUtcNow();
             if (reason == ReapplyReason.Resume && topUpRunning)
                 return new(ChargeActionStatus.NothingToDo, "A top-up is still running.");
 
@@ -476,15 +492,18 @@ public sealed class ChargeLimitController
             }
 
             WriteGateResult gate = EvaluateGate();
-            IntentFileState originalsFile = LoadOriginalsFile(out _);
+            IntentFileState originalsState = gate.Allowed ? await OriginalsStateAfterRetriesAsync(cancellationToken).ConfigureAwait(false) : IntentFileState.Ok;
+            // A passing lock during a top-up: the saved top-up stays as it is, so the running app or the next start ends it.
+            if (originalsState == IntentFileState.Locked && intent is { TopUpActive: true, NeedsReapply: false, ReapplyFailed: false })
+                return OriginalsUntrusted(originalsState) with { WillRetry = !allowPrompt };
             ChargeActionResult result;
-            if (originalsFile != IntentFileState.Ok) result = OriginalsUntrusted(originalsFile);
-            else if (gate.Allowed)
+            if (!gate.Allowed) result = Refused(gate.Refusal, gate.Message);
+            else if (originalsState != IntentFileState.Ok) result = OriginalsUntrusted(originalsState);
+            else
             {
                 writeStarted = true;
                 result = await WriteLimitAsync(intent.Limit, allowPrompt, cancellationToken).ConfigureAwait(false);
             }
-            else result = Refused(gate.Refusal, gate.Message);
 
             DateTimeOffset time = _time.GetUtcNow();
             ChargeIntent next = result.Succeeded ? Settled(intent)
@@ -506,7 +525,18 @@ public sealed class ChargeLimitController
     private ChargeIntent Settled(ChargeIntent intent) =>
         intent with { TopUpActive = false, TopUpUntil = null, NeedsReapply = false, ReapplyFailed = false, UpdatedUtc = _time.GetUtcNow() };
 
-    private void MarkNeedsReapply()
+    private async Task<IntentFileState> OriginalsStateAfterRetriesAsync(CancellationToken cancellationToken)
+    {
+        IntentFileState state = LoadOriginals(out _);
+        for (int i = 0; i < LockedRetries && state == IntentFileState.Locked; i++)
+        {
+            await Task.Delay(LockedRetryDelay, cancellationToken).ConfigureAwait(false);
+            state = LoadOriginals(out _);
+        }
+        return state;
+    }
+
+    internal void MarkNeedsReapply()
     {
         if (LoadChecked(out ChargeIntent? intent) == IntentFileState.Ok &&
             intent is { Managed: true, LimitOn: true, NeedsReapply: false, ReapplyFailed: false })
@@ -559,15 +589,17 @@ public sealed class ChargeLimitController
 
     /// <summary>
     /// As <see cref="LoadOriginalsFile"/>, and missing originals count as lost when the app's own limit may be on: the
-    /// originals are always saved before the first write, and capturing now would save the app's limit as the original.
+    /// originals are always saved before the first intent, so an intent without them means they are gone, and capturing now
+    /// could save the app's limit as the original. That holds while the app manages the limit, and also when it does not but
+    /// the laptop still reports a limit (a restore that never reached the firmware). An intent that cannot be read says nothing.
     /// </summary>
     private IntentFileState LoadOriginals(out BackendOriginalState? original)
     {
         IntentFileState state = LoadOriginalsFile(out original);
         if (state != IntentFileState.Ok || original is not null) return state;
-        return LoadChecked(out ChargeIntent? intent) == IntentFileState.Unusable || intent is { Managed: true, LimitOn: true }
-            ? IntentFileState.Unusable
-            : IntentFileState.Ok;
+        state = LoadChecked(out ChargeIntent? intent);
+        if (state != IntentFileState.Ok || intent is null) return state;
+        return intent.Managed || ReadLimitOrNull() < 100 ? IntentFileState.Unusable : IntentFileState.Ok;
     }
 
     private IntentFileState LoadChecked(out ChargeIntent? intent)
@@ -645,19 +677,21 @@ public sealed class ChargeLimitController
 
     private static ChargeActionResult TopUpRefused(string message) => new(ChargeActionStatus.NothingToDo, message) { NotAttempted = true };
 
-    private ChargeActionResult StateFileUnavailable() => new(ChargeActionStatus.StateFileUnavailable, IntentState switch
+    private ChargeActionResult StateFileUnavailable() => StateFileUnavailable(IntentState);
+
+    private static ChargeActionResult StateFileUnavailable(IntentFileState state) => new(ChargeActionStatus.StateFileUnavailable, state switch
     {
         IntentFileState.Locked => "The app's charge-limit state file is in use by another program, so nothing was changed. Try again.",
         IntentFileState.Newer => "The app's charge-limit state file comes from a newer version of this app, so nothing was changed. Update the app.",
         _ => "The app could not read or save its charge-limit state file, so nothing was changed.",
-    }) { NotAttempted = true };
+    }) { NotAttempted = true, SavedState = state };
 
     private static ChargeActionResult OriginalsUntrusted(IntentFileState state) => new(ChargeActionStatus.OriginalsUnavailable, state switch
     {
-        IntentFileState.Locked => "The file with your laptop's original charge settings is in use by another program, so nothing was changed. Try again.",
-        IntentFileState.Newer => "The file with your laptop's original charge settings comes from a newer version of this app, so nothing was changed. Update the app.",
+        IntentFileState.Locked => "The app's saved charge settings are in use by another program, so nothing was changed. Try again.",
+        IntentFileState.Newer => "The app's saved charge settings come from a newer version of this app, so nothing was changed. Update the app.",
         _ => "The saved original charge settings of your laptop are missing or damaged, so nothing was changed.",
-    }) { NotAttempted = true };
+    }) { NotAttempted = true, SavedState = state };
 
     private static ChargeActionResult Refused(WriteRefusal refusal, string message) =>
         new(ChargeActionStatus.Refused, message, null, refusal) { NotAttempted = true };

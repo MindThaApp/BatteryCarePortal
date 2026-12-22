@@ -50,7 +50,7 @@ public sealed class StateFileGuardTests : IDisposable
         return controller;
     }
 
-    /// <summary>Every way the app could change the firmware: none may write.</summary>
+    /// <summary>Every way the app could change the firmware, except the explicit turn-off without originals: none may write.</summary>
     private async Task AssertNothingWritesAsync(ChargeLimitController controller)
     {
         int? limit = _backend.Limit;
@@ -60,6 +60,222 @@ public sealed class StateFileGuardTests : IDisposable
         Assert.False((await controller.RestoreDefaultsAsync()).Succeeded);
         Assert.Empty(_backend.Applied);
         Assert.Equal(limit, _backend.Limit);
+    }
+
+    public enum TopUpEnd { Monitor, User, Start, Wake, Quit, SignOut }
+
+    [Theory]
+    [EveryEnd]
+    public async Task Originals_deleted_during_a_top_up_mean_no_write_however_it_ends(TopUpEnd end)
+    {
+        ChargeLimitController controller = await LimitOnAsync();
+        Assert.True((await controller.StartTopUpAsync(TimeSpan.FromHours(1))).Succeeded);
+        _backend.Applied.Clear();
+        File.Delete(Originals);
+        _time.Advance(TimeSpan.FromHours(2));
+
+        ChargeActionResult result = end switch
+        {
+            TopUpEnd.Monitor => (await new TopUpMonitor(controller, _time).CheckAsync(90))!.Result,
+            TopUpEnd.User => await controller.EndTopUpAsync(),
+            TopUpEnd.Start => await New().ReapplyAsync(ReapplyReason.Startup),
+            TopUpEnd.Wake => await controller.ReapplyAsync(ReapplyReason.Resume),
+            TopUpEnd.Quit => controller.ReapplyOnExit(TimeSpan.FromSeconds(30)),
+            _ => controller.ReapplyOnSessionEnd(TimeSpan.FromSeconds(30)),
+        };
+        Assert.Equal(ChargeActionStatus.OriginalsUnavailable, result.Status);
+        Assert.Empty(_backend.Applied);
+        Assert.Equal(100, _backend.Limit);
+        Assert.False(File.Exists(Originals));
+
+        // The limit stayed off, so the user is not stuck.
+        Assert.Equal(ChargeActionStatus.StateReset, controller.ResetAppState().Status);
+        Assert.True((await controller.SetLimitAsync(true, 80)).Succeeded);
+    }
+
+    private sealed class EveryEndAttribute : Xunit.Sdk.DataAttribute
+    {
+        public override IEnumerable<object[]> GetData(System.Reflection.MethodInfo testMethod) =>
+            Enum.GetValues<TopUpEnd>().Select(e => new object[] { e });
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task Reset_keeps_this_laptops_own_intact_originals(bool badVersion)
+    {
+        _backend.Limit = 90; // what the laptop had before the app
+        ChargeLimitController controller = await LimitOnAsync();
+        Edit(Originals, root =>
+        {
+            if (badVersion) root["Version"] = "one";
+            else root["Originals"]!.AsArray().Add(null);
+        });
+        _backend.Limit = 100;
+
+        Assert.Equal(ChargeActionStatus.StateReset, controller.ResetAppState().Status);
+        Assert.Single(Backups(Originals));
+        Assert.Equal("90", new OriginalStateStore(_folder).Get(_backend.Id, out _)?.Values["Limit"]);
+        Assert.True((await controller.SetLimitAsync(true, 80)).Succeeded);
+        Assert.True((await controller.RestoreDefaultsAsync()).Succeeded);
+        Assert.Equal(90, _backend.Limit);
+    }
+
+    [Fact]
+    public async Task A_locked_or_newer_intent_never_counts_as_no_limit()
+    {
+        ChargeLimitController controller = await LimitOnAsync();
+        File.Delete(Originals);
+        using (new FileStream(Intents, FileMode.Open, FileAccess.Read, FileShare.None))
+            Assert.Equal(IntentFileState.Locked, controller.OriginalsState);
+        File.WriteAllText(Intents, "{\"Version\":2}");
+        Assert.Equal(IntentFileState.Newer, controller.OriginalsState);
+        Assert.NotEqual(ChargeActionStatus.NothingToRestore, (await controller.RestoreDefaultsAsync()).Status);
+    }
+
+    [Fact]
+    public async Task An_intent_locked_between_two_reads_never_leads_to_a_capture()
+    {
+        await LimitOnAsync();
+        File.Delete(Originals);
+        FileStream? held = null;
+        // The intent has been read once when its limit is checked against the backend; from then on it is locked.
+        var backend = new HookedBackend(_backend) { OnLimitRead = () => held ??= new FileStream(Intents, FileMode.Open, FileAccess.Read, FileShare.None) };
+        var controller = new ChargeLimitController(backend, new OriginalStateStore(_folder), new ChargeIntentStore(_folder), _time, _lock);
+        try { Assert.False((await controller.SetLimitAsync(true, 80)).Succeeded); }
+        finally { held?.Dispose(); }
+        Assert.NotNull(held);
+        Assert.False(File.Exists(Originals));
+        Assert.Empty(_backend.Applied);
+    }
+
+    /// <summary>Runs <see cref="OnLimitRead"/> when the controller has read a managed intent and checks it (the 4th use of the capabilities).</summary>
+    private sealed class HookedBackend(TestBackend inner) : IChargeLimitBackend
+    {
+        private int _uses;
+        public Action? OnLimitRead { get; init; }
+        public string Id => inner.Id;
+        public string Name => inner.Name;
+        public BackendConfidence Confidence => inner.Confidence;
+        public bool RequiresElevation => false;
+        public ChargeLimitCapabilities Capabilities
+        {
+            get
+            {
+                if (++_uses == 4) OnLimitRead?.Invoke();
+                return inner.Capabilities;
+            }
+        }
+
+        public bool Detect() => true;
+        public ChargeLimitState GetState() => inner.GetState();
+        public BackendOriginalState CaptureOriginal() => inner.CaptureOriginal();
+        public Task<BackendWriteResult> ApplyAsync(ChargeLimitRequest request, CancellationToken cancellationToken = default) => inner.ApplyAsync(request, cancellationToken);
+        public Task<BackendWriteResult> RestoreAsync(BackendOriginalState original, CancellationToken cancellationToken = default) => inner.RestoreAsync(original, cancellationToken);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task Missing_originals_are_lost_while_the_firmware_still_holds_the_apps_limit(bool managed)
+    {
+        ChargeLimitController controller = await LimitOnAsync();
+        // Turning off (managed) or restoring (not managed) was saved, but the write never reached the firmware.
+        Assert.True(new ChargeIntentStore(_folder).TrySave(new ChargeIntent { BackendId = _backend.Id, Managed = managed }));
+        File.Delete(Originals);
+        Assert.Equal(80, _backend.Limit);
+
+        Assert.Equal(IntentFileState.Unusable, controller.OriginalsState);
+        Assert.Equal(ChargeActionStatus.OriginalsUnavailable, (await controller.SetLimitAsync(true, 70)).Status);
+        Assert.False(File.Exists(Originals));
+        Assert.Empty(_backend.Applied);
+
+        Assert.True((await controller.TurnOffWithoutOriginalsAsync()).Succeeded);
+        Assert.Equal(IntentFileState.Ok, controller.OriginalsState);
+        Assert.True((await controller.SetLimitAsync(true, 80)).Succeeded);
+        Assert.Equal("100", new OriginalStateStore(_folder).Get(_backend.Id, out _)!.Values["Limit"]);
+    }
+
+    [Fact]
+    public async Task A_turn_off_that_never_reached_the_firmware_does_not_make_the_apps_limit_the_original()
+    {
+        ChargeLimitController controller = await LimitOnAsync();
+        File.Delete(Originals);
+        _backend.WriteThrows = new IOException("stopped");
+        await Assert.ThrowsAsync<IOException>(() => controller.TurnOffWithoutOriginalsAsync());
+        _backend.WriteThrows = null;
+        _backend.Applied.Clear();
+        Assert.False(controller.LoadIntent()!.Managed);
+        Assert.Equal(80, _backend.Limit);
+
+        Assert.Equal(ChargeActionStatus.OriginalsUnavailable, (await controller.SetLimitAsync(true, 80)).Status);
+        Assert.False(File.Exists(Originals));
+        Assert.True((await controller.TurnOffWithoutOriginalsAsync()).Succeeded);
+        Assert.Equal(100, _backend.Limit);
+    }
+
+    [Fact]
+    public async Task A_limit_the_laptop_had_before_the_first_use_is_still_captured()
+    {
+        _backend.Limit = 85;
+        await LimitOnAsync();
+        Assert.Equal("85", new OriginalStateStore(_folder).Get(_backend.Id, out _)!.Values["Limit"]);
+    }
+
+    [Fact]
+    public async Task A_passing_lock_when_a_top_up_ends_is_tried_again_without_bothering_the_user()
+    {
+        ChargeLimitController controller = await LimitOnAsync();
+        Assert.True((await controller.StartTopUpAsync(TimeSpan.FromHours(1))).Succeeded);
+        _time.Advance(TimeSpan.FromHours(2));
+        var monitor = new TopUpMonitor(controller, _time);
+        using (new FileStream(Originals, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            Assert.Null(await monitor.CheckAsync(90));
+            Assert.Null(await monitor.CheckAsync(90));
+        }
+        Assert.Equal(100, _backend.Limit);
+
+        TopUpCheckResult? ended = await monitor.CheckAsync(90);
+        Assert.True(ended!.Result.Succeeded);
+        Assert.Equal(80, _backend.Limit);
+        Assert.False(controller.LoadIntent()!.TopUpActive);
+    }
+
+    [Fact]
+    public async Task A_lock_that_passes_within_the_retries_does_not_stop_the_top_up_end()
+    {
+        ChargeLimitController controller = await LimitOnAsync();
+        Assert.True((await controller.StartTopUpAsync(TimeSpan.FromHours(1))).Succeeded);
+        var held = new FileStream(Originals, FileMode.Open, FileAccess.Read, FileShare.None);
+        Task<ChargeActionResult> ending = controller.EndTopUpAsync(allowPrompt: false); // returns at its first wait
+        held.Dispose();
+        Assert.True((await ending).Succeeded);
+        Assert.Equal(80, _backend.Limit);
+    }
+
+    [Fact]
+    public async Task A_lock_that_stays_is_reported_once_after_the_cap()
+    {
+        ChargeLimitController controller = await LimitOnAsync();
+        Assert.True((await controller.StartTopUpAsync(TimeSpan.FromHours(1))).Succeeded);
+        _backend.Applied.Clear();
+        _time.Advance(TimeSpan.FromHours(2));
+        var monitor = new TopUpMonitor(controller, _time);
+        using (new FileStream(Originals, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            for (int i = 1; i < TopUpMonitor.MaxLockedTries; i++) Assert.Null(await monitor.CheckAsync(90));
+            TopUpCheckResult? told = await monitor.CheckAsync(90);
+            Assert.True(told!.NeedsUser);
+            Assert.Equal(IntentFileState.Locked, told.Result.SavedState);
+            Assert.Null(await monitor.CheckAsync(90));
+        }
+        Assert.Empty(_backend.Applied);
+
+        // The page offers to put the limit back, and the next wake does it by itself.
+        Assert.True(controller.LoadIntent()!.NeedsReapply);
+        Assert.True((await controller.ReapplyAsync(ReapplyReason.Resume)).Succeeded);
+        Assert.Equal(80, _backend.Limit);
     }
 
     [Fact]
@@ -337,6 +553,7 @@ public sealed class StateFileGuardTests : IDisposable
             r["Originals"]![0]!["Note"] = "n";
         });
         new ChargeIntentStore(_folder).TrySave(new ChargeIntent { BackendId = _backend.Id });
+        _backend.Limit = 100;
 
         Assert.True((await controller.SetLimitAsync(true, 70)).Succeeded);
         settings.Update(s => s.HeatProtection.MaxTempC = 45);

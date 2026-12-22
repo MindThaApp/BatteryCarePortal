@@ -120,6 +120,7 @@ public static class AtomicJsonFile
         catch (Exception ex) when (ex is JsonException or NotSupportedException or InvalidOperationException or ArgumentException) { return null; }
     }
 
+    /// <param name="root">Null when the file is missing, locked or not a JSON object; set, with a bad version field, for some damaged files.</param>
     internal static ReadStatus TryReadObject(string path, out JsonObject? root)
     {
         root = null;
@@ -133,15 +134,14 @@ public static class AtomicJsonFile
             if (JsonNode.Parse(text) is not JsonObject parsed) return ReadStatus.Damaged;
             // Visits every field now, so a repeated name shows up here and not in the middle of a later save.
             Visit(parsed);
+            root = parsed;
             if (parsed.ContainsKey(VersionField))
             {
                 if (parsed[VersionField] is not JsonValue version || version.GetValueKind() != JsonValueKind.Number) return ReadStatus.Damaged;
                 double number = version.GetValue<double>();
                 if (number < 1) return ReadStatus.Damaged;
-                root = parsed;
                 if (number > SupportedVersion) return ReadStatus.Newer;
             }
-            root = parsed;
             return ReadStatus.Ok;
         }
         catch (Exception ex) when (ex is JsonException or ArgumentException or InvalidOperationException or FormatException)
@@ -318,7 +318,7 @@ public sealed class OriginalStateStore
 
     /// <summary>
     /// When the file is damaged, or its entry for <paramref name="backendId"/> cannot be restored from: copies the file to a
-    /// unique backup first, then writes it again without the unusable part. Intact entries of other backends stay.
+    /// unique backup first, then writes it again without the unusable part. Intact entries stay, this backend's own included.
     /// Returns the backup's path, or null when the file is missing or fine. Throws, with the file untouched, when the copy
     /// fails or the file is locked or newer.
     /// </summary>
@@ -333,11 +333,12 @@ public sealed class OriginalStateStore
 
             string backup = AtomicJsonFile.CopyAside(Path, now);
             root ??= NewRoot();
+            root[nameof(OriginalsFile.Version)] = AtomicJsonFile.SupportedVersion;
             var kept = new JsonArray();
             if (root[nameof(OriginalsFile.Originals)] is JsonArray entries)
             {
                 foreach (JsonNode? entry in entries)
-                    if (AtomicJsonFile.TryConvert<BackendOriginalState>(entry) is { } o && IsWellFormed(o) && o.BackendId != backendId) kept.Add(entry!.DeepClone());
+                    if (AtomicJsonFile.TryConvert<BackendOriginalState>(entry) is { } o && IsWellFormed(o) && (o.BackendId != backendId || isComplete(o))) kept.Add(entry!.DeepClone());
             }
             root[nameof(OriginalsFile.Originals)] = kept;
             AtomicJsonFile.Replace(Path, root);
