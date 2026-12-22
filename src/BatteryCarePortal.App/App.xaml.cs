@@ -31,6 +31,8 @@ public partial class App : Application
         if (ContrastCheckMode.ImitatedWindowsTheme(AppComposition.Options) is { } windows)
             RequestedTheme = windows == "dark" ? ApplicationTheme.Dark : ApplicationTheme.Light;
         InitializeComponent();
+        // A check run writes the failure into its own log, so a start that ends at once can be read without a debugger.
+        UnhandledException += (_, e) => AppComposition.Log($"unhandled: {e.Exception?.GetType().FullName} 0x{e.Exception?.HResult:X8} {e.Message} | {e.Exception?.StackTrace?.ReplaceLineEndings(" / ")}");
         UnhandledException += (_, e) => CrashReporting.CaptureCrash(e.Exception, "Application.UnhandledException", handled: false);
         AppDomain.CurrentDomain.UnhandledException += (_, e) => CrashReporting.CaptureCrash(e.ExceptionObject as Exception, "AppDomain.UnhandledException", handled: false);
         TaskScheduler.UnobservedTaskException += (_, e) => CrashReporting.CaptureCrash(e.Exception, "TaskScheduler.UnobservedTaskException", handled: true);
@@ -38,10 +40,13 @@ public partial class App : Application
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
+        AppComposition.Log("launched");
         try { CrashReporting.Apply(AppServices.Settings.LoadLastGood().SendCrashReports); } catch (Exception) { }
         // The accent dictionary exists before the first window; later accent changes only recolour its brushes.
         try { AppAppearance.PrepareAccent(AppServices.Settings.Load().Appearance.Accent); } catch (Exception) { }
+        AppComposition.Log("creating the main window");
         _mainWindow = new MainWindow();
+        AppComposition.Log("creating the tray flyout");
         _flyout = new TrayFlyoutWindow();
         // A check run leaves no trace on the desktop: no tray icon, no notification registration.
         if (!AppComposition.IsCheckRun) CreateTrayIcon();
@@ -54,6 +59,7 @@ public partial class App : Application
         AppServices.ToastDue += toast => { if (!_exiting && !AppComposition.IsCheckRun) AppToasts.Show(toast); };
         AppToasts.PageRequested += page => _mainWindow.DispatcherQueue.TryEnqueue(() => ShowPage(page));
         if (!AppComposition.IsCheckRun) AppToasts.Register();
+        AppComposition.Log("starting services");
         AppServices.Start();
         ScheduleCheckRunExit();
 

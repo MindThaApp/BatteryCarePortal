@@ -56,7 +56,10 @@ public sealed class TrayFlyoutWindow : Window
             presenter.IsAlwaysOnTop = true;
             presenter.SetBorderAndTitleBar(false, false);
         }
-        AppWindow.IsShownInSwitchers = false;
+        // Windows answers E_NOTIMPL where no switcher exists (a desktop without the shell): the flyout then simply has no
+        // switcher entry to hide, and the app must still start.
+        try { AppWindow.IsShownInSwitchers = false; }
+        catch (NotImplementedException) { }
         ApplyBackdrop();
 
         Activated += (_, e) =>
