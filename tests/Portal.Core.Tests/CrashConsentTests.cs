@@ -165,6 +165,8 @@ public sealed class CrashConsentTests : IDisposable
         CrashReporting.CaptureCrash(new InvalidOperationException("Waiting"), "Application.UnhandledException", handled: true);
         var choice = new CrashReportChoice(CrashReporting.Block, CrashReporting.Apply, _ =>
         {
+            // The request under way is cancelled a moment after the block, on another thread; the network comes back later.
+            Thread.Sleep(500);
             _network.Release();
             Thread.Sleep(500);
             throw new IOException("The file is in use.");

@@ -303,7 +303,8 @@ public sealed class StateFileBrokenTextTests : IDisposable
             {
                 GateContext = new WriteGateContext { BetaOptIn = () => NewSettings().Load().BetaOtherBrandsOptIn },
             };
-            Assert.True(backend.Detect());
+            // Found only while the opt-in can be read; a laptop that is not found is still asked below, and must refuse.
+            Assert.Equal(NewSettings().Load().BetaOtherBrandsOptIn, backend.Detect());
             return new ChargeLimitController(backend, new OriginalStateStore(_folder), new ChargeIntentStore(_folder), _time, _lock);
         }
         bool LimitIsOn() => LenovoConservationBackend.IsConservationOn(driver.ModeWord);
