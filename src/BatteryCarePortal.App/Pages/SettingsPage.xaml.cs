@@ -20,7 +20,13 @@ public sealed partial class SettingsPage : Page
     {
         InitializeComponent();
         LayoutHelper.AlignToStart(Column);
-        Loaded += (_, _) => ShowStoredValue();
+        Loaded += (_, _) =>
+        {
+            AppServices.CrashChoice.Changed -= OnCrashChoiceChanged;
+            AppServices.CrashChoice.Changed += OnCrashChoiceChanged;
+            ShowStoredValue();
+        };
+        Unloaded += (_, _) => AppServices.CrashChoice.Changed -= OnCrashChoiceChanged;
         ShowAbout();
     }
 
@@ -285,6 +291,15 @@ public sealed partial class SettingsPage : Page
             ShowStoredValue();
         }
     }
+
+    // On any thread: the welcome window, or a read after a lock, changed what applies.
+    private void OnCrashChoiceChanged() => DispatcherQueue.TryEnqueue(() =>
+    {
+        if (!IsLoaded) return;
+        _updating = true;
+        try { CrashSwitch.IsOn = AppServices.CrashChoice.IsOn; } finally { _updating = false; }
+        ApplyStateModel();
+    });
 
     private void OnCrashToggled(object sender, RoutedEventArgs e)
     {

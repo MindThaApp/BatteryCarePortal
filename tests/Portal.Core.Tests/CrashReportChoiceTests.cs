@@ -147,6 +147,57 @@ public sealed class CrashReportChoiceTests
         Assert.True(choice.IsOn);
     }
 
+    // Settings and the welcome window are open at once: both show what applies, whichever of them was clicked.
+    [Fact]
+    public void Two_windows_show_what_applies_after_every_change()
+    {
+        CrashReportChoice choice = StartedOn();
+        bool settings = choice.IsOn, welcome = choice.IsOn;
+        choice.Changed += () => settings = choice.IsOn;
+        choice.Changed += () => welcome = choice.IsOn;
+
+        foreach ((bool on, bool saveFails, bool applies) in new[]
+        {
+            (false, false, false), (true, false, true), (false, true, false), (true, true, false),
+            (true, false, true), (false, false, false), (true, true, false),
+        })
+        {
+            _saveFails = saveFails;
+            choice.Set(on);
+            Assert.Equal(applies, choice.IsOn);
+            Assert.Equal(applies, settings);
+            Assert.Equal(applies, welcome);
+        }
+    }
+
+    [Fact]
+    public void Showing_the_same_again_changes_nothing_and_tells_nobody()
+    {
+        CrashReportChoice choice = StartedOn();
+        int told = 0;
+        choice.Changed += () => told++;
+
+        choice.Refresh();
+        Assert.Empty(_steps);
+        choice.Set(true);
+
+        Assert.Equal(0, told);
+        Assert.Equal(["save on", "start"], _steps);
+    }
+
+    [Fact]
+    public void The_change_is_told_outside_the_lock()
+    {
+        CrashReportChoice choice = StartedOn();
+        bool answered = false;
+        // Another thread can use the choice while the pages are being told.
+        choice.Changed += () => answered |= Task.Run(choice.Refresh).Wait(TimeSpan.FromSeconds(5));
+
+        choice.Set(false);
+
+        Assert.True(answered);
+    }
+
     [Fact]
     public void The_settings_page_names_the_unsaved_switch_off_and_offers_to_try_again()
     {

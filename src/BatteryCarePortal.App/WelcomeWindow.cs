@@ -39,6 +39,7 @@ internal sealed class WelcomeWindow : Window
         // Registered last, and the last call in it: an open tooltip left to the XAML shutdown crashes the process.
         Closed += (_, _) =>
         {
+            _panel.FollowCrashChoice(false);
             StoreFlag();
             Portal.Core.UI.WindowTeardown.CloseOpenToolTips(Content?.XamlRoot);
         };

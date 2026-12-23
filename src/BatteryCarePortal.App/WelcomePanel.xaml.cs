@@ -32,6 +32,8 @@ public sealed partial class WelcomePanel : UserControl
     private bool _busy;
     private bool _limitDone;
     private bool _loading = true;
+    private bool _settingCrashSwitch = true;
+    private bool _followsCrashChoice;
     private int? _preferredLimit;
     private StartupTaskState? _startupState;
     private readonly ScrollViewer[] _pages;
@@ -44,6 +46,8 @@ public sealed partial class WelcomePanel : UserControl
         InitializeComponent();
         Controls.ErrorCopy.Attach(ResultInfo);
         Controls.ErrorCopy.Attach(PrefsInfo);
+        Loaded += (_, _) => FollowCrashChoice(true);
+        Unloaded += (_, _) => FollowCrashChoice(false);
         _pages = new[] { Page0, Page1, Page2 };
         foreach (ScrollViewer page in _pages) ElementCompositionPreview.SetIsTranslationEnabled(page, true);
         try
@@ -134,7 +138,6 @@ public sealed partial class WelcomePanel : UserControl
         BatterySettings settings = AppServices.Settings.Load();
         NotifySwitch.IsOn = settings.NotifyWhenLimitReached || settings.NotifyPlugIn || settings.NotifyTopUpFinished;
         AppServices.CrashChoice.Refresh();
-        CrashSwitch.IsOn = AppServices.CrashChoice.IsOn;
         ShowCrashChoice();
         await LoadStartupStateAsync();
         _loading = false;
@@ -527,12 +530,24 @@ public sealed partial class WelcomePanel : UserControl
         Finished?.Invoke();
     }
 
+    // Not a click. Its own guard, so a click while the rest still loads counts.
     private void SetCrashTickQuietly(bool on)
     {
-        bool was = _loading;
-        _loading = true;
-        try { CrashSwitch.IsOn = on; } finally { _loading = was; }
+        _settingCrashSwitch = true;
+        try { CrashSwitch.IsOn = on; } finally { _settingCrashSwitch = false; }
     }
+
+    /// <summary>Shows what Settings, or a read after a lock, changed about crash reports. The window ends it when it closes.</summary>
+    internal void FollowCrashChoice(bool follow)
+    {
+        if (follow == _followsCrashChoice) return;
+        _followsCrashChoice = follow;
+        if (follow) AppServices.CrashChoice.Changed += OnCrashChoiceChanged;
+        else AppServices.CrashChoice.Changed -= OnCrashChoiceChanged;
+    }
+
+    // On any thread.
+    private void OnCrashChoiceChanged() => DispatcherQueue.TryEnqueue(() => { if (_followsCrashChoice) ShowCrashChoice(); });
 
     // Only an explicit switch on opts in; an already-on task is left alone.
     private async void OnStartupToggled(object sender, RoutedEventArgs e)
@@ -577,7 +592,7 @@ public sealed partial class WelcomePanel : UserControl
 
     private void OnCrashToggled(object sender, RoutedEventArgs e)
     {
-        if (_loading) return;
+        if (_settingCrashSwitch) return;
         SaveCrashReports();
     }
 
@@ -600,15 +615,15 @@ public sealed partial class WelcomePanel : UserControl
         ShowCrashChoice();
     }
 
-    // Shows what is true when the choice could not be saved or read.
+    // Shows what applies, and what is true when the choice could not be saved or read.
     private void ShowCrashChoice()
     {
         CrashReportChoice choice = AppServices.CrashChoice;
         CrashInfo.IsOpen = false;
         CrashInfo.ActionButton = null;
         CrashInfo.Content = null;
-        if (choice.State == CrashChoiceState.AsStored && !choice.Unreadable) return;
         SetCrashTickQuietly(choice.IsOn);
+        if (choice.State == CrashChoiceState.AsStored && !choice.Unreadable) return;
         CrashInfo.Severity = InfoBarSeverity.Error;
         if (choice.State == CrashChoiceState.OffNotSaved)
         {
@@ -616,7 +631,6 @@ public sealed partial class WelcomePanel : UserControl
             CrashInfo.ActionButton = CrashNotice.TryAgain(() =>
             {
                 choice.Retry();
-                SetCrashTickQuietly(choice.IsOn);
                 ShowCrashChoice();
             });
         }
