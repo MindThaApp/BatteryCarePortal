@@ -61,4 +61,5 @@ See docs/store-listing.md, section "What's new in this version".
 
 - Upload at least one screenshot; the plan for eight is in docs/store-listing.md. None are captured yet.
 - Confirm the package identity name above in Partner Center.
+- Run scripts\check-store-package.ps1 on the .msixupload: both packages must hold a crash-report address.
 - Upload builds\0.4.0\BatteryCarePortal_0.4.0.0.msixupload and submit.

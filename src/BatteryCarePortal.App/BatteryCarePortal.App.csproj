@@ -62,7 +62,8 @@
   </Target>
 
   <!-- The repository is public: the DSN is not committed. It is read at build time from secrets\sentry-dsn.txt (git-ignored) and
-       written into a generated file under obj\. No file means an empty DSN and crash reporting stays off. -->
+       written into a generated file under obj\. No file means an empty DSN and crash reporting stays off;
+       a Store package is not built without one. A checkout without the file can pass /p:BcpDsnFile=<full path>. -->
   <PropertyGroup>
     <BcpDsnFile>$(MSBuildThisFileDirectory)..\..\secrets\sentry-dsn.txt</BcpDsnFile>
   </PropertyGroup>
@@ -72,6 +73,8 @@
       <BcpDsnValue Condition="Exists('$(BcpDsnFile)')">$([System.IO.File]::ReadAllText('$(BcpDsnFile)').Trim())</BcpDsnValue>
       <BcpDsnValue Condition="'$(BcpDsnValue)' == ''"></BcpDsnValue>
     </PropertyGroup>
+    <Error Condition="'$(BcpDsnValue)' == '' and '$(BcpChannel)' == 'store' and '$(GenerateAppxPackageOnBuild)' == 'true'"
+           Text="No crash-report address for this Store package: fill secrets\sentry-dsn.txt or pass /p:BcpDsnFile." />
     <WriteLinesToFile File="$(BcpDsnConfigFile)" Lines="namespace BatteryCarePortal%3B internal static class CrashReportConfig { public const string Dsn = &quot;$(BcpDsnValue)&quot;%3B public const string Channel = &quot;$(BcpChannel)&quot;%3B }" Overwrite="true" WriteOnlyWhenDifferent="true" />
     <ItemGroup>
       <Compile Include="$(BcpDsnConfigFile)" />
