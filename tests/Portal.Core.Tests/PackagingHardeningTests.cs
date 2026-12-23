@@ -244,11 +244,51 @@ public sealed class PackagingHardeningTests
 
             var hits = RunScratchReleasePublishLeakScan(copy.ToLowerInvariant(), copy, rebuild: false);
             Assert.True(hits.Count == 0, "Release publish leak(s): " + string.Join(" | ", hits.Take(5)));
+
+            AssertPublishRefusesAPlantedPath(copy);
         }
         finally
         {
             TryDeleteDirectory(copy);
         }
+    }
+
+    // The user folder in a spelling that nothing maps, as the source of a method: it ends up in the debug data only.
+    private static void AssertPublishRefusesAPlantedPath(string copy)
+    {
+        var profile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+        var respelled = string.Concat(profile.Select(c => char.IsUpper(c) ? char.ToLowerInvariant(c) : char.ToUpperInvariant(c)));
+        File.WriteAllText(
+            Path.Combine(copy, "src", "BatteryCarePortal.App", "PlantedPath.cs"),
+            $"internal static class PlantedPath\n{{\n#line 1 \"{respelled}\\planted.cs\"\n    internal static int Answer(int value) => value + 1;\n#line default\n}}\n");
+
+        var output = Path.Combine(copy, "planted-output");
+        var (exit, text, error) = RunProcess(
+            "dotnet",
+            [
+                "publish",
+                Path.Combine(copy, "src", "BatteryCarePortal.App", "BatteryCarePortal.App.csproj"),
+                "-c", "Release",
+                "-p:Platform=x64",
+                "-p:NoPdb=true",
+                "-p:Deterministic=true",
+                "-o", output,
+                "-m:1",
+                "-nr:false",
+                "-v", "q",
+                "-nologo",
+            ],
+            copy);
+
+        const string marker = "Release output check: ";
+        var messages = (text + "\n" + error).Split('\n')
+            .Where(line => line.Contains(marker, StringComparison.Ordinal))
+            .Select(line => line[(line.IndexOf(marker, StringComparison.Ordinal) + marker.Length)..])
+            .ToList();
+        Assert.True(exit != 0, "A publish with the user folder in the debug data must fail.");
+        Assert.Contains(messages, message => message.StartsWith("BatteryCarePortal.App.dll: its debug data holds", StringComparison.Ordinal));
+        // What the check itself says names no folder and no user. (MSBuild adds the project file at the end of the line.)
+        Assert.All(messages, message => Assert.DoesNotContain(Environment.UserName, message.Split(" [")[0], StringComparison.OrdinalIgnoreCase));
     }
 
     private static void CopySources(string root, string copy)
