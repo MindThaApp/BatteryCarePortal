@@ -1,0 +1,132 @@
+using System.Text.RegularExpressions;
+using Portal.Core.Battery;
+using Portal.Core.Services;
+using Portal.Core.Tray;
+using Xunit;
+
+namespace Portal.Core.Tests;
+
+/// <summary>A disabled control shows no tooltip of its own, so its reason has to be where the user can see it.</summary>
+public sealed class DisabledReasonTests
+{
+    private const string Hangs = "ChargeStatusCheckNotAnswered";
+
+    private static SettingsPageStateModel Settings(LimitChangeBlock block = LimitChangeBlock.None, bool busy = false, bool optIn = false,
+        string? loadError = null, string? saveError = null, bool hangs = false, CrashChoiceNotice? crash = null) =>
+        SettingsPageStateModel.Build(block, busy, true, optIn, false, false, loadError, saveError, checkNotAnswered: hangs, crash: crash);
+
+    private static CrashChoiceNotice Notice() =>
+        CrashChoiceNotice.For(new CrashChoiceView(IsOn: false, Problem: CrashChoiceProblem.Damaged))!;
+
+    [Fact]
+    public void The_beta_switch_has_no_line_while_it_works()
+    {
+        foreach (SettingsPageStateModel model in new[]
+        {
+            Settings(), Settings(optIn: true), Settings(saveError: "Disk full."), Settings(crash: Notice()),
+            Settings(LimitChangeBlock.HelperOnly, optIn: true),
+        })
+        {
+            Assert.True(model.CanToggleBeta);
+            Assert.Null(model.BetaReasonLineKey());
+            Assert.Null(model.BetaReasonLineKey(statusBarClosed: true));
+        }
+    }
+
+    [Fact]
+    public void Each_state_that_disables_the_beta_switch_writes_its_reason_under_it()
+    {
+        Assert.Equal("SettingsDisabledLoadFailed", Settings(loadError: "Refused.").BetaReasonLineKey());
+        Assert.Equal("SettingsDisabledBusy", Settings(busy: true).BetaReasonLineKey());
+        foreach (LimitChangeBlock block in new[] { LimitChangeBlock.HelperOnly, LimitChangeBlock.NotReported, LimitChangeBlock.ReadRefused })
+        {
+            Assert.Equal(LimitChangeBlocks.StatusKey(block), Settings(block).BetaReasonLineKey());
+            Assert.Equal(LimitChangeBlocks.StatusKey(block), Settings(block, crash: Notice()).BetaReasonLineKey());
+        }
+    }
+
+    [Fact]
+    public void The_hanging_check_is_not_said_twice()
+    {
+        SettingsPageStateModel model = Settings(hangs: true);
+        Assert.Equal(Hangs, model.StatusKey);
+        Assert.Null(model.BetaReasonLineKey());
+        // With the status bar closed, or showing another sentence, the line is the only place that says it.
+        Assert.Equal(Hangs, model.BetaReasonLineKey(statusBarClosed: true));
+    }
+
+    [Fact]
+    public void The_hanging_check_is_said_under_the_switch_when_the_status_bar_has_something_else_to_say()
+    {
+        Assert.Equal(Hangs, Settings(hangs: true, loadError: "Refused.").BetaReasonLineKey());
+        Assert.Equal(Hangs, Settings(hangs: true, saveError: "Disk full.").BetaReasonLineKey());
+        SettingsPageStateModel crash = Settings(hangs: true, crash: Notice());
+        Assert.True(crash.IsCrashNotice);
+        Assert.Equal(Hangs, crash.BetaReasonLineKey());
+    }
+
+    [Theory]
+    [InlineData(true, true, null)]
+    [InlineData(false, true, "TrayFlyoutDisabledBusy")]
+    [InlineData(false, false, "TrayFlyoutDisabledBusy")]
+    [InlineData(true, false, "TrayFlyoutDisabledNotReadYet")]
+    public void The_tray_names_why_it_holds_the_charge_controls_back(bool idle, bool readSinceWrite, string? key) =>
+        Assert.Equal(key, TrayFlyoutStateModel.HeldReasonKey(idle, readSinceWrite));
+
+    [Fact]
+    public void The_tray_writes_a_reason_only_for_a_switch_that_is_shown_and_off()
+    {
+        TrayFlyoutStateModel on = Tray(limit: 80, gateAllowed: true);
+        Assert.Null(on.LimitReasonLineKey(null));
+        Assert.Equal("TrayFlyoutDisabledBusy", on.LimitReasonLineKey("TrayFlyoutDisabledBusy"));
+
+        TrayFlyoutStateModel gated = Tray(limit: 80, gateAllowed: false);
+        Assert.Equal("TrayFlyoutDisabledWriteGated", gated.LimitReasonLineKey(null));
+
+        TrayFlyoutStateModel unreadable = Tray(limit: null, gateAllowed: true);
+        Assert.False(unreadable.ShowLimitSwitch);
+        Assert.Null(unreadable.LimitReasonLineKey(null));
+        Assert.Null(unreadable.LimitReasonLineKey("TrayFlyoutDisabledBusy"));
+    }
+
+    private static TrayFlyoutStateModel Tray(int? limit, bool gateAllowed) => TrayFlyoutStateModel.Build(
+        new BatterySnapshot { Present = true }, new DeviceSupport { State = DeviceSupportState.Supported }, hasChargeControl: true,
+        currentLimit: limit, gateAllowed: gateAllowed, canStartTopUp: false, canStopTopUp: false, heatSwitchOffered: false);
+
+    /// <summary>
+    /// Every tooltip set from code is listed here. A control that can be disabled may join only when its reason is also
+    /// visible: on a tooltip host, in a line on the page, or in the status line of every state that disables it.
+    /// </summary>
+    [Theory]
+    // PrimaryActionButton: off only while busy, and the status line says so. control: every control but Apply, whose
+    // reasons are all in the status line or, for the switch, in its own "Choose a limit first" text.
+    [InlineData("Pages/ChargingPage.xaml.cs", "PrimaryActionButton SecondaryActionHost control")]
+    // EndTopUpSwitch is hidden in every state that disables it.
+    [InlineData("Pages/HeatProtectionPage.xaml.cs", "EndTopUpSwitch EndTopUpSwitch")]
+    // Loading and read error are the page's note; one range only hides the buttons.
+    [InlineData("Pages/HistoryPage.xaml.cs", "RangeButtons PrimaryActionButton")]
+    [InlineData("Pages/OverviewPage.xaml.cs", "")]
+    // The page never builds a busy state, so the button is never off.
+    [InlineData("Pages/PowerFlowPage.xaml.cs", "PrimaryActionButton")]
+    // control: load failed and busy are the status bar; the beta switch has its own line. actionButton: Reload, off only
+    // if a load fails while a beta change runs.
+    [InlineData("Pages/SettingsPage.xaml.cs", "actionButton control")]
+    // The first four are never disabled. control: the limit switch (it has its own line) and the limit tile.
+    [InlineData("TrayFlyoutPanel.xaml.cs", "_readAgainButton _chooseLimitButton _makerStepsButton _checkAgainButton control")]
+    public void No_new_reason_is_left_in_a_disabled_controls_own_tooltip(string file, string targets)
+    {
+        string source = App(file);
+        Assert.Equal(targets.Split(' ', StringSplitOptions.RemoveEmptyEntries),
+            Regex.Matches(source, @"ToolTipService\.SetToolTip\((\w+),").Select(m => m.Groups[1].Value));
+    }
+
+    [Fact]
+    public void The_beta_line_and_the_tray_line_can_be_selected()
+    {
+        Assert.Matches(@"x:Name=""BetaReasonText""[^>]*IsTextSelectionEnabled=""True""", App("Pages/SettingsPage.xaml"));
+        Assert.Contains("_limitReasonText.IsTextSelectionEnabled = true;", App("TrayFlyoutPanel.xaml.cs"), StringComparison.Ordinal);
+    }
+
+    private static string App(string file) =>
+        File.ReadAllText(Path.Combine(ChargingPageRecoveryActionsTests.RepoRoot(), "src", "BatteryCarePortal.App", file));
+}

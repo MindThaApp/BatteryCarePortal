@@ -35,6 +35,10 @@ public sealed class TooltipContractTests
     [InlineData("OverviewPage", "CheckAgainButton")]
     [InlineData("OverviewPage", "CopyButton")]
     [InlineData("OverviewPage", "SaveButton")]
+    [InlineData("SettingsPage", "ResetAppearanceButton")]
+    [InlineData("ChargingPage", "ApplyValueButton")]
+    [InlineData("HeatProtectionPage", "LessButton")]
+    [InlineData("HeatProtectionPage", "MoreButton")]
     public void Buttons_that_can_be_off_sit_in_a_tooltip_host(string page, string name)
     {
         var pages = Path.Combine(FindRepoRoot(), "src", "BatteryCarePortal.App", "Pages");
