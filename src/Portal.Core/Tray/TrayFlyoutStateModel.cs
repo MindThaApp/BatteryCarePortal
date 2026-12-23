@@ -86,6 +86,20 @@ public sealed record TrayFlyoutStateModel(
     /// <summary>The value the switch turns the limit on at, named in the tile; null while the limit is on or not known, or no value is.</summary>
     public int? TurnsOnAt { get; init; }
 
+    /// <summary>
+    /// Why the panel holds every charge control back whatever the model says: a write holds the laptop, or nothing was
+    /// read since it let go. Null when neither.
+    /// </summary>
+    public static string? HeldReasonKey(bool idle, bool readSinceWrite) =>
+        !idle ? "TrayFlyoutDisabledBusy" : !readSinceWrite ? "TrayFlyoutDisabledNotReadYet" : null;
+
+    /// <summary>
+    /// The reason written in the limit tile while its switch is shown and off (a disabled switch shows no tooltip);
+    /// null while the switch works or is not shown.
+    /// </summary>
+    public string? LimitReasonLineKey(string? heldReasonKey) =>
+        !ShowLimitSwitch ? null : heldReasonKey ?? (CanToggleLimit ? null : LimitDisabledReasonKey);
+
     public static TrayFlyoutStateModel Build(
         BatterySnapshot battery,
         DeviceSupport? support,

@@ -34,6 +34,13 @@ public sealed partial class TrayFlyoutPanel : UserControl
 
     private readonly Dictionary<string, Tile> _tiles = new();
     private readonly ToggleSwitch _limitSwitch = new() { OnContent = "", OffContent = "", MinWidth = 0 };
+    private readonly TextBlock _limitReasonText = new();
+    private readonly Border _topUpButtonHost = TooltipHost();
+    private readonly Border _stopTopUpButtonHost = TooltipHost();
+    private string _editHelp = string.Empty;
+
+    // Transparent, so the pointer reaches it over a disabled button.
+    private static Border TooltipHost() => new() { Background = new SolidColorBrush(Microsoft.UI.Colors.Transparent) };
     private readonly Button _readAgainButton = new() { Visibility = Visibility.Collapsed };
     private readonly Button _chooseLimitButton = new() { Visibility = Visibility.Collapsed };
     private readonly Button _makerStepsButton = new() { Visibility = Visibility.Collapsed };
@@ -129,13 +136,20 @@ public sealed partial class TrayFlyoutPanel : UserControl
         _checkAgainButton.Click += (_, _) => App.Instance?.CheckAgain();
         _failedText.Style = (Style)Resources["TrayTileError"];
         _failedText.Visibility = Visibility.Collapsed;
+        _limitReasonText.Style = (Style)Resources["TrayTileCaption"];
+        _limitReasonText.IsTextSelectionEnabled = true;
+        _limitReasonText.Visibility = Visibility.Collapsed;
+        _editHelp = AutomationProperties.GetHelpText(EditButton);
 
         var limitExtra = new StackPanel { Spacing = 6 };
         limitExtra.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _limitSwitch, _readAgainButton, _chooseLimitButton, _makerStepsButton, _checkAgainButton, _busyRing } });
+        limitExtra.Children.Add(_limitReasonText);
         limitExtra.Children.Add(_failedText);
         var topUpExtra = new StackPanel { Spacing = 6 };
-        topUpExtra.Children.Add(_topUpButton);
-        topUpExtra.Children.Add(_stopTopUpButton);
+        _topUpButtonHost.Child = _topUpButton;
+        _stopTopUpButtonHost.Child = _stopTopUpButton;
+        topUpExtra.Children.Add(_topUpButtonHost);
+        topUpExtra.Children.Add(_stopTopUpButtonHost);
 
         MakeTile(TrayTileLayout.Battery, "TrayTileBattery", wide: false, null);
         MakeTile(TrayTileLayout.Limit, "FlyoutLimitTitle", wide: true, limitExtra);
@@ -479,8 +493,6 @@ public sealed partial class TrayFlyoutPanel : UserControl
             }
 
             _tiles[TrayTileLayout.TopUp].Available = model.ShowTopUpTile;
-            _topUpButton.Visibility = model.ShowTopUpButton ? Visibility.Visible : Visibility.Collapsed;
-            _stopTopUpButton.Visibility = model.ShowStopTopUpButton ? Visibility.Visible : Visibility.Collapsed;
             SetTile(TrayTileLayout.TopUp, Strings.Get(model.ShowStopTopUpButton ? "TrayTopUpRunning" : "TrayTopUpReady"),
                 model.ShowStopTopUpButton && view is not null ? view.Sentence : string.Empty, model.ShowStopTopUpButton);
 
@@ -575,12 +587,9 @@ public sealed partial class TrayFlyoutPanel : UserControl
         _checkAgainButton.Visibility = model.ShowCheckAgain ? Visibility.Visible : Visibility.Collapsed;
         // Without the switch its reason is the tile's own tooltip.
         SetDisabledReason(_tiles[TrayTileLayout.Limit].Host, model.ShowLimitSwitch ? null : model.LimitDisabledReasonKey);
-        _topUpButton.IsEnabled = model.CanStartTopUp;
-        SetDisabledReason(_topUpButton, model.StartTopUpDisabledReasonKey);
-        _stopTopUpButton.IsEnabled = model.CanStopTopUp;
-        SetDisabledReason(_stopTopUpButton, model.StopTopUpDisabledReasonKey);
-        EditButton.IsEnabled = model.CanEditWidgets;
-        SetDisabledReason(EditButton, model.EditWidgetsDisabledReasonKey);
+        ShowLimitReason(model.LimitReasonLineKey(null));
+        ShowTopUpButtons(model, model.CanStartTopUp, model.StartTopUpDisabledReasonKey, model.CanStopTopUp, model.StopTopUpDisabledReasonKey);
+        ShowEditButton(model.CanEditWidgets, model.EditWidgetsDisabledReasonKey);
         OpenButton.IsEnabled = model.CanOpenApp;
     }
 
@@ -593,6 +602,30 @@ public sealed partial class TrayFlyoutPanel : UserControl
     private static void SetDisabledReason(FrameworkElement control, string? reasonKey)
     {
         ToolTipService.SetToolTip(control, reasonKey is null ? null : Strings.Get(reasonKey));
+    }
+
+    private void ShowLimitReason(string? reasonKey)
+    {
+        string text = reasonKey is null ? string.Empty : Strings.Get(reasonKey);
+        _limitReasonText.Text = text;
+        _limitReasonText.Visibility = reasonKey is null ? Visibility.Collapsed : Visibility.Visible;
+        AutomationProperties.SetHelpText(_limitSwitch, text);
+    }
+
+    // Buttons get no line under them: the reason is the tooltip of the host around each.
+    private void ShowTopUpButtons(TrayFlyoutStateModel model, bool canStart, string? startReasonKey, bool canStop, string? stopReasonKey)
+    {
+        Controls.HostedButton.Apply(_topUpButtonHost, _topUpButton, model.ShowTopUpButton, canStart,
+            startReasonKey is null ? string.Empty : Strings.Get(startReasonKey));
+        Controls.HostedButton.Apply(_stopTopUpButtonHost, _stopTopUpButton, model.ShowStopTopUpButton, canStop,
+            stopReasonKey is null ? string.Empty : Strings.Get(stopReasonKey));
+    }
+
+    private void ShowEditButton(bool enabled, string? reasonKey)
+    {
+        Controls.HostedButton.Apply(EditButtonHost, EditButton, visible: true, enabled,
+            reasonKey is null ? string.Empty : Strings.Get(reasonKey));
+        if (enabled) AutomationProperties.SetHelpText(EditButton, _editHelp);
     }
 
     /// <summary>
@@ -615,7 +648,13 @@ public sealed partial class TrayFlyoutPanel : UserControl
             _limitSwitch.IsEnabled = false;
             _topUpButton.IsEnabled = false;
             _stopTopUpButton.IsEnabled = false;
-            if (_stateModel is not null && !idle) EditButton.IsEnabled = false;
+            if (_stateModel is { } held)
+            {
+                string? why = TrayFlyoutStateModel.HeldReasonKey(idle, _readSinceWrite);
+                ShowLimitReason(held.LimitReasonLineKey(why));
+                ShowTopUpButtons(held, false, why, false, why);
+                if (!idle) ShowEditButton(false, why);
+            }
             return;
         }
         if (_stateModel is { } model)

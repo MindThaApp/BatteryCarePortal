@@ -160,6 +160,7 @@
   <data name="TrayChooseLimit" xml:space="preserve"><value>Choose a limit</value></data>
   <data name="TrayChooseLimitTip" xml:space="preserve"><value>Open the Charging page to choose a charge limit</value></data>
   <data name="TrayFlyoutStatusNotChosen" xml:space="preserve"><value>Charges to 100%. You have not chosen a limit yet.</value></data>
+  <data name="TrayFlyoutDisabledNotReadYet" xml:space="preserve"><value>Wait until the app has read your laptop again after the last change.</value></data>
   <data name="TrayFlyoutDisabledChooseLimit" xml:space="preserve"><value>Choose a charge limit on the Charging page first.</value></data>
   <data name="TrayMenuChooseLimit" xml:space="preserve"><value>Choose a charge limit</value></data>
   <data name="TrayMenuLimitTurnsOnAt" xml:space="preserve"><value>Charge limit (turns on at {0}%)</value></data>
