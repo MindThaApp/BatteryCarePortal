@@ -1,3 +1,4 @@
+using CrashPrivacy;
 using Portal.Core.Battery;
 using Portal.Core.Services;
 using Sentry;
@@ -52,7 +53,7 @@ internal static class CrashReporting
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
     private static IDisposable Start()
     {
-        _redactor = CrashReportRedactor.ForThisPc(AppContext.BaseDirectory);
+        _redactor = CrashReportRedactor.ForThisPc();
         return SentrySdk.Init(Configure);
     }
 

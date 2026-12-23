@@ -1,3 +1,4 @@
+using CrashPrivacy;
 using Portal.Core.Battery;
 using Portal.Core.Services;
 using Xunit;
@@ -6,9 +7,7 @@ namespace Portal.Core.Tests;
 
 public class CrashReportTests
 {
-    private static readonly CrashReportRedactor Redactor = new(
-        @"C:\Users\jdoe", "jdoe", "JDOE-LAPTOP", @"C:\Users\jdoe\AppData\Local\Packages\App\LocalState",
-        [@"C:\Windows", @"C:\Program Files"]);
+    private static readonly CrashReportRedactor Redactor = new("jdoe", "JDOE-LAPTOP", profileFolder: @"C:\Users\jdoe");
 
     [Fact]
     public void ProfilePathBecomesToken_AndNamesAreHidden()
@@ -17,8 +16,7 @@ public class CrashReportTests
         Assert.DoesNotContain("jdoe", text);
         Assert.DoesNotContain("Tax", text);
         Assert.DoesNotContain("return", text);
-        Assert.StartsWith("Could not read %USERPROFILE%", text);
-        Assert.EndsWith(".pdf now", text);
+        Assert.Equal("Could not read <path>", text);
     }
 
     [Fact]
@@ -28,7 +26,7 @@ public class CrashReportTests
         Assert.DoesNotContain("Backups", text);
         Assert.DoesNotContain("Anna", text);
         Assert.DoesNotContain("anna", text);
-        Assert.Contains(@"C:\Users\<user>", text);
+        Assert.Contains(CrashReportRedactor.PathToken, text);
     }
 
     [Fact]
@@ -37,7 +35,7 @@ public class CrashReportTests
         string text = Redactor.Redact(@"open \\nas01\family\pics\a.jpg failed")!;
         Assert.DoesNotContain("nas01", text);
         Assert.DoesNotContain("family", text);
-        Assert.Contains(CrashReportRedactor.ServerToken, text);
+        Assert.Equal("open <path>", text);
     }
 
     [Fact]
@@ -55,11 +53,12 @@ public class CrashReportTests
     }
 
     [Fact]
-    public void AppFolderBecomesAppToken()
+    public void AppFolderInsideProfileIsHidden()
     {
         string text = Redactor.Redact(@"at C:\Users\jdoe\AppData\Local\Packages\App\LocalState\settings.json")!;
-        Assert.StartsWith("at <app>", text);
+        Assert.Equal("at <path>", text);
         Assert.DoesNotContain("jdoe", text);
+        Assert.DoesNotContain("settings.json", text);
     }
 
     [Fact]
@@ -145,15 +144,15 @@ public class CrashReportTests
         Assert.DoesNotContain("Tax", text);
         Assert.DoesNotContain("holiday", text);
         Assert.DoesNotContain("Photo", text);
-        Assert.Contains("'<file>.pdf'", text);
-        Assert.Contains("<file>.JPG", text);
+        Assert.Equal("<file>.pdf", text);
     }
 
     [Fact]
     public void TypeNamesAndRedactedPlaceholdersStay()
     {
-        const string text = "System.IO.IOException at <folder>\\<file>.pdf";
+        const string text = "System.IO.IOException";
         Assert.Equal(text, Redactor.Redact(text));
+        Assert.Equal(CrashReportRedactor.PathToken, Redactor.Redact(CrashReportRedactor.PathToken));
     }
 
     [Theory]
@@ -163,4 +162,25 @@ public class CrashReportTests
     [InlineData("", "dev")]
     [InlineData("production", "dev")]
     public void ChannelIsNormalized(string input, string expected) => Assert.Equal(expected, CrashReportPolicy.NormalizeChannel(input));
+
+    [Theory]
+    [InlineData(@"Could not find file 'C:\Users\Someone\Documents\Bob's review.docx'", "Someone|Bob|review")]
+    [InlineData(@"Could not replace 'Bob's review.docx'", "Bob|review")]
+    [InlineData(@"Could not replace 'Plain review.docx'.", "Plain|review")]
+    [InlineData(@"Could not replace 'Bob's Ann's review.docx'", "Bob|Ann|review")]
+    [InlineData("Could not replace 'Bob\u2019s review.docx'", "Bob|review")]
+    [InlineData(@"Could not find file 'C:\Users\Someone\Documents\Bob's report'", "Someone|Bob|report")]
+    public void QuotedNamesWithAndWithoutApostrophesAreRedacted(string input, string forbidden)
+    {
+        string cleaned = Redactor.Redact(input)!;
+        foreach (string part in forbidden.Split('|'))
+            Assert.DoesNotContain(part, cleaned, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal(cleaned, Redactor.Redact(cleaned));
+    }
+
+    [Theory]
+    [InlineData("Could not load file or assembly 'Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed'. The system cannot find the file specified.")]
+    [InlineData("System.Text.Json.JsonException: The JSON value could not be converted to System.Int32. Path: $.a | LineNumber: 0 | BytePositionInLine: 12.")]
+    [InlineData("HRESULT: 0x8007000E, code 80070005 (E_ACCESSDENIED), Error -2147024891 at line 42:17")]
+    public void OrdinaryErrorTextsStayReadable(string input) => Assert.Equal(input, Redactor.Redact(input));
 }
