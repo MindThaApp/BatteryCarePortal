@@ -105,6 +105,8 @@ public sealed class FakeEnergyDriver : ILenovoEnergyDriver
     public bool IgnoreWrites { get; set; }
     public int? FailWritesWith { get; set; }
     public int? FailAllWith { get; set; }
+    /// <summary>So many reads from now on fail (not ready), then they work again.</summary>
+    public int FailNextReads { get; set; }
     /// <summary>Runs before a write is answered, for a driver that hangs.</summary>
     public Action? BeforeWrite { get; set; }
     public List<uint> Sent { get; } = new();
@@ -113,6 +115,7 @@ public sealed class FakeEnergyDriver : ILenovoEnergyDriver
     {
         Sent.Add(input);
         if (FailAllWith is int all) return new DeviceIoResult(false, 0, all);
+        if (input == LenovoConservationBackend.QueryCode && FailNextReads > 0) { FailNextReads--; return new DeviceIoResult(false, 0, 21); }
         if (input == LenovoConservationBackend.QueryCode) return new DeviceIoResult(true, ModeWord, 0);
         BeforeWrite?.Invoke();
         if (FailWritesWith is int err) return new DeviceIoResult(false, 0, err);

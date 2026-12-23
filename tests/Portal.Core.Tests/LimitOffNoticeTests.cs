@@ -13,7 +13,7 @@ public sealed class LimitOffNoticeTests
     private static ChargeActionResult Untrusted(IntentFileState state) =>
         new(ChargeActionStatus.OriginalsUnavailable, "untrusted") { NotAttempted = true, SavedState = state };
 
-    private static readonly ChargeActionResult Failed = new(ChargeActionStatus.Failed, "failed");
+    private static readonly ChargeActionResult Failed = new(ChargeActionStatus.Failed, "failed", new ChargeLimitState { Limit = 100 });
     private static readonly ChargeActionResult Applied = new(ChargeActionStatus.Applied, "ok");
 
     [Theory]
@@ -28,7 +28,7 @@ public sealed class LimitOffNoticeTests
     }
 
     [Fact]
-    public void A_failed_write_is_the_limit_off_notice()
+    public void A_failed_write_with_the_limit_reported_off_is_the_limit_off_notice()
     {
         Assert.Equal(ReapplyNotice.LimitOff, new ReapplyReporter().Reapplied(Failed).Notice);
     }

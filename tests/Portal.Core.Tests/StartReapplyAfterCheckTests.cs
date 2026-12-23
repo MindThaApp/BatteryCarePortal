@@ -1,3 +1,4 @@
+using System.Runtime.ExceptionServices;
 using System.Text.RegularExpressions;
 using Portal.Core.Battery;
 using Portal.Core.Battery.Backends;
@@ -42,8 +43,9 @@ public sealed class StartReapplyAfterCheckTests : IDisposable
         return backend;
     }
 
-    private ChargeLimitController NewController(IChargeLimitBackend? backend = null) =>
-        new(backend ?? NewBackend(), new OriginalStateStore(_folder), new ChargeIntentStore(_folder), _time, _lock);
+    /// <param name="run">The write lock of another run of the app; each process has its own.</param>
+    private ChargeLimitController NewController(IChargeLimitBackend? backend = null, ChargeWriteLock? run = null) =>
+        new(backend ?? NewBackend(), new OriginalStateStore(_folder), new ChargeIntentStore(_folder), _time, run ?? _lock);
 
     /// <summary>The user presses Check again.</summary>
     private static Task Press(DeviceCheckFlow flow) => flow.CheckAsync();
@@ -67,6 +69,18 @@ public sealed class StartReapplyAfterCheckTests : IDisposable
     private static Task<ChargeLimitController?> None => Task.FromResult<ChargeLimitController?>(null);
 
     private FileStream LockIntent() => new(IntentPath, FileMode.Open, FileAccess.Read, FileShare.None);
+
+    private FileStream LockOriginals() => new(Path.Combine(_folder, OriginalStateStore.FileName), FileMode.Open, FileAccess.Read, FileShare.None);
+
+    /// <summary>The last run crashed during its top-up, which still has an hour to go.</summary>
+    private async Task<int> LeftoverTopUp()
+    {
+        ChargeLimitController crashed = NewController(run: new ChargeWriteLock(_time));
+        Assert.True((await crashed.SetLimitAsync(true)).Succeeded);
+        Assert.True((await crashed.StartTopUpAsync(TimeSpan.FromHours(1))).Succeeded);
+        Assert.True(crashed.LoadIntent() is { TopUpActive: true, NeedsReapply: false });
+        return Writes;
+    }
 
     /// <summary>A top-up turned the limit off, its end was refused once (NeedsReapply), and the laptop allows writes again.</summary>
     private async Task<int> PendingTopUp()
@@ -207,10 +221,7 @@ public sealed class StartReapplyAfterCheckTests : IDisposable
     [Fact]
     public async Task A_top_up_left_by_a_crash_ends_at_the_start_also_before_its_time()
     {
-        ChargeLimitController crashed = NewController();
-        Assert.True((await crashed.SetLimitAsync(true)).Succeeded);
-        Assert.True((await crashed.StartTopUpAsync(TimeSpan.FromHours(1))).Succeeded);
-        int before = Writes;
+        int before = await LeftoverTopUp();
         DeviceCheckFlow flow = Flow(_ => Task.FromResult<ChargeLimitController?>(NewController()));
         await flow.StartAsync();
         await AssertPutBackOnceAndNeverAgain(flow, before);
@@ -574,6 +585,280 @@ public sealed class StartReapplyAfterCheckTests : IDisposable
         string page = App("Pages", "ChargingPage.xaml.cs");
         Assert.Matches(@"case ChargingPrimaryAction\.ReadSavedStateAgain:[^:]*if \(AppServices\.StartReapplied\) AppServices\.NotifyChargeChanged\(\);\s*else await AppServices\.CheckDeviceAsync\(\);", page);
         Assert.DoesNotContain("Nothing is changed", Resw("ChargeActionCheckSavedStateTip"), StringComparison.Ordinal);
+    }
+
+    // ---- the start's one chance, and what it may end ------------------------------------------------------------------
+
+    /// <summary>A try of the start lands in the middle of the re-apply of a Check again, which then finds the file in use.</summary>
+    [Fact]
+    public async Task A_try_during_a_re_apply_that_could_not_run_does_not_end_the_tries()
+    {
+        int before = await PendingTopUp();
+        using var inside = new ManualResetEventSlim();
+        using var go = new ManualResetEventSlim();
+        bool hold = true;
+        // Raised by the re-apply once it holds the laptop, before it reads the saved choice.
+        _lock.HeldChanged += held =>
+        {
+            if (!held || !hold) return;
+            hold = false;
+            inside.Set();
+            go.Wait(TimeSpan.FromSeconds(30));
+        };
+        FileStream? locked = null;
+        Task? press = null;
+        int waits = 0;
+        DeviceCheckFlow flow = null!;
+        flow = Flow(n => n == 1 ? None : Task.FromResult<ChargeLimitController?>(NewController()), async _ =>
+        {
+            switch (++waits)
+            {
+                case 1:
+                    press = Press(flow);
+                    Assert.True(inside.Wait(TimeSpan.FromSeconds(10)));
+                    locked = LockIntent();
+                    break;
+                case 2:
+                    go.Set();
+                    await press!;
+                    locked!.Dispose();
+                    break;
+            }
+        });
+        await flow.StartAsync();
+        go.Set();
+        await press!;
+        locked!.Dispose();
+        Assert.Equal(2, waits);
+        await AssertPutBackOnceAndNeverAgain(flow, before);
+        Assert.Empty(_notices);
+    }
+
+    /// <summary>The other program lets go of the file between the read that failed and any later look at it.</summary>
+    [Fact]
+    public async Task A_lock_that_ends_right_after_the_failed_read_does_not_use_up_the_re_apply()
+    {
+        int before = await PendingTopUp();
+        FileStream locked = LockIntent();
+        void LetGo(object? sender, FirstChanceExceptionEventArgs e)
+        {
+            if (e.Exception is IOException && e.Exception.Message.Contains(IntentPath, StringComparison.OrdinalIgnoreCase)) locked.Dispose();
+        }
+        AppDomain.CurrentDomain.FirstChanceException += LetGo;
+        DeviceCheckFlow flow = Flow(_ => Task.FromResult<ChargeLimitController?>(NewController()));
+        try { await flow.StartAsync(); }
+        finally
+        {
+            AppDomain.CurrentDomain.FirstChanceException -= LetGo;
+            locked.Dispose();
+        }
+        await AssertPutBackOnceAndNeverAgain(flow, before);
+        Assert.Empty(_notices);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task A_first_try_that_could_not_run_still_ends_the_top_up_of_the_last_run(bool fileLocked)
+    {
+        int before = await LeftoverTopUp();
+        FileStream? locked = fileLocked ? LockIntent() : null;
+        if (!fileLocked) await _lock.EnterAsync();
+        DeviceCheckFlow flow = Flow(_ => Task.FromResult<ChargeLimitController?>(NewController()), _ =>
+        {
+            locked?.Dispose();
+            if (_lock.IsHeld) _lock.Exit();
+            return Task.CompletedTask;
+        });
+        await flow.StartAsync();
+        await AssertPutBackOnceAndNeverAgain(flow, before);
+        Assert.Empty(_notices);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task Originals_in_use_do_not_use_up_the_re_apply(bool stillInTime)
+    {
+        int before = stillInTime ? await LeftoverTopUp() : await PendingTopUp();
+        FileStream locked = LockOriginals();
+        DeviceCheckFlow flow = Flow(_ => Task.FromResult<ChargeLimitController?>(NewController()), _ =>
+        {
+            locked.Dispose();
+            return Task.CompletedTask;
+        });
+        await flow.StartAsync();
+        locked.Dispose();
+        await AssertPutBackOnceAndNeverAgain(flow, before);
+        Assert.Empty(_notices);
+    }
+
+    [Fact]
+    public async Task Originals_in_use_to_the_end_are_told_once_and_check_again_still_finishes_the_start()
+    {
+        int before = await PendingTopUp();
+        DeviceCheckFlow flow = Flow(_ => Task.FromResult<ChargeLimitController?>(NewController()));
+        using (LockOriginals())
+        {
+            await flow.StartAsync();
+            Assert.Equal([ReapplyNotice.StateFileLocked], _notices);
+            Assert.Equal((before, false), (Writes, flow.Reapply.Done));
+        }
+        await Press(flow);
+        await AssertPutBackOnceAndNeverAgain(flow, before);
+        Assert.Single(_notices);
+    }
+
+    /// <summary>The first check failed after its controller was already in use, so the start never ran its re-apply.</summary>
+    [Fact]
+    public async Task A_top_up_started_before_the_first_re_apply_is_never_ended_by_it()
+    {
+        DeviceCheckFlow flow = Flow(n => n == 1 ? Task.FromException<ChargeLimitController?>(new InvalidOperationException("page")) : Task.FromResult<ChargeLimitController?>(NewController()));
+        await flow.StartAsync();
+        ChargeLimitController page = NewController();
+        Assert.True((await page.SetLimitAsync(true)).Succeeded);
+        Assert.True((await page.StartTopUpAsync(TimeSpan.FromHours(1))).Succeeded);
+        int before = Writes;
+        await Press(flow);
+        await Press(flow);
+        Assert.Equal((before, 100), (Writes, page.ReadState().Limit));
+        Assert.True(page.LoadIntent() is { TopUpActive: true, NeedsReapply: false });
+        Assert.Empty(_notices);
+    }
+
+    /// <summary>Same clock, same length: the saved record equals the one of the last run, and it still is the user's own.</summary>
+    [Fact]
+    public async Task A_new_top_up_that_looks_exactly_like_the_last_runs_one_keeps_running()
+    {
+        await LeftoverTopUp();
+        ChargeIntent leftover = NewController().LoadIntent()!;
+        await _lock.EnterAsync();
+        int before = 0;
+        DeviceCheckFlow flow = Flow(_ => Task.FromResult<ChargeLimitController?>(NewController()), async _ =>
+        {
+            if (!_lock.IsHeld) return;
+            _lock.Exit();
+            ChargeLimitController page = NewController();
+            Assert.True((await page.EndTopUpAsync()).Succeeded);
+            Assert.True((await page.StartTopUpAsync(TimeSpan.FromHours(1))).Succeeded);
+            Assert.Equal(leftover, page.LoadIntent());
+            before = Writes;
+        });
+        await flow.StartAsync();
+        await Press(flow);
+        Assert.NotEqual(0, before);
+        Assert.Equal((before, 100, true), (Writes, NewController().ReadState().Limit, flow.Reapply.Done));
+        Assert.True(NewController().LoadIntent() is { TopUpActive: true, NeedsReapply: false });
+    }
+
+    // ---- what the notification claims ---------------------------------------------------------------------------------
+
+    /// <summary>The driver took the change and could not be read after it: nobody knows whether the limit is on.</summary>
+    [Fact]
+    public async Task A_change_that_could_not_be_read_back_never_says_off()
+    {
+        int before = await PendingTopUp();
+        _driver.BeforeWrite = () => _driver.FailAllWith = 21;
+        DeviceCheckFlow flow = Flow(_ => Task.FromResult<ChargeLimitController?>(NewController()));
+        await flow.StartAsync();
+        Assert.Equal((before + 1, true), (Writes, flow.Reapply.Done));
+        ReapplyNotice notice = Assert.Single(_notices);
+        string title = Resw(LimitOffNoticeText.TitleKey(notice)!), text = Resw(LimitOffNoticeText.TextKey(notice)!);
+        Assert.DoesNotMatch("(?i)limit is (still )?off|click to put|did not change", title + " " + text);
+
+        // A wake that can read it again, and finds it off, is the same top-up: not told a second time.
+        _driver.BeforeWrite = null;
+        _driver.FailAllWith = null;
+        _driver.ModeWord = 0;
+        Assert.Equal(ReapplyNotice.None, _reporter.Reapplied(await NewController().ReapplyAsync(ReapplyReason.Resume)).Notice);
+        Assert.Equal(before + 1, Writes);
+    }
+
+    [Fact]
+    public async Task A_change_the_laptop_reports_a_moment_later_is_in_place_and_tells_nothing()
+    {
+        int before = await PendingTopUp();
+        _driver.BeforeWrite = () => _driver.FailNextReads = 1;
+        DeviceCheckFlow flow = Flow(_ => Task.FromResult<ChargeLimitController?>(NewController()));
+        await flow.StartAsync();
+        Assert.Empty(_notices);
+        Assert.True(NewController().LoadIntent() is { TopUpActive: false, NeedsReapply: false, ReapplyFailed: false, IsWritten: true });
+        await AssertPutBackOnceAndNeverAgain(flow, before);
+    }
+
+    [Theory]
+    [InlineData("{ broken", "damaged", true)]
+    [InlineData("{ broken", "damaged", false)]
+    [InlineData("{ \"Version\": 2 }", "newer version", true)]
+    [InlineData("{ \"Version\": 2 }", "newer version", false)]
+    public async Task A_saved_choice_that_cannot_be_used_is_told_once_with_its_cause(string content, string cause, bool controller)
+    {
+        int before = await PendingTopUp();
+        File.WriteAllText(IntentPath, content);
+        DeviceCheckFlow flow = Flow(_ => controller ? Task.FromResult<ChargeLimitController?>(NewController()) : None);
+        await flow.StartAsync();
+        ReapplyNotice notice = Assert.Single(_notices);
+        string text = Resw(LimitOffNoticeText.TextKey(notice)!);
+        Assert.Contains(cause, text, StringComparison.Ordinal);
+        Assert.Contains("can't tell whether your charge limit still has to be put back", text, StringComparison.Ordinal);
+
+        controller = true;
+        for (int i = 0; i < 3; i++) await Press(flow);
+        Assert.Single(_notices);
+        Assert.Equal((before, content), (Writes, File.ReadAllText(IntentPath)));
+    }
+
+    [Fact]
+    public async Task A_top_up_told_while_its_file_was_in_use_is_not_told_again_and_the_next_one_is_news()
+    {
+        await LeftoverTopUp();
+        DeviceCheckFlow flow = Flow(_ => Task.FromResult<ChargeLimitController?>(NewController()));
+        using (LockIntent()) await flow.StartAsync();
+        Assert.Equal([ReapplyNotice.SavedChoiceLocked], _notices);
+        _driver.FailWritesWith = DeviceIoResult.ErrorAccessDenied;
+        await Press(flow);
+        Assert.True(flow.Reapply.Done && _reports[^1].TopUpUnfinished);
+        Assert.Single(_notices);
+
+        // The user turns the limit on again and tops up: that one was never told.
+        _driver.FailWritesWith = null;
+        ChargeLimitController page = NewController();
+        Assert.True((await page.SetLimitAsync(true)).Succeeded);
+        Assert.True((await page.StartTopUpAsync(TimeSpan.FromMinutes(5))).Succeeded);
+        _driver.FailWritesWith = DeviceIoResult.ErrorAccessDenied;
+        _time.Advance(TimeSpan.FromMinutes(6));
+        Assert.Equal(ReapplyNotice.TopUpUnfinished, _reporter.TopUpEnded((await new TopUpMonitor(page, _time).CheckAsync(60))!).Notice);
+    }
+
+    [Fact]
+    public async Task A_top_up_told_as_not_answered_is_not_told_again_when_its_late_write_fails()
+    {
+        int before = await PendingTopUp();
+        using var gate = new ManualResetEventSlim();
+        _driver.IgnoreWrites = true;
+        _driver.BeforeWrite = () => gate.Wait(TimeSpan.FromSeconds(30));
+        var minute = new TaskCompletionSource();
+        DeviceCheckFlow flow = Flow(_ => Task.FromResult<ChargeLimitController?>(NewController()), unanswered: () => minute.Task);
+        Task start = flow.StartAsync();
+        minute.SetResult();
+        Assert.True(SpinWait.SpinUntil(() => _notices.Count > 0, TimeSpan.FromSeconds(10)));
+        gate.Set();
+        await start;
+        Assert.Equal((before + 1, ChargeActionStatus.ReadBackMismatch), (Writes, _reports.Single().Status));
+        Assert.Equal([ReapplyNotice.NotAnswered], _notices);
+        // Every wake finds the same failed re-apply.
+        Assert.Equal(ReapplyNotice.None, _reporter.Reapplied(await NewController().ReapplyAsync(ReapplyReason.Resume)).Notice);
+    }
+
+    /// <summary>A driver to install does not hide that a limit is still waiting.</summary>
+    [Fact]
+    public void A_missing_driver_and_a_waiting_limit_are_both_said()
+    {
+        string text = Resw(Page(DeviceSupportState.OneStepMissing).StatusKey);
+        Assert.Contains("not installed", text, StringComparison.Ordinal);
+        Assert.Contains("still has to be put back", text, StringComparison.Ordinal);
+        // In use: what the file says is not known, so nothing is claimed about a limit.
+        Assert.DoesNotContain("put back", Resw(Page(DeviceSupportState.OneStepMissing, locked: true).StatusKey), StringComparison.Ordinal);
     }
 
     // ---- refused reads ------------------------------------------------------------------------------------------------

@@ -152,6 +152,26 @@ public class DeviceSupportServiceTests
             DeviceSupportService.Classify(new(true, Yoga, DeviceSupportService.Gather([backend], Yoga))).State);
     }
 
+    /// <summary>The driver is there but answers with an error (it may still be starting): nobody is sent off to install it.</summary>
+    [Fact]
+    public void A_driver_that_does_not_answer_is_not_called_missing()
+    {
+        string resw = File.ReadAllText(Path.Combine(ChargingPageRecoveryActionsTests.RepoRoot(), "src", "BatteryCarePortal.App", "Strings", "en-US", "Resources.resw"));
+        string Sentence(int driverError)
+        {
+            var backend = new LenovoConservationBackend(Wmi(Yoga), new RecordingExecutor(), new FakeEnergyDriver { FailAllWith = driverError });
+            DeviceSupport support = DeviceSupportService.Classify(new(true, Yoga, DeviceSupportService.Gather([backend], Yoga)));
+            Assert.Equal(DeviceSupportState.OneStepMissing, support.State);
+            string key = OverviewPageStateModel.Build(Snap.At(60, onAc: true), support, null).SentenceKey;
+            return System.Text.RegularExpressions.Regex.Match(resw, $"<data name=\"{key}\"[^>]*><value>(.*?)</value>").Groups[1].Value;
+        }
+
+        string silent = Sentence(21);
+        Assert.Contains("did not answer", silent, StringComparison.Ordinal);
+        Assert.DoesNotContain("nstall", silent, StringComparison.Ordinal);
+        Assert.Contains("not installed", Sentence(2), StringComparison.Ordinal);
+    }
+
     [Fact]
     public void Gather_ThrowingBackend_ReadsAsNotFound()
     {
