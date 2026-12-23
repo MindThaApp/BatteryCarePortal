@@ -131,22 +131,98 @@ public sealed class CrashConsentTests : IDisposable
     }
 
     [Fact]
-    public void Switching_off_has_stopped_the_library_before_it_saves()
+    public void Switching_off_lets_nothing_leave_from_before_the_save_and_then_stops_the_library()
     {
         CrashReporting.Apply(userOptedIn: true);
         Crash("BeforeSwitchOff");
         int before = _network.Sent.Count;
         bool? runningWhileSaving = null;
-        var choice = new CrashReportChoice(CrashReporting.Apply, _ =>
+        var choice = new CrashReportChoice(CrashReporting.Block, CrashReporting.Apply, _ =>
         {
             runningWhileSaving = CrashReporting.IsRunning;
             Crash("WhileSaving");
+            // The library's own way in, as its hooks would use it.
+            SentrySdk.CaptureException(new InvalidOperationException("WhileSavingDirect"));
+            SentrySdk.Flush(TimeSpan.FromSeconds(1));
         }, () => new CrashChoiceRead(StoredCrashChoice.On, AtomicJsonFile.ReadStatus.Ok));
 
         choice.Set(false);
 
-        Assert.False(runningWhileSaving);
+        // The save does not wait for the library to stop.
+        Assert.True(runningWhileSaving);
+        Assert.False(CrashReporting.IsRunning);
         Assert.Equal(before, _network.Sent.Count);
+    }
+
+    // A long save that fails in the end: what waited and what was under way when the switch went off stays here.
+    [Fact]
+    public void While_a_long_save_runs_and_then_fails_nothing_leaves()
+    {
+        _network.Hold();
+        CrashReporting.Apply(userOptedIn: true);
+        CrashReporting.CaptureCrash(new InvalidOperationException("UnderWay"), "Application.UnhandledException", handled: true);
+        Assert.True(_network.Entered.Wait(TimeSpan.FromSeconds(5)));
+        CrashReporting.CaptureCrash(new InvalidOperationException("Waiting"), "Application.UnhandledException", handled: true);
+        var choice = new CrashReportChoice(CrashReporting.Block, CrashReporting.Apply, _ =>
+        {
+            _network.Release();
+            Thread.Sleep(500);
+            throw new IOException("The file is in use.");
+        }, () => new CrashChoiceRead(StoredCrashChoice.On, AtomicJsonFile.ReadStatus.Ok));
+
+        choice.Set(false);
+        Thread.Sleep(500);
+
+        Assert.False(CrashReporting.IsRunning);
+        Assert.Equal(CrashChoiceState.OffNotSaved, choice.State);
+        Assert.Empty(_network.Sent);
+    }
+
+    // The app is ended after the save and before the library has stopped: the next start reads off.
+    [Fact]
+    public void Ended_while_the_library_stops_the_next_start_sends_nothing()
+    {
+        var store = new BatterySettingsStore(_folder);
+        store.Update(s => s.SendCrashReports = true);
+        bool ends = false;
+        var choice = new CrashReportChoice(CrashReporting.Block, on =>
+        {
+            if (ends) throw new InvalidOperationException("The app ended here.");
+            CrashReporting.Apply(on);
+        }, on => store.Update(s => s.SendCrashReports = on), store.ReadCrash);
+        choice.Start(store.ReadCrash);
+        ends = true;
+
+        Assert.Throws<InvalidOperationException>(() => choice.Set(false));
+        Crash("BetweenSaveAndStop");
+        Assert.Equal(StoredCrashChoice.Off, new BatterySettingsStore(_folder).ReadCrashChoice());
+
+        CrashReporting.Shutdown();
+        CrashReporting.NewRunForTests();
+        CrashReportChoice next = StartWith(new BatterySettingsStore(_folder));
+        Crash("NextStart");
+
+        Assert.False(next.IsOn);
+        Assert.False(next.Unreadable);
+        Assert.False(CrashReporting.IsRunning);
+        Assert.Empty(_network.Sent);
+    }
+
+    [Fact]
+    public void Quitting_right_after_the_block_sends_nothing_and_does_not_wait()
+    {
+        _network.Hold();
+        CrashReporting.Apply(userOptedIn: true);
+        CrashReporting.CaptureCrash(new InvalidOperationException("Held"), "Application.UnhandledException", handled: true);
+        Assert.True(_network.Entered.Wait(TimeSpan.FromSeconds(5)));
+
+        CrashReporting.Block();
+        var watch = Stopwatch.StartNew();
+        CrashReporting.Shutdown();
+
+        Assert.True(watch.Elapsed < TimeSpan.FromSeconds(1.5), watch.Elapsed.ToString());
+        Assert.False(CrashReporting.IsRunning);
+        Assert.Empty(_network.Sent);
     }
 
     [Fact]
@@ -155,7 +231,7 @@ public sealed class CrashConsentTests : IDisposable
         var store = new BatterySettingsStore(_folder);
         store.Update(s => s.SendCrashReports = true);
         bool fail = true;
-        var choice = new CrashReportChoice(CrashReporting.Apply, on =>
+        var choice = new CrashReportChoice(CrashReporting.Block, CrashReporting.Apply, on =>
         {
             if (fail) throw new IOException("The file is in use.");
             store.Update(s => s.SendCrashReports = on);
@@ -189,7 +265,7 @@ public sealed class CrashConsentTests : IDisposable
     [Fact]
     public void When_saving_the_switch_on_fails_the_library_is_not_started()
     {
-        var choice = new CrashReportChoice(CrashReporting.Apply, _ => throw new IOException("The file is in use."),
+        var choice = new CrashReportChoice(CrashReporting.Block, CrashReporting.Apply, _ => throw new IOException("The file is in use."),
             () => new CrashChoiceRead(StoredCrashChoice.Off, AtomicJsonFile.ReadStatus.Ok));
 
         choice.Set(true);
@@ -261,7 +337,7 @@ public sealed class CrashConsentTests : IDisposable
         var store = new BatterySettingsStore(_folder);
         store.Update(s => s.SendCrashReports = true);
         var pause = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        var choice = new CrashReportChoice(CrashReporting.Apply, _ => { }, store.ReadCrash, _ => pause.Task);
+        var choice = new CrashReportChoice(CrashReporting.Block, CrashReporting.Apply, _ => { }, store.ReadCrash, _ => pause.Task);
         using (new FileStream(store.Path, FileMode.Open, FileAccess.Read, FileShare.None))
         {
             choice.Start(store.ReadCrash);
@@ -284,7 +360,7 @@ public sealed class CrashConsentTests : IDisposable
         var store = new BatterySettingsStore(_folder);
         store.Update(s => s.SendCrashReports = true);
         var pause = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        var choice = new CrashReportChoice(CrashReporting.Apply, _ => { }, store.ReadCrash, _ => pause.Task);
+        var choice = new CrashReportChoice(CrashReporting.Block, CrashReporting.Apply, _ => { }, store.ReadCrash, _ => pause.Task);
         using (new FileStream(store.Path, FileMode.Open, FileAccess.Read, FileShare.None)) choice.Start(store.ReadCrash);
 
         CrashReporting.Shutdown();
@@ -309,7 +385,7 @@ public sealed class CrashConsentTests : IDisposable
     }
 
     private static CrashReportChoice NewChoice(BatterySettingsStore store) =>
-        new(CrashReporting.Apply, on => store.Update(s => s.SendCrashReports = on), store.ReadCrash);
+        new(CrashReporting.Block, CrashReporting.Apply, on => store.Update(s => s.SendCrashReports = on), store.ReadCrash);
 
     // As the app starts: one read of the settings decides.
     private static CrashReportChoice StartWith(BatterySettingsStore store)

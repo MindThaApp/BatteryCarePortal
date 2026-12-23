@@ -25,6 +25,7 @@ public sealed class CrashLockRetryTests
     private volatile Exception? _saveFails;
 
     public CrashLockRetryTests() => _choice = new CrashReportChoice(
+        () => _steps.Enqueue("block"),
         on => _steps.Enqueue(on ? "start" : "stop"),
         on =>
         {
@@ -64,7 +65,7 @@ public sealed class CrashLockRetryTests
 
         Assert.True(_choice.IsOn);
         Assert.False(_choice.Unreadable);
-        Assert.Equal("stop, start", Steps);
+        Assert.Equal("block, stop, start", Steps);
     }
 
     [Fact]
@@ -213,12 +214,12 @@ public sealed class CrashLockRetryTests
 
         _choice.Refresh();
         Assert.False(_choice.IsOn);
-        Assert.Equal("start, stop", Steps);
+        Assert.Equal("start, block, stop", Steps);
 
         _read = () => On;
         await TriesOver();
         Assert.True(_choice.IsOn);
-        Assert.Equal("start, stop, start", Steps);
+        Assert.Equal("start, block, stop, start", Steps);
     }
 
     [Fact]
@@ -302,6 +303,7 @@ public sealed class CrashLockRetryTests
     public async Task Clicks_and_reads_from_many_threads_end_with_the_last_click()
     {
         var choice = new CrashReportChoice(
+            () => { },
             on => _running = on,
             on =>
             {

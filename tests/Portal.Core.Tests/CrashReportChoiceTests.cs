@@ -13,6 +13,7 @@ public sealed class CrashReportChoiceTests
     private bool _saveFails;
 
     private CrashReportChoice Choice() => new(
+        () => _steps.Add("block"),
         on => _steps.Add(on ? "start" : "stop"),
         on =>
         {
@@ -35,11 +36,44 @@ public sealed class CrashReportChoiceTests
     }
 
     [Fact]
-    public void Off_stops_first_and_then_saves()
+    public void Off_blocks_first_then_saves_and_then_stops()
     {
         Choice().Set(false);
 
-        Assert.Equal(["stop", "save off"], _steps);
+        Assert.Equal(["block", "save off", "stop"], _steps);
+    }
+
+    // The stop throws, as if the app ended there: by then the choice is saved and nothing may leave.
+    [Fact]
+    public void Off_is_saved_before_the_library_stops()
+    {
+        bool blocked = false;
+        bool? stored = null;
+        var choice = new CrashReportChoice(() => blocked = true, _ => throw new InvalidOperationException("Ended here."), on =>
+        {
+            Assert.True(blocked);
+            stored = on;
+        }, () => StoredOn);
+
+        Assert.Throws<InvalidOperationException>(() => choice.Set(false));
+
+        Assert.False(stored);
+        Assert.False(choice.IsOn);
+    }
+
+    [Fact]
+    public void The_library_stops_whatever_happens_to_the_block_or_the_save()
+    {
+        bool stopped = false, saved = false;
+        var choice = new CrashReportChoice(() => throw new InvalidOperationException("The block failed."), on => stopped = !on, on => saved = !on, () => StoredOn);
+
+        Assert.Throws<InvalidOperationException>(() => choice.Set(false));
+        Assert.True(saved);
+        Assert.True(stopped);
+
+        _saveFails = true;
+        Choice().Set(false);
+        Assert.Equal(["block", "save off", "stop"], _steps);
     }
 
     [Fact]
@@ -58,13 +92,13 @@ public sealed class CrashReportChoiceTests
 
         choice.Set(false);
 
-        Assert.Equal(["stop", "save off"], _steps);
+        Assert.Equal(["block", "save off", "stop"], _steps);
         Assert.Equal(CrashChoiceState.OffNotSaved, choice.State);
         Assert.False(choice.IsOn);
         // A page that opens reads the stored "on"; the switch off stands.
         choice.Refresh();
         Assert.False(choice.IsOn);
-        Assert.Equal(["stop", "save off"], _steps);
+        Assert.Equal(["block", "save off", "stop"], _steps);
     }
 
     [Fact]
@@ -106,7 +140,7 @@ public sealed class CrashReportChoiceTests
 
         choice.Retry();
 
-        Assert.Equal(["stop", "save off"], _steps);
+        Assert.Equal(["block", "save off", "stop"], _steps);
         Assert.Equal(CrashChoiceState.AsStored, choice.State);
         Assert.False(choice.IsOn);
         choice.Set(true);

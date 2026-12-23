@@ -37,8 +37,10 @@ public sealed record CrashChoiceView(bool IsOn, CrashChoiceState State = CrashCh
     CrashChoiceProblem Problem = CrashChoiceProblem.None, string? Error = null, bool FileIsNewer = false);
 
 /// <summary>
-/// The crash report switch, in the order that keeps the user's choice: off stops reporting first and saves afterwards,
-/// on saves first and starts only when that worked. One for the whole run, so every page shows the same state.
+/// The crash report switch, in the order that keeps the user's choice. Off: nothing may leave from the first moment, then
+/// the choice is saved at once, and only then the library stops, so the choice is stored even when the app is ended while
+/// the library stops. On: saved first, and started only when that worked. One for the whole run, so every page shows the
+/// same state.
 /// While the settings file is locked nothing is sent; it is read again for a short time and at every later chance, and once
 /// it can be read the stored choice counts. A click made meanwhile always wins over what is read. Safe from any thread.
 /// </summary>
@@ -49,6 +51,7 @@ public sealed class CrashReportChoice
         [TimeSpan.FromMilliseconds(250), TimeSpan.FromMilliseconds(500), TimeSpan.FromSeconds(1)];
 
     private readonly object _gate = new();
+    private readonly Action _block;
     private readonly Action<bool> _apply;
     private readonly Action<bool> _save;
     private readonly Func<CrashChoiceRead> _read;
@@ -59,11 +62,13 @@ public sealed class CrashReportChoice
     // Counts clicks and reads that were taken in, so a read that began before either is dropped.
     private long _turn;
 
-    /// <param name="apply">Starts or stops reporting.</param>
+    /// <param name="block">From this call on nothing leaves the PC. Returns at once; the library may still run.</param>
+    /// <param name="apply">Starts the library, or stops it without sending what waits in it.</param>
     /// <param name="save">Stores the choice; throws when that fails.</param>
     /// <param name="read">Reads the stored choice once, without waiting.</param>
-    public CrashReportChoice(Action<bool> apply, Action<bool> save, Func<CrashChoiceRead> read, Func<TimeSpan, Task>? delay = null)
+    public CrashReportChoice(Action block, Action<bool> apply, Action<bool> save, Func<CrashChoiceRead> read, Func<TimeSpan, Task>? delay = null)
     {
+        _block = block;
         _apply = apply;
         _save = save;
         _read = read;
@@ -116,14 +121,31 @@ public sealed class CrashReportChoice
     public void Set(bool on) => Change(() =>
     {
         _turn++;
-        if (!on)
+        if (on)
         {
-            _apply(false);
-            _view = _view with { IsOn = false };
+            if (!Save(true)) return;
+            _apply(true);
+            _view = new CrashChoiceView(IsOn: true);
+            return;
         }
+
+        try { _block(); }
+        finally
+        {
+            // The save never throws, so the stop always follows.
+            if (Save(false)) _view = new CrashChoiceView(IsOn: false);
+            _apply(false);
+        }
+    });
+
+    // In the lock. When it fails, the view says so.
+    private bool Save(bool on)
+    {
         try
         {
             _save(on);
+            _offForThisRun = false;
+            return true;
         }
         catch (Exception ex)
         {
@@ -132,12 +154,16 @@ public sealed class CrashReportChoice
             _view = !on || _view.State == CrashChoiceState.OffNotSaved
                 ? new CrashChoiceView(IsOn: false, CrashChoiceState.OffNotSaved, Error: ex.Message, FileIsNewer: newer)
                 : _view with { State = CrashChoiceState.OnNotSaved, Error = ex.Message, FileIsNewer = newer };
-            return;
+            return false;
         }
-        _offForThisRun = false;
-        if (on) _apply(true);
-        _view = new CrashChoiceView(on);
-    });
+    }
+
+    // In the lock. What the file says is not saved, so only the first and the last step of a switch off.
+    private void Stop()
+    {
+        try { _block(); }
+        finally { _apply(false); }
+    }
 
     /// <summary>Saves an unsaved switch off again.</summary>
     public void Retry()
@@ -161,7 +187,8 @@ public sealed class CrashReportChoice
     private void Use(StoredCrashChoice stored)
     {
         bool on = stored is StoredCrashChoice.On or StoredCrashChoice.NeverChosen;
-        _apply(on);
+        if (on) _apply(true);
+        else Stop();
         // A switch on that could not be saved stays said while the stored choice is off.
         _view = !on && _view.State == CrashChoiceState.OnNotSaved ? _view with { Problem = CrashChoiceProblem.None } : new CrashChoiceView(on);
     }
@@ -188,7 +215,7 @@ public sealed class CrashReportChoice
             _ => CrashChoiceProblem.Damaged,
         };
         if (problem != CrashChoiceProblem.Locked) _offForThisRun = true;
-        if (!readable) _apply(false);
+        if (!readable) Stop();
         _view = _view with { IsOn = false, Problem = problem };
         if (problem == CrashChoiceProblem.Locked && !wasLocked && !_offForThisRun) Retrying = Task.Run(RetryAsync);
     }

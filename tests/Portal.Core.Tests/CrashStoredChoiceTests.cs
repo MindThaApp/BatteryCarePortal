@@ -224,7 +224,7 @@ public sealed class CrashStoredChoiceTests : IDisposable
     {
         var steps = new List<string>();
         var stored = new CrashChoiceRead(StoredCrashChoice.Unreadable, AtomicJsonFile.ReadStatus.Damaged);
-        var choice = new CrashReportChoice(on => steps.Add(on ? "start" : "stop"), on => steps.Add(on ? "save on" : "save off"), () => stored);
+        var choice = new CrashReportChoice(() => steps.Add("block"), on => steps.Add(on ? "start" : "stop"), on => steps.Add(on ? "save on" : "save off"), () => stored);
 
         choice.Refresh();
         // A later read of a file another change has rewritten does not count as the user's choice, whatever it says.
@@ -234,13 +234,13 @@ public sealed class CrashStoredChoiceTests : IDisposable
             choice.Refresh();
         }
 
-        Assert.Equal(["stop"], steps);
+        Assert.Equal(["block", "stop"], steps);
         Assert.True(choice.Unreadable);
         Assert.False(choice.IsOn);
 
         choice.Set(true);
 
-        Assert.Equal(["stop", "save on", "start"], steps);
+        Assert.Equal(["block", "stop", "save on", "start"], steps);
         Assert.False(choice.Unreadable);
         Assert.True(choice.IsOn);
     }
@@ -252,7 +252,7 @@ public sealed class CrashStoredChoiceTests : IDisposable
     public void A_readable_choice_changes_nothing(StoredCrashChoice stored)
     {
         var steps = new List<string>();
-        var choice = new CrashReportChoice(on => steps.Add("apply"), on => steps.Add("save"), () => new CrashChoiceRead(stored, AtomicJsonFile.ReadStatus.Ok));
+        var choice = new CrashReportChoice(() => steps.Add("block"), on => steps.Add("apply"), on => steps.Add("save"), () => new CrashChoiceRead(stored, AtomicJsonFile.ReadStatus.Ok));
 
         choice.Refresh();
 

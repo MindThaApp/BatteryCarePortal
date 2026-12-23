@@ -15,7 +15,7 @@ namespace BatteryCarePortal;
 internal static class CrashReporting
 {
     private static readonly object Gate = new();
-    private static Running? _running;
+    private static volatile Running? _running;
     private static bool _ended;
 
     // Null in the app. The tests set it to put a transport of their own in place of the network before the SDK starts.
@@ -44,6 +44,8 @@ internal static class CrashReporting
             // A late read of the setting must not start it again while the app quits.
             if (_ended) return;
             bool run = CrashReportPolicy.MayReport(CrashReportConfig.Dsn, userOptedIn || TestOverride, Blocked);
+            // Blocked and not stopped yet: it cannot be opened again, so a new start gets a new one.
+            if (run && _running is { Gate.IsOpen: false }) SwitchOff();
             if (run == (_running is not null)) return;
             if (!run)
             {
@@ -55,6 +57,12 @@ internal static class CrashReporting
             catch (Exception) { _running = null; }
         }
     }
+
+    /// <summary>
+    /// The first step of a switch off: from now on nothing leaves the PC, also not what waits in the library. Returns at
+    /// once, also while another thread stops the library; <see cref="Apply"/> then stops it.
+    /// </summary>
+    public static void Block() => _running?.Gate.Close();
 
     // Kept apart so that a run that never reports never loads the SDK.
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
@@ -111,7 +119,7 @@ internal static class CrashReporting
 
     public static void CaptureCrash(Exception? exception, string source, bool handled)
     {
-        if (!IsRunning || exception is null) return;
+        if (_running is not { Gate.IsOpen: true } || exception is null) return;
         try
         {
             exception.Data[Mechanism.HandledKey] = handled;
@@ -130,6 +138,12 @@ internal static class CrashReporting
         {
             _ended = true;
             if (_running is null) return;
+            // Switched off a moment ago: what waits is not sent, and quitting does not wait for it.
+            if (!_running.Gate.IsOpen)
+            {
+                SwitchOff();
+                return;
+            }
             try { SentrySdk.Flush(TimeSpan.FromSeconds(2)); } catch (Exception) { }
             Stop();
         }
