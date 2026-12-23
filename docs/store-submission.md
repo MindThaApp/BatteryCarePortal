@@ -1,13 +1,14 @@
-# Store submission set: Battery Care Portal 0.4.0
+# Store submission set: Battery Care Portal
 
-Package: builds\0.4.0\BatteryCarePortal_0.4.0.0.msixupload (x64 + ARM64 bundle, unsigned; the Store signs it). The builds folder is not committed.
+Package: a new build is needed. **Do not upload builds\0.4.0\BatteryCarePortal_0.4.0.0.msixupload**: it was never submitted and is replaced by the
+first release build. That one is again an x64 + ARM64 bundle, unsigned (the Store signs it). The builds folder is not committed.
 
 ## Identity (must match Partner Center exactly)
 
 - Package identity name: 34458MindtheApp.BatteryCarePortal (confirm against Product identity in Partner Center before upload)
 - Publisher: CN=FE63C3BB-418B-484C-852F-E7985F260BC3 (the account publisher, the same as the other Portal apps)
 - Publisher display name: MindtheApp
-- Version 0.4.0.0 (revision 0, as the Store requires)
+- Version: that of the new build, with revision 0, as the Store requires
 
 ## Listing languages
 
@@ -53,7 +54,7 @@ Behaviour to know when testing:
 - No account is needed. Crash reports are anonymous, on by default, can be turned off in the first-run welcome or Settings > Privacy, and are described in the privacy policy.
 - To exercise the app without a laptop: the app opens in monitor mode on a desktop PC; there are no sign-in steps.
 
-## What's new (0.4.0)
+## What's new
 
 See docs/store-listing.md, section "What's new in this version".
 
@@ -61,5 +62,6 @@ See docs/store-listing.md, section "What's new in this version".
 
 - Upload at least one screenshot; the plan for eight is in docs/store-listing.md. None are captured yet.
 - Confirm the package identity name above in Partner Center.
-- Run scripts\check-store-package.ps1 on the .msixupload: both packages must hold a crash-report address.
-- Upload builds\0.4.0\BatteryCarePortal_0.4.0.0.msixupload and submit.
+- Make the new build. Update the version here and in docs/store-listing.md.
+- Run scripts\check-store-package.ps1 on the new .msixupload: both packages must hold a crash-report address.
+- Upload the new .msixupload and submit.
