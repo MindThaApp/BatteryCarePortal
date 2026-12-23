@@ -87,9 +87,18 @@ public sealed partial class SettingsPage : Page
 
     private void ShowAboutFailure(Exception ex)
     {
+        string failed = string.Format(Strings.Get("SettingsAboutFailed"), ex.Message);
+        // A crash notice keeps its words and its button; the failure goes under it.
+        if (_stateModel is { IsCrashNotice: true } model)
+        {
+            StatusInfo.Content = CrashNotice.Text(Strings.Get(model.StatusKey), model.ErrorDetail, model.OtherError, failed);
+            StatusInfo.IsOpen = true;
+            return;
+        }
+
         StatusInfo.Severity = InfoBarSeverity.Warning;
         StatusInfo.Content = null;
-        StatusInfo.Message = string.Format(Strings.Get("SettingsAboutFailed"), ex.Message);
+        StatusInfo.Message = failed;
         StatusInfo.IsOpen = true;
     }
 
