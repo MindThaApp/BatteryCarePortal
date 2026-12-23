@@ -570,7 +570,6 @@ public sealed class ChargeIntentStore
     }
 }
 
-/// <summary>Loads and saves <see cref="BatterySettings"/> in the app's own settings file.</summary>
 /// <summary>What the disk says about the user's crash report choice.</summary>
 public enum StoredCrashChoice
 {
@@ -583,6 +582,7 @@ public enum StoredCrashChoice
     Unreadable,
 }
 
+/// <summary>Loads and saves <see cref="BatterySettings"/> in the app's own settings file.</summary>
 public sealed class BatterySettingsStore
 {
     public const string FileName = "battery-settings.json";
