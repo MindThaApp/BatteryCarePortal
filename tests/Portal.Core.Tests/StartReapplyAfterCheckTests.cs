@@ -51,7 +51,7 @@ public sealed class StartReapplyAfterCheckTests : IDisposable
     private static Task Press(DeviceCheckFlow flow) => flow.CheckAsync();
 
     /// <summary>As the app: every notification it would show lands in <see cref="_notices"/>.</summary>
-    private DeviceCheckFlow Flow(Func<int, Task<ChargeLimitController?>> check, Func<TimeSpan, Task>? wait = null, Func<bool>? stopping = null, Func<Task>? unanswered = null) =>
+    private DeviceCheckFlow Flow(Func<int, Task<ChargeLimitController?>> check, Func<TimeSpan, Task>? wait = null, Func<bool>? stopping = null, Func<Task>? unanswered = null, Func<bool>? ownTopUp = null) =>
         new(() => check(++_checks), () => StartupRecovery.PendingOf(Saved), wait ?? (_ => Task.CompletedTask), stopping ?? (() => false),
             result =>
             {
@@ -62,7 +62,7 @@ public sealed class StartReapplyAfterCheckTests : IDisposable
             {
                 _tells++;
                 Show(_reporter.StartEnded(cause, topUp));
-            }, unanswered);
+            }, unanswered) { TopUpStartedThisRun = ownTopUp ?? (() => false) };
 
     private void Show(ReapplyNotice notice) { if (notice != ReapplyNotice.None) _notices.Add(notice); }
 
@@ -274,7 +274,7 @@ public sealed class StartReapplyAfterCheckTests : IDisposable
     private static ChargingPageStateView Page(DeviceSupportState support, bool betaOptIn = false, bool locked = false, bool silent = false) => ChargingPageStateModel.Resolve(new ChargingPageStateInput
     {
         Support = support, BetaOptIn = betaOptIn, HasController = false, LimitNotBack = true, IntentState = locked ? IntentFileState.Locked : IntentFileState.Ok,
-        DriverNotAnswering = silent,
+        DriverCause = silent ? OneStepCause.DriverNotAnswering : OneStepCause.DriverMissing,
     });
 
     [Fact]
@@ -579,6 +579,7 @@ public sealed class StartReapplyAfterCheckTests : IDisposable
         string app = App("AppServices.cs");
         Assert.Contains("new(ReadDeviceAsync, PendingStart, Task.Delay, () => Lifetime.Stopping, ReportReapply, TellStartEnded, () => Task.Delay(ChargeChangeTracker.Timeout))", app, StringComparison.Ordinal);
         Assert.Contains("Checks.AnswerChanged += () => ChargeStateChanged?.Invoke();", app, StringComparison.Ordinal);
+        Assert.Contains("TopUpStartedThisRun = () => ChargeWriteLock.Process.TopUpStarted", app, StringComparison.Ordinal);
         string tell = AccentThemeResourcesTests.Method(app, "private static void TellStartEnded(");
         Assert.Contains("Reporter.StartEnded(cause, topUp)", tell, StringComparison.Ordinal);
         Assert.Contains("ReapplyNeedsUser?.Invoke(notice)", tell, StringComparison.Ordinal);
@@ -870,7 +871,7 @@ public sealed class StartReapplyAfterCheckTests : IDisposable
     public void A_driver_that_does_not_answer_is_the_cause_the_page_names(bool waiting)
     {
         ChargingPageStateView page = waiting ? Page(DeviceSupportState.OneStepMissing, silent: true)
-            : ChargingPageStateModel.Resolve(new ChargingPageStateInput { Support = DeviceSupportState.OneStepMissing, DriverNotAnswering = true });
+            : ChargingPageStateModel.Resolve(new ChargingPageStateInput { Support = DeviceSupportState.OneStepMissing, DriverCause = OneStepCause.DriverNotAnswering });
         string text = Resw(page.StatusKey);
         Assert.Contains("did not answer", text, StringComparison.Ordinal);
         Assert.DoesNotContain("nstall", text, StringComparison.Ordinal);
@@ -878,7 +879,7 @@ public sealed class StartReapplyAfterCheckTests : IDisposable
         Assert.Equal((ChargingPrimaryAction.CheckAgain, true), (page.PrimaryAction, page.CanPrimaryAction));
         Assert.Equal(page.StatusKey, ChargeStatusViewStateModel.Evaluate(new ChargeStatusViewInput
         {
-            SupportState = DeviceSupportState.OneStepMissing, DriverNotAnswering = true, LimitNotBack = waiting,
+            SupportState = DeviceSupportState.OneStepMissing, DriverCause = OneStepCause.DriverNotAnswering, LimitNotBack = waiting,
         }).ResourceKey);
     }
 
@@ -923,6 +924,42 @@ public sealed class StartReapplyAfterCheckTests : IDisposable
         Assert.Equal([true, false], seen);
         // Nothing was waiting for the start.
         Assert.Empty(_notices);
+    }
+
+    // ---- the user's own top-up is no limit that is not back ------------------------------------------------------------
+
+    private async Task OwnTopUp()
+    {
+        ChargeLimitController c = NewController();
+        Assert.True((await c.SetLimitAsync(true)).Succeeded);
+        Assert.True((await c.StartTopUpAsync(TimeSpan.FromHours(1))).Succeeded);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task A_top_up_the_user_started_in_this_run_is_not_told_as_a_limit_that_is_not_back(bool hangs)
+    {
+        await OwnTopUp();
+        var answer = new TaskCompletionSource<ChargeLimitController?>();
+        DeviceCheckFlow flow = Flow(_ => hangs ? answer.Task : None, unanswered: hangs ? () => Task.CompletedTask : null,
+            ownTopUp: () => _lock.TopUpStarted);
+        int before = Writes;
+        Task start = flow.StartAsync();
+        answer.SetResult(null);
+        await start;
+        Assert.Equal((0, before), (_tells, Writes));
+    }
+
+    /// <summary>The same lock has seen a top-up, but the limit still waits to be put back: that is told.</summary>
+    [Fact]
+    public async Task A_limit_that_waits_to_be_put_back_is_told_also_after_a_top_up_of_this_run()
+    {
+        await PendingTopUp();
+        Assert.True(_lock.TopUpStarted);
+        DeviceCheckFlow flow = Flow(_ => None, ownTopUp: () => _lock.TopUpStarted);
+        await flow.StartAsync();
+        Assert.Equal([ReapplyNotice.CannotChange], _notices);
     }
 
     // ---- refused reads ------------------------------------------------------------------------------------------------
