@@ -1,16 +1,17 @@
 using System.Collections.Concurrent;
-using System.Text;
+using System.Diagnostics;
+using System.IO.Compression;
+using System.Net;
 using BatteryCarePortal;
 using Portal.Core.Battery;
+using Portal.Core.Services;
 using Sentry;
-using Sentry.Extensibility;
-using Sentry.Protocol.Envelopes;
 using Xunit;
 
 namespace Portal.Core.Tests;
 
 /// <summary>
-/// The app's own start and stop of the crash library, with its own options, the real library and a transport that only records.
+/// The app's own start and stop of the crash library, with its own options, the real library and, in place of the network, a handler that only records.
 /// The library is one for the whole process, so only this class starts it.
 /// </summary>
 public sealed class CrashConsentTests : IDisposable
@@ -19,7 +20,7 @@ public sealed class CrashConsentTests : IDisposable
 
     private readonly Dictionary<string, string?> _saved = Variables.ToDictionary(static v => v, Environment.GetEnvironmentVariable);
     private readonly string _folder = Path.Combine(Path.GetTempPath(), "bcp-consent-" + Guid.NewGuid().ToString("N"));
-    private readonly Recording _transport = new();
+    private readonly Recording _network = new();
 
     public CrashConsentTests()
     {
@@ -27,14 +28,16 @@ public sealed class CrashConsentTests : IDisposable
         Directory.CreateDirectory(_folder);
         CrashReporting.OptionsForTests = options =>
         {
-            options.Transport = _transport;
+            // The library's own transport stays; only the network under it is replaced.
+            options.CreateHttpMessageHandler = () => _network;
+            options.RequestBodyCompressionLevel = CompressionLevel.NoCompression;
             options.DisableFileWrite = true;
         };
     }
 
     public void Dispose()
     {
-        _transport.Release();
+        _network.Release();
         CrashReporting.Shutdown();
         CrashReporting.OptionsForTests = null;
         foreach ((string variable, string? value) in _saved) Environment.SetEnvironmentVariable(variable, value);
@@ -50,7 +53,7 @@ public sealed class CrashConsentTests : IDisposable
 
         Crash("WhileSwitchedOn");
 
-        Assert.Contains(_transport.Sent, sent => sent.Contains("WhileSwitchedOn", StringComparison.Ordinal));
+        Assert.Contains(_network.Sent, sent => sent.Contains("WhileSwitchedOn", StringComparison.Ordinal));
     }
 
     [Fact]
@@ -58,7 +61,7 @@ public sealed class CrashConsentTests : IDisposable
     {
         CrashReporting.Apply(userOptedIn: true);
         Crash("BeforeSwitchOff");
-        int before = _transport.Sent.Count;
+        int before = _network.Sent.Count;
         Assert.True(before >= 1);
 
         CrashReporting.Apply(userOptedIn: false);
@@ -68,28 +71,140 @@ public sealed class CrashConsentTests : IDisposable
         SentrySdk.Flush(TimeSpan.FromSeconds(1));
 
         Assert.False(CrashReporting.IsRunning);
-        Assert.Equal(before, _transport.Sent.Count);
+        Assert.Equal(before, _network.Sent.Count);
     }
 
-    [Fact(Skip = "Fails by reading: stopping the library flushes its queue, so a report that was waiting still goes (CrashReporting.Stop).")]
+    [Fact]
     public void A_crash_waiting_in_the_queue_does_not_go_after_the_switch_off()
     {
-        _transport.Hold();
+        _network.Hold();
         CrashReporting.Apply(userOptedIn: true);
         CrashReporting.CaptureCrash(new InvalidOperationException("InFlight"), "Application.UnhandledException", handled: true);
-        Assert.True(_transport.Entered.Wait(TimeSpan.FromSeconds(5)));
+        Assert.True(_network.Entered.Wait(TimeSpan.FromSeconds(5)));
         CrashReporting.CaptureCrash(new InvalidOperationException("StillWaiting"), "Application.UnhandledException", handled: true);
 
-        Task release = Task.Delay(200).ContinueWith(_ => _transport.Release(), TaskScheduler.Default);
+        Task release = Task.Delay(200).ContinueWith(_ => _network.Release(), TaskScheduler.Default);
         CrashReporting.Apply(userOptedIn: false);
         release.Wait(TimeSpan.FromSeconds(5));
         Thread.Sleep(500);
 
-        Assert.DoesNotContain(_transport.Sent, sent => sent.Contains("StillWaiting", StringComparison.Ordinal));
+        Assert.DoesNotContain(_network.Sent, sent => sent.Contains("StillWaiting", StringComparison.Ordinal));
+        // The one under way is cancelled too.
+        Assert.Empty(_network.Sent);
     }
 
-    [Fact(Skip = "Fails by reading: a missing settings file gives the default, and the default is on (BatterySettings.SendCrashReports).")]
-    public void With_no_settings_file_nothing_goes_out() => AssertNothingGoesOut(new BatterySettingsStore(_folder));
+    [Fact]
+    public void Switching_off_does_not_wait_for_the_network()
+    {
+        _network.Hold();
+        CrashReporting.Apply(userOptedIn: true);
+        CrashReporting.CaptureCrash(new InvalidOperationException("Held"), "Application.UnhandledException", handled: true);
+        Assert.True(_network.Entered.Wait(TimeSpan.FromSeconds(5)));
+
+        var watch = Stopwatch.StartNew();
+        CrashReporting.Apply(userOptedIn: false);
+
+        // The library's own wait for its queue is two seconds.
+        Assert.True(watch.Elapsed < TimeSpan.FromSeconds(1.5), watch.Elapsed.ToString());
+    }
+
+    [Fact]
+    public void Switched_off_and_on_again_a_crash_goes_out_once_and_nothing_old_with_it()
+    {
+        _network.Hold();
+        CrashReporting.Apply(userOptedIn: true);
+        CrashReporting.CaptureCrash(new InvalidOperationException("OldUnderWay"), "Application.UnhandledException", handled: true);
+        Assert.True(_network.Entered.Wait(TimeSpan.FromSeconds(5)));
+        CrashReporting.CaptureCrash(new InvalidOperationException("OldWaiting"), "Application.UnhandledException", handled: true);
+
+        CrashReporting.Apply(userOptedIn: false);
+        CrashReporting.Apply(userOptedIn: true);
+        _network.Release();
+        Crash("AfterSwitchOnAgain");
+        Thread.Sleep(500);
+
+        string only = Assert.Single(_network.Sent);
+        Assert.Contains("AfterSwitchOnAgain", only, StringComparison.Ordinal);
+        Assert.DoesNotContain("OldUnderWay", only, StringComparison.Ordinal);
+        Assert.DoesNotContain("OldWaiting", only, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Switching_off_has_stopped_the_library_before_it_saves()
+    {
+        CrashReporting.Apply(userOptedIn: true);
+        Crash("BeforeSwitchOff");
+        int before = _network.Sent.Count;
+        bool? runningWhileSaving = null;
+        var choice = new CrashReportChoice(CrashReporting.Apply, _ =>
+        {
+            runningWhileSaving = CrashReporting.IsRunning;
+            Crash("WhileSaving");
+        });
+
+        choice.Set(false);
+
+        Assert.False(runningWhileSaving);
+        Assert.Equal(before, _network.Sent.Count);
+    }
+
+    [Fact]
+    public void When_saving_the_switch_off_fails_nothing_goes_out_and_trying_again_saves()
+    {
+        var store = new BatterySettingsStore(_folder);
+        store.Update(s => s.SendCrashReports = true);
+        bool fail = true;
+        var choice = new CrashReportChoice(CrashReporting.Apply, on =>
+        {
+            if (fail) throw new IOException("The file is in use.");
+            store.Update(s => s.SendCrashReports = on);
+        });
+        CrashReporting.Apply(userOptedIn: true);
+
+        choice.Set(false);
+        Crash("AfterFailedSwitchOff");
+
+        Assert.False(CrashReporting.IsRunning);
+        Assert.Empty(_network.Sent);
+        Assert.Equal(CrashChoiceState.OffNotSaved, choice.State);
+        Assert.Equal("The file is in use.", choice.Error);
+        // The stored choice still says on; the switch shows what is true now.
+        Assert.True(store.Load().SendCrashReports);
+        Assert.False(choice.Shown(store.Load().SendCrashReports));
+
+        fail = false;
+        choice.Retry();
+
+        Assert.Equal(CrashChoiceState.AsStored, choice.State);
+        Assert.Null(choice.Error);
+        Assert.False(store.Load().SendCrashReports);
+        Assert.False(CrashReporting.IsRunning);
+    }
+
+    [Fact]
+    public void When_saving_the_switch_on_fails_the_library_is_not_started()
+    {
+        var choice = new CrashReportChoice(CrashReporting.Apply, _ => throw new IOException("The file is in use."));
+
+        choice.Set(true);
+        Crash("NotSwitchedOn");
+
+        Assert.False(CrashReporting.IsRunning);
+        Assert.Empty(_network.Sent);
+        Assert.Equal(CrashChoiceState.OnNotSaved, choice.State);
+        Assert.False(choice.Shown(false));
+    }
+
+    // Never chosen counts as on.
+    [Fact]
+    public void With_no_settings_file_a_crash_goes_out()
+    {
+        CrashReporting.Apply(new BatterySettingsStore(_folder).LoadLastGood().SendCrashReports);
+        Crash("NeverChosen");
+
+        Assert.True(CrashReporting.IsRunning);
+        Assert.Contains(_network.Sent, sent => sent.Contains("NeverChosen", StringComparison.Ordinal));
+    }
 
     [Fact]
     public void With_a_damaged_settings_file_nothing_goes_out()
@@ -110,7 +225,7 @@ public sealed class CrashConsentTests : IDisposable
         Crash("NeverStarted");
 
         Assert.False(CrashReporting.IsRunning);
-        Assert.Empty(_transport.Sent);
+        Assert.Empty(_network.Sent);
     }
 
     [Fact]
@@ -121,7 +236,7 @@ public sealed class CrashConsentTests : IDisposable
         SentrySdk.CaptureFeedback("The button does nothing", "reply@example.invalid");
         SentrySdk.Flush(TimeSpan.FromSeconds(5));
 
-        Assert.Empty(_transport.Sent);
+        Assert.Empty(_network.Sent);
     }
 
     // As the app starts: the stored setting decides.
@@ -131,7 +246,7 @@ public sealed class CrashConsentTests : IDisposable
         Crash("SettingNotReadable");
 
         Assert.False(CrashReporting.IsRunning);
-        Assert.Empty(_transport.Sent);
+        Assert.Empty(_network.Sent);
     }
 
     private static void Crash(string marker)
@@ -147,7 +262,7 @@ public sealed class CrashConsentTests : IDisposable
         return dir ?? throw new DirectoryNotFoundException("Repository root not found.");
     }
 
-    private sealed class Recording : ITransport
+    private sealed class Recording : HttpMessageHandler
     {
         private readonly ManualResetEventSlim _open = new(initialState: true);
 
@@ -159,14 +274,13 @@ public sealed class CrashConsentTests : IDisposable
 
         public void Release() => _open.Set();
 
-        public async Task SendEnvelopeAsync(Envelope envelope, CancellationToken cancellationToken = default)
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             Entered.Set();
-            // Off the caller's thread, so that holding back never blocks it.
-            await Task.Run(() => _open.Wait(TimeSpan.FromSeconds(10)), CancellationToken.None);
-            using var buffer = new MemoryStream();
-            await envelope.SerializeAsync(buffer, null, CancellationToken.None);
-            Sent.Enqueue(Encoding.UTF8.GetString(buffer.ToArray()));
+            // Off the caller's thread, so that holding back never blocks it. A cancelled request is not recorded.
+            await Task.Run(() => _open.Wait(TimeSpan.FromSeconds(10), cancellationToken), CancellationToken.None);
+            Sent.Enqueue(await request.Content!.ReadAsStringAsync(cancellationToken));
+            return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("{}") };
         }
     }
 }

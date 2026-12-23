@@ -1,0 +1,166 @@
+using System.Net;
+using System.Xml.Linq;
+using Portal.Core.Battery;
+using Portal.Core.Services;
+using Xunit;
+
+namespace Portal.Core.Tests;
+
+/// <summary>The order of the steps behind the crash report switch, the block at the network call and what the pages say.</summary>
+public sealed class CrashReportChoiceTests
+{
+    private readonly List<string> _steps = [];
+    private bool _saveFails;
+
+    private CrashReportChoice Choice() => new(
+        on => _steps.Add(on ? "start" : "stop"),
+        on =>
+        {
+            _steps.Add(on ? "save on" : "save off");
+            if (_saveFails) throw new IOException("The file is in use.");
+        });
+
+    [Fact]
+    public void Off_stops_first_and_then_saves()
+    {
+        Choice().Set(false);
+
+        Assert.Equal(["stop", "save off"], _steps);
+    }
+
+    [Fact]
+    public void On_saves_first_and_then_starts()
+    {
+        Choice().Set(true);
+
+        Assert.Equal(["save on", "start"], _steps);
+    }
+
+    [Fact]
+    public void A_failed_save_of_off_has_stopped_and_keeps_the_switch_off()
+    {
+        _saveFails = true;
+        CrashReportChoice choice = Choice();
+
+        choice.Set(false);
+
+        Assert.Equal(["stop", "save off"], _steps);
+        Assert.Equal(CrashChoiceState.OffNotSaved, choice.State);
+        Assert.False(choice.Shown(stored: true));
+    }
+
+    [Fact]
+    public void A_failed_save_of_on_does_not_start()
+    {
+        _saveFails = true;
+        CrashReportChoice choice = Choice();
+
+        choice.Set(true);
+
+        Assert.Equal(["save on"], _steps);
+        Assert.Equal(CrashChoiceState.OnNotSaved, choice.State);
+    }
+
+    // Reports were switched off for this run; a failed switch back on changes nothing about that.
+    [Fact]
+    public void A_failed_switch_on_after_a_failed_switch_off_stays_off()
+    {
+        _saveFails = true;
+        CrashReportChoice choice = Choice();
+        choice.Set(false);
+
+        choice.Set(true);
+
+        Assert.Equal(CrashChoiceState.OffNotSaved, choice.State);
+        Assert.False(choice.Shown(stored: true));
+        Assert.DoesNotContain("start", _steps);
+    }
+
+    [Fact]
+    public void Trying_again_saves_off_again()
+    {
+        _saveFails = true;
+        CrashReportChoice choice = Choice();
+        choice.Set(false);
+        _steps.Clear();
+        _saveFails = false;
+
+        choice.Retry();
+
+        Assert.Equal(["stop", "save off"], _steps);
+        Assert.Equal(CrashChoiceState.AsStored, choice.State);
+        Assert.True(choice.Shown(stored: true));
+    }
+
+    [Fact]
+    public void The_settings_page_names_the_unsaved_switch_off_and_offers_to_try_again()
+    {
+        SettingsPageStateModel model = SettingsPageStateModel.Build(crashOffNotSaved: true, crashSaveError: "The file is in use.");
+
+        Assert.Equal(SettingsPageState.CrashOffNotSaved, model.State);
+        Assert.Equal("CrashOffNotSaved", model.StatusKey);
+        Assert.Equal("The file is in use.", model.ErrorDetail);
+        Assert.True(model.ShowStatusBanner);
+        Assert.Equal(SettingsPrimaryAction.RetryCrashSave, model.PrimaryAction);
+        Assert.Equal("CrashTryAgain", model.PrimaryActionLabelKey);
+        Assert.True(model.CanRunPrimaryAction);
+        Assert.True(model.CanEditCrashReporting);
+    }
+
+    [Fact]
+    public void The_text_for_an_unsaved_switch_off_is_exact()
+    {
+        string? dir = AppContext.BaseDirectory;
+        while (dir is not null && !Directory.Exists(Path.Combine(dir, "src", "BatteryCarePortal.App"))) dir = Path.GetDirectoryName(dir);
+        XDocument strings = XDocument.Load(Path.Combine(dir!, "src", "BatteryCarePortal.App", "Strings", "en-US", "Resources.resw"));
+        string Value(string key) => strings.Root!.Elements("data").Single(e => (string?)e.Attribute("name") == key).Element("value")!.Value;
+
+        Assert.Equal("Your choice could not be saved. Crash reports are off until you close the app.", Value("CrashOffNotSaved"));
+        Assert.Equal("Try again", Value("CrashTryAgain"));
+    }
+
+    [Fact]
+    public async Task A_closed_gate_lets_no_request_reach_the_network()
+    {
+        var network = new Network();
+        var gate = new CrashSendGate();
+        using var invoker = new HttpMessageInvoker(gate.Guard(network));
+        using var first = new HttpRequestMessage(HttpMethod.Post, "https://localhost.invalid/");
+        using var second = new HttpRequestMessage(HttpMethod.Post, "https://localhost.invalid/");
+        (await invoker.SendAsync(first, CancellationToken.None)).Dispose();
+
+        gate.Close();
+
+        Assert.False(gate.IsOpen);
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => invoker.SendAsync(second, CancellationToken.None));
+        Assert.Equal(1, network.Calls);
+    }
+
+    [Fact]
+    public async Task Closing_the_gate_cancels_a_request_under_way()
+    {
+        var network = new Network { Hang = true };
+        var gate = new CrashSendGate();
+        using var invoker = new HttpMessageInvoker(gate.Guard(network));
+        using var request = new HttpRequestMessage(HttpMethod.Post, "https://localhost.invalid/");
+        Task<HttpResponseMessage> underWay = invoker.SendAsync(request, CancellationToken.None);
+
+        gate.Close();
+
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => underWay.WaitAsync(TimeSpan.FromSeconds(5)));
+    }
+
+    private sealed class Network : HttpMessageHandler
+    {
+        public bool Hang { get; init; }
+
+        public int Calls { get; private set; }
+
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            Calls++;
+            if (Hang) await Task.Delay(TimeSpan.FromSeconds(30), cancellationToken);
+            return new HttpResponseMessage(HttpStatusCode.OK);
+        }
+    }
+}
