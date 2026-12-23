@@ -626,15 +626,15 @@ public sealed partial class WelcomePanel : UserControl
         CrashInfo.IsOpen = false;
         CrashInfo.ActionButton = null;
         CrashInfo.Content = null;
-        string? onFailed = view.State == CrashChoiceState.OnNotSaved ? string.Format(Strings.Get("SettingsStateSaveFailed"), view.Error) : null;
+        string? onFailed = view.State == CrashChoiceState.OnNotSaved ? view.Error : null;
         if (notice is null)
         {
             if (onFailed is null) return;
-            CrashInfo.Content = CrashNotice.Text(onFailed, null);
+            CrashInfo.Content = CrashNotice.Text(string.Format(Strings.Get("SettingsStateSaveFailed"), onFailed), null);
         }
         else
         {
-            CrashInfo.Content = CrashNotice.Text(Strings.Get(notice.TextKey), notice.Detail ?? onFailed);
+            CrashInfo.Content = CrashNotice.Text(Strings.Get(notice.TextKey), notice.Detail, onFailed);
             if (notice is { ActionLabelKey: { } label, ActionHelpKey: { } help })
             {
                 CrashInfo.ActionButton = CrashNotice.ActionButton(label, help, () =>

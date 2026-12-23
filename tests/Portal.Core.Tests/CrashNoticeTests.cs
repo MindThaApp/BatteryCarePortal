@@ -67,6 +67,28 @@ public sealed class CrashNoticeTests : IDisposable
         }
     }
 
+    // Reports are off but not saved, and then another setting fails to save: both are said, and the way to save again stays.
+    [Fact]
+    public void Another_failed_save_does_not_hide_the_notice()
+    {
+        foreach (CrashChoiceView view in EveryView)
+        {
+            CrashChoiceNotice notice = CrashChoiceNotice.For(view)!;
+            SettingsPageStateModel alone = SettingsPageStateModel.Build(crash: notice);
+            SettingsPageStateModel both = SettingsPageStateModel.Build(saveError: "Disk full.", crash: notice);
+
+            Assert.True(both.IsCrashNotice);
+            Assert.Null(alone.OtherError);
+            Assert.Equal(alone with { StatusSeverity = SettingsStatusSeverity.Error, OtherError = "Disk full." }, both);
+        }
+
+        // Once the notice is settled, the other error stands on its own.
+        SettingsPageStateModel after = SettingsPageStateModel.Build(saveError: "Disk full.", crash: null);
+        Assert.Equal(SettingsPageState.SaveFailed, after.State);
+        Assert.Equal("Disk full.", after.ErrorDetail);
+        Assert.False(after.IsCrashNotice);
+    }
+
     [Theory]
     [InlineData("not json")]
     [InlineData("""{"SendCrashReports":"yes"}""")]

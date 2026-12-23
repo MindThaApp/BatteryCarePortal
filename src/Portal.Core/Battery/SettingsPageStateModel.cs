@@ -63,7 +63,8 @@ public sealed record SettingsPageStateModel(
     string? BetaDisabledReasonKey,
     bool CanEditCrashReporting,
     string? CrashReportingDisabledReasonKey,
-    bool CanUseAboutActions)
+    bool CanUseAboutActions,
+    string? OtherError = null)
 {
     /// <summary>The banner is about crash reports: it cannot be closed, and its sentence stands as it is.</summary>
     public bool IsCrashNotice => State is SettingsPageState.CrashOffNotSaved or SettingsPageState.CrashOffNotSavedNewer
@@ -143,6 +144,39 @@ public sealed record SettingsPageStateModel(
         bool canReset = !isDefaultAppearance;
         string? resetDisabledReason = canReset ? null : "SettingsDisabledAlreadyDefault";
 
+        // Before any other failed save, which stays in view under it: what is true about crash reports is never hidden.
+        if (crash is not null)
+        {
+            return new SettingsPageStateModel(
+                State: StateOf(crash.Kind),
+                StatusKey: crash.TextKey,
+                ErrorDetail: crash.Detail,
+                ShowStatusBanner: true,
+                StatusSeverity: crash.IsError || !string.IsNullOrWhiteSpace(saveError) ? SettingsStatusSeverity.Error : SettingsStatusSeverity.Warning,
+                PrimaryAction: crash.Action switch
+                {
+                    CrashNoticeAction.TryAgain => SettingsPrimaryAction.RetryCrashSave,
+                    CrashNoticeAction.KeepOff => SettingsPrimaryAction.KeepCrashOff,
+                    _ => SettingsPrimaryAction.None,
+                },
+                PrimaryActionLabelKey: crash.ActionLabelKey,
+                PrimaryActionHelpKey: crash.ActionHelpKey,
+                CanRunPrimaryAction: crash.Action != CrashNoticeAction.None,
+                PrimaryActionDisabledReasonKey: null,
+                CanEditAppearance: true,
+                AppearanceDisabledReasonKey: null,
+                CanResetAppearance: canReset,
+                ResetAppearanceDisabledReasonKey: resetDisabledReason,
+                CanEditNotifications: true,
+                NotificationsDisabledReasonKey: null,
+                CanToggleBeta: true,
+                BetaDisabledReasonKey: null,
+                CanEditCrashReporting: crash.SwitchDisabledReasonKey is null,
+                CrashReportingDisabledReasonKey: crash.SwitchDisabledReasonKey,
+                CanUseAboutActions: true,
+                OtherError: string.IsNullOrWhiteSpace(saveError) ? null : saveError);
+        }
+
         if (!string.IsNullOrWhiteSpace(saveError))
         {
             return new SettingsPageStateModel(
@@ -166,37 +200,6 @@ public sealed record SettingsPageStateModel(
                 BetaDisabledReasonKey: null,
                 CanEditCrashReporting: true,
                 CrashReportingDisabledReasonKey: null,
-                CanUseAboutActions: true);
-        }
-
-        if (crash is not null)
-        {
-            return new SettingsPageStateModel(
-                State: StateOf(crash.Kind),
-                StatusKey: crash.TextKey,
-                ErrorDetail: crash.Detail,
-                ShowStatusBanner: true,
-                StatusSeverity: crash.IsError ? SettingsStatusSeverity.Error : SettingsStatusSeverity.Warning,
-                PrimaryAction: crash.Action switch
-                {
-                    CrashNoticeAction.TryAgain => SettingsPrimaryAction.RetryCrashSave,
-                    CrashNoticeAction.KeepOff => SettingsPrimaryAction.KeepCrashOff,
-                    _ => SettingsPrimaryAction.None,
-                },
-                PrimaryActionLabelKey: crash.ActionLabelKey,
-                PrimaryActionHelpKey: crash.ActionHelpKey,
-                CanRunPrimaryAction: crash.Action != CrashNoticeAction.None,
-                PrimaryActionDisabledReasonKey: null,
-                CanEditAppearance: true,
-                AppearanceDisabledReasonKey: null,
-                CanResetAppearance: canReset,
-                ResetAppearanceDisabledReasonKey: resetDisabledReason,
-                CanEditNotifications: true,
-                NotificationsDisabledReasonKey: null,
-                CanToggleBeta: true,
-                BetaDisabledReasonKey: null,
-                CanEditCrashReporting: crash.SwitchDisabledReasonKey is null,
-                CrashReportingDisabledReasonKey: crash.SwitchDisabledReasonKey,
                 CanUseAboutActions: true);
         }
 

@@ -163,7 +163,7 @@ public sealed partial class SettingsPage : Page
         {
             // The sentence stands as it is; a technical reason follows it. Both can be selected.
             StatusInfo.Message = string.Empty;
-            StatusInfo.Content = CrashNotice.Text(statusText, model.ErrorDetail);
+            StatusInfo.Content = CrashNotice.Text(statusText, model.ErrorDetail, model.OtherError);
         }
         else
         {
@@ -305,8 +305,8 @@ public sealed partial class SettingsPage : Page
         if (_updating) return;
         CrashReportChoice choice = AppServices.CrashChoice;
         choice.Set(CrashSwitch.IsOn);
-        // An unsaved switch off has its own state; a failed switch on is the page's usual save error.
-        _saveError = choice.State == CrashChoiceState.OnNotSaved ? choice.Error : null;
+        // An unsaved switch off has its own state, and another failed save stays said; a failed switch on is the page's usual save error.
+        if (choice.State != CrashChoiceState.OffNotSaved) _saveError = choice.State == CrashChoiceState.OnNotSaved ? choice.Error : null;
         ShowStoredValue();
     }
 
