@@ -15,12 +15,15 @@ namespace BatteryCarePortal;
 internal static class CrashReporting
 {
     private static readonly object Gate = new();
-    private static IDisposable? _sdk;
+    private static Running? _running;
 
     // Null in the app. The tests set it to put a transport of their own in place of the network before the SDK starts.
     internal static Action<SentryOptions>? OptionsForTests;
 
-    public static bool IsRunning => _sdk is not null;
+    public static bool IsRunning => _running is not null;
+
+    // One start of the library: its own block, and how to tell it not to wait for its queue.
+    private sealed record Running(IDisposable Library, CrashSendGate Gate, Action DoNotWait);
 
 #if DEBUG
     // Debug builds only: BCP_CRASH_TEST=1 forces consent on and the environment to dev-test (for the single verification event).
@@ -38,27 +41,34 @@ internal static class CrashReporting
         lock (Gate)
         {
             bool run = CrashReportPolicy.MayReport(CrashReportConfig.Dsn, userOptedIn || TestOverride, Blocked);
-            if (run == (_sdk is not null)) return;
+            if (run == (_running is not null)) return;
             if (!run)
             {
-                Stop();
+                SwitchOff();
                 return;
             }
 
-            try { _sdk = Start(); }
-            catch (Exception) { _sdk = null; }
+            try { _running = Start(); }
+            catch (Exception) { _running = null; }
         }
     }
 
     // Kept apart so that a run that never reports never loads the SDK.
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
-    private static IDisposable Start()
+    private static Running Start()
     {
         CrashReportRedactor redactor = CrashReportRedactor.ForThisPc(AppContext.BaseDirectory);
-        return SentrySdk.Init(options => Configure(options, redactor));
+        var gate = new CrashSendGate();
+        SentryOptions? used = null;
+        IDisposable library = SentrySdk.Init(options =>
+        {
+            used = options;
+            Configure(options, redactor, gate);
+        });
+        return new Running(library, gate, () => { if (used is not null) used.ShutdownTimeout = TimeSpan.Zero; });
     }
 
-    private static void Configure(SentryOptions options, CrashReportRedactor redactor)
+    private static void Configure(SentryOptions options, CrashReportRedactor redactor, CrashSendGate gate)
     {
         options.Dsn = CrashReportConfig.Dsn;
         options.Debug = false;
@@ -76,8 +86,11 @@ internal static class CrashReporting
         options.ShutdownTimeout = TimeSpan.FromSeconds(2);
         // Unobserved task exceptions are captured by our own handler, as handled.
         options.DisableUnobservedTaskExceptionCapture();
-        CrashCallbacks.Register(options, redactor);
+        CrashCallbacks.Register(options, redactor, gate);
         OptionsForTests?.Invoke(options);
+        // Last, so that the block sits directly above whatever does the network call.
+        Func<HttpMessageHandler>? network = options.CreateHttpMessageHandler;
+        options.CreateHttpMessageHandler = () => gate.Guard(network?.Invoke() ?? new HttpClientHandler());
     }
 
     private static string AppVersion()
@@ -112,16 +125,24 @@ internal static class CrashReporting
     {
         lock (Gate)
         {
-            if (_sdk is null) return;
+            if (_running is null) return;
             try { SentrySdk.Flush(TimeSpan.FromSeconds(2)); } catch (Exception) { }
             Stop();
         }
     }
 
+    // The user's off: first nothing more may be sent, then the library stops without waiting for its queue or the network.
+    private static void SwitchOff()
+    {
+        _running?.Gate.Close();
+        _running?.DoNotWait();
+        Stop();
+    }
+
     private static void Stop()
     {
-        try { _sdk?.Dispose(); } catch (Exception) { }
-        _sdk = null;
+        try { _running?.Library.Dispose(); } catch (Exception) { }
+        _running = null;
     }
 
 #if DEBUG

@@ -12,11 +12,13 @@ internal sealed class CrashCallbacks
 {
     private readonly CrashReportRedactor _redactor;
 
-    private CrashCallbacks(CrashReportRedactor redactor) => _redactor = redactor;
+    private readonly CrashSendGate? _gate;
 
-    public static void Register(SentryOptions options, CrashReportRedactor redactor)
+    private CrashCallbacks(CrashReportRedactor redactor, CrashSendGate? gate) => (_redactor, _gate) = (redactor, gate);
+
+    public static void Register(SentryOptions options, CrashReportRedactor redactor, CrashSendGate? gate = null)
     {
-        var callbacks = new CrashCallbacks(redactor);
+        var callbacks = new CrashCallbacks(redactor, gate);
         options.SetBeforeSend(callbacks.BeforeSend);
         options.SetBeforeBreadcrumb(callbacks.RedactBreadcrumb);
         options.SetBeforeSendTransaction(static _ => null);
@@ -25,6 +27,7 @@ internal sealed class CrashCallbacks
 
     private SentryEvent? BeforeSend(SentryEvent evt, SentryHint hint)
     {
+        if (_gate is { IsOpen: false }) return null;
         try
         {
             hint.Attachments.Clear();

@@ -6,6 +6,7 @@ public enum SettingsPageState
     LoadFailed,
     CheckingDevice,
     SaveFailed,
+    CrashOffNotSaved,
     BetaActiveWithChanges,
     BetaActive,
     Customized,
@@ -18,6 +19,7 @@ public enum SettingsPrimaryAction
     None,
     ReloadSettings,
     ResetAppearance,
+    RetryCrashSave,
 }
 
 /// <summary>Visual severity for the Settings page status banner.</summary>
@@ -63,7 +65,9 @@ public sealed record SettingsPageStateModel(
         bool betaActive = false,
         bool hasSavedOriginals = false,
         string? loadError = null,
-        string? saveError = null)
+        string? saveError = null,
+        bool crashOffNotSaved = false,
+        string? crashSaveError = null)
     {
         if (!string.IsNullOrWhiteSpace(loadError))
         {
@@ -131,6 +135,32 @@ public sealed record SettingsPageStateModel(
                 PrimaryAction: SettingsPrimaryAction.ReloadSettings,
                 PrimaryActionLabelKey: "SettingsActionReload",
                 PrimaryActionHelpKey: "SettingsActionReloadHelp",
+                CanRunPrimaryAction: true,
+                PrimaryActionDisabledReasonKey: null,
+                CanEditAppearance: true,
+                AppearanceDisabledReasonKey: null,
+                CanResetAppearance: canReset,
+                ResetAppearanceDisabledReasonKey: resetDisabledReason,
+                CanEditNotifications: true,
+                NotificationsDisabledReasonKey: null,
+                CanToggleBeta: true,
+                BetaDisabledReasonKey: null,
+                CanEditCrashReporting: true,
+                CrashReportingDisabledReasonKey: null,
+                CanUseAboutActions: true);
+        }
+
+        if (crashOffNotSaved)
+        {
+            return new SettingsPageStateModel(
+                State: SettingsPageState.CrashOffNotSaved,
+                StatusKey: "CrashOffNotSaved",
+                ErrorDetail: crashSaveError,
+                ShowStatusBanner: true,
+                StatusSeverity: SettingsStatusSeverity.Error,
+                PrimaryAction: SettingsPrimaryAction.RetryCrashSave,
+                PrimaryActionLabelKey: "CrashTryAgain",
+                PrimaryActionHelpKey: "CrashTryAgainHelp",
                 CanRunPrimaryAction: true,
                 PrimaryActionDisabledReasonKey: null,
                 CanEditAppearance: true,

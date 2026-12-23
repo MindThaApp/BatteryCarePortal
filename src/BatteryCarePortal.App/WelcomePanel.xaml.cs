@@ -8,6 +8,7 @@ using Microsoft.UI.Xaml.Hosting;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Portal.Core.Battery;
+using Portal.Core.Services;
 using Portal.Core.UI;
 using Windows.ApplicationModel;
 
@@ -132,7 +133,8 @@ public sealed partial class WelcomePanel : UserControl
         _ring.Set(snap.Percent, null, snap.IsCharging);
         BatterySettings settings = AppServices.Settings.Load();
         NotifySwitch.IsOn = settings.NotifyWhenLimitReached || settings.NotifyPlugIn || settings.NotifyTopUpFinished;
-        CrashSwitch.IsOn = settings.SendCrashReports;
+        CrashSwitch.IsOn = AppServices.CrashChoice.Shown(settings.SendCrashReports);
+        ShowCrashChoice();
         await LoadStartupStateAsync();
         _loading = false;
 
@@ -574,8 +576,7 @@ public sealed partial class WelcomePanel : UserControl
     private void OnCrashToggled(object sender, RoutedEventArgs e)
     {
         if (_loading) return;
-        try { SaveCrashReports(); }
-        catch (Exception ex) { ShowPrefsResult(InfoBarSeverity.Error, ex.Message); }
+        SaveCrashReports();
     }
 
     private void SaveNotifications()
@@ -593,9 +594,34 @@ public sealed partial class WelcomePanel : UserControl
 
     private void SaveCrashReports()
     {
-        bool on = CrashSwitch.IsOn;
-        if (AppServices.Settings.Load().SendCrashReports == on) return;
-        AppServices.Settings.Update(s => s.SendCrashReports = on);
-        CrashReporting.Apply(on);
+        AppServices.CrashChoice.Set(CrashSwitch.IsOn);
+        ShowCrashChoice();
+    }
+
+    // Shows what is true after a change that could not be saved, and the way to save again.
+    private void ShowCrashChoice()
+    {
+        CrashReportChoice choice = AppServices.CrashChoice;
+        CrashInfo.IsOpen = false;
+        CrashInfo.ActionButton = null;
+        CrashInfo.Content = null;
+        if (choice.State == CrashChoiceState.AsStored) return;
+        SetCrashTickQuietly(choice.Shown(AppServices.Settings.Load().SendCrashReports));
+        CrashInfo.Severity = InfoBarSeverity.Error;
+        if (choice.State == CrashChoiceState.OffNotSaved)
+        {
+            CrashInfo.Content = CrashNotice.Text(Strings.Get("CrashOffNotSaved"), choice.Error);
+            CrashInfo.ActionButton = CrashNotice.TryAgain(() =>
+            {
+                choice.Retry();
+                SetCrashTickQuietly(choice.Shown(AppServices.Settings.Load().SendCrashReports));
+                ShowCrashChoice();
+            });
+        }
+        else
+        {
+            CrashInfo.Content = CrashNotice.Text(string.Format(Strings.Get("SettingsStateSaveFailed"), choice.Error), null);
+        }
+        CrashInfo.IsOpen = true;
     }
 }

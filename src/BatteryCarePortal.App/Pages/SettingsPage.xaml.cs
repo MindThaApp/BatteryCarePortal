@@ -2,6 +2,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Portal.Core.Battery;
+using Portal.Core.Services;
 
 namespace BatteryCarePortal.Pages;
 
@@ -79,6 +80,7 @@ public sealed partial class SettingsPage : Page
     private void ShowAboutFailure(Exception ex)
     {
         StatusInfo.Severity = InfoBarSeverity.Warning;
+        StatusInfo.Content = null;
         StatusInfo.Message = string.Format(Strings.Get("SettingsAboutFailed"), ex.Message);
         StatusInfo.IsOpen = true;
     }
@@ -97,7 +99,7 @@ public sealed partial class SettingsPage : Page
             NotifyPlugInSwitch.IsOn = settings.NotifyPlugIn;
             NotifyPlugInSwitch.Header = string.Format(Strings.Get("SettingsNotifyPlugIn"), settings.LowReminderPercent);
             NotifyTopUpSwitch.IsOn = settings.NotifyTopUpFinished;
-            CrashSwitch.IsOn = settings.SendCrashReports;
+            CrashSwitch.IsOn = AppServices.CrashChoice.Shown(settings.SendCrashReports);
             ShowAppearance(settings.Appearance);
         }
         catch (Exception ex)
@@ -124,7 +126,9 @@ public sealed partial class SettingsPage : Page
             betaActive: betaActive,
             hasSavedOriginals: hasSavedOriginals,
             loadError: _loadError,
-            saveError: _saveError);
+            saveError: _saveError,
+            crashOffNotSaved: AppServices.CrashChoice.State == CrashChoiceState.OffNotSaved,
+            crashSaveError: AppServices.CrashChoice.Error);
         _stateModel = model;
 
         ApplyControlState(ThemeCombo, model.CanEditAppearance, model.AppearanceDisabledReasonKey);
@@ -148,11 +152,31 @@ public sealed partial class SettingsPage : Page
             _ => InfoBarSeverity.Informational,
         };
         string statusText = Strings.Get(model.StatusKey);
-        StatusInfo.Message = model.ErrorDetail is { Length: > 0 } detail
-            ? string.Format(statusText, detail)
-            : statusText;
+        if (model.State == SettingsPageState.CrashOffNotSaved)
+        {
+            // The sentence stands as it is; the technical reason follows it. Both can be selected.
+            StatusInfo.Message = string.Empty;
+            StatusInfo.Content = CrashNotice.Text(statusText, model.ErrorDetail);
+        }
+        else
+        {
+            StatusInfo.Content = null;
+            StatusInfo.Message = model.ErrorDetail is { Length: > 0 } detail
+                ? string.Format(statusText, detail)
+                : statusText;
+        }
+        // The way to save again stays in view while the choice is unsaved.
+        StatusInfo.IsClosable = model.State != SettingsPageState.CrashOffNotSaved;
 
-        if (model.PrimaryAction == SettingsPrimaryAction.ReloadSettings && model.PrimaryActionLabelKey is not null)
+        if (model.PrimaryAction == SettingsPrimaryAction.RetryCrashSave)
+        {
+            StatusInfo.ActionButton = CrashNotice.TryAgain(() =>
+            {
+                AppServices.CrashChoice.Retry();
+                ShowStoredValue();
+            });
+        }
+        else if (model.PrimaryAction == SettingsPrimaryAction.ReloadSettings && model.PrimaryActionLabelKey is not null)
         {
             var actionButton = new Button
             {
@@ -262,19 +286,11 @@ public sealed partial class SettingsPage : Page
     private void OnCrashToggled(object sender, RoutedEventArgs e)
     {
         if (_updating) return;
-        bool on = CrashSwitch.IsOn;
-        try
-        {
-            AppServices.Settings.Update(s => s.SendCrashReports = on);
-            CrashReporting.Apply(on);
-            _saveError = null;
-            ApplyStateModel();
-        }
-        catch (Exception ex)
-        {
-            _saveError = ex.Message;
-            ShowStoredValue();
-        }
+        CrashReportChoice choice = AppServices.CrashChoice;
+        choice.Set(CrashSwitch.IsOn);
+        // An unsaved switch off has its own state; a failed switch on is the page's usual save error.
+        _saveError = choice.State == CrashChoiceState.OnNotSaved ? choice.Error : null;
+        ShowStoredValue();
     }
 
     // Turning beta on always needs the warning accepted; nothing is stored until the user confirms.

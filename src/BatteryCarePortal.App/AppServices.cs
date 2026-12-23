@@ -33,6 +33,9 @@ internal static class AppServices
 
     public static BatterySettingsStore Settings { get; } = new(StateFolder);
 
+    /// <summary>The crash report switch for this run, shared by Settings and the welcome panel.</summary>
+    public static CrashReportChoice CrashChoice { get; } = new(CrashReporting.Apply, on => Settings.Update(s => s.SendCrashReports = on));
+
     /// <summary>Beta opt-in from the settings file; another owner from the Power Plan Manager check (never in test mode).</summary>
     public static WriteGateContext Gate { get; } = new()
     {

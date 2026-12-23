@@ -198,6 +198,7 @@
                         </Grid>
                     </Border>
                     <InfoBar x:Name="PrefsInfo" IsOpen="False" IsClosable="False" />
+                    <InfoBar x:Name="CrashInfo" IsOpen="False" IsClosable="False" />
                     <TextBlock x:Name="FreeText" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                 </StackPanel>
