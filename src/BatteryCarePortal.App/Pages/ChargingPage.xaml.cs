@@ -178,7 +178,7 @@ public sealed partial class ChargingPage : Page
         // A saved-state guard drops an unapplied choice (with a note): it is never applied to a file the app cannot use.
         ConfigureCapabilities(controller, state, intent, savedStateUsable: !sv.SavedStateBlocked);
         // Apply works only for a value other than the limit the laptop reports now.
-        stateInput = stateInput with { ValueIsActive = _valueIsActive };
+        stateInput = WithValue(stateInput);
         _lastInput = stateInput;
         sv = ChargingPageStateModel.Resolve(stateInput);
         ShowState(controller.Capabilities, state);
@@ -304,7 +304,7 @@ public sealed partial class ChargingPage : Page
     private void ConfigureCapabilities(ChargeLimitController controller, ChargeLimitState state, ChargeIntent? intent, bool savedStateUsable)
     {
         ChargeLimitCapabilities caps = controller.Capabilities;
-        ChargeValueEditView edit = _valueEdit.Refresh(controller, caps, state.Limit, intent is { LimitOn: true } ? intent.Limit : null, savedStateUsable);
+        ChargeValueEditView edit = _valueEdit.Refresh(controller, caps, state.Limit, ChargeLimitChoice.SavedValue(intent), savedStateUsable);
         ValueSlider.Visibility = ValueCombo.Visibility = Visibility.Collapsed;
         ValuePanel.Visibility = Visibility.Collapsed;
         _updating = true;
@@ -356,17 +356,36 @@ public sealed partial class ChargingPage : Page
 
     private void ShowValueEdit(ChargeValueEditView edit)
     {
-        bool active = edit.DisplayValue is int shown && edit.ActiveLimit == shown;
-        if (active != _valueIsActive)
+        _valueIsActive = edit.DisplayValue is int shown && edit.ActiveLimit == shown;
+        ChargingPageStateInput input = WithValue(_lastInput);
+        ShowTurnOnValue(limitIsOn: edit.ActiveLimit is int active && active < 100);
+        if (input != _lastInput)
         {
-            _valueIsActive = active;
-            // A slider move changes only this: Apply and its reason follow at once, without reading the laptop.
-            _lastInput = _lastInput with { ValueIsActive = active };
+            // A slider move changes only this: the switch, Apply and their reasons follow at once, without reading the laptop.
+            _lastInput = input;
             if (_lastInput.HasController) ApplyStateView(ChargingPageStateModel.Resolve(_lastInput), _lastInput.Busy ? ChargeStatusView.SentenceFor(ChargeStatusKind.Writing) : UnavailableText.Text);
         }
         PendingBadge.Visibility = edit.PendingKey is not null ? Visibility.Visible : Visibility.Collapsed;
         PendingText.Text = edit.PendingKey is { } key ? Strings.Get(key) : string.Empty;
         if (edit.DiscardedKey is { } discardedKey) ShowStatus(InfoBarSeverity.Informational, Strings.Get(discardedKey));
+    }
+
+    // The Apply button's own hint from its resources, while the button turns the limit on it has another one.
+    private (object? ToolTip, string? HelpText)? _applyHint;
+
+    private ChargingPageStateInput WithValue(ChargingPageStateInput input) =>
+        input with { ValueIsActive = _valueIsActive, NeedsChoice = _valueEdit.NeedsChoice, HasValueToApply = _valueEdit.ValueToApply is not null };
+
+    // While the limit is not on, the switch and the button say at which value they turn it on, before the click.
+    private void ShowTurnOnValue(bool limitIsOn)
+    {
+        int? apply = limitIsOn ? null : _valueEdit.ValueToApply;
+        ApplyValueButton.Content = apply is int at ? string.Format(Strings.Get("ChargeTurnOnAt"), at) : Strings.Get("ChargeApplyValue/Content");
+        _applyHint ??= _ownHints.TryGetValue(ApplyValueButton, out var own) ? own : (null, null);
+        if (apply is null) _ownHints[ApplyValueButton] = _applyHint.Value;
+        else SetOwnHint(ApplyValueButton, ("ChargeTurnOnAtTip", "ChargeTurnOnAtHelp"));
+        LimitSwitch.OffContent = _valueEdit.NeedsChoice ? Strings.Get("ChargeSwitchChooseFirst")
+            : _valueEdit.ValueToWrite is int on ? string.Format(Strings.Get("ChargeSwitchTurnsOnAt"), on) : Strings.Get("ChargeLimitSwitch/OffContent");
     }
 
     private void OnValueSliderChanged(object sender, Microsoft.UI.Xaml.Controls.Primitives.RangeBaseValueChangedEventArgs e)
@@ -468,7 +487,8 @@ public sealed partial class ChargingPage : Page
 
     private async void OnApplyValue(object sender, RoutedEventArgs e) => await Guarded(async () =>
     {
-        int? value = CurrentValue();
+        // Exactly the value the button names while the limit is off.
+        int? value = _valueEdit.ValueToApply;
         await RunAsync((c, n) => c.SetLimitAsync(true, value, change: n), writesValue: true);
     });
 
@@ -683,7 +703,7 @@ public sealed partial class ChargingPage : Page
     private void UpdateEnabled()
     {
         ChargingPageStateView sv = _stateView;
-        SetControlState(LimitSwitch, sv.CanToggleLimit, sv.ControlsDisabledReasonKey);
+        SetControlState(LimitSwitch, sv.CanToggleLimit, sv.ToggleDisabledReasonKey ?? sv.ControlsDisabledReasonKey);
         SetControlState(ValueSlider, sv.CanEditValue, sv.ControlsDisabledReasonKey);
         SetControlState(ValueCombo, sv.CanEditValue, sv.ControlsDisabledReasonKey);
         SetControlState(ApplyValueButton, sv.CanApplyValue, sv.ApplyDisabledReasonKey ?? sv.ControlsDisabledReasonKey);

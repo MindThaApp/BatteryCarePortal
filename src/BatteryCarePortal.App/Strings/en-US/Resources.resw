@@ -112,6 +112,12 @@
   <data name="NotifyLimitNotKnownText" xml:space="preserve"><value>It is not known whether your charge limit was ever set, so the app did not set it by itself. Click to open the Charging page.</value></data>
   <data name="ChargeResultValueNotKnown" xml:space="preserve"><value>The app does not know which charge limit you want, so nothing was changed. Choose a value on the Charging page.</value></data>
   <data name="TrayReadAgain" xml:space="preserve"><value>Try again</value></data>
+  <data name="TrayChooseLimit" xml:space="preserve"><value>Choose a limit</value></data>
+  <data name="TrayChooseLimitTip" xml:space="preserve"><value>Open the Charging page to choose a charge limit</value></data>
+  <data name="TrayFlyoutStatusNotChosen" xml:space="preserve"><value>Charges to 100%. You have not chosen a limit yet.</value></data>
+  <data name="TrayFlyoutDisabledChooseLimit" xml:space="preserve"><value>Choose a charge limit on the Charging page first.</value></data>
+  <data name="TrayMenuChooseLimit" xml:space="preserve"><value>Choose a charge limit</value></data>
+  <data name="TrayMenuLimitTurnsOnAt" xml:space="preserve"><value>Charge limit (turns on at {0}%)</value></data>
   <data name="TrayValueNotKnown" xml:space="preserve"><value>Not known</value></data>
   <data name="FirstRunLimitTurnOnAt" xml:space="preserve"><value>Turn on at {0}%</value></data>
   <data name="WelcomeLimitUnreadable" xml:space="preserve"><value>The app can't read your laptop's charge limit right now, so it does not offer to change it here. You can set it later on the Charging page.</value></data>
@@ -175,6 +181,7 @@
   <data name="FlyoutLimitTitle" xml:space="preserve"><value>Charge limit</value></data>
   <data name="FlyoutLimitOn" xml:space="preserve"><value>Holds near {0}% on this laptop</value></data>
   <data name="FlyoutLimitOff" xml:space="preserve"><value>Charges to 100%</value></data>
+  <data name="FlyoutLimitOffTurnsOnAt" xml:space="preserve"><value>Charges to 100%. Turns on at {0}%.</value></data>
   <data name="FlyoutLimitFailed" xml:space="preserve"><value>The limit was not changed. Open Battery Care Portal for details.</value></data>
   <data name="FlyoutBusy" xml:space="preserve"><value>Another change is still running. Try again in a moment.</value></data>
   <data name="FlyoutMayHaveChanged" xml:space="preserve"><value>The change did not finish, so the limit may have changed. Open Battery Care Portal to check it.</value></data>
@@ -660,7 +667,12 @@
   <data name="WelcomeSavedStateLocked" xml:space="preserve"><value>Another program is using the app's saved charge settings, so the app does not change anything. Finish here, then open the Charging page to read them again.</value></data>
   <data name="CopyDetails" xml:space="preserve"><value>Copy details</value></data>
   <data name="CopyDetailsTip" xml:space="preserve"><value>Copy the whole message, including any error code, to paste it into a report.</value></data>
-  <data name="ChargeDisabledLimitOff" xml:space="preserve"><value>Turn on the charge limit first to apply a target.</value></data>
+  <data name="ChargeDisabledChooseFirst" xml:space="preserve"><value>Choose a charge limit first. The app does not know which one you want.</value></data>
+  <data name="ChargeTurnOnAt" xml:space="preserve"><value>Turn on at {0}%</value></data>
+  <data name="ChargeTurnOnAtTip" xml:space="preserve"><value>Turn on the charge limit at this value</value></data>
+  <data name="ChargeTurnOnAtHelp" xml:space="preserve"><value>Turns on the charge limit at the value on the button.</value></data>
+  <data name="ChargeSwitchTurnsOnAt" xml:space="preserve"><value>Turns on at {0}%</value></data>
+  <data name="ChargeSwitchChooseFirst" xml:space="preserve"><value>Choose a limit first</value></data>
   <data name="ChargeValueNotApplied" xml:space="preserve"><value>Not applied yet. Your laptop still uses the value shown below. Select Apply to use this one.</value></data>
   <data name="ChargeValueNotAppliedFailed" xml:space="preserve"><value>Not applied. The last try did not change the limit; the reason is shown at the top of the page.</value></data>
   <data name="ChargeValueDiscardedChanged" xml:space="preserve"><value>Your unapplied choice was cleared because the charge limit options on this laptop changed.</value></data>

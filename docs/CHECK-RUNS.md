@@ -63,7 +63,8 @@ with its size and one with its state (`tray flyout state: ...`). The switch work
 root and the simulated battery; a normal start and a link ignore it.
 
 With the start file `{ "Version": 1, "LimitReadable": false }` and no other state file the flyout shows the state
-"Not known": the cause, no limit switch, and **Try again**, which only reads the laptop again.
+"Not known": the cause, no limit switch, and **Try again**, which only reads the laptop again. In an empty data root it
+shows that no limit was chosen yet, with **Choose a limit** instead of the switch.
 
 ## A limit that is not known to have been set
 

@@ -525,9 +525,15 @@ public sealed record ChargeIntent
     public int? WrittenLimit { get; init; }
 
     /// <summary>
-    /// The <see cref="UpdatedUtc"/> of the save that <see cref="WrittenLimit"/> belongs to. An older version of the app does
-    /// not know these two fields: it keeps or drops them but changes <see cref="UpdatedUtc"/>, so after its save they no
-    /// longer count and the record is "not known if written" again.
+    /// The last limit the user chose in this app; turning the limit off keeps it, so "on" can use it again. Never a limit
+    /// another tool set. Null in files of older versions, which do not say who chose the limit.
+    /// </summary>
+    public int? OwnLimit { get; init; }
+
+    /// <summary>
+    /// The <see cref="UpdatedUtc"/> of the save that <see cref="WrittenLimit"/> and <see cref="OwnLimit"/> belong to. An older
+    /// version of the app does not know these fields: it keeps or drops them but changes <see cref="UpdatedUtc"/>, so after
+    /// its save they no longer count and the record is "not known if written" again.
     /// </summary>
     public DateTimeOffset? MarkedUtc { get; init; }
 
@@ -544,7 +550,7 @@ public sealed record ChargeIntent
 
     /// <summary>Without the fields of an earlier save (see <see cref="MarkedUtc"/>), so a later save never makes them count again.</summary>
     public ChargeIntent WithoutStaleMarks() =>
-        MarkedUtc == UpdatedUtc ? this : this with { WrittenLimit = null, MarkedUtc = null };
+        MarkedUtc == UpdatedUtc ? this : this with { WrittenLimit = null, OwnLimit = null, MarkedUtc = null };
 }
 
 public sealed class ChargeIntentStore

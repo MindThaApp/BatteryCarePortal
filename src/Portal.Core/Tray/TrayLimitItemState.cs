@@ -2,6 +2,17 @@ using Portal.Core.Battery;
 
 namespace Portal.Core.Tray;
 
+/// <summary>Which form the tray menu's Charge limit item has.</summary>
+public enum TrayLimitItemKind
+{
+    /// <summary>Checked: the click turns the limit off.</summary>
+    On,
+    /// <summary>Not checked: the click turns the limit on at the value the item names.</summary>
+    Off,
+    /// <summary>The limit is off and the user never chose one: the click opens the Charging page and writes nothing.</summary>
+    Choose,
+}
+
 /// <summary>
 /// The tray menu's Charge limit item: whether it works right now and what its check mark shows. Set from the device check,
 /// the write lock's events and the tray's own status reads of the controller, and the item takes the result each time, so
@@ -18,6 +29,14 @@ public sealed class TrayLimitItemState
     private bool _lockHeld;
     private bool _readSinceWrite;
     private int? _shownLimit;
+    private ChargeTurnOn _turnOn;
+
+    /// <summary>The item's form for the last status read that counted.</summary>
+    public TrayLimitItemKind Kind => ShownOn ? TrayLimitItemKind.On
+        : _shownLimit is not null && _turnOn.NeedsChoice && _hasController && _limitAvailable ? TrayLimitItemKind.Choose : TrayLimitItemKind.Off;
+
+    /// <summary>The value the unchecked item names and turns the limit on at; null when there is none to name.</summary>
+    public int? TurnsOnAt => Kind == TrayLimitItemKind.Off && _shownLimit is not null ? _turnOn.Percent : null;
 
     /// <summary>
     /// Off until the first status read came back, while a write holds the laptop and, after it let go, until a read came
@@ -73,12 +92,13 @@ public sealed class TrayLimitItemState
     /// worked and ran while nothing wrote sets the check mark and turns the item on again; any other read turns it off until
     /// the next one and leaves the last known check mark: a limit that could not be read is not known, never off.
     /// </summary>
-    public bool StatusRead(ChargeReadWindow read, bool savedStateUsable, int? firmwareLimit)
+    public bool StatusRead(ChargeReadWindow read, bool savedStateUsable, int? firmwareLimit, ChargeTurnOn turnOn = default)
     {
         _savedStateUsable = savedStateUsable;
         if (!_clickRunning && firmwareLimit is int limit && read.RanWhileNothingWrote())
         {
             _shownLimit = limit;
+            _turnOn = turnOn;
             _lockHeld = false;
             _readSinceWrite = true;
         }

@@ -73,7 +73,7 @@ public sealed class TrayLimitMenuSequenceTests : IDisposable
 
     private async Task ClickMenu(string step, int expected)
     {
-        if (!_item.ShownOn) await ChoseBefore(expected);
+        if (ChargeLimitChoice.SavedValue(_controller.LoadIntent()) is null) await ChoseBefore(expected);
         int writes = _battery.Backend.WriteCount;
         Assert.True(_item.IsEnabled, step + ": the item is on before the click");
         // As the app's click handler: what the item showed, then off until the click ended and a read came back.

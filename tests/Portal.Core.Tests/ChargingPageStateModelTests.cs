@@ -181,7 +181,7 @@ public sealed class ChargingPageStateModelTests
         Assert.True(view.CanEditValue);
         Assert.False(view.CanApplyValue);
         Assert.Null(view.ControlsDisabledReasonKey);
-        Assert.Equal("ChargeDisabledLimitOff", view.ApplyDisabledReasonKey);
+        Assert.Equal("ChargeDisabledChooseFirst", view.ApplyDisabledReasonKey);
     }
 
     [Fact]

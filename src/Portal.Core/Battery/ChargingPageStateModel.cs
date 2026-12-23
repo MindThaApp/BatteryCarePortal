@@ -63,6 +63,10 @@ public sealed record ChargingPageStateInput
     public bool CanStopTopUp { get; init; }
     /// <summary>The value the page shows is the limit the laptop reports now, so Apply would change nothing.</summary>
     public bool ValueIsActive { get; init; }
+    /// <summary>The user never chose a limit in this app and the laptop reports none: the switch has no value to turn on at.</summary>
+    public bool NeedsChoice { get; init; }
+    /// <summary>The Apply button has a value to write; while the limit is not on, its label names it ("Turn on at 80%").</summary>
+    public bool HasValueToApply { get; init; }
 }
 
 /// <summary>Resolved UI state for the Charging page: one honest status line, one primary fix action, and exact control availability.</summary>
@@ -95,6 +99,8 @@ public sealed record ChargingPageStateView
     public bool CanNoticePrimary { get; init; }
     public bool CanNoticeSecondary { get; init; }
     public string? ControlsDisabledReasonKey { get; init; }
+    /// <summary>Why only the switch is off (the other controls work).</summary>
+    public string? ToggleDisabledReasonKey { get; init; }
     public string? ApplyDisabledReasonKey { get; init; }
 }
 
@@ -309,10 +315,12 @@ public static class ChargingPageStateModel
             ShowTopUpCard = showTopUp,
             ShowRestoreCard = true,
             ShowResetPanel = false,
-            CanToggleLimit = true,
+            CanToggleLimit = input.LimitIsOn || !input.NeedsChoice,
+            ToggleDisabledReasonKey = !input.LimitIsOn && input.NeedsChoice ? "ChargeDisabledChooseFirst" : null,
             CanEditValue = true,
-            // Apply changes something only for another value than the one the laptop reports now.
-            CanApplyValue = input.LimitIsOn && !input.ValueIsActive,
+            // While the limit is on, Apply changes something only for another value than the one the laptop reports now;
+            // otherwise it turns the limit on at the value its label names.
+            CanApplyValue = input.LimitIsOn ? !input.ValueIsActive : input.HasValueToApply,
             CanRestore = true,
             CanStartTopUp = input.CanStartTopUp,
             CanStopTopUp = input.CanStopTopUp,
@@ -321,7 +329,8 @@ public static class ChargingPageStateModel
             CanNoticePrimary = true,
             CanNoticeSecondary = true,
             ControlsDisabledReasonKey = null,
-            ApplyDisabledReasonKey = !input.LimitIsOn ? "ChargeDisabledLimitOff" : input.ValueIsActive ? "ChargeDisabledValueActive" : null,
+            ApplyDisabledReasonKey = input.LimitIsOn ? (input.ValueIsActive ? "ChargeDisabledValueActive" : null)
+                : input.HasValueToApply ? null : "ChargeDisabledChooseFirst",
         };
     }
 
@@ -510,6 +519,18 @@ public sealed class ChargeValueEditModel
     /// is only a suggestion then): the app writes no value of its own.
     /// </summary>
     public int? ValueToWrite => _caps is not null && KnownValue is int value ? ChargeLimitChoice.Nearest(_caps, value) : null;
+
+    /// <summary>
+    /// The laptop takes a value, but the user chose none and none is saved or reported: turning on needs a choice first.
+    /// </summary>
+    public bool NeedsChoice => _caps is not null && ChargeLimitChoice.Suggestion(_caps) is not null && KnownValue is null;
+
+    /// <summary>
+    /// The value the page's own button writes. While the laptop reports that the limit is off, the button names it ("Turn on
+    /// at 80%"), so the suggestion the control shows can be chosen with it; only once the control really shows it.
+    /// </summary>
+    public int? ValueToApply => ValueToWrite
+        ?? (_hardware >= 100 && _choicesBuilt && _caps is not null ? ChargeLimitChoice.Suggestion(_caps) : null);
 
     private int? KnownValue => Choice ?? _saved ?? (_hardware is int h && h < 100 ? h : null);
 

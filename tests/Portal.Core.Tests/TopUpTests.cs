@@ -225,7 +225,7 @@ public class TopUpTests : IDisposable
         Assert.Equal(new ChargeIntent
         {
             BackendId = "test", Managed = true, LimitOn = true, Limit = 80, TopUpActive = true, TopUpUntil = Start.AddHours(2), UpdatedUtc = Start,
-            WrittenLimit = 80, MarkedUtc = Start,
+            WrittenLimit = 80, OwnLimit = 80, MarkedUtc = Start,
         }, saved);
     }
 

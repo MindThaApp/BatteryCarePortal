@@ -15,6 +15,8 @@ public enum TrayFlyoutState
     SavedStateBlocked,
     /// <summary>The laptop's limit could not be read: neither on nor off is known, so nothing here changes it.</summary>
     LimitUnreadable,
+    /// <summary>The limit is off and the user never chose one in this app: they choose it on the Charging page.</summary>
+    LimitNotChosen,
     TopUpRunning,
     LimitOn,
     LimitOff,
@@ -30,6 +32,8 @@ public enum TrayFlyoutPrimaryAction
     StopTopUp,
     /// <summary>Read the laptop again. Never writes.</summary>
     ReadAgain,
+    /// <summary>Open the Charging page to choose a limit. Never writes.</summary>
+    ChooseLimit,
 }
 
 /// <summary>
@@ -66,6 +70,12 @@ public sealed record TrayFlyoutStateModel(
     /// <summary>"Try again" is shown in the limit tile: reads the laptop again, never writes.</summary>
     public bool ShowReadAgain => PrimaryAction == TrayFlyoutPrimaryAction.ReadAgain;
 
+    /// <summary>"Choose a limit" is shown in the limit tile: opens the Charging page, never writes.</summary>
+    public bool ShowChooseLimit => PrimaryAction == TrayFlyoutPrimaryAction.ChooseLimit;
+
+    /// <summary>The value the switch turns the limit on at, named in the tile; null while the limit is on or not known, or no value is.</summary>
+    public int? TurnsOnAt { get; init; }
+
     public static TrayFlyoutStateModel Build(
         BatterySnapshot battery,
         DeviceSupport? support,
@@ -77,10 +87,24 @@ public sealed record TrayFlyoutStateModel(
         bool heatSwitchOffered,
         bool isEditing = false,
         bool isBusy = false,
-        bool savedStateUsable = true)
+        bool savedStateUsable = true,
+        ChargeTurnOn turnOn = default)
     {
         TrayFlyoutStateModel model = BuildState(battery, support, hasChargeControl, currentLimit, gateAllowed, canStartTopUp, canStopTopUp,
             heatSwitchOffered, isEditing, isBusy, savedStateUsable);
+        if (currentLimit is int off and >= 100 && model.ShowLimitTile)
+        {
+            if (!turnOn.NeedsChoice) return model with { TurnsOnAt = turnOn.Percent };
+            // A switch could only turn on at a value nobody chose. Whatever else is going on keeps its own reason.
+            model = model with { ShowLimitSwitch = false, CanToggleLimit = false, LimitDisabledReasonKey = model.LimitDisabledReasonKey ?? "TrayFlyoutDisabledChooseLimit" };
+            return model.State != TrayFlyoutState.LimitOff ? model : model with
+            {
+                State = TrayFlyoutState.LimitNotChosen,
+                StatusKey = "TrayFlyoutStatusNotChosen",
+                PrimaryAction = TrayFlyoutPrimaryAction.ChooseLimit,
+                PrimaryActionLabelKey = "TrayChooseLimit",
+            };
+        }
         if (currentLimit is not null || !model.ShowLimitTile) return model;
         // Not read: whatever else is going on, the limit cannot be switched from here.
         return model with

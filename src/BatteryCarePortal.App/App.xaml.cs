@@ -22,7 +22,8 @@ public partial class App : Application
     private MenuFlyout? _trayMenu;
     private ToggleMenuFlyoutItem? _limitItemOn;
     private ToggleMenuFlyoutItem? _limitItemOff;
-    private bool _limitItemShowsOn;
+    private MenuFlyoutItem? _limitItemChoose;
+    private int? _limitItemTurnsOnAt;
     private bool _exiting;
     private bool _limitOffNoticeShown;
 
@@ -153,10 +154,10 @@ public partial class App : Application
         // Command, never its Click event.
         // The open menu keeps the check mark it was drawn with, also when a read changes the state behind it: a checked and
         // an unchecked item, one of them in the menu, each aim at the opposite of the check mark the user saw.
-        _limitItemOn = LimitItem(sawOn: true);
-        _limitItemOff = LimitItem(sawOn: false);
+        _limitItemOn = LimitItem(sawOn: true, turnsOnAt: null);
+        _limitItemOff = LimitItem(sawOn: false, turnsOnAt: null);
+        _limitItemChoose = new MenuFlyoutItem { Text = Strings.Get("TrayMenuChooseLimit"), Command = MenuCommand(() => ShowPage("Charging")) };
         _trayMenu = menu;
-        _limitItemShowsOn = false;
         var open = new MenuFlyoutItem { Text = Strings.Get("TrayOpenApp"), Command = MenuCommand(ShowMainWindow) };
         // After the menu's own message has been handled: exiting removes the tray icon that is showing the menu.
         var quit = new MenuFlyoutItem { Text = Strings.Get("TrayExit"), Command = MenuCommand(() => _mainWindow?.DispatcherQueue.TryEnqueue(ExitApplication)) };
@@ -199,19 +200,20 @@ public partial class App : Application
         return command;
     }
 
-    private ToggleMenuFlyoutItem LimitItem(bool sawOn) => new()
+    // Like the check mark, the value an open menu names stays the one its click turns on at: another value is another item.
+    private ToggleMenuFlyoutItem LimitItem(bool sawOn, int? turnsOnAt) => new()
     {
-        Text = Strings.Get("FlyoutLimitTitle"),
+        Text = turnsOnAt is int at ? string.Format(Strings.Get("TrayMenuLimitTurnsOnAt"), at) : Strings.Get("FlyoutLimitTitle"),
         IsChecked = sawOn,
         IsEnabled = false,
-        Command = MenuCommand(() => OnLimitItemClicked(sawOn)),
+        Command = MenuCommand(() => OnLimitItemClicked(sawOn, turnsOnAt)),
     };
 
     // Off from the click until a read after the click's write came back, so it never offers a click on an old reading.
-    private async void OnLimitItemClicked(bool sawOn)
+    private async void OnLimitItemClicked(bool sawOn, int? turnsOnAt)
     {
         ShowLimitItem(_limitItemState.Clicked());
-        try { if (_flyout is not null) await _flyout.ToggleLimit(sawOn: sawOn); }
+        try { if (_flyout is not null) await _flyout.ToggleLimit(sawOn, turnsOnAt); }
         catch (Exception) { }
         finally
         {
@@ -223,12 +225,21 @@ public partial class App : Application
     // The check mark is the one of the tray's last status read that ran while nothing wrote.
     private void ShowLimitItem(bool enabled)
     {
-        if (_trayMenu is null || _limitItemOn is null || _limitItemOff is null) return;
+        if (_trayMenu is null || _limitItemOn is null || _limitItemOff is null || _limitItemChoose is null) return;
+        if (_limitItemTurnsOnAt != _limitItemState.TurnsOnAt)
+        {
+            _limitItemTurnsOnAt = _limitItemState.TurnsOnAt;
+            _limitItemOff = LimitItem(sawOn: false, _limitItemTurnsOnAt);
+        }
         _limitItemOn.IsEnabled = enabled;
         _limitItemOff.IsEnabled = enabled;
-        if (_limitItemShowsOn == _limitItemState.ShownOn) return;
-        _limitItemShowsOn = _limitItemState.ShownOn;
-        _trayMenu.Items[0] = _limitItemShowsOn ? _limitItemOn : _limitItemOff;
+        MenuFlyoutItem item = _limitItemState.Kind switch
+        {
+            Portal.Core.Tray.TrayLimitItemKind.On => _limitItemOn,
+            Portal.Core.Tray.TrayLimitItemKind.Choose => _limitItemChoose,
+            _ => _limitItemOff,
+        };
+        if (!ReferenceEquals(_trayMenu.Items[0], item)) _trayMenu.Items[0] = item;
     }
 
     // The user fixes it from the Charging page; the app never raises an administrator prompt by itself. The text names the
@@ -310,7 +321,7 @@ public partial class App : Application
         if (read is ChargeReadWindow window)
         {
             // A new controller from a device check during the read was swapped in under the same lock, so that read does not count.
-            ShowLimitItem(_limitItemState.StatusRead(window, view.SavedStateUsable, view.FirmwareLimit));
+            ShowLimitItem(_limitItemState.StatusRead(window, view.SavedStateUsable, view.FirmwareLimit, view.TurnOn));
             ShowGlyph(always: false);
             if (view.FirmwareLimit is null) ReadAgainLater();
             else

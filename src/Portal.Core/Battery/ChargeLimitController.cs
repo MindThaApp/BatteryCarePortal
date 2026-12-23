@@ -175,7 +175,14 @@ public sealed class ChargeLimitController
 
     /// <summary>User action: turns the limit on (at <paramref name="value"/> where the backend supports a value) or off. May prompt for elevation.</summary>
     public Task<ChargeActionResult> SetLimitAsync(bool on, int? value = null, CancellationToken cancellationToken = default, long? change = null) =>
-        SetLimitCoreAsync(on, value, preferredValue: false, cancellationToken, change);
+        SetLimitCoreAsync(on, value, preferredValue: false, chosen: true, cancellationToken, change);
+
+    /// <summary>
+    /// User action from a surface that named the value it turns the limit on at (<paramref name="shown"/>): writes exactly
+    /// that. It came from the user's own limit, so it does not replace that one (it may only be the nearest this laptop offers).
+    /// </summary>
+    public Task<ChargeActionResult> TurnOnAtShownAsync(int shown, long change, CancellationToken cancellationToken = default) =>
+        SetLimitCoreAsync(true, shown, preferredValue: false, chosen: false, cancellationToken, change);
 
     /// <summary>
     /// User action from a surface without a value control of its own (the tray switch and menu, the welcome): the value is
@@ -185,9 +192,9 @@ public sealed class ChargeLimitController
     /// <see cref="ChargeActionStatus.ClickExpired"/>, never in a write long after the click.
     /// </summary>
     public Task<ChargeActionResult> SetLimitWithPreferredValueAsync(bool on, long change, CancellationToken cancellationToken = default) =>
-        SetLimitCoreAsync(on, null, preferredValue: true, cancellationToken, change);
+        SetLimitCoreAsync(on, null, preferredValue: true, chosen: false, cancellationToken, change);
 
-    private async Task<ChargeActionResult> SetLimitCoreAsync(bool on, int? value, bool preferredValue, CancellationToken cancellationToken, long? change)
+    private async Task<ChargeActionResult> SetLimitCoreAsync(bool on, int? value, bool preferredValue, bool chosen, CancellationToken cancellationToken, long? change)
     {
         if (!Capabilities.SupportsLimit)
             return new(ChargeActionStatus.Failed, "This laptop does not support a charge limit.") { NotAttempted = true };
@@ -207,7 +214,12 @@ public sealed class ChargeLimitController
             // Checked again before the intent is saved: the reads above may have hung. The backend's own reads follow; see MayStartWrite.
             if (Stale(change) is { } late) return late;
 
-            var next = new ChargeIntent { BackendId = Backend.Id, Managed = true, LimitOn = target < 100, Limit = target, UpdatedUtc = _time.GetUtcNow() };
+            var next = new ChargeIntent
+            {
+                BackendId = Backend.Id, Managed = true, LimitOn = target < 100, Limit = target, UpdatedUtc = _time.GetUtcNow(),
+                // Turning off keeps the user's own limit, and so does a click that only used it.
+                OwnLimit = chosen && target < 100 && ChargeLimitChoice.Suggestion(Capabilities) is not null ? target : previous?.OwnLimit,
+            };
             // Only asked for until the laptop confirms it: a quit, crash or hang from here on never turns it into a write later.
             if (!Save(next)) return StateFileUnavailable();
 
@@ -245,7 +257,7 @@ public sealed class ChargeLimitController
             if (Stale(change) is { } late) return late;
 
             bool intentUsable = intentState == IntentFileState.Ok;
-            if (intentUsable && !Save(new ChargeIntent { BackendId = Backend.Id, Managed = false, UpdatedUtc = _time.GetUtcNow() }))
+            if (intentUsable && !Save(NotManaged(previous)))
                 return StateFileUnavailable();
 
             ChargeActionResult result = await WriteLimitAsync(100, allowPrompt: true, change, cancellationToken).ConfigureAwait(false);
@@ -294,6 +306,7 @@ public sealed class ChargeLimitController
                 TopUpActive = true, TopUpUntil = now + duration, UpdatedUtc = now,
                 // The laptop reported it just now.
                 WrittenLimit = previous.Limit,
+                OwnLimit = previous.OwnLimit,
             };
             if (!Save(next)) return StateFileUnavailable();
 
@@ -358,7 +371,7 @@ public sealed class ChargeLimitController
 
             // Saved first so a crash during the restore never re-applies the app's limit afterwards. When the unusable
             // file could not be renamed it is left as it is; it already stops every unattended re-apply.
-            if (intentFileUsable && !Save(new ChargeIntent { BackendId = Backend.Id, Managed = false, UpdatedUtc = _time.GetUtcNow() }))
+            if (intentFileUsable && !Save(NotManaged(previous)))
                 return StateFileUnavailable();
 
             ChargeActionResult? tooLate = null;
@@ -405,7 +418,7 @@ public sealed class ChargeLimitController
                 if (originalsLost)
                 {
                     // First, so a crash in between never leaves the app managing a limit without its originals.
-                    if (intent is { Managed: true } && !Save(new ChargeIntent { BackendId = Backend.Id, Managed = false, UpdatedUtc = _time.GetUtcNow() }))
+                    if (intent is { Managed: true } && !Save(NotManaged(intent)))
                         return StateFileUnavailable();
                     movedOriginals = _originals.SetAsideIfUnusable(Backend.Id, IsRestorable, _time.GetUtcNow());
                 }
@@ -550,7 +563,7 @@ public sealed class ChargeLimitController
         try
         {
             if (Stale(change) is { } stale) return stale;
-            if (!TryLoadIntent(out _)) return StateFileUnavailable();
+            if (!TryLoadIntent(out ChargeIntent? previous)) return StateFileUnavailable();
             ChargeLimitState state = Backend.GetState();
             if (state.Limit is not int limit) return new(ChargeActionStatus.Failed, state.Message ?? "The current value could not be read.") { NotAttempted = true };
             var intent = new ChargeIntent
@@ -558,6 +571,8 @@ public sealed class ChargeLimitController
                 BackendId = Backend.Id, Managed = true, LimitOn = limit < 100, Limit = limit, UpdatedUtc = _time.GetUtcNow(),
                 // The laptop reported it just now.
                 WrittenLimit = limit < 100 ? limit : null,
+                // The user chose to keep this value.
+                OwnLimit = limit < 100 && ChargeLimitChoice.Suggestion(Capabilities) is not null ? limit : previous?.OwnLimit,
             };
             if (!IsConsistent(intent))
                 return new(ChargeActionStatus.Failed, $"The laptop reports {limit} %, which the app cannot manage, so nothing was saved.", state) { NotAttempted = true };
@@ -774,7 +789,11 @@ public sealed class ChargeLimitController
     private bool TryLoadIntent(out ChargeIntent? intent) => LoadChecked(out intent) == IntentFileState.Ok;
 
     private void RevertIntent(ChargeIntent? previous) =>
-        Save(previous ?? new ChargeIntent { BackendId = Backend.Id, Managed = false, UpdatedUtc = _time.GetUtcNow() });
+        Save(previous ?? NotManaged(null));
+
+    /// <summary>The app does not manage the limit (any more); the limit the user chose last is kept for the next "on".</summary>
+    private ChargeIntent NotManaged(ChargeIntent? previous) =>
+        new() { BackendId = Backend.Id, Managed = false, UpdatedUtc = _time.GetUtcNow(), OwnLimit = previous?.OwnLimit };
 
     /// <summary>Captures the original values before the first write on this device. Null when it is safe to write.</summary>
     private ChargeActionResult? EnsureOriginals()
