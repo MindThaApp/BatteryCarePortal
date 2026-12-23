@@ -528,8 +528,9 @@ public sealed partial class WelcomePanel : UserControl
 
     private void SetCrashTickQuietly(bool on)
     {
+        bool was = _loading;
         _loading = true;
-        try { CrashSwitch.IsOn = on; } finally { _loading = false; }
+        try { CrashSwitch.IsOn = on; } finally { _loading = was; }
     }
 
     // Only an explicit switch on opts in; an already-on task is left alone.
