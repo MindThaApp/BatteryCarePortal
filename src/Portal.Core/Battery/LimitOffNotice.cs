@@ -42,7 +42,9 @@ public static class LimitOffNoticeText
         ReapplyNotice.None => null,
         ReapplyNotice.LimitOff => "NotifyLimitOffTitle",
         ReapplyNotice.TopUpUnfinished => "NotifyTopUpUnfinishedTitle",
-        ReapplyNotice.ReadRefused or ReapplyNotice.LimitNotRead or ReapplyNotice.SavedChoiceLocked or ReapplyNotice.NotAnswered => "NotifyLimitNotKnownTitle",
+        ReapplyNotice.ReadRefused or ReapplyNotice.LimitNotRead or ReapplyNotice.SavedChoiceLocked or ReapplyNotice.SavedChoiceUnusable
+            or ReapplyNotice.SavedChoiceNewer or ReapplyNotice.NotAnswered => "NotifyLimitNotKnownTitle",
+        ReapplyNotice.LimitNotConfirmed => "NotifyLimitNotConfirmedTitle",
         _ => "NotifyLimitNotPutBackTitle",
     };
 
@@ -56,8 +58,11 @@ public static class LimitOffNoticeText
         ReapplyNotice.TopUpUnfinished => "NotifyTopUpUnfinishedText",
         ReapplyNotice.ReadRefused => "NotifyReadRefusedText",
         ReapplyNotice.LimitNotRead => "NotifyLimitNotReadText",
+        ReapplyNotice.LimitNotConfirmed => "NotifyLimitNotConfirmedText",
         ReapplyNotice.CannotChange => "NotifyCannotChangeText",
         ReapplyNotice.SavedChoiceLocked => "NotifySavedChoiceLockedText",
+        ReapplyNotice.SavedChoiceUnusable => "NotifySavedChoiceUnusableText",
+        ReapplyNotice.SavedChoiceNewer => "NotifySavedChoiceNewerText",
         ReapplyNotice.ChangeRunning => "NotifyChangeRunningText",
         ReapplyNotice.NotAnswered => "NotifyNotAnsweredText",
         _ => null,

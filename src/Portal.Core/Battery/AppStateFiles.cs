@@ -43,10 +43,21 @@ public sealed class ChargeWriteLock
     private long _issued;
     private long _takenAt;
     private long _changes;
+    private volatile bool _topUpStarted;
 
     public ChargeWriteLock(TimeProvider? time = null) => _time = time ?? TimeProvider.System;
 
     public bool IsHeld => _semaphore.CurrentCount == 0;
+
+    /// <summary>
+    /// A top-up was started in this run of the app. A top-up starts only while none is saved, so a saved one is a leftover of
+    /// an earlier run until this is set, and this run's own from then on. Set before the top-up is saved and read before one
+    /// is ended, both while this lock is held, so the answer is never out of date and needs no clock.
+    /// </summary>
+    public bool TopUpStarted => _topUpStarted;
+
+    /// <summary>Call while holding the lock, before the top-up is saved. Never taken back.</summary>
+    internal void MarkTopUpStarted() => _topUpStarted = true;
 
     /// <summary>
     /// Counts every take and every release, on the thread that takes or releases (not delivered later like

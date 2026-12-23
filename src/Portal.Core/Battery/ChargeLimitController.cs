@@ -61,7 +61,10 @@ public enum IntentFileState
 
 public enum ReapplyReason
 {
-    /// <summary>App start. Also the crash recovery: an unfinished top-up or a pending re-apply is put right here.</summary>
+    /// <summary>
+    /// App start. Also the crash recovery: a pending re-apply, or a top-up an earlier run left, is put right here. One that
+    /// was started in this run (<see cref="ChargeWriteLock.TopUpStarted"/>) keeps running, as after a wake.
+    /// </summary>
     Startup,
     Resume,
     Exit,
@@ -87,8 +90,11 @@ public sealed record ChargeActionResult(ChargeActionStatus Status, string Messag
     /// <summary>The user was already told about that top-up (<see cref="ChargeIntent.TopUpNoticeShown"/>).</summary>
     public bool TopUpNoticeShown { get; init; }
 
-    /// <summary>The top-up that still has to be ended after this try: its saved end time, which no other top-up has.</summary>
+    /// <summary>The top-up this try did not put in order (also when the write failed for good): its saved end time, which no other top-up has.</summary>
     public DateTimeOffset? UnfinishedTopUp { get; init; }
+
+    /// <summary><see cref="UnfinishedTopUp"/> was started by an earlier run of the app; there is at most one such top-up in a run.</summary>
+    public bool LeftByEarlierRun { get; init; }
 
     /// <summary>A file was locked when a top-up ended. Nothing changed and <see cref="TopUpMonitor"/> tries again shortly.</summary>
     public bool WillRetry { get; init; }
@@ -233,7 +239,7 @@ public sealed class ChargeLimitController
             if (TargetLimit(on, value) is not int target) return ValueNotKnown();
             WriteGateResult gate = EvaluateGate();
             if (!gate.Allowed) return Refused(gate.Refusal, gate.Message);
-            if (!TryLoadIntent(out ChargeIntent? previous)) return StateFileUnavailable();
+            if (!TryLoadIntent(out ChargeIntent? previous, out IntentFileState read)) return StateFileUnavailable(read);
             if (EnsureOriginals() is { } failed) return failed;
             // Checked again before the intent is saved: the reads above may have hung. The backend's own reads follow; see MayStartWrite.
             if (Stale(change) is { } late) return late;
@@ -270,7 +276,7 @@ public sealed class ChargeLimitController
         {
             if (Stale(change) is { } stale) return stale;
             IntentFileState intentState = LoadChecked(out ChargeIntent? previous);
-            if (intentState is IntentFileState.Locked or IntentFileState.Newer) return StateFileUnavailable();
+            if (intentState is IntentFileState.Locked or IntentFileState.Newer) return StateFileUnavailable(intentState);
             IntentFileState originalsState = LoadOriginals(out _);
             if (originalsState is IntentFileState.Locked or IntentFileState.Newer) return OriginalsUntrusted(originalsState);
             if (originalsState != IntentFileState.Unusable)
@@ -310,7 +316,7 @@ public sealed class ChargeLimitController
         try
         {
             if (Stale(change) is { } stale) return stale;
-            if (!TryLoadIntent(out ChargeIntent? previous)) return StateFileUnavailable();
+            if (!TryLoadIntent(out ChargeIntent? previous, out IntentFileState read)) return StateFileUnavailable(read);
             if (previous is not { Managed: true, LimitOn: true }) return TopUpRefused("The charge limit is not on, so there is nothing to top up.");
             if (previous.TopUpActive) return TopUpRefused("A top-up is already running.");
             if (previous.NeedsReapply || previous.ReapplyFailed)
@@ -332,6 +338,8 @@ public sealed class ChargeLimitController
                 WrittenLimit = previous.Limit,
                 OwnLimit = previous.OwnLimit,
             };
+            // Before the save: from here on a saved top-up is this run's own, so the start never ends it before its time.
+            _writeLock.MarkTopUpStarted();
             if (!Save(next)) return StateFileUnavailable();
 
             // Never with a prompt: a write that needs the administrator helper now (Lenovo access denied) could not be undone unattended either.
@@ -352,7 +360,7 @@ public sealed class ChargeLimitController
         try
         {
             if (Stale(change) is { } stale) return stale;
-            if (!TryLoadIntent(out ChargeIntent? intent)) return StateFileUnavailable();
+            if (!TryLoadIntent(out ChargeIntent? intent, out IntentFileState read)) return StateFileUnavailable(read);
             if (intent is not { Managed: true, LimitOn: true, TopUpActive: true })
                 return new(ChargeActionStatus.NothingToDo, "No top-up is running.") { NotAttempted = true };
             return await PutSteadyLimitBackAsync(intent, allowPrompt, keepLimitSetElsewhere: !allowPrompt, cancellationToken, change).ConfigureAwait(false);
@@ -384,7 +392,7 @@ public sealed class ChargeLimitController
             if (Stale(change) is { } late) return late;
 
             IntentFileState intentState = LoadChecked(out ChargeIntent? previous);
-            if (intentState == IntentFileState.Locked) return StateFileUnavailable();
+            if (intentState == IntentFileState.Locked) return StateFileUnavailable(intentState);
             bool intentFileUsable = intentState != IntentFileState.Newer;
             if (intentState == IntentFileState.Unusable)
             {
@@ -421,7 +429,7 @@ public sealed class ChargeLimitController
             if (Stale(change) is { } stale) return stale;
             IntentFileState intentState = LoadChecked(out ChargeIntent? intent);
             IntentFileState originalsState = LoadOriginals(out _);
-            if (intentState is IntentFileState.Locked or IntentFileState.Newer) return StateFileUnavailable();
+            if (intentState is IntentFileState.Locked or IntentFileState.Newer) return StateFileUnavailable(intentState);
             if (originalsState is IntentFileState.Locked or IntentFileState.Newer) return OriginalsUntrusted(originalsState);
             if (intentState == IntentFileState.Ok && originalsState == IntentFileState.Ok)
                 return new(ChargeActionStatus.NothingToDo, "The app's charge-limit state is fine, so nothing was changed.") { NotAttempted = true };
@@ -485,7 +493,7 @@ public sealed class ChargeLimitController
         bool onlyAskedFor = false;
         try
         {
-            if (!TryLoadIntent(out ChargeIntent? intent)) return StateFileUnavailable();
+            if (!TryLoadIntent(out ChargeIntent? intent, out IntentFileState read)) return StateFileUnavailable(read);
             if (intent is not { Managed: true }) return new(ChargeActionStatus.NothingToDo, "The app does not manage the charge limit.");
             if (!intent.LimitOn)
             {
@@ -496,7 +504,10 @@ public sealed class ChargeLimitController
 
             // Pending means its end was already tried, so it is over even before the saved time.
             bool topUpRunning = intent is { TopUpActive: true, NeedsReapply: false } && intent.TopUpUntil is DateTimeOffset until && until > _time.GetUtcNow();
-            if (reason == ReapplyReason.Resume && topUpRunning)
+            // The start ends only what an earlier run left. Decided here, under the lock every new top-up needs too: the user's
+            // own keeps running, and the running app ends it in time.
+            bool endsRunning = reason == ReapplyReason.Exit || (reason == ReapplyReason.Startup && !_writeLock.TopUpStarted);
+            if (topUpRunning && !endsRunning)
                 return new(ChargeActionStatus.NothingToDo, "A top-up is still running.");
 
             bool mayWrite = (intent.TopUpActive || intent.NeedsReapply) && !intent.ReapplyFailed;
@@ -528,14 +539,15 @@ public sealed class ChargeLimitController
                     : new(ChargeActionStatus.ChangedElsewhere, "The charge limit is off, but the app had it on.", state);
             }
 
-            return await PutSteadyLimitBackAsync(intent, allowPrompt: false, keepLimitSetElsewhere: false, cancellationToken).ConfigureAwait(false);
+            return await PutSteadyLimitBackAsync(intent, allowPrompt: false, keepLimitSetElsewhere: false, cancellationToken, before: state).ConfigureAwait(false);
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             // A read that failed on a limit that was only asked for: nothing was tried, so nothing failed.
             if (onlyAskedFor) return WrittenNotKnown(new ChargeLimitState { Message = ex.Message });
             MarkReapplyFailed();
-            return new(ChargeActionStatus.Failed, ex.Message);
+            // The write has its own handler (see PutSteadyLimitBackAsync), so this stopped before it.
+            return new(ChargeActionStatus.Failed, ex.Message) { NotAttempted = true };
         }
         finally { _writeLock.Exit(); }
     }
@@ -588,7 +600,7 @@ public sealed class ChargeLimitController
         try
         {
             if (Stale(change) is { } stale) return stale;
-            if (!TryLoadIntent(out ChargeIntent? previous)) return StateFileUnavailable();
+            if (!TryLoadIntent(out ChargeIntent? previous, out IntentFileState read)) return StateFileUnavailable(read);
             ChargeLimitState state = Backend.GetState();
             if (state.Limit is not int limit) return new(ChargeActionStatus.Failed, state.Message ?? "The current value could not be read.") { NotAttempted = true };
             var intent = new ChargeIntent
@@ -611,8 +623,9 @@ public sealed class ChargeLimitController
     /// An exception before the write leaves "needs re-apply"; one after the write may have started leaves "re-apply failed",
     /// which is never retried unattended. Either way the result is a failure the user is told about.
     /// </summary>
+    /// <param name="before">What the laptop reported under this lock, or null: it stands while nothing was written since.</param>
     private async Task<ChargeActionResult> PutSteadyLimitBackAsync(ChargeIntent intent, bool allowPrompt, bool keepLimitSetElsewhere,
-        CancellationToken cancellationToken, long? change = null)
+        CancellationToken cancellationToken, long? change = null, ChargeLimitState? before = null)
     {
         // Last guard before the write: putting the limit back must turn a valid limit on, never off.
         if (!intent.LimitOn || intent.Limit >= 100 || !Capabilities.IsValidLimit(intent.Limit))
@@ -622,7 +635,8 @@ public sealed class ChargeLimitController
         bool writeStarted = false;
         try
         {
-            if (keepLimitSetElsewhere && Backend.GetState() is { Limit: int now } state && now < 100)
+            if (keepLimitSetElsewhere) before = Backend.GetState();
+            if (keepLimitSetElsewhere && before is { Limit: int now } state && now < 100)
             {
                 Save(now == intent.Limit ? Confirmed(intent) : Settled(intent));
                 return now == intent.Limit
@@ -634,7 +648,7 @@ public sealed class ChargeLimitController
             IntentFileState originalsState = gate.Allowed ? await OriginalsStateAfterRetriesAsync(cancellationToken).ConfigureAwait(false) : IntentFileState.Ok;
             // A passing lock during a top-up: the saved top-up stays as it is, so the running app or the next start ends it.
             if (originalsState == IntentFileState.Locked && intent is { TopUpActive: true, NeedsReapply: false, ReapplyFailed: false })
-                return OriginalsUntrusted(originalsState) with { WillRetry = !allowPrompt };
+                return ForTopUp(OriginalsUntrusted(originalsState) with { WillRetry = !allowPrompt }, intent);
             // A user's click that could not start in time leaves everything as it is (unattended work has no number).
             if (Stale(change) is { } late) return late;
             ChargeActionResult result;
@@ -646,14 +660,18 @@ public sealed class ChargeLimitController
                 result = await WriteLimitAsync(intent.Limit, allowPrompt, change, cancellationToken).ConfigureAwait(false);
                 // As the check above: the click ran out during the backend's own reads, so everything stays as it is.
                 if (result.Status is ChargeActionStatus.ClickExpired or ChargeActionStatus.HelperExpired or ChargeActionStatus.Superseded) return result;
+                // The laptop has the last word: a change whose own read-back failed is in place when it reports the limit now.
+                if (result is { Status: ChargeActionStatus.Failed or ChargeActionStatus.ReadBackMismatch, State.Limit: int reported } && reported == intent.Limit)
+                    result = new(result.NotAttempted ? ChargeActionStatus.AlreadySet : ChargeActionStatus.Applied, "The charge limit is in place.", result.State);
             }
+            if (result is { NotAttempted: true, State: null }) result = result with { State = before };
 
             DateTimeOffset time = _time.GetUtcNow();
             ChargeIntent next = result.Succeeded ? Confirmed(intent)
                 : !WriteMayHaveHappened(result) ? WithProof(intent) with { NeedsReapply = true, UpdatedUtc = time }
                 : WithProof(intent) with { TopUpActive = false, TopUpUntil = null, NeedsReapply = false, ReapplyFailed = true, UpdatedUtc = time };
             Save(next);
-            result = result with { UnfinishedTopUp = next is { TopUpActive: true, NeedsReapply: true } ? next.TopUpUntil : null };
+            result = ForTopUp(result, intent);
             return result.Refusal == WriteRefusal.HelperOnly && LimitChangeBlocks.TopUpIsUnfinished(intent, ReadLimitOrNull())
                 ? result with { TopUpUnfinished = true, TopUpNoticeShown = intent.TopUpNoticeShown }
                 : result;
@@ -662,9 +680,14 @@ public sealed class ChargeLimitController
         {
             if (writeStarted) MarkReapplyFailed();
             else MarkNeedsReapply();
-            return new(ChargeActionStatus.Failed, $"Putting the charge limit back stopped with an error ({ex.Message}).") { NotAttempted = !writeStarted };
+            return ForTopUp(new(ChargeActionStatus.Failed, $"Putting the charge limit back stopped with an error ({ex.Message}).", writeStarted ? null : before)
+                { NotAttempted = !writeStarted }, intent);
         }
     }
+
+    /// <summary>Names the top-up of <paramref name="intent"/> that a try did not put in order, so the user is told about it once, whatever the record says next.</summary>
+    internal ChargeActionResult ForTopUp(ChargeActionResult result, ChargeIntent intent) => result.Succeeded || !intent.TopUpActive ? result
+        : result with { UnfinishedTopUp = intent.TopUpUntil, LeftByEarlierRun = !_writeLock.TopUpStarted };
 
     private static bool HasPendingFlags(ChargeIntent intent) => intent.TopUpActive || intent.NeedsReapply || intent.ReapplyFailed;
 
@@ -826,7 +849,8 @@ public sealed class ChargeLimitController
         return IntentFileState.Ok;
     }
 
-    private bool TryLoadIntent(out ChargeIntent? intent) => LoadChecked(out intent) == IntentFileState.Ok;
+    /// <param name="state">What this very read found: a second read to name the cause could find another one (a lock that ended meanwhile).</param>
+    private bool TryLoadIntent(out ChargeIntent? intent, out IntentFileState state) => (state = LoadChecked(out intent)) == IntentFileState.Ok;
 
     private void RevertIntent(ChargeIntent? previous) =>
         Save(previous ?? NotManaged(null));
@@ -908,6 +932,7 @@ public sealed class ChargeLimitController
 
     private static ChargeActionResult TopUpRefused(string message) => new(ChargeActionStatus.NothingToDo, message) { NotAttempted = true };
 
+    /// <summary>After a save that failed: names what stands in its way now.</summary>
     private ChargeActionResult StateFileUnavailable() => StateFileUnavailable(IntentState);
 
     private static ChargeActionResult StateFileUnavailable(IntentFileState state) => new(ChargeActionStatus.StateFileUnavailable, state switch

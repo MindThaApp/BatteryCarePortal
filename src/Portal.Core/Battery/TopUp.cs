@@ -106,7 +106,7 @@ public sealed class TopUpMonitor
             if (++_lockedTries < MaxLockedTries) return null;
             // The page then offers to put the limit back once the file can be read.
             _controller.MarkNeedsReapply();
-            result = result with { WillRetry = false };
+            result = _controller.ForTopUp(result with { WillRetry = false }, intent);
         }
         _attemptedFor = intent.UpdatedUtc;
         _hotTicks = 0;

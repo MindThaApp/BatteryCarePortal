@@ -118,8 +118,12 @@
 <data name="NotifyLimitNotKnownTitle" xml:space="preserve"><value>Charge limit not known</value></data>
 <data name="NotifyReadRefusedText" xml:space="preserve"><value>Your laptop keeps refusing to report its charge limit, so Battery Care can't read it and it is not known whether it is on. Click to open the Charging page, then choose How to set it or Check again.</value></data>
 <data name="NotifyLimitNotReadText" xml:space="preserve"><value>Battery Care couldn't read your laptop's charge limit, so it did not change it, and it is not known whether it is on. Click to open the Charging page.</value></data>
+<data name="NotifyLimitNotConfirmedTitle" xml:space="preserve"><value>Charge limit not confirmed</value></data>
+<data name="NotifyLimitNotConfirmedText" xml:space="preserve"><value>Battery Care tried to put your charge limit back, but your laptop has not confirmed it, so your limit may not be on. Click to open the Charging page.</value></data>
 <data name="NotifyCannotChangeText" xml:space="preserve"><value>Battery Care can't change the charge limit on this laptop right now, so your limit is not back yet and may still be off. Click to open the Charging page to see why.</value></data>
 <data name="NotifySavedChoiceLockedText" xml:space="preserve"><value>Another program is using the app's saved charge settings, so Battery Care can't tell whether your charge limit still has to be put back. Click to open the Charging page.</value></data>
+<data name="NotifySavedChoiceUnusableText" xml:space="preserve"><value>The app's saved charge settings are damaged, so Battery Care can't tell whether your charge limit still has to be put back. Click to open the Charging page.</value></data>
+<data name="NotifySavedChoiceNewerText" xml:space="preserve"><value>The app's saved charge settings come from a newer version of this app, so Battery Care can't tell whether your charge limit still has to be put back. Click to open the Charging page.</value></data>
 <data name="NotifyChangeRunningText" xml:space="preserve"><value>Another change of the charge limit has not finished, so your limit is not back yet and may still be off. Click to open the Charging page.</value></data>
 <data name="NotifyNotAnsweredText" xml:space="preserve"><value>Your laptop has not answered Battery Care for over a minute, so your charge limit may still be off. Click to open the Charging page.</value></data>
 <data name="NotifyTopUpUnfinishedTitle" xml:space="preserve"><value>Top-up not finished: charge limit is still off</value></data>

@@ -63,7 +63,8 @@ public sealed class DeviceCheckFlow(Func<Task<ChargeLimitController?>> check, Fu
         {
             if (!pending().Any) break;
             await wait(delay);
-            if (stopping()) return;
+            // Also when a "Check again" finished it during the pause.
+            if (stopping() || Reapply.Done) return;
             if (await TryAsync()) return;
         }
         _startEnded = true;
@@ -83,13 +84,24 @@ public sealed class DeviceCheckFlow(Func<Task<ChargeLimitController?>> check, Fu
         // A check that still runs may put the limit back; its own end comes here again.
         if (!_startEnded || Reapply.Done || _checking) return;
         PendingStart now = pending();
-        TellOnce(now.Locked || _last?.Status == ChargeActionStatus.StateFileUnavailable ? ReapplyNotice.SavedChoiceLocked
-            : _last?.Status == ChargeActionStatus.Busy ? ReapplyNotice.ChangeRunning : ReapplyNotice.CannotChange, now);
+        TellOnce(now.Saved switch
+        {
+            IntentFileState.Unusable => ReapplyNotice.SavedChoiceUnusable,
+            IntentFileState.Newer => ReapplyNotice.SavedChoiceNewer,
+            IntentFileState.Locked => ReapplyNotice.SavedChoiceLocked,
+            _ => _last?.Status switch
+            {
+                ChargeActionStatus.StateFileUnavailable => ReapplyNotice.SavedChoiceLocked,
+                ChargeActionStatus.OriginalsUnavailable => ReapplyNotice.StateFileLocked,
+                ChargeActionStatus.Busy => ReapplyNotice.ChangeRunning,
+                _ => ReapplyNotice.CannotChange,
+            },
+        }, now);
     }
 
     private void TellOnce(ReapplyNotice cause, PendingStart now)
     {
-        if (_told || !now.Any || stopping()) return;
+        if (_told || !now.NeedsTelling || stopping()) return;
         _told = true;
         tell(cause, now.TopUp);
     }

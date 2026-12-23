@@ -140,7 +140,7 @@ public sealed partial class ChargingPage : Page
             Support = support?.State ?? DeviceSupportState.Supported,
             HasController = false,
             LimitNotBack = pending.Any,
-            IntentState = pending.Locked ? IntentFileState.Locked : IntentFileState.Ok,
+            IntentState = pending.Saved,
             BetaOptIn = support?.BetaOptIn ?? false,
             Busy = change.Busy,
             NotAnswered = change.NotAnswered,

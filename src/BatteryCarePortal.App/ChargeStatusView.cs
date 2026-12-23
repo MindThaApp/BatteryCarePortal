@@ -59,7 +59,7 @@ internal sealed record ChargeStatusView(ChargeStatusKind Kind, int? Limit)
                 SupportCurrentLimit = support.CurrentLimit,
                 HasController = false,
                 LimitNotBack = pending.Any,
-                IntentState = pending.Locked ? IntentFileState.Locked : IntentFileState.Ok,
+                IntentState = pending.Saved,
             };
         }
         else

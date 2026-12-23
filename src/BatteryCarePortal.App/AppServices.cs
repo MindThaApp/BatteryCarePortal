@@ -196,7 +196,12 @@ internal static class AppServices
             Charge = controller;
         }
         finally { ChargeWriteLock.Process.Exit(); }
-        SupportChanged?.Invoke();
+        // A page that fails to show the result must not end the check: the start's re-apply still comes after it.
+        foreach (Delegate shown in SupportChanged?.GetInvocationList() ?? Array.Empty<Delegate>())
+        {
+            try { ((Action)shown)(); }
+            catch (Exception ex) { AppComposition.Log($"showing the device check failed: {StartNotes.Describe(ex)}"); }
+        }
         if (AppComposition.VerifyProviders("device check") is int refused) Environment.Exit(refused);
         return controller;
     }
