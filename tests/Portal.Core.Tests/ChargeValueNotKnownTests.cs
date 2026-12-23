@@ -201,7 +201,7 @@ public sealed class ChargeValueNotKnownTests : IDisposable
     public void The_page_writes_the_models_value_and_reports_a_rebuild_only_at_its_end()
     {
         string page = App("Pages", "ChargingPage.xaml.cs");
-        Assert.Contains("private int? CurrentValue() => _valueEdit.ValueToWrite;", page, StringComparison.Ordinal);
+        Assert.Contains("private int? CurrentValue() => _valueEdit.SwitchValue;", page, StringComparison.Ordinal);
         string configure = AccentThemeResourcesTests.Method(page, "private void ConfigureCapabilities(");
         int built = configure.IndexOf("_valueEdit.ChoicesBuilt()", StringComparison.Ordinal);
         Assert.True(built > configure.LastIndexOf("ValueCombo.", StringComparison.Ordinal));

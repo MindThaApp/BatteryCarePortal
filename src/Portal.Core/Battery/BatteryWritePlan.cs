@@ -166,10 +166,11 @@ public sealed class ElevatedBatteryWriteExecutor : IBatteryWriteExecutor
 /// </summary>
 public static class BatteryWritePlanScript
 {
-    /// <summary>Exit codes: 0 done; 1 failed after a write step started; 2 failed before any write; 3 a check refused; 4 too late for the first write, nothing written; 10 + n step n failed.</summary>
+    /// <summary>Exit codes: 0 done; 1 failed after a write step started; 2 failed before any write; 3 a check refused; 4 too late for the first write, nothing written; 10 + n step n failed (the reported result says whether anything was written).</summary>
     public const int ExitFailedBeforeWrite = 2;
     public const int ExitCheckFailed = 3;
     public const int ExitExpired = 4;
+    public const int ExitStepFailed = 10;
 
     public static string Build(BatteryWritePlan plan, string pipeName)
     {

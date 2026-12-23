@@ -115,6 +115,7 @@ public sealed class CheckRunSurfaceStateTests
     [InlineData("ChargeNoticeTurnOnAgainHelp")]
     [InlineData("NotifyLimitNotKnownText")]
     [InlineData("ChargeResultValueNotKnown")]
+    [InlineData("ChargeResultHelperExpired")]
     [InlineData("TrayReadAgain")]
     [InlineData("TrayValueNotKnown")]
     [InlineData("FirstRunLimitTurnOnAt")]

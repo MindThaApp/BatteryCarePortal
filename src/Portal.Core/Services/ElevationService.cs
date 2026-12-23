@@ -97,7 +97,10 @@ public sealed class ElevationService
         }
     }
 
-    /// <summary>The exit code decides success and whether a write can have started; the pipe adds the details.</summary>
+    /// <summary>
+    /// The exit code decides success and whether a write can have started; the pipe adds the details, and for a failed step
+    /// whether anything was written before it. Without that answer the limit may have changed.
+    /// </summary>
     private static BatteryWritePlanResult Interpret(string? json, int exitCode)
     {
         bool noWriteStarted = exitCode is BatteryWritePlanScript.ExitFailedBeforeWrite or BatteryWritePlanScript.ExitCheckFailed or BatteryWritePlanScript.ExitExpired;
@@ -125,7 +128,9 @@ public sealed class ElevationService
             Ok = reported.Ok && exitCode == 0,
             Cancelled = false,
             Expired = expired && !reported.WritesAttempted,
-            WritesAttempted = reported.WritesAttempted || !noWriteStarted,
+            // A step can fail before the first write (exit 10 + n): then the helper's own answer decides. Any other code that
+            // does not rule a write out keeps "may have changed", whatever the answer says.
+            WritesAttempted = reported.WritesAttempted || !(noWriteStarted || exitCode >= BatteryWritePlanScript.ExitStepFailed),
         };
     }
 

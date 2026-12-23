@@ -31,6 +31,11 @@ public enum ChargeActionStatus
     /// <summary>The write could not start within <see cref="ChargeWriteLock.ClickValidFor"/> of the click, so nothing was written.</summary>
     ClickExpired,
     /// <summary>
+    /// The administrator helper came to its first write too late (the approval or its own checks took too long) and wrote
+    /// nothing. Its own cause: these take minutes, not the seconds a click is good for.
+    /// </summary>
+    HelperExpired,
+    /// <summary>
     /// The saved limit was asked for, but nothing proves that it was ever written, and the laptop does not report it. An
     /// unattended re-apply writes nothing then; the user turns it on again.
     /// </summary>
@@ -376,7 +381,7 @@ public sealed class ChargeLimitController
 
             ChargeActionResult? tooLate = null;
             BackendWriteResult write = await Backend.RestoreAsync(original, MayStartWrite(change, r => tooLate = r), cancellationToken).ConfigureAwait(false);
-            ChargeActionResult result = tooLate ?? (write.CameTooLate ? ClickExpired() : Verify(write, state => ReadBackVerifier.CompareRestore(expected, state)));
+            ChargeActionResult result = tooLate ?? (write.CameTooLate ? HelperExpired() : Verify(write, state => ReadBackVerifier.CompareRestore(expected, state)));
             if (intentFileUsable && !WriteMayHaveHappened(result)) RevertIntent(previous);
             return result;
         }
@@ -531,8 +536,9 @@ public sealed class ChargeLimitController
 
     /// <summary>
     /// For the quit path, on the UI thread: re-applies within <paramref name="budget"/> and never waits longer. When it
-    /// cannot finish (timeout, elevation needed, refused) the intent of a limit that was written keeps "needs re-apply" so
-    /// the next start fixes it. A limit that was only asked for is left as it is.
+    /// cannot finish (timeout, elevation needed, refused) a top-up that still runs keeps "needs re-apply", so the next start
+    /// ends it. Any other limit is left as it is: nothing says that a change of the app is pending, so a limit that is off at
+    /// the next start is shown and the user decides.
     /// </summary>
     public ChargeActionResult ReapplyOnExit(TimeSpan budget)
     {
@@ -544,7 +550,7 @@ public sealed class ChargeLimitController
         }
         catch (AggregateException) { }
         MarkNeedsReapply();
-        return new(ChargeActionStatus.Failed, "Checking the charge limit took too long. A limit that was on before is put back at the next start.");
+        return new(ChargeActionStatus.Failed, "Checking the charge limit took too long. A top-up that was still running is ended at the next start.");
     }
 
     /// <summary>
@@ -620,7 +626,7 @@ public sealed class ChargeLimitController
                 writeStarted = true;
                 result = await WriteLimitAsync(intent.Limit, allowPrompt, change, cancellationToken).ConfigureAwait(false);
                 // As the check above: the click ran out during the backend's own reads, so everything stays as it is.
-                if (result.Status is ChargeActionStatus.ClickExpired or ChargeActionStatus.Superseded) return result;
+                if (result.Status is ChargeActionStatus.ClickExpired or ChargeActionStatus.HelperExpired or ChargeActionStatus.Superseded) return result;
             }
 
             DateTimeOffset time = _time.GetUtcNow();
@@ -680,26 +686,33 @@ public sealed class ChargeLimitController
         return state;
     }
 
-    /// <summary>Only for a limit that is known to have been written: one that was only asked for never becomes a re-apply.</summary>
-    internal void MarkNeedsReapply()
-    {
-        if (LoadChecked(out ChargeIntent? intent) == IntentFileState.Ok &&
-            intent is { Managed: true, IsProven: true, NeedsReapply: false, ReapplyFailed: false })
-            Save(WithProof(intent) with { NeedsReapply = true, UpdatedUtc = _time.GetUtcNow() });
-    }
+    /// <summary>
+    /// Only for a top-up: its limit is off because of the app itself, so putting it back is the app's own unfinished change.
+    /// A limit that was written, or only asked for, never becomes a re-apply: when it is off, somebody else may have done that.
+    /// May run while another thread holds the write lock (a quit during a click), so it changes the record in one step.
+    /// </summary>
+    internal void MarkNeedsReapply() => UpdateRecord(intent =>
+        intent is { Managed: true, LimitOn: true, TopUpActive: true, NeedsReapply: false, ReapplyFailed: false }
+            ? WithProof(intent) with { NeedsReapply = true, UpdatedUtc = _time.GetUtcNow() }
+            : null);
 
-    private void MarkReapplyFailed()
-    {
-        if (LoadChecked(out ChargeIntent? intent) == IntentFileState.Ok && intent is { Managed: true, LimitOn: true })
-            Save(WithProof(intent) with { TopUpActive = false, TopUpUntil = null, NeedsReapply = false, ReapplyFailed = true, UpdatedUtc = _time.GetUtcNow() });
-    }
+    private void MarkReapplyFailed() => UpdateRecord(intent => intent is { Managed: true, LimitOn: true }
+        ? WithProof(intent) with { TopUpActive = false, TopUpUntil = null, NeedsReapply = false, ReapplyFailed = true, UpdatedUtc = _time.GetUtcNow() }
+        : null);
+
+    /// <summary>
+    /// Changes the saved record in one step: what <paramref name="change"/> gets is what the file holds, and nothing can be
+    /// saved in between, so a click saved meanwhile is never overwritten with an older copy.
+    /// </summary>
+    private void UpdateRecord(Func<ChargeIntent, ChargeIntent?> change) => _intents.TryUpdate(file =>
+        file.WithoutStaleMarks() is var intent && intent.BackendId == Backend.Id && IsConsistent(intent) && change(intent) is { } next ? Stamped(next) : null);
 
     private async Task<ChargeActionResult> WriteLimitAsync(int limit, bool allowPrompt, long? change, CancellationToken cancellationToken)
     {
         ChargeActionResult? tooLate = null;
         var request = new ChargeLimitRequest { Limit = limit, AllowElevationPrompt = allowPrompt, MayStartWrite = MayStartWrite(change, r => tooLate = r) };
         BackendWriteResult result = await Backend.ApplyAsync(request, cancellationToken).ConfigureAwait(false);
-        return tooLate ?? (result.CameTooLate ? ClickExpired() : Verify(result, state => ReadBackVerifier.Compare(request, state)));
+        return tooLate ?? (result.CameTooLate ? HelperExpired() : Verify(result, state => ReadBackVerifier.Compare(request, state)));
     }
 
     /// <summary>
@@ -860,6 +873,9 @@ public sealed class ChargeLimitController
 
     private static ChargeActionResult ClickExpired() => new(ChargeActionStatus.ClickExpired,
         $"The laptop was not ready within {ChargeWriteLock.ClickValidFor.TotalSeconds:0} seconds of the click, so nothing was changed.") { NotAttempted = true };
+
+    private static ChargeActionResult HelperExpired() => new(ChargeActionStatus.HelperExpired,
+        "The administrator approval or the checks after it took too long, so nothing was changed.") { NotAttempted = true };
 
     private static ChargeActionResult Superseded() => new(ChargeActionStatus.Superseded, "A newer change was made, so this older one was not written.") { NotAttempted = true };
 

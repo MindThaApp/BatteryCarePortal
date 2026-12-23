@@ -381,11 +381,14 @@ public sealed partial class ChargingPage : Page
     {
         int? apply = limitIsOn ? null : _valueEdit.ValueToApply;
         ApplyValueButton.Content = apply is int at ? string.Format(Strings.Get("ChargeTurnOnAt"), at) : Strings.Get("ChargeApplyValue/Content");
+        // The value belongs to the text just shown: a later refresh that fails half-way changes neither.
+        _valueEdit.ShownOnButton();
         _applyHint ??= _ownHints.TryGetValue(ApplyValueButton, out var own) ? own : (null, null);
         if (apply is null) _ownHints[ApplyValueButton] = _applyHint.Value;
         else SetOwnHint(ApplyValueButton, ("ChargeTurnOnAtTip", "ChargeTurnOnAtHelp"));
         LimitSwitch.OffContent = _valueEdit.NeedsChoice ? Strings.Get("ChargeSwitchChooseFirst")
             : _valueEdit.ValueToWrite is int on ? string.Format(Strings.Get("ChargeSwitchTurnsOnAt"), on) : Strings.Get("ChargeLimitSwitch/OffContent");
+        _valueEdit.ShownOnSwitch();
     }
 
     private void OnValueSliderChanged(object sender, Microsoft.UI.Xaml.Controls.Primitives.RangeBaseValueChangedEventArgs e)
@@ -460,8 +463,8 @@ public sealed partial class ChargingPage : Page
         if (args.Reason == InfoBarCloseReason.CloseButton) _notices.Dismissed();
     }
 
-    // Never read back from the control: after a rebuild that failed it is empty or has an old range.
-    private int? CurrentValue() => _valueEdit.ValueToWrite;
+    // The value the switch named. Never read back from the control: after a rebuild that failed it is empty or has an old range.
+    private int? CurrentValue() => _valueEdit.SwitchValue;
 
     private async Task Guarded(Func<Task> action)
     {
@@ -488,7 +491,7 @@ public sealed partial class ChargingPage : Page
     private async void OnApplyValue(object sender, RoutedEventArgs e) => await Guarded(async () =>
     {
         // Exactly the value the button names while the limit is off.
-        int? value = _valueEdit.ValueToApply;
+        int? value = _valueEdit.ButtonValue;
         await RunAsync((c, n) => c.SetLimitAsync(true, value, change: n), writesValue: true);
     });
 
@@ -645,6 +648,9 @@ public sealed partial class ChargingPage : Page
                 break;
             case ChargeActionStatus.ClickExpired:
                 ShowStatus(InfoBarSeverity.Informational, string.Format(Strings.Get("ChargeResultClickExpired"), ChargeWriteLock.ClickValidFor.TotalSeconds));
+                break;
+            case ChargeActionStatus.HelperExpired:
+                ShowStatus(InfoBarSeverity.Informational, Strings.Get("ChargeResultHelperExpired"));
                 break;
             case ChargeActionStatus.ValueNotKnown:
                 ShowStatus(InfoBarSeverity.Informational, Strings.Get("ChargeResultValueNotKnown"));

@@ -293,7 +293,10 @@ public sealed class ChargeClickLastReadTests : IDisposable
 
         ChargeActionResult result = await Run(laptop, click);
 
-        Assert.Equal(ChargeActionStatus.ClickExpired, result.Status);
+        // Its own cause: up to two minutes for the approval, not the seconds a click is good for.
+        Assert.DoesNotContain("seconds of the click", result.Message, StringComparison.Ordinal);
+        Assert.Equal("HelperExpired", result.Status.ToString());
+        Assert.Equal("HelperExpired", ChargeResultNotices.For(result).ToString());
         Assert.True(result.NotAttempted);
         AssertIntentIsBack(before, laptop.Controller.LoadIntent(), "expired");
         Assert.Equal(0, laptop.Reads.Writes);

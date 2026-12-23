@@ -471,6 +471,7 @@ public sealed partial class WelcomePanel : UserControl
                 {
                     ChargeActionStatus.Refused => ChargeStatusView.RefusalText(result.Refusal, result.Message),
                     ChargeActionStatus.ClickExpired => string.Format(Strings.Get("ChargeResultClickExpired"), ChargeWriteLock.ClickValidFor.TotalSeconds),
+                    ChargeActionStatus.HelperExpired => Strings.Get("ChargeResultHelperExpired"),
                     _ => result.Message ?? string.Empty,
                 };
                 ShowResult(InfoBarSeverity.Warning, reason.Length > 0

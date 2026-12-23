@@ -532,6 +532,26 @@ public sealed class ChargeValueEditModel
     public int? ValueToApply => ValueToWrite
         ?? (_hardware >= 100 && _choicesBuilt && _caps is not null ? ChargeLimitChoice.Suggestion(_caps) : null);
 
+    private int? _buttonNames;
+    private int? _switchNames;
+
+    /// <summary>The page's button now names (or, while the limit is on, stands next to) <see cref="ValueToApply"/>.</summary>
+    public void ShownOnButton() => _buttonNames = ValueToApply;
+
+    /// <summary>The page's switch now names <see cref="ValueToWrite"/>.</summary>
+    public void ShownOnSwitch() => _switchNames = ValueToWrite;
+
+    /// <summary>
+    /// What a click on the button writes: exactly the value it showed. A refresh that failed before the text changed leaves
+    /// the old text, so it also leaves this value. Null (nothing is written) when the laptop does not offer it any more.
+    /// </summary>
+    public int? ButtonValue => Offered(_buttonNames);
+
+    /// <summary>What turning the switch on writes: exactly the value it named, as <see cref="ButtonValue"/>.</summary>
+    public int? SwitchValue => Offered(_switchNames);
+
+    private int? Offered(int? shown) => shown is int value && _caps is not null && ChargeLimitChoice.Nearest(_caps, value) == value ? value : null;
+
     private int? KnownValue => Choice ?? _saved ?? (_hardware is int h && h < 100 ? h : null);
 
     public ChargeValueEditView UserChose(int value)

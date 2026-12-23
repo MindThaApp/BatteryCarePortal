@@ -110,6 +110,7 @@
   <data name="ChargeNoticeTurnOnAgainTip" xml:space="preserve"><value>Set the saved charge limit now</value></data>
   <data name="ChargeNoticeTurnOnAgainHelp" xml:space="preserve"><value>Sets your laptop's charge limit to the limit the app has saved.</value></data>
   <data name="NotifyLimitNotKnownText" xml:space="preserve"><value>It is not known whether your charge limit was ever set, so the app did not set it by itself. Click to open the Charging page.</value></data>
+  <data name="ChargeResultHelperExpired" xml:space="preserve"><value>The administrator approval or the checks after it took too long, so nothing was changed. Try again.</value></data>
   <data name="ChargeResultValueNotKnown" xml:space="preserve"><value>The app does not know which charge limit you want, so nothing was changed. Choose a value on the Charging page.</value></data>
   <data name="TrayReadAgain" xml:space="preserve"><value>Try again</value></data>
   <data name="TrayChooseLimit" xml:space="preserve"><value>Choose a limit</value></data>

@@ -655,6 +655,7 @@ public sealed partial class TrayFlyoutPanel : UserControl
                     ChargeResultNotice.Message => result.Message,
                     ChargeResultNotice.NotChanged => Strings.Get("FlyoutLimitFailed"),
                     ChargeResultNotice.ClickExpired => string.Format(Strings.Get("ChargeResultClickExpired"), ChargeWriteLock.ClickValidFor.TotalSeconds),
+                    ChargeResultNotice.HelperExpired => Strings.Get("ChargeResultHelperExpired"),
                     ChargeResultNotice.ValueNotKnown => Strings.Get("ChargeResultValueNotKnown"),
                     _ => Strings.Get("FlyoutMayHaveChanged"),
                 });

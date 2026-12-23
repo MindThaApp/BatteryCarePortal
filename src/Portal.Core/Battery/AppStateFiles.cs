@@ -542,8 +542,9 @@ public sealed record ChargeIntent
     public bool IsWritten => LimitOn && WrittenLimit == Limit && MarkedUtc == UpdatedUtc;
 
     /// <summary>
-    /// The limit is known to have been written: confirmed (<see cref="IsWritten"/>), or a top-up runs, which every version
-    /// starts only while the laptop reports the app's own limit.
+    /// The app may put this limit back by itself: it is confirmed (<see cref="IsWritten"/>), or a top-up runs, so the limit
+    /// is off because of the app itself. A top-up starts only while the laptop reports the app's own limit; only the very
+    /// first version (November 2026) started one without looking, and its top-up is ended the same way.
     /// </summary>
     [System.Text.Json.Serialization.JsonIgnore]
     public bool IsProven => LimitOn && (IsWritten || TopUpActive);

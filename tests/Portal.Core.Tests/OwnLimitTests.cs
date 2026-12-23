@@ -247,12 +247,60 @@ public sealed class OwnLimitTests : IDisposable
         Assert.True(view.CanEditValue);
     }
 
+    /// <summary>The page's order at a refresh: the model first, then the control (which may throw), then the texts with their values.</summary>
+    private static void PageRefresh(ChargeValueEditModel model, object controller, ChargeLimitCapabilities caps, int? laptop, int? saved, bool rebuildThrows)
+    {
+        try
+        {
+            model.Refresh(controller, caps, laptop, saved);
+            if (rebuildThrows) throw new System.Runtime.InteropServices.COMException("the list could not be filled");
+            model.ChoicesBuilt();
+            model.ShownOnButton();
+            model.ShownOnSwitch();
+        }
+        catch (System.Runtime.InteropServices.COMException) { }
+    }
+
+    /// <summary>
+    /// Red before the fix: the model had the new value as soon as the refresh began, so when the rebuild threw, the button
+    /// still said "Turn on at 75%" and its click wrote another value.
+    /// </summary>
+    [Fact]
+    public void After_a_rebuild_that_throws_a_click_writes_the_value_still_shown_or_nothing()
+    {
+        var model = new ChargeValueEditModel();
+        object first = new(), second = new();
+        PageRefresh(model, first, Range, 100, 75, rebuildThrows: false);
+        Assert.Equal((75, 75), (model.ButtonValue, model.SwitchValue));
+
+        PageRefresh(model, second, Range, 100, 60, rebuildThrows: true);
+        Assert.Equal((60, 60), (model.ValueToApply, model.ValueToWrite));
+        Assert.Equal((75, 75), (model.ButtonValue, model.SwitchValue));
+
+        // The laptop does not offer the shown value any more: nothing is written, never the nearest one.
+        PageRefresh(model, second, Fixed, 100, 60, rebuildThrows: true);
+        Assert.Equal(((int?)null, (int?)null), (model.ButtonValue, model.SwitchValue));
+
+        PageRefresh(model, second, Fixed, 100, 60, rebuildThrows: false);
+        Assert.Equal((60, 60), (model.ButtonValue, model.SwitchValue));
+        // The suggestion is only on the button.
+        PageRefresh(model, second, Fixed, 100, null, rebuildThrows: false);
+        Assert.Equal((80, (int?)null), (model.ButtonValue, model.SwitchValue));
+    }
+
     [Fact]
     public void The_surfaces_write_what_they_name()
     {
         string App(params string[] parts) => File.ReadAllText(Path.Combine([ChargingPageRecoveryActionsTests.RepoRoot(), "src", "BatteryCarePortal.App", .. parts]));
         string page = App("Pages", "ChargingPage.xaml.cs"), panel = App("TrayFlyoutPanel.xaml.cs"), app = App("App.xaml.cs"), texts = App("Strings", "en-US", "Resources.resw");
-        Assert.Contains("int? value = _valueEdit.ValueToApply;", page, StringComparison.Ordinal);
+        Assert.Contains("int? value = _valueEdit.ButtonValue;", page, StringComparison.Ordinal);
+        // Each value is taken with its text, right after it was set.
+        string names = AccentThemeResourcesTests.Method(page, "private void ShowTurnOnValue(");
+        int button = names.IndexOf("ApplyValueButton.Content =", StringComparison.Ordinal), buttonTaken = names.IndexOf("_valueEdit.ShownOnButton();", StringComparison.Ordinal);
+        int switchText = names.IndexOf("LimitSwitch.OffContent =", StringComparison.Ordinal), switchTaken = names.IndexOf("_valueEdit.ShownOnSwitch();", StringComparison.Ordinal);
+        Assert.True(0 < button && button < buttonTaken && buttonTaken < switchText && switchText < switchTaken);
+        Assert.Equal(1, page.Split("ShownOnButton()").Length - 1);
+        Assert.Equal(1, page.Split("ShownOnSwitch()").Length - 1);
         Assert.Contains("int? apply = limitIsOn ? null : _valueEdit.ValueToApply;", page, StringComparison.Ordinal);
         Assert.Contains("ChargeLimitChoice.SavedValue(intent)", page, StringComparison.Ordinal);
         Assert.Contains("ChargeClicks.TraySwitch(controller, number, on, turnsOnAt)", panel, StringComparison.Ordinal);

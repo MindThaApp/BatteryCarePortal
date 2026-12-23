@@ -330,13 +330,22 @@ public partial class App : Application
                 _readAgain?.Stop();
                 // A limit that was only asked for and that the laptop reports now is known to be set. Saves that, writes nothing.
                 if (view.Intent is { LimitOn: true, IsWritten: false } asked)
-                    _ = Task.Run(() => { try { controller!.ConfirmFromReading(asked, view.FirmwareLimit, window); } catch (Exception) { } });
+                    _ = Task.Run(() => { try { controller!.ConfirmFromReading(asked, view.FirmwareLimit, window); } catch (Exception ex) { LogConfirmError(ex); } });
             }
         }
         if (snapshot.Percent is not int percent || !snapshot.Present) return;
         ChargeStatusKind kind = Portal.Core.Tray.TrayLimitItemState.TooltipKind(view.Kind, view.FirmwareLimit);
         string tip = string.Format(Strings.Get("TrayTipSentence"), percent, kind == view.Kind ? view.Sentence : ChargeStatusView.SentenceFor(kind));
         _trayIcon.ToolTipText = tip.Length <= 127 ? tip : tip[..126] + "…"; // the tray tooltip holds 127 characters
+    }
+
+    // Kept for the diagnostics report (also in a normal start) and the check-run log; each cause once.
+    private static void LogConfirmError(Exception ex)
+    {
+        string note = $"tray: saving that the laptop reports the charge limit failed: {StartNotes.Describe(ex)}";
+        if (StartNotes.All.Contains(note)) return;
+        StartNotes.Add(note);
+        AppComposition.Log(note);
     }
 
     // After a failed read the item is off until a read works; a battery that rests at its limit may not change for hours,

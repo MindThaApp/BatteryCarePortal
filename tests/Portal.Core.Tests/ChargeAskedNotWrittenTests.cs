@@ -158,11 +158,18 @@ public sealed class ChargeAskedNotWrittenTests : IDisposable
         Assert.Equal(70, _battery.Limit);
     }
 
-    /// <summary>A quit whose own read hangs: the written limit is finished at the next start, exactly once, as before.</summary>
-    [Fact]
-    public async Task Quit_during_a_hung_read_still_puts_a_written_limit_back_at_the_next_start()
+    /// <summary>
+    /// Red before the fix: a quit whose own read hung marked the written limit "needs re-apply", although no change of the
+    /// app was pending. Whoever turned the limit off meanwhile (another tool, the BIOS, before or after the quit) had it
+    /// turned on again at the next start, without a click. Now it is shown, and the user decides.
+    /// </summary>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task Quit_during_a_hung_read_never_turns_a_written_limit_on_again_at_the_next_start(bool offBeforeTheQuit)
     {
         Assert.True((await NewProcess().SetLimitAsync(true, 75)).Succeeded);
+        if (offBeforeTheQuit) Laptop(100);
         ForgetCounts();
         Volatile.Write(ref _hangAtRead, 1);
 
@@ -171,20 +178,125 @@ public sealed class ChargeAskedNotWrittenTests : IDisposable
         Assert.Equal(ChargeActionStatus.Failed, quit.Status);
         Assert.Equal(0, Volatile.Read(ref _writes));
         Assert.Equal(75, SavedLimit);
-        Assert.True(SavedFlag("NeedsReapply"));
+        Assert.False(SavedFlag("NeedsReapply"));
 
-        // The laptop lost the limit meanwhile.
         string left = File.ReadAllText(IntentPath);
         _hangEnds.Set();
         await Task.Delay(100);
         File.WriteAllText(IntentPath, left);
         Laptop(100);
-        ChargeActionResult start = await NewProcess().ReapplyAsync(ReapplyReason.Startup);
+        foreach (ReapplyReason reason in Enum.GetValues<ReapplyReason>())
+        {
+            ChargeActionResult start = await NewProcess().ReapplyAsync(reason);
+            // Shown on the Charging page with "use the app's setting" and "keep the laptop's setting".
+            Assert.Equal(ChargeActionStatus.ChangedElsewhere, start.Status);
+            Assert.Equal(ChargingNoticeKind.ChangedElsewhere, ChargingNoticeModel.KindOf(NewProcess().LoadIntent(), 100, start.Status));
+        }
+        Assert.Equal(0, Volatile.Read(ref _writes));
+        Assert.Equal(100, _battery.Limit);
+    }
 
-        Assert.Equal(ChargeActionStatus.Applied, start.Status);
+    /// <summary>A top-up is the app's own unfinished change: a quit whose read hangs leaves it for the next start, which ends it once.</summary>
+    [Fact]
+    public async Task Quit_during_a_hung_read_with_a_top_up_running_is_finished_at_the_next_start()
+    {
+        Assert.True((await NewProcess().SetLimitAsync(true, 75)).Succeeded);
+        Assert.True((await NewProcess().StartTopUpAsync(TimeSpan.FromHours(1))).Succeeded);
+        ForgetCounts();
+        Volatile.Write(ref _hangAtRead, 1);
+        NewProcess().ReapplyOnExit(ShortBudget);
+        Assert.True(SavedFlag("NeedsReapply"));
+        string left = File.ReadAllText(IntentPath);
+        _hangEnds.Set();
+        await WaitFor(() => _battery.Limit == 75);           // the old process finishes its own try
+        File.WriteAllText(IntentPath, left);
+        Laptop(100);
+        ForgetCounts();
+        Assert.Equal(ChargeActionStatus.Applied, (await NewProcess().ReapplyAsync(ReapplyReason.Startup)).Status);
         Assert.Equal(1, Volatile.Read(ref _writes));
-        Assert.Equal(75, _battery.Limit);
+    }
+
+    /// <summary>Runs one action at the first clock read of the thread that marks the record: between its load and its save, if those were two steps.</summary>
+    private sealed class HookedTime : TimeProvider
+    {
+        public Func<bool> Applies { get; set; } = () => false;
+        public Action Hook { get; set; } = () => { };
+        private int _done;
+        public override DateTimeOffset GetUtcNow()
+        {
+            if (Applies() && Interlocked.Exchange(ref _done, 1) == 0) Hook();
+            return new(2026, 12, 23, 9, 0, 0, TimeSpan.Zero);
+        }
+    }
+
+    /// <summary>
+    /// Red before the fix: the quit loaded the record (a top-up runs), the user's Off click saved "off", and the quit then
+    /// saved its older copy over it ("on, needs re-apply"): the next start turned the limit on again against the click.
+    /// </summary>
+    [Fact]
+    public async Task An_off_click_that_races_the_quit_keeps_its_off()
+    {
+        var time = new HookedTime();
+        ChargeLimitController app = new(_battery.Backend, new OriginalStateStore(_folder), new ChargeIntentStore(_folder), time, new ChargeWriteLock(time));
+        Assert.True((await app.SetLimitAsync(true, 75)).Succeeded);
+        Assert.True((await app.StartTopUpAsync(TimeSpan.FromHours(1))).Succeeded);
+        // The click holds the write lock and waits right before it saves.
+        using var save = new ManualResetEventSlim(false);
+        using var holds = new ManualResetEventSlim(false);
+        var clickThread = 0;
+        time.Applies = () => Environment.CurrentManagedThreadId == Volatile.Read(ref clickThread);
+        time.Hook = () => { holds.Set(); save.Wait(Wait); };
+        Task<ChargeActionResult> off = Task.Factory.StartNew(() =>
+        {
+            Volatile.Write(ref clickThread, Environment.CurrentManagedThreadId);
+            return app.SetLimitAsync(false, change: null).GetAwaiter().GetResult();
+        }, CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
+        Assert.True(holds.Wait(Wait));
+        var quitTime = new HookedTime
+        {
+            Applies = () => true,
+            Hook = () =>
+            {
+                // Between the quit's load and save: the click saves now, if it can.
+                save.Set();
+                DateTime end = DateTime.UtcNow + TimeSpan.FromSeconds(1);
+                while (DateTime.UtcNow < end && !IsOff()) Thread.Sleep(10);
+            },
+        };
+        ChargeLimitController quitting = new(_battery.Backend, new OriginalStateStore(_folder), new ChargeIntentStore(_folder), quitTime, WriteLockOf(app));
+        Assert.Equal(ChargeActionStatus.Busy, quitting.ReapplyOnExit(TimeSpan.FromSeconds(5)).Status);
+        save.Set();
+        Assert.True((await off.WaitAsync(Wait)).Succeeded);
+
+        Assert.True(IsOff(), "the user's off must survive the quit");
         Assert.False(SavedFlag("NeedsReapply"));
+        ForgetCounts();
+        await NewProcess().ReapplyAsync(ReapplyReason.Startup);
+        Assert.Equal(0, Volatile.Read(ref _writes));
+        Assert.Equal(100, _battery.Limit);
+
+        bool IsOff()
+        {
+            try { return !SavedFlag("LimitOn"); }
+            catch (Exception) { return false; }
+        }
+        static ChargeWriteLock WriteLockOf(ChargeLimitController c) =>
+            (ChargeWriteLock)typeof(ChargeLimitController).GetField("_writeLock", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.GetValue(c)!;
+    }
+
+    /// <summary>
+    /// A write the helper made and read back itself, while the app cannot read the laptop (<see cref="ChargeActionStatus.AppliedNotConfirmed"/>),
+    /// is marked written: the helper's read-back is the laptop's own confirmation.
+    /// </summary>
+    [Fact]
+    public async Task A_change_only_the_helper_could_read_back_is_marked_written()
+    {
+        var backend = new TestBackend(new ChargeLimitCapabilities { Kind = ChargeLimitKind.ContinuousRange, MinLimit = 50, MaxLimit = 100 });
+        ChargeLimitController app = new(backend, new OriginalStateStore(_folder), new ChargeIntentStore(_folder), _time, new ChargeWriteLock(_time));
+        backend.AfterApply = () => backend.Limit = null;
+        ChargeActionResult result = await app.SetLimitAsync(true, 75);
+        Assert.Equal(ChargeActionStatus.AppliedNotConfirmed, result.Status);
+        Assert.True(app.LoadIntent()!.IsWritten);
         Assert.Equal(75, SavedWrittenLimit);
     }
 
@@ -292,7 +404,7 @@ public sealed class ChargeAskedNotWrittenTests : IDisposable
         Assert.Equal(80, _battery.Limit);
     }
 
-    /// <summary>A top-up only ever starts while the laptop reports the app's limit, so its record proves the limit was written.</summary>
+    /// <summary>During a top-up the limit is off because of the app itself, so putting it back is the app's own unfinished change.</summary>
     [Theory]
     [InlineData(false)]
     [InlineData(true)]

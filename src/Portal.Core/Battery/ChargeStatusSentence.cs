@@ -77,6 +77,8 @@ public enum ChargeResultNotice
     MayHaveChanged,
     /// <summary>The click was dropped: its write could not start in time (<see cref="ChargeActionStatus.ClickExpired"/>).</summary>
     ClickExpired,
+    /// <summary>The administrator approval or the helper's checks took too long (<see cref="ChargeActionStatus.HelperExpired"/>).</summary>
+    HelperExpired,
     /// <summary>No limit value is known, so none was written (<see cref="ChargeActionStatus.ValueNotKnown"/>); the user chooses one.</summary>
     ValueNotKnown,
 }
@@ -92,6 +94,7 @@ public static class ChargeResultNotices
             ChargeActionStatus.Refused => ChargeResultNotice.Refused,
             ChargeActionStatus.NothingToDo => ChargeResultNotice.Message,
             ChargeActionStatus.ClickExpired => ChargeResultNotice.ClickExpired,
+            ChargeActionStatus.HelperExpired => ChargeResultNotice.HelperExpired,
             ChargeActionStatus.ValueNotKnown => ChargeResultNotice.ValueNotKnown,
             _ => result.NotAttempted ? ChargeResultNotice.NotChanged : ChargeResultNotice.MayHaveChanged,
         };
