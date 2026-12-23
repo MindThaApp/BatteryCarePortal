@@ -52,6 +52,11 @@ public sealed class TrayFlyoutWindow : Window
             HideFlyout();
             App.Instance?.OpenPage("Charging");
         };
+        _panel.MakerStepsRequested += () =>
+        {
+            HideFlyout();
+            App.Instance?.ShowMakerSteps();
+        };
 
         if (AppWindow.Presenter is OverlappedPresenter presenter)
         {

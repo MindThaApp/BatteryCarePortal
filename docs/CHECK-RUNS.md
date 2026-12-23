@@ -38,7 +38,8 @@ defaults**: the restore does not need the intent file.
 ## Starting values of the simulated battery
 
 A check run reads `check-run-start.json` from its data root, once, at start. It sets only the simulated battery: the
-starting charge limit, whether the limit can be read, and whether Power Plan Manager manages charging. A normal start
+starting charge limit, whether the limit can be read, whether this version can change it at all (`CannotChange`), and
+whether Power Plan Manager manages charging. A normal start
 never reads this file, and the app never writes it. Anything it does not know (a missing or unreadable file, broken
 JSON, an unknown field, a `Version` other than 1, a limit outside 50 to 100) gives the defaults: limit 100 %, readable,
 no Power Plan Manager. Every field but `Version` is optional.
@@ -47,13 +48,22 @@ no Power Plan Manager. Every field but `Version` is optional.
 |---|---|---|
 | Limit on at 80 %, originals saved | `check-run-start.json` containing `{ "Version": 1, "Limit": 80 }`, `charge-intent.json` containing `{ "Version": 1, "BackendId": "fake", "Managed": true, "LimitOn": true, "Limit": 80 }` and `charge-originals.json` containing `{ "Version": 1, "Originals": [ { "BackendId": "fake", "CapturedUtc": "2026-12-01T00:00:00+00:00", "Values": { "Limit": "100", "Start": "" } } ] }` | None: the page is ready, limit on |
 | Limit on at 80 %, originals lost | `check-run-start.json` containing `{ "Version": 1, "Limit": 80 }`, `charge-intent.json` containing `{ "Version": 1, "BackendId": "fake", "Managed": true, "LimitOn": true, "Limit": 80 }` and **no** `charge-originals.json` | Turn off |
-| Limit can't be read | `check-run-start.json` containing `{ "Version": 1, "LimitReadable": false }`. Add the lost-originals intent above to see **Check again** on the Charging page | Check again (with lost originals) |
+| Limit can't be read | `check-run-start.json` containing `{ "Version": 1, "LimitReadable": false }`. Add the lost-originals intent above to see **Check again** on the Charging page | Try again, which only reads (Check again with lost originals). No switch, nothing is written |
+| This version can't change the limit | `check-run-start.json` containing `{ "Version": 1, "CannotChange": "dell-helper-only" }`. Also `hp-helper-only`, `lenovo-helper-only` and `asus-not-reported` (its own cause) | How to set it: the steps for the maker's own app, on every surface |
 | Power Plan Manager manages charging | `check-run-start.json` containing `{ "Version": 1, "Limit": 80, "PowerPlanManagerManagesCharging": true }`. Add the lost-originals intent above to see Open Power Plan Manager in place of Turn off | Open Power Plan Manager |
 
 The test `CheckRunLaunchHardeningTests` reads these exact start files.
 
 **Reset app state** is shown only in the damaged and originals states, where it can work; with usable files it is
 never offered.
+
+## Laptops this version can't change
+
+On some laptops only the administrator helper could change the limit, and the helper of this version can't. The app then
+offers no switch and asks for no approval. The Charging page, tray flyout, tray menu, welcome and Overview name the cause
+and offer **How to set it**, which shows text only. `WriteGateContext.HelperCanChangeLimits` turns the helper path on once
+the helper works; the app never sets it today. A Lenovo laptop keeps its direct way and gets this state only after its
+driver refused a write; a refused read is "can't be read", and nothing is written then either.
 
 ## Opening the tray flyout
 

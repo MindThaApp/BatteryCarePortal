@@ -179,15 +179,19 @@ public sealed class ChargeLimitController
     }
 
     /// <summary>User action: turns the limit on (at <paramref name="value"/> where the backend supports a value) or off. May prompt for elevation.</summary>
-    public Task<ChargeActionResult> SetLimitAsync(bool on, int? value = null, CancellationToken cancellationToken = default, long? change = null) =>
-        SetLimitCoreAsync(on, value, preferredValue: false, chosen: true, cancellationToken, change);
+    /// <param name="chosen">The user set this value, or pressed a button that names it: it becomes their own limit. False for any other value.</param>
+    public Task<ChargeActionResult> SetLimitAsync(bool on, int? value = null, CancellationToken cancellationToken = default, long? change = null, bool chosen = true) =>
+        SetLimitCoreAsync(on, value, preferredValue: false, chosen, cancellationToken, change);
 
     /// <summary>
     /// User action from a surface that named the value it turns the limit on at (<paramref name="shown"/>): writes exactly
-    /// that. It came from the user's own limit, so it does not replace that one (it may only be the nearest this laptop offers).
+    /// that, or nothing when there is no such value or the laptop does not offer it (never the nearest one). It came from the
+    /// user's own limit, so it does not replace that one (it may only be the nearest this laptop offers).
     /// </summary>
-    public Task<ChargeActionResult> TurnOnAtShownAsync(int shown, long change, CancellationToken cancellationToken = default) =>
-        SetLimitCoreAsync(true, shown, preferredValue: false, chosen: false, cancellationToken, change);
+    public Task<ChargeActionResult> TurnOnAtShownAsync(int? shown, long change, CancellationToken cancellationToken = default) =>
+        TargetLimit(true, shown) is int target && (shown is null || target == shown)
+            ? SetLimitCoreAsync(true, shown, preferredValue: false, chosen: false, cancellationToken, change)
+            : Task.FromResult(ValueNotKnown());
 
     /// <summary>
     /// User action from a surface without a value control of its own (the tray switch and menu, the welcome): the value is
@@ -577,8 +581,8 @@ public sealed class ChargeLimitController
                 BackendId = Backend.Id, Managed = true, LimitOn = limit < 100, Limit = limit, UpdatedUtc = _time.GetUtcNow(),
                 // The laptop reported it just now.
                 WrittenLimit = limit < 100 ? limit : null,
-                // The user chose to keep this value.
-                OwnLimit = limit < 100 && ChargeLimitChoice.Suggestion(Capabilities) is not null ? limit : previous?.OwnLimit,
+                // Somebody else set this value: it is used while it is on, and the user's own limit stays what it was.
+                OwnLimit = previous?.OwnLimit,
             };
             if (!IsConsistent(intent))
                 return new(ChargeActionStatus.Failed, $"The laptop reports {limit} %, which the app cannot manage, so nothing was saved.", state) { NotAttempted = true };

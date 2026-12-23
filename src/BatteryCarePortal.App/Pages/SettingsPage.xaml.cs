@@ -118,6 +118,7 @@ public sealed partial class SettingsPage : Page
         bool hasSavedOriginals = AppServices.Charge is { HasSavedOriginals: true };
 
         SettingsPageStateModel model = SettingsPageStateModel.Build(
+            block: LimitChangeBlocks.Of(AppServices.Support?.State),
             isBusy: _busy,
             isDefaultAppearance: _isDefaultAppearance,
             betaOptIn: _betaOptIn,

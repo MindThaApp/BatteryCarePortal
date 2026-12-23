@@ -36,6 +36,7 @@ public sealed partial class TrayFlyoutPanel : UserControl
     private readonly ToggleSwitch _limitSwitch = new() { OnContent = "", OffContent = "", MinWidth = 0 };
     private readonly Button _readAgainButton = new() { Visibility = Visibility.Collapsed };
     private readonly Button _chooseLimitButton = new() { Visibility = Visibility.Collapsed };
+    private readonly Button _makerStepsButton = new() { Visibility = Visibility.Collapsed };
     private readonly ProgressRing _busyRing = new() { IsActive = false, Width = 20, Height = 20 };
     private readonly TextBlock _failedText = new();
     private readonly Button _topUpButton = new() { HorizontalAlignment = HorizontalAlignment.Stretch };
@@ -58,6 +59,9 @@ public sealed partial class TrayFlyoutPanel : UserControl
 
     /// <summary>Raised by "Choose a limit": the Charging page has the value control.</summary>
     public event Action? ChooseLimitRequested;
+
+    /// <summary>"How to set it" was pressed: the main window shows the laptop maker's steps.</summary>
+    public event Action? MakerStepsRequested;
 
     /// <summary>Raised when Esc is pressed outside edit mode.</summary>
     public event Action? CloseRequested;
@@ -109,11 +113,18 @@ public sealed partial class TrayFlyoutPanel : UserControl
         AutomationProperties.SetHelpText(_chooseLimitButton, Strings.Get("TrayChooseLimitTip"));
         ToolTipService.SetToolTip(_chooseLimitButton, Strings.Get("TrayChooseLimitTip"));
         _chooseLimitButton.Click += (_, _) => ChooseLimitRequested?.Invoke();
+        _makerStepsButton.Content = Strings.Get(LimitChangeBlocks.ActionLabelKey);
+        _makerStepsButton.Style = (Style)Resources["TrayAccentButton"];
+        AutomationProperties.SetName(_makerStepsButton, Strings.Get(LimitChangeBlocks.ActionLabelKey));
+        AutomationProperties.SetAutomationId(_makerStepsButton, "TrayMakerSteps");
+        AutomationProperties.SetHelpText(_makerStepsButton, Strings.Get(LimitChangeBlocks.ActionTooltipKey));
+        ToolTipService.SetToolTip(_makerStepsButton, Strings.Get(LimitChangeBlocks.ActionTooltipKey));
+        _makerStepsButton.Click += (_, _) => MakerStepsRequested?.Invoke();
         _failedText.Style = (Style)Resources["TrayTileError"];
         _failedText.Visibility = Visibility.Collapsed;
 
         var limitExtra = new StackPanel { Spacing = 6 };
-        limitExtra.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _limitSwitch, _readAgainButton, _chooseLimitButton, _busyRing } });
+        limitExtra.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _limitSwitch, _readAgainButton, _chooseLimitButton, _makerStepsButton, _busyRing } });
         limitExtra.Children.Add(_failedText);
         var topUpExtra = new StackPanel { Spacing = 6 };
         topUpExtra.Children.Add(_topUpButton);
@@ -415,16 +426,25 @@ public sealed partial class TrayFlyoutPanel : UserControl
                 isEditing: IsEditing,
                 isBusy: busy,
                 savedStateUsable: view?.SavedStateUsable != false,
-                turnOn: showLimit ? ChargeLimitChoice.TurnOn(controller!.Capabilities, state!, view?.Intent) : default);
+                turnOn: showLimit ? ChargeLimitChoice.TurnOn(controller!.Capabilities, state!, view?.Intent) : default,
+                block: view?.Block ?? LimitChangeBlock.None);
             _stateModel = model;
             // The limit tile names the cause then; the header says only what is known.
-            HeaderText.Text = model.State == TrayFlyoutState.LimitUnreadable ? stateWord : HeaderFor(s, view, state, support, stateWord);
+            HeaderText.Text = model.State is TrayFlyoutState.LimitUnreadable or TrayFlyoutState.CannotChange ? stateWord : HeaderFor(s, view, state, support, stateWord);
 
             _tiles[TrayTileLayout.Battery].Available = model.ShowBatteryTile;
             SetTile(TrayTileLayout.Battery, percentText, stateWord, s.IsCharging);
 
             _tiles[TrayTileLayout.Limit].Available = model.ShowLimitTile;
-            if (model.ShowLimitTile)
+            if (model.ShowLimitTile && view is { Block: not LimitChangeBlock.None })
+            {
+                _busyRing.IsActive = model.ShowBusyIndicator;
+                int? known = state?.Limit;
+                SetTile(TrayTileLayout.Limit,
+                    known is null ? Strings.Get("TrayValueNotKnown") : known < 100 ? BatteryFormat.Percent(known.Value, format: "0") : Strings.Get("TrayValueOff"),
+                    Strings.Get(LimitChangeBlocks.StatusKey(view.Block)), false);
+            }
+            else if (model.ShowLimitTile)
             {
                 int? limit = state!.Limit;
                 bool on = limit is int l && l < 100;
@@ -533,6 +553,7 @@ public sealed partial class TrayFlyoutPanel : UserControl
         _limitSwitch.Visibility = model.ShowLimitSwitch ? Visibility.Visible : Visibility.Collapsed;
         _readAgainButton.Visibility = model.ShowReadAgain ? Visibility.Visible : Visibility.Collapsed;
         _chooseLimitButton.Visibility = model.ShowChooseLimit ? Visibility.Visible : Visibility.Collapsed;
+        _makerStepsButton.Visibility = model.ShowMakerSteps ? Visibility.Visible : Visibility.Collapsed;
         // Without the switch its reason is the tile's own tooltip.
         SetDisabledReason(_tiles[TrayTileLayout.Limit].Host, model.ShowLimitSwitch ? null : model.LimitDisabledReasonKey);
         _topUpButton.IsEnabled = model.CanStartTopUp;
@@ -546,7 +567,8 @@ public sealed partial class TrayFlyoutPanel : UserControl
 
     internal string StateForCheck => _stateModel is not { } m ? "none"
         : $"{m.State}, limit tile '{_tiles[TrayTileLayout.Limit].Value.Text}', switch shown {_limitSwitch.Visibility == Visibility.Visible} enabled {_limitSwitch.IsEnabled}, "
-            + $"try again shown {_readAgainButton.Visibility == Visibility.Visible}, choose shown {_chooseLimitButton.Visibility == Visibility.Visible}, header '{HeaderText.Text}'";
+            + $"try again shown {_readAgainButton.Visibility == Visibility.Visible}, choose shown {_chooseLimitButton.Visibility == Visibility.Visible}, "
+            + $"steps shown {_makerStepsButton.Visibility == Visibility.Visible}, header '{HeaderText.Text}'";
 
     private static void SetDisabledReason(FrameworkElement control, string? reasonKey)
     {

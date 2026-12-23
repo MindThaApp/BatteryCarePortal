@@ -97,8 +97,16 @@ public sealed class LenovoConservationBackend : ChargeLimitBackendBase
     public override string Id => "lenovo-conservation";
     public override string Name => "Lenovo conservation mode";
     public override BackendConfidence Confidence => BackendConfidence.Verified;
-    /// <summary>The driver usually accepts writes from a standard user; the elevated helper is used only on access denied.</summary>
+    /// <summary>The driver usually accepts writes from a standard user.</summary>
     public override bool RequiresElevation => false;
+
+    private volatile bool _writeDenied;
+
+    /// <summary>
+    /// Only once the driver refused a direct write of this app; that counts until the next device check. A refused read
+    /// can pass (after a wake), so it only means that the limit cannot be read now: nothing is written then either.
+    /// </summary>
+    protected override bool NeedsHelper => _writeDenied;
 
     /// <summary>Last raw battery-mode word, for diagnostics.</summary>
     public string? LastRawValue { get; private set; }
@@ -163,9 +171,6 @@ public sealed class LenovoConservationBackend : ChargeLimitBackendBase
             ? new ChargeLimitState { Limit = value == "On" ? _conservationPercent : 100 }
             : null;
 
-    // Only access denied on the read is acceptable: the elevated helper then reads back itself. Any other read error stops the write.
-    protected override bool MayWriteWithoutPreRead(ChargeLimitState current) => current.ReadAccessDenied;
-
     protected override BatteryWritePlan? BuildPlan(ChargeLimitRequest request, ChargeLimitState current, out string? error)
     {
         error = null;
@@ -212,7 +217,10 @@ public sealed class LenovoConservationBackend : ChargeLimitBackendBase
         },
     };
 
-    /// <summary>Runs the toggle in-process; only when the driver denies access does it go through the elevated helper.</summary>
+    /// <summary>
+    /// Runs the toggle in-process. When the driver denies access the base decides: it refuses while the helper cannot
+    /// change a limit (<see cref="WriteGateContext.HelperCanChangeLimits"/>), and every surface then says so.
+    /// </summary>
     protected override async Task<BackendWriteResult> RunPlanAsync(BatteryWritePlan plan, bool allowPrompt, Func<bool>? mayStartWrite, CancellationToken cancellationToken)
     {
         BatteryWriteStep write = plan.Steps[0];
@@ -220,6 +228,7 @@ public sealed class LenovoConservationBackend : ChargeLimitBackendBase
         if (mayStartWrite?.Invoke() == false) return BackendWriteResult.TooLate();
         DeviceIoResult result = _driver.Send(write.InputValue);
         // Nothing was written; the driver's answer may have taken long, so the base asks again before the helper gets it.
+        _writeDenied = result.AccessDenied;
         if (result.AccessDenied) return await base.RunPlanAsync(plan, allowPrompt, mayStartWrite, cancellationToken).ConfigureAwait(false);
         if (!result.Success)
         {

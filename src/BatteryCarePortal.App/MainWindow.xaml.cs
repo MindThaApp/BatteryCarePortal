@@ -157,6 +157,18 @@ public sealed partial class MainWindow : Window
             Nav.SelectedItem = item;
     }
 
+    /// <summary>The laptop maker's steps over the Charging page, which names the cause.</summary>
+    public void ShowMakerSteps()
+    {
+        ShowPage("Charging");
+        // After the window has been shown: a dialog needs a loaded root.
+        DispatcherQueue.TryEnqueue(async () =>
+        {
+            try { await MakerStepsDialog.ShowAsync((Content as FrameworkElement)?.XamlRoot); }
+            catch (Exception ex) { AppComposition.Log($"maker steps failed: {Portal.Core.Services.StartNotes.Describe(ex)}"); }
+        });
+    }
+
     private void OnSelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
     {
         if (MainWindowStateModel.ResolvePageTag(args.SelectedItemContainer?.Tag as string) is { } tag && PageTypes.TryGetValue(tag, out Type? page))

@@ -194,6 +194,12 @@ public sealed class FakeChargeLimitBackend : IChargeLimitBackend
     /// </summary>
     public OtherOwnerClaim? SimulatedOtherOwner { get; set; }
 
+    /// <summary>
+    /// Check runs and tests only: the device check finds a laptop whose limit this version cannot change, and why; the id
+    /// is the backend whose maker's steps are shown. Null by default.
+    /// </summary>
+    public (LimitChangeBlock Block, string BackendId)? SimulatedBlock { get; set; }
+
     /// <summary>Check runs and tests only: when a limit write answers (see <see cref="FakeWriteAnswer"/>). At once by default.</summary>
     public FakeWriteAnswer SimulatedWriteAnswer { get; set; }
 
@@ -271,7 +277,8 @@ public sealed class FakeChargeLimitBackend : IChargeLimitBackend
     {
         // As the real backends: one more read of the laptop (it can hang too), then the question whether the write may still start.
         ChargeLimitState current = GetState();
-        string? error = ChargeLimitRequestValidator.Validate(request, Capabilities, current.Limit ?? _battery.Limit);
+        if (current.Limit is null) return NotRead();
+        string? error = ChargeLimitRequestValidator.Validate(request, Capabilities, current.Limit);
         if (error is not null) return BackendWriteResult.Fail(error);
         if (request.MayStartWrite?.Invoke() == false) return BackendWriteResult.TooLate();
         if (request.Limit is not null)
@@ -291,6 +298,9 @@ public sealed class FakeChargeLimitBackend : IChargeLimitBackend
         }
         return Apply(request);
     }
+
+    // As the real backends: never a write on a failed read.
+    private static BackendWriteResult NotRead() => BackendWriteResult.FailBeforeWrite("The current value could not be read, so nothing was changed.");
 
     /// <summary>When the <paramref name="number"/>th limit write answers, or null for at once.</summary>
     private TimeSpan? WriteDelay(int number) => SimulatedWriteAnswer switch
@@ -326,7 +336,7 @@ public sealed class FakeChargeLimitBackend : IChargeLimitBackend
 
     public Task<BackendWriteResult> RestoreAsync(BackendOriginalState original, Func<bool>? mayStartWrite, CancellationToken cancellationToken = default)
     {
-        _ = GetState();
+        if (GetState().Limit is null) return Task.FromResult(NotRead());
         if (mayStartWrite?.Invoke() == false) return Task.FromResult(BackendWriteResult.TooLate());
         _ = int.TryParse(original.Values.GetValueOrDefault("Limit"), out int limit);
         int? start = int.TryParse(original.Values.GetValueOrDefault("Start"), out int s) ? s : null;

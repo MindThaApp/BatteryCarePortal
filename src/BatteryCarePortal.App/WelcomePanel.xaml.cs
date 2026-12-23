@@ -78,6 +78,9 @@ public sealed partial class WelcomePanel : UserControl
         LimitText.Text = Strings.Get("FirstRunLimitText");
         ActionButton.Content = Strings.Get("FirstRunLimitTurnOn");
         UnavailableTitle.Text = Strings.Get("WelcomeLimitUnavailableTitle");
+        MakerStepsButton.Content = Strings.Get(LimitChangeBlocks.ActionLabelKey);
+        ToolTipService.SetToolTip(MakerStepsButton, Strings.Get(LimitChangeBlocks.ActionTooltipKey));
+        AutomationProperties.SetHelpText(MakerStepsButton, Strings.Get(LimitChangeBlocks.ActionTooltipKey));
         PpmTitle.Text = Strings.Get("FirstRunPpmTitle");
         PpmText.Text = Strings.Get("FirstRunPpmText");
         TrayTitle.Text = Strings.Get("WelcomeTrayTitle");
@@ -144,6 +147,7 @@ public sealed partial class WelcomePanel : UserControl
         string welcomeKey = WelcomePanelStateModel.SavedStateTextKey(status.Kind);
         _savedStateProblem = status.SavedStateUsable ? null
             : welcomeKey == ChargeStatusSentence.ResourceKey(status.Kind) ? status.Sentence : Strings.Get(welcomeKey);
+        _block = status.Block;
         if (OffersLimit && AppServices.Charge is { } controller)
             (_preferredLimit, _limitUnreadable) = await Task.Run<(int?, bool)>(() =>
             {
@@ -155,7 +159,7 @@ public sealed partial class WelcomePanel : UserControl
         DeviceText.Text = DeviceNameText.Join(support.Device.Manufacturer, support.Device.Family.Length > 0 ? support.Device.Family : support.Device.Model);
         DeviceText.Visibility = DeviceText.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
         DetailText.Text = Strings.Get("SupportState" + support.State) + ". " + (_savedStateProblem ?? Strings.Get("FirstRunAction" + _plan.Action));
-        UnavailableText.Text = _savedStateProblem ?? (_limitUnreadable ? Strings.Get("WelcomeLimitUnreadable") : Strings.Get("FirstRunAction" + _plan.Action));
+        UnavailableText.Text = _block != LimitChangeBlock.None ? Strings.Get(LimitChangeBlocks.StatusKey(_block)) : _savedStateProblem ?? (_limitUnreadable ? Strings.Get("WelcomeLimitUnreadable") : Strings.Get("FirstRunAction" + _plan.Action));
         Show();
     }
 
@@ -179,7 +183,8 @@ public sealed partial class WelcomePanel : UserControl
         HasChargeController: AppServices.Charge is not null,
         SavedStateUsable: _savedStateProblem is null,
         CheckRun: AppComposition.IsCheckRun,
-        LimitUnreadable: _limitUnreadable));
+        LimitUnreadable: _limitUnreadable,
+        Block: _block));
 
     private async Task LoadStartupStateAsync()
     {
@@ -197,7 +202,16 @@ public sealed partial class WelcomePanel : UserControl
     /// <summary>The laptop's limit could not be read and the app knows none of its own: no value is offered.</summary>
     private bool _limitUnreadable;
 
-    private bool OffersLimit => _plan.OffersChargeLimit && _savedStateProblem is null;
+    /// <summary>Why this version cannot change this laptop's limit.</summary>
+    private LimitChangeBlock _block;
+
+    private bool OffersLimit => _plan.OffersChargeLimit && _savedStateProblem is null && _block == LimitChangeBlock.None;
+
+    private async void OnMakerSteps(object sender, RoutedEventArgs e)
+    {
+        try { await MakerStepsDialog.ShowAsync(XamlRoot); }
+        catch (Exception ex) { ShowResult(InfoBarSeverity.Error, ex.Message); }
+    }
 
     private void Show()
     {
@@ -217,6 +231,7 @@ public sealed partial class WelcomePanel : UserControl
         LimitValue.Text = limit.ShowPreferredLimit ? string.Format(Strings.Get("WelcomeLimitValue"), limit.PreferredLimit) : string.Empty;
         LimitValue.Visibility = LimitValueCaption.Visibility = limit.ShowPreferredLimit ? Visibility.Visible : Visibility.Collapsed;
         ActionButton.Visibility = limit.ShowActionButton ? Visibility.Visible : Visibility.Collapsed;
+        MakerStepsButton.Visibility = limit.ShowMakerSteps ? Visibility.Visible : Visibility.Collapsed;
         if (limit.ShowLimitDoneBanner) ShowResult(InfoBarSeverity.Success, Strings.Get("FirstRunLimitDone"));
 
         WelcomeStartupSectionState startup = state.StartupSection;
@@ -464,6 +479,13 @@ public sealed partial class WelcomePanel : UserControl
                 AppServices.ClearReapplyNotice();
                 ActionButton.Visibility = Visibility.Collapsed;
                 ShowResult(InfoBarSeverity.Success, Strings.Get("FirstRunLimitDone"));
+            }
+            else if (LimitChangeBlocks.Of(null, result.Refusal) is var block and not LimitChangeBlock.None)
+            {
+                // Only the try could show it (the driver refused the write): from now on the card with the cause and the steps.
+                _block = block;
+                UnavailableText.Text = Strings.Get(LimitChangeBlocks.StatusKey(block));
+                Show();
             }
             else
             {

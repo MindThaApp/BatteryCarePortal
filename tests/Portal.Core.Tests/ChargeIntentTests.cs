@@ -392,7 +392,10 @@ public class ChargeIntentTests : IDisposable
         Assert.True((await controller.SetLimitAsync(true)).Succeeded);
 
         driver.FailWritesWith = DeviceIoResult.ErrorAccessDenied;
-        var cancelling = new LenovoConservationBackend(LenovoWmiFor(), new RecordingExecutor { Result = new() { Cancelled = true } }, driver);
+        var cancelling = new LenovoConservationBackend(LenovoWmiFor(), new RecordingExecutor { Result = new() { Cancelled = true } }, driver)
+        {
+            GateContext = new WriteGateContext { HelperCanChangeLimits = true },
+        };
         Assert.True(cancelling.Detect());
         Assert.Equal(ChargeActionStatus.Cancelled, (await New(cancelling).SetLimitAsync(false)).Status);
         Assert.True(Intent()!.LimitOn);

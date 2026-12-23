@@ -109,7 +109,8 @@ public static class ChargeStatusViewStateModel
         WriteRefusal.OtherOwner => "ChargeStatusPpmOwns",
         WriteRefusal.OtherOwnerUnconfirmed => "ChargeStatusPpmUnconfirmed",
         WriteRefusal.BetaOff => "ChargeStatusBetaOff",
-        WriteRefusal.NoReadBack => "ChargeStatusNotVerified",
+        WriteRefusal.HelperOnly => "ChargeStatusHelperOnly",
+        WriteRefusal.NoReadBack => "ChargeStatusNotReported",
         WriteRefusal.NotDetected => "ChargeStatusNotDetected",
         _ => null,
     };

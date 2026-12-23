@@ -10,6 +10,8 @@ public enum OverviewPageState
     OnTestList,
     OneStepMissing,
     MonitorMode,
+    /// <summary>This version cannot change this laptop's limit (<see cref="LimitChangeBlock"/>).</summary>
+    CannotChange,
 }
 
 /// <summary>Single primary action offered by the Overview page for the current state.</summary>
@@ -20,6 +22,8 @@ public enum OverviewPrimaryAction
     OpenSettings,
     CheckAgain,
     CopyReport,
+    /// <summary>Show how to set the limit in the laptop maker's own app.</summary>
+    ShowMakerSteps,
 }
 
 /// <summary>Explicit state for the Power Plan Manager card on the Overview page.</summary>
@@ -142,6 +146,27 @@ public sealed record OverviewPageStateModel(
                 primaryAction: OverviewPrimaryAction.OpenCharging,
                 primaryActionLabelKey: "OverviewActionOpenCharging",
                 primaryActionHelpKey: "OverviewActionOpenChargingHelp",
+                canCheckAgain: !isBusy,
+                canCopyReport: !isBusy,
+                canSaveReport: !isBusy,
+                disabledReasonKey: busyReason,
+                ppmState: ppmState,
+                ppmStatusKey: ppmStatusKey,
+                showPpmOpen: showPpmOpen,
+                showPpmGet: showPpmGet);
+        }
+
+        if (LimitChangeBlocks.Of(support.State) is var block and not LimitChangeBlock.None)
+        {
+            return Create(
+                state: OverviewPageState.CannotChange,
+                statusKey: "SupportState" + support.State,
+                sentenceKey: LimitChangeBlocks.StatusKey(block),
+                showBatteryCard: true,
+                showLimitText: false,
+                primaryAction: OverviewPrimaryAction.ShowMakerSteps,
+                primaryActionLabelKey: LimitChangeBlocks.ActionLabelKey,
+                primaryActionHelpKey: LimitChangeBlocks.ActionTooltipKey,
                 canCheckAgain: !isBusy,
                 canCopyReport: !isBusy,
                 canSaveReport: !isBusy,

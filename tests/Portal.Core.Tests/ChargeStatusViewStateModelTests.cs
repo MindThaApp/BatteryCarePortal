@@ -247,7 +247,8 @@ public sealed class ChargeStatusViewStateModelTests
     [InlineData(WriteRefusal.OtherOwner, "ChargeStatusPpmOwns")]
     [InlineData(WriteRefusal.OtherOwnerUnconfirmed, "ChargeStatusPpmUnconfirmed")]
     [InlineData(WriteRefusal.BetaOff, "ChargeStatusBetaOff")]
-    [InlineData(WriteRefusal.NoReadBack, "ChargeStatusNotVerified")]
+    [InlineData(WriteRefusal.NoReadBack, "ChargeStatusNotReported")]
+    [InlineData(WriteRefusal.HelperOnly, "ChargeStatusHelperOnly")]
     [InlineData(WriteRefusal.NotDetected, "ChargeStatusNotDetected")]
     [InlineData(WriteRefusal.None, null)]
     public void RefusalResourceKey_maps_each_refusal_honestly(WriteRefusal refusal, string? expectedKey)

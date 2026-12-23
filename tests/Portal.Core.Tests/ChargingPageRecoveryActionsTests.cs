@@ -45,7 +45,8 @@ public sealed class ChargingPageRecoveryActionsTests
     [InlineData(WriteRefusal.BetaOff, ChargingPrimaryAction.OpenSettings, "ChargeStatusBetaOff", "ChargeActionOpenSettings")]
     [InlineData(WriteRefusal.NotDetected, ChargingPrimaryAction.CheckAgain, "ChargeStatusNotDetected", "ChargeActionCheckAgain")]
     // A change the laptop does not confirm still leaves one thing to do: read the laptop again.
-    [InlineData(WriteRefusal.NoReadBack, ChargingPrimaryAction.CheckAgain, "ChargeStatusNotVerified", "ChargeActionCheckAgain")]
+    [InlineData(WriteRefusal.NoReadBack, ChargingPrimaryAction.ShowMakerSteps, "ChargeStatusNotReported", "ChargeActionMakerSteps")]
+    [InlineData(WriteRefusal.HelperOnly, ChargingPrimaryAction.ShowMakerSteps, "ChargeStatusHelperOnly", "ChargeActionMakerSteps")]
     public void Lost_originals_with_the_limit_on_offer_the_refusal_cause_action_instead_of_turn_off(
         WriteRefusal refusal, ChargingPrimaryAction action, string statusKey, string? labelKey)
     {

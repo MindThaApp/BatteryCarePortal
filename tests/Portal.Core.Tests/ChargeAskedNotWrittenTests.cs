@@ -208,7 +208,8 @@ public sealed class ChargeAskedNotWrittenTests : IDisposable
         Assert.True(SavedFlag("NeedsReapply"));
         string left = File.ReadAllText(IntentPath);
         _hangEnds.Set();
-        await WaitFor(() => _battery.Limit == 75);           // the old process finishes its own try
+        // The old process finishes its own try, its last save included.
+        await WaitFor(() => _battery.Limit == 75 && !SavedFlag("TopUpActive") && !SavedFlag("NeedsReapply"));
         File.WriteAllText(IntentPath, left);
         Laptop(100);
         ForgetCounts();

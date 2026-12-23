@@ -11,6 +11,8 @@ public enum TrayLimitItemKind
     Off,
     /// <summary>The limit is off and the user never chose one: the click opens the Charging page and writes nothing.</summary>
     Choose,
+    /// <summary>This version cannot change this laptop's limit: the click shows the maker's steps and writes nothing.</summary>
+    MakerSteps,
 }
 
 /// <summary>
@@ -30,9 +32,11 @@ public sealed class TrayLimitItemState
     private bool _readSinceWrite;
     private int? _shownLimit;
     private ChargeTurnOn _turnOn;
+    private bool _deviceBlocked;
+    private bool _gateBlocked;
 
     /// <summary>The item's form for the last status read that counted.</summary>
-    public TrayLimitItemKind Kind => ShownOn ? TrayLimitItemKind.On
+    public TrayLimitItemKind Kind => _deviceBlocked || _gateBlocked ? TrayLimitItemKind.MakerSteps : ShownOn ? TrayLimitItemKind.On
         : _shownLimit is not null && _turnOn.NeedsChoice && _hasController && _limitAvailable ? TrayLimitItemKind.Choose : TrayLimitItemKind.Off;
 
     /// <summary>The value the unchecked item names and turns the limit on at; null when there is none to name.</summary>
@@ -42,7 +46,7 @@ public sealed class TrayLimitItemState
     /// Off until the first status read came back, while a write holds the laptop and, after it let go, until a read came
     /// back: until then the check mark shows a reading from before the write. Also off while the last read failed.
     /// </summary>
-    public bool IsEnabled => _savedStateUsable && _hasController && _limitAvailable && !_lockHeld && _readSinceWrite && !_clickRunning;
+    public bool IsEnabled => Kind != TrayLimitItemKind.MakerSteps && _savedStateUsable && _hasController && _limitAvailable && !_lockHeld && _readSinceWrite && !_clickRunning;
 
     private bool _clickRunning;
 
@@ -71,8 +75,10 @@ public sealed class TrayLimitItemState
     public int? ShownLimit => _shownLimit;
 
     /// <summary>The device check or the controller changed.</summary>
-    public bool Capabilities(bool hasController, bool limitAvailable)
+    public bool Capabilities(bool hasController, bool limitAvailable, LimitChangeBlock block = LimitChangeBlock.None)
     {
+        _deviceBlocked = block != LimitChangeBlock.None;
+        if (!hasController) _gateBlocked = false;
         _hasController = hasController;
         _limitAvailable = limitAvailable;
         return IsEnabled;
@@ -92,8 +98,11 @@ public sealed class TrayLimitItemState
     /// worked and ran while nothing wrote sets the check mark and turns the item on again; any other read turns it off until
     /// the next one and leaves the last known check mark: a limit that could not be read is not known, never off.
     /// </summary>
-    public bool StatusRead(ChargeReadWindow read, bool savedStateUsable, int? firmwareLimit, ChargeTurnOn turnOn = default)
+    public bool StatusRead(ChargeReadWindow read, bool savedStateUsable, int? firmwareLimit, ChargeTurnOn turnOn = default,
+        LimitChangeBlock block = LimitChangeBlock.None)
     {
+        // Not a reading of the limit but of the write gate, so it counts whatever wrote meanwhile.
+        _gateBlocked = block != LimitChangeBlock.None;
         _savedStateUsable = savedStateUsable;
         if (!_clickRunning && firmwareLimit is int limit && read.RanWhileNothingWrote())
         {

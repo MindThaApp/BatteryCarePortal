@@ -56,6 +56,15 @@ public sealed record SettingsPageStateModel(
     string? CrashReportingDisabledReasonKey,
     bool CanUseAboutActions)
 {
+    /// <summary>As the other one; while this version cannot change this laptop's limit, beta testing cannot be turned on (off always works).</summary>
+    public static SettingsPageStateModel Build(LimitChangeBlock block, bool isBusy, bool isDefaultAppearance, bool betaOptIn, bool betaActive,
+        bool hasSavedOriginals, string? loadError, string? saveError)
+    {
+        SettingsPageStateModel model = Build(isBusy, isDefaultAppearance, betaOptIn, betaActive, hasSavedOriginals, loadError, saveError);
+        return block == LimitChangeBlock.None || betaOptIn || !model.CanToggleBeta ? model
+            : model with { CanToggleBeta = false, BetaDisabledReasonKey = LimitChangeBlocks.StatusKey(block) };
+    }
+
     public static SettingsPageStateModel Build(
         bool isBusy = false,
         bool isDefaultAppearance = true,

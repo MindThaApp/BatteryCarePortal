@@ -135,7 +135,7 @@ public sealed class ChargeClickLastReadTests : IDisposable
         var time = new ManualTime();
         var writeLock = new ChargeWriteLock(time);
         var reads = new Reads();
-        var gate = new WriteGateContext { BetaOptIn = () => true };
+        var gate = new WriteGateContext { BetaOptIn = () => true, HelperCanChangeLimits = true };
         var plans = new List<BatteryWritePlan>();
         FakeWmiReader? helped = null;
         var executor = new CallbackExecutor(plan => { plans.Add(plan); reads.Write(); if (helped is not null) PlayHelper(helped, plan); });

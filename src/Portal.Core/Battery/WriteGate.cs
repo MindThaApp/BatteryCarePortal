@@ -19,6 +19,8 @@ public enum WriteRefusal
     NotDetected,
     /// <summary>The firmware cannot report the value, or the plan has no read-back step. Refused even in beta.</summary>
     NoReadBack,
+    /// <summary>Only the administrator helper could make the change, and the helper of this version cannot. Refused even in beta.</summary>
+    HelperOnly,
     /// <summary>The model is not verified and the beta opt-in is off.</summary>
     BetaOff,
     /// <summary>Another app (Power Plan Manager) manages the charge limit on this PC.</summary>
@@ -39,6 +41,7 @@ public sealed record OtherOwnerClaim(string Name, bool Confirmed = true);
 /// <param name="PlanHasReadBack">The write plan contains a read-back verify step. Pass true before a plan exists.</param>
 /// <param name="OtherOwner">Name of another app that manages, or may manage, the limit, or null.</param>
 /// <param name="OtherOwnerConfirmed">False when that app's charge control could not be confirmed off (still refused).</param>
+/// <param name="HelperOnly">The change could only be made by the administrator helper, which cannot make it in this version.</param>
 public sealed record WriteGateInput(
     BackendConfidence Confidence,
     bool ModelVerified,
@@ -47,7 +50,8 @@ public sealed record WriteGateInput(
     bool FirmwareReportsState,
     bool PlanHasReadBack,
     string? OtherOwner,
-    bool OtherOwnerConfirmed = true);
+    bool OtherOwnerConfirmed = true,
+    bool HelperOnly = false);
 
 public sealed record WriteGateResult(WriteGateDecision Decision, WriteRefusal Refusal, string Message)
 {
@@ -71,6 +75,9 @@ public static class WriteGate
             return Refuse(WriteRefusal.NotDetected, "The charge-limit interface for this laptop was not found, so nothing was changed.");
         if (!input.FirmwareReportsState || !input.PlanHasReadBack)
             return Refuse(WriteRefusal.NoReadBack, "This change cannot be read back from the firmware, so it was not made.");
+        // Before "beta is off": turning it on would not help.
+        if (input.HelperOnly)
+            return Refuse(WriteRefusal.HelperOnly, "This version can't change the charge limit on this laptop yet, so nothing was changed.");
         if (input.ModelVerified)
             return new(WriteGateDecision.Verified, WriteRefusal.None, "Verified model.");
         if (input.BetaOptIn)
@@ -92,6 +99,12 @@ public sealed class WriteGateContext
     public static WriteGateContext Default { get; } = new();
 
     public Func<bool> BetaOptIn { get; init; } = () => false;
+
+    /// <summary>
+    /// The administrator helper can change a charge limit. False in this version: no surface offers a change that would
+    /// need it, no approval is asked for and nothing is ever sent to it.
+    /// </summary>
+    public bool HelperCanChangeLimits { get; init; }
 
     /// <summary>Returns another app that manages, or may manage, the limit, or null when none does.</summary>
     public Func<OtherOwnerClaim?> OtherOwner { get; init; } = () => null;

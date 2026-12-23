@@ -211,7 +211,7 @@ public sealed class TrayLimitItemWriteTests
         Assert.Contains("ContextMenuMode.PopupMenu", app, StringComparison.Ordinal);
         Assert.DoesNotContain(".Click +=", app, StringComparison.Ordinal);
         int items = app.Split("new MenuFlyoutItem").Length - 1 + app.Split("ToggleMenuFlyoutItem LimitItem").Length - 1;
-        Assert.Equal(4, items);
+        Assert.Equal(5, items);
         Assert.Equal(items, app.Split("Command = MenuCommand(").Length - 1);
     }
 

@@ -23,6 +23,12 @@ public enum ChargingPageState
     Busy,
     /// <summary>A write has held the laptop's write lock past the timeout: no "Changing" for ever, no result claimed, no write.</summary>
     NotAnswered,
+    /// <summary>See <see cref="LimitChangeBlock.HelperOnly"/>.</summary>
+    HelperOnly,
+    /// <summary>See <see cref="LimitChangeBlock.NotReported"/>.</summary>
+    NotReported,
+    /// <summary>The laptop's limit could not be read just now: neither on nor off is known, and nothing is written then.</summary>
+    LimitUnreadable,
     Ready,
 }
 
@@ -38,6 +44,10 @@ public enum ChargingPrimaryAction
     ReadSavedStateAgain,
     /// <summary>Open the Store's updates page (a saved file is from a newer version).</summary>
     UpdateApp,
+    /// <summary>Show how to set the limit in the laptop maker's own app. Opens nothing and writes nothing.</summary>
+    ShowMakerSteps,
+    /// <summary>Read the laptop's limit again. Never writes.</summary>
+    ReadLimitAgain,
     /// <summary>Set the charge limit to 100 % on the user's click while the saved originals are lost (never automatic).</summary>
     TurnOffLimit,
 }
@@ -56,6 +66,8 @@ public sealed record ChargingPageStateInput
     public IntentFileState IntentState { get; init; } = IntentFileState.Ok;
     /// <summary>How the saved original firmware values stand (see <c>ChargeLimitController.OriginalsState</c>).</summary>
     public IntentFileState OriginalsState { get; init; } = IntentFileState.Ok;
+    /// <summary>The laptop's limit was read; false: the read failed or was refused.</summary>
+    public bool LimitReadable { get; init; } = true;
     public bool LimitIsOn { get; init; }
     /// <summary>The laptop reports that no limit is set (exactly 100%). Unknown counts as not off.</summary>
     public bool LimitReportedOff { get; init; }
@@ -122,7 +134,8 @@ public static class ChargingPageStateModel
 
     private static bool HasControllerState(ChargingPageStateInput input) =>
         input.SupportChecked && input.HasController
-        && input.Support is not (DeviceSupportState.NoBattery or DeviceSupportState.MonitorMode or DeviceSupportState.OneStepMissing);
+        && input.Support is not (DeviceSupportState.NoBattery or DeviceSupportState.MonitorMode or DeviceSupportState.OneStepMissing
+            or DeviceSupportState.HelperOnly or DeviceSupportState.NotReported);
 
     private static ChargingPageStateView NotAnsweredOver(ChargingPageStateView view) => view with
     {
@@ -165,6 +178,9 @@ public static class ChargingPageStateModel
             case DeviceSupportState.OneStepMissing:
                 return Blocked(ChargingPageState.OneStepMissing, ChargeStatusSentence.ResourceKey(ChargeStatusKind.OneStepMissing),
                     ChargingPrimaryAction.CheckAgain, "ChargeActionCheckAgain", "ChargeActionCheckAgainTip");
+            case DeviceSupportState.HelperOnly:
+            case DeviceSupportState.NotReported:
+                return CannotChange(LimitChangeBlocks.Of(input.Support));
         }
 
         if (!input.HasController)
@@ -306,6 +322,13 @@ public static class ChargingPageStateModel
             };
         }
 
+        if (!input.LimitReadable)
+        {
+            // A switch or a value would aim at a state nobody knows, and the write would be refused. Reading again is the way out.
+            return Blocked(ChargingPageState.LimitUnreadable, ChargeStatusSentence.ResourceKey(ChargeStatusKind.Unreadable),
+                ChargingPrimaryAction.ReadLimitAgain, "TrayReadAgain", "ChargeActionReadAgainTip");
+        }
+
         return new ChargingPageStateView
         {
             State = ChargingPageState.Ready,
@@ -340,7 +363,7 @@ public static class ChargingPageStateModel
     /// saved-state guard shows its cause, except while a write runs: then "Changing".
     /// </summary>
     public static bool ShowsStatusKey(ChargingPageStateView view, bool busy, bool hasSentence) =>
-        view.State == ChargingPageState.NotAnswered || !hasSentence || (view.SavedStateBlocked && !busy);
+        view.State is ChargingPageState.NotAnswered or ChargingPageState.LimitUnreadable || !hasSentence || (view.SavedStateBlocked && !busy);
 
     /// <summary>The blocked view for a write-gate refusal: its own status line and the one action that resolves it, or null.</summary>
     private static ChargingPageStateView? RefusalView(WriteRefusal refusal) => refusal switch
@@ -351,11 +374,20 @@ public static class ChargingPageStateModel
             ChargingPrimaryAction.OpenPowerPlanManager, "ChargeActionOpenPpm", "ChargeActionOpenPpmTip"),
         WriteRefusal.BetaOff => Blocked(ChargingPageState.BetaOff, ChargeStatusSentence.ResourceKey(ChargeStatusKind.BetaOff),
             ChargingPrimaryAction.OpenSettings, "ChargeActionOpenSettings", "ChargeActionOpenSettingsTip"),
-        WriteRefusal.NoReadBack => Blocked(ChargingPageState.NotVerified, ChargeStatusSentence.ResourceKey(ChargeStatusKind.NotVerified), ChargingPrimaryAction.None),
+        WriteRefusal.HelperOnly or WriteRefusal.NoReadBack => CannotChange(LimitChangeBlocks.Of(null, refusal)),
         WriteRefusal.NotDetected => Blocked(ChargingPageState.NotDetected, ChargeStatusSentence.ResourceKey(ChargeStatusKind.NotDetected),
             ChargingPrimaryAction.CheckAgain, "ChargeActionCheckAgain", "ChargeActionCheckAgainTip"),
         _ => null,
     };
+
+    /// <summary>This version cannot change this laptop's limit: the cause, and the steps for the maker's own app.</summary>
+    private static ChargingPageStateView CannotChange(LimitChangeBlock block) =>
+        Blocked(block == LimitChangeBlock.HelperOnly ? ChargingPageState.HelperOnly : ChargingPageState.NotReported, LimitChangeBlocks.StatusKey(block),
+            ChargingPrimaryAction.ShowMakerSteps, LimitChangeBlocks.ActionLabelKey, LimitChangeBlocks.ActionTooltipKey);
+
+    /// <summary>The notice bar may show: its buttons change the limit, so not in a state where no change can work.</summary>
+    public static bool ShowsNotice(ChargingPageStateView view) =>
+        !view.SavedStateBlocked && view.State is not (ChargingPageState.HelperOnly or ChargingPageState.NotReported or ChargingPageState.LimitUnreadable);
 
     private static ChargingPageStateView Blocked(
         ChargingPageState state,
@@ -534,12 +566,23 @@ public sealed class ChargeValueEditModel
 
     private int? _buttonNames;
     private int? _switchNames;
+    private bool _switchNamesOwnChoice;
 
     /// <summary>The page's button now names (or, while the limit is on, stands next to) <see cref="ValueToApply"/>.</summary>
     public void ShownOnButton() => _buttonNames = ValueToApply;
 
     /// <summary>The page's switch now names <see cref="ValueToWrite"/>.</summary>
-    public void ShownOnSwitch() => _switchNames = ValueToWrite;
+    public void ShownOnSwitch()
+    {
+        _switchNames = ValueToWrite;
+        _switchNamesOwnChoice = Choice is int chosen && chosen == _switchNames;
+    }
+
+    /// <summary>
+    /// The switch named a value the user set here and has not applied yet. Any other one is the saved limit, the nearest
+    /// this laptop offers or one the laptop reports: using it never replaces the user's own limit.
+    /// </summary>
+    public bool SwitchValueIsOwnChoice => _switchNamesOwnChoice && SwitchValue is not null;
 
     /// <summary>
     /// What a click on the button writes: exactly the value it showed. A refresh that failed before the text changed leaves

@@ -17,6 +17,8 @@ public enum TrayFlyoutState
     LimitUnreadable,
     /// <summary>The limit is off and the user never chose one in this app: they choose it on the Charging page.</summary>
     LimitNotChosen,
+    /// <summary>This version cannot change this laptop's limit (<see cref="LimitChangeBlock"/>): the cause and the maker's steps.</summary>
+    CannotChange,
     TopUpRunning,
     LimitOn,
     LimitOff,
@@ -34,6 +36,8 @@ public enum TrayFlyoutPrimaryAction
     ReadAgain,
     /// <summary>Open the Charging page to choose a limit. Never writes.</summary>
     ChooseLimit,
+    /// <summary>Show how to set the limit in the laptop maker's own app. Never writes.</summary>
+    ShowMakerSteps,
 }
 
 /// <summary>
@@ -73,6 +77,9 @@ public sealed record TrayFlyoutStateModel(
     /// <summary>"Choose a limit" is shown in the limit tile: opens the Charging page, never writes.</summary>
     public bool ShowChooseLimit => PrimaryAction == TrayFlyoutPrimaryAction.ChooseLimit;
 
+    /// <summary>The maker's steps button is shown in the limit tile, in place of the switch.</summary>
+    public bool ShowMakerSteps => PrimaryAction == TrayFlyoutPrimaryAction.ShowMakerSteps;
+
     /// <summary>The value the switch turns the limit on at, named in the tile; null while the limit is on or not known, or no value is.</summary>
     public int? TurnsOnAt { get; init; }
 
@@ -88,8 +95,11 @@ public sealed record TrayFlyoutStateModel(
         bool isEditing = false,
         bool isBusy = false,
         bool savedStateUsable = true,
-        ChargeTurnOn turnOn = default)
+        ChargeTurnOn turnOn = default,
+        LimitChangeBlock block = LimitChangeBlock.None)
     {
+        if (block != LimitChangeBlock.None && battery.Present && support is not null)
+            return CannotChange(BuildState(battery, support, false, currentLimit, false, false, false, heatSwitchOffered, isEditing, isBusy, savedStateUsable), block);
         TrayFlyoutStateModel model = BuildState(battery, support, hasChargeControl, currentLimit, gateAllowed, canStartTopUp, canStopTopUp,
             heatSwitchOffered, isEditing, isBusy, savedStateUsable);
         if (currentLimit is int off and >= 100 && model.ShowLimitTile)
@@ -112,6 +122,20 @@ public sealed record TrayFlyoutStateModel(
             ShowLimitSwitch = false,
             CanToggleLimit = false,
             LimitDisabledReasonKey = model.LimitDisabledReasonKey ?? ChargeStatusSentence.ResourceKey(ChargeStatusKind.Unreadable),
+        };
+    }
+
+    // The limit tile stays, with the cause and the steps in place of the switch; nothing here can change the limit.
+    private static TrayFlyoutStateModel CannotChange(TrayFlyoutStateModel model, LimitChangeBlock block)
+    {
+        string cause = LimitChangeBlocks.StatusKey(block);
+        model = model with { ShowLimitTile = true, ShowLimitSwitch = false, CanToggleLimit = false, LimitDisabledReasonKey = cause };
+        return model.State is TrayFlyoutState.EditingWidgets or TrayFlyoutState.Busy ? model : model with
+        {
+            State = TrayFlyoutState.CannotChange,
+            StatusKey = cause,
+            PrimaryAction = TrayFlyoutPrimaryAction.ShowMakerSteps,
+            PrimaryActionLabelKey = LimitChangeBlocks.ActionLabelKey,
         };
     }
 

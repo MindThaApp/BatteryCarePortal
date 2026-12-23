@@ -89,12 +89,40 @@ public sealed class OwnLimitTests : IDisposable
         Assert.Equal(ChargeActionStatus.ValueNotKnown, (await Tray(c, on: true)).Status);
         Assert.Empty(_laptop.Applied);
 
-        // "Keep the laptop's setting" is the user's choice of that value.
+        // "Keep the laptop's setting" takes over a value somebody else set: used while it is on, never the user's own.
         _laptop.Limit = 65;
         Assert.True(c.KeepFirmwareValue(c.IssueChange()).Succeeded);
+        Assert.Equal(65, c.LoadIntent()!.Limit);
+        Assert.Null(c.LoadIntent()!.OwnLimit);
+        await Tray(c, on: false);
+        _laptop.Applied.Clear();
+        Assert.Equal(ChargeActionStatus.ValueNotKnown, (await Tray(c, on: true)).Status);
+        Assert.Empty(_laptop.Applied);
+    }
+
+    /// <summary>Red before the fix: "Keep the laptop's setting" replaced the user's 75 with the other tool's 60.</summary>
+    [Fact]
+    public async Task Keeping_the_laptops_value_never_replaces_the_own_limit()
+    {
+        ChargeLimitController c = await Chose(75);
+        _laptop.Limit = 60;
+        Assert.True(c.KeepFirmwareValue(c.IssueChange()).Succeeded);
+        Assert.Equal((60, 75), (c.LoadIntent()!.Limit, c.LoadIntent()!.OwnLimit));
         await Tray(c, on: false);
         Assert.True((await Tray(c, on: true)).Succeeded);
-        Assert.Equal(65, _laptop.Limit);
+        Assert.Equal(75, _laptop.Limit);
+    }
+
+    /// <summary>Red before the fix: a named value this laptop does not offer was turned into the nearest one and written.</summary>
+    [Fact]
+    public async Task A_named_value_the_laptop_does_not_offer_is_not_written()
+    {
+        var other = new TestBackend(Fixed) { Limit = 100 };
+        ChargeLimitController c = Controller(other);
+        Assert.Equal(ChargeActionStatus.ValueNotKnown, (await c.TurnOnAtShownAsync(75, c.IssueChange())).Status);
+        Assert.Empty(other.Applied);
+        Assert.True((await c.TurnOnAtShownAsync(80, c.IssueChange())).Succeeded);
+        Assert.Equal(80, other.Limit);
     }
 
     /// <summary>An older version keeps the unknown field while it saves another limit, so its save ends the own value.</summary>
@@ -286,6 +314,48 @@ public sealed class OwnLimitTests : IDisposable
         // The suggestion is only on the button.
         PageRefresh(model, second, Fixed, 100, null, rebuildThrows: false);
         Assert.Equal((80, (int?)null), (model.ButtonValue, model.SwitchValue));
+    }
+
+    /// <summary>
+    /// Red before the fix: the page's switch made whatever it named the user's own limit, also the nearest value a laptop
+    /// offers or one taken over from another tool. Only a value the user set there counts.
+    /// </summary>
+    [Fact]
+    public async Task The_page_switch_replaces_the_own_limit_only_with_a_value_the_user_set()
+    {
+        ChargeLimitController own = await Chose(75);
+        await Tray(own, on: false);
+        var other = new TestBackend(Fixed) { Limit = 100 };
+        ChargeLimitController c = Controller(other);
+        var model = new ChargeValueEditModel();
+        PageRefresh(model, c, Fixed, 100, ChargeLimitChoice.SavedValue(c.LoadIntent()), rebuildThrows: false);
+        Assert.Equal((80, false), (model.SwitchValue, model.SwitchValueIsOwnChoice));
+        Assert.True((await c.SetLimitAsync(true, model.SwitchValue, change: c.IssueChange(), chosen: model.SwitchValueIsOwnChoice)).Succeeded);
+        Assert.Equal((80, 75), (c.LoadIntent()!.Limit, c.LoadIntent()!.OwnLimit));
+
+        model.UserChose(60);
+        model.ShownOnButton();
+        model.ShownOnSwitch();
+        Assert.Equal((60, true), (model.SwitchValue, model.SwitchValueIsOwnChoice));
+        Assert.True((await c.SetLimitAsync(true, model.SwitchValue, change: c.IssueChange(), chosen: model.SwitchValueIsOwnChoice)).Succeeded);
+        Assert.Equal((60, 60), (c.LoadIntent()!.Limit, c.LoadIntent()!.OwnLimit));
+    }
+
+    [Fact]
+    public async Task Turning_on_without_a_named_value_writes_nothing_on_a_laptop_that_takes_one()
+    {
+        ChargeLimitController c = Controller();
+        Assert.Equal(ChargeActionStatus.ValueNotKnown, (await c.TurnOnAtShownAsync(null, c.IssueChange())).Status);
+        Assert.Empty(_laptop.Applied);
+    }
+
+    /// <summary>An own limit left by an earlier save (an older version saved the file since) is not offered, also when the file was not loaded by the controller.</summary>
+    [Fact]
+    public void An_own_limit_of_an_earlier_save_is_not_offered()
+    {
+        var saved = new ChargeIntent { Managed = true, LimitOn = false, Limit = 100, OwnLimit = 75, UpdatedUtc = DateTimeOffset.UnixEpoch, MarkedUtc = DateTimeOffset.UnixEpoch };
+        Assert.Equal(75, ChargeLimitChoice.SavedValue(saved));
+        Assert.Null(ChargeLimitChoice.SavedValue(saved with { UpdatedUtc = DateTimeOffset.UnixEpoch.AddMinutes(1) }));
     }
 
     [Fact]

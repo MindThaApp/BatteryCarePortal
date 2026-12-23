@@ -23,6 +23,9 @@ internal sealed record ChargeStatusView(ChargeStatusKind Kind, int? Limit)
     /// <summary>What turning the limit on does now: at which value, or that the user has to choose one first.</summary>
     public ChargeTurnOn TurnOn { get; init; }
 
+    /// <summary>Why this version cannot change this laptop's limit, from the device check or the write gate.</summary>
+    public LimitChangeBlock Block { get; init; }
+
     public string Sentence => Kind == ChargeStatusKind.TopUp && Intent is { } intent
         ? string.Format(Strings.Get(ChargeStatusSentence.ResourceKey(Kind)), intent.Limit, TopUpEndText(intent.TopUpUntil))
         : string.Format(Strings.Get(ChargeStatusSentence.ResourceKey(Kind)), (Kind == ChargeStatusKind.WrittenNotKnown ? Intent?.Limit : Limit) ?? 0);
@@ -89,6 +92,7 @@ internal sealed record ChargeStatusView(ChargeStatusKind Kind, int? Limit)
         {
             FirmwareLimit = input.FirmwareLimit,
             TurnOn = turnOn,
+            Block = LimitChangeBlocks.Of(support?.State, input.HasController && !input.GateAllowed ? input.GateRefusal : WriteRefusal.None),
             Intent = viewState.Intent,
             SavedStateUsable = viewState.SavedStateUsable,
             RestoreUsable = viewState.RestoreUsable,

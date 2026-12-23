@@ -22,6 +22,8 @@ public enum WelcomeLimitMode
     /// offered; the unavailable card names the cause.
     /// </summary>
     LimitUnreadable,
+    /// <summary>This version cannot change this laptop's limit: the unavailable card names the cause and offers the maker's steps.</summary>
+    CannotChange,
 }
 
 /// <summary>
@@ -50,7 +52,8 @@ public sealed record WelcomePanelInput(
     bool HasChargeController,
     bool SavedStateUsable = true,
     bool CheckRun = false,
-    bool LimitUnreadable = false);
+    bool LimitUnreadable = false,
+    LimitChangeBlock Block = LimitChangeBlock.None);
 
 /// <summary>
 /// Derived state for step 2 (charge limit).
@@ -67,7 +70,11 @@ public sealed record WelcomeLimitSectionState(
     bool ShowActionButton,
     bool ActionButtonEnabled,
     bool ShowBusyRing,
-    bool ShowLimitDoneBanner);
+    bool ShowLimitDoneBanner)
+{
+    /// <summary>The steps for the laptop maker's own app are offered in the unavailable card.</summary>
+    public bool ShowMakerSteps => Mode == WelcomeLimitMode.CannotChange;
+}
 
 /// <summary>
 /// Derived state for step 3 (startup and notifications).
@@ -136,11 +143,12 @@ public static class WelcomePanelStateModel
         bool isLast = stepIndex == PageCount - 1;
         bool busy = input.IsBusy;
 
-        bool offersLimit = input.Plan.OffersChargeLimit && input.SavedStateUsable && !input.LimitUnreadable;
+        bool blocked = input.Block != LimitChangeBlock.None;
+        bool offersLimit = !blocked && input.Plan.OffersChargeLimit && input.SavedStateUsable && !input.LimitUnreadable;
         bool hasPpmNote = input.Plan.Steps.Contains(FirstRunStep.PowerPlanManagerNote);
 
-        WelcomeLimitMode limitMode = offersLimit
-            ? WelcomeLimitMode.Offered
+        WelcomeLimitMode limitMode = blocked ? WelcomeLimitMode.CannotChange
+            : offersLimit ? WelcomeLimitMode.Offered
             : input.Plan.OffersChargeLimit
                 ? (input.SavedStateUsable ? WelcomeLimitMode.LimitUnreadable : WelcomeLimitMode.SavedStateBlocked)
             : hasPpmNote
@@ -156,7 +164,8 @@ public static class WelcomePanelStateModel
             BodyResourceKey: offersLimit ? "WelcomeLimitBody" : "WelcomeLimitBodyOff",
             ShowLimitPanel: showLimitPanel,
             ShowPpmPanel: limitMode == WelcomeLimitMode.PowerPlanManagerNote,
-            ShowUnavailablePanel: limitMode is WelcomeLimitMode.Unavailable or WelcomeLimitMode.SavedStateBlocked or WelcomeLimitMode.LimitUnreadable,
+            ShowUnavailablePanel: limitMode is WelcomeLimitMode.Unavailable or WelcomeLimitMode.SavedStateBlocked or WelcomeLimitMode.LimitUnreadable
+                or WelcomeLimitMode.CannotChange,
             ShowPreferredLimit: showLimitPanel && input.PreferredLimit is not null,
             PreferredLimit: showLimitPanel ? input.PreferredLimit : null,
             ShowActionButton: showActionButton,

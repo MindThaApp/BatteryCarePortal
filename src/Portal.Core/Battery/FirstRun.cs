@@ -24,6 +24,10 @@ public enum FirstRunNextAction
     InstallMakerDriver,
     /// <summary>On the test list: the Settings page has the opt-in to help test.</summary>
     ConsiderBetaTesting,
+    /// <summary>This version cannot change this laptop's limit (<see cref="LimitChangeBlock.HelperOnly"/>): the maker's own app does.</summary>
+    UseMakerApp,
+    /// <summary>The laptop never reports its limit (<see cref="LimitChangeBlock.NotReported"/>), so the app never changes it.</summary>
+    LimitNotReported,
     /// <summary>No usable interface: reminders only.</summary>
     UseReminders,
     /// <summary>No battery: nothing to care for.</summary>
@@ -50,6 +54,8 @@ public static class FirstRunLogic
             DeviceSupportState.Supported => FirstRunNextAction.OfferChargeLimit,
             DeviceSupportState.OneStepMissing => FirstRunNextAction.InstallMakerDriver,
             DeviceSupportState.OnTestList => FirstRunNextAction.ConsiderBetaTesting,
+            DeviceSupportState.HelperOnly => FirstRunNextAction.UseMakerApp,
+            DeviceSupportState.NotReported => FirstRunNextAction.LimitNotReported,
             DeviceSupportState.MonitorMode => FirstRunNextAction.UseReminders,
             _ => FirstRunNextAction.NothingToDo,
         };

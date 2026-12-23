@@ -23,6 +23,7 @@ public partial class App : Application
     private ToggleMenuFlyoutItem? _limitItemOn;
     private ToggleMenuFlyoutItem? _limitItemOff;
     private MenuFlyoutItem? _limitItemChoose;
+    private MenuFlyoutItem? _limitItemSteps;
     private int? _limitItemTurnsOnAt;
     private bool _exiting;
     private bool _limitOffNoticeShown;
@@ -142,6 +143,11 @@ public partial class App : Application
     /// <summary>Shows the main window on a page (the Show me links in What's new).</summary>
     public void OpenPage(string page) => ShowPage(page);
 
+    public void ShowMakerSteps()
+    {
+        if (!_exiting) _mainWindow?.ShowMakerSteps();
+    }
+
     private void ShowPage(string page)
     {
         if (!_exiting) _mainWindow?.ShowPage(page);
@@ -157,6 +163,7 @@ public partial class App : Application
         _limitItemOn = LimitItem(sawOn: true, turnsOnAt: null);
         _limitItemOff = LimitItem(sawOn: false, turnsOnAt: null);
         _limitItemChoose = new MenuFlyoutItem { Text = Strings.Get("TrayMenuChooseLimit"), Command = MenuCommand(() => ShowPage("Charging")) };
+        _limitItemSteps = new MenuFlyoutItem { Text = Strings.Get("TrayMenuMakerSteps"), Command = MenuCommand(ShowMakerSteps) };
         _trayMenu = menu;
         var open = new MenuFlyoutItem { Text = Strings.Get("TrayOpenApp"), Command = MenuCommand(ShowMainWindow) };
         // After the menu's own message has been handled: exiting removes the tray icon that is showing the menu.
@@ -225,7 +232,7 @@ public partial class App : Application
     // The check mark is the one of the tray's last status read that ran while nothing wrote.
     private void ShowLimitItem(bool enabled)
     {
-        if (_trayMenu is null || _limitItemOn is null || _limitItemOff is null || _limitItemChoose is null) return;
+        if (_trayMenu is null || _limitItemOn is null || _limitItemOff is null || _limitItemChoose is null || _limitItemSteps is null) return;
         if (_limitItemTurnsOnAt != _limitItemState.TurnsOnAt)
         {
             _limitItemTurnsOnAt = _limitItemState.TurnsOnAt;
@@ -237,6 +244,7 @@ public partial class App : Application
         {
             Portal.Core.Tray.TrayLimitItemKind.On => _limitItemOn,
             Portal.Core.Tray.TrayLimitItemKind.Choose => _limitItemChoose,
+            Portal.Core.Tray.TrayLimitItemKind.MakerSteps => _limitItemSteps,
             _ => _limitItemOff,
         };
         if (!ReferenceEquals(_trayMenu.Items[0], item)) _trayMenu.Items[0] = item;
@@ -289,7 +297,8 @@ public partial class App : Application
         _trayIcon.ToolTipText = quick;
         // Off while a write holds the laptop (also one that has not answered) and until a read came back after it.
         _limitItemState.Writing(AppServices.Charge?.IsBusy == true);
-        ShowLimitItem(_limitItemState.Capabilities(AppServices.Charge is not null, AppServices.Support is { ChargeLimitAvailable: true }));
+        ShowLimitItem(_limitItemState.Capabilities(AppServices.Charge is not null, AppServices.Support is { ChargeLimitAvailable: true },
+            LimitChangeBlocks.Of(AppServices.Support?.State)));
         _ = UpdateTooltipAsync();
     }
 
@@ -321,7 +330,7 @@ public partial class App : Application
         if (read is ChargeReadWindow window)
         {
             // A new controller from a device check during the read was swapped in under the same lock, so that read does not count.
-            ShowLimitItem(_limitItemState.StatusRead(window, view.SavedStateUsable, view.FirmwareLimit, view.TurnOn));
+            ShowLimitItem(_limitItemState.StatusRead(window, view.SavedStateUsable, view.FirmwareLimit, view.TurnOn, view.Block));
             ShowGlyph(always: false);
             if (view.FirmwareLimit is null) ReadAgainLater();
             else

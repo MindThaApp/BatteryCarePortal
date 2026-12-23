@@ -167,6 +167,7 @@ public sealed partial class ChargingPage : Page
             Refusal = gate.Allowed ? WriteRefusal.None : gate.Refusal,
             IntentState = intentState,
             OriginalsState = originalsState,
+            LimitReadable = state.Limit is not null,
             LimitIsOn = limitIsOn,
             LimitReportedOff = state.Limit == 100,
             CanStartTopUp = view.CanStartTopUp,
@@ -182,7 +183,7 @@ public sealed partial class ChargingPage : Page
         _lastInput = stateInput;
         sv = ChargingPageStateModel.Resolve(stateInput);
         ShowState(controller.Capabilities, state);
-        ShowNotice(sv.SavedStateBlocked ? null : intent, state.Limit);
+        ShowNotice(ChargingPageStateModel.ShowsNotice(sv) ? intent : null, state.Limit);
         ShowTopUp(view);
         ApplyStateView(sv, StatusSentence(change, view.Sentence));
         PresentChange(change);
@@ -477,8 +478,9 @@ public sealed partial class ChargingPage : Page
         if (_updating || _change.IsChanging) return;
         bool on = LimitSwitch.IsOn;
         int? value = CurrentValue();
+        bool chosen = _valueEdit.SwitchValueIsOwnChoice;
         await RunAsync(
-            (c, n) => c.SetLimitAsync(on, value, change: n),
+            (c, n) => c.SetLimitAsync(on, value, change: n, chosen: chosen),
             rollback: () =>
             {
                 _updating = true;
@@ -553,6 +555,13 @@ public sealed partial class ChargingPage : Page
                 // Every page, the flyout and the tray read the files again. Nothing is written.
                 AppServices.NotifyChargeChanged();
                 break;
+            case ChargingPrimaryAction.ReadLimitAgain:
+                // Every surface reads the laptop again. Nothing is written.
+                AppServices.NotifyChargeChanged();
+                break;
+            case ChargingPrimaryAction.ShowMakerSteps:
+                await MakerStepsDialog.ShowAsync(XamlRoot);
+                break;
             case ChargingPrimaryAction.UpdateApp:
                 await Windows.System.Launcher.LaunchUriAsync(new Uri("ms-windows-store://downloadsandupdates"));
                 break;
@@ -566,7 +575,8 @@ public sealed partial class ChargingPage : Page
         {
             ChargeIntent? saved = c.LoadIntent();
             int? value = saved is { LimitOn: true } intent ? intent.Limit : fallback;
-            return c.SetLimitAsync(true, value, change: n);
+            // A value the app or the laptop already had: it never replaces the user's own limit.
+            return c.SetLimitAsync(true, value, change: n, chosen: false);
         });
     });
 

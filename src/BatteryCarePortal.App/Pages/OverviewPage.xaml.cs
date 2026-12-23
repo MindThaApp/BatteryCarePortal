@@ -252,6 +252,9 @@ public sealed partial class OverviewPage : Page
             case OverviewPrimaryAction.CopyReport:
                 OnCopyReport(sender, e);
                 break;
+            case OverviewPrimaryAction.ShowMakerSteps:
+                ((App)Application.Current).ShowMakerSteps();
+                break;
         }
     }
 

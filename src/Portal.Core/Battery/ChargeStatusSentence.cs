@@ -20,6 +20,10 @@ public enum ChargeStatusKind
     ReadBackMismatch,
     PpmOwns,
     PpmUnconfirmed,
+    /// <summary>See <see cref="LimitChangeBlock.HelperOnly"/>.</summary>
+    HelperOnly,
+    /// <summary>See <see cref="LimitChangeBlock.NotReported"/>.</summary>
+    NotReported,
     BetaOff,
     NotVerified,
     ChangedElsewhere,
@@ -115,6 +119,8 @@ public static class ChargeStatusSentence
             case DeviceSupportState.NoBattery: return ChargeStatusKind.NoBattery;
             case DeviceSupportState.MonitorMode: return ChargeStatusKind.MonitorMode;
             case DeviceSupportState.OneStepMissing: return ChargeStatusKind.OneStepMissing;
+            case DeviceSupportState.HelperOnly: return ChargeStatusKind.HelperOnly;
+            case DeviceSupportState.NotReported: return ChargeStatusKind.NotReported;
         }
 
         if (!i.HasController)
@@ -143,7 +149,8 @@ public static class ChargeStatusSentence
             case WriteRefusal.OtherOwner: return ChargeStatusKind.PpmOwns;
             case WriteRefusal.OtherOwnerUnconfirmed: return ChargeStatusKind.PpmUnconfirmed;
             case WriteRefusal.BetaOff: return ChargeStatusKind.BetaOff;
-            case WriteRefusal.NoReadBack: return ChargeStatusKind.NotVerified;
+            case WriteRefusal.HelperOnly: return ChargeStatusKind.HelperOnly;
+            case WriteRefusal.NoReadBack: return ChargeStatusKind.NotReported;
             case WriteRefusal.NotDetected: return ChargeStatusKind.NotDetected;
         }
 

@@ -208,7 +208,7 @@ public class ChargeLimitControllerTests : IDisposable
     public async Task Cancelled_administrator_prompt_is_reported()
     {
         var driver = new FakeEnergyDriver { FailWritesWith = DeviceIoResult.ErrorAccessDenied };
-        var (controller, _, executor) = Lenovo(driver);
+        var (controller, _, executor) = Lenovo(driver, new WriteGateContext { HelperCanChangeLimits = true });
         executor.Result = new BatteryWritePlanResult { Ok = false, Cancelled = true };
         Assert.Equal(ChargeActionStatus.Cancelled, (await controller.SetLimitAsync(true)).Status);
     }

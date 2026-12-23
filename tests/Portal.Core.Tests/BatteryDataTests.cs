@@ -224,7 +224,7 @@ public class BackendTests
     {
         var driver = new FakeEnergyDriver { ModeWord = 1u << LenovoConservationBackend.ConservationBit, FailWritesWith = DeviceIoResult.ErrorAccessDenied };
         var executor = new RecordingExecutor();
-        var backend = new LenovoConservationBackend(LenovoWmi(), executor, driver);
+        var backend = new LenovoConservationBackend(LenovoWmi(), executor, driver) { GateContext = new WriteGateContext { HelperCanChangeLimits = true } };
         Assert.True(backend.Detect());
         Assert.Equal(60, backend.GetState().Limit);
 

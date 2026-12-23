@@ -99,6 +99,7 @@
                         <StackPanel Spacing="4">
                             <TextBlock x:Name="UnavailableTitle" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
                             <TextBlock x:Name="UnavailableText" IsTextSelectionEnabled="True" TextWrapping="Wrap" />
+                            <Button x:Name="MakerStepsButton" Margin="0,8,0,0" Click="OnMakerSteps" Visibility="Collapsed" />
                         </StackPanel>
                     </Border>
                     <Border x:Name="PpmPanel" Style="{StaticResource WelcomeCardStyle}" Visibility="Collapsed">

@@ -178,6 +178,7 @@ public sealed class ChargingNotAnsweredGuardTests
                 OriginalsState = originals,
                 LimitIsOn = limitOn,
                 LimitReportedOff = reportedOff,
+                LimitReadable = limitOn || reportedOff,
                 CanStartTopUp = canStart,
                 CanStopTopUp = canStop,
                 ValueIsActive = valueActive,
@@ -199,7 +200,8 @@ public sealed class ChargingNotAnsweredGuardTests
             ChargingPageStateView view = ChargingPageStateModel.Resolve(input);
             AssertNoWrite(view, input.ToString());
             bool controllerStates = input.SupportChecked && input.HasController
-                && input.Support is not (DeviceSupportState.NoBattery or DeviceSupportState.MonitorMode or DeviceSupportState.OneStepMissing);
+                && input.Support is not (DeviceSupportState.NoBattery or DeviceSupportState.MonitorMode or DeviceSupportState.OneStepMissing
+                    or DeviceSupportState.HelperOnly or DeviceSupportState.NotReported);
             if (controllerStates)
             {
                 Assert.True(view.State == ChargingPageState.NotAnswered, input.ToString());

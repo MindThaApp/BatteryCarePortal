@@ -2,7 +2,7 @@ using Portal.Core.Battery.Backends;
 
 namespace Portal.Core.Battery;
 
-/// <summary>The five device support states of the design (section 3).</summary>
+/// <summary>The device support states of the design (section 3).</summary>
 public enum DeviceSupportState
 {
     /// <summary>A verified model whose backend detected: the charge limit works.</summary>
@@ -15,6 +15,10 @@ public enum DeviceSupportState
     OneStepMissing,
     /// <summary>No battery at all.</summary>
     NoBattery,
+    /// <summary>The laptop has a charge limit that only the administrator helper could change, which this version's cannot: monitor features only.</summary>
+    HelperOnly,
+    /// <summary>The laptop takes a charge limit but never reports it, so the app never changes it: monitor features only.</summary>
+    NotReported,
 }
 
 /// <summary>What one backend reported during the read-only check.</summary>
@@ -22,6 +26,7 @@ public enum DeviceSupportState
 /// <param name="Detected">The gated <see cref="IChargeLimitBackend.Detect"/> result: false for an unverified device unless the user opted into beta.</param>
 /// <param name="Probed">The ungated read-only probe: the interface exists, whether or not the model is verified.</param>
 /// <param name="Beta">Detected only because of the user's beta opt-in (not verified).</param>
+/// <param name="Block">The interface exists, but this version cannot change the limit through it, whatever the user turns on.</param>
 public sealed record BackendProbe(
     string BackendId,
     string Name,
@@ -30,7 +35,8 @@ public sealed record BackendProbe(
     bool Probed,
     ChargeLimitCapabilities Capabilities,
     int? CurrentLimit,
-    bool Beta = false);
+    bool Beta = false,
+    LimitChangeBlock Block = LimitChangeBlock.None);
 
 public sealed record DeviceSupportInputs(bool BatteryPresent, DeviceIdentity Device, IReadOnlyList<BackendProbe> Backends);
 
@@ -42,6 +48,9 @@ public sealed record DeviceSupport
     public BackendProbe? Backend { get; init; }
     /// <summary>For OnTestList: the backends whose interface exists on this unverified model.</summary>
     public IReadOnlyList<BackendProbe> UnverifiedFinds { get; init; } = Array.Empty<BackendProbe>();
+    /// <summary>In the HelperOnly and NotReported states: the backend whose interface exists. It names the laptop maker's steps.</summary>
+    public BackendProbe? BlockedBy { get; init; }
+
     /// <summary>The stored beta opt-in, for display.</summary>
     public bool BetaOptIn { get; init; }
 
@@ -70,6 +79,17 @@ public static class DeviceSupportService
         BackendProbe? detected = inputs.Backends.FirstOrDefault(b => b.Detected && !b.Beta);
         if (detected is not null) return result with { State = DeviceSupportState.Supported, Backend = detected };
 
+        // Before the driver and beta causes: neither a driver nor the opt-in would help.
+        if (!inputs.Backends.Any(b => b.Detected) && inputs.Backends.FirstOrDefault(b => b.Probed && b.Block != LimitChangeBlock.None) is { } blocked)
+        {
+            return result with
+            {
+                State = blocked.Block == LimitChangeBlock.HelperOnly ? DeviceSupportState.HelperOnly : DeviceSupportState.NotReported,
+                BlockedBy = blocked,
+                UnverifiedFinds = inputs.Backends.Where(b => b.Probed && !b.Verified).ToList(),
+            };
+        }
+
         if (inputs.Backends.Any(b => b.Verified)) return result with { State = DeviceSupportState.OneStepMissing };
 
         List<BackendProbe> finds = inputs.Backends.Where(b => b.Probed).ToList();
@@ -92,7 +112,7 @@ public static class DeviceSupportService
                 bool probed = detected || (backend is ChargeLimitBackendBase b ? b.ProbeForDiagnostics() : false);
                 int? limit = detected ? backend.GetState().Limit : null;
                 bool beta = detected && !simulated && !verified;
-                probes.Add(new BackendProbe(backend.Id, backend.Name, verified || simulated, detected, probed, backend.Capabilities, limit, beta));
+                probes.Add(new BackendProbe(backend.Id, backend.Name, verified || simulated, detected, probed, backend.Capabilities, limit, beta, probed && !detected ? BlockOf(backend) : LimitChangeBlock.None));
             }
             catch (Exception)
             {
@@ -101,6 +121,13 @@ public static class DeviceSupportService
         }
         return probes;
     }
+
+    private static LimitChangeBlock BlockOf(IChargeLimitBackend backend) => backend switch
+    {
+        ChargeLimitBackendBase { FirmwareReportsState: false } => LimitChangeBlock.NotReported,
+        ChargeLimitBackendBase { HelperOnly: true } => LimitChangeBlock.HelperOnly,
+        _ => LimitChangeBlock.None,
+    };
 
     /// <summary>Checks this machine. With the simulated battery on, the simulated backend is the only candidate.</summary>
     public static DeviceSupport Check(BatterySnapshot snapshot, bool betaOptIn = false, IWmiReader? wmi = null) =>
@@ -134,7 +161,11 @@ public static class DeviceSupportService
     public static DeviceSupport CheckSimulated(BatterySnapshot snapshot, WriteGateContext gate, FakeChargeLimitBackend fake, out IChargeLimitBackend? backend)
     {
         var fakeDevice = new DeviceIdentity("Simulated", "Simulated laptop", string.Empty, string.Empty);
-        DeviceSupport support = Classify(new DeviceSupportInputs(snapshot.Present, fakeDevice, Gather([fake], fakeDevice)), SafeBeta(gate));
+        // Check runs only: a laptop whose limit this version cannot change. As on a real one, no controller exists then.
+        IReadOnlyList<BackendProbe> probes = fake.SimulatedBlock is { } blocked
+            ? [new BackendProbe(blocked.BackendId, fake.Name, false, false, true, fake.Capabilities, null, Block: blocked.Block)]
+            : Gather([fake], fakeDevice);
+        DeviceSupport support = Classify(new DeviceSupportInputs(snapshot.Present, fakeDevice, probes), SafeBeta(gate));
         backend = support.ChargeLimitAvailable ? fake : null;
         return support;
     }
