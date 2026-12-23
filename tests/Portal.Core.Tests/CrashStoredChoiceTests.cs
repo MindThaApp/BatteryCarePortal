@@ -122,6 +122,71 @@ public sealed class CrashStoredChoiceTests : IDisposable
     }
 
     [Fact]
+    public void A_file_seen_locked_and_then_missing_is_unreadable_and_a_later_change_stores_off()
+    {
+        File.WriteAllText(_store.Path, """{"SendCrashReports":true}""");
+        using (new FileStream(_store.Path, FileMode.Open, FileAccess.Read, FileShare.None)) Assert.False(_store.Load().SendCrashReports);
+        File.Delete(_store.Path);
+
+        Assert.Equal(StoredCrashChoice.Unreadable, _store.ReadCrashChoice());
+        Assert.False(_store.Load().SendCrashReports);
+        _store.Update(s => s.NotifyPlugIn = false);
+
+        AssertOffAtTheNextStart();
+    }
+
+    [Theory]
+    [InlineData("true")]
+    [InlineData("false")]
+    public void A_lock_never_changes_what_is_stored(string stored)
+    {
+        File.WriteAllText(_store.Path, $$"""{"SendCrashReports":{{stored}}, "NotifyPlugIn":true}""");
+        byte[] before = File.ReadAllBytes(_store.Path);
+        using (new FileStream(_store.Path, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            Assert.False(_store.Load().SendCrashReports);
+            Assert.Equal(StoredCrashChoice.Unreadable, _store.ReadCrashChoice());
+            Assert.ThrowsAny<IOException>(() => _store.Update(s => s.NotifyPlugIn = false));
+        }
+        Assert.Equal(before, File.ReadAllBytes(_store.Path));
+
+        _store.Update(s => s.NotifyPlugIn = false);
+
+        Assert.Equal(stored == "true" ? StoredCrashChoice.On : StoredCrashChoice.Off, _store.ReadCrashChoice());
+    }
+
+    [Fact]
+    public void One_read_gives_the_settings_and_the_choice()
+    {
+        File.WriteAllText(_store.Path, """{"SendCrashReports":true,"NotifyPlugIn":false}""");
+
+        BatterySettings settings = _store.Load(out CrashChoiceRead crash);
+
+        Assert.False(settings.NotifyPlugIn);
+        Assert.Equal(new CrashChoiceRead(StoredCrashChoice.On, AtomicJsonFile.ReadStatus.Ok), crash);
+    }
+
+    [Fact]
+    public void The_store_tells_of_every_read_that_was_not_stopped_by_a_lock()
+    {
+        int told = 0;
+        _store.FileWasRead += () => told++;
+        _store.Load();
+        _store.LoadLastGood();
+        _store.Update(s => s.NotifyPlugIn = false);
+        Assert.Equal(3, told);
+        using (new FileStream(_store.Path, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            _store.Load();
+            _store.LoadLastGood();
+            Assert.ThrowsAny<IOException>(() => _store.Update(s => s.NotifyPlugIn = true));
+        }
+        // The look for the choice itself does not count, so it never starts another one.
+        _store.ReadCrash();
+        Assert.Equal(3, told);
+    }
+
+    [Fact]
     public void An_unreadable_choice_comes_with_how_the_file_could_be_read()
     {
         Assert.Equal(new CrashChoiceRead(StoredCrashChoice.NeverChosen, AtomicJsonFile.ReadStatus.Missing), _store.ReadCrash());
@@ -158,21 +223,26 @@ public sealed class CrashStoredChoiceTests : IDisposable
     public void An_unreadable_choice_stops_reporting_stores_nothing_and_lasts_until_the_user_chooses()
     {
         var steps = new List<string>();
-        var choice = new CrashReportChoice(on => steps.Add(on ? "start" : "stop"), on => steps.Add(on ? "save on" : "save off"));
+        var stored = new CrashChoiceRead(StoredCrashChoice.Unreadable, AtomicJsonFile.ReadStatus.Damaged);
+        var choice = new CrashReportChoice(on => steps.Add(on ? "start" : "stop"), on => steps.Add(on ? "save on" : "save off"), () => stored);
 
-        choice.Note(StoredCrashChoice.Unreadable);
-        // A later read of a file another change has rewritten does not count as the user's choice.
-        choice.Note(StoredCrashChoice.Off);
+        choice.Refresh();
+        // A later read of a file another change has rewritten does not count as the user's choice, whatever it says.
+        foreach (StoredCrashChoice later in new[] { StoredCrashChoice.Off, StoredCrashChoice.On, StoredCrashChoice.NeverChosen })
+        {
+            stored = new CrashChoiceRead(later, AtomicJsonFile.ReadStatus.Ok);
+            choice.Refresh();
+        }
 
         Assert.Equal(["stop"], steps);
         Assert.True(choice.Unreadable);
-        Assert.False(choice.Shown(stored: true));
+        Assert.False(choice.IsOn);
 
         choice.Set(true);
 
         Assert.Equal(["stop", "save on", "start"], steps);
         Assert.False(choice.Unreadable);
-        Assert.True(choice.Shown(stored: true));
+        Assert.True(choice.IsOn);
     }
 
     [Theory]
@@ -182,9 +252,9 @@ public sealed class CrashStoredChoiceTests : IDisposable
     public void A_readable_choice_changes_nothing(StoredCrashChoice stored)
     {
         var steps = new List<string>();
-        var choice = new CrashReportChoice(on => steps.Add("apply"), on => steps.Add("save"));
+        var choice = new CrashReportChoice(on => steps.Add("apply"), on => steps.Add("save"), () => new CrashChoiceRead(stored, AtomicJsonFile.ReadStatus.Ok));
 
-        choice.Note(stored);
+        choice.Refresh();
 
         Assert.Empty(steps);
         Assert.False(choice.Unreadable);

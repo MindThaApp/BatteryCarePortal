@@ -16,6 +16,7 @@ internal static class CrashReporting
 {
     private static readonly object Gate = new();
     private static Running? _running;
+    private static bool _ended;
 
     // Null in the app. The tests set it to put a transport of their own in place of the network before the SDK starts.
     internal static Action<SentryOptions>? OptionsForTests;
@@ -40,6 +41,8 @@ internal static class CrashReporting
     {
         lock (Gate)
         {
+            // A late read of the setting must not start it again while the app quits.
+            if (_ended) return;
             bool run = CrashReportPolicy.MayReport(CrashReportConfig.Dsn, userOptedIn || TestOverride, Blocked);
             if (run == (_running is not null)) return;
             if (!run)
@@ -120,15 +123,22 @@ internal static class CrashReporting
         catch (Exception) { }
     }
 
-    /// <summary>On quit: lets a pending event leave (bounded) and stops the SDK.</summary>
+    /// <summary>On quit: lets a pending event leave (bounded) and stops the SDK. Final: nothing starts it again in this run.</summary>
     public static void Shutdown()
     {
         lock (Gate)
         {
+            _ended = true;
             if (_running is null) return;
             try { SentrySdk.Flush(TimeSpan.FromSeconds(2)); } catch (Exception) { }
             Stop();
         }
+    }
+
+    // The tests share one process, and each of them is a run of its own.
+    internal static void NewRunForTests()
+    {
+        lock (Gate) _ended = false;
     }
 
     // The user's off: first nothing more may be sent, then the library stops without waiting for its queue or the network.

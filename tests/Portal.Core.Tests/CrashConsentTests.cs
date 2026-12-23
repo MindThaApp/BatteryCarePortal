@@ -26,6 +26,7 @@ public sealed class CrashConsentTests : IDisposable
     {
         foreach (string variable in Variables) Environment.SetEnvironmentVariable(variable, null);
         Directory.CreateDirectory(_folder);
+        CrashReporting.NewRunForTests();
         CrashReporting.OptionsForTests = options =>
         {
             // The library's own transport stays; only the network under it is replaced.
@@ -140,7 +141,7 @@ public sealed class CrashConsentTests : IDisposable
         {
             runningWhileSaving = CrashReporting.IsRunning;
             Crash("WhileSaving");
-        });
+        }, () => new CrashChoiceRead(StoredCrashChoice.On, AtomicJsonFile.ReadStatus.Ok));
 
         choice.Set(false);
 
@@ -158,8 +159,9 @@ public sealed class CrashConsentTests : IDisposable
         {
             if (fail) throw new IOException("The file is in use.");
             store.Update(s => s.SendCrashReports = on);
-        });
-        CrashReporting.Apply(userOptedIn: true);
+        }, store.ReadCrash);
+        choice.Start(store.ReadCrash);
+        Assert.True(CrashReporting.IsRunning);
 
         choice.Set(false);
         Crash("AfterFailedSwitchOff");
@@ -170,7 +172,10 @@ public sealed class CrashConsentTests : IDisposable
         Assert.Equal("The file is in use.", choice.Error);
         // The stored choice still says on; the switch shows what is true now.
         Assert.True(store.Load().SendCrashReports);
-        Assert.False(choice.Shown(store.Load().SendCrashReports));
+        Assert.False(choice.IsOn);
+        // A page that opens now reads that "on" and starts nothing.
+        choice.Refresh();
+        Assert.False(CrashReporting.IsRunning);
 
         fail = false;
         choice.Retry();
@@ -184,7 +189,8 @@ public sealed class CrashConsentTests : IDisposable
     [Fact]
     public void When_saving_the_switch_on_fails_the_library_is_not_started()
     {
-        var choice = new CrashReportChoice(CrashReporting.Apply, _ => throw new IOException("The file is in use."));
+        var choice = new CrashReportChoice(CrashReporting.Apply, _ => throw new IOException("The file is in use."),
+            () => new CrashChoiceRead(StoredCrashChoice.Off, AtomicJsonFile.ReadStatus.Ok));
 
         choice.Set(true);
         Crash("NotSwitchedOn");
@@ -192,14 +198,14 @@ public sealed class CrashConsentTests : IDisposable
         Assert.False(CrashReporting.IsRunning);
         Assert.Empty(_network.Sent);
         Assert.Equal(CrashChoiceState.OnNotSaved, choice.State);
-        Assert.False(choice.Shown(false));
+        Assert.False(choice.IsOn);
     }
 
     // Never chosen counts as on.
     [Fact]
     public void With_no_settings_file_a_crash_goes_out()
     {
-        CrashReporting.Apply(new BatterySettingsStore(_folder).LoadLastGood().SendCrashReports);
+        StartWith(new BatterySettingsStore(_folder));
         Crash("NeverChosen");
 
         Assert.True(CrashReporting.IsRunning);
@@ -215,14 +221,77 @@ public sealed class CrashConsentTests : IDisposable
         AssertNothingGoesOut(store);
     }
 
-    // When reading throws, the start does not reach Apply: the setting is read inside the same try.
     [Fact]
     public void A_setting_that_throws_leaves_the_library_stopped()
     {
-        var lines = File.ReadAllLines(Path.Combine(RepoRoot(), "src", "BatteryCarePortal.App", "App.xaml.cs"));
-        Assert.Contains(lines, line => line.Trim() == "try { CrashReporting.Apply(AppServices.Settings.LoadLastGood().SendCrashReports); } catch (Exception) { }");
+        var store = new BatterySettingsStore(_folder);
+        CrashReportChoice choice = NewChoice(store);
 
+        choice.Start(() => throw new InvalidOperationException("The setting cannot be read."));
         Crash("NeverStarted");
+
+        Assert.False(CrashReporting.IsRunning);
+        Assert.Empty(_network.Sent);
+        Assert.False(choice.IsOn);
+        Assert.True(choice.Unreadable);
+    }
+
+    [Theory]
+    [InlineData("""{"SendCrashReports":true}""", true)]
+    [InlineData("""{"NotifyPlugIn":false}""", true)]
+    [InlineData("""{"SendCrashReports":false}""", false)]
+    [InlineData("""{"SendCrashReports":"yes"}""", false)]
+    [InlineData("""{"Version":2,"SendCrashReports":7}""", false)]
+    public void The_stored_choice_decides_at_the_start(string content, bool sends)
+    {
+        var store = new BatterySettingsStore(_folder);
+        File.WriteAllText(store.Path, content);
+
+        CrashReportChoice choice = StartWith(store);
+        Crash("AtTheStart");
+
+        Assert.Equal(sends, CrashReporting.IsRunning);
+        Assert.Equal(sends, choice.IsOn);
+        Assert.Equal(sends, _network.Sent.Any(sent => sent.Contains("AtTheStart", StringComparison.Ordinal)));
+    }
+
+    [Fact]
+    public async Task A_lock_at_the_start_sends_nothing_until_the_stored_on_can_be_read()
+    {
+        var store = new BatterySettingsStore(_folder);
+        store.Update(s => s.SendCrashReports = true);
+        var pause = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var choice = new CrashReportChoice(CrashReporting.Apply, _ => { }, store.ReadCrash, _ => pause.Task);
+        using (new FileStream(store.Path, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            choice.Start(store.ReadCrash);
+            Crash("WhileLocked");
+            Assert.False(CrashReporting.IsRunning);
+        }
+
+        pause.SetResult();
+        await choice.Retrying.WaitAsync(TimeSpan.FromSeconds(10));
+        Crash("AfterTheLock");
+
+        Assert.True(CrashReporting.IsRunning);
+        Assert.DoesNotContain(_network.Sent, sent => sent.Contains("WhileLocked", StringComparison.Ordinal));
+        Assert.Contains(_network.Sent, sent => sent.Contains("AfterTheLock", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public async Task After_quitting_a_late_read_does_not_start_the_library_again()
+    {
+        var store = new BatterySettingsStore(_folder);
+        store.Update(s => s.SendCrashReports = true);
+        var pause = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var choice = new CrashReportChoice(CrashReporting.Apply, _ => { }, store.ReadCrash, _ => pause.Task);
+        using (new FileStream(store.Path, FileMode.Open, FileAccess.Read, FileShare.None)) choice.Start(store.ReadCrash);
+
+        CrashReporting.Shutdown();
+        pause.SetResult();
+        await choice.Retrying.WaitAsync(TimeSpan.FromSeconds(10));
+        CrashReporting.Apply(userOptedIn: true);
+        Crash("AfterQuitting");
 
         Assert.False(CrashReporting.IsRunning);
         Assert.Empty(_network.Sent);
@@ -239,10 +308,24 @@ public sealed class CrashConsentTests : IDisposable
         Assert.Empty(_network.Sent);
     }
 
-    // As the app starts: the stored setting decides.
+    private static CrashReportChoice NewChoice(BatterySettingsStore store) =>
+        new(CrashReporting.Apply, on => store.Update(s => s.SendCrashReports = on), store.ReadCrash);
+
+    // As the app starts: one read of the settings decides.
+    private static CrashReportChoice StartWith(BatterySettingsStore store)
+    {
+        CrashReportChoice choice = NewChoice(store);
+        choice.Start(() =>
+        {
+            store.Load(out CrashChoiceRead crash);
+            return crash;
+        });
+        return choice;
+    }
+
     private void AssertNothingGoesOut(BatterySettingsStore store)
     {
-        CrashReporting.Apply(store.LoadLastGood().SendCrashReports);
+        StartWith(store);
         Crash("SettingNotReadable");
 
         Assert.False(CrashReporting.IsRunning);
@@ -253,13 +336,6 @@ public sealed class CrashConsentTests : IDisposable
     {
         CrashReporting.CaptureCrash(new InvalidOperationException(marker), "Application.UnhandledException", handled: true);
         SentrySdk.Flush(TimeSpan.FromSeconds(5));
-    }
-
-    private static string RepoRoot()
-    {
-        string? dir = AppContext.BaseDirectory;
-        while (dir is not null && !Directory.Exists(Path.Combine(dir, "src", "BatteryCarePortal.App"))) dir = Path.GetDirectoryName(dir);
-        return dir ?? throw new DirectoryNotFoundException("Repository root not found.");
     }
 
     private sealed class Recording : HttpMessageHandler

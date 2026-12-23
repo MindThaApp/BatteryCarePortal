@@ -18,7 +18,21 @@ public sealed class CrashReportChoiceTests
         {
             _steps.Add(on ? "save on" : "save off");
             if (_saveFails) throw new IOException("The file is in use.");
-        });
+        },
+        () => StoredOn);
+
+    private static CrashChoiceRead StoredOn => new(StoredCrashChoice.On, AtomicJsonFile.ReadStatus.Ok);
+
+    /// <summary>As in the app: the run starts with a stored "on".</summary>
+    private CrashReportChoice StartedOn()
+    {
+        CrashReportChoice choice = Choice();
+        choice.Start(() => StoredOn);
+        Assert.True(choice.IsOn);
+        Assert.Equal(["start"], _steps);
+        _steps.Clear();
+        return choice;
+    }
 
     [Fact]
     public void Off_stops_first_and_then_saves()
@@ -40,13 +54,17 @@ public sealed class CrashReportChoiceTests
     public void A_failed_save_of_off_has_stopped_and_keeps_the_switch_off()
     {
         _saveFails = true;
-        CrashReportChoice choice = Choice();
+        CrashReportChoice choice = StartedOn();
 
         choice.Set(false);
 
         Assert.Equal(["stop", "save off"], _steps);
         Assert.Equal(CrashChoiceState.OffNotSaved, choice.State);
-        Assert.False(choice.Shown(stored: true));
+        Assert.False(choice.IsOn);
+        // A page that opens reads the stored "on"; the switch off stands.
+        choice.Refresh();
+        Assert.False(choice.IsOn);
+        Assert.Equal(["stop", "save off"], _steps);
     }
 
     [Fact]
@@ -59,6 +77,7 @@ public sealed class CrashReportChoiceTests
 
         Assert.Equal(["save on"], _steps);
         Assert.Equal(CrashChoiceState.OnNotSaved, choice.State);
+        Assert.False(choice.IsOn);
     }
 
     // Reports were switched off for this run; a failed switch back on changes nothing about that.
@@ -66,13 +85,13 @@ public sealed class CrashReportChoiceTests
     public void A_failed_switch_on_after_a_failed_switch_off_stays_off()
     {
         _saveFails = true;
-        CrashReportChoice choice = Choice();
+        CrashReportChoice choice = StartedOn();
         choice.Set(false);
 
         choice.Set(true);
 
         Assert.Equal(CrashChoiceState.OffNotSaved, choice.State);
-        Assert.False(choice.Shown(stored: true));
+        Assert.False(choice.IsOn);
         Assert.DoesNotContain("start", _steps);
     }
 
@@ -89,7 +108,9 @@ public sealed class CrashReportChoiceTests
 
         Assert.Equal(["stop", "save off"], _steps);
         Assert.Equal(CrashChoiceState.AsStored, choice.State);
-        Assert.True(choice.Shown(stored: true));
+        Assert.False(choice.IsOn);
+        choice.Set(true);
+        Assert.True(choice.IsOn);
     }
 
     [Fact]

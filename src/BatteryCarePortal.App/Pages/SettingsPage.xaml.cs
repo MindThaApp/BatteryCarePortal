@@ -99,8 +99,8 @@ public sealed partial class SettingsPage : Page
             NotifyPlugInSwitch.IsOn = settings.NotifyPlugIn;
             NotifyPlugInSwitch.Header = string.Format(Strings.Get("SettingsNotifyPlugIn"), settings.LowReminderPercent);
             NotifyTopUpSwitch.IsOn = settings.NotifyTopUpFinished;
-            AppServices.CrashChoice.Note(AppServices.Settings.ReadCrashChoice());
-            CrashSwitch.IsOn = AppServices.CrashChoice.Shown(settings.SendCrashReports);
+            AppServices.CrashChoice.Refresh();
+            CrashSwitch.IsOn = AppServices.CrashChoice.IsOn;
             ShowAppearance(settings.Appearance);
         }
         catch (Exception ex)

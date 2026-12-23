@@ -46,11 +46,19 @@ public partial class App : Application
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
         AppComposition.Log("launched");
-        try { CrashReporting.Apply(AppServices.Settings.LoadLastGood().SendCrashReports); } catch (Exception) { }
-        // Before anything saves settings: a choice that cannot be read is remembered for this run, so Settings can say why.
-        try { AppServices.CrashChoice.Note(AppServices.Settings.ReadCrashChoice()); } catch (Exception) { }
+        // One read, before anything saves settings: it decides about crash reports and gives the accent.
+        BatterySettings? stored = null;
+        try
+        {
+            AppServices.CrashChoice.Start(() =>
+            {
+                stored = AppServices.Settings.Load(out CrashChoiceRead crash);
+                return crash;
+            });
+        }
+        catch (Exception) { }
         // The accent dictionary exists before the first window; later accent changes only recolour its brushes.
-        try { AppAppearance.PrepareAccent(AppServices.Settings.Load().Appearance.Accent); } catch (Exception) { }
+        try { if (stored is not null) AppAppearance.PrepareAccent(stored.Appearance.Accent); } catch (Exception) { }
         AppComposition.Log("creating the main window");
         _mainWindow = new MainWindow();
         AppComposition.Log("creating the tray flyout");

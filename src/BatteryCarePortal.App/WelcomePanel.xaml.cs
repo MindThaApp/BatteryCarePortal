@@ -133,8 +133,8 @@ public sealed partial class WelcomePanel : UserControl
         _ring.Set(snap.Percent, null, snap.IsCharging);
         BatterySettings settings = AppServices.Settings.Load();
         NotifySwitch.IsOn = settings.NotifyWhenLimitReached || settings.NotifyPlugIn || settings.NotifyTopUpFinished;
-        AppServices.CrashChoice.Note(AppServices.Settings.ReadCrashChoice());
-        CrashSwitch.IsOn = AppServices.CrashChoice.Shown(settings.SendCrashReports);
+        AppServices.CrashChoice.Refresh();
+        CrashSwitch.IsOn = AppServices.CrashChoice.IsOn;
         ShowCrashChoice();
         await LoadStartupStateAsync();
         _loading = false;
@@ -608,7 +608,7 @@ public sealed partial class WelcomePanel : UserControl
         CrashInfo.ActionButton = null;
         CrashInfo.Content = null;
         if (choice.State == CrashChoiceState.AsStored && !choice.Unreadable) return;
-        SetCrashTickQuietly(choice.Shown(AppServices.Settings.Load().SendCrashReports));
+        SetCrashTickQuietly(choice.IsOn);
         CrashInfo.Severity = InfoBarSeverity.Error;
         if (choice.State == CrashChoiceState.OffNotSaved)
         {
@@ -616,7 +616,7 @@ public sealed partial class WelcomePanel : UserControl
             CrashInfo.ActionButton = CrashNotice.TryAgain(() =>
             {
                 choice.Retry();
-                SetCrashTickQuietly(choice.Shown(AppServices.Settings.Load().SendCrashReports));
+                SetCrashTickQuietly(choice.IsOn);
                 ShowCrashChoice();
             });
         }
