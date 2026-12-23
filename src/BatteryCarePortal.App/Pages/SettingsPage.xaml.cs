@@ -15,6 +15,8 @@ public sealed partial class SettingsPage : Page
     private string? _loadError;
     private string? _saveError;
     private SettingsPageStateModel? _stateModel;
+    // Locked while the values on screen may be defaults that stand in for a file that could not be opened.
+    private CrashChoiceProblem _shownProblem;
 
     public SettingsPage()
     {
@@ -96,7 +98,7 @@ public sealed partial class SettingsPage : Page
         _updating = true;
         try
         {
-            BatterySettings settings = AppServices.Settings.Load();
+            BatterySettings settings = AppServices.Settings.Load(out CrashChoiceRead read);
             _loadError = null;
             _betaOptIn = settings.BetaOtherBrandsOptIn;
             _isDefaultAppearance = settings.Appearance.IsDefault;
@@ -107,6 +109,7 @@ public sealed partial class SettingsPage : Page
             NotifyTopUpSwitch.IsOn = settings.NotifyTopUpFinished;
             AppServices.CrashChoice.Refresh();
             CrashSwitch.IsOn = AppServices.CrashChoice.IsOn;
+            _shownProblem = read.File == AtomicJsonFile.ReadStatus.Locked ? CrashChoiceProblem.Locked : AppServices.CrashChoice.View.Problem;
             ShowAppearance(settings.Appearance);
         }
         catch (Exception ex)
@@ -232,15 +235,16 @@ public sealed partial class SettingsPage : Page
     private void OnAppearanceChanged(object sender, SelectionChangedEventArgs e)
     {
         if (_updating) return;
+        // Only the box that changed is saved: the others may show defaults.
         SaveAppearance(a =>
         {
-            a.Theme = (Portal.Core.Theming.ThemeChoice)Choice(ThemeCombo);
-            a.Accent = (Portal.Core.Theming.AccentChoice)Choice(AccentCombo);
-            a.Material = (Portal.Core.Theming.MaterialChoice)Choice(MaterialCombo);
-            a.Corners = (Portal.Core.Theming.CornerChoice)Choice(CornersCombo);
-            a.Density = (Portal.Core.Theming.DensityChoice)Choice(DensityCombo);
-            a.Motion = (Portal.Core.Theming.MotionChoice)Choice(MotionCombo);
-            a.TextSize = (Portal.Core.Theming.TextSizeChoice)Choice(TextSizeCombo);
+            if (sender == ThemeCombo) a.Theme = (Portal.Core.Theming.ThemeChoice)Choice(ThemeCombo);
+            else if (sender == AccentCombo) a.Accent = (Portal.Core.Theming.AccentChoice)Choice(AccentCombo);
+            else if (sender == MaterialCombo) a.Material = (Portal.Core.Theming.MaterialChoice)Choice(MaterialCombo);
+            else if (sender == CornersCombo) a.Corners = (Portal.Core.Theming.CornerChoice)Choice(CornersCombo);
+            else if (sender == DensityCombo) a.Density = (Portal.Core.Theming.DensityChoice)Choice(DensityCombo);
+            else if (sender == MotionCombo) a.Motion = (Portal.Core.Theming.MotionChoice)Choice(MotionCombo);
+            else if (sender == TextSizeCombo) a.TextSize = (Portal.Core.Theming.TextSizeChoice)Choice(TextSizeCombo);
         });
     }
 
@@ -258,7 +262,7 @@ public sealed partial class SettingsPage : Page
             AppAppearance.Apply(saved.Appearance);
             _updating = true;
             try { ShowAppearance(saved.Appearance); } finally { _updating = false; }
-            ApplyStateModel();
+            ShowAfterSave();
         }
         catch (Exception ex)
         {
@@ -271,18 +275,19 @@ public sealed partial class SettingsPage : Page
 
     private void OnNotifyToggled(object sender, RoutedEventArgs e)
     {
-        if (_updating) return;
-        bool limit = NotifyLimitSwitch.IsOn, plugIn = NotifyPlugInSwitch.IsOn, topUp = NotifyTopUpSwitch.IsOn;
+        if (_updating || sender is not ToggleSwitch toggle) return;
+        bool on = toggle.IsOn;
         try
         {
+            // Only the switch that changed is saved: the others may show defaults.
             AppServices.Settings.Update(s =>
             {
-                s.NotifyWhenLimitReached = limit;
-                s.NotifyPlugIn = plugIn;
-                s.NotifyTopUpFinished = topUp;
+                if (toggle == NotifyLimitSwitch) s.NotifyWhenLimitReached = on;
+                else if (toggle == NotifyPlugInSwitch) s.NotifyPlugIn = on;
+                else if (toggle == NotifyTopUpSwitch) s.NotifyTopUpFinished = on;
             });
             _saveError = null;
-            ApplyStateModel();
+            ShowAfterSave();
         }
         catch (Exception ex)
         {
@@ -291,10 +296,24 @@ public sealed partial class SettingsPage : Page
         }
     }
 
+    // A save that worked means the file opens again, so defaults shown for a locked file give way to the stored values.
+    private void ShowAfterSave()
+    {
+        if (_shownProblem == CrashChoiceProblem.Locked) ShowStoredValue();
+        else ApplyStateModel();
+    }
+
     // On any thread: the welcome window, or a read after a lock, changed what applies.
     private void OnCrashChoiceChanged() => DispatcherQueue.TryEnqueue(() =>
     {
         if (!IsLoaded) return;
+        CrashChoiceProblem problem = AppServices.CrashChoice.View.Problem;
+        if (SettingsPageStateModel.LockEnded(_shownProblem, problem))
+        {
+            ShowStoredValue();
+            return;
+        }
+        _shownProblem = problem;
         _updating = true;
         try { CrashSwitch.IsOn = AppServices.CrashChoice.IsOn; } finally { _updating = false; }
         ApplyStateModel();

@@ -1,10 +1,22 @@
 using Portal.Core.Battery;
+using Portal.Core.Services;
 using Xunit;
 
 namespace Portal.Core.Tests;
 
 public class SettingsPageStateModelTests
 {
+    [Theory]
+    [InlineData(CrashChoiceProblem.Locked, CrashChoiceProblem.None, true)]
+    [InlineData(CrashChoiceProblem.Locked, CrashChoiceProblem.Damaged, true)]
+    [InlineData(CrashChoiceProblem.Locked, CrashChoiceProblem.Newer, true)]
+    [InlineData(CrashChoiceProblem.Locked, CrashChoiceProblem.Locked, false)]
+    [InlineData(CrashChoiceProblem.None, CrashChoiceProblem.None, false)]
+    [InlineData(CrashChoiceProblem.None, CrashChoiceProblem.Locked, false)]
+    [InlineData(CrashChoiceProblem.Damaged, CrashChoiceProblem.None, false)]
+    public void Every_value_is_shown_again_when_a_lock_ends(CrashChoiceProblem shown, CrashChoiceProblem now, bool again) =>
+        Assert.Equal(again, SettingsPageStateModel.LockEnded(shown, now));
+
     [Fact]
     public void Build_DefaultInputs_ReturnsReadyState()
     {

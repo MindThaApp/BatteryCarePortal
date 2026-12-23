@@ -70,6 +70,13 @@ public sealed record SettingsPageStateModel(
     public bool IsCrashNotice => State is SettingsPageState.CrashOffNotSaved or SettingsPageState.CrashOffNotSavedNewer
         or SettingsPageState.CrashChoiceLocked or SettingsPageState.CrashChoiceUnreadable or SettingsPageState.CrashChoiceNewer;
 
+    /// <summary>
+    /// The page showed its values while the settings file was locked, so they may be defaults, and the lock is over:
+    /// every stored value has to be shown again, not only the crash switch.
+    /// </summary>
+    public static bool LockEnded(CrashChoiceProblem shown, CrashChoiceProblem now) =>
+        shown == CrashChoiceProblem.Locked && now != CrashChoiceProblem.Locked;
+
     private static SettingsPageState StateOf(CrashNoticeKind kind) => kind switch
     {
         CrashNoticeKind.OffNotSaved => SettingsPageState.CrashOffNotSaved,
