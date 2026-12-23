@@ -1,6 +1,9 @@
+using System.Collections.Concurrent;
 using System.Runtime.InteropServices;
+using System.Text;
 using System.Text.Json;
 using BatteryCarePortal;
+using Portal.Core.Services;
 using Sentry;
 using Sentry.Extensibility;
 using Sentry.Protocol;
@@ -11,7 +14,8 @@ namespace Portal.Core.Tests;
 
 /// <summary>
 /// Events are built by the library's own processing from real exceptions. A client of our own is used, so no SDK session
-/// starts; its transport sends nothing, it writes no files, and the event is taken before it would be queued.
+/// starts, nothing is sent and no file is written. The stripping is tested on its own, and what the app sends is tested
+/// through the callbacks it registers.
 /// </summary>
 public sealed class CrashEventDataTests
 {
@@ -99,18 +103,116 @@ public sealed class CrashEventDataTests
     }
 
     [Fact]
-    public void The_app_scrub_step_strips_the_event_data()
+    public async Task What_the_app_sends_holds_no_exception_data_and_no_user()
     {
-        string source = File.ReadAllText(Path.Combine(RepoRoot(), "src", "BatteryCarePortal.App", "CrashReporting.cs"));
-        int start = source.IndexOf("private static void Redact(SentryEvent evt)", StringComparison.Ordinal);
-        int end = source.IndexOf("private static void RedactFrames", StringComparison.Ordinal);
-        Assert.True(start >= 0 && end > start);
-        string redact = source[start..end];
+        var evt = new SentryEvent(Failure());
+        evt.User.Id = PrivateName;
+        evt.User.Username = PrivateName;
+        evt.User.Email = "nora@example.invalid";
 
-        int strip = redact.IndexOf("CrashEventData.Strip(evt);", StringComparison.Ordinal);
-        Assert.True(strip >= 0, "Redact does not strip the event data.");
-        // The placeholder address is set after the user is reset, so it stays.
-        Assert.True(redact.IndexOf("evt.User.IpAddress = \"0.0.0.0\";", StringComparison.Ordinal) > strip);
+        var (lines, _, envelopes) = await Send(evt);
+
+        Assert.Equal(1, envelopes);
+        var texts = new List<string>();
+        lines.ForEach(line => Collect(line, texts));
+        AssertNoPrivateText(texts);
+        var sent = Assert.Single(lines, line => line.TryGetProperty("exception", out _));
+        var mechanisms = sent.GetProperty("exception").GetProperty("values").EnumerateArray()
+            .Select(e => e.GetProperty("mechanism")).ToList();
+        Assert.True(mechanisms.Count >= 4);
+        Assert.All(mechanisms, m => Assert.StartsWith("0x", m.GetProperty("data").GetProperty("HResult").GetString()));
+        Assert.Contains(mechanisms, m => m.GetProperty("data").GetProperty("HResult").GetString() == "0x80004005");
+        Assert.Contains(mechanisms, m => m.TryGetProperty("handled", out var handled) && handled.ValueKind == JsonValueKind.False);
+        var user = sent.GetProperty("user");
+        Assert.False(user.TryGetProperty("id", out _));
+        Assert.False(user.TryGetProperty("username", out _));
+        Assert.False(user.TryGetProperty("email", out _));
+        Assert.Equal("0.0.0.0", user.GetProperty("ip_address").GetString());
+    }
+
+    [Fact]
+    public async Task Nothing_is_sent_when_the_scrub_step_throws()
+    {
+        var evt = new SentryEvent(Failure());
+        evt.SetExtra("broken", new ThrowsOnText());
+
+        var (_, log, envelopes) = await Send(evt);
+
+        Assert.Equal(0, envelopes);
+        // Dropped by the callback, not lost somewhere else on the way.
+        Assert.Contains(log, m => m.Contains("dropped by BeforeSend", StringComparison.Ordinal));
+    }
+
+    // A small guard only: the tests above do not run the app's own setup.
+    [Fact]
+    public void The_app_registers_these_callbacks()
+    {
+        var lines = File.ReadAllLines(Path.Combine(RepoRoot(), "src", "BatteryCarePortal.App", "CrashReporting.cs"));
+
+        Assert.Contains(lines, line => line.Trim() == "CrashCallbacks.Register(options, redactor);");
+    }
+
+    private static SentryOptions Options(ITransport transport) => new()
+    {
+        Dsn = "https://00000000000000000000000000000000@localhost/1",
+        AutoSessionTracking = false,
+        SendClientReports = false,
+        IsEnvironmentUser = false,
+        DisableFileWrite = true,
+        Transport = transport,
+    };
+
+    // Through the callbacks the app registers, to a transport that only records. No SDK session starts.
+    private static async Task<(List<JsonElement> Lines, List<string> Log, int Envelopes)> Send(SentryEvent evt)
+    {
+        var transport = new RecordingTransport();
+        var log = new RecordingLogger();
+        var options = Options(transport);
+        options.SendDefaultPii = false;
+        options.Debug = true;
+        options.DiagnosticLogger = log;
+        CrashCallbacks.Register(options, CrashReportRedactor.ForThisPc(AppContext.BaseDirectory));
+        using (var client = new SentryClient(options))
+        {
+            client.CaptureEvent(evt);
+            await client.FlushAsync(TimeSpan.FromSeconds(10));
+        }
+
+        var lines = new List<JsonElement>();
+        foreach (var line in transport.Envelopes.SelectMany(e => e.Split('\n', StringSplitOptions.RemoveEmptyEntries)))
+        {
+            using var document = JsonDocument.Parse(line);
+            lines.Add(document.RootElement.Clone());
+        }
+
+        return (lines, log.Messages.ToList(), transport.Envelopes.Count);
+    }
+
+    private sealed class RecordingTransport : ITransport
+    {
+        public ConcurrentQueue<string> Envelopes { get; } = new();
+
+        public async Task SendEnvelopeAsync(Envelope envelope, CancellationToken cancellationToken = default)
+        {
+            using var buffer = new MemoryStream();
+            await envelope.SerializeAsync(buffer, null, cancellationToken);
+            Envelopes.Enqueue(Encoding.UTF8.GetString(buffer.ToArray()));
+        }
+    }
+
+    private sealed class RecordingLogger : IDiagnosticLogger
+    {
+        public ConcurrentQueue<string> Messages { get; } = new();
+
+        public bool IsEnabled(SentryLevel level) => true;
+
+        public void Log(SentryLevel logLevel, string message, Exception? exception = null, params object?[] args) =>
+            Messages.Enqueue(message);
+    }
+
+    private sealed class ThrowsOnText
+    {
+        public override string ToString() => throw new InvalidOperationException("no text");
     }
 
     private static string RepoRoot()
@@ -142,15 +244,7 @@ public sealed class CrashEventDataTests
     private static SentryEvent Capture(Exception exception)
     {
         SentryEvent? captured = null;
-        var options = new SentryOptions
-        {
-            Dsn = "https://00000000000000000000000000000000@localhost/1",
-            AutoSessionTracking = false,
-            SendClientReports = false,
-            IsEnvironmentUser = false,
-            DisableFileWrite = true,
-            Transport = new NoTransport(),
-        };
+        var options = Options(new NoTransport());
         options.SetBeforeSend((evt, _) =>
         {
             captured = evt;
@@ -173,9 +267,10 @@ public sealed class CrashEventDataTests
         Assert.Contains(texts, t => t.Contains("garden", StringComparison.Ordinal));
     }
 
-    private static void AssertPrivateTextGone(SentryEvent evt)
+    private static void AssertPrivateTextGone(SentryEvent evt) => AssertNoPrivateText(Texts(evt));
+
+    private static void AssertNoPrivateText(List<string> texts)
     {
-        var texts = Texts(evt);
         Assert.DoesNotContain(texts, t => t.Contains("Nora", StringComparison.OrdinalIgnoreCase));
         Assert.DoesNotContain(texts, t => t.Contains("garden", StringComparison.OrdinalIgnoreCase));
         Assert.DoesNotContain(texts, t => t.Contains(PrivateName, StringComparison.Ordinal));

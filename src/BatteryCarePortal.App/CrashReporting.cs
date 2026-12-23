@@ -8,7 +8,7 @@ namespace BatteryCarePortal;
 /// <summary>
 /// Crash reports through Sentry (EU region), behind the user's opt-in. The SDK is started only while the setting is on, so an
 /// exception raised before consent (or with the setting off) is never kept and never sent later. Every event passes
-/// <see cref="BeforeSend"/>: paths, the user name and the PC name are replaced and the server name, user details and request data are dropped.
+/// <see cref="CrashCallbacks"/>: paths, the user name and the PC name are replaced and the server name, user details and request data are dropped.
 /// No tracing, no profiling, no user feedback, no battery serials or history. Never started in tests, harness runs, fake-battery
 /// mode, or when no DSN was compiled in (<c>secrets\sentry-dsn.txt</c> at build time).
 /// </summary>
@@ -16,7 +16,6 @@ internal static class CrashReporting
 {
     private static readonly object Gate = new();
     private static IDisposable? _sdk;
-    private static CrashReportRedactor? _redactor;
 
     public static bool IsRunning => _sdk is not null;
 
@@ -52,11 +51,11 @@ internal static class CrashReporting
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
     private static IDisposable Start()
     {
-        _redactor = CrashReportRedactor.ForThisPc(AppContext.BaseDirectory);
-        return SentrySdk.Init(Configure);
+        CrashReportRedactor redactor = CrashReportRedactor.ForThisPc(AppContext.BaseDirectory);
+        return SentrySdk.Init(options => Configure(options, redactor));
     }
 
-    private static void Configure(SentryOptions options)
+    private static void Configure(SentryOptions options, CrashReportRedactor redactor)
     {
         options.Dsn = CrashReportConfig.Dsn;
         options.Debug = false;
@@ -74,10 +73,7 @@ internal static class CrashReporting
         options.ShutdownTimeout = TimeSpan.FromSeconds(2);
         // Unobserved task exceptions are captured by our own handler, as handled.
         options.DisableUnobservedTaskExceptionCapture();
-        options.SetBeforeSend(BeforeSend);
-        options.SetBeforeBreadcrumb(RedactBreadcrumb);
-        options.SetBeforeSendTransaction(static _ => null);
-        options.SetBeforeSendFeedback(static _ => null);
+        CrashCallbacks.Register(options, redactor);
     }
 
     private static string AppVersion()
@@ -142,83 +138,4 @@ internal static class CrashReporting
         return id == SentryId.Empty ? 4 : 0;
     }
 #endif
-
-    private static SentryEvent? BeforeSend(SentryEvent evt, SentryHint hint)
-    {
-        try
-        {
-            hint.Attachments.Clear();
-            Redact(evt);
-            return evt;
-        }
-        catch (Exception)
-        {
-            // Unsure what is in it: it does not go.
-            return null;
-        }
-    }
-
-    private static Breadcrumb? RedactBreadcrumb(Breadcrumb crumb)
-    {
-        try
-        {
-            CrashReportRedactor redactor = _redactor!;
-            var data = crumb.Data?.ToDictionary(static p => p.Key, p => redactor.Redact(p.Value) ?? string.Empty);
-            return new Breadcrumb(redactor.Redact(crumb.Message) ?? string.Empty, crumb.Type ?? "default", data, crumb.Category, crumb.Level);
-        }
-        catch (Exception) { return null; }
-    }
-
-    private static void Redact(SentryEvent evt)
-    {
-        CrashReportRedactor r = _redactor!;
-        evt.ServerName = null;
-        CrashEventData.Strip(evt);
-        // An explicit placeholder stops the server inferring a location from the sending connection.
-        evt.User.IpAddress = "0.0.0.0";
-        evt.Contexts.Device.Name = null;
-        evt.Contexts.Device.Timezone = null;
-        evt.Contexts.Device.BootTime = null;
-        evt.Request = new SentryRequest();
-        evt.TransactionName = r.Redact(evt.TransactionName);
-        evt.Logger = r.Redact(evt.Logger);
-        if (evt.Message is { } message)
-        {
-            message.Message = r.Redact(message.Message);
-            message.Formatted = r.Redact(message.Formatted);
-            message.Params = null;
-        }
-
-        foreach (SentryException exception in evt.SentryExceptions ?? [])
-        {
-            exception.Value = r.Redact(exception.Value);
-            RedactFrames(r, exception.Stacktrace);
-        }
-        foreach (SentryThread thread in evt.SentryThreads ?? [])
-        {
-            thread.Name = r.Redact(thread.Name);
-            RedactFrames(r, thread.Stacktrace);
-        }
-        foreach (DebugImage image in evt.DebugImages ?? [])
-        {
-            image.CodeFile = r.Redact(image.CodeFile);
-            image.DebugFile = r.Redact(image.DebugFile);
-        }
-        foreach ((string key, object? value) in evt.Extra.ToList())
-            evt.SetExtra(key, value?.ToString() is { } text ? r.Redact(text) : null);
-        foreach ((string key, string value) in evt.Tags.ToList())
-            evt.SetTag(key, r.Redact(value) ?? string.Empty);
-    }
-
-    private static void RedactFrames(CrashReportRedactor r, SentryStackTrace? stack)
-    {
-        foreach (SentryStackFrame frame in stack?.Frames ?? [])
-        {
-            frame.FileName = r.Redact(frame.FileName);
-            frame.AbsolutePath = r.Redact(frame.AbsolutePath);
-            frame.ContextLine = r.Redact(frame.ContextLine);
-            frame.Package = r.Redact(frame.Package);
-            frame.Vars.Clear();
-        }
-    }
 }
