@@ -94,11 +94,14 @@ public sealed class ChargeClickHangTests : IDisposable
 
         // The user clicks another surface while the laptop does not answer.
         Task<ChargeActionResult> click = Click(during);
-        await Task.WhenAny(click, Task.Delay(300));
+        // It has its answer while the write still hangs. A fixed short wait is not enough: on a loaded PC the click could
+        // start only after the hang had ended, when it may write.
+        await Task.WhenAny(click, Task.Delay(TimeSpan.FromSeconds(30)));
+        Assert.True(click.IsCompleted, "The click waited for the hanging write.");
+        Assert.False(running.IsCompleted);
 
         _battery.Backend.AnswerHungWrites();
         await running.WaitAsync(Wait);
-        await Task.WhenAny(click, Task.Delay(Wait));
         await Task.Delay(300);
 
         Assert.Equal(1, Volatile.Read(ref _writesStarted));
