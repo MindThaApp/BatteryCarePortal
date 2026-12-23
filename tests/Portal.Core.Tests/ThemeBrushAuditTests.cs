@@ -132,8 +132,7 @@ public sealed class ThemeBrushAuditTests
 
         Assert.DoesNotContain("t.Foreground = Secondary();", source, StringComparison.Ordinal);
         Assert.Contains("ThemeResources.Bind(t, TextBlock.ForegroundProperty, \"TextFillColorSecondaryBrush\")", source, StringComparison.Ordinal);
-        Assert.Contains("HighContrastChanged +=", source, StringComparison.Ordinal);
-        Assert.Contains("HighContrastChanged -=", source, StringComparison.Ordinal);
+        Assert.Contains("HighContrastWatcher.FollowWhileLoaded(this, Draw);", source, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -145,7 +144,8 @@ public sealed class ThemeBrushAuditTests
         Assert.Contains("ThemeBrushPolicy.", source, StringComparison.Ordinal);
         Assert.Contains("public static T Bind<T>(", source, StringComparison.Ordinal);
         Assert.Contains("ActualThemeChanged", source, StringComparison.Ordinal);
-        Assert.Contains("HighContrastChanged", source, StringComparison.Ordinal);
+        Assert.Contains("HighContrastWatcher.FollowWhileLoaded(element, () => Apply(element));", source, StringComparison.Ordinal);
+        Assert.Contains("IsHighContrast => HighContrastWatcher.Read() ?? false;", source, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -155,7 +155,7 @@ public sealed class ThemeBrushAuditTests
 
         Assert.Contains("ElementTheme opposite = IsDark() ? ElementTheme.Light : ElementTheme.Dark;", source, StringComparison.Ordinal);
         Assert.DoesNotContain("wanted == ElementTheme.Dark ? ElementTheme.Light : ElementTheme.Dark", source, StringComparison.Ordinal);
-        Assert.Contains("HighContrastChanged", source, StringComparison.Ordinal);
+        Assert.Contains("HighContrastWatcher.HighContrastChanged += () => Apply(_current);", source, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -164,14 +164,13 @@ public sealed class ThemeBrushAuditTests
         string heat = ReadAppFile("Pages", "HeatProtectionPage.xaml.cs");
         Assert.Contains("ThemeResources.Brush(this, \"SystemFillColorCautionBrush\")", heat, StringComparison.Ordinal);
         Assert.Contains("ThemeResources.Brush(this, \"SystemFillColorCautionBackgroundBrush\")", heat, StringComparison.Ordinal);
-        Assert.Contains("HighContrastChanged +=", heat, StringComparison.Ordinal);
-        Assert.Contains("HighContrastChanged -=", heat, StringComparison.Ordinal);
+        Assert.Contains("HighContrastWatcher.FollowWhileLoaded(this, DrawScale);", heat, StringComparison.Ordinal);
 
         string tray = ReadAppFile("TrayFlyoutPanel.xaml.cs");
         Assert.DoesNotContain("Application.Current.Resources.TryGetValue(\"SystemAccentColor\"", tray, StringComparison.Ordinal);
         Assert.Contains("ThemeResources.Brush(t.Card, \"AccentFillColorDefaultBrush\")", tray, StringComparison.Ordinal);
         Assert.Contains("ActualThemeChanged", tray, StringComparison.Ordinal);
-        Assert.Contains("HighContrastChanged", tray, StringComparison.Ordinal);
+        Assert.Contains("HighContrastWatcher.FollowWhileLoaded(this, () => { if (IsShown) Refresh(); });", tray, StringComparison.Ordinal);
     }
 
     private static string ReadAppFile(params string[] relativeParts)

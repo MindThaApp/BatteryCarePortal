@@ -1,8 +1,6 @@
-using System.Runtime.InteropServices;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
 using Portal.Core.Theming;
-using Windows.Foundation;
 using Windows.UI;
 using Windows.UI.ViewManagement;
 
@@ -10,53 +8,23 @@ namespace BatteryCarePortal.Controls;
 
 /// <summary>
 /// Looks brushes up for an element's own theme and high-contrast state, and keeps code-built element properties bound
-/// across Loaded, ActualThemeChanged, and HighContrastChanged.
+/// across Loaded, ActualThemeChanged, and High Contrast switches.
 /// </summary>
 internal static class ThemeResources
 {
-    private static readonly AccessibilitySettings Access = new();
     private static readonly UISettings Ui = new();
 
-    public static bool IsHighContrast
-    {
-        get
-        {
-            try { return Access.HighContrast; }
-            catch (Exception) { return false; }
-        }
-    }
+    /// <summary>Read from Windows each time, so a switch while the app runs is seen.</summary>
+    public static bool IsHighContrast => HighContrastWatcher.Read() ?? false;
 
-    /// <summary>Sets <paramref name="property"/> to the named brush now, and re-applies on Loaded, ActualThemeChanged, and HighContrastChanged.</summary>
+    /// <summary>Sets <paramref name="property"/> to the named brush now, and re-applies on Loaded, ActualThemeChanged, and High Contrast switches.</summary>
     public static T Bind<T>(T element, DependencyProperty property, string key) where T : FrameworkElement
     {
         void Apply(FrameworkElement target) => target.SetValue(property, Brush(target, key));
 
-        bool contrastHooked = false;
-        TypedEventHandler<AccessibilitySettings, object> onContrast = (_, _) =>
-            element.DispatcherQueue?.TryEnqueue(() => Apply(element));
-
-        void HookContrast()
-        {
-            if (contrastHooked) return;
-            try { Access.HighContrastChanged += onContrast; contrastHooked = true; }
-            catch (COMException) { }
-        }
-
-        void UnhookContrast()
-        {
-            if (!contrastHooked) return;
-            try { Access.HighContrastChanged -= onContrast; }
-            catch (COMException) { }
-            contrastHooked = false;
-        }
-
         Apply(element);
-        element.Loaded += (s, _) =>
-        {
-            HookContrast();
-            Apply((FrameworkElement)s);
-        };
-        element.Unloaded += (_, _) => UnhookContrast();
+        HighContrastWatcher.FollowWhileLoaded(element, () => Apply(element));
+        element.Loaded += (s, _) => Apply((FrameworkElement)s);
         element.ActualThemeChanged += (s, _) => Apply((FrameworkElement)s);
         return element;
     }

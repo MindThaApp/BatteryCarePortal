@@ -28,19 +28,15 @@ public sealed partial class HeatProtectionPage : Page
         NotActiveText.Text = Strings.Get("HeatNotActive");
         Scale.SizeChanged += (_, _) => DrawScale();
         ActualThemeChanged += (_, _) => DrawScale();
-        var access = new Windows.UI.ViewManagement.AccessibilitySettings();
-        Windows.Foundation.TypedEventHandler<Windows.UI.ViewManagement.AccessibilitySettings, object> onContrast =
-            (_, _) => _dispatcher.TryEnqueue(DrawScale);
+        HighContrastWatcher.FollowWhileLoaded(this, DrawScale);
         Loaded += (_, _) =>
         {
-            try { access.HighContrastChanged += onContrast; } catch (System.Runtime.InteropServices.COMException) { }
             AppServices.Battery.SnapshotChanged += OnSnapshotChanged;
             AppServices.SupportChanged += Refresh;
             Refresh();
         };
         Unloaded += (_, _) =>
         {
-            try { access.HighContrastChanged -= onContrast; } catch (System.Runtime.InteropServices.COMException) { }
             AppServices.Battery.SnapshotChanged -= OnSnapshotChanged;
             AppServices.SupportChanged -= Refresh;
         };

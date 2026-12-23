@@ -52,12 +52,7 @@ public sealed class BatteryRing : UserControl
 
         Content = canvas;
         ActualThemeChanged += (_, _) => Redraw();
-        // The settings object outlives the control, so listen only while the control is in the tree.
-        Windows.Foundation.TypedEventHandler<Windows.UI.ViewManagement.AccessibilitySettings, object> onContrast =
-            (_, _) => DispatcherQueue?.TryEnqueue(Redraw);
-        // Some systems refuse the subscription (E_NOTFOUND); the ring then just redraws on theme changes only.
-        Loaded += (_, _) => { try { Access.HighContrastChanged += onContrast; } catch (System.Runtime.InteropServices.COMException) { } };
-        Unloaded += (_, _) => { try { Access.HighContrastChanged -= onContrast; } catch (System.Runtime.InteropServices.COMException) { } };
+        HighContrastWatcher.FollowWhileLoaded(this, Redraw);
         Loaded += (_, _) => Redraw();
         Redraw();
     }
@@ -68,12 +63,11 @@ public sealed class BatteryRing : UserControl
         Redraw();
     }
 
-    private static readonly Windows.UI.ViewManagement.AccessibilitySettings Access = new();
     private static readonly Windows.UI.ViewManagement.UISettings Ui = new();
 
     // High contrast: every stroke is the system text colour, so the ring never depends on theme accent colours.
     private Brush ThemeBrush(string key, Brush fallback) =>
-        Access.HighContrast ? new SolidColorBrush(Ui.GetColorValue(Windows.UI.ViewManagement.UIColorType.Foreground))
+        ThemeResources.IsHighContrast ? new SolidColorBrush(Ui.GetColorValue(Windows.UI.ViewManagement.UIColorType.Foreground))
         : ThemeResources.Brush(this, key, fallback);
 
     private void Redraw()

@@ -362,6 +362,7 @@ public partial class App : Application
     {
         if (_exiting) return;
         _exiting = true;
+        HighContrastWatcher.Stop();
         OnAppExiting();
         _trayIcon?.Dispose();
         _trayGlyph?.Dispose();

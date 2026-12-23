@@ -72,11 +72,7 @@ internal sealed class HistoryChartView : Grid
             _hover.Text = EvaluateState().HoverText;
         };
         ActualThemeChanged += (_, _) => Draw();
-        var access = new Windows.UI.ViewManagement.AccessibilitySettings();
-        Windows.Foundation.TypedEventHandler<Windows.UI.ViewManagement.AccessibilitySettings, object> onContrast =
-            (_, _) => DispatcherQueue?.TryEnqueue(Draw);
-        Loaded += (_, _) => { try { access.HighContrastChanged += onContrast; } catch (System.Runtime.InteropServices.COMException) { } };
-        Unloaded += (_, _) => { try { access.HighContrastChanged -= onContrast; } catch (System.Runtime.InteropServices.COMException) { } };
+        HighContrastWatcher.FollowWhileLoaded(this, Draw);
     }
 
     public void SetData(ChartData data)

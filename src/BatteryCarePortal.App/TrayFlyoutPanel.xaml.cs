@@ -109,11 +109,7 @@ public sealed partial class TrayFlyoutPanel : UserControl
         AutomationProperties.SetName(EditButton, Strings.Get("TrayEditWidgets"));
         KeyDown += OnPanelKeyDown;
         ActualThemeChanged += (_, _) => { if (IsShown) Refresh(); };
-        var access = new Windows.UI.ViewManagement.AccessibilitySettings();
-        Windows.Foundation.TypedEventHandler<Windows.UI.ViewManagement.AccessibilitySettings, object> onContrast =
-            (_, _) => DispatcherQueue?.TryEnqueue(() => { if (IsShown) Refresh(); });
-        Loaded += (_, _) => { try { access.HighContrastChanged += onContrast; } catch (System.Runtime.InteropServices.COMException) { } };
-        Unloaded += (_, _) => { try { access.HighContrastChanged -= onContrast; } catch (System.Runtime.InteropServices.COMException) { } };
+        HighContrastWatcher.FollowWhileLoaded(this, () => { if (IsShown) Refresh(); });
 
         AppServices.Battery.SnapshotChanged += (_, _) => DispatcherQueue.TryEnqueue(RefreshIfShown);
         AppServices.SupportChanged += RefreshIfShown;

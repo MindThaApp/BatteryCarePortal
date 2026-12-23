@@ -168,7 +168,7 @@ public sealed class AccentThemeResourcesTests
         string accent = File.ReadAllText(Path.Combine(Root, "src", "BatteryCarePortal.App", "AppAccent.cs"));
         Assert.DoesNotContain("ThemeDictionaries[\"Default\"]", accent, StringComparison.Ordinal);
         string appearance = File.ReadAllText(Path.Combine(Root, "src", "BatteryCarePortal.App", "AppAppearance.cs"));
-        Assert.Contains("HighContrastChanged += (_, _) => root.DispatcherQueue?.TryEnqueue(() => Apply(_current));", appearance, StringComparison.Ordinal);
+        Assert.Contains("HighContrastWatcher.HighContrastChanged += () => Apply(_current);", appearance, StringComparison.Ordinal);
 
         // Nothing in the app's XAML restyles the navigation selection or pins a colour that would hide it in high contrast.
         foreach (string folder in new[] { "BatteryCarePortal.App", "Portal.Core.UI" })

@@ -70,7 +70,6 @@ internal static class AppAppearance
         ApplyTitleBar(window, IsDarkFor(root, settings.Theme), highContrast);
     }
 
-    private static readonly Windows.UI.ViewManagement.AccessibilitySettings Access = new();
     private static bool _contrastHooked;
 
     /// <summary>True when the app's effective theme is dark (used before elements enter the visual tree).</summary>
@@ -90,12 +89,11 @@ internal static class AppAppearance
         root.ActualThemeChanged += (_, _) => OnThemeChanged(window, root);
         if (!_contrastHooked)
         {
-            try
-            {
-                Access.HighContrastChanged += (_, _) => root.DispatcherQueue?.TryEnqueue(() => Apply(_current));
-                _contrastHooked = true;
-            }
-            catch (System.Runtime.InteropServices.COMException) { }
+            _contrastHooked = true;
+            HighContrastWatcher.HighContrastChanged += () => Apply(_current);
+            // Closed comes only when the window really goes; closing to the tray hides it instead.
+            window.Closed += (_, _) => HighContrastWatcher.Stop();
+            HighContrastWatcher.Start(root.DispatcherQueue);
         }
         Apply(settings, refresh: false);
     }
