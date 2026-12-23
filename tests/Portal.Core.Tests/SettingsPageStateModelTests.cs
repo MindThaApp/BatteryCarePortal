@@ -186,6 +186,7 @@ public class SettingsPageStateModelTests
             SettingsPageStateModel.Build(loadError: "Load error"),
             SettingsPageStateModel.Build(isBusy: true),
             SettingsPageStateModel.Build(saveError: "Save error"),
+            .. CrashNoticeTests.EveryView.Select(view => SettingsPageStateModel.Build(crash: CrashChoiceNotice.For(view))),
             SettingsPageStateModel.Build(betaActive: true, hasSavedOriginals: true),
             SettingsPageStateModel.Build(betaOptIn: true),
             SettingsPageStateModel.Build(isDefaultAppearance: false),

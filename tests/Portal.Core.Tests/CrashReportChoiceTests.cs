@@ -201,7 +201,8 @@ public sealed class CrashReportChoiceTests
     [Fact]
     public void The_settings_page_names_the_unsaved_switch_off_and_offers_to_try_again()
     {
-        SettingsPageStateModel model = SettingsPageStateModel.Build(crashOffNotSaved: true, crashSaveError: "The file is in use.");
+        SettingsPageStateModel model = SettingsPageStateModel.Build(crash: CrashChoiceNotice.For(
+            new CrashChoiceView(IsOn: false, CrashChoiceState.OffNotSaved, Error: "The file is in use.")));
 
         Assert.Equal(SettingsPageState.CrashOffNotSaved, model.State);
         Assert.Equal("CrashOffNotSaved", model.StatusKey);

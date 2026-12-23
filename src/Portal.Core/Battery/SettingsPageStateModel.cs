@@ -1,3 +1,5 @@
+using Portal.Core.Services;
+
 namespace Portal.Core.Battery;
 
 /// <summary>Explicit state for the Settings page.</summary>
@@ -7,7 +9,10 @@ public enum SettingsPageState
     CheckingDevice,
     SaveFailed,
     CrashOffNotSaved,
+    CrashOffNotSavedNewer,
+    CrashChoiceLocked,
     CrashChoiceUnreadable,
+    CrashChoiceNewer,
     BetaActiveWithChanges,
     BetaActive,
     Customized,
@@ -21,6 +26,7 @@ public enum SettingsPrimaryAction
     ReloadSettings,
     ResetAppearance,
     RetryCrashSave,
+    KeepCrashOff,
 }
 
 /// <summary>Visual severity for the Settings page status banner.</summary>
@@ -59,6 +65,19 @@ public sealed record SettingsPageStateModel(
     string? CrashReportingDisabledReasonKey,
     bool CanUseAboutActions)
 {
+    /// <summary>The banner is about crash reports: it cannot be closed, and its sentence stands as it is.</summary>
+    public bool IsCrashNotice => State is SettingsPageState.CrashOffNotSaved or SettingsPageState.CrashOffNotSavedNewer
+        or SettingsPageState.CrashChoiceLocked or SettingsPageState.CrashChoiceUnreadable or SettingsPageState.CrashChoiceNewer;
+
+    private static SettingsPageState StateOf(CrashNoticeKind kind) => kind switch
+    {
+        CrashNoticeKind.OffNotSaved => SettingsPageState.CrashOffNotSaved,
+        CrashNoticeKind.OffNotSavedNewer => SettingsPageState.CrashOffNotSavedNewer,
+        CrashNoticeKind.Locked => SettingsPageState.CrashChoiceLocked,
+        CrashNoticeKind.Newer => SettingsPageState.CrashChoiceNewer,
+        _ => SettingsPageState.CrashChoiceUnreadable,
+    };
+
     public static SettingsPageStateModel Build(
         bool isBusy = false,
         bool isDefaultAppearance = true,
@@ -67,9 +86,7 @@ public sealed record SettingsPageStateModel(
         bool hasSavedOriginals = false,
         string? loadError = null,
         string? saveError = null,
-        bool crashOffNotSaved = false,
-        string? crashSaveError = null,
-        bool crashChoiceUnreadable = false)
+        CrashChoiceNotice? crash = null)
     {
         if (!string.IsNullOrWhiteSpace(loadError))
         {
@@ -152,18 +169,23 @@ public sealed record SettingsPageStateModel(
                 CanUseAboutActions: true);
         }
 
-        if (crashOffNotSaved)
+        if (crash is not null)
         {
             return new SettingsPageStateModel(
-                State: SettingsPageState.CrashOffNotSaved,
-                StatusKey: "CrashOffNotSaved",
-                ErrorDetail: crashSaveError,
+                State: StateOf(crash.Kind),
+                StatusKey: crash.TextKey,
+                ErrorDetail: crash.Detail,
                 ShowStatusBanner: true,
-                StatusSeverity: SettingsStatusSeverity.Error,
-                PrimaryAction: SettingsPrimaryAction.RetryCrashSave,
-                PrimaryActionLabelKey: "CrashTryAgain",
-                PrimaryActionHelpKey: "CrashTryAgainHelp",
-                CanRunPrimaryAction: true,
+                StatusSeverity: crash.IsError ? SettingsStatusSeverity.Error : SettingsStatusSeverity.Warning,
+                PrimaryAction: crash.Action switch
+                {
+                    CrashNoticeAction.TryAgain => SettingsPrimaryAction.RetryCrashSave,
+                    CrashNoticeAction.KeepOff => SettingsPrimaryAction.KeepCrashOff,
+                    _ => SettingsPrimaryAction.None,
+                },
+                PrimaryActionLabelKey: crash.ActionLabelKey,
+                PrimaryActionHelpKey: crash.ActionHelpKey,
+                CanRunPrimaryAction: crash.Action != CrashNoticeAction.None,
                 PrimaryActionDisabledReasonKey: null,
                 CanEditAppearance: true,
                 AppearanceDisabledReasonKey: null,
@@ -173,35 +195,8 @@ public sealed record SettingsPageStateModel(
                 NotificationsDisabledReasonKey: null,
                 CanToggleBeta: true,
                 BetaDisabledReasonKey: null,
-                CanEditCrashReporting: true,
-                CrashReportingDisabledReasonKey: null,
-                CanUseAboutActions: true);
-        }
-
-        if (crashChoiceUnreadable)
-        {
-            // The switch itself is the way to choose.
-            return new SettingsPageStateModel(
-                State: SettingsPageState.CrashChoiceUnreadable,
-                StatusKey: "CrashChoiceUnreadable",
-                ErrorDetail: null,
-                ShowStatusBanner: true,
-                StatusSeverity: SettingsStatusSeverity.Warning,
-                PrimaryAction: SettingsPrimaryAction.None,
-                PrimaryActionLabelKey: null,
-                PrimaryActionHelpKey: null,
-                CanRunPrimaryAction: false,
-                PrimaryActionDisabledReasonKey: null,
-                CanEditAppearance: true,
-                AppearanceDisabledReasonKey: null,
-                CanResetAppearance: canReset,
-                ResetAppearanceDisabledReasonKey: resetDisabledReason,
-                CanEditNotifications: true,
-                NotificationsDisabledReasonKey: null,
-                CanToggleBeta: true,
-                BetaDisabledReasonKey: null,
-                CanEditCrashReporting: true,
-                CrashReportingDisabledReasonKey: null,
+                CanEditCrashReporting: crash.SwitchDisabledReasonKey is null,
+                CrashReportingDisabledReasonKey: crash.SwitchDisabledReasonKey,
                 CanUseAboutActions: true);
         }
 

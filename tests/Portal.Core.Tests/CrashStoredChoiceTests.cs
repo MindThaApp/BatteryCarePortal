@@ -261,14 +261,16 @@ public sealed class CrashStoredChoiceTests : IDisposable
     }
 
     [Fact]
-    public void The_settings_page_says_why_nothing_is_sent()
+    public void The_settings_page_says_why_nothing_is_sent_and_offers_to_keep_it_so()
     {
-        SettingsPageStateModel model = SettingsPageStateModel.Build(crashChoiceUnreadable: true);
+        SettingsPageStateModel model = SettingsPageStateModel.Build(crash: CrashChoiceNotice.For(new CrashChoiceView(IsOn: false, Problem: CrashChoiceProblem.Damaged)));
 
         Assert.Equal(SettingsPageState.CrashChoiceUnreadable, model.State);
         Assert.Equal("CrashChoiceUnreadable", model.StatusKey);
         Assert.True(model.ShowStatusBanner);
-        Assert.Equal(SettingsPrimaryAction.None, model.PrimaryAction);
+        Assert.Equal(SettingsPrimaryAction.KeepCrashOff, model.PrimaryAction);
+        Assert.Equal("CrashKeepOff", model.PrimaryActionLabelKey);
+        Assert.True(model.CanRunPrimaryAction);
         Assert.True(model.CanEditCrashReporting);
     }
 }

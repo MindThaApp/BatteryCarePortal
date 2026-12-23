@@ -619,30 +619,33 @@ public sealed partial class WelcomePanel : UserControl
     private void ShowCrashChoice()
     {
         CrashReportChoice choice = AppServices.CrashChoice;
+        CrashChoiceView view = choice.View;
+        CrashChoiceNotice? notice = CrashChoiceNotice.For(view);
+        SetCrashTickQuietly(view.IsOn);
+        CrashNotice.EnableSwitch(CrashSwitch, notice?.SwitchDisabledReasonKey);
         CrashInfo.IsOpen = false;
         CrashInfo.ActionButton = null;
         CrashInfo.Content = null;
-        SetCrashTickQuietly(choice.IsOn);
-        if (choice.State == CrashChoiceState.AsStored && !choice.Unreadable) return;
-        CrashInfo.Severity = InfoBarSeverity.Error;
-        if (choice.State == CrashChoiceState.OffNotSaved)
+        string? onFailed = view.State == CrashChoiceState.OnNotSaved ? string.Format(Strings.Get("SettingsStateSaveFailed"), view.Error) : null;
+        if (notice is null)
         {
-            CrashInfo.Content = CrashNotice.Text(Strings.Get("CrashOffNotSaved"), choice.Error);
-            CrashInfo.ActionButton = CrashNotice.TryAgain(() =>
-            {
-                choice.Retry();
-                ShowCrashChoice();
-            });
-        }
-        else if (choice.State == CrashChoiceState.OnNotSaved)
-        {
-            CrashInfo.Content = CrashNotice.Text(string.Format(Strings.Get("SettingsStateSaveFailed"), choice.Error), null);
+            if (onFailed is null) return;
+            CrashInfo.Content = CrashNotice.Text(onFailed, null);
         }
         else
         {
-            CrashInfo.Severity = InfoBarSeverity.Warning;
-            CrashInfo.Content = CrashNotice.Text(Strings.Get("CrashChoiceUnreadable"), null);
+            CrashInfo.Content = CrashNotice.Text(Strings.Get(notice.TextKey), notice.Detail ?? onFailed);
+            if (notice is { ActionLabelKey: { } label, ActionHelpKey: { } help })
+            {
+                CrashInfo.ActionButton = CrashNotice.ActionButton(label, help, () =>
+                {
+                    if (notice.Action == CrashNoticeAction.KeepOff) choice.Set(false);
+                    else choice.Retry();
+                    ShowCrashChoice();
+                });
+            }
         }
+        CrashInfo.Severity = notice is { IsError: false } && onFailed is null ? InfoBarSeverity.Warning : InfoBarSeverity.Error;
         CrashInfo.IsOpen = true;
     }
 }

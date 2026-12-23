@@ -16,13 +16,23 @@ internal static class CrashNotice
         return lines;
     }
 
-    public static Button TryAgain(Action retry)
+    /// <summary>The label only; what the button does is in its tooltip and help text.</summary>
+    public static Button ActionButton(string labelKey, string helpKey, Action run)
     {
-        var button = new Button { Content = Strings.Get("CrashTryAgain") };
-        ToolTipService.SetToolTip(button, Strings.Get("CrashTryAgainHelp"));
-        AutomationProperties.SetHelpText(button, Strings.Get("CrashTryAgainHelp"));
-        button.Click += (_, _) => retry();
+        var button = new Button { Content = Strings.Get(labelKey) };
+        ToolTipService.SetToolTip(button, Strings.Get(helpKey));
+        AutomationProperties.SetHelpText(button, Strings.Get(helpKey));
+        button.Click += (_, _) => run();
         return button;
+    }
+
+    /// <summary>The reason a disabled switch cannot work now, as tooltip and help text; null enables it.</summary>
+    public static void EnableSwitch(ToggleSwitch toggle, string? disabledReasonKey)
+    {
+        string? reason = disabledReasonKey is null ? null : Strings.Get(disabledReasonKey);
+        toggle.IsEnabled = reason is null;
+        ToolTipService.SetToolTip(toggle, reason);
+        AutomationProperties.SetHelpText(toggle, reason ?? string.Empty);
     }
 
     private static TextBlock Line(string text) => new() { Text = text, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };

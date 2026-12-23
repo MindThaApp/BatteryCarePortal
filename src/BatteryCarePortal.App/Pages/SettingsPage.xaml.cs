@@ -134,9 +134,7 @@ public sealed partial class SettingsPage : Page
             hasSavedOriginals: hasSavedOriginals,
             loadError: _loadError,
             saveError: _saveError,
-            crashOffNotSaved: AppServices.CrashChoice.State == CrashChoiceState.OffNotSaved,
-            crashSaveError: AppServices.CrashChoice.Error,
-            crashChoiceUnreadable: AppServices.CrashChoice.Unreadable);
+            crash: CrashChoiceNotice.For(AppServices.CrashChoice.View));
         _stateModel = model;
 
         ApplyControlState(ThemeCombo, model.CanEditAppearance, model.AppearanceDisabledReasonKey);
@@ -151,7 +149,7 @@ public sealed partial class SettingsPage : Page
         ApplyControlState(NotifyPlugInSwitch, model.CanEditNotifications, model.NotificationsDisabledReasonKey);
         ApplyControlState(NotifyTopUpSwitch, model.CanEditNotifications, model.NotificationsDisabledReasonKey);
         ApplyControlState(BetaSwitch, model.CanToggleBeta, model.BetaDisabledReasonKey);
-        ApplyControlState(CrashSwitch, model.CanEditCrashReporting, model.CrashReportingDisabledReasonKey);
+        CrashNotice.EnableSwitch(CrashSwitch, model.CrashReportingDisabledReasonKey);
 
         StatusInfo.Severity = model.StatusSeverity switch
         {
@@ -160,7 +158,7 @@ public sealed partial class SettingsPage : Page
             _ => InfoBarSeverity.Informational,
         };
         string statusText = Strings.Get(model.StatusKey);
-        bool crashNotice = model.State is SettingsPageState.CrashOffNotSaved or SettingsPageState.CrashChoiceUnreadable;
+        bool crashNotice = model.IsCrashNotice;
         if (crashNotice)
         {
             // The sentence stands as it is; a technical reason follows it. Both can be selected.
@@ -177,11 +175,12 @@ public sealed partial class SettingsPage : Page
         // What is true about crash reports, and the way to save again, stay in view.
         StatusInfo.IsClosable = !crashNotice;
 
-        if (model.PrimaryAction == SettingsPrimaryAction.RetryCrashSave)
+        if (model.PrimaryAction is SettingsPrimaryAction.RetryCrashSave or SettingsPrimaryAction.KeepCrashOff)
         {
-            StatusInfo.ActionButton = CrashNotice.TryAgain(() =>
+            StatusInfo.ActionButton = CrashNotice.ActionButton(model.PrimaryActionLabelKey!, model.PrimaryActionHelpKey!, () =>
             {
-                AppServices.CrashChoice.Retry();
+                if (model.PrimaryAction == SettingsPrimaryAction.KeepCrashOff) AppServices.CrashChoice.Set(false);
+                else AppServices.CrashChoice.Retry();
                 ShowStoredValue();
             });
         }
