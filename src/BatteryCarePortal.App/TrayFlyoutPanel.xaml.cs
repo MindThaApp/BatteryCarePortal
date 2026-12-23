@@ -376,6 +376,8 @@ public sealed partial class TrayFlyoutPanel : UserControl
             DeviceSupport? support = AppServices.Support;
             ChargeLimitController? controller = AppServices.Charge;
             bool busy = _runner.IsBusy || controller?.IsBusy == true;
+            // No read of the laptop while a check hangs: it may hang too, and this refresh would never end.
+            bool checkHangs = AppServices.CheckNotAnswered;
             int writeEpoch = _writeEpoch;
             // Taken right before the reads: a write that took or let go of the lock meanwhile is counted at once.
             ChargeReadWindow? read = controller?.BeginRead();
@@ -389,7 +391,7 @@ public sealed partial class TrayFlyoutPanel : UserControl
             {
                 (view, state, gate, heat, heatOn) = await Task.Run(() =>
                 {
-                    bool hasSupport = support is not null;
+                    bool hasSupport = support is not null && !checkHangs;
                     HeatProtectionSettings? settings = null;
                     try { settings = AppServices.Settings.LoadLastGood().HeatProtection; } catch (Exception) { }
                     return (
@@ -435,7 +437,8 @@ public sealed partial class TrayFlyoutPanel : UserControl
                 isBusy: busy,
                 savedStateUsable: view?.SavedStateUsable != false,
                 turnOn: showLimit ? ChargeLimitChoice.TurnOn(controller!.Capabilities, state!, view?.Intent) : default,
-                block: view?.Block ?? LimitChangeBlock.None);
+                block: view?.Block ?? LimitChangeBlock.None,
+                checkNotAnswered: checkHangs);
             _stateModel = model;
             // The limit tile names the cause then; the header says only what is known.
             HeaderText.Text = model.State is TrayFlyoutState.LimitUnreadable or TrayFlyoutState.CannotChange ? stateWord : HeaderFor(s, view, state, support, stateWord);
@@ -451,6 +454,11 @@ public sealed partial class TrayFlyoutPanel : UserControl
                 SetTile(TrayTileLayout.Limit,
                     known is null ? Strings.Get("TrayValueNotKnown") : known < 100 ? BatteryFormat.Percent(known.Value, format: "0") : Strings.Get("TrayValueOff"),
                     Strings.Get(LimitChangeBlocks.StatusKey(view.Block)), false);
+            }
+            else if (model.ShowLimitTile && checkHangs)
+            {
+                _busyRing.IsActive = model.ShowBusyIndicator;
+                SetTile(TrayTileLayout.Limit, Strings.Get("TrayValueNotKnown"), Strings.Get(model.StatusKey), false);
             }
             else if (model.ShowLimitTile)
             {

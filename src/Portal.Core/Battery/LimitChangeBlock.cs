@@ -39,8 +39,9 @@ public static class LimitChangeBlocks
     public static bool TopUpIsUnfinished(ChargeIntent? intent, int? limit) => intent is { Managed: true, LimitOn: true, TopUpActive: true } && limit is >= 100;
 
     /// <summary>
-    /// "Check again" can help: the block was found out by trying (a controller exists), so a new device check, which only
-    /// reads, asks the driver afresh. A block the device check itself found stays what it is.
+    /// "Check again" can help: the block was found out by trying (a controller exists), so a new device check asks the driver
+    /// afresh. The check only reads; the start's own re-apply, while still open, may follow it. A block the device check itself
+    /// found stays what it is.
     /// </summary>
     public static bool CanCheckAgain(LimitChangeBlock block, bool hasController) =>
         hasController && block is LimitChangeBlock.HelperOnly or LimitChangeBlock.TopUpUnfinished or LimitChangeBlock.ReadRefused;

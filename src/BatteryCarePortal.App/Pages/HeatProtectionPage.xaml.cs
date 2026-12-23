@@ -33,12 +33,15 @@ public sealed partial class HeatProtectionPage : Page
         {
             AppServices.Battery.SnapshotChanged += OnSnapshotChanged;
             AppServices.SupportChanged += Refresh;
+            // Also raised when a check stops answering and when it ends.
+            AppServices.ChargeStateChanged += Refresh;
             Refresh();
         };
         Unloaded += (_, _) =>
         {
             AppServices.Battery.SnapshotChanged -= OnSnapshotChanged;
             AppServices.SupportChanged -= Refresh;
+            AppServices.ChargeStateChanged -= Refresh;
         };
     }
 
@@ -52,7 +55,7 @@ public sealed partial class HeatProtectionPage : Page
             ChargeLimitCapabilities? caps = AppServices.Charge?.Capabilities;
             bool supportCheckPending = AppServices.Support is null;
             HeatProtectionSettings heat = await Task.Run(() => AppServices.Settings.LoadLastGood().HeatProtection);
-            HeatProtectionPageStateModel state = HeatProtectionPageStateModel.Build(battery, heat, caps, supportCheckPending);
+            HeatProtectionPageStateModel state = HeatProtectionPageStateModel.Build(battery, heat, caps, supportCheckPending, AppServices.CheckNotAnswered);
             Show(state, battery.IsSimulated, heat.EndTopUpWhenHot);
         }
         catch (Exception) { }
@@ -71,6 +74,8 @@ public sealed partial class HeatProtectionPage : Page
             string label = Strings.Get(state.PrimaryActionLabelKey);
             string help = state.PrimaryActionHelpKey is not null ? Strings.Get(state.PrimaryActionHelpKey) : label;
             PrimaryActionButton.Content = label;
+            if (!state.CanRunPrimaryAction && state.PrimaryActionDisabledReasonKey is string why) help = Strings.Get(why);
+            PrimaryActionButton.IsEnabled = state.CanRunPrimaryAction;
             ToolTipService.SetToolTip(PrimaryActionButton, help);
             AutomationProperties.SetName(PrimaryActionButton, label);
             AutomationProperties.SetHelpText(PrimaryActionButton, help);
@@ -193,7 +198,7 @@ public sealed partial class HeatProtectionPage : Page
         bool endTopUp = EndTopUpSwitch.IsOn;
         bool supportCheckPending = AppServices.Support is null;
         void ShowThreshold(double value) => Show(
-            HeatProtectionPageStateModel.Build(battery, new HeatProtectionSettings { MaxTempC = value, EndTopUpWhenHot = endTopUp }, caps, supportCheckPending),
+            HeatProtectionPageStateModel.Build(battery, new HeatProtectionSettings { MaxTempC = value, EndTopUpWhenHot = endTopUp }, caps, supportCheckPending, AppServices.CheckNotAnswered),
             battery.IsSimulated,
             endTopUp);
 

@@ -43,6 +43,34 @@ public sealed record HeatProtectionPageStateModel(
     bool CanToggleEndTopUp,
     string? EndTopUpDisabledReasonKey)
 {
+    /// <summary>The primary action works right now; when false, <see cref="PrimaryActionDisabledReasonKey"/> says why.</summary>
+    public bool CanRunPrimaryAction { get; init; } = true;
+    public string? PrimaryActionDisabledReasonKey { get; init; }
+
+    /// <summary>
+    /// While a device check has not answered (<paramref name="checkNotAnswered"/>), that is the status line, and "Check again"
+    /// is off with that reason: it would do nothing. Settings and navigation keep working.
+    /// </summary>
+    public static HeatProtectionPageStateModel Build(
+        BatterySnapshot battery,
+        HeatProtectionSettings heat,
+        ChargeLimitCapabilities? capabilities,
+        bool supportCheckPending,
+        bool checkNotAnswered)
+    {
+        const string hangs = "ChargeStatusCheckNotAnswered";
+        HeatProtectionPageStateModel model = Build(battery, heat, capabilities, supportCheckPending);
+        if (!checkNotAnswered) return model;
+        bool checks = model.PrimaryAction == HeatProtectionPrimaryAction.RefreshReading;
+        return model with
+        {
+            StatusKey = hangs,
+            CanRunPrimaryAction = !checks,
+            PrimaryActionDisabledReasonKey = checks ? hangs : null,
+            EndTopUpDisabledReasonKey = model.State == HeatProtectionPageState.CheckingDeviceSupport ? hangs : model.EndTopUpDisabledReasonKey,
+        };
+    }
+
     public static HeatProtectionPageStateModel Build(
         BatterySnapshot battery,
         HeatProtectionSettings heat,

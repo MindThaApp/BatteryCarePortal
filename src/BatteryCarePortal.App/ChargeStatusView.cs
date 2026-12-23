@@ -59,7 +59,7 @@ internal sealed record ChargeStatusView(ChargeStatusKind Kind, int? Limit)
                 SupportCurrentLimit = support.CurrentLimit,
                 HasController = false,
                 LimitNotBack = pending.Any,
-                DriverNotAnswering = support.DriverNotAnswering,
+                DriverCause = support.DriverCause,
                 IntentState = pending.Saved,
             };
         }

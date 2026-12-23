@@ -149,7 +149,7 @@ public partial class App : Application
         if (!_exiting) _mainWindow?.ShowMakerSteps();
     }
 
-    /// <summary>"Check again" of the tray and the flyout: a device check that only reads, whatever is pending.</summary>
+    /// <summary>"Check again" of the tray and the flyout: a device check. It reads; the start's own re-apply, while still open, may follow it.</summary>
     public async void CheckAgain()
     {
         if (_exiting) return;
@@ -313,8 +313,15 @@ public partial class App : Application
         _trayIcon.ToolTipText = quick;
         // Off while a write holds the laptop (also one that has not answered) and until a read came back after it.
         _limitItemState.Writing(AppServices.Charge?.IsBusy == true);
+        _limitItemState.CheckAnswer(AppServices.CheckNotAnswered);
         ShowLimitItem(_limitItemState.Capabilities(AppServices.Charge is not null, AppServices.Support is { ChargeLimitAvailable: true },
             LimitChangeBlocks.Of(AppServices.Support?.State)));
+        // No read while the check hangs: it may hang too, and the cause is known.
+        if (_limitItemState.StatusKey is string hangs)
+        {
+            if (snapshot.Present && snapshot.Percent is int level) ShowTooltip(level, Strings.Get(hangs));
+            return;
+        }
         _ = UpdateTooltipAsync();
     }
 
@@ -360,7 +367,15 @@ public partial class App : Application
         }
         if (snapshot.Percent is not int percent || !snapshot.Present) return;
         ChargeStatusKind kind = Portal.Core.Tray.TrayLimitItemState.TooltipKind(view.Kind, view.FirmwareLimit);
-        string tip = string.Format(Strings.Get("TrayTipSentence"), percent, kind == view.Kind ? view.Sentence : ChargeStatusView.SentenceFor(kind));
+        // A read that was already under way when the check stopped answering does not replace that line.
+        ShowTooltip(percent, _limitItemState.StatusKey is string hangs ? Strings.Get(hangs)
+            : kind == view.Kind ? view.Sentence : ChargeStatusView.SentenceFor(kind));
+    }
+
+    private void ShowTooltip(int percent, string sentence)
+    {
+        if (_trayIcon is null) return;
+        string tip = string.Format(Strings.Get("TrayTipSentence"), percent, sentence);
         _trayIcon.ToolTipText = tip.Length <= 127 ? tip : tip[..126] + "…"; // the tray tooltip holds 127 characters
     }
 

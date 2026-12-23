@@ -68,8 +68,8 @@ public sealed record ChargingPageStateInput
     public bool HasController { get; init; }
     /// <summary>See <see cref="ChargeStatusInput.LimitNotBack"/>.</summary>
     public bool LimitNotBack { get; init; }
-    /// <summary>See <see cref="DeviceSupport.DriverNotAnswering"/>.</summary>
-    public bool DriverNotAnswering { get; init; }
+    /// <summary>See <see cref="DeviceSupport.DriverCause"/>.</summary>
+    public OneStepCause DriverCause { get; init; }
     /// <summary>See <see cref="DeviceCheckFlow.NotAnswered"/>.</summary>
     public bool CheckNotAnswered { get; init; }
     public bool BetaOptIn { get; init; }
@@ -221,7 +221,7 @@ public static class ChargingPageStateModel
                 return Blocked(ChargingPageState.MonitorMode, ChargeStatusSentence.ResourceKey(ChargeStatusKind.MonitorMode), ChargingPrimaryAction.None);
             case DeviceSupportState.OneStepMissing:
                 return Blocked(ChargingPageState.OneStepMissing,
-                    ChargeStatusSentence.ResourceKey(ChargeStatusSentence.OneStep(input.DriverNotAnswering, input.LimitNotBack, input.IntentState)),
+                    ChargeStatusSentence.ResourceKey(ChargeStatusSentence.OneStep(input.DriverCause, input.LimitNotBack, input.IntentState)),
                     ChargingPrimaryAction.CheckAgain, "ChargeActionCheckAgain", "ChargeActionCheckAgainTip");
             case DeviceSupportState.HelperOnly:
             case DeviceSupportState.NotReported:

@@ -26,6 +26,8 @@ public sealed partial class OverviewPage : Page
             AppServices.Battery.SnapshotChanged += OnSnapshotChanged;
             AppServices.SupportChanged += RefreshSupport;
             AppServices.ChargeStateChanged += RefreshStatus;
+            // Also raised when a check stops answering and when it ends.
+            AppServices.ChargeStateChanged += RefreshSupport;
             AppServices.SupportChanged += RefreshStatus;
             RefreshBattery();
             RefreshSupport();
@@ -41,6 +43,7 @@ public sealed partial class OverviewPage : Page
             AppServices.Battery.SnapshotChanged -= OnSnapshotChanged;
             AppServices.SupportChanged -= RefreshSupport;
             AppServices.ChargeStateChanged -= RefreshStatus;
+            AppServices.ChargeStateChanged -= RefreshSupport;
             AppServices.SupportChanged -= RefreshStatus;
         };
     }
@@ -90,7 +93,10 @@ public sealed partial class OverviewPage : Page
     {
         try
         {
+            // The status sentence reads the laptop, which may hang like the check; the page's own line names that.
+            if (AppServices.CheckNotAnswered) { LimitSentence.Visibility = Visibility.Collapsed; return; }
             ChargeStatusView view = await Task.Run(() => ChargeStatusView.Build(null, false));
+            if (AppServices.CheckNotAnswered) return;
             _limit = view.Limit;
             LimitSentence.Text = AppServices.Support is null ? string.Empty : view.Sentence;
             LimitSentence.Visibility = LimitSentence.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -151,10 +157,11 @@ public sealed partial class OverviewPage : Page
     {
         BatterySnapshot battery = AppServices.Battery.Current;
         DeviceSupport? support = AppServices.Support;
-        OverviewPageStateModel model = OverviewPageStateModel.Build(battery, support, _ppm, _busy);
+        OverviewPageStateModel model = OverviewPageStateModel.Build(battery, support, _ppm, _busy, AppServices.CheckNotAnswered);
         _primaryAction = model.PrimaryAction;
 
         BatteryCard.Visibility = model.ShowBatteryCard ? Visibility.Visible : Visibility.Collapsed;
+        if (!model.ShowLimitSentence) LimitSentence.Visibility = Visibility.Collapsed;
         StateText.Text = Strings.Get(model.StatusKey);
         SentenceText.Text = support is null
             ? Strings.Get(model.SentenceKey)

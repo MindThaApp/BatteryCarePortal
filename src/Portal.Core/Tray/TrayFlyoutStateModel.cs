@@ -99,10 +99,14 @@ public sealed record TrayFlyoutStateModel(
         bool isBusy = false,
         bool savedStateUsable = true,
         ChargeTurnOn turnOn = default,
-        LimitChangeBlock block = LimitChangeBlock.None)
+        LimitChangeBlock block = LimitChangeBlock.None,
+        bool checkNotAnswered = false)
     {
+        // A hanging check: no switch and no "Check again", only the cause and the maker's steps, which need neither.
+        if (checkNotAnswered && battery.Present)
+            return CannotChange(BuildState(battery, support, false, currentLimit, false, false, false, heatSwitchOffered, isEditing, isBusy, savedStateUsable), "ChargeStatusCheckNotAnswered", checkAgain: false);
         if (block != LimitChangeBlock.None && battery.Present && support is not null)
-            return CannotChange(BuildState(battery, support, false, currentLimit, false, false, false, heatSwitchOffered, isEditing, isBusy, savedStateUsable), block, LimitChangeBlocks.CanCheckAgain(block, hasChargeControl));
+            return CannotChange(BuildState(battery, support, false, currentLimit, false, false, false, heatSwitchOffered, isEditing, isBusy, savedStateUsable), LimitChangeBlocks.StatusKey(block), LimitChangeBlocks.CanCheckAgain(block, hasChargeControl));
         TrayFlyoutStateModel model = BuildState(battery, support, hasChargeControl, currentLimit, gateAllowed, canStartTopUp, canStopTopUp,
             heatSwitchOffered, isEditing, isBusy, savedStateUsable);
         if (currentLimit is int off and >= 100 && model.ShowLimitTile)
@@ -129,9 +133,8 @@ public sealed record TrayFlyoutStateModel(
     }
 
     // The limit tile stays, with the cause and the steps in place of the switch; nothing here can change the limit.
-    private static TrayFlyoutStateModel CannotChange(TrayFlyoutStateModel model, LimitChangeBlock block, bool checkAgain)
+    private static TrayFlyoutStateModel CannotChange(TrayFlyoutStateModel model, string cause, bool checkAgain)
     {
-        string cause = LimitChangeBlocks.StatusKey(block);
         model = model with { ShowLimitTile = true, ShowLimitSwitch = false, CanToggleLimit = false, LimitDisabledReasonKey = cause };
         return model.State is TrayFlyoutState.EditingWidgets or TrayFlyoutState.Busy ? model : model with
         {

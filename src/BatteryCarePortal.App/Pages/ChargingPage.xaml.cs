@@ -68,7 +68,7 @@ public sealed partial class ChargingPage : Page
                     Support = support.State,
                     HasController = AppServices.Charge is not null,
                     BetaOptIn = support.BetaOptIn,
-                    DriverNotAnswering = support.DriverNotAnswering,
+                    DriverCause = support.DriverCause,
                 };
             }
             ShowChange(now);
@@ -143,7 +143,7 @@ public sealed partial class ChargingPage : Page
             Support = support?.State ?? DeviceSupportState.Supported,
             HasController = false,
             LimitNotBack = pending.Any,
-            DriverNotAnswering = support?.DriverNotAnswering ?? false,
+            DriverCause = support?.DriverCause ?? OneStepCause.DriverMissing,
             CheckNotAnswered = AppServices.CheckNotAnswered,
             IntentState = pending.Saved,
             BetaOptIn = support?.BetaOptIn ?? false,
@@ -594,7 +594,7 @@ public sealed partial class ChargingPage : Page
         }
     });
 
-    // "Check again" next to the maker's steps: a device check, which only reads.
+    // "Check again" next to the maker's steps: a device check. It reads; the start's own re-apply, while still open, may follow it.
     private async void OnSecondaryAction(object sender, RoutedEventArgs e) => await Guarded(async () =>
     {
         if (_stateView is { SecondaryAction: ChargingPrimaryAction.CheckAgain, CanSecondaryAction: true })

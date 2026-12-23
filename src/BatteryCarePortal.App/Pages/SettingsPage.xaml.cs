@@ -19,7 +19,12 @@ public sealed partial class SettingsPage : Page
     {
         InitializeComponent();
         LayoutHelper.AlignToStart(Column);
-        Loaded += (_, _) => ShowStoredValue();
+        Loaded += (_, _) =>
+        {
+            AppServices.ChargeStateChanged += OnCheckAnswerMayHaveChanged;
+            ShowStoredValue();
+        };
+        Unloaded += (_, _) => AppServices.ChargeStateChanged -= OnCheckAnswerMayHaveChanged;
         ShowAbout();
     }
 
@@ -112,8 +117,17 @@ public sealed partial class SettingsPage : Page
         ApplyStateModel();
     }
 
+    private bool _shownCheckNotAnswered;
+
+    // On the UI thread. Only a check that stops answering, or ends, changes this page; other charge changes leave it alone.
+    private void OnCheckAnswerMayHaveChanged()
+    {
+        if (AppServices.CheckNotAnswered != _shownCheckNotAnswered) ApplyStateModel();
+    }
+
     private void ApplyStateModel()
     {
+        _shownCheckNotAnswered = AppServices.CheckNotAnswered;
         bool betaActive = AppServices.Support is { BetaActive: true };
         bool hasSavedOriginals = AppServices.Charge is { HasSavedOriginals: true };
 
@@ -125,7 +139,8 @@ public sealed partial class SettingsPage : Page
             betaActive: betaActive,
             hasSavedOriginals: hasSavedOriginals,
             loadError: _loadError,
-            saveError: _saveError);
+            saveError: _saveError,
+            checkNotAnswered: _shownCheckNotAnswered);
         _stateModel = model;
 
         ApplyControlState(ThemeCombo, model.CanEditAppearance, model.AppearanceDisabledReasonKey);
@@ -290,7 +305,8 @@ public sealed partial class SettingsPage : Page
         try
         {
             bool confirmed = await ConfirmAsync(on);
-            if (!confirmed) return;
+            // A check may have stopped answering while the dialog was open: a saved choice would then get no check.
+            if (!confirmed || AppServices.CheckNotAnswered) return;
             AppServices.SetBetaOptIn(on);
             await AppServices.CheckDeviceAsync();
         }

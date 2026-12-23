@@ -18,7 +18,8 @@ internal static class AppServices
     private static DispatcherQueue? _dispatcher;
     private static readonly AppLifetime Lifetime = new();
     private static readonly DeviceCheckFlow Checks =
-        new(ReadDeviceAsync, PendingStart, Task.Delay, () => Lifetime.Stopping, ReportReapply, TellStartEnded, () => Task.Delay(ChargeChangeTracker.Timeout));
+        new(ReadDeviceAsync, PendingStart, Task.Delay, () => Lifetime.Stopping, ReportReapply, TellStartEnded, () => Task.Delay(ChargeChangeTracker.Timeout))
+            { TopUpStartedThisRun = () => ChargeWriteLock.Process.TopUpStarted };
     private static TopUpMonitor? _topUpMonitor;
     private static readonly BatteryToastPlanner Toasts = new();
 

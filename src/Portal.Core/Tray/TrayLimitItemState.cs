@@ -39,8 +39,20 @@ public sealed class TrayLimitItemState
     /// <summary>The menu has "Check again" below the maker's steps: the driver refused, and a device check asks it afresh without writing.</summary>
     public bool OffersCheckAgain => Kind == TrayLimitItemKind.MakerSteps && _checkAgainHelps;
 
-    /// <summary>Not while something writes.</summary>
-    public bool CanCheckAgain => OffersCheckAgain && !_lockHeld;
+    /// <summary>Not while something writes, or while a check that would block it has not answered.</summary>
+    public bool CanCheckAgain => OffersCheckAgain && !_lockHeld && !_checkNotAnswered;
+
+    private bool _checkNotAnswered;
+
+    /// <summary>The status line that replaces the read one while a device check has not answered; otherwise null.</summary>
+    public string? StatusKey => _checkNotAnswered ? "ChargeStatusCheckNotAnswered" : null;
+
+    /// <summary>The device check that runs now has, or no longer has, gone unanswered (<see cref="DeviceCheckFlow.NotAnswered"/>).</summary>
+    public bool CheckAnswer(bool notAnswered)
+    {
+        _checkNotAnswered = notAnswered;
+        return IsEnabled;
+    }
 
     /// <summary>The item's form for the last status read that counted.</summary>
     public TrayLimitItemKind Kind => _deviceBlocked || _gateBlocked ? TrayLimitItemKind.MakerSteps : ShownOn ? TrayLimitItemKind.On
@@ -53,7 +65,7 @@ public sealed class TrayLimitItemState
     /// Off until the first status read came back, while a write holds the laptop and, after it let go, until a read came
     /// back: until then the check mark shows a reading from before the write. Also off while the last read failed.
     /// </summary>
-    public bool IsEnabled => Kind != TrayLimitItemKind.MakerSteps && _savedStateUsable && _hasController && _limitAvailable && !_lockHeld && _readSinceWrite && !_clickRunning;
+    public bool IsEnabled => Kind != TrayLimitItemKind.MakerSteps && _savedStateUsable && _hasController && _limitAvailable && !_lockHeld && _readSinceWrite && !_clickRunning && !_checkNotAnswered;
 
     private bool _clickRunning;
 

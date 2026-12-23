@@ -21,6 +21,9 @@ public sealed class DeviceCheckFlow(Func<Task<ChargeLimitController?>> check, Fu
     /// <summary>What the re-apply of the newest check answered; null when that check found no controller or failed.</summary>
     private ChargeActionResult? _last;
 
+    /// <summary>The user started a top-up in this run (<see cref="ChargeWriteLock.TopUpStarted"/>). Used for what is told only.</summary>
+    public Func<bool> TopUpStartedThisRun { get; init; } = () => false;
+
     public StartupReapply Reapply { get; } = new();
 
     /// <summary>The check that runs now has not answered in time. Until it ends no other check can start, so "Check again" does nothing.</summary>
@@ -122,6 +125,8 @@ public sealed class DeviceCheckFlow(Func<Task<ChargeLimitController?>> check, Fu
     private void TellOnce(ReapplyNotice cause, PendingStart now)
     {
         if (_told || !now.NeedsTelling || stopping()) return;
+        // The user's own running top-up turned the limit off: that is no limit that is not back.
+        if (now.TopUpRunning && TopUpStartedThisRun()) return;
         _told = true;
         tell(cause, now.TopUp);
     }

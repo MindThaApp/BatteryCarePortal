@@ -44,6 +44,9 @@ public readonly record struct PendingStart(bool Any, IntentFileState Saved = Int
 {
     public bool Locked => Saved == IntentFileState.Locked;
 
+    /// <summary>The saved intent has a top-up that is running: no re-apply is waiting for it.</summary>
+    public bool TopUpRunning { get; init; }
+
     /// <summary>The user is told when the start ends like this. A damaged or newer file is never tried again, but nobody knows what it holds.</summary>
     public bool NeedsTelling => Any || Saved != IntentFileState.Ok;
 }
@@ -156,7 +159,7 @@ public static class StartupRecovery
         AtomicJsonFile.ReadStatus.Damaged => new(Any: false, IntentFileState.Unusable),
         AtomicJsonFile.ReadStatus.Newer => new(Any: false, IntentFileState.Newer),
         AtomicJsonFile.ReadStatus.Ok when intent is { Managed: true, LimitOn: true, ReapplyFailed: false } && (intent.TopUpActive || intent.NeedsReapply) =>
-            new(Any: true, TopUp: intent.TopUpActive ? intent.TopUpUntil : null),
+            new(Any: true, TopUp: intent.TopUpActive ? intent.TopUpUntil : null) { TopUpRunning = intent is { TopUpActive: true, NeedsReapply: false } },
         _ => default,
     };
 

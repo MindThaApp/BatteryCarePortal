@@ -56,10 +56,23 @@ public sealed record SettingsPageStateModel(
     string? CrashReportingDisabledReasonKey,
     bool CanUseAboutActions)
 {
-    /// <summary>As the other one; while this version cannot change this laptop's limit, beta testing cannot be turned on (off always works).</summary>
+    /// <summary>
+    /// As the other one; while this version cannot change this laptop's limit, beta testing cannot be turned on (off always works).
+    /// While a device check has not answered (<paramref name="checkNotAnswered"/>), the beta switch is off with that reason,
+    /// because a changed choice would get no check. The rest of the page works, also when this page started that check.
+    /// </summary>
     public static SettingsPageStateModel Build(LimitChangeBlock block, bool isBusy, bool isDefaultAppearance, bool betaOptIn, bool betaActive,
-        bool hasSavedOriginals, string? loadError, string? saveError)
+        bool hasSavedOriginals, string? loadError, string? saveError, bool checkNotAnswered = false)
     {
+        if (checkNotAnswered)
+        {
+            const string hangs = "ChargeStatusCheckNotAnswered";
+            SettingsPageStateModel idle = Build(block, false, isDefaultAppearance, betaOptIn, betaActive, hasSavedOriginals, loadError, saveError);
+            idle = idle with { CanToggleBeta = false, BetaDisabledReasonKey = hangs };
+            // A load or save error keeps its own line: it carries its detail and its own action.
+            return !string.IsNullOrWhiteSpace(loadError) || !string.IsNullOrWhiteSpace(saveError) ? idle
+                : idle with { StatusKey = hangs, ShowStatusBanner = true, StatusSeverity = SettingsStatusSeverity.Warning };
+        }
         SettingsPageStateModel model = Build(isBusy, isDefaultAppearance, betaOptIn, betaActive, hasSavedOriginals, loadError, saveError);
         return block == LimitChangeBlock.None || betaOptIn || !model.CanToggleBeta ? model
             : model with { CanToggleBeta = false, BetaDisabledReasonKey = LimitChangeBlocks.StatusKey(block) };

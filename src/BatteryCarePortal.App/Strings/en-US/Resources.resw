@@ -49,6 +49,9 @@
   <data name="SupportTextMonitorMode" xml:space="preserve"><value>This laptop does not offer a charge limit that the app can use safely. You still get health, power flow, history and an unplug reminder at the level you pick.</value></data>
   <data name="SupportStateDriverNotAnswering" xml:space="preserve"><value>Driver not answering</value></data>
   <data name="SupportTextDriverNotAnswering" xml:space="preserve"><value>Your laptop supports a charge limit, but the maker's energy-management driver did not answer. Check again in a moment. If that does not help, restart your laptop.</value></data>
+  <data name="SupportStateCheckIncomplete" xml:space="preserve"><value>Check not completed</value></data>
+  <data name="SupportTextCheckIncomplete" xml:space="preserve"><value>Your laptop supports a charge limit, but the app's check could not be completed this time. Check again in a moment. If that does not help, restart your laptop.</value></data>
+  <data name="SupportStateCheckNotAnswered" xml:space="preserve"><value>No answer yet</value></data>
   <data name="SupportTextOneStepMissing" xml:space="preserve"><value>Your laptop supports a charge limit, but the maker&#8217;s energy-management driver is not installed. Install it from the maker&#8217;s support site, then check again.</value></data>
   <data name="SupportTextNoBattery" xml:space="preserve"><value>This PC has no battery. Battery Care is for laptops.</value></data>
   <data name="SupportBrandFallback" xml:space="preserve"><value>laptop</value></data>
@@ -90,6 +93,8 @@
   <data name="ChargeStatusOneStepMissingNotBack" xml:space="preserve"><value>Your charge limit still has to be put back and may still be off: the maker's energy-management driver is not installed. Install it, then check again.</value></data>
   <data name="ChargeStatusDriverNotAnswering" xml:space="preserve"><value>Your laptop supports a charge limit, but the maker's energy-management driver did not answer. Check again in a moment. If that does not help, restart your laptop.</value></data>
   <data name="ChargeStatusDriverNotAnsweringNotBack" xml:space="preserve"><value>Your charge limit still has to be put back and may still be off: the maker's energy-management driver did not answer. Check again in a moment. If that does not help, restart your laptop.</value></data>
+  <data name="ChargeStatusCheckIncomplete" xml:space="preserve"><value>Your laptop supports a charge limit, but the app's check could not be completed this time. Check again in a moment. If that does not help, restart your laptop.</value></data>
+  <data name="ChargeStatusCheckIncompleteNotBack" xml:space="preserve"><value>Your charge limit still has to be put back and may still be off: the app's check could not be completed this time. Check again in a moment. If that does not help, restart your laptop.</value></data>
   <data name="ChargeStatusSavedChoiceUnusable" xml:space="preserve"><value>The app's saved charge settings are damaged, so it is not known whether your charge limit still has to be put back, and the app can't change the limit on this laptop right now. Select Check again to try again.</value></data>
   <data name="ChargeStatusStateFileUnusable" xml:space="preserve"><value>The app's saved charge settings are damaged, so it does not change anything. Reset the app state below to start clean. Your laptop's own setting is not touched.</value></data>
   <data name="ChargeStatusOriginalsUnusable" xml:space="preserve"><value>The charge settings your laptop had before this app are missing or damaged in the app's saved file, so the app does not change anything by itself. Open the Charging page to fix it.</value></data>
@@ -366,6 +371,8 @@
   <data name="FirstRunActionOfferChargeLimit" xml:space="preserve"><value>Good news: the charge limit works on this laptop. The next step lets you turn it on.</value></data>
   <data name="FirstRunActionPowerPlanManagerOwnsCharging" xml:space="preserve"><value>The charge limit works on this laptop, but Power Plan Manager is already handling charging. Only one app should set the limit, so this app leaves it to Power Plan Manager.</value></data>
   <data name="FirstRunActionInstallMakerDriver" xml:space="preserve"><value>One step is missing: the maker&apos;s battery software or driver was not found. Install it from your laptop maker or Windows Update, then use Check again on the Overview page. Until then the app shows your battery and sends reminders.</value></data>
+  <data name="FirstRunActionDriverNotAnswering" xml:space="preserve"><value>The maker's driver did not answer. Use Check again on the Overview page in a moment. If that does not help, restart your laptop. Until then the app shows your battery and sends reminders.</value></data>
+  <data name="FirstRunActionCheckIncomplete" xml:space="preserve"><value>The app's check could not be completed this time. Use Check again on the Overview page in a moment. If that does not help, restart your laptop. Until then the app shows your battery and sends reminders.</value></data>
   <data name="FirstRunActionConsiderBetaTesting" xml:space="preserve"><value>Your laptop is on our test list, so the charge limit stays off for now. You can help test it in Settings. Until then the app shows your battery and sends reminders.</value></data>
   <data name="FirstRunActionUseReminders" xml:space="preserve"><value>This laptop has no charge limit the app can use. It will show your battery and remind you to unplug.</value></data>
   <data name="FirstRunActionNothingToDo" xml:space="preserve"><value>No battery was found, so there is nothing to look after on this device.</value></data>
@@ -641,7 +648,7 @@
   <data name="HeatLess.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Lowers the temperature limit by one step.</value></data>
   <data name="HeatMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Raises the temperature limit by one step.</value></data>
   <data name="SupportCheckAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Re-check device support</value></data>
-  <data name="SupportCheckAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Runs the read-only support check again.</value></data>
+  <data name="SupportCheckAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Checks your laptop again. If your charge limit still has to be put back, the app does that too.</value></data>
   <data name="SupportCopyReport.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copy diagnostics report</value></data>
   <data name="SupportCopyReport.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>Copies the read-only diagnostics report.</value></data>
   <data name="SupportSaveReport.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Save diagnostics report</value></data>
@@ -677,7 +684,7 @@
   <data name="OverviewActionEnableBeta" xml:space="preserve"><value>Open Settings</value></data>
   <data name="OverviewActionEnableBetaHelp" xml:space="preserve"><value>Opens Settings where you can opt into beta charge-limit testing.</value></data>
   <data name="OverviewActionCheckAgain" xml:space="preserve"><value>Check again</value></data>
-  <data name="OverviewActionCheckAgainHelp" xml:space="preserve"><value>Runs the read-only device support check again.</value></data>
+  <data name="OverviewActionCheckAgainHelp" xml:space="preserve"><value>Checks your laptop again. If your charge limit still has to be put back, the app does that too.</value></data>
   <data name="OverviewActionCopyReport" xml:space="preserve"><value>Copy diagnostics report</value></data>
   <data name="OverviewActionCopyReportHelp" xml:space="preserve"><value>Copies the read-only diagnostics report to the clipboard.</value></data>
   <data name="OverviewActionSaveReportHelp" xml:space="preserve"><value>Saves the read-only diagnostics report to a new file.</value></data>
@@ -688,7 +695,7 @@
   <data name="OverviewPpmNotInstalled" xml:space="preserve"><value>Power Plan Manager is not installed yet.</value></data>
   <data name="WhatsNewShowMeTip" xml:space="preserve"><value>Open {0}</value></data>
   <data name="ChargeActionCheckAgain" xml:space="preserve"><value>Check again</value></data>
-  <data name="ChargeActionCheckAgainTip" xml:space="preserve"><value>Runs the read-only hardware check again.</value></data>
+  <data name="ChargeActionCheckAgainTip" xml:space="preserve"><value>Checks your laptop again. If your charge limit still has to be put back, the app does that too.</value></data>
   <data name="ChargeActionOpenSettings" xml:space="preserve"><value>Open Settings</value></data>
   <data name="ChargeActionOpenSettingsTip" xml:space="preserve"><value>Opens Settings where you can opt into beta testing for this laptop.</value></data>
   <data name="ChargeActionOpenPpm" xml:space="preserve"><value>Open Power Plan Manager</value></data>

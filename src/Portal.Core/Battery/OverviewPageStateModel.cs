@@ -12,6 +12,8 @@ public enum OverviewPageState
     MonitorMode,
     /// <summary>This version cannot change this laptop's limit (<see cref="LimitChangeBlock"/>).</summary>
     CannotChange,
+    /// <summary>A device check has not answered (<see cref="DeviceCheckFlow.NotAnswered"/>): no other check can start until it ends.</summary>
+    CheckNotAnswered,
 }
 
 /// <summary>Single primary action offered by the Overview page for the current state.</summary>
@@ -61,13 +63,39 @@ public sealed record OverviewPageStateModel(
     bool ShowPpmOpen,
     bool ShowPpmGet)
 {
+    /// <summary>The charge status sentence may be shown: it reads the laptop, which a hanging check does not.</summary>
+    public bool ShowLimitSentence => State is not (OverviewPageState.CheckingSupport or OverviewPageState.CheckNotAnswered);
+
     public static OverviewPageStateModel Build(
         BatterySnapshot battery,
         DeviceSupport? support,
         PowerPlanManagerLaunch? ppm,
-        bool isBusy = false)
+        bool isBusy = false,
+        bool checkNotAnswered = false)
     {
         (OverviewPpmState ppmState, string ppmStatusKey, bool showPpmOpen, bool showPpmGet) = BuildPpm(ppm);
+
+        // Before every other state: "Check again" would do nothing, and what is shown may be out of date. The maker's steps need neither.
+        if (checkNotAnswered)
+        {
+            return Create(
+                state: OverviewPageState.CheckNotAnswered,
+                statusKey: "SupportStateCheckNotAnswered",
+                sentenceKey: "ChargeStatusCheckNotAnswered",
+                showBatteryCard: battery.Present,
+                showLimitText: false,
+                primaryAction: OverviewPrimaryAction.ShowMakerSteps,
+                primaryActionLabelKey: LimitChangeBlocks.ActionLabelKey,
+                primaryActionHelpKey: LimitChangeBlocks.ActionTooltipKey,
+                canCheckAgain: false,
+                canCopyReport: !isBusy,
+                canSaveReport: !isBusy,
+                disabledReasonKey: "ChargeStatusCheckNotAnswered",
+                ppmState: ppmState,
+                ppmStatusKey: ppmStatusKey,
+                showPpmOpen: showPpmOpen,
+                showPpmGet: showPpmGet);
+        }
 
         if (!battery.Present || support?.State == DeviceSupportState.NoBattery)
         {
@@ -202,8 +230,13 @@ public sealed record OverviewPageStateModel(
         {
             return Create(
                 state: OverviewPageState.OneStepMissing,
-                statusKey: support.DriverNotAnswering ? "SupportStateDriverNotAnswering" : "SupportStateOneStepMissing",
-                sentenceKey: support.DriverNotAnswering ? "SupportTextDriverNotAnswering" : "SupportTextOneStepMissing",
+                statusKey: support.TitleKey,
+                sentenceKey: support.DriverCause switch
+                {
+                    OneStepCause.DriverNotAnswering => "SupportTextDriverNotAnswering",
+                    OneStepCause.CheckIncomplete => "SupportTextCheckIncomplete",
+                    _ => "SupportTextOneStepMissing",
+                },
                 showBatteryCard: true,
                 showLimitText: false,
                 primaryAction: OverviewPrimaryAction.CheckAgain,

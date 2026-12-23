@@ -11,7 +11,7 @@ public enum DeviceSupportState
     OnTestList,
     /// <summary>No usable charge-limit interface: monitor features only.</summary>
     MonitorMode,
-    /// <summary>A verified model whose maker's driver or interface was not found, or did not answer (<see cref="DeviceSupport.DriverNotAnswering"/>): monitor features until fixed.</summary>
+    /// <summary>A verified model whose maker's driver or interface was not found, or did not answer, or whose check could not be completed (<see cref="DeviceSupport.DriverCause"/>): monitor features until fixed.</summary>
     OneStepMissing,
     /// <summary>No battery at all.</summary>
     NoBattery,
@@ -21,13 +21,24 @@ public enum DeviceSupportState
     NotReported,
 }
 
+/// <summary>Why a verified model is not detected (<see cref="DeviceSupportState.OneStepMissing"/>).</summary>
+public enum OneStepCause
+{
+    /// <summary>The driver reported in the last probe that it is not there.</summary>
+    DriverMissing,
+    /// <summary>The maker's driver is there, but it answered with an error.</summary>
+    DriverNotAnswering,
+    /// <summary>Neither is known: for example a first probe failed and a second worked, or the model could not be read.</summary>
+    CheckIncomplete,
+}
+
 /// <summary>What one backend reported during the read-only check.</summary>
 /// <param name="Verified">The device matches a <see cref="VerifiedModels"/> rule for this backend.</param>
 /// <param name="Detected">The gated <see cref="IChargeLimitBackend.Detect"/> result: false for an unverified device unless the user opted into beta.</param>
 /// <param name="Probed">The ungated read-only probe: the interface exists, whether or not the model is verified.</param>
 /// <param name="Beta">Detected only because of the user's beta opt-in (not verified).</param>
 /// <param name="Block">The interface exists, but this version cannot change the limit through it, whatever the user turns on.</param>
-/// <param name="DriverNotAnswering">The maker's driver is there, but it answered with an error.</param>
+/// <param name="DriverCause">What the last probe knows about why nothing was detected.</param>
 public sealed record BackendProbe(
     string BackendId,
     string Name,
@@ -38,7 +49,7 @@ public sealed record BackendProbe(
     int? CurrentLimit,
     bool Beta = false,
     LimitChangeBlock Block = LimitChangeBlock.None,
-    bool DriverNotAnswering = false);
+    OneStepCause DriverCause = OneStepCause.CheckIncomplete);
 
 public sealed record DeviceSupportInputs(bool BatteryPresent, DeviceIdentity Device, IReadOnlyList<BackendProbe> Backends);
 
@@ -53,8 +64,16 @@ public sealed record DeviceSupport
     /// <summary>In the HelperOnly and NotReported states: the backend whose interface exists. It names the laptop maker's steps.</summary>
     public BackendProbe? BlockedBy { get; init; }
 
-    /// <summary>In the OneStepMissing state: the maker's driver is there and did not answer, so there is nothing to install.</summary>
-    public bool DriverNotAnswering { get; init; }
+    /// <summary>In the OneStepMissing state: the cause. Only <see cref="OneStepCause.DriverMissing"/> has something to install.</summary>
+    public OneStepCause DriverCause { get; init; }
+
+    /// <summary>The resource key of the state's short title.</summary>
+    public string TitleKey => (State, DriverCause) switch
+    {
+        (DeviceSupportState.OneStepMissing, OneStepCause.DriverNotAnswering) => "SupportStateDriverNotAnswering",
+        (DeviceSupportState.OneStepMissing, OneStepCause.CheckIncomplete) => "SupportStateCheckIncomplete",
+        _ => "SupportState" + State,
+    };
 
     /// <summary>The stored beta opt-in, for display.</summary>
     public bool BetaOptIn { get; init; }
@@ -95,8 +114,15 @@ public static class DeviceSupportService
             };
         }
 
-        if (inputs.Backends.Any(b => b.Verified))
-            return result with { State = DeviceSupportState.OneStepMissing, DriverNotAnswering = inputs.Backends.Any(b => b.Verified && b.DriverNotAnswering) };
+        List<BackendProbe> verified = inputs.Backends.Where(b => b.Verified).ToList();
+        if (verified.Count > 0)
+        {
+            // "Missing" only when every verified backend's driver said so itself.
+            OneStepCause cause = verified.Any(b => b.DriverCause == OneStepCause.DriverNotAnswering) ? OneStepCause.DriverNotAnswering
+                : verified.All(b => b.DriverCause == OneStepCause.DriverMissing) ? OneStepCause.DriverMissing
+                : OneStepCause.CheckIncomplete;
+            return result with { State = DeviceSupportState.OneStepMissing, DriverCause = cause };
+        }
 
         List<BackendProbe> finds = inputs.Backends.Where(b => b.Probed).ToList();
         if (finds.Count == 0) return result with { State = DeviceSupportState.MonitorMode };
@@ -119,7 +145,7 @@ public static class DeviceSupportService
                 int? limit = detected ? backend.GetState().Limit : null;
                 bool beta = detected && !simulated && !verified;
                 probes.Add(new BackendProbe(backend.Id, backend.Name, verified || simulated, detected, probed, backend.Capabilities, limit, beta, probed && !detected ? BlockOf(backend) : LimitChangeBlock.None,
-                    !probed && backend is ChargeLimitBackendBase { DriverNotAnswering: true }));
+                    !probed && backend is ChargeLimitBackendBase b2 ? b2.DriverCause : OneStepCause.CheckIncomplete));
             }
             catch (Exception)
             {

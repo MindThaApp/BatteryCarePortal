@@ -127,7 +127,7 @@ public sealed partial class WelcomePanel : UserControl
     {
         DeviceSupport support = AppServices.Support!;
         PowerPlanManagerStatus ppm = await Task.Run(AppServices.CheckPowerPlanManager);
-        _plan = FirstRunLogic.For(support.State, ppm);
+        _plan = FirstRunLogic.For(support.State, ppm, support.DriverCause);
         _index = Math.Clamp(initialStep, 0, PageCount - 1);
         _limitDone = false;
         _loading = true;
@@ -165,7 +165,7 @@ public sealed partial class WelcomePanel : UserControl
 
         DeviceText.Text = DeviceNameText.Join(support.Device.Manufacturer, support.Device.Family.Length > 0 ? support.Device.Family : support.Device.Model);
         DeviceText.Visibility = DeviceText.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
-        DetailText.Text = Strings.Get("SupportState" + support.State) + ". " + (_savedStateProblem ?? Strings.Get("FirstRunAction" + _plan.Action));
+        DetailText.Text = Strings.Get(support.TitleKey) + ". " + (_savedStateProblem ?? Strings.Get("FirstRunAction" + _plan.Action));
         UnavailableText.Text = _block != LimitChangeBlock.None ? Strings.Get(WelcomePanelStateModel.BlockTextKey(_block)) : _savedStateProblem ?? (_limitUnreadable ? Strings.Get("WelcomeLimitUnreadable") : Strings.Get("FirstRunAction" + _plan.Action));
         Show();
     }
