@@ -33,14 +33,42 @@
     </Task>
   </UsingTask>
 
-  <Target Name="_BcpPathMapOnDiskCasing" BeforeTargets="CoreCompile" Condition="'$(_RepoRootTail)' != ''">
+  <UsingTask TaskName="BcpPathSpellings" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <Task>
+      <Code Type="Class" Language="cs" Source="$(MSBuildThisFileDirectory)build\ReleaseFiles.cs" />
+    </Task>
+  </UsingTask>
+  <UsingTask TaskName="BcpCheckReleaseFiles" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <Task>
+      <Code Type="Class" Language="cs" Source="$(MSBuildThisFileDirectory)build\ReleaseFiles.cs" />
+    </Task>
+  </UsingTask>
+
+  <Target Name="_BcpPathMapOnDiskCasing" BeforeTargets="CoreCompile">
     <BcpCanonicalCasePath Input="$(_RepoRootDir)">
       <Output TaskParameter="Output" PropertyName="_RepoRootOnDisk" />
     </BcpCanonicalCasePath>
-    <PropertyGroup Condition="'$(_RepoRootOnDisk)' != '' and $(_RepoRootOnDisk.Length) &gt; 7">
+    <PropertyGroup Condition="'$(_RepoRootTail)' != '' and '$(_RepoRootOnDisk)' != '' and $(_RepoRootOnDisk.Length) &gt; 7">
       <_OnDiskTail>$([MSBuild]::EnsureTrailingSlash('$(_RepoRootOnDisk.Substring(7))'))</_OnDiskTail>
       <_OnDiskKnown Condition="$([System.String]::Equals('$(_OnDiskTail)', '$(_RepoRootTail)', System.StringComparison.Ordinal)) or $([System.String]::Equals('$(_OnDiskTail)', '$(_RepoRootTailLower)', System.StringComparison.Ordinal))">true</_OnDiskKnown>
       <PathMap Condition="'$(_OnDiskKnown)' != 'true'">$(PathMap),$(_RepoDriveUpper):\Dev\$(_OnDiskTail)=/_/,$(_RepoDriveUpper):\dev\$(_OnDiskTail)=/_/,$(_RepoDriveUpper):\DEV\$(_OnDiskTail)=/_/,$(_RepoDriveLower):\Dev\$(_OnDiskTail)=/_/,$(_RepoDriveLower):\dev\$(_OnDiskTail)=/_/,$(_RepoDriveLower):\DEV\$(_OnDiskTail)=/_/</PathMap>
+    </PropertyGroup>
+    <!-- Other tools write paths into the generated sources in whatever casing they were given, also in an earlier build of
+         this folder. Map each casing that is really there; these entries come first, so they win over the broader ones. -->
+    <ItemGroup>
+      <_BcpGeneratedSource Include="$(IntermediateOutputPath)**\*.cs" />
+      <_BcpMappedFolder Include="$(_RepoRootDir)" Replacement="/_/" />
+      <_BcpMappedFolder Include="$(_RepoRootOnDisk)" Replacement="/_/" Condition="'$(_RepoRootOnDisk)' != ''" />
+      <_BcpMappedFolder Include="$(_NuGetPackagesEnv)" Replacement="/_n/" Condition="'$(_NuGetPackagesEnv)' != ''" />
+      <_BcpMappedFolder Include="$(_UserNuGetDir)" Replacement="/_n/" Condition="'$(_UserNuGetDir)' != ''" />
+      <_BcpMappedFolder Include="$(_LocalAppDataDir)" Replacement="/_l/" Condition="'$(_LocalAppDataDir)' != ''" />
+      <_BcpMappedFolder Include="$(_UserProfileDir)" Replacement="/_u/" Condition="'$(_UserProfileDir)' != ''" />
+    </ItemGroup>
+    <BcpPathSpellings Files="@(_BcpGeneratedSource)" Folders="@(_BcpMappedFolder)">
+      <Output TaskParameter="PathMap" PropertyName="_BcpSpellingsPathMap" />
+    </BcpPathSpellings>
+    <PropertyGroup>
+      <PathMap>$(_BcpSpellingsPathMap),$(PathMap)</PathMap>
     </PropertyGroup>
   </Target>
 </Project>

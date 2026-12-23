@@ -61,6 +61,17 @@
     <Delete Files="@(_StrayPdbFiles)" />
   </Target>
 
+  <!-- The last word on what ships: no .pdb, and no local folder or user name in any binary or in its debug data. -->
+  <Target Name="_BcpCheckPublishOutput" AfterTargets="Publish" DependsOnTargets="_StripReleaseOutputSymbols" Condition="'$(NoPdb)' == 'true'">
+    <ItemGroup>
+      <_BcpPublished Include="$(PublishDir)**\*" />
+    </ItemGroup>
+    <BcpCheckReleaseFiles Files="@(_BcpPublished)" ForbiddenFolders="$(USERPROFILE);$(_RepoRootDir)" />
+  </Target>
+  <Target Name="_BcpCheckPackagePayload" AfterTargets="_StripReleaseAppxSymbols" Condition="'$(NoPdb)' == 'true'">
+    <BcpCheckReleaseFiles Files="@(AppxPackagePayload);@(AppxUploadPackagePayload)" ForbiddenFolders="$(USERPROFILE);$(_RepoRootDir)" />
+  </Target>
+
   <!-- The repository is public: the DSN is not committed. It is read at build time from secrets\sentry-dsn.txt (git-ignored) and
        written into a generated file under obj\. No file means an empty DSN and crash reporting stays off. -->
   <PropertyGroup>
