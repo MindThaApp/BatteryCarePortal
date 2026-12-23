@@ -213,7 +213,7 @@ public sealed partial class SettingsPage : Page
                 : statusText;
         }
         // What is true about crash reports, and the way to save again, stay in view.
-        StatusInfo.IsClosable = !crashNotice;
+        StatusInfo.IsClosable = !crashNotice && !model.StatusBarHoldsTheReason;
 
         if (model.PrimaryAction is SettingsPrimaryAction.RetryCrashSave or SettingsPrimaryAction.KeepCrashOff)
         {

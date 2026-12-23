@@ -46,6 +46,17 @@ public sealed class DisabledReasonTests
     }
 
     [Fact]
+    public void The_status_bar_stays_while_it_alone_says_why_the_boxes_and_reminders_are_off()
+    {
+        Assert.True(Settings(loadError: "Refused.").StatusBarHoldsTheReason);
+        Assert.True(Settings(busy: true).StatusBarHoldsTheReason);
+        Assert.False(Settings().StatusBarHoldsTheReason);
+        Assert.False(Settings(saveError: "Disk full.").StatusBarHoldsTheReason);
+        string page = File.ReadAllText(Path.Combine(ChargingPageRecoveryActionsTests.RepoRoot(), "src", "BatteryCarePortal.App", "Pages", "SettingsPage.xaml.cs"));
+        Assert.Contains("StatusInfo.IsClosable = !crashNotice && !model.StatusBarHoldsTheReason;", page, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void The_hanging_check_is_not_said_twice()
     {
         SettingsPageStateModel model = Settings(hangs: true);
