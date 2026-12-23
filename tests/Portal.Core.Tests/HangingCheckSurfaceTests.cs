@@ -32,6 +32,34 @@ public class HangingCheckSurfaceTests
         Assert.Equal(OverviewPageState.Supported, OverviewPageStateModel.Build(Snap.At(60, onAc: true), supported, null).State);
     }
 
+    /// <summary>The report reads the laptop too, which may hang like the check.</summary>
+    [Fact]
+    public void Overview_offers_no_report_while_the_check_hangs()
+    {
+        foreach (DeviceSupport? support in Supports)
+        foreach (bool busy in new[] { false, true })
+        {
+            OverviewPageStateModel model = OverviewPageStateModel.Build(Snap.At(60, onAc: true), support, null, busy, checkNotAnswered: true);
+            Assert.Equal((false, Hangs, false, Hangs),
+                (model.CanCopyReport, model.CopyReportDisabledReasonKey, model.CanSaveReport, model.SaveReportDisabledReasonKey));
+        }
+    }
+
+    [Fact]
+    public void Overview_keeps_the_no_battery_state_while_the_check_hangs()
+    {
+        BatterySnapshot none = Snap.At(60, onAc: true) with { Present = false };
+        foreach (DeviceSupport? support in new DeviceSupport?[] { null, new DeviceSupport { State = DeviceSupportState.NoBattery } })
+        {
+            OverviewPageStateModel model = OverviewPageStateModel.Build(none, support, null, false, checkNotAnswered: true);
+            Assert.Equal((OverviewPageState.NoBattery, "SupportStateNoBattery"), (model.State, model.StatusKey));
+            // Nothing that would do nothing, or hang, is on; each says why.
+            Assert.Equal((false, Hangs), (model.CanRunPrimaryAction, model.PrimaryActionDisabledReasonKey));
+            Assert.Equal((false, Hangs), (model.CanCheckAgain, model.CheckAgainDisabledReasonKey));
+            Assert.Equal((false, false), (model.CanCopyReport, model.CanSaveReport));
+        }
+    }
+
     [Fact]
     public void Heat_protection_keeps_no_check_again_that_does_nothing()
     {

@@ -52,7 +52,7 @@ public sealed class StartReapplyAfterCheckTests : IDisposable
 
     /// <summary>As the app: every notification it would show lands in <see cref="_notices"/>.</summary>
     private DeviceCheckFlow Flow(Func<int, Task<ChargeLimitController?>> check, Func<TimeSpan, Task>? wait = null, Func<bool>? stopping = null, Func<Task>? unanswered = null, Func<bool>? ownTopUp = null) =>
-        new(() => check(++_checks), () => StartupRecovery.PendingOf(Saved), wait ?? (_ => Task.CompletedTask), stopping ?? (() => false),
+        new(() => check(++_checks), () => StartupRecovery.PendingOf(Saved, _time), wait ?? (_ => Task.CompletedTask), stopping ?? (() => false),
             result =>
             {
                 _reports.Add(result);
@@ -960,6 +960,43 @@ public sealed class StartReapplyAfterCheckTests : IDisposable
         DeviceCheckFlow flow = Flow(_ => None, ownTopUp: () => _lock.TopUpStarted);
         await flow.StartAsync();
         Assert.Equal([ReapplyNotice.CannotChange], _notices);
+    }
+
+    [Fact]
+    public async Task The_users_own_running_top_up_is_no_limit_that_is_not_back_on_any_page()
+    {
+        await OwnTopUp();
+        PendingStart pending = StartupRecovery.PendingOf(Saved, _time);
+        Assert.False(pending.LimitNotBack(topUpStartedThisRun: true));
+        // Left by an earlier run, it still has to be put back.
+        Assert.True(pending.LimitNotBack(topUpStartedThisRun: false));
+        const string rule = "LimitNotBack = pending.LimitNotBack(ChargeWriteLock.Process.TopUpStarted)";
+        Assert.Contains(rule, App("ChargeStatusView.cs"), StringComparison.Ordinal);
+        Assert.Contains(rule, App("Pages", "ChargingPage.xaml.cs"), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task A_limit_that_waits_to_be_put_back_is_not_back_also_after_a_top_up_of_this_run()
+    {
+        await PendingTopUp();
+        Assert.True(StartupRecovery.PendingOf(Saved, _time).LimitNotBack(topUpStartedThisRun: true));
+    }
+
+    [Fact]
+    public async Task A_top_up_past_its_end_is_not_running_and_is_told_at_the_next_check()
+    {
+        await OwnTopUp();
+        PendingStart running = StartupRecovery.PendingOf(Saved, _time);
+        Assert.True(running.TopUpRunning);
+        _time.Advance(TimeSpan.FromHours(1));
+        PendingStart expired = StartupRecovery.PendingOf(Saved, _time);
+        Assert.False(expired.TopUpRunning);
+        // What the retries go by is unchanged.
+        Assert.Equal((running.Any, running.TopUp), (expired.Any, expired.TopUp));
+
+        DeviceCheckFlow flow = Flow(_ => None, ownTopUp: () => _lock.TopUpStarted);
+        await flow.StartAsync();
+        Assert.Equal(1, _tells);
     }
 
     // ---- refused reads ------------------------------------------------------------------------------------------------
