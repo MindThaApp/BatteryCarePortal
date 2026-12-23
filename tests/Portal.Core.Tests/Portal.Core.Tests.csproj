@@ -22,6 +22,7 @@
   <ItemGroup>
     <Compile Include="..\..\src\BatteryCarePortal.App\CrashEventData.cs" Link="Linked\CrashEventData.cs" />
     <Compile Include="..\..\src\BatteryCarePortal.App\CrashCallbacks.cs" Link="Linked\CrashCallbacks.cs" />
+    <Compile Include="..\..\src\BatteryCarePortal.App\CrashReporting.cs" Link="Linked\CrashReporting.cs" />
   </ItemGroup>
 
   <ItemGroup>

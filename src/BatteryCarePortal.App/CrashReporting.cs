@@ -17,6 +17,9 @@ internal static class CrashReporting
     private static readonly object Gate = new();
     private static IDisposable? _sdk;
 
+    // Null in the app. The tests set it to put a transport of their own in place of the network before the SDK starts.
+    internal static Action<SentryOptions>? OptionsForTests;
+
     public static bool IsRunning => _sdk is not null;
 
 #if DEBUG
@@ -74,6 +77,7 @@ internal static class CrashReporting
         // Unobserved task exceptions are captured by our own handler, as handled.
         options.DisableUnobservedTaskExceptionCapture();
         CrashCallbacks.Register(options, redactor);
+        OptionsForTests?.Invoke(options);
     }
 
     private static string AppVersion()
