@@ -43,6 +43,8 @@ public sealed class ChargingNotAnsweredGuardTests
         Assert.False(view.CanNoticeSecondary, context);
         bool writingAction = view.PrimaryAction is ChargingPrimaryAction.ResetAppState or ChargingPrimaryAction.TurnOffLimit;
         Assert.False(writingAction && view.CanPrimaryAction, context);
+        // The second button is only ever the device check, which reads.
+        Assert.True(view.SecondaryAction is ChargingPrimaryAction.None or ChargingPrimaryAction.CheckAgain, context);
     }
 
     [Fact]
@@ -149,6 +151,31 @@ public sealed class ChargingNotAnsweredGuardTests
         Assert.True(ChargingPageStateModel.ShowsStatusKey(view, busy: false, hasSentence: true));
     }
 
+    /// <summary>A device check that hangs: no "Check again" that would do nothing and no change, but an action that works. A write that hangs keeps its own line.</summary>
+    [Fact]
+    public void A_check_that_does_not_answer_leaves_only_an_action_that_works()
+    {
+        foreach (bool supportChecked in new[] { false, true })
+        foreach (bool controller in new[] { false, true })
+        foreach (bool waiting in new[] { false, true })
+        foreach (DeviceSupportState support in Enum.GetValues<DeviceSupportState>())
+        foreach (IntentFileState intent in Enum.GetValues<IntentFileState>())
+        {
+            var input = new ChargingPageStateInput
+            {
+                SupportChecked = supportChecked, HasController = controller, Support = support, IntentState = intent, LimitNotBack = waiting,
+                LimitIsOn = true, CanStopTopUp = true, CheckNotAnswered = true,
+            };
+            ChargingPageStateView view = ChargingPageStateModel.Resolve(input);
+            Assert.True((ChargingPageState.CheckNotAnswered, "ChargeStatusCheckNotAnswered") == (view.State, view.StatusKey), input.ToString());
+            Assert.Equal((ChargingPrimaryAction.ShowMakerSteps, true, ChargingPrimaryAction.None), (view.PrimaryAction, view.CanPrimaryAction, view.SecondaryAction));
+            Assert.True(ChargingPageStateModel.ShowsStatusKey(view, busy: false, hasSentence: true));
+            Assert.False(ChargingPageStateModel.ShowsNotice(view));
+            AssertNoWrite(view, input.ToString());
+        }
+        AssertNotAnsweredView(ChargingPageStateModel.Resolve(Base with { CheckNotAnswered = true }));
+    }
+
     private static IEnumerable<ChargingPageStateInput> EveryInput(bool notAnswered)
     {
         bool[] tf = [false, true];
@@ -170,6 +197,8 @@ public sealed class ChargingNotAnsweredGuardTests
                 SupportChecked = supportChecked,
                 Support = support,
                 HasController = hasController,
+                // Read without a controller only.
+                LimitNotBack = reportedOff,
                 BetaOptIn = beta,
                 Busy = busy,
                 NotAnswered = notAnswered,
@@ -178,6 +207,9 @@ public sealed class ChargingNotAnsweredGuardTests
                 OriginalsState = originals,
                 LimitIsOn = limitOn,
                 LimitReportedOff = reportedOff,
+                LimitReadable = limitOn || reportedOff,
+                // The model's own meaning: a top-up is saved as running and the laptop reports that the limit is off.
+                TopUpUnfinished = reportedOff && !limitOn && canStop,
                 CanStartTopUp = canStart,
                 CanStopTopUp = canStop,
                 ValueIsActive = valueActive,
@@ -191,6 +223,7 @@ public sealed class ChargingNotAnsweredGuardTests
         // The grid reaches every state of the model (so no state is left out of the rule).
         var reached = EveryInput(notAnswered: false).Select(i => ChargingPageStateModel.Resolve(i).State).ToHashSet();
         reached.UnionWith(EveryInput(notAnswered: true).Select(i => ChargingPageStateModel.Resolve(i).State));
+        reached.Add(ChargingPageStateModel.Resolve(new ChargingPageStateInput { CheckNotAnswered = true }).State);
         foreach (ChargingPageState state in Enum.GetValues<ChargingPageState>())
             Assert.Contains(state, reached);
 
@@ -199,7 +232,8 @@ public sealed class ChargingNotAnsweredGuardTests
             ChargingPageStateView view = ChargingPageStateModel.Resolve(input);
             AssertNoWrite(view, input.ToString());
             bool controllerStates = input.SupportChecked && input.HasController
-                && input.Support is not (DeviceSupportState.NoBattery or DeviceSupportState.MonitorMode or DeviceSupportState.OneStepMissing);
+                && input.Support is not (DeviceSupportState.NoBattery or DeviceSupportState.MonitorMode or DeviceSupportState.OneStepMissing
+                    or DeviceSupportState.HelperOnly or DeviceSupportState.NotReported);
             if (controllerStates)
             {
                 Assert.True(view.State == ChargingPageState.NotAnswered, input.ToString());

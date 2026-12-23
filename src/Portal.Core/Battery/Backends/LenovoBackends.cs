@@ -97,8 +97,58 @@ public sealed class LenovoConservationBackend : ChargeLimitBackendBase
     public override string Id => "lenovo-conservation";
     public override string Name => "Lenovo conservation mode";
     public override BackendConfidence Confidence => BackendConfidence.Verified;
-    /// <summary>The driver usually accepts writes from a standard user; the elevated helper is used only on access denied.</summary>
+    /// <summary>The driver usually accepts writes from a standard user.</summary>
     public override bool RequiresElevation => false;
+
+    private volatile bool _writeDenied;
+
+    /// <summary>
+    /// Only once the driver refused a direct write of this app; that counts until the next device check. A refused read
+    /// can pass (after a wake), so it only means that the limit cannot be read now: nothing is written then either.
+    /// </summary>
+    protected override bool NeedsHelper => _writeDenied;
+
+    /// <summary>So many refused reads, each at least <see cref="RefusedReadSpacing"/> after the one before, are no passing failure (after a wake) any more.</summary>
+    public const int RefusedReadsToGiveUp = 3;
+
+    /// <summary>One refresh reads several times at once; those count as one.</summary>
+    public static readonly TimeSpan RefusedReadSpacing = TimeSpan.FromSeconds(5);
+
+    private readonly object _refusedGate = new();
+    private int _refusedReads;
+    private DateTimeOffset _lastRefusedRead;
+
+    public override bool ReadRefused { get { lock (_refusedGate) return _refusedReads >= RefusedReadsToGiveUp; } }
+
+    /// <summary>This check's own read was refused too.</summary>
+    private bool _detectRefused;
+
+    /// <summary>
+    /// "Check again" while the laptop still refuses to be read: the maker's steps stay until a read works, and do not go away
+    /// for the next three refused reads.
+    /// </summary>
+    public override void CarryOver(IChargeLimitBackend? previous)
+    {
+        if (!_detectRefused || previous is not LenovoConservationBackend { ReadRefused: true }) return;
+        lock (_refusedGate)
+        {
+            _refusedReads = RefusedReadsToGiveUp;
+            _lastRefusedRead = Time.GetUtcNow();
+        }
+    }
+
+    private void CountRead(DeviceIoResult query)
+    {
+        lock (_refusedGate)
+        {
+            if (query.Success) { _refusedReads = 0; return; }
+            if (!query.AccessDenied) return;
+            DateTimeOffset now = Time.GetUtcNow();
+            if (_refusedReads > 0 && (now - _lastRefusedRead).Duration() < RefusedReadSpacing) return;
+            _refusedReads++;
+            _lastRefusedRead = now;
+        }
+    }
 
     /// <summary>Last raw battery-mode word, for diagnostics.</summary>
     public string? LastRawValue { get; private set; }
@@ -106,16 +156,32 @@ public sealed class LenovoConservationBackend : ChargeLimitBackendBase
     /// <summary>Why detection failed, for diagnostics.</summary>
     public string? DetectionDetail { get; private set; }
 
+    private OneStepCause _driverCause = OneStepCause.CheckIncomplete;
+
+    public override OneStepCause DriverCause => _driverCause;
+
     protected override bool DetectCore()
     {
+        _driverCause = OneStepCause.CheckIncomplete;
         bool isLenovo = Wmi.Query(@"root\cimv2", "SELECT Manufacturer FROM Win32_ComputerSystem")
             .Any(r => r.AsString("Manufacturer")?.Contains("LENOVO", StringComparison.OrdinalIgnoreCase) == true);
         if (!isLenovo) { DetectionDetail = "Not a Lenovo computer."; return false; }
 
         DeviceIoResult query = _driver.Send(QueryCode);
-        if (query.DeviceMissing) { DetectionDetail = "The Lenovo energy-management driver is not installed."; return false; }
-        if (!query.Success && !query.AccessDenied) { DetectionDetail = $"The energy-management driver did not answer (error {query.Win32Error})."; return false; }
+        if (query.DeviceMissing)
+        {
+            _driverCause = OneStepCause.DriverMissing;
+            DetectionDetail = "The Lenovo energy-management driver is not installed.";
+            return false;
+        }
+        if (!query.Success && !query.AccessDenied)
+        {
+            _driverCause = OneStepCause.DriverNotAnswering;
+            DetectionDetail = $"The energy-management driver did not answer (error {query.Win32Error}).";
+            return false;
+        }
 
+        _detectRefused = query.AccessDenied;
         DetectionDetail = query.AccessDenied ? "Driver present; reading needs administrator rights." : null;
         if (query.Success) LastRawValue = $"0x{query.Output:X8}";
         Capabilities = new ChargeLimitCapabilities
@@ -129,6 +195,7 @@ public sealed class LenovoConservationBackend : ChargeLimitBackendBase
     protected override ChargeLimitState GetStateCore()
     {
         DeviceIoResult query = _driver.Send(QueryCode);
+        CountRead(query);
         if (!query.Success)
         {
             return new ChargeLimitState
@@ -162,9 +229,6 @@ public sealed class LenovoConservationBackend : ChargeLimitBackendBase
         original.Values.TryGetValue(OriginalKey, out string? value) && value is "On" or "Off"
             ? new ChargeLimitState { Limit = value == "On" ? _conservationPercent : 100 }
             : null;
-
-    // Only access denied on the read is acceptable: the elevated helper then reads back itself. Any other read error stops the write.
-    protected override bool MayWriteWithoutPreRead(ChargeLimitState current) => current.ReadAccessDenied;
 
     protected override BatteryWritePlan? BuildPlan(ChargeLimitRequest request, ChargeLimitState current, out string? error)
     {
@@ -212,7 +276,10 @@ public sealed class LenovoConservationBackend : ChargeLimitBackendBase
         },
     };
 
-    /// <summary>Runs the toggle in-process; only when the driver denies access does it go through the elevated helper.</summary>
+    /// <summary>
+    /// Runs the toggle in-process. When the driver denies access the base decides: it refuses while the helper cannot
+    /// change a limit (<see cref="WriteGateContext.HelperCanChangeLimits"/>), and every surface then says so.
+    /// </summary>
     protected override async Task<BackendWriteResult> RunPlanAsync(BatteryWritePlan plan, bool allowPrompt, Func<bool>? mayStartWrite, CancellationToken cancellationToken)
     {
         BatteryWriteStep write = plan.Steps[0];
@@ -220,6 +287,7 @@ public sealed class LenovoConservationBackend : ChargeLimitBackendBase
         if (mayStartWrite?.Invoke() == false) return BackendWriteResult.TooLate();
         DeviceIoResult result = _driver.Send(write.InputValue);
         // Nothing was written; the driver's answer may have taken long, so the base asks again before the helper gets it.
+        _writeDenied = result.AccessDenied;
         if (result.AccessDenied) return await base.RunPlanAsync(plan, allowPrompt, mayStartWrite, cancellationToken).ConfigureAwait(false);
         if (!result.Success)
         {

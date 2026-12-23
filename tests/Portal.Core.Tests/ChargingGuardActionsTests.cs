@@ -19,7 +19,10 @@ public sealed class ChargingGuardActionsTests : IDisposable
     private string Intent => Path.Combine(_root, ChargeIntentStore.FileName);
     private string Originals => Path.Combine(_root, OriginalStateStore.FileName);
 
-    private ChargeLimitController New() => new(_battery.Backend, new OriginalStateStore(_root), new ChargeIntentStore(_root));
+    private ChargeLimitController New() => new(_battery.Backend, new OriginalStateStore(_root), new ChargeIntentStore(_root), writeLock: _lock);
+
+    // Its own lock: with the process-wide one, a test of another class that writes at the same moment makes this one "Busy".
+    private readonly ChargeWriteLock _lock = new();
 
     private static ChargingPageStateInput Guarded(IntentFileState intent, IntentFileState originals, bool limitOn, bool busy = false) => new()
     {
@@ -155,17 +158,28 @@ public sealed class ChargingGuardActionsTests : IDisposable
         Assert.Equal(ChargingPageState.Ready, PageFor(New()).State);
     }
 
+    /// <summary>The file's bytes, once nothing else (a virus scanner on a new file) has it open any more.</summary>
+    private static byte[] ReadableBytes(string path)
+    {
+        for (int i = 0; ; i++)
+        {
+            try { return File.ReadAllBytes(path); }
+            catch (IOException) when (i < 20) { Thread.Sleep(50); }
+        }
+    }
+
     [Fact]
     public async Task Turn_off_with_damaged_originals_keeps_the_damaged_file_and_then_offers_the_reset()
     {
         await _battery.Backend.SetLimitAsync(80);
         File.WriteAllText(Originals, CheckRunStateFilesTests.DamagedText);
+        byte[] damaged = ReadableBytes(Originals);
 
         ChargeActionResult result = await New().TurnOffWithoutOriginalsAsync();
 
         Assert.True(result.Succeeded, result.Message);
         Assert.Equal(100, _battery.Backend.GetState().Limit);
-        Assert.Equal(CheckRunStateFilesTests.DamagedText, File.ReadAllText(Originals));
+        Assert.Equal(damaged, ReadableBytes(Originals));
         Assert.Equal(ChargingPrimaryAction.ResetAppState, PageFor(New()).PrimaryAction);
     }
 

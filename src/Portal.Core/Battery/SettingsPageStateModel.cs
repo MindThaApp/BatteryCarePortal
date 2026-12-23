@@ -86,6 +86,28 @@ public sealed record SettingsPageStateModel(
         _ => SettingsPageState.CrashChoiceUnreadable,
     };
 
+    /// <summary>
+    /// As the other one; while this version cannot change this laptop's limit, beta testing cannot be turned on (off always works).
+    /// While a device check has not answered (<paramref name="checkNotAnswered"/>), the beta switch is off with that reason,
+    /// because a changed choice would get no check. The rest of the page works, also when this page started that check.
+    /// </summary>
+    public static SettingsPageStateModel Build(LimitChangeBlock block, bool isBusy, bool isDefaultAppearance, bool betaOptIn, bool betaActive,
+        bool hasSavedOriginals, string? loadError, string? saveError, bool checkNotAnswered = false, CrashChoiceNotice? crash = null)
+    {
+        if (checkNotAnswered)
+        {
+            const string hangs = "ChargeStatusCheckNotAnswered";
+            SettingsPageStateModel idle = Build(block, false, isDefaultAppearance, betaOptIn, betaActive, hasSavedOriginals, loadError, saveError, crash: crash);
+            idle = idle with { CanToggleBeta = false, BetaDisabledReasonKey = hangs };
+            // A load or save error and a crash report notice keep their own line: it carries its detail and its own action.
+            return !string.IsNullOrWhiteSpace(loadError) || !string.IsNullOrWhiteSpace(saveError) || idle.IsCrashNotice ? idle
+                : idle with { StatusKey = hangs, ShowStatusBanner = true, StatusSeverity = SettingsStatusSeverity.Warning };
+        }
+        SettingsPageStateModel model = Build(isBusy, isDefaultAppearance, betaOptIn, betaActive, hasSavedOriginals, loadError, saveError, crash);
+        return block == LimitChangeBlock.None || betaOptIn || !model.CanToggleBeta ? model
+            : model with { CanToggleBeta = false, BetaDisabledReasonKey = LimitChangeBlocks.StatusKey(block) };
+    }
+
     public static SettingsPageStateModel Build(
         bool isBusy = false,
         bool isDefaultAppearance = true,

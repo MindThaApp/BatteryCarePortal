@@ -129,6 +129,8 @@ public sealed record BackendWriteResult
     public ReadBackCheck ReadBackCheck { get; init; }
     /// <summary>The failure happened before any firmware write was attempted, so the firmware is certainly unchanged.</summary>
     public bool NotAttempted { get; init; }
+    /// <summary>Nothing was written because the write could not start in time (see <see cref="TooLate"/>).</summary>
+    public bool CameTooLate { get; init; }
 
     public static BackendWriteResult Ok(string message = "OK", ChargeLimitState? readBack = null) =>
         new() { Success = true, Message = message, ReadBack = readBack };
@@ -139,8 +141,11 @@ public sealed record BackendWriteResult
     /// <summary>A failure before any write was attempted.</summary>
     public static BackendWriteResult FailBeforeWrite(string message) => new() { Success = false, Message = message, NotAttempted = true };
 
-    /// <summary>The caller said right before the write that it comes too late (<see cref="ChargeLimitRequest.MayStartWrite"/>).</summary>
-    public static BackendWriteResult TooLate() => FailBeforeWrite("The change came too late, so nothing was changed.");
+    /// <summary>
+    /// The caller said right before the write that it comes too late (<see cref="ChargeLimitRequest.MayStartWrite"/>), or the
+    /// administrator helper reached its write past the plan's deadline.
+    /// </summary>
+    public static BackendWriteResult TooLate() => FailBeforeWrite("The change came too late, so nothing was changed.") with { CameTooLate = true };
 
     public static BackendWriteResult Refused(WriteGateResult gate) =>
         new() { Success = false, Refusal = gate.Refusal, Message = gate.Message, NotAttempted = true };

@@ -61,6 +61,29 @@ public class ElevationServiceTests
         Assert.True(notOk.WritesAttempted);
     }
 
+    /// <summary>
+    /// Red before the fix: a plan that stopped at a step before anything was written (exit 10 + n) counted as "write
+    /// attempted" although the helper itself said that it wrote nothing. Without its answer the limit may have changed.
+    /// </summary>
+    [Theory]
+    [InlineData(10, "{\"Ok\":false,\"FailedStep\":0,\"WritesAttempted\":false}", false)]
+    [InlineData(12, "{\"Ok\":false,\"FailedStep\":2,\"WritesAttempted\":false}", false)]
+    [InlineData(10, "{\"Ok\":false,\"FailedStep\":0,\"WritesAttempted\":true}", true)]
+    [InlineData(10, "{\"Ok\":false,\"FailedStep\":0}", true)]
+    [InlineData(10, "not json", true)]
+    [InlineData(10, null, true)]
+    public async Task A_failed_step_counts_as_a_write_only_unless_the_helper_says_it_wrote_nothing(int exitCode, string? answer, bool attempted)
+    {
+        var service = new ElevationService(async (pipe, _, _) =>
+        {
+            if (answer is not null) await SendAsHelper(pipe, answer);
+            return new HelperRun(HelperOutcome.Exited, exitCode);
+        });
+        BatteryWritePlanResult result = await service.RunBatteryWritePlanAsync(Plan);
+        Assert.False(result.Ok);
+        Assert.Equal(attempted, result.WritesAttempted);
+    }
+
     [Theory]
     [InlineData(2, false)]
     [InlineData(3, false)]

@@ -48,7 +48,7 @@ public sealed class ChargeClickHangTests : IDisposable
     {
         Entry.TrayMenu => Task.Run(() => ChargeClicks.TrayMenu(_controller, _controller.IssueChange(), sawOn: false)),
         Entry.TraySwitch => Task.Run(() => ChargeClicks.TraySwitch(_controller, _controller.IssueChange(), on: true)),
-        Entry.Welcome => Task.Run(() => ChargeClicks.WelcomeTurnOn(_controller, _controller.IssueChange())),
+        Entry.Welcome => Task.Run(() => ChargeClicks.WelcomeTurnOn(_controller, _controller.IssueChange(), 80)),
         _ => Task.Run(() => _controller.ReapplyAsync(ReapplyReason.Startup)),
     };
 
@@ -86,7 +86,7 @@ public sealed class ChargeClickHangTests : IDisposable
     [MemberData(nameof(FirstAndDuring))]
     public async Task With_never_answering_writes_and_hanging_reads_the_laptop_gets_exactly_one_limit_write(Entry first, Entry during)
     {
-        if (first == Entry.StartupReapply) await SeedPendingReapply();
+        await SeedPendingReapply();
         _battery.Backend.SimulatedWriteAnswer = FakeWriteAnswer.NeverReadsHang;
 
         Task<ChargeActionResult> running = Click(first);
@@ -114,7 +114,7 @@ public sealed class ChargeClickHangTests : IDisposable
     [InlineData(Entry.StartupReapply)]
     public async Task Every_entry_point_reads_the_laptop_only_while_it_holds_the_write_lock(Entry entry)
     {
-        if (entry == Entry.StartupReapply) await SeedPendingReapply();
+        await SeedPendingReapply();
         var heldAtRead = new List<bool>();
         _battery.Backend.StateReadStarted += () => { lock (heldAtRead) heldAtRead.Add(_lock.IsHeld); };
 
@@ -131,6 +131,9 @@ public sealed class ChargeClickHangTests : IDisposable
     [InlineData(Entry.Welcome)]
     public async Task A_click_whose_write_could_not_start_in_time_is_dropped_and_writes_nothing(Entry entry)
     {
+        // The app knows the user's value (80); without one the tray writes none at all.
+        await SeedPendingReapply();
+        ChargeIntent? before = _controller.LoadIntent();
         bool once = false;
         _battery.Backend.StateReadStarted += () =>
         {
@@ -145,7 +148,7 @@ public sealed class ChargeClickHangTests : IDisposable
         Assert.True(result.NotAttempted);
         Assert.Equal(0, Volatile.Read(ref _writesStarted));
         Assert.Equal(100, _battery.Backend.GetState().Limit);
-        Assert.Null(_controller.LoadIntent());
+        Assert.Equal(before, _controller.LoadIntent());
     }
 
     /// <summary>
@@ -159,6 +162,7 @@ public sealed class ChargeClickHangTests : IDisposable
     public async Task A_click_whose_first_read_takes_seven_seconds_still_writes(Entry entry)
     {
         Assert.Equal(TimeSpan.FromSeconds(10), ChargeWriteLock.ClickValidFor);
+        await SeedPendingReapply();
         bool once = false;
         _battery.Backend.StateReadStarted += () =>
         {

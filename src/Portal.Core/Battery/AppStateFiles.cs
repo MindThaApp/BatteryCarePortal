@@ -43,10 +43,21 @@ public sealed class ChargeWriteLock
     private long _issued;
     private long _takenAt;
     private long _changes;
+    private volatile bool _topUpStarted;
 
     public ChargeWriteLock(TimeProvider? time = null) => _time = time ?? TimeProvider.System;
 
     public bool IsHeld => _semaphore.CurrentCount == 0;
+
+    /// <summary>
+    /// A top-up was started in this run of the app. A top-up starts only while none is saved, so a saved one is a leftover of
+    /// an earlier run until this is set, and this run's own from then on. Set before the top-up is saved and read before one
+    /// is ended, both while this lock is held, so the answer is never out of date and needs no clock.
+    /// </summary>
+    public bool TopUpStarted => _topUpStarted;
+
+    /// <summary>Call while holding the lock, before the top-up is saved. Never taken back.</summary>
+    internal void MarkTopUpStarted() => _topUpStarted = true;
 
     /// <summary>
     /// Counts every take and every release, on the thread that takes or releases (not delivered later like
@@ -516,7 +527,44 @@ public sealed record ChargeIntent
     public bool NeedsReapply { get; init; }
     /// <summary>A re-apply was attempted and failed. It is never retried automatically; the user puts the limit back.</summary>
     public bool ReapplyFailed { get; init; }
+    /// <summary>The user was told that this top-up could not be ended (one notification per top-up). A new top-up is a new record without it.</summary>
+    public bool TopUpNoticeShown { get; init; }
     public DateTimeOffset UpdatedUtc { get; init; }
+
+    /// <summary>
+    /// The limit the laptop confirmed for this record: saved only after a write that was read back, or after a reading that
+    /// showed it. Null while the limit was only asked for. An unattended re-apply never writes a limit without this proof.
+    /// </summary>
+    public int? WrittenLimit { get; init; }
+
+    /// <summary>
+    /// The last limit the user chose in this app; turning the limit off keeps it, so "on" can use it again. Never a limit
+    /// another tool set. Null in files of older versions, which do not say who chose the limit.
+    /// </summary>
+    public int? OwnLimit { get; init; }
+
+    /// <summary>
+    /// The <see cref="UpdatedUtc"/> of the save that <see cref="WrittenLimit"/> and <see cref="OwnLimit"/> belong to. An older
+    /// version of the app does not know these fields: it keeps or drops them but changes <see cref="UpdatedUtc"/>, so after
+    /// its save they no longer count and the record is "not known if written" again.
+    /// </summary>
+    public DateTimeOffset? MarkedUtc { get; init; }
+
+    /// <summary>The laptop confirmed exactly this limit for exactly this record.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool IsWritten => LimitOn && WrittenLimit == Limit && MarkedUtc == UpdatedUtc;
+
+    /// <summary>
+    /// The app may put this limit back by itself: it is confirmed (<see cref="IsWritten"/>), or a top-up runs, so the limit
+    /// is off because of the app itself. A top-up starts only while the laptop reports the app's own limit; only the very
+    /// first version (November 2026) started one without looking, and its top-up is ended the same way.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool IsProven => LimitOn && (IsWritten || TopUpActive);
+
+    /// <summary>Without the fields of an earlier save (see <see cref="MarkedUtc"/>), so a later save never makes them count again.</summary>
+    public ChargeIntent WithoutStaleMarks() =>
+        MarkedUtc == UpdatedUtc ? this : this with { WrittenLimit = null, OwnLimit = null, TopUpNoticeShown = false, MarkedUtc = null };
 }
 
 public sealed class ChargeIntentStore
@@ -544,6 +592,19 @@ public sealed class ChargeIntentStore
         {
             try { AtomicJsonFile.Write(Path, intent); return true; }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return false; }
+        }
+    }
+
+    /// <summary>
+    /// Changes the saved intent in one step: <paramref name="change"/> gets what the file holds now and returns what to save,
+    /// or null to leave it. False when nothing was saved.
+    /// </summary>
+    public bool TryUpdate(Func<ChargeIntent, ChargeIntent?> change)
+    {
+        lock (_gate)
+        {
+            return AtomicJsonFile.TryRead(Path, out ChargeIntent? intent) == AtomicJsonFile.ReadStatus.Ok
+                && change(intent!) is { } next && TrySave(next);
         }
     }
 

@@ -110,7 +110,7 @@ public class DeviceSupportServiceTests
     {
         var backend = new StubBackend("dell-bios-custom-charge", BackendConfidence.Unverified, Wmi(Dell), detectCore: true)
         {
-            GateContext = new WriteGateContext { BetaOptIn = () => true },
+            GateContext = new WriteGateContext { BetaOptIn = () => true, HelperCanChangeLimits = true },
         };
         IReadOnlyList<BackendProbe> probes = DeviceSupportService.Gather([backend], Dell);
         Assert.True(probes[0].Detected);
@@ -128,13 +128,17 @@ public class DeviceSupportServiceTests
         Assert.False(probes[0].Verified);
         Assert.False(probes[0].Detected);
         Assert.True(probes[0].Probed);
-        Assert.Equal(DeviceSupportState.OnTestList, DeviceSupportService.Classify(new(true, Dell, probes), betaOptIn: true).State);
+        Assert.Equal(DeviceSupportState.HelperOnly, DeviceSupportService.Classify(new(true, Dell, probes), betaOptIn: true).State);
+
+        // One with direct access waits for the opt-in, as before.
+        var direct = new StubBackend("lenovo-conservation", BackendConfidence.Verified, Wmi(Dell), detectCore: true, needsHelper: false);
+        Assert.Equal(DeviceSupportState.OnTestList, DeviceSupportService.Classify(new(true, Dell, DeviceSupportService.Gather([direct], Dell))).State);
     }
 
     [Fact]
     public void Gather_VerifiedYoga_DetectsAndReadsLimit()
     {
-        var backend = new StubBackend("lenovo-conservation", BackendConfidence.Verified, Wmi(Yoga), detectCore: true);
+        var backend = new StubBackend("lenovo-conservation", BackendConfidence.Verified, Wmi(Yoga), detectCore: true, needsHelper: false);
         DeviceSupport s = DeviceSupportService.Classify(new(true, Yoga, DeviceSupportService.Gather([backend], Yoga)));
         Assert.Equal(DeviceSupportState.Supported, s.State);
         Assert.Equal(100, s.CurrentLimit);
@@ -146,6 +150,26 @@ public class DeviceSupportServiceTests
         var backend = new StubBackend("lenovo-conservation", BackendConfidence.Verified, Wmi(Yoga), detectCore: false);
         Assert.Equal(DeviceSupportState.OneStepMissing,
             DeviceSupportService.Classify(new(true, Yoga, DeviceSupportService.Gather([backend], Yoga))).State);
+    }
+
+    /// <summary>The driver is there but answers with an error (it may still be starting): nobody is sent off to install it.</summary>
+    [Fact]
+    public void A_driver_that_does_not_answer_is_not_called_missing()
+    {
+        string resw = File.ReadAllText(Path.Combine(ChargingPageRecoveryActionsTests.RepoRoot(), "src", "BatteryCarePortal.App", "Strings", "en-US", "Resources.resw"));
+        string Sentence(int driverError)
+        {
+            var backend = new LenovoConservationBackend(Wmi(Yoga), new RecordingExecutor(), new FakeEnergyDriver { FailAllWith = driverError });
+            DeviceSupport support = DeviceSupportService.Classify(new(true, Yoga, DeviceSupportService.Gather([backend], Yoga)));
+            Assert.Equal(DeviceSupportState.OneStepMissing, support.State);
+            string key = OverviewPageStateModel.Build(Snap.At(60, onAc: true), support, null).SentenceKey;
+            return System.Text.RegularExpressions.Regex.Match(resw, $"<data name=\"{key}\"[^>]*><value>(.*?)</value>").Groups[1].Value;
+        }
+
+        string silent = Sentence(21);
+        Assert.Contains("did not answer", silent, StringComparison.Ordinal);
+        Assert.DoesNotContain("nstall", silent, StringComparison.Ordinal);
+        Assert.Contains("not installed", Sentence(2), StringComparison.Ordinal);
     }
 
     [Fact]
@@ -166,12 +190,13 @@ public class DeviceSupportServiceTests
         Assert.Equal(0, battery.Backend.WriteCount);
     }
 
-    private sealed class StubBackend(string id, BackendConfidence confidence, IWmiReader wmi, bool detectCore)
+    private sealed class StubBackend(string id, BackendConfidence confidence, IWmiReader wmi, bool detectCore, bool needsHelper = true)
         : ChargeLimitBackendBase(wmi, new RecordingExecutor(), null)
     {
         public override string Id => id;
         public override string Name => id;
         public override BackendConfidence Confidence => confidence;
+        public override bool RequiresElevation => needsHelper;
         protected override bool DetectCore() { Capabilities = new ChargeLimitCapabilities { Kind = ChargeLimitKind.OnOffConservation }; return detectCore; }
         protected override ChargeLimitState GetStateCore() => new() { Limit = 100 };
         public override BackendOriginalState CaptureOriginal() => NewOriginal(new()); protected override ChargeLimitState? ExpectedAfterRestoreCore(BackendOriginalState original) => new() { Limit = 100 };

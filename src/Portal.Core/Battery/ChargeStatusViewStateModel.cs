@@ -10,6 +10,10 @@ public sealed record ChargeStatusViewInput
     public bool BetaOptIn { get; init; }
     public int? SupportCurrentLimit { get; init; }
     public bool HasController { get; init; }
+    /// <summary>See <see cref="ChargeStatusInput.LimitNotBack"/>.</summary>
+    public bool LimitNotBack { get; init; }
+    /// <summary>See <see cref="DeviceSupport.DriverCause"/>.</summary>
+    public OneStepCause DriverCause { get; init; }
     public bool Busy { get; init; }
     public ChargeActionStatus? LastAction { get; init; }
     public bool GateAllowed { get; init; }
@@ -64,6 +68,9 @@ public static class ChargeStatusViewStateModel
             {
                 Support = input.SupportState,
                 BetaOptIn = input.BetaOptIn,
+                LimitNotBack = input.LimitNotBack,
+                DriverCause = input.DriverCause,
+                IntentState = input.IntentState,
             });
             return Create(kind, input.SupportCurrentLimit, intent: null, canStartTopUp: false, canStopTopUp: false);
         }
@@ -80,7 +87,9 @@ public static class ChargeStatusViewStateModel
             IntentState = input.IntentState,
             OriginalsState = input.OriginalsState,
             ManagedLimitOn = managed,
-            NeedsReapply = input.Intent?.NeedsReapply ?? false,
+            // Only a limit that is known to have been written is put back by itself.
+            NeedsReapply = input.Intent is { NeedsReapply: true, IsProven: true },
+            WrittenNotKnown = managed && !input.Intent!.IsProven && input.FirmwareLimit != input.Intent.Limit,
             ReapplyFailed = input.Intent?.ReapplyFailed ?? false,
             TopUpActive = input.Intent?.TopUpActive ?? false,
             LastReapply = input.Intent is { Managed: true } ? input.LastReapplyStatus : null,
@@ -107,7 +116,9 @@ public static class ChargeStatusViewStateModel
         WriteRefusal.OtherOwner => "ChargeStatusPpmOwns",
         WriteRefusal.OtherOwnerUnconfirmed => "ChargeStatusPpmUnconfirmed",
         WriteRefusal.BetaOff => "ChargeStatusBetaOff",
-        WriteRefusal.NoReadBack => "ChargeStatusNotVerified",
+        WriteRefusal.HelperOnly => "ChargeStatusHelperOnly",
+        WriteRefusal.ReadRefused => "ChargeStatusReadRefused",
+        WriteRefusal.NoReadBack => "ChargeStatusNotReported",
         WriteRefusal.NotDetected => "ChargeStatusNotDetected",
         _ => null,
     };
@@ -120,7 +131,7 @@ public static class ChargeStatusViewStateModel
         bool canStopTopUp)
     {
         bool usesTopUpFormat = kind == ChargeStatusKind.TopUp && intent is not null;
-        int displayLimit = usesTopUpFormat ? intent!.Limit : limit ?? 0;
+        int displayLimit = intent is not null && kind is ChargeStatusKind.TopUp or ChargeStatusKind.WrittenNotKnown ? intent!.Limit : limit ?? 0;
         return new ChargeStatusViewState(
             Kind: kind,
             Limit: limit,

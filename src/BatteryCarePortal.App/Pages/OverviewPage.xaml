@@ -55,10 +55,19 @@
                     <TextBlock x:Name="LimitText" IsTextSelectionEnabled="True" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Visibility="Collapsed" />
                     <!-- Wraps to a second line when the labels are long (narrow window, longer languages): no button is cut off. -->
                     <controls:WrapRow x:Name="ReportButtons" Spacing="8" Margin="0,8,0,0">
-                        <Button x:Name="PrimaryActionButton" Style="{StaticResource AccentButtonStyle}" Click="OnPrimaryAction" Visibility="Collapsed" />
-                        <Button x:Name="CheckAgainButton" x:Uid="SupportCheckAgain" Click="OnCheckAgain" />
-                        <Button x:Name="CopyButton" x:Uid="SupportCopyReport" Click="OnCopyReport" />
-                        <Button x:Name="SaveButton" x:Uid="SupportSaveReport" Click="OnSaveReport" />
+                        <!-- The tooltip hosts: a disabled button shows no tooltip of its own. -->
+                        <Border x:Name="PrimaryActionButtonHost" Background="Transparent" Visibility="Collapsed">
+                            <Button x:Name="PrimaryActionButton" Style="{StaticResource AccentButtonStyle}" Click="OnPrimaryAction" />
+                        </Border>
+                        <Border x:Name="CheckAgainButtonHost" Background="Transparent">
+                            <Button x:Name="CheckAgainButton" x:Uid="SupportCheckAgain" Click="OnCheckAgain" />
+                        </Border>
+                        <Border x:Name="CopyButtonHost" Background="Transparent">
+                            <Button x:Name="CopyButton" x:Uid="SupportCopyReport" Click="OnCopyReport" />
+                        </Border>
+                        <Border x:Name="SaveButtonHost" Background="Transparent">
+                            <Button x:Name="SaveButton" x:Uid="SupportSaveReport" Click="OnSaveReport" />
+                        </Border>
                     </controls:WrapRow>
                     <InfoBar x:Name="ReportInfo" IsOpen="False" IsClosable="True" />
                 </StackPanel>

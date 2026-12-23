@@ -22,7 +22,10 @@ public partial class App : Application
     private MenuFlyout? _trayMenu;
     private ToggleMenuFlyoutItem? _limitItemOn;
     private ToggleMenuFlyoutItem? _limitItemOff;
-    private bool _limitItemShowsOn;
+    private MenuFlyoutItem? _limitItemChoose;
+    private MenuFlyoutItem? _limitItemSteps;
+    private MenuFlyoutItem? _limitItemCheckAgain;
+    private int? _limitItemTurnsOnAt;
     private bool _exiting;
     private bool _limitOffNoticeShown;
 
@@ -78,6 +81,7 @@ public partial class App : Application
         AppComposition.Log("starting services");
         AppServices.Start();
         ScheduleCheckRunExit();
+        OpenFlyoutForCheck();
 
         // A notification click or COM start is read only after the notification manager is registered above. A check run
         // never registers, and a failed registration leaves it unregistered: then the activation is not read (reading it
@@ -125,8 +129,43 @@ public partial class App : Application
         timer.Start();
     }
 
+    /// <summary>
+    /// --open-tray-flyout (check runs on the simulated battery only): a check run has no tray icon, so the flyout opens by
+    /// itself after the first device check, off-screen and without taking the focus like every check-run window.
+    /// </summary>
+    private void OpenFlyoutForCheck()
+    {
+        if (_mainWindow is null || !TrayFlyoutCheckMode.Opens(AppComposition.Options, AppComposition.IsCheckRun && AppComposition.Providers.RealProviderTypesLoaded.Count == 0)) return;
+        _mainWindow.DispatcherQueue.TryEnqueue(async () =>
+        {
+            try
+            {
+                await Task.Delay(TimeSpan.FromSeconds(3));
+                if (_exiting || _flyout is null) return;
+                _flyout.Toggle();
+                AppComposition.Log($"tray flyout opened for a check: visible {_flyout.AppWindow.IsVisible}, {_flyout.AppWindow.Size.Width} x {_flyout.AppWindow.Size.Height}");
+                await Task.Delay(TimeSpan.FromSeconds(2));
+                if (!_exiting) AppComposition.Log("tray flyout state: " + _flyout.StateForCheck);
+            }
+            catch (Exception ex) { AppComposition.Log($"tray flyout check failed: {StartNotes.Describe(ex)} {ex.Message}"); }
+        });
+    }
+
     /// <summary>Shows the main window on a page (the Show me links in What's new).</summary>
     public void OpenPage(string page) => ShowPage(page);
+
+    public void ShowMakerSteps()
+    {
+        if (!_exiting) _mainWindow?.ShowMakerSteps();
+    }
+
+    /// <summary>"Check again" of the tray and the flyout: a device check. It reads; the start's own re-apply, while still open, may follow it.</summary>
+    public async void CheckAgain()
+    {
+        if (_exiting) return;
+        try { await AppServices.CheckDeviceAsync(); }
+        catch (Exception ex) { AppComposition.Log($"tray: check again failed: {StartNotes.Describe(ex)}"); }
+    }
 
     private void ShowPage(string page)
     {
@@ -140,10 +179,12 @@ public partial class App : Application
         // Command, never its Click event.
         // The open menu keeps the check mark it was drawn with, also when a read changes the state behind it: a checked and
         // an unchecked item, one of them in the menu, each aim at the opposite of the check mark the user saw.
-        _limitItemOn = LimitItem(sawOn: true);
-        _limitItemOff = LimitItem(sawOn: false);
+        _limitItemOn = LimitItem(sawOn: true, turnsOnAt: null);
+        _limitItemOff = LimitItem(sawOn: false, turnsOnAt: null);
+        _limitItemChoose = new MenuFlyoutItem { Text = Strings.Get("TrayMenuChooseLimit"), Command = MenuCommand(() => ShowPage("Charging")) };
+        _limitItemSteps = new MenuFlyoutItem { Text = Strings.Get("TrayMenuMakerSteps"), Command = MenuCommand(ShowMakerSteps) };
+        _limitItemCheckAgain = new MenuFlyoutItem { Text = Strings.Get("ChargeActionCheckAgain"), Command = MenuCommand(CheckAgain) };
         _trayMenu = menu;
-        _limitItemShowsOn = false;
         var open = new MenuFlyoutItem { Text = Strings.Get("TrayOpenApp"), Command = MenuCommand(ShowMainWindow) };
         // After the menu's own message has been handled: exiting removes the tray icon that is showing the menu.
         var quit = new MenuFlyoutItem { Text = Strings.Get("TrayExit"), Command = MenuCommand(() => _mainWindow?.DispatcherQueue.TryEnqueue(ExitApplication)) };
@@ -186,19 +227,20 @@ public partial class App : Application
         return command;
     }
 
-    private ToggleMenuFlyoutItem LimitItem(bool sawOn) => new()
+    // Like the check mark, the value an open menu names stays the one its click turns on at: another value is another item.
+    private ToggleMenuFlyoutItem LimitItem(bool sawOn, int? turnsOnAt) => new()
     {
-        Text = Strings.Get("FlyoutLimitTitle"),
+        Text = turnsOnAt is int at ? string.Format(Strings.Get("TrayMenuLimitTurnsOnAt"), at) : Strings.Get("FlyoutLimitTitle"),
         IsChecked = sawOn,
         IsEnabled = false,
-        Command = MenuCommand(() => OnLimitItemClicked(sawOn)),
+        Command = MenuCommand(() => OnLimitItemClicked(sawOn, turnsOnAt)),
     };
 
     // Off from the click until a read after the click's write came back, so it never offers a click on an old reading.
-    private async void OnLimitItemClicked(bool sawOn)
+    private async void OnLimitItemClicked(bool sawOn, int? turnsOnAt)
     {
         ShowLimitItem(_limitItemState.Clicked());
-        try { if (_flyout is not null) await _flyout.ToggleLimit(sawOn: sawOn); }
+        try { if (_flyout is not null) await _flyout.ToggleLimit(sawOn, turnsOnAt); }
         catch (Exception) { }
         finally
         {
@@ -210,12 +252,27 @@ public partial class App : Application
     // The check mark is the one of the tray's last status read that ran while nothing wrote.
     private void ShowLimitItem(bool enabled)
     {
-        if (_trayMenu is null || _limitItemOn is null || _limitItemOff is null) return;
+        if (_trayMenu is null || _limitItemOn is null || _limitItemOff is null || _limitItemChoose is null || _limitItemSteps is null || _limitItemCheckAgain is null) return;
+        if (_limitItemTurnsOnAt != _limitItemState.TurnsOnAt)
+        {
+            _limitItemTurnsOnAt = _limitItemState.TurnsOnAt;
+            _limitItemOff = LimitItem(sawOn: false, _limitItemTurnsOnAt);
+        }
         _limitItemOn.IsEnabled = enabled;
         _limitItemOff.IsEnabled = enabled;
-        if (_limitItemShowsOn == _limitItemState.ShownOn) return;
-        _limitItemShowsOn = _limitItemState.ShownOn;
-        _trayMenu.Items[0] = _limitItemShowsOn ? _limitItemOn : _limitItemOff;
+        MenuFlyoutItem item = _limitItemState.Kind switch
+        {
+            Portal.Core.Tray.TrayLimitItemKind.On => _limitItemOn,
+            Portal.Core.Tray.TrayLimitItemKind.Choose => _limitItemChoose,
+            Portal.Core.Tray.TrayLimitItemKind.MakerSteps => _limitItemSteps,
+            _ => _limitItemOff,
+        };
+        if (!ReferenceEquals(_trayMenu.Items[0], item)) _trayMenu.Items[0] = item;
+        // Below the maker's steps, only where a new device check can help.
+        _limitItemCheckAgain.IsEnabled = _limitItemState.CanCheckAgain;
+        bool shown = _trayMenu.Items.Contains(_limitItemCheckAgain);
+        if (_limitItemState.OffersCheckAgain && !shown) _trayMenu.Items.Insert(1, _limitItemCheckAgain);
+        else if (!_limitItemState.OffersCheckAgain && shown) _trayMenu.Items.Remove(_limitItemCheckAgain);
     }
 
     // The user fixes it from the Charging page; the app never raises an administrator prompt by itself. The text names the
@@ -228,6 +285,7 @@ public partial class App : Application
         {
             _trayIcon.ShowNotification(Strings.Get(titleKey), Strings.Get(textKey));
             _limitOffNoticeShown = true;
+            if (notice == ReapplyNotice.TopUpUnfinished) AppServices.TopUpNoticeWasShown();
         }
         catch (Exception) { }
     }
@@ -265,7 +323,15 @@ public partial class App : Application
         _trayIcon.ToolTipText = quick;
         // Off while a write holds the laptop (also one that has not answered) and until a read came back after it.
         _limitItemState.Writing(AppServices.Charge?.IsBusy == true);
-        ShowLimitItem(_limitItemState.Capabilities(AppServices.Charge is not null, AppServices.Support is { ChargeLimitAvailable: true }));
+        _limitItemState.CheckAnswer(AppServices.CheckNotAnswered);
+        ShowLimitItem(_limitItemState.Capabilities(AppServices.Charge is not null, AppServices.Support is { ChargeLimitAvailable: true },
+            LimitChangeBlocks.Of(AppServices.Support?.State)));
+        // No read while the check hangs: it may hang too, and the cause is known.
+        if (_limitItemState.StatusKey is string hangs)
+        {
+            if (snapshot.Present && snapshot.Percent is int level) ShowTooltip(level, Strings.Get(hangs));
+            return;
+        }
         _ = UpdateTooltipAsync();
     }
 
@@ -297,31 +363,57 @@ public partial class App : Application
         if (read is ChargeReadWindow window)
         {
             // A new controller from a device check during the read was swapped in under the same lock, so that read does not count.
-            ShowLimitItem(_limitItemState.StatusRead(window, view.SavedStateUsable, view.FirmwareLimit));
+            ShowLimitItem(_limitItemState.StatusRead(window, view.SavedStateUsable, view.FirmwareLimit, view.TurnOn, view.Block));
             ShowGlyph(always: false);
             if (view.FirmwareLimit is null) ReadAgainLater();
+            else
+            {
+                _readAgainSchedule.ReadWorked();
+                _readAgain?.Stop();
+                // A limit that was only asked for and that the laptop reports now is known to be set. Saves that, writes nothing.
+                if (view.Intent is { LimitOn: true, IsWritten: false } asked)
+                    _ = Task.Run(() => { try { controller!.ConfirmFromReading(asked, view.FirmwareLimit, window); } catch (Exception ex) { LogConfirmError(ex); } });
+            }
         }
         if (snapshot.Percent is not int percent || !snapshot.Present) return;
         ChargeStatusKind kind = Portal.Core.Tray.TrayLimitItemState.TooltipKind(view.Kind, view.FirmwareLimit);
-        string tip = string.Format(Strings.Get("TrayTipSentence"), percent, kind == view.Kind ? view.Sentence : ChargeStatusView.SentenceFor(kind));
+        // A read that was already under way when the check stopped answering does not replace that line.
+        ShowTooltip(percent, _limitItemState.StatusKey is string hangs ? Strings.Get(hangs)
+            : kind == view.Kind ? view.Sentence : ChargeStatusView.SentenceFor(kind));
+    }
+
+    private void ShowTooltip(int percent, string sentence)
+    {
+        if (_trayIcon is null) return;
+        string tip = string.Format(Strings.Get("TrayTipSentence"), percent, sentence);
         _trayIcon.ToolTipText = tip.Length <= 127 ? tip : tip[..126] + "…"; // the tray tooltip holds 127 characters
     }
 
+    // Kept for the diagnostics report (also in a normal start) and the check-run log; each cause once.
+    private static void LogConfirmError(Exception ex)
+    {
+        string note = $"tray: saving that the laptop reports the charge limit failed: {StartNotes.Describe(ex)}";
+        if (StartNotes.All.Contains(note)) return;
+        StartNotes.Add(note);
+        AppComposition.Log(note);
+    }
+
     // After a failed read the item is off until a read works; a battery that rests at its limit may not change for hours,
-    // so the tray reads the laptop again by itself. Reads only.
+    // so the tray reads the laptop again by itself, with longer pauses the longer it fails. Reads only.
     private void ReadAgainLater()
     {
+        if (_mainWindow is null || _readAgainSchedule.ReadFailed() is not TimeSpan pause) return;
         if (_readAgain is null)
         {
-            if (_mainWindow is null) return;
             _readAgain = _mainWindow.DispatcherQueue.CreateTimer();
-            _readAgain.Interval = TimeSpan.FromSeconds(30);
             _readAgain.IsRepeating = false;
-            _readAgain.Tick += (_, _) => UpdateTray();
+            _readAgain.Tick += (_, _) => { if (_readAgainSchedule.Fired()) UpdateTray(); };
         }
+        _readAgain.Interval = pause;
         _readAgain.Start();
     }
 
+    private readonly Portal.Core.Tray.ReadAgainSchedule _readAgainSchedule = new();
     private DispatcherQueueTimer? _readAgain;
 
     // The taskbar and tray follow SystemUsesLightTheme; the glyph ink has to contrast with it. Read only.
@@ -373,6 +465,8 @@ public partial class App : Application
         if (_exiting) return;
         _exiting = true;
         HighContrastWatcher.Stop();
+        _readAgainSchedule.Close();
+        _readAgain?.Stop();
         OnAppExiting();
         _trayIcon?.Dispose();
         _trayGlyph?.Dispose();

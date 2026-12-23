@@ -31,17 +31,17 @@ public class StartupRecoveryTests : IDisposable
         {
             BackendId = "x", Managed = true, LimitOn = true, Limit = 80, TopUpActive = topUp, NeedsReapply = needsReapply, ReapplyFailed = failed,
         });
-        Assert.Equal(expected, StartupRecovery.ShouldRetryCheck(store));
+        Assert.Equal((expected, false), (StartupRecovery.PendingOf(store).Any, StartupRecovery.PendingOf(store).Locked));
     }
 
     [Fact]
     public void No_retry_without_a_readable_intent()
     {
         var store = new ChargeIntentStore(_folder);
-        Assert.False(StartupRecovery.ShouldRetryCheck(store));
+        Assert.False(StartupRecovery.PendingOf(store).Any);
         Directory.CreateDirectory(_folder);
         File.WriteAllText(store.Path, "nope");
-        Assert.False(StartupRecovery.ShouldRetryCheck(store));
+        Assert.False(StartupRecovery.PendingOf(store).Any);
         Assert.Equal("nope", File.ReadAllText(store.Path));
     }
 
@@ -58,6 +58,8 @@ public class StartupRecoveryTests : IDisposable
 
     private static ChargeActionResult Untrusted(IntentFileState state) => new(ChargeActionStatus.OriginalsUnavailable, "") { SavedState = state };
 
+    private static readonly ChargeLimitState Off = new() { Limit = 100 };
+
     [Fact]
     public void A_notice_names_its_cause_and_never_repeats_at_every_wake()
     {
@@ -66,12 +68,30 @@ public class StartupRecoveryTests : IDisposable
         Assert.Equal(ReapplyNotice.None, gate.Next(Untrusted(IntentFileState.Unusable)));
         Assert.Equal(ReapplyNotice.StateFileNewer, gate.Next(Untrusted(IntentFileState.Newer)));
         Assert.Equal(ReapplyNotice.StateFileLocked, gate.Next(Untrusted(IntentFileState.Locked)));
-        Assert.Equal(ReapplyNotice.LimitOff, gate.Next(new(ChargeActionStatus.NeedsElevation, "")));
-        Assert.Equal(ReapplyNotice.None, gate.Next(new(ChargeActionStatus.NeedsElevation, "")));
+        Assert.Equal(ReapplyNotice.LimitOff, gate.Next(new(ChargeActionStatus.NeedsElevation, "", Off)));
+        Assert.Equal(ReapplyNotice.None, gate.Next(new(ChargeActionStatus.NeedsElevation, "", Off)));
 
         // Solved, then broken again: that is news.
         Assert.Equal(ReapplyNotice.None, gate.Next(new(ChargeActionStatus.AlreadySet, "")));
-        Assert.Equal(ReapplyNotice.LimitOff, gate.Next(new(ChargeActionStatus.Failed, "")));
+        Assert.Equal(ReapplyNotice.LimitOff, gate.Next(new(ChargeActionStatus.Failed, "", Off)));
+    }
+
+    /// <summary>"Off" is the laptop's own report, never a guess from a change that failed.</summary>
+    [Theory]
+    [InlineData(ChargeActionStatus.Failed)]
+    [InlineData(ChargeActionStatus.ReadBackMismatch)]
+    [InlineData(ChargeActionStatus.NeedsElevation)]
+    public void Off_is_claimed_only_when_the_laptop_reported_it(ChargeActionStatus status)
+    {
+        foreach (bool notAttempted in new[] { false, true })
+        {
+            foreach (ChargeLimitState? state in new[] { null, new ChargeLimitState(), new ChargeLimitState { Limit = 70 } })
+            {
+                ReapplyNotice notice = StartupRecovery.CauseOf(new(status, "", state) { NotAttempted = notAttempted });
+                Assert.False(notice is ReapplyNotice.LimitOff or ReapplyNotice.None, $"{status} {state?.Limit} {notAttempted}: {notice}");
+            }
+            Assert.Equal(ReapplyNotice.LimitOff, StartupRecovery.CauseOf(new(status, "", Off) { NotAttempted = notAttempted }));
+        }
     }
 
     [Fact]

@@ -84,6 +84,9 @@ public sealed partial class WelcomePanel : UserControl
         LimitText.Text = Strings.Get("FirstRunLimitText");
         ActionButton.Content = Strings.Get("FirstRunLimitTurnOn");
         UnavailableTitle.Text = Strings.Get("WelcomeLimitUnavailableTitle");
+        MakerStepsButton.Content = Strings.Get(LimitChangeBlocks.ActionLabelKey);
+        ToolTipService.SetToolTip(MakerStepsButton, Strings.Get(LimitChangeBlocks.ActionTooltipKey));
+        AutomationProperties.SetHelpText(MakerStepsButton, Strings.Get(LimitChangeBlocks.ActionTooltipKey));
         PpmTitle.Text = Strings.Get("FirstRunPpmTitle");
         PpmText.Text = Strings.Get("FirstRunPpmText");
         TrayTitle.Text = Strings.Get("WelcomeTrayTitle");
@@ -130,7 +133,7 @@ public sealed partial class WelcomePanel : UserControl
     {
         DeviceSupport support = AppServices.Support!;
         PowerPlanManagerStatus ppm = await Task.Run(AppServices.CheckPowerPlanManager);
-        _plan = FirstRunLogic.For(support.State, ppm);
+        _plan = FirstRunLogic.For(support.State, ppm, support.DriverCause);
         _index = Math.Clamp(initialStep, 0, PageCount - 1);
         _limitDone = false;
         _loading = true;
@@ -145,22 +148,32 @@ public sealed partial class WelcomePanel : UserControl
 
         // Read only: the value the button would use. Nothing is written here.
         _preferredLimit = null;
+        _limitIsSuggestion = false;
+        _limitUnreadable = false;
         ChargeStatusView status = await Task.Run(() => ChargeStatusView.Build(null, false));
         // The welcome has no Check again button, so a cause whose Charging-page sentence names one gets the welcome's own text.
         string welcomeKey = WelcomePanelStateModel.SavedStateTextKey(status.Kind);
         _savedStateProblem = status.SavedStateUsable ? null
             : welcomeKey == ChargeStatusSentence.ResourceKey(status.Kind) ? status.Sentence : Strings.Get(welcomeKey);
+        _block = status.Block;
         if (OffersLimit && AppServices.Charge is { } controller)
-            _preferredLimit = await Task.Run<int?>(() =>
+            (_preferredLimit, _limitUnreadable, _limitIsSuggestion) = await Task.Run<(int?, bool, bool)>(() =>
             {
-                try { return ChargeLimitChoice.PreferredValue(controller.Capabilities, controller.ReadState(), controller.LoadIntent()); }
-                catch (Exception) { return null; }
+                try
+                {
+                    // One reading for both answers.
+                    (ChargeLimitState state, ChargeIntent? intent) = (controller.ReadState(), controller.LoadIntent());
+                    (int? value, bool unreadable) = WelcomePanelStateModel.LimitToOffer(controller.Capabilities, state, intent);
+                    return (value, unreadable, WelcomePanelStateModel.IsSuggestion(controller.Capabilities, state, intent));
+                }
+                catch (Exception) { return (null, true, false); }
             });
+        ActionButton.Content = _preferredLimit is int offered ? string.Format(Strings.Get("FirstRunLimitTurnOnAt"), offered) : Strings.Get("FirstRunLimitTurnOn");
 
         DeviceText.Text = DeviceNameText.Join(support.Device.Manufacturer, support.Device.Family.Length > 0 ? support.Device.Family : support.Device.Model);
         DeviceText.Visibility = DeviceText.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
-        DetailText.Text = Strings.Get("SupportState" + support.State) + ". " + (_savedStateProblem ?? Strings.Get("FirstRunAction" + _plan.Action));
-        UnavailableText.Text = _savedStateProblem ?? Strings.Get("FirstRunAction" + _plan.Action);
+        DetailText.Text = Strings.Get(support.TitleKey) + ". " + (_savedStateProblem ?? Strings.Get("FirstRunAction" + _plan.Action));
+        UnavailableText.Text = _block != LimitChangeBlock.None ? Strings.Get(WelcomePanelStateModel.BlockTextKey(_block)) : _savedStateProblem ?? (_limitUnreadable ? Strings.Get("WelcomeLimitUnreadable") : Strings.Get("FirstRunAction" + _plan.Action));
         Show();
     }
 
@@ -183,7 +196,9 @@ public sealed partial class WelcomePanel : UserControl
         StartupState: MapStartupState(_startupState),
         HasChargeController: AppServices.Charge is not null,
         SavedStateUsable: _savedStateProblem is null,
-        CheckRun: AppComposition.IsCheckRun));
+        CheckRun: AppComposition.IsCheckRun,
+        LimitUnreadable: _limitUnreadable,
+        Block: _block));
 
     private async Task LoadStartupStateAsync()
     {
@@ -198,7 +213,20 @@ public sealed partial class WelcomePanel : UserControl
     /// <summary>Why the saved charge settings stop every change, or null.</summary>
     private string? _savedStateProblem;
 
-    private bool OffersLimit => _plan.OffersChargeLimit && _savedStateProblem is null;
+    /// <summary>The laptop's limit could not be read and the app knows none of its own: no value is offered.</summary>
+    private bool _limitUnreadable;
+    private bool _limitIsSuggestion;
+
+    /// <summary>Why this version cannot change this laptop's limit.</summary>
+    private LimitChangeBlock _block;
+
+    private bool OffersLimit => _plan.OffersChargeLimit && _savedStateProblem is null && _block == LimitChangeBlock.None;
+
+    private async void OnMakerSteps(object sender, RoutedEventArgs e)
+    {
+        try { await MakerStepsDialog.ShowAsync(XamlRoot); }
+        catch (Exception ex) { ShowResult(InfoBarSeverity.Error, ex.Message); }
+    }
 
     private void Show()
     {
@@ -218,6 +246,7 @@ public sealed partial class WelcomePanel : UserControl
         LimitValue.Text = limit.ShowPreferredLimit ? string.Format(Strings.Get("WelcomeLimitValue"), limit.PreferredLimit) : string.Empty;
         LimitValue.Visibility = LimitValueCaption.Visibility = limit.ShowPreferredLimit ? Visibility.Visible : Visibility.Collapsed;
         ActionButton.Visibility = limit.ShowActionButton ? Visibility.Visible : Visibility.Collapsed;
+        MakerStepsButton.Visibility = limit.ShowMakerSteps ? Visibility.Visible : Visibility.Collapsed;
         if (limit.ShowLimitDoneBanner) ShowResult(InfoBarSeverity.Success, Strings.Get("FirstRunLimitDone"));
 
         WelcomeStartupSectionState startup = state.StartupSection;
@@ -455,9 +484,11 @@ public sealed partial class WelcomePanel : UserControl
         try
         {
             // Numbered on the click: the controller never writes it after a newer change from any surface.
-            // The value is read by the controller under the write lock, never here before it.
+            // Writes exactly the value the button names.
             long number = controller.IssueChange();
-            ChargeActionResult result = await Task.Run(() => ChargeClicks.WelcomeTurnOn(controller, number));
+            int? shown = _preferredLimit;
+            bool suggested = _limitIsSuggestion;
+            ChargeActionResult result = await Task.Run(() => ChargeClicks.WelcomeTurnOn(controller, number, shown, suggested));
             if (result.Succeeded)
             {
                 _limitDone = true;
@@ -465,12 +496,20 @@ public sealed partial class WelcomePanel : UserControl
                 ActionButton.Visibility = Visibility.Collapsed;
                 ShowResult(InfoBarSeverity.Success, Strings.Get("FirstRunLimitDone"));
             }
+            else if (LimitChangeBlocks.Of(null, result.Refusal) is var block and not LimitChangeBlock.None)
+            {
+                // Only the try could show it (the driver refused the write): from now on the card with the cause and the steps.
+                _block = block;
+                UnavailableText.Text = Strings.Get(WelcomePanelStateModel.BlockTextKey(block));
+                Show();
+            }
             else
             {
                 string reason = result.Status switch
                 {
                     ChargeActionStatus.Refused => ChargeStatusView.RefusalText(result.Refusal, result.Message),
                     ChargeActionStatus.ClickExpired => string.Format(Strings.Get("ChargeResultClickExpired"), ChargeWriteLock.ClickValidFor.TotalSeconds),
+                    ChargeActionStatus.HelperExpired => Strings.Get("ChargeResultHelperExpired"),
                     _ => result.Message ?? string.Empty,
                 };
                 ShowResult(InfoBarSeverity.Warning, reason.Length > 0

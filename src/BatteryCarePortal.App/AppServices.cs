@@ -1,6 +1,7 @@
 using Microsoft.UI.Dispatching;
 using Microsoft.Win32;
 using Portal.Core.Battery;
+using Portal.Core.Battery.Backends;
 using Portal.Core.Services;
 
 namespace BatteryCarePortal;
@@ -15,9 +16,10 @@ internal static class AppServices
     private static BatteryProviders Providers => AppComposition.Providers;
     private static PowerPlanManagerProbe? Ppm => Providers.PowerPlanManager;
     private static DispatcherQueue? _dispatcher;
-    private static bool _startupReapplyDone;
-    private static bool _checking;
     private static readonly AppLifetime Lifetime = new();
+    private static readonly DeviceCheckFlow Checks =
+        new(ReadDeviceAsync, PendingStart, Task.Delay, () => Lifetime.Stopping, ReportReapply, TellStartEnded, () => Task.Delay(ChargeChangeTracker.Timeout))
+            { TopUpStartedThisRun = () => ChargeWriteLock.Process.TopUpStarted };
     private static TopUpMonitor? _topUpMonitor;
     private static readonly BatteryToastPlanner Toasts = new();
 
@@ -60,7 +62,7 @@ internal static class AppServices
     public static event Action? ChargeStateChanged;
 
     /// <summary>
-    /// Raised on the UI thread when an unattended re-apply or top-up end left the limit off and the user is needed. Once per
+    /// Raised on the UI thread when an unattended re-apply or top-up end left the limit off (or not known) and the user is needed. Once per
     /// cause: the same problem found again at the next wake is not raised again.
     /// </summary>
     public static event Action<ReapplyNotice>? ReapplyNeedsUser;
@@ -89,7 +91,8 @@ internal static class AppServices
         Battery.Start();
         try { SystemEvents.PowerModeChanged += OnPowerModeChanged; } catch (Exception) { }
         try { SystemEvents.SessionEnding += OnSessionEnding; } catch (Exception) { }
-        _ = StartupCheckAsync();
+        Checks.AnswerChanged += () => ChargeStateChanged?.Invoke();
+        _ = Checks.StartAsync();
         _ = CareLoopAsync();
     }
 
@@ -165,74 +168,60 @@ internal static class AppServices
         if (report.Notice != ReapplyNotice.None) ReapplyNeedsUser?.Invoke(report.Notice);
     }
 
+    /// <summary>What the saved intent still needs from this start. Read-only.</summary>
+    public static PendingStart PendingStart()
+    {
+        try { return StartupRecovery.PendingOf(new ChargeIntentStore(StateFolder)); }
+        catch (Exception) { return default; }
+    }
+
+    /// <summary>The re-apply of this start ran, so a device check only reads from now on.</summary>
+    public static bool StartReapplied => Checks.Reapply.Done;
+
+    /// <summary>The device check that runs now has not answered in time; until it ends, a new one does nothing.</summary>
+    public static bool CheckNotAnswered => Checks.NotAnswered;
+
     /// <summary>
-    /// The first device check. When it finds no controller (at logon the driver may not be ready yet) and the saved
-    /// intent has an unfinished top-up or a pending re-apply, the check is tried again with growing pauses, then stops.
+    /// A new device check. The check only reads. When the start's own re-apply has not run yet (no check found a controller
+    /// before), it runs once after it, with its own proof (<see cref="StartupReapply"/>).
     /// </summary>
-    private static async Task StartupCheckAsync()
+    public static Task CheckDeviceAsync() => Checks.CheckAsync();
+
+    /// <summary>Reads the laptop, swaps <see cref="Support"/> and <see cref="Charge"/>, and gives the new controller.</summary>
+    private static async Task<ChargeLimitController?> ReadDeviceAsync()
     {
-        if (await TryCheckDeviceAsync()) return;
-        foreach (TimeSpan delay in StartupRecovery.RetryDelays)
+        (DeviceSupport result, ChargeLimitController? controller) = await Task.Run(() =>
         {
-            if (!SafeShouldRetry()) return;
-            await Task.Delay(delay);
-            if (Lifetime.Stopping) return;
-            if (await TryCheckDeviceAsync()) return;
-        }
-    }
+            DeviceSupport support = Providers.CheckDevice(Battery.Refresh(), Gate, out IChargeLimitBackend? backend);
+            return (support, backend is null ? null
+                : new ChargeLimitController(backend, new OriginalStateStore(StateFolder), new ChargeIntentStore(StateFolder)));
+        });
 
-    private static bool SafeShouldRetry()
-    {
-        try { return StartupRecovery.ShouldRetryCheck(new ChargeIntentStore(StateFolder)); }
-        catch (Exception) { return false; }
-    }
-
-    /// <summary>True when the check finished with a controller.</summary>
-    private static async Task<bool> TryCheckDeviceAsync()
-    {
+        // Every controller shares the process write lock; holding it here means the swap never happens mid-write.
+        await ChargeWriteLock.Process.EnterAsync();
         try
         {
-            await CheckDeviceAsync();
-            return Charge is not null;
+            if (controller?.Backend is ChargeLimitBackendBase next) next.CarryOver(Charge?.Backend);
+            Support = result;
+            Charge = controller;
         }
-        catch (Exception)
+        finally { ChargeWriteLock.Process.Exit(); }
+        // A page that fails to show the result must not end the check: the start's re-apply still comes after it.
+        foreach (Delegate shown in SupportChanged?.GetInvocationList() ?? Array.Empty<Delegate>())
         {
-            return false;
+            try { ((Action)shown)(); }
+            catch (Exception ex) { AppComposition.Log($"showing the device check failed: {StartNotes.Describe(ex)}"); }
         }
+        if (AppComposition.VerifyProviders("device check") is int refused) Environment.Exit(refused);
+        return controller;
     }
 
-    public static async Task CheckDeviceAsync()
+    /// <summary>On the UI thread. The start's re-apply could not run: told once, and the Charging page keeps what fixes it.</summary>
+    private static void TellStartEnded(ReapplyNotice cause, DateTimeOffset? topUp)
     {
-        if (_checking) return;
-        _checking = true;
-        try
-        {
-            (DeviceSupport result, ChargeLimitController? controller) = await Task.Run(() =>
-            {
-                DeviceSupport support = Providers.CheckDevice(Battery.Refresh(), Gate, out IChargeLimitBackend? backend);
-                return (support, backend is null ? null
-                    : new ChargeLimitController(backend, new OriginalStateStore(StateFolder), new ChargeIntentStore(StateFolder)));
-            });
-
-            // Every controller shares the process write lock; holding it here means the swap never happens mid-write.
-            await ChargeWriteLock.Process.EnterAsync();
-            try
-            {
-                Support = result;
-                Charge = controller;
-            }
-            finally { ChargeWriteLock.Process.Exit(); }
-            SupportChanged?.Invoke();
-            if (AppComposition.VerifyProviders("device check") is int refused) Environment.Exit(refused);
-
-            if (!_startupReapplyDone && controller is not null)
-            {
-                _startupReapplyDone = true;
-                ChargeActionResult reapply = await Task.Run(() => controller.ReapplyAsync(ReapplyReason.Startup));
-                ReportReapply(reapply);
-            }
-        }
-        finally { _checking = false; }
+        ReapplyNotice notice = Reporter.StartEnded(cause, topUp);
+        ChargeStateChanged?.Invoke();
+        if (notice != ReapplyNotice.None) ReapplyNeedsUser?.Invoke(notice);
     }
 
     // The logger throttles itself (on change, otherwise once a minute); the file write stays off the event thread.
@@ -246,6 +235,17 @@ internal static class AppServices
     public static void NotifyChargeChanged() => ChargeStateChanged?.Invoke();
 
     public static void ClearReapplyNotice() => LastReapply = null;
+
+    /// <summary>The notification about the unfinished top-up was shown: saved, so the next start does not show it again.</summary>
+    public static void TopUpNoticeWasShown()
+    {
+        if (Charge is not { } controller) return;
+        _ = Task.Run(() =>
+        {
+            try { controller.MarkTopUpNoticeShown(); }
+            catch (Exception ex) { AppComposition.Log($"saving that the top-up notice was shown failed: {StartNotes.Describe(ex)}"); }
+        });
+    }
 
     public static void SetBetaOptIn(bool on)
     {

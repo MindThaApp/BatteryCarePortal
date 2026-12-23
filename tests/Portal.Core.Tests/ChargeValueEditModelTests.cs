@@ -26,7 +26,7 @@ public sealed class ChargeValueEditModelTests
     public void Pending_choice_survives_refresh_events()
     {
         var model = new ChargeValueEditModel();
-        model.Refresh(_controller, Range, 80, 80);
+        model.Refresh(_controller, Range, 80, 80); model.ChoicesBuilt();
         ChargeValueEditView edited = model.UserChose(70);
         Assert.True(edited.IsPending);
         Assert.Equal("ChargeValueNotApplied", edited.PendingKey);
@@ -47,7 +47,7 @@ public sealed class ChargeValueEditModelTests
     public void Pending_choice_on_fixed_values_survives_refresh_without_repopulating()
     {
         var model = new ChargeValueEditModel();
-        model.Refresh(_controller, Fixed, 80, 80);
+        model.Refresh(_controller, Fixed, 80, 80); model.ChoicesBuilt();
         model.UserChose(60);
 
         // A new but equal capabilities record is not a change.
@@ -61,7 +61,7 @@ public sealed class ChargeValueEditModelTests
     public void Pending_choice_survives_a_failed_or_cancelled_apply_and_says_so()
     {
         var model = new ChargeValueEditModel();
-        model.Refresh(_controller, Range, 80, 80);
+        model.Refresh(_controller, Range, 80, 80); model.ChoicesBuilt();
         model.UserChose(70);
         model.ApplyFailed();
 
@@ -81,7 +81,7 @@ public sealed class ChargeValueEditModelTests
     public void Failed_turn_on_with_the_limit_off_still_says_not_applied()
     {
         var model = new ChargeValueEditModel();
-        model.Refresh(_controller, Range, 100, null);
+        model.Refresh(_controller, Range, 100, null); model.ChoicesBuilt();
         model.UserChose(70);
         Assert.False(model.Refresh(_controller, Range, 100, null).IsPending);
 
@@ -96,7 +96,7 @@ public sealed class ChargeValueEditModelTests
     public void Pending_choice_is_cleared_after_a_successful_apply()
     {
         var model = new ChargeValueEditModel();
-        model.Refresh(_controller, Range, 80, 80);
+        model.Refresh(_controller, Range, 80, 80); model.ChoicesBuilt();
         model.UserChose(70);
         model.ApplySucceeded();
 
@@ -123,7 +123,7 @@ public sealed class ChargeValueEditModelTests
     public void Pending_choice_is_discarded_when_the_capabilities_change()
     {
         var model = new ChargeValueEditModel();
-        model.Refresh(_controller, Range, 80, 80);
+        model.Refresh(_controller, Range, 80, 80); model.ChoicesBuilt();
         model.UserChose(70);
 
         ChargeValueEditView v = model.Refresh(_controller, Range with { MinLimit = 75 }, 80, 80);
@@ -140,7 +140,7 @@ public sealed class ChargeValueEditModelTests
     public void Pending_choice_is_discarded_when_the_controller_is_swapped()
     {
         var model = new ChargeValueEditModel();
-        model.Refresh(_controller, Range, 80, 80);
+        model.Refresh(_controller, Range, 80, 80); model.ChoicesBuilt();
         model.UserChose(70);
 
         ChargeValueEditView v = model.Refresh(new object(), Range, 80, 80);
@@ -153,7 +153,7 @@ public sealed class ChargeValueEditModelTests
     public void Pending_choice_is_discarded_when_charge_control_is_lost()
     {
         var model = new ChargeValueEditModel();
-        model.Refresh(_controller, Range, 80, 80);
+        model.Refresh(_controller, Range, 80, 80); model.ChoicesBuilt();
         model.UserChose(70);
 
         ChargeValueEditView v = model.Refresh(null, null, null, null);
@@ -183,7 +183,7 @@ public sealed class ChargeValueEditModelTests
     public void Active_limit_is_always_the_hardware_value_never_the_pending_choice()
     {
         var model = new ChargeValueEditModel();
-        model.Refresh(_controller, Range, 80, 80);
+        model.Refresh(_controller, Range, 80, 80); model.ChoicesBuilt();
         ChargeValueEditView edited = model.UserChose(60);
         Assert.Equal(80, edited.ActiveLimit);
 
@@ -200,7 +200,7 @@ public sealed class ChargeValueEditModelTests
     public void Choosing_the_active_value_is_not_pending()
     {
         var model = new ChargeValueEditModel();
-        model.Refresh(_controller, Range, 80, 80);
+        model.Refresh(_controller, Range, 80, 80); model.ChoicesBuilt();
         model.UserChose(70);
         ChargeValueEditView back = model.UserChose(80);
         Assert.False(back.IsPending);

@@ -24,6 +24,25 @@ public abstract class ChargeLimitBackendBase : IChargeLimitBackend
     public abstract string Name { get; }
     public abstract BackendConfidence Confidence { get; }
     public virtual bool RequiresElevation => true;
+
+    /// <summary>A change can only be made through the administrator helper, as far as is known now.</summary>
+    protected virtual bool NeedsHelper => RequiresElevation;
+
+    /// <summary>The app cannot change this laptop's limit: only the helper could, and the helper of this version cannot.</summary>
+    public bool HelperOnly => !GateContext.HelperCanChangeLimits && NeedsHelper;
+
+    /// <summary>The driver refused read after read, so this is not a passing failure any more. Ends with the first read that works.</summary>
+    public virtual bool ReadRefused => false;
+
+    /// <summary>
+    /// Why the last probe found no interface, as far as this backend can tell. A backend that cannot tell a missing driver
+    /// from a failed query never says <see cref="OneStepCause.DriverMissing"/>.
+    /// </summary>
+    public virtual OneStepCause DriverCause => OneStepCause.CheckIncomplete;
+
+    /// <summary>A new device check replaces <paramref name="previous"/>: takes over what is still true of the same laptop. Reads and writes nothing.</summary>
+    public virtual void CarryOver(IChargeLimitBackend? previous) { }
+
     public ChargeLimitCapabilities Capabilities { get; protected set; } = ChargeLimitCapabilities.Unsupported;
 
     /// <summary>False when the firmware cannot report the current value; such a backend never writes.</summary>
@@ -71,7 +90,7 @@ public abstract class ChargeLimitBackendBase : IChargeLimitBackend
         try { beta = GateContext.BetaOptIn(); }
         catch (Exception) { beta = false; }
         return new WriteGateInput(Confidence, Confidence != BackendConfidence.Simulated && IsVerifiedDevice(), beta,
-            _interfaceFound, FirmwareReportsState, planHasReadBack, owner?.Name, owner?.Confirmed ?? true);
+            _interfaceFound, FirmwareReportsState, planHasReadBack, owner?.Name, owner?.Confirmed ?? true, HelperOnly, ReadRefused);
     }
 
     private static bool HasReadBackStep(BatteryWritePlan plan) => plan.EveryWriteIsVerified();
@@ -107,8 +126,7 @@ public abstract class ChargeLimitBackendBase : IChargeLimitBackend
         ChargeLimitState current = GetState();
         string? error = ChargeLimitRequestValidator.Validate(request, Capabilities, current.Limit);
         if (error is not null) return BackendWriteResult.FailBeforeWrite(error);
-        if (current.Limit is null && !MayWriteWithoutPreRead(current))
-            return BackendWriteResult.FailBeforeWrite(current.Message ?? "The current value could not be read, so nothing was changed.");
+        if (current.Limit is null) return NotRead(current);
 
         BatteryWritePlan? plan;
         try { plan = BuildPlan(request, current, out error); }
@@ -150,6 +168,7 @@ public abstract class ChargeLimitBackendBase : IChargeLimitBackend
         BatteryWritePlan? plan;
         string? error;
         ChargeLimitState current = GetState();
+        if (current.Limit is null) return NotRead(current);
         try { plan = BuildRestorePlan(original, current, out error); }
         catch (Exception ex) { return BackendWriteResult.FailBeforeWrite(ex.Message); }
         if (plan is null)
@@ -186,11 +205,9 @@ public abstract class ChargeLimitBackendBase : IChargeLimitBackend
         };
     }
 
-    /// <summary>
-    /// Whether a write may go ahead although the current value could not be read first. False unless a backend can
-    /// tell that only the read was refused for lack of rights (its elevated plan then reads back itself).
-    /// </summary>
-    protected virtual bool MayWriteWithoutPreRead(ChargeLimitState current) => false;
+    /// <summary>Nothing is ever written to a laptop whose current value could not be read first.</summary>
+    private static BackendWriteResult NotRead(ChargeLimitState current) =>
+        BackendWriteResult.FailBeforeWrite(current.Message ?? "The current value could not be read, so nothing was changed.");
 
     /// <summary>Returns null with a null error when nothing needs to change, or null with an error to refuse.</summary>
     protected abstract BatteryWritePlan? BuildPlan(ChargeLimitRequest request, ChargeLimitState current, out string? error);
@@ -205,10 +222,15 @@ public abstract class ChargeLimitBackendBase : IChargeLimitBackend
     {
         if (!HasReadBackStep(plan))
             return BackendWriteResult.FailBeforeWrite("This change cannot be read back from the firmware, so it was not made.") with { Refusal = WriteRefusal.NoReadBack };
+        // The last guard before the helper, whatever the gate said earlier (the driver may have refused the direct write since).
+        if (!GateContext.HelperCanChangeLimits)
+            return BackendWriteResult.Refused(WriteGate.Evaluate(GateInput(planHasReadBack: true, includeOwner: false) with { HelperOnly = true }));
         if (!allowPrompt) return BackendWriteResult.ElevationNeeded();
         if (mayStartWrite?.Invoke() == false) return BackendWriteResult.TooLate();
-        BatteryWritePlanResult result = await Executor.ExecuteAsync(plan, cancellationToken).ConfigureAwait(false);
+        // The helper's own checks can hang too, after the approval: it asks once more itself, right before its first write.
+        BatteryWritePlanResult result = await Executor.ExecuteAsync(plan.WithDeadline(Time.GetUtcNow()), cancellationToken).ConfigureAwait(false);
         if (result.Cancelled) return BackendWriteResult.UserCancelled();
+        if (result is { Expired: true, WritesAttempted: false }) return BackendWriteResult.TooLate();
         ChargeLimitState readBack = GetState();
         if (!result.Ok)
         {

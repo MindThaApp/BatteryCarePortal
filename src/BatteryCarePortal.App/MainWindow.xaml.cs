@@ -22,11 +22,14 @@ public sealed partial class MainWindow : Window
 
     private WelcomeWindow? _welcome;
     private bool _whatsNewPending;
+    private readonly Portal.Core.Services.ShowOnceReady _makerSteps;
 
     public MainWindow()
     {
         AppIcon.Apply(this);
         InitializeComponent();
+        _makerSteps = new(() => Root.IsLoaded && Root.XamlRoot is not null, OpenMakerSteps);
+        Root.Loaded += (_, _) => _makerSteps.BecameReady();
         try { AppAppearance.Attach(this, Root, AppServices.Settings.Load().Appearance); } catch (Exception) { }
         AddNavigationShortcuts();
         BatterySettings stored = AppServices.Settings.Load();
@@ -155,6 +158,20 @@ public sealed partial class MainWindow : Window
         if (MainWindowStateModel.ResolvePageTag(tag) is not { } resolved) return;
         if (Nav.MenuItems.Concat(Nav.FooterMenuItems).OfType<NavigationViewItem>().FirstOrDefault(i => (i.Tag as string) == resolved) is { } item)
             Nav.SelectedItem = item;
+    }
+
+    /// <summary>The laptop maker's steps over the Charging page, which names the cause.</summary>
+    public void ShowMakerSteps()
+    {
+        ShowPage("Charging");
+        // After the window has been shown: a dialog needs a loaded root. A window opened for the first time loads it later.
+        DispatcherQueue.TryEnqueue(_makerSteps.Request);
+    }
+
+    private async void OpenMakerSteps()
+    {
+        try { await MakerStepsDialog.ShowAsync(Root.XamlRoot); }
+        catch (Exception ex) { AppComposition.Log($"maker steps failed: {Portal.Core.Services.StartNotes.Describe(ex)}"); }
     }
 
     private void OnSelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)

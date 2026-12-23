@@ -17,7 +17,7 @@ public class ChargeStatusTests
     [Fact] public void PpmOwns() => Assert.Equal(ChargeStatusKind.PpmOwns, ChargeStatusSentence.Resolve(Ready() with { Refusal = WriteRefusal.OtherOwner }));
     [Fact] public void PpmUnconfirmed() => Assert.Equal(ChargeStatusKind.PpmUnconfirmed, ChargeStatusSentence.Resolve(Ready() with { Refusal = WriteRefusal.OtherOwnerUnconfirmed }));
     [Fact] public void BetaOffFromGate() => Assert.Equal(ChargeStatusKind.BetaOff, ChargeStatusSentence.Resolve(Ready() with { Refusal = WriteRefusal.BetaOff }));
-    [Fact] public void NotVerifiedFromGate() => Assert.Equal(ChargeStatusKind.NotVerified, ChargeStatusSentence.Resolve(Ready() with { Refusal = WriteRefusal.NoReadBack }));
+    [Fact] public void NotReportedFromGate() => Assert.Equal(ChargeStatusKind.NotReported, ChargeStatusSentence.Resolve(Ready() with { Refusal = WriteRefusal.NoReadBack }));
     [Fact] public void NotDetectedFromGate() => Assert.Equal(ChargeStatusKind.NotDetected, ChargeStatusSentence.Resolve(Ready() with { Refusal = WriteRefusal.NotDetected }));
     [Fact] public void ChangedElsewhere() => Assert.Equal(ChargeStatusKind.ChangedElsewhere, ChargeStatusSentence.Resolve(Ready() with { LastReapply = ChargeActionStatus.ChangedElsewhere }));
     [Fact] public void ReapplyFailed() => Assert.Equal(ChargeStatusKind.ReapplyFailed, ChargeStatusSentence.Resolve(Ready() with { ManagedLimitOn = true, ReapplyFailed = true, NeedsReapply = true }));

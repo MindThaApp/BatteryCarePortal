@@ -9,8 +9,6 @@ namespace BatteryCarePortal.Pages;
 
 public sealed partial class ChargingPage : Page
 {
-    private enum Notice { None, NeedsReapply, ChangedElsewhere }
-
     // The page's own change: one at a time; busy ends on success, failure, an exception and the timeout, and only the
     // newest refresh is applied, with the busy state read when it is applied. The step order lives in ChargeChangeSequence.
     private readonly ChargeChangeTracker _change = new();
@@ -23,7 +21,6 @@ public sealed partial class ChargingPage : Page
     private readonly ChargeValueEditModel _valueEdit = new();
     private readonly ChargingNoticeModel _notices = new();
     private bool _updating;
-    private Notice _notice;
     private ChargeActionStatus? _lastAction;
     private ChargingPageStateInput _lastInput = new() { SupportChecked = false };
     private ChargingPageStateView _stateView = ChargingPageStateModel.Resolve(new ChargingPageStateInput { SupportChecked = false });
@@ -33,7 +30,7 @@ public sealed partial class ChargingPage : Page
         // Every refresh (a write started anywhere, the lock's release, the recheck timer, Check again, opening the page)
         // shows "Changing" or "not answered" before its reads while the lock is held: the reads may hang too.
         _sequence = new ChargeChangeSequence(_change, () => AppServices.Charge?.WriteLockHeldFor,
-            () => AppServices.Charge?.WriteLockChanges ?? ChargeWriteLock.Process.Changes, ShowChangeBeforeReads);
+            () => AppServices.Charge?.WriteLockChanges ?? ChargeWriteLock.Process.Changes, ShowChangeBeforeReads, LogRefreshError);
         InitializeComponent();
         // An error in the result bar can be copied whole (the bar's own text cannot be selected).
         Controls.ErrorCopy.Attach(StatusInfo);
@@ -71,11 +68,21 @@ public sealed partial class ChargingPage : Page
                     Support = support.State,
                     HasController = AppServices.Charge is not null,
                     BetaOptIn = support.BetaOptIn,
+                    DriverCause = support.DriverCause,
                 };
             }
             ShowChange(now);
         }
         catch (Exception ex) { ShowError(ex); }
+    }
+
+    // Kept for the diagnostics report (also in a normal start) and the check-run log; each cause once.
+    private static void LogRefreshError(Exception ex)
+    {
+        string note = $"charging page: showing a reading failed: {StartNotes.Describe(ex)}";
+        if (StartNotes.All.Contains(note)) return;
+        StartNotes.Add(note);
+        AppComposition.Log(note);
     }
 
     // Async void handlers on this page never let an exception out: it would end the app.
@@ -84,6 +91,7 @@ public sealed partial class ChargingPage : Page
         try { await RefreshAsync(); }
         catch (Exception ex)
         {
+            LogRefreshError(ex);
             ShowError(ex);
             _refreshErrorOpen = true;
             // A refresh that failed never leaves the page busy after the change ended; its error stays open.
@@ -102,13 +110,15 @@ public sealed partial class ChargingPage : Page
 
     private async Task RefreshAsync()
     {
+        // Shown before any read: a laptop that does not answer the check may not answer these reads either.
+        if (AppServices.CheckNotAnswered && !_lastInput.CheckNotAnswered) ShowBusyState();
         DeviceSupport? support = AppServices.Support;
         ChargeLimitController? controller = AppServices.Charge;
         if (support is null || controller is null)
         {
             await _sequence.RefreshAsync(
-                async () => support is null ? null : (await Task.Run(() => ChargeStatusView.Build(null, false))).Sentence,
-                (sentence, change) => ApplyWithoutController(support, sentence, change));
+                () => Task.Run(() => (Sentence: support is null ? null : ChargeStatusView.Build(null, false).Sentence, Pending: AppServices.PendingStart())),
+                (read, change) => ApplyWithoutController(support, read.Sentence, read.Pending, change));
             return;
         }
 
@@ -125,13 +135,17 @@ public sealed partial class ChargingPage : Page
             });
     }
 
-    private void ApplyWithoutController(DeviceSupport? support, string? sentence, ChargeChangeView change)
+    private void ApplyWithoutController(DeviceSupport? support, string? sentence, PendingStart pending, ChargeChangeView change)
     {
         var input = new ChargingPageStateInput
         {
             SupportChecked = support is not null,
             Support = support?.State ?? DeviceSupportState.Supported,
             HasController = false,
+            LimitNotBack = pending.LimitNotBack(ChargeWriteLock.Process.TopUpStarted),
+            DriverCause = support?.DriverCause ?? OneStepCause.DriverMissing,
+            CheckNotAnswered = AppServices.CheckNotAnswered,
+            IntentState = pending.Saved,
             BetaOptIn = support?.BetaOptIn ?? false,
             Busy = change.Busy,
             NotAnswered = change.NotAnswered,
@@ -140,7 +154,6 @@ public sealed partial class ChargingPage : Page
         ApplyStateView(ChargingPageStateModel.Resolve(input), StatusSentence(change, sentence));
         PresentChange(change);
         ShowValueEdit(_valueEdit.Refresh(null, null, null, null));
-        _notice = Notice.None;
         _notices.Update(ChargingNoticeKind.None);
         NoticeInfo.IsOpen = false;
     }
@@ -161,8 +174,11 @@ public sealed partial class ChargingPage : Page
             Refusal = gate.Allowed ? WriteRefusal.None : gate.Refusal,
             IntentState = intentState,
             OriginalsState = originalsState,
+            LimitReadable = state.Limit is not null,
             LimitIsOn = limitIsOn,
             LimitReportedOff = state.Limit == 100,
+            TopUpUnfinished = LimitChangeBlocks.TopUpIsUnfinished(intent, state.Limit),
+            CheckNotAnswered = AppServices.CheckNotAnswered,
             CanStartTopUp = view.CanStartTopUp,
             CanStopTopUp = view.CanStopTopUp,
         };
@@ -172,11 +188,11 @@ public sealed partial class ChargingPage : Page
         // A saved-state guard drops an unapplied choice (with a note): it is never applied to a file the app cannot use.
         ConfigureCapabilities(controller, state, intent, savedStateUsable: !sv.SavedStateBlocked);
         // Apply works only for a value other than the limit the laptop reports now.
-        stateInput = stateInput with { ValueIsActive = _valueIsActive };
+        stateInput = WithValue(stateInput);
         _lastInput = stateInput;
         sv = ChargingPageStateModel.Resolve(stateInput);
         ShowState(controller.Capabilities, state);
-        ShowNotice(sv.SavedStateBlocked ? null : intent);
+        ShowNotice(ChargingPageStateModel.ShowsNotice(sv) ? intent : null, state.Limit);
         ShowTopUp(view);
         ApplyStateView(sv, StatusSentence(change, view.Sentence));
         PresentChange(change);
@@ -224,7 +240,7 @@ public sealed partial class ChargingPage : Page
 
     private void ShowChange(ChargeChangeView change)
     {
-        _lastInput = _lastInput with { Busy = change.Busy, NotAnswered = change.NotAnswered };
+        _lastInput = _lastInput with { Busy = change.Busy, NotAnswered = change.NotAnswered, CheckNotAnswered = AppServices.CheckNotAnswered };
         ApplyStateView(ChargingPageStateModel.Resolve(_lastInput), StatusSentence(change, null));
         PresentChange(change);
     }
@@ -283,6 +299,19 @@ public sealed partial class ChargingPage : Page
         {
             PrimaryActionButton.Visibility = Visibility.Collapsed;
         }
+        if (sv.SecondaryAction != ChargingPrimaryAction.None && sv.SecondaryActionLabelKey is { } secondKey)
+        {
+            SecondaryActionButton.Content = Strings.Get(secondKey);
+            string? tip = (sv.CanSecondaryAction ? sv.SecondaryActionTooltipKey : sv.SecondaryActionDisabledReasonKey) is { } key ? Strings.Get(key) : null;
+            ToolTipService.SetToolTip(SecondaryActionHost, tip);
+            AutomationProperties.SetHelpText(SecondaryActionButton, tip ?? string.Empty);
+            SecondaryActionButton.IsEnabled = sv.CanSecondaryAction;
+            SecondaryActionHost.Visibility = Visibility.Visible;
+        }
+        else
+        {
+            SecondaryActionHost.Visibility = Visibility.Collapsed;
+        }
 
         LimitCard.Visibility = sv.ShowLimitCard ? Visibility.Visible : Visibility.Collapsed;
         TopUpCard.Visibility = sv.ShowTopUpCard ? Visibility.Visible : Visibility.Collapsed;
@@ -293,11 +322,12 @@ public sealed partial class ChargingPage : Page
     }
 
     // The value control appears only when the firmware takes a value; conservation mode is on/off at a fixed level.
-    // An unapplied choice is never reset here: the edit model decides when the control is rebuilt or set.
+    // An unapplied choice is never reset here: the edit model decides when the control is rebuilt or set. A rebuild that
+    // fails half-way is asked for again at the next refresh, because only the complete one is reported to the model.
     private void ConfigureCapabilities(ChargeLimitController controller, ChargeLimitState state, ChargeIntent? intent, bool savedStateUsable)
     {
         ChargeLimitCapabilities caps = controller.Capabilities;
-        ChargeValueEditView edit = _valueEdit.Refresh(controller, caps, state.Limit, intent is { LimitOn: true } ? intent.Limit : null, savedStateUsable);
+        ChargeValueEditView edit = _valueEdit.Refresh(controller, caps, state.Limit, ChargeLimitChoice.SavedValue(intent), savedStateUsable);
         ValueSlider.Visibility = ValueCombo.Visibility = Visibility.Collapsed;
         ValuePanel.Visibility = Visibility.Collapsed;
         _updating = true;
@@ -328,8 +358,7 @@ public sealed partial class ChargingPage : Page
                     }
                     if (edit.PushDisplayValue)
                     {
-                        ValueCombo.SelectedItem = ValueCombo.Items.OfType<ComboBoxItem>().FirstOrDefault(i => (int)i.Tag == edit.DisplayValue)
-                            ?? ValueCombo.Items.OfType<ComboBoxItem>().LastOrDefault();
+                        ValueCombo.SelectedItem = ValueCombo.Items.OfType<ComboBoxItem>().FirstOrDefault(i => (int)i.Tag == edit.DisplayValue);
                     }
                     ValueCombo.Visibility = ValuePanel.Visibility = Visibility.Visible;
                     break;
@@ -337,6 +366,7 @@ public sealed partial class ChargingPage : Page
                     CapabilityText.Text = Strings.Get("ChargeStatusNotDetected");
                     break;
             }
+            if (edit.RebuildChoices) _valueEdit.ChoicesBuilt();
         }
         finally
         {
@@ -349,17 +379,39 @@ public sealed partial class ChargingPage : Page
 
     private void ShowValueEdit(ChargeValueEditView edit)
     {
-        bool active = edit.DisplayValue is int shown && edit.ActiveLimit == shown;
-        if (active != _valueIsActive)
+        _valueIsActive = edit.DisplayValue is int shown && edit.ActiveLimit == shown;
+        ChargingPageStateInput input = WithValue(_lastInput);
+        ShowTurnOnValue(limitIsOn: edit.ActiveLimit is int active && active < 100);
+        if (input != _lastInput)
         {
-            _valueIsActive = active;
-            // A slider move changes only this: Apply and its reason follow at once, without reading the laptop.
-            _lastInput = _lastInput with { ValueIsActive = active };
+            // A slider move changes only this: the switch, Apply and their reasons follow at once, without reading the laptop.
+            _lastInput = input;
             if (_lastInput.HasController) ApplyStateView(ChargingPageStateModel.Resolve(_lastInput), _lastInput.Busy ? ChargeStatusView.SentenceFor(ChargeStatusKind.Writing) : UnavailableText.Text);
         }
         PendingBadge.Visibility = edit.PendingKey is not null ? Visibility.Visible : Visibility.Collapsed;
         PendingText.Text = edit.PendingKey is { } key ? Strings.Get(key) : string.Empty;
         if (edit.DiscardedKey is { } discardedKey) ShowStatus(InfoBarSeverity.Informational, Strings.Get(discardedKey));
+    }
+
+    // The Apply button's own hint from its resources, while the button turns the limit on it has another one.
+    private (object? ToolTip, string? HelpText)? _applyHint;
+
+    private ChargingPageStateInput WithValue(ChargingPageStateInput input) =>
+        input with { ValueIsActive = _valueIsActive, NeedsChoice = _valueEdit.NeedsChoice, HasValueToApply = _valueEdit.ValueToApply is not null };
+
+    // While the limit is not on, the switch and the button say at which value they turn it on, before the click.
+    private void ShowTurnOnValue(bool limitIsOn)
+    {
+        int? apply = limitIsOn ? null : _valueEdit.ValueToApply;
+        ApplyValueButton.Content = apply is int at ? string.Format(Strings.Get("ChargeTurnOnAt"), at) : Strings.Get("ChargeApplyValue/Content");
+        // The value belongs to the text just shown: a later refresh that fails half-way changes neither.
+        _valueEdit.ShownOnButton();
+        _applyHint ??= _ownHints.TryGetValue(ApplyValueButton, out var own) ? own : (null, null);
+        if (apply is null) _ownHints[ApplyValueButton] = _applyHint.Value;
+        else SetOwnHint(ApplyValueButton, ("ChargeTurnOnAtTip", "ChargeTurnOnAtHelp"));
+        LimitSwitch.OffContent = _valueEdit.NeedsChoice ? Strings.Get("ChargeSwitchChooseFirst")
+            : _valueEdit.ValueToWrite is int on ? string.Format(Strings.Get("ChargeSwitchTurnsOnAt"), on) : Strings.Get("ChargeLimitSwitch/OffContent");
+        _valueEdit.ShownOnSwitch();
     }
 
     private void OnValueSliderChanged(object sender, Microsoft.UI.Xaml.Controls.Primitives.RangeBaseValueChangedEventArgs e)
@@ -390,26 +442,33 @@ public sealed partial class ChargingPage : Page
 
     // A notice shows once per cause: after the user closes it, a refresh or a wake does not bring it back until the
     // cause changes (another failed re-apply, or another change made outside the app).
-    private void ShowNotice(ChargeIntent? intent)
+    private void ShowNotice(ChargeIntent? intent, int? limit)
     {
-        bool needsReapply = intent is { Managed: true, LimitOn: true } && (intent.NeedsReapply || intent.ReapplyFailed);
-        bool changedElsewhere = !needsReapply && AppServices.LastReapply?.Status == ChargeActionStatus.ChangedElsewhere && intent is { Managed: true };
-        ChargingNoticeView noticeView = needsReapply
-            ? _notices.Update(intent!.ReapplyFailed ? ChargingNoticeKind.ReapplyFailed : ChargingNoticeKind.NeedsReapply, $"{intent!.UpdatedUtc:O}")
-            : changedElsewhere
-                ? _notices.Update(ChargingNoticeKind.ChangedElsewhere, AppServices.LastReapply?.Message)
-                : _notices.Update(ChargingNoticeKind.None);
-        _notice = !noticeView.IsOpen ? Notice.None : needsReapply ? Notice.NeedsReapply : Notice.ChangedElsewhere;
-        switch (_notice)
+        ChargingNoticeKind kind = ChargingNoticeModel.KindOf(intent, limit, AppServices.LastReapply?.Status);
+        ChargingNoticeView noticeView = _notices.Update(kind, kind switch
         {
-            case Notice.NeedsReapply:
+            ChargingNoticeKind.None => null,
+            ChargingNoticeKind.ChangedElsewhere => AppServices.LastReapply?.Message,
+            _ => $"{intent!.UpdatedUtc:O}",
+        });
+        switch (noticeView.IsOpen ? kind : ChargingNoticeKind.None)
+        {
+            case ChargingNoticeKind.WrittenNotKnown:
+                NoticeInfo.Title = Strings.Get("ChargeNoticeNotKnownTitle");
+                NoticeInfo.Message = Strings.Get("ChargeNoticeNotKnownText");
+                NoticePrimaryButton.Content = Strings.Get("ChargeNoticeTurnOnAgain");
+                SetOwnHint(NoticePrimaryButton, ChargingNoticeHints.TurnOnAgain);
+                NoticeSecondaryButton.Visibility = Visibility.Collapsed;
+                break;
+            case ChargingNoticeKind.NeedsReapply:
+            case ChargingNoticeKind.ReapplyFailed:
                 NoticeInfo.Title = Strings.Get("ChargeNoticeReapplyTitle");
-                NoticeInfo.Message = Strings.Get(intent!.ReapplyFailed ? "ChargeNoticeReapplyFailedText" : "ChargeNoticeReapplyText");
+                NoticeInfo.Message = Strings.Get(kind == ChargingNoticeKind.ReapplyFailed ? "ChargeNoticeReapplyFailedText" : "ChargeNoticeReapplyText");
                 NoticePrimaryButton.Content = Strings.Get("ChargeNoticePutBack");
                 SetOwnHint(NoticePrimaryButton, ChargingNoticeHints.Primary(reapply: true));
                 NoticeSecondaryButton.Visibility = Visibility.Collapsed;
                 break;
-            case Notice.ChangedElsewhere:
+            case ChargingNoticeKind.ChangedElsewhere:
                 NoticeInfo.Title = Strings.Get("ChargeNoticeChangedTitle");
                 NoticeInfo.Message = AppServices.LastReapply?.Message ?? string.Empty;
                 NoticePrimaryButton.Content = Strings.Get("ChargeNoticeUseApp");
@@ -419,7 +478,7 @@ public sealed partial class ChargingPage : Page
                 NoticeSecondaryButton.Visibility = Visibility.Visible;
                 break;
         }
-        NoticeInfo.IsOpen = _notice != Notice.None;
+        NoticeInfo.IsOpen = noticeView.IsOpen;
     }
 
     private void OnNoticeClosed(InfoBar sender, InfoBarClosedEventArgs args)
@@ -427,12 +486,8 @@ public sealed partial class ChargingPage : Page
         if (args.Reason == InfoBarCloseReason.CloseButton) _notices.Dismissed();
     }
 
-    private int? CurrentValue() => AppServices.Charge?.Capabilities.Kind switch
-    {
-        ChargeLimitKind.ContinuousRange => (int)Math.Round(ValueSlider.Value),
-        ChargeLimitKind.FixedValues => (ValueCombo.SelectedItem as ComboBoxItem)?.Tag as int?,
-        _ => null,
-    };
+    // The value the switch named. Never read back from the control: after a rebuild that failed it is empty or has an old range.
+    private int? CurrentValue() => _valueEdit.SwitchValue;
 
     private async Task Guarded(Func<Task> action)
     {
@@ -445,8 +500,9 @@ public sealed partial class ChargingPage : Page
         if (_updating || _change.IsChanging) return;
         bool on = LimitSwitch.IsOn;
         int? value = CurrentValue();
+        bool chosen = _valueEdit.SwitchValueIsOwnChoice;
         await RunAsync(
-            (c, n) => c.SetLimitAsync(on, value, change: n),
+            (c, n) => c.SetLimitAsync(on, value, change: n, chosen: chosen),
             rollback: () =>
             {
                 _updating = true;
@@ -458,8 +514,11 @@ public sealed partial class ChargingPage : Page
 
     private async void OnApplyValue(object sender, RoutedEventArgs e) => await Guarded(async () =>
     {
-        int? value = CurrentValue();
-        await RunAsync((c, n) => c.SetLimitAsync(true, value, change: n), writesValue: true);
+        // Exactly the value the button names while the limit is off.
+        int? value = _valueEdit.ButtonValue;
+        // The nearest value to the user's own limit, or one another tool set, is written but never becomes their own limit.
+        bool chosen = _valueEdit.ButtonValueIsOwnChoice;
+        await RunAsync((c, n) => c.SetLimitAsync(true, value, change: n, chosen: chosen), writesValue: true);
     });
 
     private async void OnRestore(object sender, RoutedEventArgs e) => await Guarded(async () =>
@@ -517,14 +576,35 @@ public sealed partial class ChargingPage : Page
                 await RunAsync((c, n) => c.TurnOffWithoutOriginalsAsync(change: n));
                 break;
             case ChargingPrimaryAction.ReadSavedStateAgain:
-                // Every page, the flyout and the tray read the files again. Nothing is written.
+                // Every page, the flyout and the tray read the files again. While the start could not finish because of the
+                // locked file, a new device check does that and lets it finish.
+                if (AppServices.StartReapplied) AppServices.NotifyChargeChanged();
+                else await AppServices.CheckDeviceAsync();
+                break;
+            case ChargingPrimaryAction.ReadLimitAgain:
+                // Every surface reads the laptop again. Nothing is written.
                 AppServices.NotifyChargeChanged();
+                break;
+            case ChargingPrimaryAction.ShowMakerSteps:
+                await MakerStepsDialog.ShowAsync(XamlRoot);
                 break;
             case ChargingPrimaryAction.UpdateApp:
                 await Windows.System.Launcher.LaunchUriAsync(new Uri("ms-windows-store://downloadsandupdates"));
                 break;
         }
     });
+
+    // "Check again" next to the maker's steps: a device check. It reads; the start's own re-apply, while still open, may follow it.
+    private async void OnSecondaryAction(object sender, RoutedEventArgs e) => await Guarded(async () =>
+    {
+        if (_stateView is { SecondaryAction: ChargingPrimaryAction.CheckAgain, CanSecondaryAction: true })
+            await AppServices.CheckDeviceAsync();
+    });
+
+    /// <summary>For the item count of the contrast check: the page really shows its one sentence and a button that works.</summary>
+    internal bool ShowsOneSentenceAndButtonForCheck => ChargingPageStateModel.IsOneSentence(_stateView)
+        && UnavailableText is { Visibility: Visibility.Visible, Text.Length: > 0 }
+        && PrimaryActionButton is { Visibility: Visibility.Visible, IsEnabled: true };
 
     private async void OnNoticePrimary(object sender, RoutedEventArgs e) => await Guarded(async () =>
     {
@@ -533,7 +613,8 @@ public sealed partial class ChargingPage : Page
         {
             ChargeIntent? saved = c.LoadIntent();
             int? value = saved is { LimitOn: true } intent ? intent.Limit : fallback;
-            return c.SetLimitAsync(true, value, change: n);
+            // A value the app or the laptop already had: it never replaces the user's own limit.
+            return c.SetLimitAsync(true, value, change: n, chosen: false);
         });
     });
 
@@ -616,6 +697,12 @@ public sealed partial class ChargingPage : Page
             case ChargeActionStatus.ClickExpired:
                 ShowStatus(InfoBarSeverity.Informational, string.Format(Strings.Get("ChargeResultClickExpired"), ChargeWriteLock.ClickValidFor.TotalSeconds));
                 break;
+            case ChargeActionStatus.HelperExpired:
+                ShowStatus(InfoBarSeverity.Informational, Strings.Get("ChargeResultHelperExpired"));
+                break;
+            case ChargeActionStatus.ValueNotKnown:
+                ShowStatus(InfoBarSeverity.Informational, Strings.Get("ChargeResultValueNotKnown"));
+                break;
             case ChargeActionStatus.NothingToRestore:
                 ShowStatus(InfoBarSeverity.Informational, Strings.Get("ChargeResultNothingToRestore"));
                 break;
@@ -670,7 +757,7 @@ public sealed partial class ChargingPage : Page
     private void UpdateEnabled()
     {
         ChargingPageStateView sv = _stateView;
-        SetControlState(LimitSwitch, sv.CanToggleLimit, sv.ControlsDisabledReasonKey);
+        SetControlState(LimitSwitch, sv.CanToggleLimit, sv.ToggleDisabledReasonKey ?? sv.ControlsDisabledReasonKey);
         SetControlState(ValueSlider, sv.CanEditValue, sv.ControlsDisabledReasonKey);
         SetControlState(ValueCombo, sv.CanEditValue, sv.ControlsDisabledReasonKey);
         SetControlState(ApplyValueButton, sv.CanApplyValue, sv.ApplyDisabledReasonKey ?? sv.ControlsDisabledReasonKey);

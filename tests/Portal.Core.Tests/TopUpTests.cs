@@ -176,7 +176,7 @@ public class TopUpTests : IDisposable
 
         driver.FailWritesWith = Portal.Core.Battery.Backends.DeviceIoResult.ErrorAccessDenied;
         ChargeActionResult result = await controller.StartTopUpAsync(TopUpPolicy.MaxDuration);
-        Assert.Equal(ChargeActionStatus.NeedsElevation, result.Status);
+        Assert.Equal((ChargeActionStatus.Refused, WriteRefusal.HelperOnly), (result.Status, result.Refusal));
         Assert.True(result.NotAttempted);
         Assert.Empty(executor.Plans);
         Assert.True(Portal.Core.Battery.Backends.LenovoConservationBackend.IsConservationOn(driver.ModeWord));
@@ -225,6 +225,7 @@ public class TopUpTests : IDisposable
         Assert.Equal(new ChargeIntent
         {
             BackendId = "test", Managed = true, LimitOn = true, Limit = 80, TopUpActive = true, TopUpUntil = Start.AddHours(2), UpdatedUtc = Start,
+            WrittenLimit = 80, OwnLimit = 80, MarkedUtc = Start,
         }, saved);
     }
 

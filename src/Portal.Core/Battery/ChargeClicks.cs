@@ -8,18 +8,27 @@ namespace Portal.Core.Battery;
 /// </summary>
 public static class ChargeClicks
 {
-    /// <summary>The tray switch: on or off, as the user set it.</summary>
-    public static Task<ChargeActionResult> TraySwitch(ChargeLimitController controller, long change, bool on) =>
-        controller.SetLimitWithPreferredValueAsync(on, change);
+    /// <summary>The tray switch: on or off, as the user set it; on at exactly the value its tile named (<paramref name="turnsOnAt"/>).</summary>
+    public static Task<ChargeActionResult> TraySwitch(ChargeLimitController controller, long change, bool on, int? turnsOnAt = null) =>
+        on && turnsOnAt is int shown ? controller.TurnOnAtShownAsync(shown, change) : controller.SetLimitWithPreferredValueAsync(on, change);
 
     /// <summary>
     /// The tray icon menu's Charge limit item: aims at the opposite of what the user saw on the click
-    /// (<paramref name="sawOn"/>: the item was checked), never at the opposite of what is read later.
+    /// (<paramref name="sawOn"/>: the item was checked), never at the opposite of what is read later, and turns on at exactly
+    /// the value the item named (<paramref name="turnsOnAt"/>).
     /// </summary>
-    public static Task<ChargeActionResult> TrayMenu(ChargeLimitController controller, long change, bool sawOn) =>
-        controller.SetLimitWithPreferredValueAsync(!sawOn, change);
+    public static Task<ChargeActionResult> TrayMenu(ChargeLimitController controller, long change, bool sawOn, int? turnsOnAt = null) =>
+        TraySwitch(controller, change, on: !sawOn, turnsOnAt);
 
-    /// <summary>The welcome's Turn on.</summary>
-    public static Task<ChargeActionResult> WelcomeTurnOn(ChargeLimitController controller, long change) =>
-        controller.SetLimitWithPreferredValueAsync(true, change);
+    /// <summary>
+    /// The welcome's Turn on: exactly the value its button names (<paramref name="shown"/>), so nothing the user did not see
+    /// is written. Null for a laptop whose limit has no value to choose.
+    /// </summary>
+    /// <param name="suggested">
+    /// The button named the app's suggestion because no value is known (<see cref="WelcomePanelStateModel.IsSuggestion"/>):
+    /// pressing it is the user's choice. Any other value (their own one, the nearest this laptop offers, one another tool
+    /// set) is written as named and never replaces their own limit.
+    /// </param>
+    public static Task<ChargeActionResult> WelcomeTurnOn(ChargeLimitController controller, long change, int? shown, bool suggested = false) =>
+        controller.SetLimitAsync(true, shown, change: change, chosen: suggested);
 }

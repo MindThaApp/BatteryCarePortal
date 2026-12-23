@@ -73,6 +73,7 @@ public class VerifiedModelsTests
         public override string Id => "lenovo-conservation";
         public override string Name => "t";
         public override BackendConfidence Confidence => BackendConfidence.Verified;
+        public override bool RequiresElevation => false;
         protected override bool DetectCore() { Capabilities = new ChargeLimitCapabilities { Kind = ChargeLimitKind.OnOffConservation }; return true; }
         protected override ChargeLimitState GetStateCore() => new() { Limit = 100 };
         public override BackendOriginalState CaptureOriginal() => NewOriginal(new()); protected override ChargeLimitState? ExpectedAfterRestoreCore(BackendOriginalState original) => new() { Limit = 100 };

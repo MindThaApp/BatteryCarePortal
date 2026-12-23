@@ -24,16 +24,20 @@ public sealed class ChargeChangeSequence
     private readonly Func<TimeSpan?> _lockHeldFor;
     private readonly Func<long> _lockChanges;
     private readonly Action<ChargeChangeView>? _present;
+    private readonly Action<Exception>? _swallowed;
 
     /// <param name="lockHeldFor">How long the laptop's write lock has been held, or null when free (<see cref="ChargeWriteLock.HeldFor"/>).</param>
     /// <param name="lockChanges">The write lock's take and release count, read at once (<see cref="ChargeWriteLock.Changes"/>).</param>
     /// <param name="present">Shows the change state without reading the laptop.</param>
-    public ChargeChangeSequence(ChargeChangeTracker tracker, Func<TimeSpan?> lockHeldFor, Func<long> lockChanges, Action<ChargeChangeView>? present = null)
+    /// <param name="swallowed">Logs an error that ends no refresh because a newer one follows; without it the error would be lost.</param>
+    public ChargeChangeSequence(ChargeChangeTracker tracker, Func<TimeSpan?> lockHeldFor, Func<long> lockChanges, Action<ChargeChangeView>? present = null,
+        Action<Exception>? swallowed = null)
     {
         Tracker = tracker;
         _lockHeldFor = lockHeldFor;
         _lockChanges = lockChanges;
         _present = present;
+        _swallowed = swallowed;
     }
 
     public ChargeChangeTracker Tracker { get; }
@@ -80,8 +84,9 @@ public sealed class ChargeChangeSequence
                 bool freeAtStart = _lockHeldFor() is null;
                 Action applyReads;
                 try { applyReads = await step(); }
-                catch (Exception) when (_next is not null)
+                catch (Exception ex) when (_next is not null)
                 {
+                    _swallowed?.Invoke(ex);
                     // A newer request came meanwhile: its read decides what shows.
                     step = TakeNext();
                     continue;
@@ -94,7 +99,7 @@ public sealed class ChargeChangeSequence
                     catch (Exception ex) when (_next is not null)
                     {
                         // The refresh asked for meanwhile still runs, and its read decides what shows.
-                        System.Diagnostics.Debug.WriteLine($"BatteryCarePortal: showing a reading failed ({ex.Message}); the next refresh follows");
+                        _swallowed?.Invoke(ex);
                     }
                 }
                 // Also a refresh asked for during the apply (it may notify a view that asks at once).

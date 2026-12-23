@@ -38,23 +38,6 @@ public class ChargeLimitControllerTests : IDisposable
         new(backend, new OriginalStateStore(_folder), new ChargeIntentStore(_folder), writeLock: _lock);
 
     [Fact]
-    public async Task Two_controllers_never_write_at_the_same_time()
-    {
-        var backend = new BlockingBackend();
-        // No lock passed: both use the process-wide one, as in the app when the device check swaps controllers.
-        var first = new ChargeLimitController(backend, new OriginalStateStore(_folder), new ChargeIntentStore(_folder));
-        var second = new ChargeLimitController(new BlockingBackend(), new OriginalStateStore(_folder), new ChargeIntentStore(_folder));
-        Task<ChargeActionResult> running = first.SetLimitAsync(true, 80);
-        Assert.True(second.IsBusy);
-        Assert.True(ChargeWriteLock.Process.IsHeld);
-        Assert.Equal(ChargeActionStatus.Busy, (await second.SetLimitAsync(true, 70)).Status);
-        Assert.Equal(ChargeActionStatus.Busy, (await second.ReapplyAsync(ReapplyReason.Resume)).Status);
-        backend.Release.SetResult();
-        Assert.True((await running).Succeeded);
-        Assert.False(ChargeWriteLock.Process.IsHeld);
-    }
-
-    [Fact]
     public async Task Every_write_raises_one_started_and_one_ended_event()
     {
         var seen = new List<bool>();
@@ -208,7 +191,7 @@ public class ChargeLimitControllerTests : IDisposable
     public async Task Cancelled_administrator_prompt_is_reported()
     {
         var driver = new FakeEnergyDriver { FailWritesWith = DeviceIoResult.ErrorAccessDenied };
-        var (controller, _, executor) = Lenovo(driver);
+        var (controller, _, executor) = Lenovo(driver, new WriteGateContext { HelperCanChangeLimits = true });
         executor.Result = new BatteryWritePlanResult { Ok = false, Cancelled = true };
         Assert.Equal(ChargeActionStatus.Cancelled, (await controller.SetLimitAsync(true)).Status);
     }

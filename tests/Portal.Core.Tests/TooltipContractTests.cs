@@ -28,6 +28,29 @@ public sealed class TooltipContractTests
         }
     }
 
+    /// <summary>A disabled control shows no tooltip of its own, so the host around the button carries the reason.</summary>
+    [Theory]
+    [InlineData("HeatProtectionPage", "PrimaryActionButton")]
+    [InlineData("OverviewPage", "PrimaryActionButton")]
+    [InlineData("OverviewPage", "CheckAgainButton")]
+    [InlineData("OverviewPage", "CopyButton")]
+    [InlineData("OverviewPage", "SaveButton")]
+    public void Buttons_that_can_be_off_sit_in_a_tooltip_host(string page, string name)
+    {
+        var pages = Path.Combine(FindRepoRoot(), "src", "BatteryCarePortal.App", "Pages");
+        var doc = XDocument.Load(Path.Combine(pages, page + ".xaml"));
+
+        var host = doc.Descendants(PresentationNs + "Button").Single(b => b.Attribute(XNs + "Name")?.Value == name).Parent!;
+
+        Assert.Equal(PresentationNs + "Border", host.Name);
+        Assert.Equal(name + "Host", host.Attribute(XNs + "Name")?.Value);
+        Assert.Equal("Transparent", host.Attribute("Background")?.Value);
+        // Shown, hidden and explained together with its button.
+        string code = File.ReadAllText(Path.Combine(pages, page + ".xaml.cs"));
+        Assert.Matches($@"(HostedButton\.Apply|ApplySupportButton)\(\s*{name}Host, {name},", code);
+        Assert.Contains("HostedButton.Apply(", code, StringComparison.Ordinal);
+    }
+
     [Fact]
     public void All_locales_define_non_empty_heat_threshold_tooltip_and_help_resources()
     {

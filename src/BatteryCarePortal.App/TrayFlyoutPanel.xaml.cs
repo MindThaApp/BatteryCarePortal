@@ -34,6 +34,10 @@ public sealed partial class TrayFlyoutPanel : UserControl
 
     private readonly Dictionary<string, Tile> _tiles = new();
     private readonly ToggleSwitch _limitSwitch = new() { OnContent = "", OffContent = "", MinWidth = 0 };
+    private readonly Button _readAgainButton = new() { Visibility = Visibility.Collapsed };
+    private readonly Button _chooseLimitButton = new() { Visibility = Visibility.Collapsed };
+    private readonly Button _makerStepsButton = new() { Visibility = Visibility.Collapsed };
+    private readonly Button _checkAgainButton = new() { Visibility = Visibility.Collapsed };
     private readonly ProgressRing _busyRing = new() { IsActive = false, Width = 20, Height = 20 };
     private readonly TextBlock _failedText = new();
     private readonly Button _topUpButton = new() { HorizontalAlignment = HorizontalAlignment.Stretch };
@@ -45,14 +49,19 @@ public sealed partial class TrayFlyoutPanel : UserControl
     private bool _updating;
     private bool _gateAllowed;
     private TrayFlyoutStateModel? _stateModel;
-    private int _refreshing;
-    private bool _again;
+    private readonly TrayRefreshGate _refreshGate = new();
 
     /// <summary>Raised on the UI thread when the content may have changed size.</summary>
     public event Action? ContentChanged;
 
     /// <summary>Raised when the user asks for the main window.</summary>
     public event Action? OpenRequested;
+
+    /// <summary>Raised by "Choose a limit": the Charging page has the value control.</summary>
+    public event Action? ChooseLimitRequested;
+
+    /// <summary>"How to set it" was pressed: the main window shows the laptop maker's steps.</summary>
+    public event Action? MakerStepsRequested;
 
     /// <summary>Raised when Esc is pressed outside edit mode.</summary>
     public event Action? CloseRequested;
@@ -89,11 +98,40 @@ public sealed partial class TrayFlyoutPanel : UserControl
         AutomationProperties.SetName(_stopTopUpButton, Strings.Get("FlyoutStopTopUp"));
         _limitSwitch.Toggled += OnLimitToggled;
         AutomationProperties.SetName(_limitSwitch, Strings.Get("FlyoutLimitTitle"));
+        _readAgainButton.Content = Strings.Get("TrayReadAgain");
+        _readAgainButton.Style = (Style)Resources["TrayAccentButton"];
+        AutomationProperties.SetName(_readAgainButton, Strings.Get("TrayReadAgain"));
+        AutomationProperties.SetAutomationId(_readAgainButton, "TrayReadAgain");
+        AutomationProperties.SetHelpText(_readAgainButton, Strings.Get("ChargeActionReadAgainTip"));
+        ToolTipService.SetToolTip(_readAgainButton, Strings.Get("ChargeActionReadAgainTip"));
+        // Every view and the tray read the laptop again; nothing is written.
+        _readAgainButton.Click += (_, _) => AppServices.NotifyChargeChanged();
+        _chooseLimitButton.Content = Strings.Get("TrayChooseLimit");
+        _chooseLimitButton.Style = (Style)Resources["TrayAccentButton"];
+        AutomationProperties.SetName(_chooseLimitButton, Strings.Get("TrayChooseLimit"));
+        AutomationProperties.SetAutomationId(_chooseLimitButton, "TrayChooseLimit");
+        AutomationProperties.SetHelpText(_chooseLimitButton, Strings.Get("TrayChooseLimitTip"));
+        ToolTipService.SetToolTip(_chooseLimitButton, Strings.Get("TrayChooseLimitTip"));
+        _chooseLimitButton.Click += (_, _) => ChooseLimitRequested?.Invoke();
+        _makerStepsButton.Content = Strings.Get(LimitChangeBlocks.ActionLabelKey);
+        _makerStepsButton.Style = (Style)Resources["TrayAccentButton"];
+        AutomationProperties.SetName(_makerStepsButton, Strings.Get(LimitChangeBlocks.ActionLabelKey));
+        AutomationProperties.SetAutomationId(_makerStepsButton, "TrayMakerSteps");
+        AutomationProperties.SetHelpText(_makerStepsButton, Strings.Get(LimitChangeBlocks.ActionTooltipKey));
+        ToolTipService.SetToolTip(_makerStepsButton, Strings.Get(LimitChangeBlocks.ActionTooltipKey));
+        _makerStepsButton.Click += (_, _) => MakerStepsRequested?.Invoke();
+        _checkAgainButton.Content = Strings.Get("ChargeActionCheckAgain");
+        AutomationProperties.SetName(_checkAgainButton, Strings.Get("ChargeActionCheckAgain"));
+        AutomationProperties.SetAutomationId(_checkAgainButton, "TrayCheckAgain");
+        AutomationProperties.SetHelpText(_checkAgainButton, Strings.Get("ChargeActionCheckAgainTip"));
+        ToolTipService.SetToolTip(_checkAgainButton, Strings.Get("ChargeActionCheckAgainTip"));
+        // A device check that only reads; every surface shows what it found.
+        _checkAgainButton.Click += (_, _) => App.Instance?.CheckAgain();
         _failedText.Style = (Style)Resources["TrayTileError"];
         _failedText.Visibility = Visibility.Collapsed;
 
         var limitExtra = new StackPanel { Spacing = 6 };
-        limitExtra.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _limitSwitch, _busyRing } });
+        limitExtra.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _limitSwitch, _readAgainButton, _chooseLimitButton, _makerStepsButton, _checkAgainButton, _busyRing } });
         limitExtra.Children.Add(_failedText);
         var topUpExtra = new StackPanel { Spacing = 6 };
         topUpExtra.Children.Add(_topUpButton);
@@ -329,8 +367,11 @@ public sealed partial class TrayFlyoutPanel : UserControl
 
     public async void Refresh()
     {
-        // One refresh at a time; a change that lands meanwhile is picked up by the next event.
-        if (Interlocked.Exchange(ref _refreshing, 1) == 1) { _again = true; return; }
+        // No read of the laptop while a check hangs: it may hang too, and this refresh would never end.
+        bool checkHangs = AppServices.CheckNotAnswered;
+        // One read at a time; a change that lands meanwhile is read afterwards. A hanging check shows beside a stuck read.
+        if (_refreshGate.Start(checkHangs) is not { } ticket) return;
+        bool busyChanged = false;
         try
         {
             BatterySnapshot s = AppServices.Battery.Current;
@@ -350,7 +391,7 @@ public sealed partial class TrayFlyoutPanel : UserControl
             {
                 (view, state, gate, heat, heatOn) = await Task.Run(() =>
                 {
-                    bool hasSupport = support is not null;
+                    bool hasSupport = support is not null && !checkHangs;
                     HeatProtectionSettings? settings = null;
                     try { settings = AppServices.Settings.LoadLastGood().HeatProtection; } catch (Exception) { }
                     return (
@@ -361,14 +402,16 @@ public sealed partial class TrayFlyoutPanel : UserControl
                         settings?.Enabled == true);
                 });
             }
-            // Refreshes run one at a time and one asked for meanwhile runs afterwards, so the last one applied started
-            // after the change ended. A busy state that changed during the reads also asks for that next refresh.
+            // Reads run one at a time, one asked for meanwhile runs afterwards and an older result never replaces a newer one,
+            // so the last one applied started after the change ended. A busy state that changed during the reads also asks
+            // for that next refresh.
             bool busyNow = _runner.IsBusy || controller?.IsBusy == true;
-            if (busy != busyNow) _again = true;
+            busyChanged = busy != busyNow;
+            if (!_refreshGate.TryApply(ticket, AppServices.CheckNotAnswered)) return;
             // These reads started after the last write let go (nothing busy at their start or end) and no write started or
             // ended meanwhile: the charge controls may follow them again. Any other read turns them off until the next one
             // (the write's end asks for it), as it does the tray menu's item.
-            _readSinceWrite = TrayReadRule.ReadAfterWrite(busy, busyNow, read) && writeEpoch == _writeEpoch;
+            _readSinceWrite = ticket.ReadsLaptop && TrayReadRule.ReadAfterWrite(busy, busyNow, read) && writeEpoch == _writeEpoch;
 
             DeviceText.Text = support is null ? string.Empty : DeviceNameText.Join(support.Device.Manufacturer,
                 support.Device.Family.Length > 0 ? support.Device.Family : support.Device.Model);
@@ -376,8 +419,6 @@ public sealed partial class TrayFlyoutPanel : UserControl
 
             string stateWord = Strings.Get(s.IsCharging ? "TrayStateCharging" : s.IsOnAc ? "TrayStatePlugged" : "TrayStateBattery");
             string percentText = s.Percent is int p ? BatteryFormat.Percent(p, format: "0") : BatteryFormat.None;
-            HeaderText.Text = HeaderFor(s, view, state, support, stateWord);
-
             bool showLimit = s.Present && controller is not null && state is not null && ReferenceEquals(controller, AppServices.Charge);
             bool canStart = showLimit && view?.CanStartTopUp == true;
             bool canStop = showLimit && view?.CanStopTopUp == true;
@@ -396,14 +437,32 @@ public sealed partial class TrayFlyoutPanel : UserControl
                 heatSwitchOffered: heatShown,
                 isEditing: IsEditing,
                 isBusy: busy,
-                savedStateUsable: view?.SavedStateUsable != false);
+                savedStateUsable: view?.SavedStateUsable != false,
+                turnOn: showLimit ? ChargeLimitChoice.TurnOn(controller!.Capabilities, state!, view?.Intent) : default,
+                block: view?.Block ?? LimitChangeBlock.None,
+                checkNotAnswered: checkHangs);
             _stateModel = model;
+            // The limit tile names the cause then; the header says only what is known.
+            HeaderText.Text = model.State is TrayFlyoutState.LimitUnreadable or TrayFlyoutState.CannotChange ? stateWord : HeaderFor(s, view, state, support, stateWord);
 
             _tiles[TrayTileLayout.Battery].Available = model.ShowBatteryTile;
             SetTile(TrayTileLayout.Battery, percentText, stateWord, s.IsCharging);
 
             _tiles[TrayTileLayout.Limit].Available = model.ShowLimitTile;
-            if (model.ShowLimitTile)
+            if (model.ShowLimitTile && view is { Block: not LimitChangeBlock.None })
+            {
+                _busyRing.IsActive = model.ShowBusyIndicator;
+                int? known = state?.Limit;
+                SetTile(TrayTileLayout.Limit,
+                    known is null ? Strings.Get("TrayValueNotKnown") : known < 100 ? BatteryFormat.Percent(known.Value, format: "0") : Strings.Get("TrayValueOff"),
+                    Strings.Get(LimitChangeBlocks.StatusKey(view.Block)), false);
+            }
+            else if (model.ShowLimitTile && checkHangs)
+            {
+                _busyRing.IsActive = model.ShowBusyIndicator;
+                SetTile(TrayTileLayout.Limit, Strings.Get("TrayValueNotKnown"), Strings.Get(model.StatusKey), false);
+            }
+            else if (model.ShowLimitTile)
             {
                 int? limit = state!.Limit;
                 bool on = limit is int l && l < 100;
@@ -411,8 +470,12 @@ public sealed partial class TrayFlyoutPanel : UserControl
                 _limitSwitch.IsOn = on;
                 _updating = false;
                 _busyRing.IsActive = model.ShowBusyIndicator;
-                SetTile(TrayTileLayout.Limit, on ? BatteryFormat.Percent(limit!.Value, format: "0") : Strings.Get("TrayValueOff"),
-                    on ? string.Format(Strings.Get("FlyoutLimitOn"), limit) : Strings.Get("FlyoutLimitOff"), on);
+                SetTile(TrayTileLayout.Limit,
+                    limit is null ? Strings.Get("TrayValueNotKnown") : on ? BatteryFormat.Percent(limit.Value, format: "0") : Strings.Get("TrayValueOff"),
+                    limit is null ? Strings.Get(ChargeStatusSentence.ResourceKey(ChargeStatusKind.Unreadable))
+                        : on ? string.Format(Strings.Get("FlyoutLimitOn"), limit)
+                        : model.TurnsOnAt is int turnsOnAt ? string.Format(Strings.Get("FlyoutLimitOffTurnsOnAt"), turnsOnAt)
+                        : Strings.Get(model.State == TrayFlyoutState.LimitNotChosen ? "TrayFlyoutStatusNotChosen" : "FlyoutLimitOff"), on);
             }
 
             _tiles[TrayTileLayout.TopUp].Available = model.ShowTopUpTile;
@@ -446,9 +509,9 @@ public sealed partial class TrayFlyoutPanel : UserControl
         catch (Exception) { }
         finally
         {
-            Volatile.Write(ref _refreshing, 0);
+            bool again = _refreshGate.End(ticket, AppServices.CheckNotAnswered, busyChanged);
             try { ContentChanged?.Invoke(); } catch (Exception) { }
-            if (_again) { _again = false; Refresh(); }
+            if (again) Refresh();
         }
     }
 
@@ -505,6 +568,13 @@ public sealed partial class TrayFlyoutPanel : UserControl
     {
         _limitSwitch.IsEnabled = model.CanToggleLimit;
         SetDisabledReason(_limitSwitch, model.LimitDisabledReasonKey);
+        _limitSwitch.Visibility = model.ShowLimitSwitch ? Visibility.Visible : Visibility.Collapsed;
+        _readAgainButton.Visibility = model.ShowReadAgain ? Visibility.Visible : Visibility.Collapsed;
+        _chooseLimitButton.Visibility = model.ShowChooseLimit ? Visibility.Visible : Visibility.Collapsed;
+        _makerStepsButton.Visibility = model.ShowMakerSteps ? Visibility.Visible : Visibility.Collapsed;
+        _checkAgainButton.Visibility = model.ShowCheckAgain ? Visibility.Visible : Visibility.Collapsed;
+        // Without the switch its reason is the tile's own tooltip.
+        SetDisabledReason(_tiles[TrayTileLayout.Limit].Host, model.ShowLimitSwitch ? null : model.LimitDisabledReasonKey);
         _topUpButton.IsEnabled = model.CanStartTopUp;
         SetDisabledReason(_topUpButton, model.StartTopUpDisabledReasonKey);
         _stopTopUpButton.IsEnabled = model.CanStopTopUp;
@@ -513,6 +583,12 @@ public sealed partial class TrayFlyoutPanel : UserControl
         SetDisabledReason(EditButton, model.EditWidgetsDisabledReasonKey);
         OpenButton.IsEnabled = model.CanOpenApp;
     }
+
+    internal string StateForCheck => _stateModel is not { } m ? "none"
+        : $"{m.State}, limit tile '{_tiles[TrayTileLayout.Limit].Value.Text}', switch shown {_limitSwitch.Visibility == Visibility.Visible} enabled {_limitSwitch.IsEnabled}, "
+            + $"try again shown {_readAgainButton.Visibility == Visibility.Visible}, choose shown {_chooseLimitButton.Visibility == Visibility.Visible}, "
+            + $"steps shown {_makerStepsButton.Visibility == Visibility.Visible}, check again shown {_checkAgainButton.Visibility == Visibility.Visible}, "
+            + $"limit text '{_tiles[TrayTileLayout.Limit].Caption.Text}', header '{HeaderText.Text}'";
 
     private static void SetDisabledReason(FrameworkElement control, string? reasonKey)
     {
@@ -557,9 +633,10 @@ public sealed partial class TrayFlyoutPanel : UserControl
     {
         if (_updating || _runner.IsBusy) return;
         bool on = _limitSwitch.IsOn;
-        // The value is read by the controller under the write lock, never here before it.
+        // On at exactly the value the tile names.
+        int? turnsOnAt = _stateModel?.TurnsOnAt;
         Run(
-            (controller, number) => ChargeClicks.TraySwitch(controller, number, on),
+            (controller, number) => ChargeClicks.TraySwitch(controller, number, on, turnsOnAt),
             rollback: () =>
             {
                 _updating = true;
@@ -570,9 +647,10 @@ public sealed partial class TrayFlyoutPanel : UserControl
 
     /// <summary>
     /// The tray icon menu's Charge limit item: aims at the opposite of what the item showed when the user clicked it
-    /// (<paramref name="sawOn"/>), never at the opposite of a reading taken later.
+    /// (<paramref name="sawOn"/>), never at the opposite of a reading taken later, and on at the value it named.
     /// </summary>
-    public Task ToggleLimitFromMenu(bool sawOn) => RunAsync((controller, number) => ChargeClicks.TrayMenu(controller, number, sawOn));
+    public Task ToggleLimitFromMenu(bool sawOn, int? turnsOnAt) =>
+        RunAsync((controller, number) => ChargeClicks.TrayMenu(controller, number, sawOn, turnsOnAt));
 
     private void OnTopUp(object sender, RoutedEventArgs e) => Run((c, n) => c.StartTopUpAsync(TopUpPolicy.MaxDuration, change: n));
 
@@ -619,6 +697,8 @@ public sealed partial class TrayFlyoutPanel : UserControl
                     ChargeResultNotice.Message => result.Message,
                     ChargeResultNotice.NotChanged => Strings.Get("FlyoutLimitFailed"),
                     ChargeResultNotice.ClickExpired => string.Format(Strings.Get("ChargeResultClickExpired"), ChargeWriteLock.ClickValidFor.TotalSeconds),
+                    ChargeResultNotice.HelperExpired => Strings.Get("ChargeResultHelperExpired"),
+                    ChargeResultNotice.ValueNotKnown => Strings.Get("ChargeResultValueNotKnown"),
                     _ => Strings.Get("FlyoutMayHaveChanged"),
                 });
             }

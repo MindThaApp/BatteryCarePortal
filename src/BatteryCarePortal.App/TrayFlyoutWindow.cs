@@ -47,6 +47,16 @@ public sealed class TrayFlyoutWindow : Window
             HideFlyout();
             App.Instance?.ShowMainWindow();
         };
+        _panel.ChooseLimitRequested += () =>
+        {
+            HideFlyout();
+            App.Instance?.OpenPage("Charging");
+        };
+        _panel.MakerStepsRequested += () =>
+        {
+            HideFlyout();
+            App.Instance?.ShowMakerSteps();
+        };
 
         if (AppWindow.Presenter is OverlappedPresenter presenter)
         {
@@ -94,7 +104,10 @@ public sealed class TrayFlyoutWindow : Window
         catch (Exception) { return false; }
     }
 
-    public Task ToggleLimit(bool sawOn) => _panel.ToggleLimitFromMenu(sawOn);
+    /// <summary>Check runs only: what the flyout shows, for the check-run log.</summary>
+    internal string StateForCheck => _panel.StateForCheck;
+
+    public Task ToggleLimit(bool sawOn, int? turnsOnAt) => _panel.ToggleLimitFromMenu(sawOn, turnsOnAt);
 
     public void Toggle()
     {

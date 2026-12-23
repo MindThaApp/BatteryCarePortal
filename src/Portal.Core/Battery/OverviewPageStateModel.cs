@@ -10,6 +10,10 @@ public enum OverviewPageState
     OnTestList,
     OneStepMissing,
     MonitorMode,
+    /// <summary>This version cannot change this laptop's limit (<see cref="LimitChangeBlock"/>).</summary>
+    CannotChange,
+    /// <summary>A device check has not answered (<see cref="DeviceCheckFlow.NotAnswered"/>): no other check can start until it ends.</summary>
+    CheckNotAnswered,
 }
 
 /// <summary>Single primary action offered by the Overview page for the current state.</summary>
@@ -20,6 +24,8 @@ public enum OverviewPrimaryAction
     OpenSettings,
     CheckAgain,
     CopyReport,
+    /// <summary>Show how to set the limit in the laptop maker's own app.</summary>
+    ShowMakerSteps,
 }
 
 /// <summary>Explicit state for the Power Plan Manager card on the Overview page.</summary>
@@ -57,13 +63,40 @@ public sealed record OverviewPageStateModel(
     bool ShowPpmOpen,
     bool ShowPpmGet)
 {
+    /// <summary>The charge status sentence may be shown: it reads the laptop, which a hanging check does not.</summary>
+    public bool ShowLimitSentence => State is not (OverviewPageState.CheckingSupport or OverviewPageState.CheckNotAnswered);
+
     public static OverviewPageStateModel Build(
         BatterySnapshot battery,
         DeviceSupport? support,
         PowerPlanManagerLaunch? ppm,
-        bool isBusy = false)
+        bool isBusy = false,
+        bool checkNotAnswered = false)
     {
         (OverviewPpmState ppmState, string ppmStatusKey, bool showPpmOpen, bool showPpmGet) = BuildPpm(ppm);
+
+        // Before every other state but "no battery": "Check again" would do nothing, the report reads the laptop and may hang
+        // too, and what is shown may be out of date. The maker's steps need none of these.
+        if (checkNotAnswered && battery.Present)
+        {
+            return Create(
+                state: OverviewPageState.CheckNotAnswered,
+                statusKey: "SupportStateCheckNotAnswered",
+                sentenceKey: "ChargeStatusCheckNotAnswered",
+                showBatteryCard: battery.Present,
+                showLimitText: false,
+                primaryAction: OverviewPrimaryAction.ShowMakerSteps,
+                primaryActionLabelKey: LimitChangeBlocks.ActionLabelKey,
+                primaryActionHelpKey: LimitChangeBlocks.ActionTooltipKey,
+                canCheckAgain: false,
+                canCopyReport: false,
+                canSaveReport: false,
+                disabledReasonKey: "ChargeStatusCheckNotAnswered",
+                ppmState: ppmState,
+                ppmStatusKey: ppmStatusKey,
+                showPpmOpen: showPpmOpen,
+                showPpmGet: showPpmGet);
+        }
 
         if (!battery.Present || support?.State == DeviceSupportState.NoBattery)
         {
@@ -76,10 +109,10 @@ public sealed record OverviewPageStateModel(
                 primaryAction: OverviewPrimaryAction.CheckAgain,
                 primaryActionLabelKey: "OverviewActionCheckAgain",
                 primaryActionHelpKey: "OverviewActionCheckAgainHelp",
-                canCheckAgain: !isBusy,
-                canCopyReport: !isBusy,
-                canSaveReport: !isBusy,
-                disabledReasonKey: isBusy ? "OverviewDisabledBusy" : null,
+                canCheckAgain: !isBusy && !checkNotAnswered,
+                canCopyReport: !isBusy && !checkNotAnswered,
+                canSaveReport: !isBusy && !checkNotAnswered,
+                disabledReasonKey: checkNotAnswered ? "ChargeStatusCheckNotAnswered" : isBusy ? "OverviewDisabledBusy" : null,
                 ppmState: ppmState,
                 ppmStatusKey: ppmStatusKey,
                 showPpmOpen: showPpmOpen,
@@ -152,6 +185,27 @@ public sealed record OverviewPageStateModel(
                 showPpmGet: showPpmGet);
         }
 
+        if (LimitChangeBlocks.Of(support.State) is var block and not LimitChangeBlock.None)
+        {
+            return Create(
+                state: OverviewPageState.CannotChange,
+                statusKey: "SupportState" + support.State,
+                sentenceKey: LimitChangeBlocks.StatusKey(block),
+                showBatteryCard: true,
+                showLimitText: false,
+                primaryAction: OverviewPrimaryAction.ShowMakerSteps,
+                primaryActionLabelKey: LimitChangeBlocks.ActionLabelKey,
+                primaryActionHelpKey: LimitChangeBlocks.ActionTooltipKey,
+                canCheckAgain: !isBusy,
+                canCopyReport: !isBusy,
+                canSaveReport: !isBusy,
+                disabledReasonKey: busyReason,
+                ppmState: ppmState,
+                ppmStatusKey: ppmStatusKey,
+                showPpmOpen: showPpmOpen,
+                showPpmGet: showPpmGet);
+        }
+
         if (support.State == DeviceSupportState.OnTestList)
         {
             return Create(
@@ -177,8 +231,13 @@ public sealed record OverviewPageStateModel(
         {
             return Create(
                 state: OverviewPageState.OneStepMissing,
-                statusKey: "SupportStateOneStepMissing",
-                sentenceKey: "SupportTextOneStepMissing",
+                statusKey: support.TitleKey,
+                sentenceKey: support.DriverCause switch
+                {
+                    OneStepCause.DriverNotAnswering => "SupportTextDriverNotAnswering",
+                    OneStepCause.CheckIncomplete => "SupportTextCheckIncomplete",
+                    _ => "SupportTextOneStepMissing",
+                },
                 showBatteryCard: true,
                 showLimitText: false,
                 primaryAction: OverviewPrimaryAction.CheckAgain,

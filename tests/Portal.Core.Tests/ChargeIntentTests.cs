@@ -24,6 +24,10 @@ public class ChargeIntentTests : IDisposable
     private ChargeLimitController New(IChargeLimitBackend backend) =>
         new(backend, new OriginalStateStore(_folder), new ChargeIntentStore(_folder), _time, _lock);
 
+    /// <summary>The next start of the app: a new process has a write lock of its own, and only the files survive.</summary>
+    private ChargeLimitController NextStart(IChargeLimitBackend backend) =>
+        new(backend, new OriginalStateStore(_folder), new ChargeIntentStore(_folder), _time, new ChargeWriteLock());
+
     private ChargeIntent? Intent() => new ChargeIntentStore(_folder).Load(out ChargeIntent? i) == AtomicJsonFile.ReadStatus.Ok ? i : null;
 
     /// <summary>A running top-up on a backend that can no longer start one (saved by an older build), with the limit off.</summary>
@@ -65,8 +69,8 @@ public class ChargeIntentTests : IDisposable
         Assert.True((await New(Lenovo(driver)).StartTopUpAsync(TimeSpan.FromHours(12))).Succeeded);
         Assert.False(LenovoConservationBackend.IsConservationOn(driver.ModeWord));
 
-        // A new controller is a new process: nothing in memory survives, only the intent file.
-        ChargeActionResult result = await New(Lenovo(driver)).ReapplyAsync(ReapplyReason.Startup);
+        // Nothing in memory survives, only the intent file.
+        ChargeActionResult result = await NextStart(Lenovo(driver)).ReapplyAsync(ReapplyReason.Startup);
         Assert.Equal(ChargeActionStatus.Applied, result.Status);
         Assert.True(LenovoConservationBackend.IsConservationOn(driver.ModeWord));
         Assert.False(Intent()!.TopUpActive);
@@ -258,7 +262,7 @@ public class ChargeIntentTests : IDisposable
         Assert.True((await controller.StartTopUpAsync(TimeSpan.FromHours(1))).Succeeded);
 
         driver.IgnoreWrites = true;
-        Assert.Equal(ChargeActionStatus.ReadBackMismatch, (await New(Lenovo(driver)).ReapplyAsync(ReapplyReason.Startup)).Status);
+        Assert.Equal(ChargeActionStatus.ReadBackMismatch, (await NextStart(Lenovo(driver)).ReapplyAsync(ReapplyReason.Startup)).Status);
         ChargeIntent failed = Intent()!;
         Assert.True(failed.ReapplyFailed);
         Assert.False(failed.TopUpActive);
@@ -377,7 +381,7 @@ public class ChargeIntentTests : IDisposable
         await controller.StartTopUpAsync(TimeSpan.FromHours(1));
         owner = PowerPlanManagerProbe.DisplayName;
 
-        ChargeActionResult result = await controller.ReapplyAsync(ReapplyReason.Startup);
+        ChargeActionResult result = await NextStart(Lenovo(driver, gate)).ReapplyAsync(ReapplyReason.Startup);
         Assert.Equal(ChargeActionStatus.Refused, result.Status);
         Assert.Equal(WriteRefusal.OtherOwner, result.Refusal);
         Assert.False(LenovoConservationBackend.IsConservationOn(driver.ModeWord));
@@ -392,7 +396,10 @@ public class ChargeIntentTests : IDisposable
         Assert.True((await controller.SetLimitAsync(true)).Succeeded);
 
         driver.FailWritesWith = DeviceIoResult.ErrorAccessDenied;
-        var cancelling = new LenovoConservationBackend(LenovoWmiFor(), new RecordingExecutor { Result = new() { Cancelled = true } }, driver);
+        var cancelling = new LenovoConservationBackend(LenovoWmiFor(), new RecordingExecutor { Result = new() { Cancelled = true } }, driver)
+        {
+            GateContext = new WriteGateContext { HelperCanChangeLimits = true },
+        };
         Assert.True(cancelling.Detect());
         Assert.Equal(ChargeActionStatus.Cancelled, (await New(cancelling).SetLimitAsync(false)).Status);
         Assert.True(Intent()!.LimitOn);

@@ -19,6 +19,10 @@ public enum WriteRefusal
     NotDetected,
     /// <summary>The firmware cannot report the value, or the plan has no read-back step. Refused even in beta.</summary>
     NoReadBack,
+    /// <summary>Only the administrator helper could make the change, and the helper of this version cannot. Refused even in beta.</summary>
+    HelperOnly,
+    /// <summary>The laptop's driver keeps refusing to be read, so no change could be checked. Refused even in beta.</summary>
+    ReadRefused,
     /// <summary>The model is not verified and the beta opt-in is off.</summary>
     BetaOff,
     /// <summary>Another app (Power Plan Manager) manages the charge limit on this PC.</summary>
@@ -39,6 +43,8 @@ public sealed record OtherOwnerClaim(string Name, bool Confirmed = true);
 /// <param name="PlanHasReadBack">The write plan contains a read-back verify step. Pass true before a plan exists.</param>
 /// <param name="OtherOwner">Name of another app that manages, or may manage, the limit, or null.</param>
 /// <param name="OtherOwnerConfirmed">False when that app's charge control could not be confirmed off (still refused).</param>
+/// <param name="HelperOnly">The change could only be made by the administrator helper, which cannot make it in this version.</param>
+/// <param name="ReadRefused">The driver refused read after read.</param>
 public sealed record WriteGateInput(
     BackendConfidence Confidence,
     bool ModelVerified,
@@ -47,7 +53,9 @@ public sealed record WriteGateInput(
     bool FirmwareReportsState,
     bool PlanHasReadBack,
     string? OtherOwner,
-    bool OtherOwnerConfirmed = true);
+    bool OtherOwnerConfirmed = true,
+    bool HelperOnly = false,
+    bool ReadRefused = false);
 
 public sealed record WriteGateResult(WriteGateDecision Decision, WriteRefusal Refusal, string Message)
 {
@@ -71,12 +79,22 @@ public static class WriteGate
             return Refuse(WriteRefusal.NotDetected, "The charge-limit interface for this laptop was not found, so nothing was changed.");
         if (!input.FirmwareReportsState || !input.PlanHasReadBack)
             return Refuse(WriteRefusal.NoReadBack, "This change cannot be read back from the firmware, so it was not made.");
+        // Before "beta is off": turning it on would not help.
+        if (input.HelperOnly)
+            return RefuseForBlock(WriteRefusal.HelperOnly);
+        if (input.ReadRefused)
+            return RefuseForBlock(WriteRefusal.ReadRefused);
         if (input.ModelVerified)
             return new(WriteGateDecision.Verified, WriteRefusal.None, "Verified model.");
         if (input.BetaOptIn)
             return new(WriteGateDecision.BetaOptIn, WriteRefusal.None, "Beta testing is on for this laptop.");
         return Refuse(WriteRefusal.BetaOff, "This laptop model is not on the verified list and beta testing is off, so nothing was changed.");
     }
+
+    /// <summary>The refusals of a laptop this version cannot change.</summary>
+    public static WriteGateResult RefuseForBlock(WriteRefusal refusal) => refusal == WriteRefusal.ReadRefused
+        ? Refuse(refusal, "This laptop keeps refusing to report its charge limit, so nothing was changed.")
+        : Refuse(WriteRefusal.HelperOnly, "This version can't change the charge limit on this laptop yet, so nothing was changed.");
 
     /// <summary>The refusal while another app manages, or may manage, the limit.</summary>
     public static WriteGateResult RefuseForOtherOwner(string owner, bool confirmed) => confirmed
@@ -92,6 +110,12 @@ public sealed class WriteGateContext
     public static WriteGateContext Default { get; } = new();
 
     public Func<bool> BetaOptIn { get; init; } = () => false;
+
+    /// <summary>
+    /// The administrator helper can change a charge limit. False in this version: no surface offers a change that would
+    /// need it, no approval is asked for and nothing is ever sent to it.
+    /// </summary>
+    public bool HelperCanChangeLimits { get; init; }
 
     /// <summary>Returns another app that manages, or may manage, the limit, or null when none does.</summary>
     public Func<OtherOwnerClaim?> OtherOwner { get; init; } = () => null;

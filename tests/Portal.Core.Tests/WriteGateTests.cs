@@ -86,7 +86,7 @@ public class BackendGateTests
     }
 
     private static WriteGateContext Beta(bool on, string? owner = null) =>
-        new() { BetaOptIn = () => on, OtherOwner = () => owner is null ? null : new OtherOwnerClaim(owner) };
+        new() { HelperCanChangeLimits = true, BetaOptIn = () => on, OtherOwner = () => owner is null ? null : new OtherOwnerClaim(owner) };
 
     [Fact]
     public async Task Unconfirmed_other_owner_refuses_with_its_own_reason()
@@ -166,9 +166,9 @@ public class BackendGateTests
     [Fact]
     public async Task Elevated_lenovo_write_the_app_cannot_read_is_marked_unreadable()
     {
-        var driver = new FakeEnergyDriver { FailAllWith = DeviceIoResult.ErrorAccessDenied };
-        var executor = new RecordingExecutor();
-        var backend = new LenovoConservationBackend(LenovoWmi("IdeaPad 5"), executor, driver);
+        var driver = new FakeEnergyDriver { FailWritesWith = DeviceIoResult.ErrorAccessDenied };
+        var executor = new CallbackExecutor(_ => driver.FailAllWith = DeviceIoResult.ErrorAccessDenied);
+        var backend = new LenovoConservationBackend(LenovoWmi("IdeaPad 5"), executor, driver) { GateContext = Beta(false) };
         Assert.True(backend.Detect());
         BackendWriteResult result = await backend.SetLimitAsync(60);
         Assert.True(result.Success, result.Message);
@@ -291,23 +291,24 @@ public class BackendGateTests
 
     [Theory]
     [InlineData(DeviceIoResult.ErrorAccessDenied, true)]
-    [InlineData(31, false)]
+    [InlineData(DeviceIoResult.ErrorAccessDenied, false)]
+    [InlineData(31, true)]
     [InlineData(-1, false)]
-    public async Task Lenovo_writes_without_a_pre_read_only_after_access_denied(int readError, bool goesToHelper)
+    public async Task Lenovo_never_writes_without_a_pre_read_also_with_a_working_helper(int readError, bool helperWorks)
     {
         var driver = new FakeEnergyDriver();
         var executor = new RecordingExecutor();
-        var backend = new LenovoConservationBackend(LenovoWmi("IdeaPad 5"), executor, driver);
+        var backend = new LenovoConservationBackend(LenovoWmi("IdeaPad 5"), executor, driver)
+        {
+            GateContext = new WriteGateContext { HelperCanChangeLimits = helperWorks },
+        };
         Assert.True(backend.Detect());
         driver.FailAllWith = readError;
 
         BackendWriteResult result = await backend.SetLimitAsync(60);
-        Assert.Equal(goesToHelper, executor.Plans.Count == 1);
-        if (!goesToHelper)
-        {
-            Assert.True(result.NotAttempted);
-            Assert.DoesNotContain(LenovoConservationBackend.ConservationOnCode, driver.Sent);
-        }
+        Assert.Empty(executor.Plans);
+        Assert.True(result.NotAttempted);
+        Assert.DoesNotContain(LenovoConservationBackend.ConservationOnCode, driver.Sent);
     }
 
     [Fact]

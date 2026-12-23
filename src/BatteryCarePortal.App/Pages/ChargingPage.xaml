@@ -19,7 +19,13 @@
             <InfoBar x:Name="StatusInfo" IsOpen="False" IsClosable="True" />
 
             <TextBlock x:Name="UnavailableText" TextWrapping="Wrap" IsTextSelectionEnabled="True" Visibility="Collapsed" />
-            <Button x:Name="PrimaryActionButton" Style="{StaticResource AccentButtonStyle}" Visibility="Collapsed" Click="OnPrimaryAction" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button x:Name="PrimaryActionButton" Style="{StaticResource AccentButtonStyle}" Visibility="Collapsed" Click="OnPrimaryAction" />
+                <!-- The tooltip host: a disabled button shows no tooltip of its own. -->
+                <Border x:Name="SecondaryActionHost" Background="Transparent" Visibility="Collapsed">
+                    <Button x:Name="SecondaryActionButton" Click="OnSecondaryAction" />
+                </Border>
+            </StackPanel>
 
             <Border x:Name="LimitCard" Padding="20" CornerRadius="{ThemeResource BcpCardRadius}" Visibility="Collapsed"
                     Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"

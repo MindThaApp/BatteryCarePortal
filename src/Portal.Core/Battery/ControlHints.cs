@@ -26,6 +26,9 @@ public static class ChargingNoticeHints
         ? ("ChargeNoticePutBackTip", "ChargeNoticePutBackHelp")
         : ("ChargeNoticeUseAppTip", "ChargeNoticeUseAppHelp");
 
+    /// <summary>"Turn on again": the saved limit was asked for, but it is not known whether it was ever set.</summary>
+    public static (string ToolTipKey, string HelpKey) TurnOnAgain => ("ChargeNoticeTurnOnAgainTip", "ChargeNoticeTurnOnAgainHelp");
+
     /// <summary>The other button: "Keep the laptop's setting".</summary>
     public static (string ToolTipKey, string HelpKey) Secondary => ("ChargeNoticeKeepLaptopTip", "ChargeNoticeKeepLaptopHelp");
 }

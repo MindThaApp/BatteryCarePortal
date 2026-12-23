@@ -35,6 +35,9 @@ public sealed class TestBackend : IChargeLimitBackend
     /// <summary>Thrown by <see cref="ApplyAsync"/> after the request was recorded (the write may have happened).</summary>
     public Exception? WriteThrows { get; set; }
 
+    /// <summary>Runs after a write was taken, before anything reads it back.</summary>
+    public Action? AfterApply { get; set; }
+
     public bool Detect() => true;
 
     public ChargeLimitState GetState() => ReadThrows is { } ex ? throw ex : new() { Limit = Limit, StartThreshold = Start, ChargingPaused = Paused };
@@ -54,6 +57,7 @@ public sealed class TestBackend : IChargeLimitBackend
         if (request.ResetStartThreshold) Start = null;
         else if (request.StartThreshold is int s) Start = s;
         if (request.ChargingPaused is bool p) Paused = p;
+        AfterApply?.Invoke();
         return Task.FromResult(BackendWriteResult.Ok());
     }
 
@@ -101,13 +105,19 @@ public sealed class FakeEnergyDriver : ILenovoEnergyDriver
     public bool IgnoreWrites { get; set; }
     public int? FailWritesWith { get; set; }
     public int? FailAllWith { get; set; }
+    /// <summary>So many reads from now on fail (not ready), then they work again.</summary>
+    public int FailNextReads { get; set; }
+    /// <summary>Runs before a write is answered, for a driver that hangs.</summary>
+    public Action? BeforeWrite { get; set; }
     public List<uint> Sent { get; } = new();
 
     public DeviceIoResult Send(uint input)
     {
         Sent.Add(input);
         if (FailAllWith is int all) return new DeviceIoResult(false, 0, all);
+        if (input == LenovoConservationBackend.QueryCode && FailNextReads > 0) { FailNextReads--; return new DeviceIoResult(false, 0, 21); }
         if (input == LenovoConservationBackend.QueryCode) return new DeviceIoResult(true, ModeWord, 0);
+        BeforeWrite?.Invoke();
         if (FailWritesWith is int err) return new DeviceIoResult(false, 0, err);
         if (!IgnoreWrites)
         {

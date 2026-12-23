@@ -16,6 +16,14 @@ public enum WelcomeLimitMode
 
     /// <summary>The device offers a limit, but the app's saved charge settings stop every change; the unavailable card names the cause.</summary>
     SavedStateBlocked,
+
+    /// <summary>
+    /// The laptop's limit cannot be read and the app has none of its own: a limit someone set may be on, so no value is
+    /// offered; the unavailable card names the cause.
+    /// </summary>
+    LimitUnreadable,
+    /// <summary>This version cannot change this laptop's limit: the unavailable card names the cause and offers the maker's steps.</summary>
+    CannotChange,
 }
 
 /// <summary>
@@ -43,7 +51,9 @@ public sealed record WelcomePanelInput(
     WelcomeStartupState StartupState,
     bool HasChargeController,
     bool SavedStateUsable = true,
-    bool CheckRun = false);
+    bool CheckRun = false,
+    bool LimitUnreadable = false,
+    LimitChangeBlock Block = LimitChangeBlock.None);
 
 /// <summary>
 /// Derived state for step 2 (charge limit).
@@ -60,7 +70,11 @@ public sealed record WelcomeLimitSectionState(
     bool ShowActionButton,
     bool ActionButtonEnabled,
     bool ShowBusyRing,
-    bool ShowLimitDoneBanner);
+    bool ShowLimitDoneBanner)
+{
+    /// <summary>The steps for the laptop maker's own app are offered in the unavailable card.</summary>
+    public bool ShowMakerSteps => Mode == WelcomeLimitMode.CannotChange;
+}
 
 /// <summary>
 /// Derived state for step 3 (startup and notifications).
@@ -129,13 +143,14 @@ public static class WelcomePanelStateModel
         bool isLast = stepIndex == PageCount - 1;
         bool busy = input.IsBusy;
 
-        bool offersLimit = input.Plan.OffersChargeLimit && input.SavedStateUsable;
+        bool blocked = input.Block != LimitChangeBlock.None;
+        bool offersLimit = !blocked && input.Plan.OffersChargeLimit && input.SavedStateUsable && !input.LimitUnreadable;
         bool hasPpmNote = input.Plan.Steps.Contains(FirstRunStep.PowerPlanManagerNote);
 
-        WelcomeLimitMode limitMode = offersLimit
-            ? WelcomeLimitMode.Offered
+        WelcomeLimitMode limitMode = blocked ? WelcomeLimitMode.CannotChange
+            : offersLimit ? WelcomeLimitMode.Offered
             : input.Plan.OffersChargeLimit
-                ? WelcomeLimitMode.SavedStateBlocked
+                ? (input.SavedStateUsable ? WelcomeLimitMode.LimitUnreadable : WelcomeLimitMode.SavedStateBlocked)
             : hasPpmNote
                 ? WelcomeLimitMode.PowerPlanManagerNote
                 : WelcomeLimitMode.Unavailable;
@@ -149,7 +164,8 @@ public static class WelcomePanelStateModel
             BodyResourceKey: offersLimit ? "WelcomeLimitBody" : "WelcomeLimitBodyOff",
             ShowLimitPanel: showLimitPanel,
             ShowPpmPanel: limitMode == WelcomeLimitMode.PowerPlanManagerNote,
-            ShowUnavailablePanel: limitMode is WelcomeLimitMode.Unavailable or WelcomeLimitMode.SavedStateBlocked,
+            ShowUnavailablePanel: limitMode is WelcomeLimitMode.Unavailable or WelcomeLimitMode.SavedStateBlocked or WelcomeLimitMode.LimitUnreadable
+                or WelcomeLimitMode.CannotChange,
             ShowPreferredLimit: showLimitPanel && input.PreferredLimit is not null,
             PreferredLimit: showLimitPanel ? input.PreferredLimit : null,
             ShowActionButton: showActionButton,
@@ -202,6 +218,25 @@ public static class WelcomePanelStateModel
     /// </summary>
     public static string SavedStateTextKey(ChargeStatusKind kind) =>
         kind == ChargeStatusKind.StateFileLocked ? "WelcomeSavedStateLocked" : ChargeStatusSentence.ResourceKey(kind);
+
+    /// <summary>
+    /// The value the welcome names on its button and writes on the click, for a laptop that takes a value: the one the app
+    /// knows, else a suggestion while the laptop reports that no limit is on. <c>Unreadable</c>: neither, so no button.
+    /// </summary>
+    public static (int? Value, bool Unreadable) LimitToOffer(ChargeLimitCapabilities caps, ChargeLimitState state, ChargeIntent? intent)
+    {
+        if (ChargeLimitChoice.Suggestion(caps) is not int suggestion) return (null, false);
+        if (ChargeLimitChoice.PreferredValue(caps, state, intent) is int known) return (known, false);
+        return state.Limit is null ? (null, true) : (suggestion, false);
+    }
+
+    /// <summary>The value <see cref="LimitToOffer"/> gives is only the suggestion: the app knows no value and the laptop reports none.</summary>
+    public static bool IsSuggestion(ChargeLimitCapabilities caps, ChargeLimitState state, ChargeIntent? intent) =>
+        LimitToOffer(caps, state, intent).Value is not null && ChargeLimitChoice.PreferredValue(caps, state, intent) is null;
+
+    /// <summary>The cause's sentence in the welcome, which has no Check again button: a sentence that names one has its own text here.</summary>
+    public static string BlockTextKey(LimitChangeBlock block) =>
+        block == LimitChangeBlock.TopUpUnfinished ? "WelcomeTopUpUnfinished" : LimitChangeBlocks.StatusKey(block);
 
     public static bool IsStartupEnabled(WelcomeStartupState state) =>
         state is WelcomeStartupState.Enabled or WelcomeStartupState.EnabledByPolicy;

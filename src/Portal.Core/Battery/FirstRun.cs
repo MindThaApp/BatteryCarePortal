@@ -22,8 +22,16 @@ public enum FirstRunNextAction
     PowerPlanManagerOwnsCharging,
     /// <summary>A verified model whose maker's driver or interface was not found.</summary>
     InstallMakerDriver,
+    /// <summary>A verified model whose maker's driver did not answer: nothing to install.</summary>
+    DriverNotAnswering,
+    /// <summary>A verified model whose check could not be completed: nothing to install.</summary>
+    CheckIncomplete,
     /// <summary>On the test list: the Settings page has the opt-in to help test.</summary>
     ConsiderBetaTesting,
+    /// <summary>This version cannot change this laptop's limit (<see cref="LimitChangeBlock.HelperOnly"/>): the maker's own app does.</summary>
+    UseMakerApp,
+    /// <summary>The laptop never reports its limit (<see cref="LimitChangeBlock.NotReported"/>), so the app never changes it.</summary>
+    LimitNotReported,
     /// <summary>No usable interface: reminders only.</summary>
     UseReminders,
     /// <summary>No battery: nothing to care for.</summary>
@@ -42,14 +50,19 @@ public static class FirstRunLogic
     /// <summary>Shown once: until the user has finished or skipped it.</summary>
     public static bool ShouldShow(BatterySettings settings) => settings.FirstRunCompletedUtc is null;
 
-    public static FirstRunPlan For(DeviceSupportState state, PowerPlanManagerStatus powerPlanManager)
+    public static FirstRunPlan For(DeviceSupportState state, PowerPlanManagerStatus powerPlanManager,
+        OneStepCause cause = OneStepCause.DriverMissing)
     {
         FirstRunNextAction action = state switch
         {
             DeviceSupportState.Supported when powerPlanManager.OwnsCharging => FirstRunNextAction.PowerPlanManagerOwnsCharging,
             DeviceSupportState.Supported => FirstRunNextAction.OfferChargeLimit,
+            DeviceSupportState.OneStepMissing when cause == OneStepCause.DriverNotAnswering => FirstRunNextAction.DriverNotAnswering,
+            DeviceSupportState.OneStepMissing when cause == OneStepCause.CheckIncomplete => FirstRunNextAction.CheckIncomplete,
             DeviceSupportState.OneStepMissing => FirstRunNextAction.InstallMakerDriver,
             DeviceSupportState.OnTestList => FirstRunNextAction.ConsiderBetaTesting,
+            DeviceSupportState.HelperOnly => FirstRunNextAction.UseMakerApp,
+            DeviceSupportState.NotReported => FirstRunNextAction.LimitNotReported,
             DeviceSupportState.MonitorMode => FirstRunNextAction.UseReminders,
             _ => FirstRunNextAction.NothingToDo,
         };

@@ -92,7 +92,8 @@ public sealed class ChargingPageStateModelTests
     [InlineData(WriteRefusal.OtherOwner, ChargingPageState.OtherOwner, "ChargeStatusPpmOwns", ChargingPrimaryAction.OpenPowerPlanManager)]
     [InlineData(WriteRefusal.OtherOwnerUnconfirmed, ChargingPageState.OtherOwnerUnconfirmed, "ChargeStatusPpmUnconfirmed", ChargingPrimaryAction.OpenPowerPlanManager)]
     [InlineData(WriteRefusal.BetaOff, ChargingPageState.BetaOff, "ChargeStatusBetaOff", ChargingPrimaryAction.OpenSettings)]
-    [InlineData(WriteRefusal.NoReadBack, ChargingPageState.NotVerified, "ChargeStatusNotVerified", ChargingPrimaryAction.None)]
+    [InlineData(WriteRefusal.NoReadBack, ChargingPageState.NotReported, "ChargeStatusNotReported", ChargingPrimaryAction.ShowMakerSteps)]
+    [InlineData(WriteRefusal.HelperOnly, ChargingPageState.HelperOnly, "ChargeStatusHelperOnly", ChargingPrimaryAction.ShowMakerSteps)]
     [InlineData(WriteRefusal.NotDetected, ChargingPageState.NotDetected, "ChargeStatusNotDetected", ChargingPrimaryAction.CheckAgain)]
     public void Write_gate_refusals_hide_cards_and_surface_fix_action(
         WriteRefusal refusal,
@@ -181,7 +182,7 @@ public sealed class ChargingPageStateModelTests
         Assert.True(view.CanEditValue);
         Assert.False(view.CanApplyValue);
         Assert.Null(view.ControlsDisabledReasonKey);
-        Assert.Equal("ChargeDisabledLimitOff", view.ApplyDisabledReasonKey);
+        Assert.Equal("ChargeDisabledChooseFirst", view.ApplyDisabledReasonKey);
     }
 
     [Fact]

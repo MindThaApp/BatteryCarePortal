@@ -186,8 +186,8 @@ public sealed class TrayLimitItemWriteTests
 
         Assert.Contains("TrayReadRule.ReadAfterWrite(busy, busyNow, read)", flyout, StringComparison.Ordinal);
         // Each of the two items carries the check mark it was drawn with; the one in the menu follows the last status read.
-        Assert.Contains("OnLimitItemClicked(sawOn)", app, StringComparison.Ordinal);
-        Assert.Contains("_limitItemShowsOn = _limitItemState.ShownOn;", app, StringComparison.Ordinal);
+        Assert.Contains("OnLimitItemClicked(sawOn, turnsOnAt)", app, StringComparison.Ordinal);
+        Assert.Contains("_limitItemState.Kind switch", app, StringComparison.Ordinal);
         Assert.Contains("_limitItemState.Clicked()", app, StringComparison.Ordinal);
         Assert.Contains("_limitItemState.ClickEnded()", app, StringComparison.Ordinal);
         // The glyph's tick and the check mark are one value; the device check's reading is never shown in the tray.
@@ -211,7 +211,7 @@ public sealed class TrayLimitItemWriteTests
         Assert.Contains("ContextMenuMode.PopupMenu", app, StringComparison.Ordinal);
         Assert.DoesNotContain(".Click +=", app, StringComparison.Ordinal);
         int items = app.Split("new MenuFlyoutItem").Length - 1 + app.Split("ToggleMenuFlyoutItem LimitItem").Length - 1;
-        Assert.Equal(3, items);
+        Assert.Equal(6, items);
         Assert.Equal(items, app.Split("Command = MenuCommand(").Length - 1);
     }
 

@@ -20,9 +20,15 @@ internal sealed record ChargeStatusView(ChargeStatusKind Kind, int? Limit)
     /// <summary>The saved originals can be used, so Restore laptop defaults works.</summary>
     public bool RestoreUsable { get; init; } = true;
 
+    /// <summary>What turning the limit on does now: at which value, or that the user has to choose one first.</summary>
+    public ChargeTurnOn TurnOn { get; init; }
+
+    /// <summary>Why this version cannot change this laptop's limit, from the device check or the write gate.</summary>
+    public LimitChangeBlock Block { get; init; }
+
     public string Sentence => Kind == ChargeStatusKind.TopUp && Intent is { } intent
         ? string.Format(Strings.Get(ChargeStatusSentence.ResourceKey(Kind)), intent.Limit, TopUpEndText(intent.TopUpUntil))
-        : string.Format(Strings.Get(ChargeStatusSentence.ResourceKey(Kind)), Limit ?? 0);
+        : string.Format(Strings.Get(ChargeStatusSentence.ResourceKey(Kind)), (Kind == ChargeStatusKind.WrittenNotKnown ? Intent?.Limit : Limit) ?? 0);
 
     public static string TopUpEndText(DateTimeOffset? until) =>
         until is DateTimeOffset u ? u.ToLocalTime().ToString("t", System.Globalization.CultureInfo.CurrentCulture) : BatteryFormat.None;
@@ -37,12 +43,14 @@ internal sealed record ChargeStatusView(ChargeStatusKind Kind, int? Limit)
         ChargeLimitController? controller = AppServices.Charge;
 
         ChargeStatusViewInput input;
+        ChargeTurnOn turnOn = default;
         if (support is null)
         {
             input = new ChargeStatusViewInput { HasSupport = false };
         }
         else if (controller is null)
         {
+            PendingStart pending = AppServices.PendingStart();
             input = new ChargeStatusViewInput
             {
                 HasSupport = true,
@@ -50,6 +58,9 @@ internal sealed record ChargeStatusView(ChargeStatusKind Kind, int? Limit)
                 BetaOptIn = support.BetaOptIn,
                 SupportCurrentLimit = support.CurrentLimit,
                 HasController = false,
+                LimitNotBack = pending.LimitNotBack(ChargeWriteLock.Process.TopUpStarted),
+                DriverCause = support.DriverCause,
+                IntentState = pending.Saved,
             };
         }
         else
@@ -57,6 +68,7 @@ internal sealed record ChargeStatusView(ChargeStatusKind Kind, int? Limit)
             ChargeLimitState state = controller.ReadState();
             WriteGateResult gate = controller.EvaluateGate();
             ChargeIntent? intent = controller.LoadIntent();
+            turnOn = ChargeLimitChoice.TurnOn(controller.Capabilities, state, intent);
             input = new ChargeStatusViewInput
             {
                 HasSupport = true,
@@ -83,6 +95,9 @@ internal sealed record ChargeStatusView(ChargeStatusKind Kind, int? Limit)
         return new ChargeStatusView(viewState.Kind, viewState.Limit)
         {
             FirmwareLimit = input.FirmwareLimit,
+            TurnOn = turnOn,
+            Block = LimitChangeBlocks.Of(support?.State, input.HasController && !input.GateAllowed ? input.GateRefusal : WriteRefusal.None,
+                LimitChangeBlocks.TopUpIsUnfinished(viewState.Intent, input.FirmwareLimit)),
             Intent = viewState.Intent,
             SavedStateUsable = viewState.SavedStateUsable,
             RestoreUsable = viewState.RestoreUsable,

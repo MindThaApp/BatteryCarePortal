@@ -62,6 +62,88 @@ public sealed class CheckRunSurfaceStateTests
         Assert.Contains("CheckRun: AppComposition.IsCheckRun", source, StringComparison.Ordinal);
     }
 
+    // ---- the tray flyout of a check run --------------------------------------------------------------------------------
+
+    private static LaunchOptions Launch(params string[] args) => LaunchGuard.Parse(args, _ => null);
+
+    [Fact]
+    public void Only_a_check_run_on_the_simulated_battery_opens_the_tray_flyout_by_itself()
+    {
+        LaunchOptions check = Launch("--check-run", @"--data-root=D:\checks\run", "--open-tray-flyout");
+        Assert.True(TrayFlyoutCheckMode.Opens(check, simulatedBattery: true));
+        Assert.False(TrayFlyoutCheckMode.Opens(check, simulatedBattery: false));
+
+        // A normal start, also one whose options were filled in some other way.
+        Assert.False(TrayFlyoutCheckMode.Opens(Launch(), simulatedBattery: true));
+        Assert.False(TrayFlyoutCheckMode.Opens(new LaunchOptions { OpenTrayFlyout = true, DataRoot = @"D:\checks\run" }, simulatedBattery: true));
+        // The switch without --check-run or without its own data root.
+        Assert.False(TrayFlyoutCheckMode.Opens(Launch(@"--data-root=D:\checks\run", "--open-tray-flyout"), simulatedBattery: true));
+        Assert.False(TrayFlyoutCheckMode.Opens(Launch("--check-run", "--open-tray-flyout"), simulatedBattery: true));
+        // Not asked for, or from a link.
+        Assert.False(TrayFlyoutCheckMode.Opens(Launch("--check-run", @"--data-root=D:\checks\run"), simulatedBattery: true));
+        Assert.False(TrayFlyoutCheckMode.Opens(Launch("battery-care-portal:x", "--check-run", @"--data-root=D:\checks\run", "--open-tray-flyout"), simulatedBattery: true));
+    }
+
+    [Fact]
+    public void The_flyout_switch_is_a_check_run_switch_that_needs_a_data_root()
+    {
+        Assert.Contains("--open-tray-flyout", LaunchGuard.TestSwitches);
+        LaunchOptions alone = Launch("--open-tray-flyout");
+        Assert.True(alone.CheckRun);
+        Assert.NotNull(LaunchGuard.Refusal(alone, packaged: true, null, @"C:\Users\someone\AppData\Local"));
+    }
+
+    [Fact]
+    public void The_app_opens_the_flyout_only_through_that_rule_and_the_docs_name_it()
+    {
+        string app = ReadApp("App.xaml.cs");
+        string open = AccentThemeResourcesTests.Method(app, "private void OpenFlyoutForCheck(");
+        int rule = open.IndexOf("!TrayFlyoutCheckMode.Opens(", StringComparison.Ordinal);
+        Assert.True(rule >= 0 && rule < open.IndexOf("_flyout.Toggle()", StringComparison.Ordinal));
+        // The only other place is the click on the tray icon.
+        Assert.Single(Regex.Matches(app, @"_flyout\.Toggle\(\)"));
+        Assert.Single(Regex.Matches(app, @"_flyout\?\.Toggle\(\)"));
+        Assert.Contains("--open-tray-flyout", File.ReadAllText(Path.Combine(Root, "docs", "CHECK-RUNS.md")), StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("ChargeStatusWrittenNotKnown")]
+    [InlineData("ChargeNoticeNotKnownTitle")]
+    [InlineData("ChargeNoticeNotKnownText")]
+    [InlineData("ChargeNoticeTurnOnAgain")]
+    [InlineData("ChargeNoticeTurnOnAgainTip")]
+    [InlineData("ChargeNoticeTurnOnAgainHelp")]
+    [InlineData("NotifyLimitNotKnownText")]
+    [InlineData("ChargeResultValueNotKnown")]
+    [InlineData("ChargeResultHelperExpired")]
+    [InlineData("ChargeStatusHelperOnly")]
+    [InlineData("ChargeStatusNotReported")]
+    [InlineData("ChargeStatusReadRefused")]
+    [InlineData("ChargeStatusTopUpUnfinished")]
+    [InlineData("WelcomeTopUpUnfinished")]
+    [InlineData("NotifyTopUpUnfinishedTitle")]
+    [InlineData("NotifyTopUpUnfinishedText")]
+    [InlineData("ChargeActionMakerSteps")]
+    [InlineData("ChargeActionMakerStepsTip")]
+    [InlineData("TrayMenuMakerSteps")]
+    [InlineData("MakerStepsTitle")]
+    [InlineData("MakerStepsClose")]
+    [InlineData("MakerStepsDell")]
+    [InlineData("MakerStepsHp")]
+    [InlineData("MakerStepsLenovo")]
+    [InlineData("MakerStepsAsus")]
+    [InlineData("MakerStepsOther")]
+    [InlineData("SupportStateHelperOnly")]
+    [InlineData("SupportStateNotReported")]
+    [InlineData("FirstRunActionUseMakerApp")]
+    [InlineData("FirstRunActionLimitNotReported")]
+    [InlineData("TrayReadAgain")]
+    [InlineData("TrayValueNotKnown")]
+    [InlineData("FirstRunLimitTurnOnAt")]
+    [InlineData("WelcomeLimitUnreadable")]
+    [InlineData("ChargeActionReadAgainTip")]
+    public void Not_known_texts_exist(string key) => Assert.NotEmpty(Resw(key));
+
     // ---- (c) tray Charge limit item ---------------------------------------------------------------------------------
 
     [Fact]

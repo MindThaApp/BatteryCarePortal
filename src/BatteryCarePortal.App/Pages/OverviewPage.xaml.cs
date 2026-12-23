@@ -1,6 +1,5 @@
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Portal.Core.Battery;
 using Windows.ApplicationModel.DataTransfer;
@@ -26,6 +25,8 @@ public sealed partial class OverviewPage : Page
             AppServices.Battery.SnapshotChanged += OnSnapshotChanged;
             AppServices.SupportChanged += RefreshSupport;
             AppServices.ChargeStateChanged += RefreshStatus;
+            // Also raised when a check stops answering and when it ends.
+            AppServices.ChargeStateChanged += RefreshSupport;
             AppServices.SupportChanged += RefreshStatus;
             RefreshBattery();
             RefreshSupport();
@@ -41,6 +42,7 @@ public sealed partial class OverviewPage : Page
             AppServices.Battery.SnapshotChanged -= OnSnapshotChanged;
             AppServices.SupportChanged -= RefreshSupport;
             AppServices.ChargeStateChanged -= RefreshStatus;
+            AppServices.ChargeStateChanged -= RefreshSupport;
             AppServices.SupportChanged -= RefreshStatus;
         };
     }
@@ -90,7 +92,10 @@ public sealed partial class OverviewPage : Page
     {
         try
         {
+            // The status sentence reads the laptop, which may hang like the check; the page's own line names that.
+            if (AppServices.CheckNotAnswered) { LimitSentence.Visibility = Visibility.Collapsed; return; }
             ChargeStatusView view = await Task.Run(() => ChargeStatusView.Build(null, false));
+            if (AppServices.CheckNotAnswered) return;
             _limit = view.Limit;
             LimitSentence.Text = AppServices.Support is null ? string.Empty : view.Sentence;
             LimitSentence.Visibility = LimitSentence.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -151,10 +156,11 @@ public sealed partial class OverviewPage : Page
     {
         BatterySnapshot battery = AppServices.Battery.Current;
         DeviceSupport? support = AppServices.Support;
-        OverviewPageStateModel model = OverviewPageStateModel.Build(battery, support, _ppm, _busy);
+        OverviewPageStateModel model = OverviewPageStateModel.Build(battery, support, _ppm, _busy, AppServices.CheckNotAnswered);
         _primaryAction = model.PrimaryAction;
 
         BatteryCard.Visibility = model.ShowBatteryCard ? Visibility.Visible : Visibility.Collapsed;
+        if (!model.ShowLimitSentence) LimitSentence.Visibility = Visibility.Collapsed;
         StateText.Text = Strings.Get(model.StatusKey);
         SentenceText.Text = support is null
             ? Strings.Get(model.SentenceKey)
@@ -184,19 +190,19 @@ public sealed partial class OverviewPage : Page
 
         ApplyPrimaryAction(model);
         ApplySupportButton(
-            CheckAgainButton,
+            CheckAgainButtonHost, CheckAgainButton,
             visible: model.PrimaryAction != OverviewPrimaryAction.CheckAgain,
             enabled: model.CanCheckAgain,
             defaultTip: Strings.Get("OverviewActionCheckAgainHelp"),
             disabledReasonKey: model.CheckAgainDisabledReasonKey);
         ApplySupportButton(
-            CopyButton,
+            CopyButtonHost, CopyButton,
             visible: model.PrimaryAction != OverviewPrimaryAction.CopyReport,
             enabled: model.CanCopyReport,
             defaultTip: Strings.Get("OverviewActionCopyReportHelp"),
             disabledReasonKey: model.CopyReportDisabledReasonKey);
         ApplySupportButton(
-            SaveButton,
+            SaveButtonHost, SaveButton,
             visible: true,
             enabled: model.CanSaveReport,
             defaultTip: Strings.Get("OverviewActionSaveReportHelp"),
@@ -211,29 +217,23 @@ public sealed partial class OverviewPage : Page
     {
         if (model.PrimaryAction == OverviewPrimaryAction.None || model.PrimaryActionLabelKey is null)
         {
-            PrimaryActionButton.Visibility = Visibility.Collapsed;
+            Controls.HostedButton.Apply(PrimaryActionButtonHost, PrimaryActionButton, visible: false, enabled: false, string.Empty);
             return;
         }
 
-        PrimaryActionButton.Visibility = Visibility.Visible;
         PrimaryActionButton.Content = Strings.Get(model.PrimaryActionLabelKey);
-        PrimaryActionButton.IsEnabled = model.CanRunPrimaryAction;
         string tip = !model.CanRunPrimaryAction && model.PrimaryActionDisabledReasonKey is string reasonKey
             ? Strings.Get(reasonKey)
             : model.PrimaryActionHelpKey is string helpKey
                 ? Strings.Get(helpKey)
                 : string.Empty;
-        ToolTipService.SetToolTip(PrimaryActionButton, tip.Length > 0 ? tip : null);
-        AutomationProperties.SetHelpText(PrimaryActionButton, tip);
+        Controls.HostedButton.Apply(PrimaryActionButtonHost, PrimaryActionButton, visible: true, model.CanRunPrimaryAction, tip);
     }
 
-    private static void ApplySupportButton(Button button, bool visible, bool enabled, string defaultTip, string? disabledReasonKey)
+    private static void ApplySupportButton(Border host, Button button, bool visible, bool enabled, string defaultTip, string? disabledReasonKey)
     {
-        button.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
-        button.IsEnabled = enabled;
         string tip = !enabled && disabledReasonKey is string reasonKey ? Strings.Get(reasonKey) : defaultTip;
-        ToolTipService.SetToolTip(button, tip.Length > 0 ? tip : null);
-        AutomationProperties.SetHelpText(button, tip);
+        Controls.HostedButton.Apply(host, button, visible, enabled, tip);
     }
 
     private void OnPrimaryAction(object sender, RoutedEventArgs e)
@@ -251,6 +251,9 @@ public sealed partial class OverviewPage : Page
                 break;
             case OverviewPrimaryAction.CopyReport:
                 OnCopyReport(sender, e);
+                break;
+            case OverviewPrimaryAction.ShowMakerSteps:
+                ((App)Application.Current).ShowMakerSteps();
                 break;
         }
     }
