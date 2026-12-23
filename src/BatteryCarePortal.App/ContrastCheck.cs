@@ -4,6 +4,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
+using Portal.Core.Services;
 using Portal.Core.Theming;
 using Windows.Foundation;
 using Windows.Graphics.Imaging;
@@ -144,12 +145,14 @@ internal sealed class ContrastCheck
     /// <summary>
     /// Counts the visible texts, icons and controls of a page. A page that opens empty while the process is alive must
     /// fail: a main page with fewer than a quarter of the median of the main pages (or under 5 items) fails, a welcome
-    /// step needs at least 3. The page shown must also be the page asked for.
+    /// step needs at least 3. The page shown must also be the page asked for. A Charging page that has only
+    /// one sentence and one working button in its state is measured by the minimum alone (<see cref="PageItemRule"/>).
     /// </summary>
     private void CountItems(string page, FrameworkElement? content, string? expectedType)
     {
         int count = content is null ? 0 : CountVisible(content);
         _items.Add((page, count));
+        if (content is Pages.ChargingPage { ShowsOneSentenceAndButtonForCheck: true }) _oneSentencePages.Add(page);
         if (expectedType is not null && content?.GetType().Name != expectedType)
             _failures.Add($"FAIL {_stage} {page}: shows {content?.GetType().Name ?? "nothing"}");
         if (expectedType is null && count < 3) _failures.Add($"FAIL {_stage} {page}: only {count} items");
@@ -158,9 +161,11 @@ internal sealed class ContrastCheck
         int[] main = _items.Where(i => !i.Page.StartsWith("welcome", StringComparison.Ordinal)).Select(i => i.Items).Order().ToArray();
         double median = main[main.Length / 2];
         foreach ((string name, int items) in _items.Where(i => !i.Page.StartsWith("welcome", StringComparison.Ordinal)))
-            if (items < 5 || items < median / 4)
+            if (PageItemRule.TooFew(items, median, _oneSentencePages.Contains(name)))
                 _failures.Add(string.Create(CultureInfo.InvariantCulture, $"FAIL {_stage} {name}: only {items} items (median of the main pages {median})"));
     }
+
+    private readonly HashSet<string> _oneSentencePages = [];
 
     private static int CountVisible(DependencyObject node)
     {

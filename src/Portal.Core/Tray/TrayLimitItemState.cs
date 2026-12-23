@@ -34,6 +34,13 @@ public sealed class TrayLimitItemState
     private ChargeTurnOn _turnOn;
     private bool _deviceBlocked;
     private bool _gateBlocked;
+    private bool _checkAgainHelps;
+
+    /// <summary>The menu has "Check again" below the maker's steps: the driver refused, and a device check asks it afresh without writing.</summary>
+    public bool OffersCheckAgain => Kind == TrayLimitItemKind.MakerSteps && _checkAgainHelps;
+
+    /// <summary>Not while something writes.</summary>
+    public bool CanCheckAgain => OffersCheckAgain && !_lockHeld;
 
     /// <summary>The item's form for the last status read that counted.</summary>
     public TrayLimitItemKind Kind => _deviceBlocked || _gateBlocked ? TrayLimitItemKind.MakerSteps : ShownOn ? TrayLimitItemKind.On
@@ -78,7 +85,7 @@ public sealed class TrayLimitItemState
     public bool Capabilities(bool hasController, bool limitAvailable, LimitChangeBlock block = LimitChangeBlock.None)
     {
         _deviceBlocked = block != LimitChangeBlock.None;
-        if (!hasController) _gateBlocked = false;
+        if (!hasController) _gateBlocked = _checkAgainHelps = false;
         _hasController = hasController;
         _limitAvailable = limitAvailable;
         return IsEnabled;
@@ -103,6 +110,7 @@ public sealed class TrayLimitItemState
     {
         // Not a reading of the limit but of the write gate, so it counts whatever wrote meanwhile.
         _gateBlocked = block != LimitChangeBlock.None;
+        _checkAgainHelps = LimitChangeBlocks.CanCheckAgain(block, _hasController);
         _savedStateUsable = savedStateUsable;
         if (!_clickRunning && firmwareLimit is int limit && read.RanWhileNothingWrote())
         {

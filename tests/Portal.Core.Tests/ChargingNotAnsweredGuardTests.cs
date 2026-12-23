@@ -43,6 +43,8 @@ public sealed class ChargingNotAnsweredGuardTests
         Assert.False(view.CanNoticeSecondary, context);
         bool writingAction = view.PrimaryAction is ChargingPrimaryAction.ResetAppState or ChargingPrimaryAction.TurnOffLimit;
         Assert.False(writingAction && view.CanPrimaryAction, context);
+        // The second button is only ever the device check, which reads.
+        Assert.True(view.SecondaryAction is ChargingPrimaryAction.None or ChargingPrimaryAction.CheckAgain, context);
     }
 
     [Fact]
@@ -179,6 +181,8 @@ public sealed class ChargingNotAnsweredGuardTests
                 LimitIsOn = limitOn,
                 LimitReportedOff = reportedOff,
                 LimitReadable = limitOn || reportedOff,
+                // The model's own meaning: a top-up is saved as running and the laptop reports that the limit is off.
+                TopUpUnfinished = reportedOff && !limitOn && canStop,
                 CanStartTopUp = canStart,
                 CanStopTopUp = canStop,
                 ValueIsActive = valueActive,

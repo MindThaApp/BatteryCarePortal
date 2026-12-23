@@ -108,6 +108,31 @@ public sealed class LenovoConservationBackend : ChargeLimitBackendBase
     /// </summary>
     protected override bool NeedsHelper => _writeDenied;
 
+    /// <summary>So many refused reads, each at least <see cref="RefusedReadSpacing"/> after the one before, are no passing failure (after a wake) any more.</summary>
+    public const int RefusedReadsToGiveUp = 3;
+
+    /// <summary>One refresh reads several times at once; those count as one.</summary>
+    public static readonly TimeSpan RefusedReadSpacing = TimeSpan.FromSeconds(5);
+
+    private readonly object _refusedGate = new();
+    private int _refusedReads;
+    private DateTimeOffset _lastRefusedRead;
+
+    public override bool ReadRefused { get { lock (_refusedGate) return _refusedReads >= RefusedReadsToGiveUp; } }
+
+    private void CountRead(DeviceIoResult query)
+    {
+        lock (_refusedGate)
+        {
+            if (query.Success) { _refusedReads = 0; return; }
+            if (!query.AccessDenied) return;
+            DateTimeOffset now = Time.GetUtcNow();
+            if (_refusedReads > 0 && (now - _lastRefusedRead).Duration() < RefusedReadSpacing) return;
+            _refusedReads++;
+            _lastRefusedRead = now;
+        }
+    }
+
     /// <summary>Last raw battery-mode word, for diagnostics.</summary>
     public string? LastRawValue { get; private set; }
 
@@ -137,6 +162,7 @@ public sealed class LenovoConservationBackend : ChargeLimitBackendBase
     protected override ChargeLimitState GetStateCore()
     {
         DeviceIoResult query = _driver.Send(QueryCode);
+        CountRead(query);
         if (!query.Success)
         {
             return new ChargeLimitState

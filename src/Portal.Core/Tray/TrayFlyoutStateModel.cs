@@ -80,6 +80,9 @@ public sealed record TrayFlyoutStateModel(
     /// <summary>The maker's steps button is shown in the limit tile, in place of the switch.</summary>
     public bool ShowMakerSteps => PrimaryAction == TrayFlyoutPrimaryAction.ShowMakerSteps;
 
+    /// <summary>"Check again" is shown next to the maker's steps: a device check that never writes (<see cref="LimitChangeBlocks.CanCheckAgain"/>).</summary>
+    public bool ShowCheckAgain { get; init; }
+
     /// <summary>The value the switch turns the limit on at, named in the tile; null while the limit is on or not known, or no value is.</summary>
     public int? TurnsOnAt { get; init; }
 
@@ -99,7 +102,7 @@ public sealed record TrayFlyoutStateModel(
         LimitChangeBlock block = LimitChangeBlock.None)
     {
         if (block != LimitChangeBlock.None && battery.Present && support is not null)
-            return CannotChange(BuildState(battery, support, false, currentLimit, false, false, false, heatSwitchOffered, isEditing, isBusy, savedStateUsable), block);
+            return CannotChange(BuildState(battery, support, false, currentLimit, false, false, false, heatSwitchOffered, isEditing, isBusy, savedStateUsable), block, LimitChangeBlocks.CanCheckAgain(block, hasChargeControl));
         TrayFlyoutStateModel model = BuildState(battery, support, hasChargeControl, currentLimit, gateAllowed, canStartTopUp, canStopTopUp,
             heatSwitchOffered, isEditing, isBusy, savedStateUsable);
         if (currentLimit is int off and >= 100 && model.ShowLimitTile)
@@ -126,7 +129,7 @@ public sealed record TrayFlyoutStateModel(
     }
 
     // The limit tile stays, with the cause and the steps in place of the switch; nothing here can change the limit.
-    private static TrayFlyoutStateModel CannotChange(TrayFlyoutStateModel model, LimitChangeBlock block)
+    private static TrayFlyoutStateModel CannotChange(TrayFlyoutStateModel model, LimitChangeBlock block, bool checkAgain)
     {
         string cause = LimitChangeBlocks.StatusKey(block);
         model = model with { ShowLimitTile = true, ShowLimitSwitch = false, CanToggleLimit = false, LimitDisabledReasonKey = cause };
@@ -136,6 +139,7 @@ public sealed record TrayFlyoutStateModel(
             StatusKey = cause,
             PrimaryAction = TrayFlyoutPrimaryAction.ShowMakerSteps,
             PrimaryActionLabelKey = LimitChangeBlocks.ActionLabelKey,
+            ShowCheckAgain = checkAgain,
         };
     }
 

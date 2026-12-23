@@ -15,11 +15,17 @@ internal static class MakerStepsDialog
     public static async Task ShowAsync(XamlRoot? root)
     {
         // One dialog at a time: a second one in the same window throws.
-        if (root is null || _open) return;
+        if (_open) return;
+        if (root is null)
+        {
+            // The caller's window has no content yet: the main window shows the steps as soon as it can.
+            App.Instance?.ShowMakerSteps();
+            return;
+        }
         _open = true;
         try
         {
-            string? backend = AppServices.Support?.BlockedBy?.BackendId ?? AppServices.Charge?.Backend.Id;
+            string? backend = AppServices.Support?.BlockedBy?.BackendId ?? LimitChangeBlocks.StepsBackendId(AppServices.Charge?.Backend);
             var dialog = new ContentDialog
             {
                 XamlRoot = root,

@@ -78,6 +78,15 @@ public sealed record ChargeActionResult(ChargeActionStatus Status, string Messag
     /// <summary>The state of the saved file that stopped the action, or Ok when no file did.</summary>
     public IntentFileState SavedState { get; init; } = IntentFileState.Ok;
 
+    /// <summary>
+    /// The app's own top-up could not be ended because this version cannot turn the limit on again here, and the laptop
+    /// reports that the limit is still off.
+    /// </summary>
+    public bool TopUpUnfinished { get; init; }
+
+    /// <summary>The user was already told about that top-up (<see cref="ChargeIntent.TopUpNoticeShown"/>).</summary>
+    public bool TopUpNoticeShown { get; init; }
+
     /// <summary>A file was locked when a top-up ended. Nothing changed and <see cref="TopUpMonitor"/> tries again shortly.</summary>
     public bool WillRetry { get; init; }
 }
@@ -140,6 +149,9 @@ public sealed class ChargeLimitController
         ChargeLimitBackendBase b => b.EvaluateGate(),
         // Check runs only: the simulated laptop can say that Power Plan Manager manages charging.
         FakeChargeLimitBackend { SimulatedOtherOwner: { } owner } => WriteGate.RefuseForOtherOwner(owner.Name, owner.Confirmed),
+        // And stand in for a laptop whose driver refused.
+        FakeChargeLimitBackend { SimulatedRefusal: { } refused } =>
+            WriteGate.RefuseForBlock(refused.Block == LimitChangeBlock.ReadRefused ? WriteRefusal.ReadRefused : WriteRefusal.HelperOnly),
         { Confidence: BackendConfidence.Simulated } => new WriteGateResult(WriteGateDecision.Simulated, WriteRefusal.None, "Simulated backend."),
         _ => new WriteGateResult(WriteGateDecision.Refused, WriteRefusal.NotDetected,
             "This charge-limit interface is not checked by the write gate, so nothing was changed."),
@@ -638,7 +650,9 @@ public sealed class ChargeLimitController
                 : !WriteMayHaveHappened(result) ? WithProof(intent) with { NeedsReapply = true, UpdatedUtc = time }
                 : WithProof(intent) with { TopUpActive = false, TopUpUntil = null, NeedsReapply = false, ReapplyFailed = true, UpdatedUtc = time };
             Save(next);
-            return result;
+            return result.Refusal == WriteRefusal.HelperOnly && LimitChangeBlocks.TopUpIsUnfinished(intent, ReadLimitOrNull())
+                ? result with { TopUpUnfinished = true, TopUpNoticeShown = intent.TopUpNoticeShown }
+                : result;
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
@@ -651,7 +665,7 @@ public sealed class ChargeLimitController
     private static bool HasPendingFlags(ChargeIntent intent) => intent.TopUpActive || intent.NeedsReapply || intent.ReapplyFailed;
 
     private ChargeIntent Settled(ChargeIntent intent) =>
-        WithProof(intent) with { TopUpActive = false, TopUpUntil = null, NeedsReapply = false, ReapplyFailed = false, UpdatedUtc = _time.GetUtcNow() };
+        WithProof(intent) with { TopUpActive = false, TopUpUntil = null, NeedsReapply = false, ReapplyFailed = false, TopUpNoticeShown = false, UpdatedUtc = _time.GetUtcNow() };
 
     /// <summary>As <see cref="Settled"/>, for a limit the laptop just confirmed.</summary>
     private ChargeIntent Confirmed(ChargeIntent intent) => Settled(intent) with { WrittenLimit = intent.Limit };
@@ -699,6 +713,11 @@ public sealed class ChargeLimitController
         intent is { Managed: true, LimitOn: true, TopUpActive: true, NeedsReapply: false, ReapplyFailed: false }
             ? WithProof(intent) with { NeedsReapply = true, UpdatedUtc = _time.GetUtcNow() }
             : null);
+
+    /// <summary>The user was told that the running top-up could not be ended: no second notification for it, also not after a restart. Never writes the laptop.</summary>
+    public void MarkTopUpNoticeShown() => UpdateRecord(intent => intent is { Managed: true, LimitOn: true, TopUpActive: true, TopUpNoticeShown: false }
+        ? intent with { TopUpNoticeShown = true }
+        : null);
 
     private void MarkReapplyFailed() => UpdateRecord(intent => intent is { Managed: true, LimitOn: true }
         ? WithProof(intent) with { TopUpActive = false, TopUpUntil = null, NeedsReapply = false, ReapplyFailed = true, UpdatedUtc = _time.GetUtcNow() }

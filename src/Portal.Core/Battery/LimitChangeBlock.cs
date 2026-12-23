@@ -8,6 +8,10 @@ public enum LimitChangeBlock
     HelperOnly,
     /// <summary>The laptop never reports its limit, so a change could not be checked and is never made (ASUS).</summary>
     NotReported,
+    /// <summary>The laptop's driver refused read after read (see <see cref="WriteRefusal.ReadRefused"/>): not a passing failure any more.</summary>
+    ReadRefused,
+    /// <summary>As <see cref="HelperOnly"/>, and the app's own top-up is what turned the limit off: it cannot turn it on again.</summary>
+    TopUpUnfinished,
 }
 
 /// <summary>
@@ -20,24 +24,42 @@ public static class LimitChangeBlocks
     public const string ActionTooltipKey = "ChargeActionMakerStepsTip";
 
     /// <summary>From the device check (no controller then), or from the write gate of the running controller.</summary>
-    public static LimitChangeBlock Of(DeviceSupportState? support, WriteRefusal refusal = WriteRefusal.None) => (support, refusal) switch
+    /// <param name="topUpUnfinished">See <see cref="TopUpIsUnfinished"/>.</param>
+    public static LimitChangeBlock Of(DeviceSupportState? support, WriteRefusal refusal = WriteRefusal.None, bool topUpUnfinished = false) => (support, refusal) switch
     {
         (DeviceSupportState.HelperOnly, _) => LimitChangeBlock.HelperOnly,
         (DeviceSupportState.NotReported, _) => LimitChangeBlock.NotReported,
-        (_, WriteRefusal.HelperOnly) => LimitChangeBlock.HelperOnly,
+        (_, WriteRefusal.HelperOnly) => topUpUnfinished ? LimitChangeBlock.TopUpUnfinished : LimitChangeBlock.HelperOnly,
+        (_, WriteRefusal.ReadRefused) => LimitChangeBlock.ReadRefused,
         (_, WriteRefusal.NoReadBack) => LimitChangeBlock.NotReported,
         _ => LimitChangeBlock.None,
     };
+
+    /// <summary>The app's own top-up is saved as not ended and the laptop reports that the limit is off.</summary>
+    public static bool TopUpIsUnfinished(ChargeIntent? intent, int? limit) => intent is { Managed: true, LimitOn: true, TopUpActive: true } && limit is >= 100;
+
+    /// <summary>
+    /// "Check again" can help: the block was found out by trying (a controller exists), so a new device check, which only
+    /// reads, asks the driver afresh. A block the device check itself found stays what it is.
+    /// </summary>
+    public static bool CanCheckAgain(LimitChangeBlock block, bool hasController) =>
+        hasController && block is LimitChangeBlock.HelperOnly or LimitChangeBlock.TopUpUnfinished or LimitChangeBlock.ReadRefused;
 
     /// <summary>The cause's sentence, the same on every surface.</summary>
     public static string StatusKey(LimitChangeBlock block) => ChargeStatusSentence.ResourceKey(block switch
     {
         LimitChangeBlock.HelperOnly => ChargeStatusKind.HelperOnly,
         LimitChangeBlock.NotReported => ChargeStatusKind.NotReported,
+        LimitChangeBlock.ReadRefused => ChargeStatusKind.ReadRefused,
+        LimitChangeBlock.TopUpUnfinished => ChargeStatusKind.TopUpUnfinished,
         _ => throw new ArgumentOutOfRangeException(nameof(block)),
     });
 
-    /// <summary>The steps for this laptop maker's own app or BIOS setup.</summary>
+    /// <summary>The backend whose maker's steps fit the running controller (a check run can stand in for another laptop).</summary>
+    public static string? StepsBackendId(IChargeLimitBackend? backend) =>
+        backend is FakeChargeLimitBackend { SimulatedRefusal: { } simulated } ? simulated.BackendId : backend?.Id;
+
+    /// <summary>The steps for this laptop maker's own app.</summary>
     public static string StepsKey(string? backendId) => backendId switch
     {
         "dell-bios-custom-charge" => "MakerStepsDell",

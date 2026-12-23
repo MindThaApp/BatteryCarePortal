@@ -27,6 +27,10 @@ public enum ChargingPageState
     HelperOnly,
     /// <summary>See <see cref="LimitChangeBlock.NotReported"/>.</summary>
     NotReported,
+    /// <summary>See <see cref="LimitChangeBlock.ReadRefused"/>.</summary>
+    ReadRefused,
+    /// <summary>See <see cref="LimitChangeBlock.TopUpUnfinished"/>.</summary>
+    TopUpUnfinished,
     /// <summary>The laptop's limit could not be read just now: neither on nor off is known, and nothing is written then.</summary>
     LimitUnreadable,
     Ready,
@@ -73,6 +77,8 @@ public sealed record ChargingPageStateInput
     public bool LimitReportedOff { get; init; }
     public bool CanStartTopUp { get; init; }
     public bool CanStopTopUp { get; init; }
+    /// <summary>See <see cref="LimitChangeBlocks.TopUpIsUnfinished"/>.</summary>
+    public bool TopUpUnfinished { get; init; }
     /// <summary>The value the page shows is the limit the laptop reports now, so Apply would change nothing.</summary>
     public bool ValueIsActive { get; init; }
     /// <summary>The user never chose a limit in this app and the laptop reports none: the switch has no value to turn on at.</summary>
@@ -92,6 +98,12 @@ public sealed record ChargingPageStateView
     /// <summary>The primary action works right now; when false, <see cref="PrimaryActionDisabledReasonKey"/> says why.</summary>
     public bool CanPrimaryAction { get; init; } = true;
     public string? PrimaryActionDisabledReasonKey { get; init; }
+    /// <summary>A second way out next to the primary action: only "Check again" where the driver refused, a device check that never writes.</summary>
+    public ChargingPrimaryAction SecondaryAction { get; init; }
+    public string? SecondaryActionLabelKey { get; init; }
+    public string? SecondaryActionTooltipKey { get; init; }
+    public bool CanSecondaryAction { get; init; }
+    public string? SecondaryActionDisabledReasonKey { get; init; }
     /// <summary>
     /// A saved state file (intent or originals) is locked, damaged, newer or lost: no charge change works, and an unapplied
     /// limit choice is dropped, never kept for later.
@@ -146,6 +158,8 @@ public static class ChargingPageStateModel
         PrimaryActionTooltipKey = "ChargeActionReadAgainTip",
         CanPrimaryAction = true,
         PrimaryActionDisabledReasonKey = null,
+        SecondaryAction = ChargingPrimaryAction.None,
+        CanSecondaryAction = false,
         ShowResetPanel = false,
         CanToggleLimit = false,
         CanEditValue = false,
@@ -180,7 +194,7 @@ public static class ChargingPageStateModel
                     ChargingPrimaryAction.CheckAgain, "ChargeActionCheckAgain", "ChargeActionCheckAgainTip");
             case DeviceSupportState.HelperOnly:
             case DeviceSupportState.NotReported:
-                return CannotChange(LimitChangeBlocks.Of(input.Support));
+                return CannotChange(LimitChangeBlocks.Of(input.Support), hasController: false, hold);
         }
 
         if (!input.HasController)
@@ -233,7 +247,7 @@ public static class ChargingPageStateModel
             // Turn off goes through the write gate; when the gate refuses it, the page offers that cause's own action
             // (Open Power Plan Manager, Open Settings, Check again) and never a Turn off that is certain to be refused.
             // A change the laptop did not confirm has no action of its own; here the user can still read the laptop again.
-            if (input.LimitIsOn && !input.LimitReportedOff && RefusalView(input.Refusal) is { } refused)
+            if (input.LimitIsOn && !input.LimitReportedOff && RefusalView(input, hold) is { } refused)
                 return (refused.PrimaryAction == ChargingPrimaryAction.None
                     ? refused with
                     {
@@ -275,7 +289,7 @@ public static class ChargingPageStateModel
             };
         }
 
-        if (RefusalView(input.Refusal) is { } refusal) return refusal;
+        if (RefusalView(input, hold) is { } refusal) return refusal;
 
         bool showTopUp = input.CanStartTopUp || input.CanStopTopUp;
         if (input.NotAnswered)
@@ -366,7 +380,7 @@ public static class ChargingPageStateModel
         view.State is ChargingPageState.NotAnswered or ChargingPageState.LimitUnreadable || !hasSentence || (view.SavedStateBlocked && !busy);
 
     /// <summary>The blocked view for a write-gate refusal: its own status line and the one action that resolves it, or null.</summary>
-    private static ChargingPageStateView? RefusalView(WriteRefusal refusal) => refusal switch
+    private static ChargingPageStateView? RefusalView(ChargingPageStateInput input, bool hold) => input.Refusal switch
     {
         WriteRefusal.OtherOwner => Blocked(ChargingPageState.OtherOwner, ChargeStatusSentence.ResourceKey(ChargeStatusKind.PpmOwns),
             ChargingPrimaryAction.OpenPowerPlanManager, "ChargeActionOpenPpm", "ChargeActionOpenPpmTip"),
@@ -374,20 +388,41 @@ public static class ChargingPageStateModel
             ChargingPrimaryAction.OpenPowerPlanManager, "ChargeActionOpenPpm", "ChargeActionOpenPpmTip"),
         WriteRefusal.BetaOff => Blocked(ChargingPageState.BetaOff, ChargeStatusSentence.ResourceKey(ChargeStatusKind.BetaOff),
             ChargingPrimaryAction.OpenSettings, "ChargeActionOpenSettings", "ChargeActionOpenSettingsTip"),
-        WriteRefusal.HelperOnly or WriteRefusal.NoReadBack => CannotChange(LimitChangeBlocks.Of(null, refusal)),
+        WriteRefusal.HelperOnly or WriteRefusal.NoReadBack or WriteRefusal.ReadRefused =>
+            CannotChange(LimitChangeBlocks.Of(null, input.Refusal, input.TopUpUnfinished), input.HasController, hold),
         WriteRefusal.NotDetected => Blocked(ChargingPageState.NotDetected, ChargeStatusSentence.ResourceKey(ChargeStatusKind.NotDetected),
             ChargingPrimaryAction.CheckAgain, "ChargeActionCheckAgain", "ChargeActionCheckAgainTip"),
         _ => null,
     };
 
     /// <summary>This version cannot change this laptop's limit: the cause, and the steps for the maker's own app.</summary>
-    private static ChargingPageStateView CannotChange(LimitChangeBlock block) =>
-        Blocked(block == LimitChangeBlock.HelperOnly ? ChargingPageState.HelperOnly : ChargingPageState.NotReported, LimitChangeBlocks.StatusKey(block),
+    private static ChargingPageStateView CannotChange(LimitChangeBlock block, bool hasController, bool hold)
+    {
+        ChargingPageStateView view = Blocked(block switch
+            {
+                LimitChangeBlock.HelperOnly => ChargingPageState.HelperOnly,
+                LimitChangeBlock.ReadRefused => ChargingPageState.ReadRefused,
+                LimitChangeBlock.TopUpUnfinished => ChargingPageState.TopUpUnfinished,
+                _ => ChargingPageState.NotReported,
+            }, LimitChangeBlocks.StatusKey(block),
             ChargingPrimaryAction.ShowMakerSteps, LimitChangeBlocks.ActionLabelKey, LimitChangeBlocks.ActionTooltipKey);
+        return !LimitChangeBlocks.CanCheckAgain(block, hasController) ? view : view with
+        {
+            SecondaryAction = ChargingPrimaryAction.CheckAgain,
+            SecondaryActionLabelKey = "ChargeActionCheckAgain",
+            SecondaryActionTooltipKey = "ChargeActionCheckAgainTip",
+            CanSecondaryAction = !hold,
+            SecondaryActionDisabledReasonKey = hold ? "ChargeDisabledBusy" : null,
+        };
+    }
+
+    /// <summary>The page shows one sentence and what helps, and no card: this version cannot change the limit, or cannot read it now.</summary>
+    public static bool IsOneSentence(ChargingPageStateView view) => view.State is ChargingPageState.HelperOnly or ChargingPageState.NotReported
+        or ChargingPageState.ReadRefused or ChargingPageState.TopUpUnfinished or ChargingPageState.LimitUnreadable;
 
     /// <summary>The notice bar may show: its buttons change the limit, so not in a state where no change can work.</summary>
     public static bool ShowsNotice(ChargingPageStateView view) =>
-        !view.SavedStateBlocked && view.State is not (ChargingPageState.HelperOnly or ChargingPageState.NotReported or ChargingPageState.LimitUnreadable);
+        !view.SavedStateBlocked && !IsOneSentence(view);
 
     private static ChargingPageStateView Blocked(
         ChargingPageState state,
@@ -567,9 +602,15 @@ public sealed class ChargeValueEditModel
     private int? _buttonNames;
     private int? _switchNames;
     private bool _switchNamesOwnChoice;
+    private bool _buttonNamesOwnChoice;
 
     /// <summary>The page's button now names (or, while the limit is on, stands next to) <see cref="ValueToApply"/>.</summary>
-    public void ShownOnButton() => _buttonNames = ValueToApply;
+    public void ShownOnButton()
+    {
+        _buttonNames = ValueToApply;
+        // Without any known value the button names the app's suggestion: pressing it is choosing that one.
+        _buttonNamesOwnChoice = ValueToWrite is null || (Choice is int chosen && chosen == _buttonNames);
+    }
 
     /// <summary>The page's switch now names <see cref="ValueToWrite"/>.</summary>
     public void ShownOnSwitch()
@@ -583,6 +624,9 @@ public sealed class ChargeValueEditModel
     /// this laptop offers or one the laptop reports: using it never replaces the user's own limit.
     /// </summary>
     public bool SwitchValueIsOwnChoice => _switchNamesOwnChoice && SwitchValue is not null;
+
+    /// <summary>As <see cref="SwitchValueIsOwnChoice"/>, for the button; also true for the suggestion while no value is known at all.</summary>
+    public bool ButtonValueIsOwnChoice => _buttonNamesOwnChoice && ButtonValue is not null;
 
     /// <summary>
     /// What a click on the button writes: exactly the value it showed. A refresh that failed before the text changed leaves

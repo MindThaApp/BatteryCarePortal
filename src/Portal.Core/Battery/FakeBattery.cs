@@ -200,6 +200,12 @@ public sealed class FakeChargeLimitBackend : IChargeLimitBackend
     /// </summary>
     public (LimitChangeBlock Block, string BackendId)? SimulatedBlock { get; set; }
 
+    /// <summary>
+    /// Check runs and tests only: a laptop whose driver refused (a controller exists, the write gate refuses every change),
+    /// and the backend whose maker's steps are shown. Null by default.
+    /// </summary>
+    public (LimitChangeBlock Block, string BackendId)? SimulatedRefusal { get; set; }
+
     /// <summary>Check runs and tests only: when a limit write answers (see <see cref="FakeWriteAnswer"/>). At once by default.</summary>
     public FakeWriteAnswer SimulatedWriteAnswer { get; set; }
 

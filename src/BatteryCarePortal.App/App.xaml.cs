@@ -24,6 +24,7 @@ public partial class App : Application
     private ToggleMenuFlyoutItem? _limitItemOff;
     private MenuFlyoutItem? _limitItemChoose;
     private MenuFlyoutItem? _limitItemSteps;
+    private MenuFlyoutItem? _limitItemCheckAgain;
     private int? _limitItemTurnsOnAt;
     private bool _exiting;
     private bool _limitOffNoticeShown;
@@ -148,6 +149,14 @@ public partial class App : Application
         if (!_exiting) _mainWindow?.ShowMakerSteps();
     }
 
+    /// <summary>"Check again" of the tray and the flyout: a device check that only reads, whatever is pending.</summary>
+    public async void CheckAgain()
+    {
+        if (_exiting) return;
+        try { await AppServices.CheckDeviceAsync(userAsked: true); }
+        catch (Exception ex) { AppComposition.Log($"tray: check again failed: {StartNotes.Describe(ex)}"); }
+    }
+
     private void ShowPage(string page)
     {
         if (!_exiting) _mainWindow?.ShowPage(page);
@@ -164,6 +173,7 @@ public partial class App : Application
         _limitItemOff = LimitItem(sawOn: false, turnsOnAt: null);
         _limitItemChoose = new MenuFlyoutItem { Text = Strings.Get("TrayMenuChooseLimit"), Command = MenuCommand(() => ShowPage("Charging")) };
         _limitItemSteps = new MenuFlyoutItem { Text = Strings.Get("TrayMenuMakerSteps"), Command = MenuCommand(ShowMakerSteps) };
+        _limitItemCheckAgain = new MenuFlyoutItem { Text = Strings.Get("ChargeActionCheckAgain"), Command = MenuCommand(CheckAgain) };
         _trayMenu = menu;
         var open = new MenuFlyoutItem { Text = Strings.Get("TrayOpenApp"), Command = MenuCommand(ShowMainWindow) };
         // After the menu's own message has been handled: exiting removes the tray icon that is showing the menu.
@@ -232,7 +242,7 @@ public partial class App : Application
     // The check mark is the one of the tray's last status read that ran while nothing wrote.
     private void ShowLimitItem(bool enabled)
     {
-        if (_trayMenu is null || _limitItemOn is null || _limitItemOff is null || _limitItemChoose is null || _limitItemSteps is null) return;
+        if (_trayMenu is null || _limitItemOn is null || _limitItemOff is null || _limitItemChoose is null || _limitItemSteps is null || _limitItemCheckAgain is null) return;
         if (_limitItemTurnsOnAt != _limitItemState.TurnsOnAt)
         {
             _limitItemTurnsOnAt = _limitItemState.TurnsOnAt;
@@ -248,6 +258,11 @@ public partial class App : Application
             _ => _limitItemOff,
         };
         if (!ReferenceEquals(_trayMenu.Items[0], item)) _trayMenu.Items[0] = item;
+        // Below the maker's steps, only where a new device check can help.
+        _limitItemCheckAgain.IsEnabled = _limitItemState.CanCheckAgain;
+        bool shown = _trayMenu.Items.Contains(_limitItemCheckAgain);
+        if (_limitItemState.OffersCheckAgain && !shown) _trayMenu.Items.Insert(1, _limitItemCheckAgain);
+        else if (!_limitItemState.OffersCheckAgain && shown) _trayMenu.Items.Remove(_limitItemCheckAgain);
     }
 
     // The user fixes it from the Charging page; the app never raises an administrator prompt by itself. The text names the
@@ -260,6 +275,7 @@ public partial class App : Application
         {
             _trayIcon.ShowNotification(Strings.Get(titleKey), Strings.Get(textKey));
             _limitOffNoticeShown = true;
+            if (notice == ReapplyNotice.TopUpUnfinished) AppServices.TopUpNoticeWasShown();
         }
         catch (Exception) { }
     }

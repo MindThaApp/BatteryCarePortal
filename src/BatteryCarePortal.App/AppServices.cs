@@ -15,7 +15,7 @@ internal static class AppServices
     private static BatteryProviders Providers => AppComposition.Providers;
     private static PowerPlanManagerProbe? Ppm => Providers.PowerPlanManager;
     private static DispatcherQueue? _dispatcher;
-    private static bool _startupReapplyDone;
+    private static readonly StartupReapply StartupReapply = new();
     private static bool _checking;
     private static readonly AppLifetime Lifetime = new();
     private static TopUpMonitor? _topUpMonitor;
@@ -196,7 +196,11 @@ internal static class AppServices
         }
     }
 
-    public static async Task CheckDeviceAsync()
+    /// <param name="userAsked">
+    /// The user pressed a button for it: this check only reads and never starts the pending re-apply
+    /// (<see cref="StartupReapply"/>), whatever the laptop allows now.
+    /// </param>
+    public static async Task CheckDeviceAsync(bool userAsked = false)
     {
         if (_checking) return;
         _checking = true;
@@ -220,12 +224,7 @@ internal static class AppServices
             SupportChanged?.Invoke();
             if (AppComposition.VerifyProviders("device check") is int refused) Environment.Exit(refused);
 
-            if (!_startupReapplyDone && controller is not null)
-            {
-                _startupReapplyDone = true;
-                ChargeActionResult reapply = await Task.Run(() => controller.ReapplyAsync(ReapplyReason.Startup));
-                ReportReapply(reapply);
-            }
+            if (await StartupReapply.AfterCheckAsync(controller, userAsked) is { } reapply) ReportReapply(reapply);
         }
         finally { _checking = false; }
     }
@@ -241,6 +240,17 @@ internal static class AppServices
     public static void NotifyChargeChanged() => ChargeStateChanged?.Invoke();
 
     public static void ClearReapplyNotice() => LastReapply = null;
+
+    /// <summary>The notification about the unfinished top-up was shown: saved, so the next start does not show it again.</summary>
+    public static void TopUpNoticeWasShown()
+    {
+        if (Charge is not { } controller) return;
+        _ = Task.Run(() =>
+        {
+            try { controller.MarkTopUpNoticeShown(); }
+            catch (Exception ex) { AppComposition.Log($"saving that the top-up notice was shown failed: {StartNotes.Describe(ex)}"); }
+        });
+    }
 
     public static void SetBetaOptIn(bool on)
     {

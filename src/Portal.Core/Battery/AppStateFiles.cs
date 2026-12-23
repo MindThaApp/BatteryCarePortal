@@ -516,6 +516,8 @@ public sealed record ChargeIntent
     public bool NeedsReapply { get; init; }
     /// <summary>A re-apply was attempted and failed. It is never retried automatically; the user puts the limit back.</summary>
     public bool ReapplyFailed { get; init; }
+    /// <summary>The user was told that this top-up could not be ended (one notification per top-up). A new top-up is a new record without it.</summary>
+    public bool TopUpNoticeShown { get; init; }
     public DateTimeOffset UpdatedUtc { get; init; }
 
     /// <summary>
@@ -551,7 +553,7 @@ public sealed record ChargeIntent
 
     /// <summary>Without the fields of an earlier save (see <see cref="MarkedUtc"/>), so a later save never makes them count again.</summary>
     public ChargeIntent WithoutStaleMarks() =>
-        MarkedUtc == UpdatedUtc ? this : this with { WrittenLimit = null, OwnLimit = null, MarkedUtc = null };
+        MarkedUtc == UpdatedUtc ? this : this with { WrittenLimit = null, OwnLimit = null, TopUpNoticeShown = false, MarkedUtc = null };
 }
 
 public sealed class ChargeIntentStore

@@ -30,6 +30,10 @@ public abstract class ChargeLimitBackendBase : IChargeLimitBackend
 
     /// <summary>The app cannot change this laptop's limit: only the helper could, and the helper of this version cannot.</summary>
     public bool HelperOnly => !GateContext.HelperCanChangeLimits && NeedsHelper;
+
+    /// <summary>The driver refused read after read, so this is not a passing failure any more. Ends with the first read that works.</summary>
+    public virtual bool ReadRefused => false;
+
     public ChargeLimitCapabilities Capabilities { get; protected set; } = ChargeLimitCapabilities.Unsupported;
 
     /// <summary>False when the firmware cannot report the current value; such a backend never writes.</summary>
@@ -77,7 +81,7 @@ public abstract class ChargeLimitBackendBase : IChargeLimitBackend
         try { beta = GateContext.BetaOptIn(); }
         catch (Exception) { beta = false; }
         return new WriteGateInput(Confidence, Confidence != BackendConfidence.Simulated && IsVerifiedDevice(), beta,
-            _interfaceFound, FirmwareReportsState, planHasReadBack, owner?.Name, owner?.Confirmed ?? true, HelperOnly);
+            _interfaceFound, FirmwareReportsState, planHasReadBack, owner?.Name, owner?.Confirmed ?? true, HelperOnly, ReadRefused);
     }
 
     private static bool HasReadBackStep(BatteryWritePlan plan) => plan.EveryWriteIsVerified();

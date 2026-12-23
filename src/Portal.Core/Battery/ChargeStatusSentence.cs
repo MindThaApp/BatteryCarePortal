@@ -24,6 +24,10 @@ public enum ChargeStatusKind
     HelperOnly,
     /// <summary>See <see cref="LimitChangeBlock.NotReported"/>.</summary>
     NotReported,
+    /// <summary>See <see cref="LimitChangeBlock.ReadRefused"/>.</summary>
+    ReadRefused,
+    /// <summary>See <see cref="LimitChangeBlock.TopUpUnfinished"/>.</summary>
+    TopUpUnfinished,
     BetaOff,
     NotVerified,
     ChangedElsewhere,
@@ -149,7 +153,8 @@ public static class ChargeStatusSentence
             case WriteRefusal.OtherOwner: return ChargeStatusKind.PpmOwns;
             case WriteRefusal.OtherOwnerUnconfirmed: return ChargeStatusKind.PpmUnconfirmed;
             case WriteRefusal.BetaOff: return ChargeStatusKind.BetaOff;
-            case WriteRefusal.HelperOnly: return ChargeStatusKind.HelperOnly;
+            case WriteRefusal.HelperOnly: return i.ManagedLimitOn && i.TopUpActive && i.Limit is >= 100 ? ChargeStatusKind.TopUpUnfinished : ChargeStatusKind.HelperOnly;
+            case WriteRefusal.ReadRefused: return ChargeStatusKind.ReadRefused;
             case WriteRefusal.NoReadBack: return ChargeStatusKind.NotReported;
             case WriteRefusal.NotDetected: return ChargeStatusKind.NotDetected;
         }

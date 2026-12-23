@@ -37,6 +37,7 @@ public sealed partial class TrayFlyoutPanel : UserControl
     private readonly Button _readAgainButton = new() { Visibility = Visibility.Collapsed };
     private readonly Button _chooseLimitButton = new() { Visibility = Visibility.Collapsed };
     private readonly Button _makerStepsButton = new() { Visibility = Visibility.Collapsed };
+    private readonly Button _checkAgainButton = new() { Visibility = Visibility.Collapsed };
     private readonly ProgressRing _busyRing = new() { IsActive = false, Width = 20, Height = 20 };
     private readonly TextBlock _failedText = new();
     private readonly Button _topUpButton = new() { HorizontalAlignment = HorizontalAlignment.Stretch };
@@ -120,11 +121,18 @@ public sealed partial class TrayFlyoutPanel : UserControl
         AutomationProperties.SetHelpText(_makerStepsButton, Strings.Get(LimitChangeBlocks.ActionTooltipKey));
         ToolTipService.SetToolTip(_makerStepsButton, Strings.Get(LimitChangeBlocks.ActionTooltipKey));
         _makerStepsButton.Click += (_, _) => MakerStepsRequested?.Invoke();
+        _checkAgainButton.Content = Strings.Get("ChargeActionCheckAgain");
+        AutomationProperties.SetName(_checkAgainButton, Strings.Get("ChargeActionCheckAgain"));
+        AutomationProperties.SetAutomationId(_checkAgainButton, "TrayCheckAgain");
+        AutomationProperties.SetHelpText(_checkAgainButton, Strings.Get("ChargeActionCheckAgainTip"));
+        ToolTipService.SetToolTip(_checkAgainButton, Strings.Get("ChargeActionCheckAgainTip"));
+        // A device check that only reads; every surface shows what it found.
+        _checkAgainButton.Click += (_, _) => App.Instance?.CheckAgain();
         _failedText.Style = (Style)Resources["TrayTileError"];
         _failedText.Visibility = Visibility.Collapsed;
 
         var limitExtra = new StackPanel { Spacing = 6 };
-        limitExtra.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _limitSwitch, _readAgainButton, _chooseLimitButton, _makerStepsButton, _busyRing } });
+        limitExtra.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { _limitSwitch, _readAgainButton, _chooseLimitButton, _makerStepsButton, _checkAgainButton, _busyRing } });
         limitExtra.Children.Add(_failedText);
         var topUpExtra = new StackPanel { Spacing = 6 };
         topUpExtra.Children.Add(_topUpButton);
@@ -554,6 +562,7 @@ public sealed partial class TrayFlyoutPanel : UserControl
         _readAgainButton.Visibility = model.ShowReadAgain ? Visibility.Visible : Visibility.Collapsed;
         _chooseLimitButton.Visibility = model.ShowChooseLimit ? Visibility.Visible : Visibility.Collapsed;
         _makerStepsButton.Visibility = model.ShowMakerSteps ? Visibility.Visible : Visibility.Collapsed;
+        _checkAgainButton.Visibility = model.ShowCheckAgain ? Visibility.Visible : Visibility.Collapsed;
         // Without the switch its reason is the tile's own tooltip.
         SetDisabledReason(_tiles[TrayTileLayout.Limit].Host, model.ShowLimitSwitch ? null : model.LimitDisabledReasonKey);
         _topUpButton.IsEnabled = model.CanStartTopUp;
@@ -568,7 +577,8 @@ public sealed partial class TrayFlyoutPanel : UserControl
     internal string StateForCheck => _stateModel is not { } m ? "none"
         : $"{m.State}, limit tile '{_tiles[TrayTileLayout.Limit].Value.Text}', switch shown {_limitSwitch.Visibility == Visibility.Visible} enabled {_limitSwitch.IsEnabled}, "
             + $"try again shown {_readAgainButton.Visibility == Visibility.Visible}, choose shown {_chooseLimitButton.Visibility == Visibility.Visible}, "
-            + $"steps shown {_makerStepsButton.Visibility == Visibility.Visible}, header '{HeaderText.Text}'";
+            + $"steps shown {_makerStepsButton.Visibility == Visibility.Visible}, check again shown {_checkAgainButton.Visibility == Visibility.Visible}, "
+            + $"limit text '{_tiles[TrayTileLayout.Limit].Caption.Text}', header '{HeaderText.Text}'";
 
     private static void SetDisabledReason(FrameworkElement control, string? reasonKey)
     {

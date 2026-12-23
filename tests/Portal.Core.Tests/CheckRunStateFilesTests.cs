@@ -39,7 +39,8 @@ public sealed class CheckRunStateFilesTests : IDisposable
         });
     }
 
-    private ChargeLimitController New() => new(_battery.Backend, new OriginalStateStore(_root), new ChargeIntentStore(_root));
+    private ChargeLimitController New() => new(_battery.Backend, new OriginalStateStore(_root), new ChargeIntentStore(_root), writeLock: _lock);
+    private readonly ChargeWriteLock _lock = new();
 
     [Fact]
     public void Damaged_intent_file_shows_the_reset_state()

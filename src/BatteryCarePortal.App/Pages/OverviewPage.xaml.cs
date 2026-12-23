@@ -271,7 +271,7 @@ public sealed partial class OverviewPage : Page
     private async void OnCheckAgain(object sender, RoutedEventArgs e)
     {
         SetBusy(true);
-        try { await AppServices.CheckDeviceAsync(); }
+        try { await AppServices.CheckDeviceAsync(userAsked: true); }
         finally { SetBusy(false); }
     }
 

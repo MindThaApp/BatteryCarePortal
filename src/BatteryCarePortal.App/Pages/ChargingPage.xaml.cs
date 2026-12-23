@@ -170,6 +170,7 @@ public sealed partial class ChargingPage : Page
             LimitReadable = state.Limit is not null,
             LimitIsOn = limitIsOn,
             LimitReportedOff = state.Limit == 100,
+            TopUpUnfinished = LimitChangeBlocks.TopUpIsUnfinished(intent, state.Limit),
             CanStartTopUp = view.CanStartTopUp,
             CanStopTopUp = view.CanStopTopUp,
         };
@@ -289,6 +290,19 @@ public sealed partial class ChargingPage : Page
         else
         {
             PrimaryActionButton.Visibility = Visibility.Collapsed;
+        }
+        if (sv.SecondaryAction != ChargingPrimaryAction.None && sv.SecondaryActionLabelKey is { } secondKey)
+        {
+            SecondaryActionButton.Content = Strings.Get(secondKey);
+            string? tip = (sv.CanSecondaryAction ? sv.SecondaryActionTooltipKey : sv.SecondaryActionDisabledReasonKey) is { } key ? Strings.Get(key) : null;
+            ToolTipService.SetToolTip(SecondaryActionHost, tip);
+            AutomationProperties.SetHelpText(SecondaryActionButton, tip ?? string.Empty);
+            SecondaryActionButton.IsEnabled = sv.CanSecondaryAction;
+            SecondaryActionHost.Visibility = Visibility.Visible;
+        }
+        else
+        {
+            SecondaryActionHost.Visibility = Visibility.Collapsed;
         }
 
         LimitCard.Visibility = sv.ShowLimitCard ? Visibility.Visible : Visibility.Collapsed;
@@ -494,7 +508,9 @@ public sealed partial class ChargingPage : Page
     {
         // Exactly the value the button names while the limit is off.
         int? value = _valueEdit.ButtonValue;
-        await RunAsync((c, n) => c.SetLimitAsync(true, value, change: n), writesValue: true);
+        // The nearest value to the user's own limit, or one another tool set, is written but never becomes their own limit.
+        bool chosen = _valueEdit.ButtonValueIsOwnChoice;
+        await RunAsync((c, n) => c.SetLimitAsync(true, value, change: n, chosen: chosen), writesValue: true);
     });
 
     private async void OnRestore(object sender, RoutedEventArgs e) => await Guarded(async () =>
@@ -533,7 +549,7 @@ public sealed partial class ChargingPage : Page
                 AppServices.NotifyChargeChanged();
                 break;
             case ChargingPrimaryAction.CheckAgain:
-                await AppServices.CheckDeviceAsync();
+                await AppServices.CheckDeviceAsync(userAsked: true);
                 break;
             case ChargingPrimaryAction.OpenSettings:
                 App.Instance?.OpenPage("Settings");
@@ -567,6 +583,18 @@ public sealed partial class ChargingPage : Page
                 break;
         }
     });
+
+    // "Check again" next to the maker's steps: a device check that only reads, also while a top-up is unfinished.
+    private async void OnSecondaryAction(object sender, RoutedEventArgs e) => await Guarded(async () =>
+    {
+        if (_stateView is { SecondaryAction: ChargingPrimaryAction.CheckAgain, CanSecondaryAction: true })
+            await AppServices.CheckDeviceAsync(userAsked: true);
+    });
+
+    /// <summary>For the item count of the contrast check: the page really shows its one sentence and a button that works.</summary>
+    internal bool ShowsOneSentenceAndButtonForCheck => ChargingPageStateModel.IsOneSentence(_stateView)
+        && UnavailableText is { Visibility: Visibility.Visible, Text.Length: > 0 }
+        && PrimaryActionButton is { Visibility: Visibility.Visible, IsEnabled: true };
 
     private async void OnNoticePrimary(object sender, RoutedEventArgs e) => await Guarded(async () =>
     {

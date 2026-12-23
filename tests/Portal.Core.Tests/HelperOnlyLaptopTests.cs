@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using Portal.Core.Battery;
 using Portal.Core.Battery.Backends;
 using Portal.Core.Tray;
@@ -195,8 +196,6 @@ public sealed class HelperOnlyLaptopTests : IDisposable
         return DeviceSupportService.Classify(new(true, device, DeviceSupportService.Gather([backend], device)), betaOptIn: true);
     }
 
-    private static readonly ChargeActionStatus?[] NoReapply = [null];
-
     /// <summary>One sentence with the real cause, one action (the maker's steps), and nothing that could change the limit, on every surface.</summary>
     private static void AssertEverySurface(DeviceSupport support, WriteRefusal refusal, bool hasController, LimitChangeBlock block, int? limit)
     {
@@ -350,7 +349,6 @@ public sealed class HelperOnlyLaptopTests : IDisposable
     [Theory]
     [InlineData("dell-helper-only", LimitChangeBlock.HelperOnly, DeviceSupportState.HelperOnly, "MakerStepsDell")]
     [InlineData("hp-helper-only", LimitChangeBlock.HelperOnly, DeviceSupportState.HelperOnly, "MakerStepsHp")]
-    [InlineData("lenovo-helper-only", LimitChangeBlock.HelperOnly, DeviceSupportState.HelperOnly, "MakerStepsLenovo")]
     [InlineData("asus-not-reported", LimitChangeBlock.NotReported, DeviceSupportState.NotReported, "MakerStepsAsus")]
     public void A_check_run_can_show_each_of_these_laptops(string value, LimitChangeBlock block, DeviceSupportState state, string steps)
     {
@@ -365,6 +363,28 @@ public sealed class HelperOnlyLaptopTests : IDisposable
         Assert.False(CheckRunStart.Parse("""{ "Version": 1, "CannotChange": "acer" }""").FromFile);
     }
 
+    /// <summary>These two stand for a driver that refused while the app ran: a controller exists, and Check again is offered.</summary>
+    [Theory]
+    [InlineData("lenovo-helper-only", WriteRefusal.HelperOnly, LimitChangeBlock.HelperOnly)]
+    [InlineData("lenovo-read-refused", WriteRefusal.ReadRefused, LimitChangeBlock.ReadRefused)]
+    public void A_check_run_can_show_a_laptop_whose_driver_refused(string value, WriteRefusal refusal, LimitChangeBlock block)
+    {
+        var battery = new FakeBattery();
+        CheckRunStart.Parse($$"""{ "Version": 1, "CannotChange": "{{value}}" }""").ApplyTo(battery);
+        DeviceSupport support = DeviceSupportService.CheckSimulated(Battery, WriteGateContext.Default, battery.Backend, out IChargeLimitBackend? backend);
+        Assert.NotNull(backend);
+        string folder = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), "bcp-refused-start-" + Guid.NewGuid().ToString("N"))).FullName;
+        try
+        {
+            var controller = new ChargeLimitController(backend, new OriginalStateStore(folder), new ChargeIntentStore(folder), writeLock: new ChargeWriteLock());
+            WriteGateResult gate = controller.EvaluateGate();
+            Assert.Equal((false, refusal, block), (gate.Allowed, gate.Refusal, LimitChangeBlocks.Of(support.State, gate.Refusal)));
+            Assert.Equal("MakerStepsLenovo", LimitChangeBlocks.StepsKey(LimitChangeBlocks.StepsBackendId(backend)));
+            Assert.True(LimitChangeBlocks.CanCheckAgain(block, hasController: true));
+        }
+        finally { Directory.Delete(folder, recursive: true); }
+    }
+
     /// <summary>The app itself never says that the helper works, and each surface is wired to the one action.</summary>
     [Fact]
     public void The_app_is_wired_to_the_steps_and_never_enables_the_helper()
@@ -374,7 +394,9 @@ public sealed class HelperOnlyLaptopTests : IDisposable
         string app = Path.Combine(root, "src", "BatteryCarePortal.App");
         string Read(params string[] path) => File.ReadAllText(Path.Combine([app, .. path]));
         foreach (string file in Directory.EnumerateFiles(Path.Combine(root, "src"), "*.cs", SearchOption.AllDirectories).Where(f => !f.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar)))
-            Assert.DoesNotMatch(@"HelperCanChangeLimits\s*=", File.ReadAllText(file));
+            // Before the helper is switched on for limits: first add a test that runs the unmodified Build() script.
+            Assert.False(Regex.IsMatch(File.ReadAllText(file), @"HelperCanChangeLimits\s*="),
+                $"{Path.GetFileName(file)} sets HelperCanChangeLimits: first add a test that runs the unmodified Build() script.");
         Assert.False(new WriteGateContext().HelperCanChangeLimits);
         Assert.Contains("case ChargingPrimaryAction.ShowMakerSteps:\n                await MakerStepsDialog.ShowAsync(XamlRoot);", Read("Pages", "ChargingPage.xaml.cs").ReplaceLineEndings("\n"), StringComparison.Ordinal);
         Assert.Contains("_makerStepsButton.Click += (_, _) => MakerStepsRequested?.Invoke();", Read("TrayFlyoutPanel.xaml.cs"), StringComparison.Ordinal);

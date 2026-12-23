@@ -14,6 +14,8 @@ public enum ReapplyNotice
     StateFileNewer,
     /// <summary>The limit is off and nothing proves that it was ever set; the Charging page offers to turn it on again.</summary>
     WrittenNotKnown,
+    /// <summary>The app's own top-up cannot be ended here and the limit is still off; the Charging page says what helps.</summary>
+    TopUpUnfinished,
 }
 
 /// <summary>Shows each problem once: every wake finds the same one again, and only a different or new outcome is news.</summary>
@@ -26,12 +28,40 @@ public sealed class ReapplyNoticeGate
     {
         if (result.WillRetry) return ReapplyNotice.None;
         ReapplyNotice notice = StartupRecovery.NeedsUserNotice(result) ? StartupRecovery.CauseOf(result) : ReapplyNotice.None;
+        if (notice == ReapplyNotice.TopUpUnfinished)
+        {
+            // Once per top-up, also across restarts: the saved record says so, and a new top-up is news again.
+            _shown = notice;
+            return result.TopUpNoticeShown ? ReapplyNotice.None : notice;
+        }
         if (notice == _shown) return ReapplyNotice.None;
         return _shown = notice;
     }
 
     /// <summary>After the running app could not end a top-up: always news, because it happens once per top-up.</summary>
-    public ReapplyNotice TopUpNotEnded(ChargeActionResult result) => _shown = StartupRecovery.CauseOf(result);
+    public ReapplyNotice TopUpNotEnded(ChargeActionResult result)
+    {
+        _shown = StartupRecovery.CauseOf(result);
+        return result is { TopUpUnfinished: true, TopUpNoticeShown: true } ? ReapplyNotice.None : _shown;
+    }
+}
+
+/// <summary>
+/// The one unattended re-apply after the app's own first device check. A device check the user asked for ("Check again") only
+/// reads: it never starts a write, whatever is pending. That is left to the next start or wake, with the proof they ask for.
+/// </summary>
+public sealed class StartupReapply
+{
+    /// <summary>The re-apply of this start ran.</summary>
+    public bool Done { get; private set; }
+
+    /// <summary>Null when nothing was re-applied.</summary>
+    public async Task<ChargeActionResult?> AfterCheckAsync(ChargeLimitController? controller, bool userAsked)
+    {
+        if (userAsked || Done || controller is null) return null;
+        Done = true;
+        return await Task.Run(() => controller.ReapplyAsync(ReapplyReason.Startup));
+    }
 }
 
 /// <summary>
@@ -56,6 +86,8 @@ public static class StartupRecovery
     public static bool NeedsUserNotice(ChargeActionResult result) =>
         !result.WillRetry && result.Status is ChargeActionStatus.NeedsElevation or ChargeActionStatus.Failed or ChargeActionStatus.ReadBackMismatch
             or ChargeActionStatus.OriginalsUnavailable
+        // The driver refused: silent before, although the app's own top-up had turned the limit off.
+        || result is { WillRetry: false, TopUpUnfinished: true } or { WillRetry: false, Refusal: WriteRefusal.ReadRefused }
         // Not known, and the laptop says it is off. A laptop that cannot be read is read again; the page shows it meanwhile.
         || result is { WillRetry: false, Status: ChargeActionStatus.WrittenNotKnown, State.Limit: 100 };
 
@@ -64,6 +96,7 @@ public static class StartupRecovery
         IntentFileState.Unusable => ReapplyNotice.OriginalsUnusable,
         IntentFileState.Locked => ReapplyNotice.StateFileLocked,
         IntentFileState.Newer => ReapplyNotice.StateFileNewer,
-        _ => result.Status == ChargeActionStatus.WrittenNotKnown ? ReapplyNotice.WrittenNotKnown : ReapplyNotice.LimitOff,
+        _ => result.TopUpUnfinished ? ReapplyNotice.TopUpUnfinished
+            : result.Status == ChargeActionStatus.WrittenNotKnown ? ReapplyNotice.WrittenNotKnown : ReapplyNotice.LimitOff,
     };
 }

@@ -31,13 +31,14 @@ public static class ChargeResultDisplay
     public static bool Shows(ChargeActionResult result) => !result.WillRetry;
 }
 
-/// <summary>Resource keys for the Windows notification of each <see cref="ReapplyNotice"/>. The texts name the cause, never a button.</summary>
+/// <summary>Resource keys for the Windows notification of each <see cref="ReapplyNotice"/>. The texts name the cause and never a button the page may not show.</summary>
 public static class LimitOffNoticeText
 {
     public static string? TitleKey(ReapplyNotice notice) => notice switch
     {
         ReapplyNotice.None => null,
         ReapplyNotice.LimitOff => "NotifyLimitOffTitle",
+        ReapplyNotice.TopUpUnfinished => "NotifyTopUpUnfinishedTitle",
         _ => "NotifyLimitNotPutBackTitle",
     };
 
@@ -48,6 +49,7 @@ public static class LimitOffNoticeText
         ReapplyNotice.StateFileLocked => "NotifyStateFileLockedText",
         ReapplyNotice.StateFileNewer => "NotifyStateFileNewerText",
         ReapplyNotice.WrittenNotKnown => "NotifyLimitNotKnownText",
+        ReapplyNotice.TopUpUnfinished => "NotifyTopUpUnfinishedText",
         _ => null,
     };
 }

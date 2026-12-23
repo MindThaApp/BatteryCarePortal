@@ -92,7 +92,8 @@ internal sealed record ChargeStatusView(ChargeStatusKind Kind, int? Limit)
         {
             FirmwareLimit = input.FirmwareLimit,
             TurnOn = turnOn,
-            Block = LimitChangeBlocks.Of(support?.State, input.HasController && !input.GateAllowed ? input.GateRefusal : WriteRefusal.None),
+            Block = LimitChangeBlocks.Of(support?.State, input.HasController && !input.GateAllowed ? input.GateRefusal : WriteRefusal.None,
+                LimitChangeBlocks.TopUpIsUnfinished(viewState.Intent, input.FirmwareLimit)),
             Intent = viewState.Intent,
             SavedStateUsable = viewState.SavedStateUsable,
             RestoreUsable = viewState.RestoreUsable,

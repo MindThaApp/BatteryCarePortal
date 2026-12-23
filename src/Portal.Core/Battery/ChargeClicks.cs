@@ -24,6 +24,11 @@ public static class ChargeClicks
     /// The welcome's Turn on: exactly the value its button names (<paramref name="shown"/>), so nothing the user did not see
     /// is written. Null for a laptop whose limit has no value to choose.
     /// </summary>
-    public static Task<ChargeActionResult> WelcomeTurnOn(ChargeLimitController controller, long change, int? shown) =>
-        controller.SetLimitAsync(true, shown, change: change);
+    /// <param name="suggested">
+    /// The button named the app's suggestion because no value is known (<see cref="WelcomePanelStateModel.IsSuggestion"/>):
+    /// pressing it is the user's choice. Any other value (their own one, the nearest this laptop offers, one another tool
+    /// set) is written as named and never replaces their own limit.
+    /// </param>
+    public static Task<ChargeActionResult> WelcomeTurnOn(ChargeLimitController controller, long change, int? shown, bool suggested = false) =>
+        controller.SetLimitAsync(true, shown, change: change, chosen: suggested);
 }

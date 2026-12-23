@@ -141,6 +141,7 @@ public sealed partial class WelcomePanel : UserControl
 
         // Read only: the value the button would use. Nothing is written here.
         _preferredLimit = null;
+        _limitIsSuggestion = false;
         _limitUnreadable = false;
         ChargeStatusView status = await Task.Run(() => ChargeStatusView.Build(null, false));
         // The welcome has no Check again button, so a cause whose Charging-page sentence names one gets the welcome's own text.
@@ -149,17 +150,23 @@ public sealed partial class WelcomePanel : UserControl
             : welcomeKey == ChargeStatusSentence.ResourceKey(status.Kind) ? status.Sentence : Strings.Get(welcomeKey);
         _block = status.Block;
         if (OffersLimit && AppServices.Charge is { } controller)
-            (_preferredLimit, _limitUnreadable) = await Task.Run<(int?, bool)>(() =>
+            (_preferredLimit, _limitUnreadable, _limitIsSuggestion) = await Task.Run<(int?, bool, bool)>(() =>
             {
-                try { return WelcomePanelStateModel.LimitToOffer(controller.Capabilities, controller.ReadState(), controller.LoadIntent()); }
-                catch (Exception) { return (null, true); }
+                try
+                {
+                    // One reading for both answers.
+                    (ChargeLimitState state, ChargeIntent? intent) = (controller.ReadState(), controller.LoadIntent());
+                    (int? value, bool unreadable) = WelcomePanelStateModel.LimitToOffer(controller.Capabilities, state, intent);
+                    return (value, unreadable, WelcomePanelStateModel.IsSuggestion(controller.Capabilities, state, intent));
+                }
+                catch (Exception) { return (null, true, false); }
             });
         ActionButton.Content = _preferredLimit is int offered ? string.Format(Strings.Get("FirstRunLimitTurnOnAt"), offered) : Strings.Get("FirstRunLimitTurnOn");
 
         DeviceText.Text = DeviceNameText.Join(support.Device.Manufacturer, support.Device.Family.Length > 0 ? support.Device.Family : support.Device.Model);
         DeviceText.Visibility = DeviceText.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
         DetailText.Text = Strings.Get("SupportState" + support.State) + ". " + (_savedStateProblem ?? Strings.Get("FirstRunAction" + _plan.Action));
-        UnavailableText.Text = _block != LimitChangeBlock.None ? Strings.Get(LimitChangeBlocks.StatusKey(_block)) : _savedStateProblem ?? (_limitUnreadable ? Strings.Get("WelcomeLimitUnreadable") : Strings.Get("FirstRunAction" + _plan.Action));
+        UnavailableText.Text = _block != LimitChangeBlock.None ? Strings.Get(WelcomePanelStateModel.BlockTextKey(_block)) : _savedStateProblem ?? (_limitUnreadable ? Strings.Get("WelcomeLimitUnreadable") : Strings.Get("FirstRunAction" + _plan.Action));
         Show();
     }
 
@@ -201,6 +208,7 @@ public sealed partial class WelcomePanel : UserControl
 
     /// <summary>The laptop's limit could not be read and the app knows none of its own: no value is offered.</summary>
     private bool _limitUnreadable;
+    private bool _limitIsSuggestion;
 
     /// <summary>Why this version cannot change this laptop's limit.</summary>
     private LimitChangeBlock _block;
@@ -472,7 +480,8 @@ public sealed partial class WelcomePanel : UserControl
             // Writes exactly the value the button names.
             long number = controller.IssueChange();
             int? shown = _preferredLimit;
-            ChargeActionResult result = await Task.Run(() => ChargeClicks.WelcomeTurnOn(controller, number, shown));
+            bool suggested = _limitIsSuggestion;
+            ChargeActionResult result = await Task.Run(() => ChargeClicks.WelcomeTurnOn(controller, number, shown, suggested));
             if (result.Succeeded)
             {
                 _limitDone = true;
@@ -484,7 +493,7 @@ public sealed partial class WelcomePanel : UserControl
             {
                 // Only the try could show it (the driver refused the write): from now on the card with the cause and the steps.
                 _block = block;
-                UnavailableText.Text = Strings.Get(LimitChangeBlocks.StatusKey(block));
+                UnavailableText.Text = Strings.Get(WelcomePanelStateModel.BlockTextKey(block));
                 Show();
             }
             else

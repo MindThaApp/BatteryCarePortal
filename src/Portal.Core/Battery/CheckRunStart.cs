@@ -30,7 +30,8 @@ public sealed record CheckRunStart
 
     /// <summary>
     /// The device check finds a laptop whose limit this version cannot change: "dell-helper-only", "hp-helper-only",
-    /// "lenovo-helper-only" or "asus-not-reported". Null: a laptop it can change.
+    /// "lenovo-helper-only", "lenovo-read-refused" or "asus-not-reported". Null: a laptop it can change. The two Lenovo ones
+    /// stand for a driver that refused while the app ran, so a controller exists and "Check again" is offered.
     /// </summary>
     public (LimitChangeBlock Block, string BackendId)? CannotChange { get; init; }
 
@@ -91,6 +92,7 @@ public sealed record CheckRunStart
                 "dell-helper-only" => (LimitChangeBlock.HelperOnly, "dell-bios-custom-charge"),
                 "hp-helper-only" => (LimitChangeBlock.HelperOnly, "hp-bios-battery-care"),
                 "lenovo-helper-only" => (LimitChangeBlock.HelperOnly, "lenovo-conservation"),
+                "lenovo-read-refused" => (LimitChangeBlock.ReadRefused, "lenovo-conservation"),
                 "asus-not-reported" => (LimitChangeBlock.NotReported, "asus-atk-charge-limit"),
                 _ => null,
             };
@@ -123,7 +125,10 @@ public sealed record CheckRunStart
         if (Limit is int limit) battery.Limit = limit;
         if (!LimitReadable) battery.LimitReadable = false;
         if (PowerPlanManagerManagesCharging) battery.Backend.SimulatedOtherOwner = new OtherOwnerClaim(PowerPlanManagerName, Confirmed: true);
-        battery.Backend.SimulatedBlock = CannotChange;
+        bool driverRefused = CannotChange is { BackendId: "lenovo-conservation" };
+        battery.Backend.SimulatedBlock = driverRefused ? null : CannotChange;
+        battery.Backend.SimulatedRefusal = driverRefused ? CannotChange : null;
+        if (CannotChange is { Block: LimitChangeBlock.ReadRefused }) battery.LimitReadable = false;
         battery.Backend.SimulatedWriteAnswer = WriteAnswer;
         battery.Backend.SimulatedHangEndsAfter = HangEndsAfter;
     }

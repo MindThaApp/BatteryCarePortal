@@ -49,7 +49,8 @@ no Power Plan Manager. Every field but `Version` is optional.
 | Limit on at 80 %, originals saved | `check-run-start.json` containing `{ "Version": 1, "Limit": 80 }`, `charge-intent.json` containing `{ "Version": 1, "BackendId": "fake", "Managed": true, "LimitOn": true, "Limit": 80 }` and `charge-originals.json` containing `{ "Version": 1, "Originals": [ { "BackendId": "fake", "CapturedUtc": "2026-12-01T00:00:00+00:00", "Values": { "Limit": "100", "Start": "" } } ] }` | None: the page is ready, limit on |
 | Limit on at 80 %, originals lost | `check-run-start.json` containing `{ "Version": 1, "Limit": 80 }`, `charge-intent.json` containing `{ "Version": 1, "BackendId": "fake", "Managed": true, "LimitOn": true, "Limit": 80 }` and **no** `charge-originals.json` | Turn off |
 | Limit can't be read | `check-run-start.json` containing `{ "Version": 1, "LimitReadable": false }`. Add the lost-originals intent above to see **Check again** on the Charging page | Try again, which only reads (Check again with lost originals). No switch, nothing is written |
-| This version can't change the limit | `check-run-start.json` containing `{ "Version": 1, "CannotChange": "dell-helper-only" }`. Also `hp-helper-only`, `lenovo-helper-only` and `asus-not-reported` (its own cause) | How to set it: the steps for the maker's own app, on every surface |
+| This version can't change the limit | `check-run-start.json` containing `{ "Version": 1, "CannotChange": "dell-helper-only" }`. Also `hp-helper-only` and `asus-not-reported` (its own cause) | How to set it: the steps for the maker's own app, on every surface |
+| The laptop's driver refused while the app ran | `check-run-start.json` containing `{ "Version": 1, "CannotChange": "lenovo-helper-only" }`, or `lenovo-read-refused` for refused reads. With an unfinished top-up in `charge-intent.json` and the limit off, the first one shows the unfinished top-up | How to set it, and Check again: a device check that never changes the limit |
 | Power Plan Manager manages charging | `check-run-start.json` containing `{ "Version": 1, "Limit": 80, "PowerPlanManagerManagesCharging": true }`. Add the lost-originals intent above to see Open Power Plan Manager in place of Turn off | Open Power Plan Manager |
 
 The test `CheckRunLaunchHardeningTests` reads these exact start files.
@@ -63,7 +64,9 @@ On some laptops only the administrator helper could change the limit, and the he
 offers no switch and asks for no approval. The Charging page, tray flyout, tray menu, welcome and Overview name the cause
 and offer **How to set it**, which shows text only. `WriteGateContext.HelperCanChangeLimits` turns the helper path on once
 the helper works; the app never sets it today. A Lenovo laptop keeps its direct way and gets this state only after its
-driver refused a write; a refused read is "can't be read", and nothing is written then either.
+driver refused a write. One refused read is "can't be read", and nothing is written then either; three in a row, at least
+five seconds apart, count as refused and lead to the same steps. **Check again** then runs a new device check, which only
+reads: a top-up that is still to be ended waits for the next start or wake.
 
 ## Opening the tray flyout
 

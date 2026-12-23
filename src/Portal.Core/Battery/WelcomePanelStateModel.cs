@@ -230,6 +230,14 @@ public static class WelcomePanelStateModel
         return state.Limit is null ? (null, true) : (suggestion, false);
     }
 
+    /// <summary>The value <see cref="LimitToOffer"/> gives is only the suggestion: the app knows no value and the laptop reports none.</summary>
+    public static bool IsSuggestion(ChargeLimitCapabilities caps, ChargeLimitState state, ChargeIntent? intent) =>
+        LimitToOffer(caps, state, intent).Value is not null && ChargeLimitChoice.PreferredValue(caps, state, intent) is null;
+
+    /// <summary>The cause's sentence in the welcome, which has no Check again button: a sentence that names one has its own text here.</summary>
+    public static string BlockTextKey(LimitChangeBlock block) =>
+        block == LimitChangeBlock.TopUpUnfinished ? "WelcomeTopUpUnfinished" : LimitChangeBlocks.StatusKey(block);
+
     public static bool IsStartupEnabled(WelcomeStartupState state) =>
         state is WelcomeStartupState.Enabled or WelcomeStartupState.EnabledByPolicy;
 
