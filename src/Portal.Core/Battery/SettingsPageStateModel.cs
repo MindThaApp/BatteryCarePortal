@@ -71,6 +71,14 @@ public sealed record SettingsPageStateModel(
         or SettingsPageState.CrashChoiceLocked or SettingsPageState.CrashChoiceUnreadable or SettingsPageState.CrashChoiceNewer;
 
     /// <summary>
+    /// The reason the Settings page writes under the beta switch while it is off (a disabled switch shows no tooltip), or
+    /// null: the switch works, or the open status bar already says exactly that sentence.
+    /// </summary>
+    /// <param name="statusBarClosed">The user closed the status bar, or it shows another sentence now.</param>
+    public string? BetaReasonLineKey(bool statusBarClosed = false) =>
+        CanToggleBeta || (!statusBarClosed && ShowStatusBanner && StatusKey == BetaDisabledReasonKey) ? null : BetaDisabledReasonKey;
+
+    /// <summary>
     /// The page showed its values while the settings file was locked, so they may be defaults, and the lock is over:
     /// every stored value has to be shown again, not only the crash switch.
     /// </summary>
