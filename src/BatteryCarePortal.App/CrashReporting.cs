@@ -17,6 +17,7 @@ internal static class CrashReporting
     private static readonly object Gate = new();
     private static IDisposable? _sdk;
     private static CrashReportRedactor? _redactor;
+    private static CrashPrivacy.CrashReportRedactor? _crashRedactor;
 
     public static bool IsRunning => _sdk is not null;
 
@@ -53,6 +54,7 @@ internal static class CrashReporting
     private static IDisposable Start()
     {
         _redactor = CrashReportRedactor.ForThisPc(AppContext.BaseDirectory);
+        _crashRedactor = CrashPrivacy.CrashReportRedactor.ForThisPc();
         return SentrySdk.Init(Configure);
     }
 
@@ -171,7 +173,7 @@ internal static class CrashReporting
 
     private static void Redact(SentryEvent evt)
     {
-        CrashReportRedactor r = _redactor!;
+        CrashPrivacy.CrashReportRedactor r = _crashRedactor!;
         evt.ServerName = null;
         evt.User.Username = null;
         evt.User.Email = null;
@@ -211,7 +213,7 @@ internal static class CrashReporting
             evt.SetTag(key, r.Redact(value) ?? string.Empty);
     }
 
-    private static void RedactFrames(CrashReportRedactor r, SentryStackTrace? stack)
+    private static void RedactFrames(CrashPrivacy.CrashReportRedactor r, SentryStackTrace? stack)
     {
         foreach (SentryStackFrame frame in stack?.Frames ?? [])
         {

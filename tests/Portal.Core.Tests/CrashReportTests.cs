@@ -163,4 +163,51 @@ public class CrashReportTests
     [InlineData("", "dev")]
     [InlineData("production", "dev")]
     public void ChannelIsNormalized(string input, string expected) => Assert.Equal(expected, CrashReportPolicy.NormalizeChannel(input));
+
+    [Theory]
+    [InlineData(@"Could not find file 'C:\Users\Someone\Documents\Bob's review.docx'", "Someone|Bob|review")]
+    [InlineData(@"Could not replace 'Bob's review.docx'", "Bob|review")]
+    [InlineData(@"Could not replace 'Plain review.docx'.", "Plain|review")]
+    [InlineData(@"Could not replace 'Bob's Ann's review.docx'", "Bob|Ann|review")]
+    [InlineData("Could not replace 'Bob\u2019s review.docx'", "Bob|review")]
+    [InlineData(@"Could not find file 'C:\Users\Someone\Documents\Bob's report'", "Someone|Bob|report")]
+    public void QuotedNamesWithAndWithoutApostrophesAreRedacted(string input, string forbidden)
+    {
+        string cleaned = Redactor.Redact(input)!;
+        foreach (string part in forbidden.Split('|'))
+            Assert.DoesNotContain(part, cleaned, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal(cleaned, Redactor.Redact(cleaned));
+    }
+
+    [Theory]
+    [InlineData("Could not load file or assembly 'Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed'. The system cannot find the file specified.")]
+    [InlineData("System.Text.Json.JsonException: The JSON value could not be converted to System.Int32. Path: $.a | LineNumber: 0 | BytePositionInLine: 12.")]
+    [InlineData("HRESULT: 0x8007000E, code 80070005 (E_ACCESSDENIED), Error -2147024891 at line 42:17")]
+    public void OrdinaryErrorTextsStayReadable(string input) => Assert.Equal(input, Redactor.Redact(input));
+
+    [Theory]
+    [InlineData(@"I opened C:\Users\Someone\Documents\Bob's review.docx and then the window went black", "Bob|review|Someone", "and then the window went black")]
+    [InlineData(@"I opened 'C:\Users\Someone\Documents\Bob's review.docx' and then the window went black", "Bob|review|Someone", "and then the window went black")]
+    [InlineData(@"C:\films\Plan v1.2 Anna Smith.mp4 would not open", "Plan|v1.2|Anna|Smith", "would not open")]
+    [InlineData(@"C:\films\St.John Smith.mp4 would not open", "John|Smith", "would not open")]
+    [InlineData(@"C:\films\Plan v.final Anna Smith.mp4 would not open", "Plan|final|Anna|Smith", "would not open")]
+    public void BreadcrumbRedactorKeepsWordsAfterKnownFileEnding(string input, string forbidden, string kept)
+    {
+        string cleaned = Redactor.Redact(input)!;
+        foreach (string part in forbidden.Split('|'))
+            Assert.DoesNotContain(part, cleaned, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains(kept, cleaned, StringComparison.Ordinal);
+        Assert.Equal(cleaned, Redactor.Redact(cleaned));
+    }
+
+    [Theory]
+    [InlineData(@"C:\films\Film.mp4 Anna Smith.mp4 would not open", "Film|Anna|Smith|would not open")]
+    [InlineData(@"C:\films\Anna old clips would not open", "Anna|old|clips|would not open")]
+    public void BreadcrumbRedactorDropsUncertainRestOfLine(string input, string forbidden)
+    {
+        string cleaned = Redactor.Redact(input)!;
+        foreach (string part in forbidden.Split('|'))
+            Assert.DoesNotContain(part, cleaned, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal(cleaned, Redactor.Redact(cleaned));
+    }
 }
