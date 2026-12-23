@@ -43,10 +43,13 @@ public sealed class ProcessWriteLockTests : IDisposable
         string tests = Path.Combine(ChargingPageRecoveryActionsTests.RepoRoot(), "tests", "Portal.Core.Tests");
         List<string> shared = Directory.EnumerateFiles(tests, "*.cs")
             .Where(f => Path.GetFileName(f) != "ProcessWriteLockTests.cs")
-            .Where(f => Regex.IsMatch(File.ReadAllText(f), @"new ChargeIntentStore\([\w.]+\)\)\s*[;,)]|ChargeWriteLock\.Process\b"))
+            .Where(f => Regex.IsMatch(WithoutQuotedText(File.ReadAllText(f)), @"new ChargeIntentStore\([\w.]+\)\)\s*[;,)]|ChargeWriteLock\.Process\b"))
             .Select(f => Path.GetFileName(f)!).ToList();
         Assert.True(shared.Count == 0, string.Join(", ", shared));
     }
+
+    /// <summary>A test that only looks for the lock's name in the app's source (in a quoted text) does not use the lock.</summary>
+    private static string WithoutQuotedText(string code) => Regex.Replace(code, @"""(?:[^""\\\r\n]|\\.)*""", "\"\"");
 
     /// <summary>The damaged-originals turn-off works while something else holds the process-wide lock (it was "Busy" before).</summary>
     [Fact]

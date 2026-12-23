@@ -194,7 +194,7 @@ public sealed class TrayLimitItemWriteTests
         Assert.DoesNotContain("support.CurrentLimit", app, StringComparison.Ordinal);
         Assert.Contains("TrayLimitItemState.TooltipKind(view.Kind, view.FirmwareLimit)", app, StringComparison.Ordinal);
         // A read that does not count turns the flyout's charge controls off, as it does the menu item.
-        Assert.Contains("_readSinceWrite = TrayReadRule.ReadAfterWrite(busy, busyNow, read) && writeEpoch == _writeEpoch;", flyout, StringComparison.Ordinal);
+        Assert.Contains("_readSinceWrite = ticket.ReadsLaptop && TrayReadRule.ReadAfterWrite(busy, busyNow, read) && writeEpoch == _writeEpoch;", flyout, StringComparison.Ordinal);
     }
 
     /// <summary>
