@@ -7,6 +7,7 @@ public enum SettingsPageState
     CheckingDevice,
     SaveFailed,
     CrashOffNotSaved,
+    CrashChoiceUnreadable,
     BetaActiveWithChanges,
     BetaActive,
     Customized,
@@ -67,7 +68,8 @@ public sealed record SettingsPageStateModel(
         string? loadError = null,
         string? saveError = null,
         bool crashOffNotSaved = false,
-        string? crashSaveError = null)
+        string? crashSaveError = null,
+        bool crashChoiceUnreadable = false)
     {
         if (!string.IsNullOrWhiteSpace(loadError))
         {
@@ -162,6 +164,33 @@ public sealed record SettingsPageStateModel(
                 PrimaryActionLabelKey: "CrashTryAgain",
                 PrimaryActionHelpKey: "CrashTryAgainHelp",
                 CanRunPrimaryAction: true,
+                PrimaryActionDisabledReasonKey: null,
+                CanEditAppearance: true,
+                AppearanceDisabledReasonKey: null,
+                CanResetAppearance: canReset,
+                ResetAppearanceDisabledReasonKey: resetDisabledReason,
+                CanEditNotifications: true,
+                NotificationsDisabledReasonKey: null,
+                CanToggleBeta: true,
+                BetaDisabledReasonKey: null,
+                CanEditCrashReporting: true,
+                CrashReportingDisabledReasonKey: null,
+                CanUseAboutActions: true);
+        }
+
+        if (crashChoiceUnreadable)
+        {
+            // The switch itself is the way to choose.
+            return new SettingsPageStateModel(
+                State: SettingsPageState.CrashChoiceUnreadable,
+                StatusKey: "CrashChoiceUnreadable",
+                ErrorDetail: null,
+                ShowStatusBanner: true,
+                StatusSeverity: SettingsStatusSeverity.Warning,
+                PrimaryAction: SettingsPrimaryAction.None,
+                PrimaryActionLabelKey: null,
+                PrimaryActionHelpKey: null,
+                CanRunPrimaryAction: false,
                 PrimaryActionDisabledReasonKey: null,
                 CanEditAppearance: true,
                 AppearanceDisabledReasonKey: null,

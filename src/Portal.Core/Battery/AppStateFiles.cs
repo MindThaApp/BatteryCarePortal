@@ -567,6 +567,18 @@ public sealed class ChargeIntentStore
 }
 
 /// <summary>Loads and saves <see cref="BatterySettings"/> in the app's own settings file.</summary>
+/// <summary>What the disk says about the user's crash report choice.</summary>
+public enum StoredCrashChoice
+{
+    /// <summary>Never chosen: no settings file and no copy of one, or a file without the value. Counts as on.</summary>
+    NeverChosen,
+    On,
+    Off,
+
+    /// <summary>A choice may have been made and cannot be read now. Nothing is sent.</summary>
+    Unreadable,
+}
+
 public sealed class BatterySettingsStore
 {
     public const string FileName = "battery-settings.json";
@@ -591,15 +603,57 @@ public sealed class BatterySettingsStore
 
     /// <summary>
     /// Never throws. A missing or unreadable file gives the defaults (beta opt-in off). A file from a newer version gives the
-    /// values this version understands, with the beta opt-in off.
+    /// values this version understands, with the beta opt-in off. Crash reports are off in the defaults unless the file is
+    /// missing on a first start (see <see cref="ReadCrashChoice"/>).
     /// </summary>
     public BatterySettings Load()
     {
         lock (_gate)
         {
-            Read(out BatterySettings? settings);
-            return settings ?? new BatterySettings().Normalize();
+            AtomicJsonFile.ReadStatus status = Read(out BatterySettings? settings);
+            return settings ?? Defaults(status);
         }
+    }
+
+    /// <summary>Never throws. Tells a choice that was never made from one that cannot be read.</summary>
+    public StoredCrashChoice ReadCrashChoice()
+    {
+        lock (_gate)
+        {
+            AtomicJsonFile.ReadStatus status = AtomicJsonFile.TryRead<BatterySettings>(Path, out _, out JsonObject? root);
+            if (status == AtomicJsonFile.ReadStatus.Missing)
+                return HasCopyBeside() ? StoredCrashChoice.Unreadable : StoredCrashChoice.NeverChosen;
+            bool readable = status == AtomicJsonFile.ReadStatus.Ok
+                || (status == AtomicJsonFile.ReadStatus.Newer && AtomicJsonFile.TryConvert<BatterySettings>(root) is not null);
+            if (!readable || root is null) return StoredCrashChoice.Unreadable;
+            if (!root.TryGetPropertyValue(nameof(BatterySettings.SendCrashReports), out JsonNode? value)) return StoredCrashChoice.NeverChosen;
+            return value?.GetValueKind() switch
+            {
+                System.Text.Json.JsonValueKind.True => StoredCrashChoice.On,
+                System.Text.Json.JsonValueKind.False => StoredCrashChoice.Off,
+                _ => StoredCrashChoice.Unreadable,
+            };
+        }
+    }
+
+    // A damaged or backup copy beside a missing file shows that there was a file before. A folder that cannot be listed
+    // counts the same.
+    private bool HasCopyBeside()
+    {
+        string folder = System.IO.Path.GetDirectoryName(System.IO.Path.GetFullPath(Path))!;
+        try
+        {
+            return Directory.Exists(folder)
+                && Directory.EnumerateFiles(folder, FileName + ".*").Any(f => !string.Equals(System.IO.Path.GetFileName(f), FileName, StringComparison.OrdinalIgnoreCase));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return true; }
+    }
+
+    private BatterySettings Defaults(AtomicJsonFile.ReadStatus status)
+    {
+        BatterySettings settings = new BatterySettings().Normalize();
+        if (status != AtomicJsonFile.ReadStatus.Missing || HasCopyBeside()) settings.SendCrashReports = false;
+        return settings;
     }
 
     /// <summary>
@@ -613,7 +667,7 @@ public sealed class BatterySettingsStore
             return Read(out BatterySettings? settings) switch
             {
                 AtomicJsonFile.ReadStatus.Ok => settings!,
-                AtomicJsonFile.ReadStatus.Missing => new BatterySettings().Normalize(),
+                AtomicJsonFile.ReadStatus.Missing => Defaults(AtomicJsonFile.ReadStatus.Missing),
                 _ => settings ?? _lastGood?.Clone().Normalize() ?? Quiet(),
             };
         }
@@ -645,7 +699,8 @@ public sealed class BatterySettingsStore
                 status = Read(out settings);
             }
             if (status is AtomicJsonFile.ReadStatus.Locked or AtomicJsonFile.ReadStatus.Newer) throw new StateFileProtectedException(status);
-            if (status != AtomicJsonFile.ReadStatus.Ok) settings = new BatterySettings().Normalize();
+            // Damaged, or missing with a copy beside it: crash reports are stored as off unless this change turns them on.
+            if (status != AtomicJsonFile.ReadStatus.Ok) settings = Defaults(status);
 
             change(settings!);
             if (status == AtomicJsonFile.ReadStatus.Damaged)

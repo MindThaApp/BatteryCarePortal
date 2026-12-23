@@ -99,6 +99,7 @@ public sealed partial class SettingsPage : Page
             NotifyPlugInSwitch.IsOn = settings.NotifyPlugIn;
             NotifyPlugInSwitch.Header = string.Format(Strings.Get("SettingsNotifyPlugIn"), settings.LowReminderPercent);
             NotifyTopUpSwitch.IsOn = settings.NotifyTopUpFinished;
+            AppServices.CrashChoice.Note(AppServices.Settings.ReadCrashChoice());
             CrashSwitch.IsOn = AppServices.CrashChoice.Shown(settings.SendCrashReports);
             ShowAppearance(settings.Appearance);
         }
@@ -128,7 +129,8 @@ public sealed partial class SettingsPage : Page
             loadError: _loadError,
             saveError: _saveError,
             crashOffNotSaved: AppServices.CrashChoice.State == CrashChoiceState.OffNotSaved,
-            crashSaveError: AppServices.CrashChoice.Error);
+            crashSaveError: AppServices.CrashChoice.Error,
+            crashChoiceUnreadable: AppServices.CrashChoice.Unreadable);
         _stateModel = model;
 
         ApplyControlState(ThemeCombo, model.CanEditAppearance, model.AppearanceDisabledReasonKey);
@@ -152,9 +154,10 @@ public sealed partial class SettingsPage : Page
             _ => InfoBarSeverity.Informational,
         };
         string statusText = Strings.Get(model.StatusKey);
-        if (model.State == SettingsPageState.CrashOffNotSaved)
+        bool crashNotice = model.State is SettingsPageState.CrashOffNotSaved or SettingsPageState.CrashChoiceUnreadable;
+        if (crashNotice)
         {
-            // The sentence stands as it is; the technical reason follows it. Both can be selected.
+            // The sentence stands as it is; a technical reason follows it. Both can be selected.
             StatusInfo.Message = string.Empty;
             StatusInfo.Content = CrashNotice.Text(statusText, model.ErrorDetail);
         }
@@ -165,8 +168,8 @@ public sealed partial class SettingsPage : Page
                 ? string.Format(statusText, detail)
                 : statusText;
         }
-        // The way to save again stays in view while the choice is unsaved.
-        StatusInfo.IsClosable = model.State != SettingsPageState.CrashOffNotSaved;
+        // What is true about crash reports, and the way to save again, stay in view.
+        StatusInfo.IsClosable = !crashNotice;
 
         if (model.PrimaryAction == SettingsPrimaryAction.RetryCrashSave)
         {

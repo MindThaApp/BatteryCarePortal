@@ -1,3 +1,5 @@
+using Portal.Core.Battery;
+
 namespace Portal.Core.Services;
 
 /// <summary>Whether what the user last chose for crash reports is what is stored.</summary>
@@ -23,8 +25,19 @@ public sealed class CrashReportChoice(Action<bool> apply, Action<bool> save)
     /// <summary>The technical reason of the last failed save.</summary>
     public string? Error { get; private set; }
 
+    /// <summary>The stored choice could not be read in this run and the user has not chosen since.</summary>
+    public bool Unreadable { get; private set; }
+
     /// <summary>What the switch shows, given the stored value.</summary>
-    public bool Shown(bool stored) => State != CrashChoiceState.OffNotSaved && stored;
+    public bool Shown(bool stored) => State != CrashChoiceState.OffNotSaved && !Unreadable && stored;
+
+    /// <summary>Takes in what was read from disk. A choice that cannot be read stops reporting; nothing is stored.</summary>
+    public void Note(StoredCrashChoice stored)
+    {
+        if (stored != StoredCrashChoice.Unreadable) return;
+        apply(false);
+        Unreadable = true;
+    }
 
     public void Set(bool on)
     {
@@ -42,6 +55,7 @@ public sealed class CrashReportChoice(Action<bool> apply, Action<bool> save)
             return;
         }
         State = CrashChoiceState.AsStored;
+        Unreadable = false;
         Error = null;
         if (on) apply(true);
     }

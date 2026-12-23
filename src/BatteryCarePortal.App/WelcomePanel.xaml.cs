@@ -133,6 +133,7 @@ public sealed partial class WelcomePanel : UserControl
         _ring.Set(snap.Percent, null, snap.IsCharging);
         BatterySettings settings = AppServices.Settings.Load();
         NotifySwitch.IsOn = settings.NotifyWhenLimitReached || settings.NotifyPlugIn || settings.NotifyTopUpFinished;
+        AppServices.CrashChoice.Note(AppServices.Settings.ReadCrashChoice());
         CrashSwitch.IsOn = AppServices.CrashChoice.Shown(settings.SendCrashReports);
         ShowCrashChoice();
         await LoadStartupStateAsync();
@@ -599,14 +600,14 @@ public sealed partial class WelcomePanel : UserControl
         ShowCrashChoice();
     }
 
-    // Shows what is true after a change that could not be saved, and the way to save again.
+    // Shows what is true when the choice could not be saved or read.
     private void ShowCrashChoice()
     {
         CrashReportChoice choice = AppServices.CrashChoice;
         CrashInfo.IsOpen = false;
         CrashInfo.ActionButton = null;
         CrashInfo.Content = null;
-        if (choice.State == CrashChoiceState.AsStored) return;
+        if (choice.State == CrashChoiceState.AsStored && !choice.Unreadable) return;
         SetCrashTickQuietly(choice.Shown(AppServices.Settings.Load().SendCrashReports));
         CrashInfo.Severity = InfoBarSeverity.Error;
         if (choice.State == CrashChoiceState.OffNotSaved)
@@ -619,9 +620,14 @@ public sealed partial class WelcomePanel : UserControl
                 ShowCrashChoice();
             });
         }
-        else
+        else if (choice.State == CrashChoiceState.OnNotSaved)
         {
             CrashInfo.Content = CrashNotice.Text(string.Format(Strings.Get("SettingsStateSaveFailed"), choice.Error), null);
+        }
+        else
+        {
+            CrashInfo.Severity = InfoBarSeverity.Warning;
+            CrashInfo.Content = CrashNotice.Text(Strings.Get("CrashChoiceUnreadable"), null);
         }
         CrashInfo.IsOpen = true;
     }

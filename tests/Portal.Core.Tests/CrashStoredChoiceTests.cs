@@ -1,0 +1,138 @@
+using Portal.Core.Battery;
+using Portal.Core.Services;
+using Xunit;
+
+namespace Portal.Core.Tests;
+
+/// <summary>A choice that was never made counts as on; one that cannot be read sends nothing.</summary>
+public sealed class CrashStoredChoiceTests : IDisposable
+{
+    private readonly string _folder = Path.Combine(Path.GetTempPath(), "bcp-choice-" + Guid.NewGuid().ToString("N"));
+    private readonly BatterySettingsStore _store;
+
+    public CrashStoredChoiceTests()
+    {
+        Directory.CreateDirectory(_folder);
+        _store = new BatterySettingsStore(_folder, sleep: _ => { });
+    }
+
+    // Only the folder this test made.
+    public void Dispose() => Directory.Delete(_folder, recursive: true);
+
+    [Fact]
+    public void A_first_start_counts_as_never_chosen_and_on()
+    {
+        Assert.Equal(StoredCrashChoice.NeverChosen, _store.ReadCrashChoice());
+        Assert.True(_store.Load().SendCrashReports);
+        Assert.True(_store.LoadLastGood().SendCrashReports);
+    }
+
+    [Theory]
+    [InlineData("""{"Limit":80}""", StoredCrashChoice.NeverChosen, true)]
+    [InlineData("""{"SendCrashReports":true}""", StoredCrashChoice.On, true)]
+    [InlineData("""{"SendCrashReports":false}""", StoredCrashChoice.Off, false)]
+    [InlineData("""{"SendCrashReports":"yes"}""", StoredCrashChoice.Unreadable, false)]
+    [InlineData("""{"SendCrashReports":null}""", StoredCrashChoice.Unreadable, false)]
+    [InlineData("""{"SendCrashReports":tr""", StoredCrashChoice.Unreadable, false)]
+    [InlineData("", StoredCrashChoice.Unreadable, false)]
+    [InlineData("not json", StoredCrashChoice.Unreadable, false)]
+    public void The_file_is_read_as_it_stands(string content, StoredCrashChoice expected, bool sends)
+    {
+        File.WriteAllText(_store.Path, content);
+
+        Assert.Equal(expected, _store.ReadCrashChoice());
+        Assert.Equal(sends, _store.Load().SendCrashReports);
+        Assert.Equal(sends, _store.LoadLastGood().SendCrashReports);
+    }
+
+    [Fact]
+    public void A_locked_file_is_unreadable()
+    {
+        File.WriteAllText(_store.Path, """{"SendCrashReports":true}""");
+        using var held = new FileStream(_store.Path, FileMode.Open, FileAccess.Read, FileShare.None);
+
+        Assert.Equal(StoredCrashChoice.Unreadable, _store.ReadCrashChoice());
+        Assert.False(_store.Load().SendCrashReports);
+    }
+
+    [Theory]
+    [InlineData(".corrupt-20260101T000000Z")]
+    [InlineData(".bak")]
+    public void A_missing_file_with_a_copy_beside_it_is_unreadable(string suffix)
+    {
+        File.WriteAllText(_store.Path + suffix, "{");
+
+        Assert.Equal(StoredCrashChoice.Unreadable, _store.ReadCrashChoice());
+        Assert.False(_store.Load().SendCrashReports);
+        Assert.False(_store.LoadLastGood().SendCrashReports);
+    }
+
+    [Fact]
+    public void Another_change_to_a_damaged_file_stores_crash_reports_as_off()
+    {
+        File.WriteAllText(_store.Path, "{ not json");
+
+        _store.Update(s => s.NotifyPlugIn = false);
+
+        Assert.Equal(StoredCrashChoice.Off, _store.ReadCrashChoice());
+        Assert.False(_store.Load().NotifyPlugIn);
+    }
+
+    [Fact]
+    public void Turning_reports_on_over_a_damaged_file_counts_at_once()
+    {
+        File.WriteAllText(_store.Path, "{ not json");
+
+        _store.Update(s => s.SendCrashReports = true);
+
+        Assert.Equal(StoredCrashChoice.On, _store.ReadCrashChoice());
+    }
+
+    [Fact]
+    public void An_unreadable_choice_stops_reporting_stores_nothing_and_lasts_until_the_user_chooses()
+    {
+        var steps = new List<string>();
+        var choice = new CrashReportChoice(on => steps.Add(on ? "start" : "stop"), on => steps.Add(on ? "save on" : "save off"));
+
+        choice.Note(StoredCrashChoice.Unreadable);
+        // A later read of a file another change has rewritten does not count as the user's choice.
+        choice.Note(StoredCrashChoice.Off);
+
+        Assert.Equal(["stop"], steps);
+        Assert.True(choice.Unreadable);
+        Assert.False(choice.Shown(stored: true));
+
+        choice.Set(true);
+
+        Assert.Equal(["stop", "save on", "start"], steps);
+        Assert.False(choice.Unreadable);
+        Assert.True(choice.Shown(stored: true));
+    }
+
+    [Theory]
+    [InlineData(StoredCrashChoice.NeverChosen)]
+    [InlineData(StoredCrashChoice.On)]
+    [InlineData(StoredCrashChoice.Off)]
+    public void A_readable_choice_changes_nothing(StoredCrashChoice stored)
+    {
+        var steps = new List<string>();
+        var choice = new CrashReportChoice(on => steps.Add("apply"), on => steps.Add("save"));
+
+        choice.Note(stored);
+
+        Assert.Empty(steps);
+        Assert.False(choice.Unreadable);
+    }
+
+    [Fact]
+    public void The_settings_page_says_why_nothing_is_sent()
+    {
+        SettingsPageStateModel model = SettingsPageStateModel.Build(crashChoiceUnreadable: true);
+
+        Assert.Equal(SettingsPageState.CrashChoiceUnreadable, model.State);
+        Assert.Equal("CrashChoiceUnreadable", model.StatusKey);
+        Assert.True(model.ShowStatusBanner);
+        Assert.Equal(SettingsPrimaryAction.None, model.PrimaryAction);
+        Assert.True(model.CanEditCrashReporting);
+    }
+}
