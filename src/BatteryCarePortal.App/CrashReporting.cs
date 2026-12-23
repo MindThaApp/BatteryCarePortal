@@ -173,8 +173,7 @@ internal static class CrashReporting
     {
         CrashReportRedactor r = _redactor!;
         evt.ServerName = null;
-        evt.User.Username = null;
-        evt.User.Email = null;
+        CrashEventData.Strip(evt);
         // An explicit placeholder stops the server inferring a location from the sending connection.
         evt.User.IpAddress = "0.0.0.0";
         evt.Contexts.Device.Name = null;
