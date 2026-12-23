@@ -100,7 +100,8 @@ public sealed class ElevationService
     /// <summary>The exit code decides success and whether a write can have started; the pipe adds the details.</summary>
     private static BatteryWritePlanResult Interpret(string? json, int exitCode)
     {
-        bool noWriteStarted = exitCode is BatteryWritePlanScript.ExitFailedBeforeWrite or BatteryWritePlanScript.ExitCheckFailed;
+        bool noWriteStarted = exitCode is BatteryWritePlanScript.ExitFailedBeforeWrite or BatteryWritePlanScript.ExitCheckFailed or BatteryWritePlanScript.ExitExpired;
+        bool expired = exitCode == BatteryWritePlanScript.ExitExpired;
         BatteryWritePlanResult? reported = null;
         try
         {
@@ -115,6 +116,7 @@ public sealed class ElevationService
             {
                 Ok = false,
                 WritesAttempted = !noWriteStarted,
+                Expired = expired,
                 Message = $"The administrator helper ended with code {exitCode}.",
             };
         }
@@ -122,6 +124,7 @@ public sealed class ElevationService
         {
             Ok = reported.Ok && exitCode == 0,
             Cancelled = false,
+            Expired = expired && !reported.WritesAttempted,
             WritesAttempted = reported.WritesAttempted || !noWriteStarted,
         };
     }

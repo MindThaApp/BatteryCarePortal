@@ -207,8 +207,10 @@ public abstract class ChargeLimitBackendBase : IChargeLimitBackend
             return BackendWriteResult.FailBeforeWrite("This change cannot be read back from the firmware, so it was not made.") with { Refusal = WriteRefusal.NoReadBack };
         if (!allowPrompt) return BackendWriteResult.ElevationNeeded();
         if (mayStartWrite?.Invoke() == false) return BackendWriteResult.TooLate();
-        BatteryWritePlanResult result = await Executor.ExecuteAsync(plan, cancellationToken).ConfigureAwait(false);
+        // The helper's own checks can hang too, after the approval: it asks once more itself, right before its first write.
+        BatteryWritePlanResult result = await Executor.ExecuteAsync(plan.WithDeadline(Time.GetUtcNow()), cancellationToken).ConfigureAwait(false);
         if (result.Cancelled) return BackendWriteResult.UserCancelled();
+        if (result is { Expired: true, WritesAttempted: false }) return BackendWriteResult.TooLate();
         ChargeLimitState readBack = GetState();
         if (!result.Ok)
         {

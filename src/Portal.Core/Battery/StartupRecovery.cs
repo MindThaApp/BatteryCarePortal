@@ -12,6 +12,8 @@ public enum ReapplyNotice
     StateFileLocked,
     /// <summary>A saved state file comes from a newer version; the Charging page offers the update.</summary>
     StateFileNewer,
+    /// <summary>The limit is off and nothing proves that it was ever set; the Charging page offers to turn it on again.</summary>
+    WrittenNotKnown,
 }
 
 /// <summary>Shows each problem once: every wake finds the same one again, and only a different or new outcome is news.</summary>
@@ -53,13 +55,15 @@ public static class StartupRecovery
     /// </summary>
     public static bool NeedsUserNotice(ChargeActionResult result) =>
         !result.WillRetry && result.Status is ChargeActionStatus.NeedsElevation or ChargeActionStatus.Failed or ChargeActionStatus.ReadBackMismatch
-            or ChargeActionStatus.OriginalsUnavailable;
+            or ChargeActionStatus.OriginalsUnavailable
+        // Not known, and the laptop says it is off. A laptop that cannot be read is read again; the page shows it meanwhile.
+        || result is { WillRetry: false, Status: ChargeActionStatus.WrittenNotKnown, State.Limit: 100 };
 
     public static ReapplyNotice CauseOf(ChargeActionResult result) => result.SavedState switch
     {
         IntentFileState.Unusable => ReapplyNotice.OriginalsUnusable,
         IntentFileState.Locked => ReapplyNotice.StateFileLocked,
         IntentFileState.Newer => ReapplyNotice.StateFileNewer,
-        _ => ReapplyNotice.LimitOff,
+        _ => result.Status == ChargeActionStatus.WrittenNotKnown ? ReapplyNotice.WrittenNotKnown : ReapplyNotice.LimitOff,
     };
 }

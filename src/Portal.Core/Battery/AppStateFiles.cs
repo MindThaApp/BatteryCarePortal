@@ -517,6 +517,34 @@ public sealed record ChargeIntent
     /// <summary>A re-apply was attempted and failed. It is never retried automatically; the user puts the limit back.</summary>
     public bool ReapplyFailed { get; init; }
     public DateTimeOffset UpdatedUtc { get; init; }
+
+    /// <summary>
+    /// The limit the laptop confirmed for this record: saved only after a write that was read back, or after a reading that
+    /// showed it. Null while the limit was only asked for. An unattended re-apply never writes a limit without this proof.
+    /// </summary>
+    public int? WrittenLimit { get; init; }
+
+    /// <summary>
+    /// The <see cref="UpdatedUtc"/> of the save that <see cref="WrittenLimit"/> belongs to. An older version of the app does
+    /// not know these two fields: it keeps or drops them but changes <see cref="UpdatedUtc"/>, so after its save they no
+    /// longer count and the record is "not known if written" again.
+    /// </summary>
+    public DateTimeOffset? MarkedUtc { get; init; }
+
+    /// <summary>The laptop confirmed exactly this limit for exactly this record.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool IsWritten => LimitOn && WrittenLimit == Limit && MarkedUtc == UpdatedUtc;
+
+    /// <summary>
+    /// The limit is known to have been written: confirmed (<see cref="IsWritten"/>), or a top-up runs, which every version
+    /// starts only while the laptop reports the app's own limit.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool IsProven => LimitOn && (IsWritten || TopUpActive);
+
+    /// <summary>Without the fields of an earlier save (see <see cref="MarkedUtc"/>), so a later save never makes them count again.</summary>
+    public ChargeIntent WithoutStaleMarks() =>
+        MarkedUtc == UpdatedUtc ? this : this with { WrittenLimit = null, MarkedUtc = null };
 }
 
 public sealed class ChargeIntentStore
@@ -544,6 +572,19 @@ public sealed class ChargeIntentStore
         {
             try { AtomicJsonFile.Write(Path, intent); return true; }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return false; }
+        }
+    }
+
+    /// <summary>
+    /// Changes the saved intent in one step: <paramref name="change"/> gets what the file holds now and returns what to save,
+    /// or null to leave it. False when nothing was saved.
+    /// </summary>
+    public bool TryUpdate(Func<ChargeIntent, ChargeIntent?> change)
+    {
+        lock (_gate)
+        {
+            return AtomicJsonFile.TryRead(Path, out ChargeIntent? intent) == AtomicJsonFile.ReadStatus.Ok
+                && change(intent!) is { } next && TrySave(next);
         }
     }
 

@@ -15,6 +15,37 @@ public sealed record BatteryWritePlan
     public List<BatteryWriteCheck> Checks { get; init; } = new();
     public List<BatteryWriteStep> Steps { get; init; } = new();
 
+    /// <summary>
+    /// The latest time (UTC, Unix milliseconds) at which the helper may start the plan's first write. The helper asks after
+    /// its last read, right before that write; past it, or without it, it writes nothing and ends as "expired".
+    /// </summary>
+    public long? DeadlineUnixMs { get; init; }
+
+    /// <summary>How long the helper's own checks may take from its start to its first write.</summary>
+    public long MaxCheckMs { get; init; }
+
+    /// <summary>
+    /// How long the user may take to answer the administrator prompt. Windows ends an unanswered prompt after about two
+    /// minutes; the user is at the PC and confirms the change there, so this time is not counted against the click.
+    /// </summary>
+    public static readonly TimeSpan ApprovalTime = TimeSpan.FromMinutes(2);
+
+    /// <summary>
+    /// Once approved, the helper must reach its first write within this time (its checks can hang like the app's reads). A
+    /// cold start loads WMI and compiles its device call, so it is longer than <see cref="ChargeWriteLock.ClickValidFor"/>.
+    /// </summary>
+    public static readonly TimeSpan HelperCheckTime = TimeSpan.FromSeconds(20);
+
+    /// <summary>For a clock that Windows corrects between the app's and the helper's reading of it.</summary>
+    public static readonly TimeSpan ClockSkew = TimeSpan.FromSeconds(5);
+
+    /// <summary>The plan as it is handed to the helper at <paramref name="now"/>.</summary>
+    public BatteryWritePlan WithDeadline(DateTimeOffset now) => this with
+    {
+        DeadlineUnixMs = (now + ApprovalTime + HelperCheckTime + ClockSkew).ToUnixTimeMilliseconds(),
+        MaxCheckMs = (long)HelperCheckTime.TotalMilliseconds,
+    };
+
     /// <summary>True when the plan writes something and every write step is followed by a read-back step before the next write.</summary>
     public bool EveryWriteIsVerified()
     {
@@ -103,6 +134,8 @@ public sealed record BatteryWritePlanResult
     public bool Cancelled { get; init; }
     /// <summary>False only when the helper is known to have stopped before its first write step (checks failed, never started).</summary>
     public bool WritesAttempted { get; init; } = true;
+    /// <summary>The helper reached its first write too late (<see cref="BatteryWritePlan.DeadlineUnixMs"/>) and wrote nothing.</summary>
+    public bool Expired { get; init; }
 }
 
 public interface IBatteryWriteExecutor
@@ -133,9 +166,10 @@ public sealed class ElevatedBatteryWriteExecutor : IBatteryWriteExecutor
 /// </summary>
 public static class BatteryWritePlanScript
 {
-    /// <summary>Exit codes: 0 done; 1 failed after a write step started; 2 failed before any write; 3 a check refused; 10 + n step n failed.</summary>
+    /// <summary>Exit codes: 0 done; 1 failed after a write step started; 2 failed before any write; 3 a check refused; 4 too late for the first write, nothing written; 10 + n step n failed.</summary>
     public const int ExitFailedBeforeWrite = 2;
     public const int ExitCheckFailed = 3;
+    public const int ExitExpired = 4;
 
     public static string Build(BatteryWritePlan plan, string pipeName)
     {
@@ -154,7 +188,9 @@ $plan = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('{PLAN}')) |
 $pipeName = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('{PIPE}'))
 $script:readBack = $null
 $script:wrote = $false
+$script:expired = $false
 $script:n = -1
+$script:watch = [System.Diagnostics.Stopwatch]::StartNew()
 $script:work = $null
 function Save([bool]$ok, [int]$step, [string]$msg) {
   try {
@@ -164,6 +200,20 @@ function Save([bool]$ok, [int]$step, [string]$msg) {
     try { $pipe.Connect(5000); $pipe.Write($bytes, 0, $bytes.Length); $pipe.Flush() } finally { $pipe.Dispose() }
   } catch { }
 }
+function Get-UtcMs { [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() }
+function Get-RunMs { $script:watch.ElapsedMilliseconds }
+# Called right before every write, after every read. Only the first write can come too late: once one was made, the rest
+# of the plan (its other values and read-backs) follows, so nothing is left half done.
+function Start-Write {
+  if (-not $script:wrote) {
+    if ($null -eq $plan.DeadlineUnixMs -or (Get-UtcMs) -gt [long]$plan.DeadlineUnixMs -or (Get-RunMs) -gt [long]$plan.MaxCheckMs) {
+      $script:expired = $true
+      throw "The laptop was not ready in time, so nothing was changed."
+    }
+  }
+  $script:wrote = $true
+}
+function Get-FailCode { if ($script:expired) { 4 } elseif ($script:wrote) { 1 } else { 2 } }
 function New-AdminOnlyAcl {
   $acl = New-Object System.Security.AccessControl.DirectorySecurity
   $admins = New-Object System.Security.Principal.SecurityIdentifier('S-1-5-32-544')
@@ -232,10 +282,10 @@ function Invoke-Plan {
         if ($s.OnInstance) {
           $inst = @(Get-CimInstance -Namespace $s.Namespace -ClassName $s.ClassName) | Select-Object -First 1
           if ($null -eq $inst) { Save $false $n "$($s.ClassName) was not found."; return (10 + $n) }
-          $script:wrote = $true
+          Start-Write
           $r = Invoke-CimMethod -InputObject $inst -MethodName $s.MethodName -Arguments $a
         } else {
-          $script:wrote = $true
+          Start-Write
           $r = Invoke-CimMethod -Namespace $s.Namespace -ClassName $s.ClassName -MethodName $s.MethodName -Arguments $a
         }
         if ($s.SuccessProperty) {
@@ -245,7 +295,7 @@ function Invoke-Plan {
       }
       'DeviceIoControl' {
         Use-Ioctl
-        $script:wrote = $true
+        Start-Write
         [void][PbcBatteryIoctl]::Send([string]$s.DevicePath, [uint32]$s.IoControlCode, [uint32]$s.InputValue)
       }
       'VerifyDeviceIoControlBit' {
@@ -293,7 +343,7 @@ try {
   $code = [int](@(Invoke-Plan) | Select-Object -Last 1)
 } catch {
   Save $false $script:n $_.Exception.Message
-  $code = if ($script:wrote) { 1 } else { 2 }
+  $code = Get-FailCode
 } finally {
   # Only the one folder this run created.
   if ($script:work) { Remove-Item -LiteralPath $script:work -Recurse -Force -ErrorAction SilentlyContinue }

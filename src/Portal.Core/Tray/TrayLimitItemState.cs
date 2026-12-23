@@ -97,6 +97,7 @@ public sealed class TrayLimitItemState
     /// </summary>
     public static ChargeStatusKind TooltipKind(ChargeStatusKind status, int? firmwareLimit) =>
         firmwareLimit is null && status is ChargeStatusKind.ChangedElsewhere or ChargeStatusKind.ReapplyFailed or ChargeStatusKind.NeedsReapply
+            or ChargeStatusKind.WrittenNotKnown
             ? ChargeStatusKind.Unreadable
             : status;
 }

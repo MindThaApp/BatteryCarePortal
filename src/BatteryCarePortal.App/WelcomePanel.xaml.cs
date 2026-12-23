@@ -138,22 +138,24 @@ public sealed partial class WelcomePanel : UserControl
 
         // Read only: the value the button would use. Nothing is written here.
         _preferredLimit = null;
+        _limitUnreadable = false;
         ChargeStatusView status = await Task.Run(() => ChargeStatusView.Build(null, false));
         // The welcome has no Check again button, so a cause whose Charging-page sentence names one gets the welcome's own text.
         string welcomeKey = WelcomePanelStateModel.SavedStateTextKey(status.Kind);
         _savedStateProblem = status.SavedStateUsable ? null
             : welcomeKey == ChargeStatusSentence.ResourceKey(status.Kind) ? status.Sentence : Strings.Get(welcomeKey);
         if (OffersLimit && AppServices.Charge is { } controller)
-            _preferredLimit = await Task.Run<int?>(() =>
+            (_preferredLimit, _limitUnreadable) = await Task.Run<(int?, bool)>(() =>
             {
-                try { return ChargeLimitChoice.PreferredValue(controller.Capabilities, controller.ReadState(), controller.LoadIntent()); }
-                catch (Exception) { return null; }
+                try { return WelcomePanelStateModel.LimitToOffer(controller.Capabilities, controller.ReadState(), controller.LoadIntent()); }
+                catch (Exception) { return (null, true); }
             });
+        ActionButton.Content = _preferredLimit is int offered ? string.Format(Strings.Get("FirstRunLimitTurnOnAt"), offered) : Strings.Get("FirstRunLimitTurnOn");
 
         DeviceText.Text = DeviceNameText.Join(support.Device.Manufacturer, support.Device.Family.Length > 0 ? support.Device.Family : support.Device.Model);
         DeviceText.Visibility = DeviceText.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
         DetailText.Text = Strings.Get("SupportState" + support.State) + ". " + (_savedStateProblem ?? Strings.Get("FirstRunAction" + _plan.Action));
-        UnavailableText.Text = _savedStateProblem ?? Strings.Get("FirstRunAction" + _plan.Action);
+        UnavailableText.Text = _savedStateProblem ?? (_limitUnreadable ? Strings.Get("WelcomeLimitUnreadable") : Strings.Get("FirstRunAction" + _plan.Action));
         Show();
     }
 
@@ -176,7 +178,8 @@ public sealed partial class WelcomePanel : UserControl
         StartupState: MapStartupState(_startupState),
         HasChargeController: AppServices.Charge is not null,
         SavedStateUsable: _savedStateProblem is null,
-        CheckRun: AppComposition.IsCheckRun));
+        CheckRun: AppComposition.IsCheckRun,
+        LimitUnreadable: _limitUnreadable));
 
     private async Task LoadStartupStateAsync()
     {
@@ -190,6 +193,9 @@ public sealed partial class WelcomePanel : UserControl
 
     /// <summary>Why the saved charge settings stop every change, or null.</summary>
     private string? _savedStateProblem;
+
+    /// <summary>The laptop's limit could not be read and the app knows none of its own: no value is offered.</summary>
+    private bool _limitUnreadable;
 
     private bool OffersLimit => _plan.OffersChargeLimit && _savedStateProblem is null;
 
@@ -448,9 +454,10 @@ public sealed partial class WelcomePanel : UserControl
         try
         {
             // Numbered on the click: the controller never writes it after a newer change from any surface.
-            // The value is read by the controller under the write lock, never here before it.
+            // Writes exactly the value the button names.
             long number = controller.IssueChange();
-            ChargeActionResult result = await Task.Run(() => ChargeClicks.WelcomeTurnOn(controller, number));
+            int? shown = _preferredLimit;
+            ChargeActionResult result = await Task.Run(() => ChargeClicks.WelcomeTurnOn(controller, number, shown));
             if (result.Succeeded)
             {
                 _limitDone = true;

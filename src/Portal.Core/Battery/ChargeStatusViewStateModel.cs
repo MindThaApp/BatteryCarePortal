@@ -80,7 +80,9 @@ public static class ChargeStatusViewStateModel
             IntentState = input.IntentState,
             OriginalsState = input.OriginalsState,
             ManagedLimitOn = managed,
-            NeedsReapply = input.Intent?.NeedsReapply ?? false,
+            // Only a limit that is known to have been written is put back by itself.
+            NeedsReapply = input.Intent is { NeedsReapply: true, IsProven: true },
+            WrittenNotKnown = managed && !input.Intent!.IsProven && input.FirmwareLimit != input.Intent.Limit,
             ReapplyFailed = input.Intent?.ReapplyFailed ?? false,
             TopUpActive = input.Intent?.TopUpActive ?? false,
             LastReapply = input.Intent is { Managed: true } ? input.LastReapplyStatus : null,
@@ -120,7 +122,7 @@ public static class ChargeStatusViewStateModel
         bool canStopTopUp)
     {
         bool usesTopUpFormat = kind == ChargeStatusKind.TopUp && intent is not null;
-        int displayLimit = usesTopUpFormat ? intent!.Limit : limit ?? 0;
+        int displayLimit = intent is not null && kind is ChargeStatusKind.TopUp or ChargeStatusKind.WrittenNotKnown ? intent!.Limit : limit ?? 0;
         return new ChargeStatusViewState(
             Kind: kind,
             Limit: limit,

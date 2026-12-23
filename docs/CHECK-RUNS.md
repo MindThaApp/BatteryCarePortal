@@ -55,6 +55,26 @@ The test `CheckRunLaunchHardeningTests` reads these exact start files.
 **Reset app state** is shown only in the damaged and originals states, where it can work; with usable files it is
 never offered.
 
+## Opening the tray flyout
+
+A check run has no tray icon. Add `--open-tray-flyout` to `--check-run --data-root=<folder>` and the flyout opens by
+itself about three seconds after the start, off-screen and without taking the focus. The check-run log then has a line
+with its size and one with its state (`tray flyout state: ...`). The switch works only with `--check-run`, its own data
+root and the simulated battery; a normal start and a link ignore it.
+
+With the start file `{ "Version": 1, "LimitReadable": false }` and no other state file the flyout shows the state
+"Not known": the cause, no limit switch, and **Try again**, which only reads the laptop again.
+
+## A limit that is not known to have been set
+
+The app puts a limit back by itself only when it knows that the laptop took it: `charge-intent.json` then holds
+`WrittenLimit` with the same value as `Limit`, and `MarkedUtc` with the same time as `UpdatedUtc`. A file without them
+(an older version saved it, or the app ended before the laptop confirmed the limit) is only compared with the laptop. When
+the laptop reports that limit, the app adds the two fields. Otherwise it writes nothing, and the Charging page says that
+it is not known whether the limit was set and offers **Turn on again**. To see it, put
+`{ "Version": 1, "BackendId": "fake", "Managed": true, "LimitOn": true, "Limit": 80 }` and the valid
+`charge-originals.json` from the first table into an empty data root.
+
 ## Making the locked state
 
 Deny read access to the file for your own account with the script, never with a hand-typed `icacls` command:

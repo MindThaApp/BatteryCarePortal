@@ -13,6 +13,8 @@ public enum TrayFlyoutState
     WriteGated,
     /// <summary>A saved charge state file is locked, damaged, newer or has lost the originals: no charge change works.</summary>
     SavedStateBlocked,
+    /// <summary>The laptop's limit could not be read: neither on nor off is known, so nothing here changes it.</summary>
+    LimitUnreadable,
     TopUpRunning,
     LimitOn,
     LimitOff,
@@ -26,6 +28,8 @@ public enum TrayFlyoutPrimaryAction
     DoneEditing,
     ToggleLimit,
     StopTopUp,
+    /// <summary>Read the laptop again. Never writes.</summary>
+    ReadAgain,
 }
 
 /// <summary>
@@ -56,6 +60,12 @@ public sealed record TrayFlyoutStateModel(
     bool CanOpenApp,
     bool ShowBusyIndicator)
 {
+    /// <summary>The limit switch is shown: only while it can show a limit the laptop reported (a switch at "off" would be a guess).</summary>
+    public bool ShowLimitSwitch { get; init; } = true;
+
+    /// <summary>"Try again" is shown in the limit tile: reads the laptop again, never writes.</summary>
+    public bool ShowReadAgain => PrimaryAction == TrayFlyoutPrimaryAction.ReadAgain;
+
     public static TrayFlyoutStateModel Build(
         BatterySnapshot battery,
         DeviceSupport? support,
@@ -68,6 +78,31 @@ public sealed record TrayFlyoutStateModel(
         bool isEditing = false,
         bool isBusy = false,
         bool savedStateUsable = true)
+    {
+        TrayFlyoutStateModel model = BuildState(battery, support, hasChargeControl, currentLimit, gateAllowed, canStartTopUp, canStopTopUp,
+            heatSwitchOffered, isEditing, isBusy, savedStateUsable);
+        if (currentLimit is not null || !model.ShowLimitTile) return model;
+        // Not read: whatever else is going on, the limit cannot be switched from here.
+        return model with
+        {
+            ShowLimitSwitch = false,
+            CanToggleLimit = false,
+            LimitDisabledReasonKey = model.LimitDisabledReasonKey ?? ChargeStatusSentence.ResourceKey(ChargeStatusKind.Unreadable),
+        };
+    }
+
+    private static TrayFlyoutStateModel BuildState(
+        BatterySnapshot battery,
+        DeviceSupport? support,
+        bool hasChargeControl,
+        int? currentLimit,
+        bool gateAllowed,
+        bool canStartTopUp,
+        bool canStopTopUp,
+        bool heatSwitchOffered,
+        bool isEditing,
+        bool isBusy,
+        bool savedStateUsable)
     {
         if (!battery.Present)
         {
@@ -286,7 +321,34 @@ public sealed record TrayFlyoutStateModel(
                 ShowBusyIndicator: false);
         }
 
-        bool limitOn = currentLimit is int limit && limit < 100;
+        if (currentLimit is null)
+        {
+            string cause = ChargeStatusSentence.ResourceKey(ChargeStatusKind.Unreadable);
+            return new TrayFlyoutStateModel(
+                State: TrayFlyoutState.LimitUnreadable,
+                StatusKey: cause,
+                PrimaryAction: TrayFlyoutPrimaryAction.ReadAgain,
+                PrimaryActionLabelKey: "TrayReadAgain",
+                ShowBatteryTile: true,
+                ShowLimitTile: true,
+                ShowTopUpTile: false,
+                ShowHeatTile: showHeat,
+                ShowHealthTile: showHealth,
+                ShowTopUpButton: false,
+                ShowStopTopUpButton: false,
+                CanToggleLimit: false,
+                LimitDisabledReasonKey: cause,
+                CanStartTopUp: false,
+                StartTopUpDisabledReasonKey: cause,
+                CanStopTopUp: false,
+                StopTopUpDisabledReasonKey: cause,
+                CanEditWidgets: true,
+                EditWidgetsDisabledReasonKey: null,
+                CanOpenApp: true,
+                ShowBusyIndicator: false);
+        }
+
+        bool limitOn = currentLimit < 100;
         return new TrayFlyoutStateModel(
             State: limitOn ? TrayFlyoutState.LimitOn : TrayFlyoutState.LimitOff,
             StatusKey: limitOn ? "TrayFlyoutStatusLimitOn" : "TrayFlyoutStatusLimitOff",

@@ -383,6 +383,8 @@ public enum ChargingNoticeKind
     NeedsReapply,
     ReapplyFailed,
     ChangedElsewhere,
+    /// <summary>The saved limit was asked for, nothing proves that it was ever set, and the laptop does not report it.</summary>
+    WrittenNotKnown,
 }
 
 /// <summary>Whether the notice bar is open, and whether this is the first time its cause is shown.</summary>
@@ -391,6 +393,19 @@ public readonly record struct ChargingNoticeView(ChargingNoticeKind Kind, bool I
 /// <summary>Shows a notice once per cause: it stays closed after the user closes it until the cause changes.</summary>
 public sealed class ChargingNoticeModel
 {
+    /// <summary>The cause for what is saved, what the laptop reports (null: not read) and the last unattended result.</summary>
+    public static ChargingNoticeKind KindOf(ChargeIntent? intent, int? limit, ChargeActionStatus? lastReapply)
+    {
+        if (intent is not { Managed: true }) return ChargingNoticeKind.None;
+        if (intent.LimitOn)
+        {
+            if (intent.ReapplyFailed) return ChargingNoticeKind.ReapplyFailed;
+            if (!intent.IsProven) return limit == intent.Limit ? ChargingNoticeKind.None : ChargingNoticeKind.WrittenNotKnown;
+            if (intent.NeedsReapply) return ChargingNoticeKind.NeedsReapply;
+        }
+        return lastReapply == ChargeActionStatus.ChangedElsewhere ? ChargingNoticeKind.ChangedElsewhere : ChargingNoticeKind.None;
+    }
+
     private ChargingNoticeKind _kind;
     private string? _cause;
     private bool _dismissed;
@@ -432,7 +447,10 @@ public sealed record ChargeValueEditView
 {
     /// <summary>Value the slider or list shows: the user's unapplied choice if any, otherwise the saved or hardware value.</summary>
     public int? DisplayValue { get; init; }
-    /// <summary>The capabilities or controller changed: rebuild the slider range or the list of values.</summary>
+    /// <summary>
+    /// The capabilities or controller changed: rebuild the slider range or the list of values, then call
+    /// <see cref="ChargeValueEditModel.ChoicesBuilt"/>. Asked for again at every refresh until that call.
+    /// </summary>
     public bool RebuildChoices { get; init; }
     /// <summary>Set the control to <see cref="DisplayValue"/>. False while the user has an unapplied choice, so it never snaps back.</summary>
     public bool PushDisplayValue { get; init; }
@@ -455,6 +473,7 @@ public sealed class ChargeValueEditModel
     private int? _hardware;
     private int? _saved;
     private bool _applyFailed;
+    private bool _choicesBuilt;
 
     /// <summary>The user's unapplied choice, or null when the control follows the saved or hardware value.</summary>
     public int? Choice { get; private set; }
@@ -463,6 +482,8 @@ public sealed class ChargeValueEditModel
     public ChargeValueEditView Refresh(object? controller, ChargeLimitCapabilities? caps, int? hardwareLimit, int? savedLimit, bool savedStateUsable = true)
     {
         bool changed = !ReferenceEquals(controller, _controller) || !SameCapabilities(caps, _caps);
+        // Until the page says the control was rebuilt it still shows the old choices (or none), however often it failed.
+        if (changed) _choicesBuilt = false;
         var discarded = ChargeValueDiscardReason.None;
         if ((changed || !savedStateUsable) && Choice is not null)
         {
@@ -477,8 +498,20 @@ public sealed class ChargeValueEditModel
         _caps = caps;
         _hardware = hardwareLimit;
         _saved = savedLimit;
-        return Build(rebuild: changed && controller is not null && caps is not null, discarded);
+        return Build(rebuild: !_choicesBuilt && controller is not null && caps is not null, discarded);
     }
+
+    /// <summary>The page rebuilt the slider range or the list completely, without an error.</summary>
+    public void ChoicesBuilt() => _choicesBuilt = true;
+
+    /// <summary>
+    /// The value a click writes: the user's choice, else the saved limit, else the limit the laptop reports. Never read from
+    /// the control, which may be empty or hold an old range, and null when none of them is known (<see cref="ChargeValueEditView.DisplayValue"/>
+    /// is only a suggestion then): the app writes no value of its own.
+    /// </summary>
+    public int? ValueToWrite => _caps is not null && KnownValue is int value ? ChargeLimitChoice.Nearest(_caps, value) : null;
+
+    private int? KnownValue => Choice ?? _saved ?? (_hardware is int h && h < 100 ? h : null);
 
     public ChargeValueEditView UserChose(int value)
     {
@@ -502,7 +535,7 @@ public sealed class ChargeValueEditModel
 
     private ChargeValueEditView Build(bool rebuild, ChargeValueDiscardReason discarded)
     {
-        int? display = _caps is null ? null : Fit(Choice ?? _saved ?? (_hardware is int h && h < 100 ? h : 80), _caps);
+        int? display = _caps is null ? null : ChargeLimitChoice.Nearest(_caps, KnownValue ?? ChargeLimitChoice.SuggestedPercent);
         bool hardwareOn = _hardware is int hw && hw < 100;
         bool pending = Choice is int c && _hardware != c && (hardwareOn || _applyFailed);
         return new ChargeValueEditView
@@ -522,21 +555,6 @@ public sealed class ChargeValueEditModel
                 _ => null,
             },
         };
-    }
-
-    private static int? Fit(int value, ChargeLimitCapabilities caps)
-    {
-        switch (caps.Kind)
-        {
-            case ChargeLimitKind.ContinuousRange:
-                return Math.Clamp(value, caps.MinLimit, caps.MaxLimit);
-            case ChargeLimitKind.FixedValues:
-                int[] offered = caps.DiscreteValues.Where(v => v < 100).ToArray();
-                if (offered.Length == 0) return null;
-                return offered.Contains(value) ? value : offered.OrderBy(v => Math.Abs(v - value)).ThenByDescending(v => v).First();
-            default:
-                return null;
-        }
     }
 
     private static bool SameCapabilities(ChargeLimitCapabilities? a, ChargeLimitCapabilities? b)

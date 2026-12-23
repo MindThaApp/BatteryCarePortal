@@ -87,8 +87,10 @@ public sealed class ChargeClickLastReadTests : IDisposable
         public required Reads Reads { get; init; }
         public required ChargeIntentStore Intents { get; init; }
         public required Action TurnOffElsewhere { get; init; }
+        public required string Folder { get; init; }
         public CountingDriver? Driver { get; init; }
         public required List<BatteryWritePlan> HelperPlans { get; init; }
+        public required CallbackExecutor Executor { get; init; }
 
         public void HangLongAt(int read)
         {
@@ -97,9 +99,26 @@ public sealed class ChargeClickLastReadTests : IDisposable
         }
     }
 
-    public enum Kind { Simulated, Lenovo, Dell }
+    public enum Kind { Simulated, Lenovo, Dell, Hp }
 
-    public enum Click { MenuOn, SwitchOn, WelcomeOn, PageOn, MenuOff, PageOff, Restore, TopUp, StopTopUp }
+    public enum Click { MenuOn, SwitchOn, WelcomeOn, PageOn, MenuOff, PageOff, Restore, TopUp, StopTopUp, TurnOffWithoutOriginals }
+
+    /// <summary>Stands in for the administrator helper: the values the plan writes are what the laptop reports from then on.</summary>
+    private static void PlayHelper(FakeWmiReader wmi, BatteryWritePlan plan)
+    {
+        foreach (BatteryWriteStep step in plan.Steps.Where(s => s.Kind == BatteryWriteStepKind.WmiMethod))
+        {
+            string name = step.Arguments.First(a => a.Name is "AttributeName" or "Name").Value;
+            string value = step.Arguments.First(a => a.Name is "AttributeValue" or "Value").Value;
+            foreach (var row in wmi.Rows.Where(r => r.Key.Contains($"'{name}'", StringComparison.Ordinal)).SelectMany(r => r.Value))
+                row["CurrentValue"] = row["CurrentValue"] switch
+                {
+                    uint => uint.Parse(value, System.Globalization.CultureInfo.InvariantCulture),
+                    string[] => new[] { value },
+                    _ => value,
+                };
+        }
+    }
 
     private readonly List<string> _folders = new();
 
@@ -118,7 +137,8 @@ public sealed class ChargeClickLastReadTests : IDisposable
         var reads = new Reads();
         var gate = new WriteGateContext { BetaOptIn = () => true };
         var plans = new List<BatteryWritePlan>();
-        var executor = new CallbackExecutor(plan => { plans.Add(plan); reads.Write(); });
+        FakeWmiReader? helped = null;
+        var executor = new CallbackExecutor(plan => { plans.Add(plan); reads.Write(); if (helped is not null) PlayHelper(helped, plan); });
         IChargeLimitBackend backend;
         Action turnOff;
         CountingDriver? driver = null;
@@ -138,21 +158,31 @@ public sealed class ChargeClickLastReadTests : IDisposable
                 backend = new LenovoConservationBackend(lenovo, executor, driver, time) { GateContext = gate };
                 turnOff = driver.TurnOffElsewhere;
                 break;
-            default:
+            case Kind.Dell:
                 var dell = new FakeWmiReader();
                 dell.Add("AttributeName='PrimaryBattChargeCfg'", new() { ["CurrentValue"] = new[] { "Standard" }, ["PossibleValue"] = new[] { "Standard", "Express", "Custom" } });
                 dell.Add("AttributeName='CustomChargeStart'", new() { ["CurrentValue"] = 50u, ["LowerBound"] = 50u, ["UpperBound"] = 95u });
                 dell.Add("AttributeName='CustomChargeStop'", new() { ["CurrentValue"] = 100u, ["LowerBound"] = 55u, ["UpperBound"] = 100u });
                 backend = new DellChargeLimitBackend(new CountingWmi(dell, reads), executor, time) { GateContext = gate };
-                turnOff = () => { };
+                turnOff = () => dell.Rows["AttributeName='PrimaryBattChargeCfg'"][0]["CurrentValue"] = new[] { "Standard" };
+                helped = dell;
                 break;
+            case Kind.Hp:
+                var hp = new FakeWmiReader();
+                hp.Add("Name='Battery Care Function'", new() { ["CurrentValue"] = "100% (off)", ["PossibleValues"] = new[] { "80%", "100% (off)" } });
+                backend = new HpChargeLimitBackend(new CountingWmi(hp, reads), executor, time) { GateContext = gate };
+                turnOff = () => hp.Rows["Name='Battery Care Function'"][0]["CurrentValue"] = "100% (off)";
+                helped = hp;
+                break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(kind));
         }
         Assert.True(backend.Detect());
         var intents = new ChargeIntentStore(folder);
         var laptop = new Laptop
         {
             Controller = new ChargeLimitController(backend, new OriginalStateStore(folder), intents, time, writeLock),
-            Time = time, Lock = writeLock, Reads = reads, Intents = intents, TurnOffElsewhere = turnOff, Driver = driver, HelperPlans = plans,
+            Time = time, Lock = writeLock, Reads = reads, Intents = intents, TurnOffElsewhere = turnOff, Driver = driver, HelperPlans = plans, Folder = folder, Executor = executor,
         };
         reads.Restart();
         return laptop;
@@ -161,8 +191,10 @@ public sealed class ChargeClickLastReadTests : IDisposable
     /// <summary>The state the click starts from, then the read count starts at zero.</summary>
     private static async Task Seed(Laptop laptop, Click click)
     {
-        if (click is Click.MenuOff or Click.PageOff or Click.Restore or Click.TopUp or Click.StopTopUp)
-            Assert.True((await laptop.Controller.SetLimitAsync(true, 75)).Succeeded);
+        Assert.True((await laptop.Controller.SetLimitAsync(true, 75)).Succeeded);
+        // Turning it on: the app knows the user's value, and the laptop reports the limit off.
+        if (click is Click.MenuOn or Click.SwitchOn or Click.WelcomeOn or Click.PageOn) laptop.TurnOffElsewhere();
+        if (click == Click.TurnOffWithoutOriginals) File.Delete(Path.Combine(laptop.Folder, OriginalStateStore.FileName));
         if (click == Click.StopTopUp)
             Assert.True((await laptop.Controller.StartTopUpAsync(TimeSpan.FromHours(1))).Succeeded);
         laptop.Reads.Restart();
@@ -176,11 +208,12 @@ public sealed class ChargeClickLastReadTests : IDisposable
         {
             Click.MenuOn => ChargeClicks.TrayMenu(c, number, sawOn: false),
             Click.SwitchOn => ChargeClicks.TraySwitch(c, number, on: true),
-            Click.WelcomeOn => ChargeClicks.WelcomeTurnOn(c, number),
+            Click.WelcomeOn => ChargeClicks.WelcomeTurnOn(c, number, 75),
             Click.PageOn => c.SetLimitAsync(true, 75, change: number),
             Click.MenuOff => ChargeClicks.TrayMenu(c, number, sawOn: true),
             Click.PageOff => c.SetLimitAsync(false, change: number),
             Click.Restore => c.RestoreDefaultsAsync(change: number),
+            Click.TurnOffWithoutOriginals => c.TurnOffWithoutOriginalsAsync(change: number),
             Click.TopUp => c.StartTopUpAsync(TimeSpan.FromHours(1), change: number),
             _ => c.EndTopUpAsync(change: number),
         };
@@ -202,8 +235,10 @@ public sealed class ChargeClickLastReadTests : IDisposable
             if (click != Click.Restore) data.Add(Kind.Simulated, click);
             data.Add(Kind.Lenovo, click);
         }
-        // The Dell backend writes only through the administrator helper: no top-up there, and the fake helper changes nothing.
-        foreach (Click click in new[] { Click.MenuOn, Click.SwitchOn, Click.WelcomeOn, Click.PageOn }) data.Add(Kind.Dell, click);
+        // The Dell and HP backends write only through the administrator helper: no top-up there.
+        foreach (Kind kind in new[] { Kind.Dell, Kind.Hp })
+            foreach (Click click in Enum.GetValues<Click>())
+                if (click is not (Click.TopUp or Click.StopTopUp)) data.Add(kind, click);
         return data;
     }
 
@@ -237,6 +272,44 @@ public sealed class ChargeClickLastReadTests : IDisposable
             Assert.True(result.NotAttempted, step);
             AssertIntentIsBack(before, laptop.Controller.LoadIntent(), step);
         }
+    }
+
+    /// <summary>
+    /// The helper answered that its own checks took too long (it wrote nothing): the same as a click that came too late,
+    /// with the intent from before it. Mutation red: treat "expired" as a plain failure.
+    /// </summary>
+    [Theory]
+    [InlineData(Kind.Dell, Click.PageOn)]
+    [InlineData(Kind.Dell, Click.PageOff)]
+    [InlineData(Kind.Hp, Click.PageOn)]
+    [InlineData(Kind.Hp, Click.Restore)]
+    [InlineData(Kind.Hp, Click.TurnOffWithoutOriginals)]
+    public async Task A_helper_that_came_too_late_counts_as_an_expired_click(Kind kind, Click click)
+    {
+        Laptop laptop = Create(kind);
+        await Seed(laptop, click);
+        ChargeIntent? before = laptop.Controller.LoadIntent();
+        laptop.Executor.Result = new BatteryWritePlanResult { Ok = false, WritesAttempted = false, Expired = true, Message = "late" };
+
+        ChargeActionResult result = await Run(laptop, click);
+
+        Assert.Equal(ChargeActionStatus.ClickExpired, result.Status);
+        Assert.True(result.NotAttempted);
+        AssertIntentIsBack(before, laptop.Controller.LoadIntent(), "expired");
+        Assert.Equal(0, laptop.Reads.Writes);
+    }
+
+    /// <summary>Every plan that goes to the helper carries its deadline: the approval time, the helper's own checks and the clock allowance.</summary>
+    [Fact]
+    public async Task Every_plan_handed_to_the_helper_has_a_deadline()
+    {
+        Laptop laptop = Create(Kind.Dell);
+        await Seed(laptop, Click.PageOff);
+        await Run(laptop, Click.PageOff);
+        Assert.Equal(2, laptop.HelperPlans.Count);
+        TimeSpan allowed = BatteryWritePlan.ApprovalTime + BatteryWritePlan.HelperCheckTime + BatteryWritePlan.ClockSkew;
+        Assert.All(laptop.HelperPlans, p => Assert.Equal((laptop.Time.Now + allowed).ToUnixTimeMilliseconds(), p.DeadlineUnixMs));
+        Assert.All(laptop.HelperPlans, p => Assert.Equal(20_000, p.MaxCheckMs));
     }
 
     /// <summary>Red before the fix: the driver's answer "access denied" came late, and the old click still went to the administrator helper.</summary>

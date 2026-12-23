@@ -9,8 +9,6 @@ namespace BatteryCarePortal.Pages;
 
 public sealed partial class ChargingPage : Page
 {
-    private enum Notice { None, NeedsReapply, ChangedElsewhere }
-
     // The page's own change: one at a time; busy ends on success, failure, an exception and the timeout, and only the
     // newest refresh is applied, with the busy state read when it is applied. The step order lives in ChargeChangeSequence.
     private readonly ChargeChangeTracker _change = new();
@@ -23,7 +21,6 @@ public sealed partial class ChargingPage : Page
     private readonly ChargeValueEditModel _valueEdit = new();
     private readonly ChargingNoticeModel _notices = new();
     private bool _updating;
-    private Notice _notice;
     private ChargeActionStatus? _lastAction;
     private ChargingPageStateInput _lastInput = new() { SupportChecked = false };
     private ChargingPageStateView _stateView = ChargingPageStateModel.Resolve(new ChargingPageStateInput { SupportChecked = false });
@@ -33,7 +30,7 @@ public sealed partial class ChargingPage : Page
         // Every refresh (a write started anywhere, the lock's release, the recheck timer, Check again, opening the page)
         // shows "Changing" or "not answered" before its reads while the lock is held: the reads may hang too.
         _sequence = new ChargeChangeSequence(_change, () => AppServices.Charge?.WriteLockHeldFor,
-            () => AppServices.Charge?.WriteLockChanges ?? ChargeWriteLock.Process.Changes, ShowChangeBeforeReads);
+            () => AppServices.Charge?.WriteLockChanges ?? ChargeWriteLock.Process.Changes, ShowChangeBeforeReads, LogRefreshError);
         InitializeComponent();
         // An error in the result bar can be copied whole (the bar's own text cannot be selected).
         Controls.ErrorCopy.Attach(StatusInfo);
@@ -78,12 +75,22 @@ public sealed partial class ChargingPage : Page
         catch (Exception ex) { ShowError(ex); }
     }
 
+    // Kept for the diagnostics report (also in a normal start) and the check-run log; each cause once.
+    private static void LogRefreshError(Exception ex)
+    {
+        string note = $"charging page: showing a reading failed: {StartNotes.Describe(ex)}";
+        if (StartNotes.All.Contains(note)) return;
+        StartNotes.Add(note);
+        AppComposition.Log(note);
+    }
+
     // Async void handlers on this page never let an exception out: it would end the app.
     private async void Refresh()
     {
         try { await RefreshAsync(); }
         catch (Exception ex)
         {
+            LogRefreshError(ex);
             ShowError(ex);
             _refreshErrorOpen = true;
             // A refresh that failed never leaves the page busy after the change ended; its error stays open.
@@ -140,7 +147,6 @@ public sealed partial class ChargingPage : Page
         ApplyStateView(ChargingPageStateModel.Resolve(input), StatusSentence(change, sentence));
         PresentChange(change);
         ShowValueEdit(_valueEdit.Refresh(null, null, null, null));
-        _notice = Notice.None;
         _notices.Update(ChargingNoticeKind.None);
         NoticeInfo.IsOpen = false;
     }
@@ -176,7 +182,7 @@ public sealed partial class ChargingPage : Page
         _lastInput = stateInput;
         sv = ChargingPageStateModel.Resolve(stateInput);
         ShowState(controller.Capabilities, state);
-        ShowNotice(sv.SavedStateBlocked ? null : intent);
+        ShowNotice(sv.SavedStateBlocked ? null : intent, state.Limit);
         ShowTopUp(view);
         ApplyStateView(sv, StatusSentence(change, view.Sentence));
         PresentChange(change);
@@ -293,7 +299,8 @@ public sealed partial class ChargingPage : Page
     }
 
     // The value control appears only when the firmware takes a value; conservation mode is on/off at a fixed level.
-    // An unapplied choice is never reset here: the edit model decides when the control is rebuilt or set.
+    // An unapplied choice is never reset here: the edit model decides when the control is rebuilt or set. A rebuild that
+    // fails half-way is asked for again at the next refresh, because only the complete one is reported to the model.
     private void ConfigureCapabilities(ChargeLimitController controller, ChargeLimitState state, ChargeIntent? intent, bool savedStateUsable)
     {
         ChargeLimitCapabilities caps = controller.Capabilities;
@@ -328,8 +335,7 @@ public sealed partial class ChargingPage : Page
                     }
                     if (edit.PushDisplayValue)
                     {
-                        ValueCombo.SelectedItem = ValueCombo.Items.OfType<ComboBoxItem>().FirstOrDefault(i => (int)i.Tag == edit.DisplayValue)
-                            ?? ValueCombo.Items.OfType<ComboBoxItem>().LastOrDefault();
+                        ValueCombo.SelectedItem = ValueCombo.Items.OfType<ComboBoxItem>().FirstOrDefault(i => (int)i.Tag == edit.DisplayValue);
                     }
                     ValueCombo.Visibility = ValuePanel.Visibility = Visibility.Visible;
                     break;
@@ -337,6 +343,7 @@ public sealed partial class ChargingPage : Page
                     CapabilityText.Text = Strings.Get("ChargeStatusNotDetected");
                     break;
             }
+            if (edit.RebuildChoices) _valueEdit.ChoicesBuilt();
         }
         finally
         {
@@ -390,26 +397,33 @@ public sealed partial class ChargingPage : Page
 
     // A notice shows once per cause: after the user closes it, a refresh or a wake does not bring it back until the
     // cause changes (another failed re-apply, or another change made outside the app).
-    private void ShowNotice(ChargeIntent? intent)
+    private void ShowNotice(ChargeIntent? intent, int? limit)
     {
-        bool needsReapply = intent is { Managed: true, LimitOn: true } && (intent.NeedsReapply || intent.ReapplyFailed);
-        bool changedElsewhere = !needsReapply && AppServices.LastReapply?.Status == ChargeActionStatus.ChangedElsewhere && intent is { Managed: true };
-        ChargingNoticeView noticeView = needsReapply
-            ? _notices.Update(intent!.ReapplyFailed ? ChargingNoticeKind.ReapplyFailed : ChargingNoticeKind.NeedsReapply, $"{intent!.UpdatedUtc:O}")
-            : changedElsewhere
-                ? _notices.Update(ChargingNoticeKind.ChangedElsewhere, AppServices.LastReapply?.Message)
-                : _notices.Update(ChargingNoticeKind.None);
-        _notice = !noticeView.IsOpen ? Notice.None : needsReapply ? Notice.NeedsReapply : Notice.ChangedElsewhere;
-        switch (_notice)
+        ChargingNoticeKind kind = ChargingNoticeModel.KindOf(intent, limit, AppServices.LastReapply?.Status);
+        ChargingNoticeView noticeView = _notices.Update(kind, kind switch
         {
-            case Notice.NeedsReapply:
+            ChargingNoticeKind.None => null,
+            ChargingNoticeKind.ChangedElsewhere => AppServices.LastReapply?.Message,
+            _ => $"{intent!.UpdatedUtc:O}",
+        });
+        switch (noticeView.IsOpen ? kind : ChargingNoticeKind.None)
+        {
+            case ChargingNoticeKind.WrittenNotKnown:
+                NoticeInfo.Title = Strings.Get("ChargeNoticeNotKnownTitle");
+                NoticeInfo.Message = Strings.Get("ChargeNoticeNotKnownText");
+                NoticePrimaryButton.Content = Strings.Get("ChargeNoticeTurnOnAgain");
+                SetOwnHint(NoticePrimaryButton, ChargingNoticeHints.TurnOnAgain);
+                NoticeSecondaryButton.Visibility = Visibility.Collapsed;
+                break;
+            case ChargingNoticeKind.NeedsReapply:
+            case ChargingNoticeKind.ReapplyFailed:
                 NoticeInfo.Title = Strings.Get("ChargeNoticeReapplyTitle");
-                NoticeInfo.Message = Strings.Get(intent!.ReapplyFailed ? "ChargeNoticeReapplyFailedText" : "ChargeNoticeReapplyText");
+                NoticeInfo.Message = Strings.Get(kind == ChargingNoticeKind.ReapplyFailed ? "ChargeNoticeReapplyFailedText" : "ChargeNoticeReapplyText");
                 NoticePrimaryButton.Content = Strings.Get("ChargeNoticePutBack");
                 SetOwnHint(NoticePrimaryButton, ChargingNoticeHints.Primary(reapply: true));
                 NoticeSecondaryButton.Visibility = Visibility.Collapsed;
                 break;
-            case Notice.ChangedElsewhere:
+            case ChargingNoticeKind.ChangedElsewhere:
                 NoticeInfo.Title = Strings.Get("ChargeNoticeChangedTitle");
                 NoticeInfo.Message = AppServices.LastReapply?.Message ?? string.Empty;
                 NoticePrimaryButton.Content = Strings.Get("ChargeNoticeUseApp");
@@ -419,7 +433,7 @@ public sealed partial class ChargingPage : Page
                 NoticeSecondaryButton.Visibility = Visibility.Visible;
                 break;
         }
-        NoticeInfo.IsOpen = _notice != Notice.None;
+        NoticeInfo.IsOpen = noticeView.IsOpen;
     }
 
     private void OnNoticeClosed(InfoBar sender, InfoBarClosedEventArgs args)
@@ -427,12 +441,8 @@ public sealed partial class ChargingPage : Page
         if (args.Reason == InfoBarCloseReason.CloseButton) _notices.Dismissed();
     }
 
-    private int? CurrentValue() => AppServices.Charge?.Capabilities.Kind switch
-    {
-        ChargeLimitKind.ContinuousRange => (int)Math.Round(ValueSlider.Value),
-        ChargeLimitKind.FixedValues => (ValueCombo.SelectedItem as ComboBoxItem)?.Tag as int?,
-        _ => null,
-    };
+    // Never read back from the control: after a rebuild that failed it is empty or has an old range.
+    private int? CurrentValue() => _valueEdit.ValueToWrite;
 
     private async Task Guarded(Func<Task> action)
     {
@@ -615,6 +625,9 @@ public sealed partial class ChargingPage : Page
                 break;
             case ChargeActionStatus.ClickExpired:
                 ShowStatus(InfoBarSeverity.Informational, string.Format(Strings.Get("ChargeResultClickExpired"), ChargeWriteLock.ClickValidFor.TotalSeconds));
+                break;
+            case ChargeActionStatus.ValueNotKnown:
+                ShowStatus(InfoBarSeverity.Informational, Strings.Get("ChargeResultValueNotKnown"));
                 break;
             case ChargeActionStatus.NothingToRestore:
                 ShowStatus(InfoBarSeverity.Informational, Strings.Get("ChargeResultNothingToRestore"));

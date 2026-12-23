@@ -25,6 +25,8 @@ public enum ChargeStatusKind
     ChangedElsewhere,
     ReapplyFailed,
     NeedsReapply,
+    /// <summary>The saved limit was asked for, nothing proves that it was ever written, and the laptop does not report it.</summary>
+    WrittenNotKnown,
     /// <summary>A top-up is running: the limit is off until the battery is full or the top-up ends.</summary>
     TopUp,
     Unreadable,
@@ -50,6 +52,8 @@ public sealed record ChargeStatusInput
     public bool ManagedLimitOn { get; init; }
     public bool NeedsReapply { get; init; }
     public bool ReapplyFailed { get; init; }
+    /// <summary>Nothing proves that the saved limit was ever written (see <see cref="ChargeIntent.IsProven"/>), and the laptop does not report it.</summary>
+    public bool WrittenNotKnown { get; init; }
     /// <summary>The saved intent has a top-up running.</summary>
     public bool TopUpActive { get; init; }
     public ChargeActionStatus? LastReapply { get; init; }
@@ -73,6 +77,8 @@ public enum ChargeResultNotice
     MayHaveChanged,
     /// <summary>The click was dropped: its write could not start in time (<see cref="ChargeActionStatus.ClickExpired"/>).</summary>
     ClickExpired,
+    /// <summary>No limit value is known, so none was written (<see cref="ChargeActionStatus.ValueNotKnown"/>); the user chooses one.</summary>
+    ValueNotKnown,
 }
 
 public static class ChargeResultNotices
@@ -86,6 +92,7 @@ public static class ChargeResultNotices
             ChargeActionStatus.Refused => ChargeResultNotice.Refused,
             ChargeActionStatus.NothingToDo => ChargeResultNotice.Message,
             ChargeActionStatus.ClickExpired => ChargeResultNotice.ClickExpired,
+            ChargeActionStatus.ValueNotKnown => ChargeResultNotice.ValueNotKnown,
             _ => result.NotAttempted ? ChargeResultNotice.NotChanged : ChargeResultNotice.MayHaveChanged,
         };
     }
@@ -137,6 +144,7 @@ public static class ChargeStatusSentence
             case WriteRefusal.NotDetected: return ChargeStatusKind.NotDetected;
         }
 
+        if (i.ManagedLimitOn && i.WrittenNotKnown && !i.ReapplyFailed) return ChargeStatusKind.WrittenNotKnown;
         if (i.LastReapply == ChargeActionStatus.ChangedElsewhere) return ChargeStatusKind.ChangedElsewhere;
         if (i.ManagedLimitOn && i.ReapplyFailed) return ChargeStatusKind.ReapplyFailed;
         if (i.ManagedLimitOn && i.NeedsReapply) return ChargeStatusKind.NeedsReapply;

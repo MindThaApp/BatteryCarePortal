@@ -94,6 +94,9 @@ public sealed class TrayFlyoutWindow : Window
         catch (Exception) { return false; }
     }
 
+    /// <summary>Check runs only: what the flyout shows, for the check-run log.</summary>
+    internal string StateForCheck => _panel.StateForCheck;
+
     public Task ToggleLimit(bool sawOn) => _panel.ToggleLimitFromMenu(sawOn);
 
     public void Toggle()

@@ -47,6 +47,7 @@ public static class LimitOffNoticeText
         ReapplyNotice.OriginalsUnusable => "NotifyOriginalsUnusableText",
         ReapplyNotice.StateFileLocked => "NotifyStateFileLockedText",
         ReapplyNotice.StateFileNewer => "NotifyStateFileNewerText",
+        ReapplyNotice.WrittenNotKnown => "NotifyLimitNotKnownText",
         _ => null,
     };
 }

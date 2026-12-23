@@ -68,6 +68,7 @@ public partial class App : Application
         AppComposition.Log("starting services");
         AppServices.Start();
         ScheduleCheckRunExit();
+        OpenFlyoutForCheck();
 
         // A notification click or COM start is read only after the notification manager is registered above. A check run
         // never registers, and a failed registration leaves it unregistered: then the activation is not read (reading it
@@ -113,6 +114,28 @@ public partial class App : Application
             ExitApplication();
         };
         timer.Start();
+    }
+
+    /// <summary>
+    /// --open-tray-flyout (check runs on the simulated battery only): a check run has no tray icon, so the flyout opens by
+    /// itself after the first device check, off-screen and without taking the focus like every check-run window.
+    /// </summary>
+    private void OpenFlyoutForCheck()
+    {
+        if (_mainWindow is null || !TrayFlyoutCheckMode.Opens(AppComposition.Options, AppComposition.IsCheckRun && AppComposition.Providers.RealProviderTypesLoaded.Count == 0)) return;
+        _mainWindow.DispatcherQueue.TryEnqueue(async () =>
+        {
+            try
+            {
+                await Task.Delay(TimeSpan.FromSeconds(3));
+                if (_exiting || _flyout is null) return;
+                _flyout.Toggle();
+                AppComposition.Log($"tray flyout opened for a check: visible {_flyout.AppWindow.IsVisible}, {_flyout.AppWindow.Size.Width} x {_flyout.AppWindow.Size.Height}");
+                await Task.Delay(TimeSpan.FromSeconds(2));
+                if (!_exiting) AppComposition.Log("tray flyout state: " + _flyout.StateForCheck);
+            }
+            catch (Exception ex) { AppComposition.Log($"tray flyout check failed: {StartNotes.Describe(ex)} {ex.Message}"); }
+        });
     }
 
     /// <summary>Shows the main window on a page (the Show me links in What's new).</summary>
@@ -290,6 +313,14 @@ public partial class App : Application
             ShowLimitItem(_limitItemState.StatusRead(window, view.SavedStateUsable, view.FirmwareLimit));
             ShowGlyph(always: false);
             if (view.FirmwareLimit is null) ReadAgainLater();
+            else
+            {
+                _readAgainSchedule.ReadWorked();
+                _readAgain?.Stop();
+                // A limit that was only asked for and that the laptop reports now is known to be set. Saves that, writes nothing.
+                if (view.Intent is { LimitOn: true, IsWritten: false } asked)
+                    _ = Task.Run(() => { try { controller!.ConfirmFromReading(asked, view.FirmwareLimit, window); } catch (Exception) { } });
+            }
         }
         if (snapshot.Percent is not int percent || !snapshot.Present) return;
         ChargeStatusKind kind = Portal.Core.Tray.TrayLimitItemState.TooltipKind(view.Kind, view.FirmwareLimit);
@@ -298,20 +329,21 @@ public partial class App : Application
     }
 
     // After a failed read the item is off until a read works; a battery that rests at its limit may not change for hours,
-    // so the tray reads the laptop again by itself. Reads only.
+    // so the tray reads the laptop again by itself, with longer pauses the longer it fails. Reads only.
     private void ReadAgainLater()
     {
+        if (_mainWindow is null || _readAgainSchedule.ReadFailed() is not TimeSpan pause) return;
         if (_readAgain is null)
         {
-            if (_mainWindow is null) return;
             _readAgain = _mainWindow.DispatcherQueue.CreateTimer();
-            _readAgain.Interval = TimeSpan.FromSeconds(30);
             _readAgain.IsRepeating = false;
-            _readAgain.Tick += (_, _) => UpdateTray();
+            _readAgain.Tick += (_, _) => { if (_readAgainSchedule.Fired()) UpdateTray(); };
         }
+        _readAgain.Interval = pause;
         _readAgain.Start();
     }
 
+    private readonly Portal.Core.Tray.ReadAgainSchedule _readAgainSchedule = new();
     private DispatcherQueueTimer? _readAgain;
 
     // The taskbar and tray follow SystemUsesLightTheme; the glyph ink has to contrast with it. Read only.
@@ -363,6 +395,8 @@ public partial class App : Application
         if (_exiting) return;
         _exiting = true;
         HighContrastWatcher.Stop();
+        _readAgainSchedule.Close();
+        _readAgain?.Stop();
         OnAppExiting();
         _trayIcon?.Dispose();
         _trayGlyph?.Dispose();

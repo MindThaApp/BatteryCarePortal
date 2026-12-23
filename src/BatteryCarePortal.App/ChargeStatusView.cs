@@ -22,7 +22,7 @@ internal sealed record ChargeStatusView(ChargeStatusKind Kind, int? Limit)
 
     public string Sentence => Kind == ChargeStatusKind.TopUp && Intent is { } intent
         ? string.Format(Strings.Get(ChargeStatusSentence.ResourceKey(Kind)), intent.Limit, TopUpEndText(intent.TopUpUntil))
-        : string.Format(Strings.Get(ChargeStatusSentence.ResourceKey(Kind)), Limit ?? 0);
+        : string.Format(Strings.Get(ChargeStatusSentence.ResourceKey(Kind)), (Kind == ChargeStatusKind.WrittenNotKnown ? Intent?.Limit : Limit) ?? 0);
 
     public static string TopUpEndText(DateTimeOffset? until) =>
         until is DateTimeOffset u ? u.ToLocalTime().ToString("t", System.Globalization.CultureInfo.CurrentCulture) : BatteryFormat.None;

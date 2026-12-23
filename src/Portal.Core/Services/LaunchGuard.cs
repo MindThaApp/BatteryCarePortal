@@ -25,6 +25,9 @@ public sealed record LaunchOptions
 
     /// <summary>--windows-theme=light|dark: the Windows theme a check run acts as if Windows used; null for any other value.</summary>
     public string? WindowsTheme { get; init; }
+
+    /// <summary>--open-tray-flyout: open the tray flyout once the app has started (see TrayFlyoutCheckMode).</summary>
+    public bool OpenTrayFlyout { get; init; }
 }
 
 /// <summary>
@@ -42,7 +45,7 @@ public static class LaunchGuard
     public const int RealProviderExitCode = 3;
 
     /// <summary>Every switch meant for check runs. A new test switch must be added here so the guard sees it.</summary>
-    public static readonly IReadOnlyList<string> TestSwitches = ["--check-run", "--data-root", "--offscreen", "--exit-after", "--contrast-check", "--windows-theme"];
+    public static readonly IReadOnlyList<string> TestSwitches = ["--check-run", "--data-root", "--offscreen", "--exit-after", "--contrast-check", "--windows-theme", "--open-tray-flyout"];
 
     /// <summary>True for any switch meant for check runs, with or without a value, so a mistyped value cannot slip past the guard.</summary>
     public static bool IsTestSwitch(string arg) =>
@@ -66,6 +69,7 @@ public static class LaunchGuard
         double? exitAfter = null;
         bool contrastCheck = false;
         string? windowsTheme = null;
+        bool openTrayFlyout = false;
         var switches = new List<string>();
         string[] all = args.ToArray();
         // A link never starts a check run or sets a data root: its switches are ignored, whatever the link text holds.
@@ -76,6 +80,7 @@ public static class LaunchGuard
             if (a.StartsWith("--data-root=", StringComparison.OrdinalIgnoreCase)) dataRoot = a["--data-root=".Length..].Trim().Trim('"');
             else if (a.Equals("--offscreen", StringComparison.OrdinalIgnoreCase)) offScreen = true;
             else if (a.Equals("--contrast-check", StringComparison.OrdinalIgnoreCase)) contrastCheck = true;
+            else if (a.Equals("--open-tray-flyout", StringComparison.OrdinalIgnoreCase)) openTrayFlyout = true;
             else if (a.StartsWith("--windows-theme=", StringComparison.OrdinalIgnoreCase))
             {
                 string theme = a["--windows-theme=".Length..].Trim().ToLowerInvariant();
@@ -100,6 +105,7 @@ public static class LaunchGuard
             ExitAfterSeconds = exitAfter,
             ContrastCheck = contrastCheck,
             WindowsTheme = windowsTheme,
+            OpenTrayFlyout = openTrayFlyout,
             CheckRun = switches.Count > 0,
             Switches = switches,
         };

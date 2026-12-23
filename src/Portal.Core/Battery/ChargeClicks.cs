@@ -19,7 +19,10 @@ public static class ChargeClicks
     public static Task<ChargeActionResult> TrayMenu(ChargeLimitController controller, long change, bool sawOn) =>
         controller.SetLimitWithPreferredValueAsync(!sawOn, change);
 
-    /// <summary>The welcome's Turn on.</summary>
-    public static Task<ChargeActionResult> WelcomeTurnOn(ChargeLimitController controller, long change) =>
-        controller.SetLimitWithPreferredValueAsync(true, change);
+    /// <summary>
+    /// The welcome's Turn on: exactly the value its button names (<paramref name="shown"/>), so nothing the user did not see
+    /// is written. Null for a laptop whose limit has no value to choose.
+    /// </summary>
+    public static Task<ChargeActionResult> WelcomeTurnOn(ChargeLimitController controller, long change, int? shown) =>
+        controller.SetLimitAsync(true, shown, change: change);
 }

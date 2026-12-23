@@ -63,8 +63,17 @@ public sealed class TrayLimitMenuSequenceTests : IDisposable
         Assert.True(LaptopOn == _item.ShownOn, $"{step}: the check mark shows {(_item.ShownOn ? "on" : "off")}, the laptop is {(LaptopOn ? "on" : "off")}");
     }
 
+    /// <summary>The user chose this limit, and the laptop lost it since: a click on "off" knows what to write.</summary>
+    private async Task ChoseBefore(int limit)
+    {
+        Assert.True((await _controller.SetLimitAsync(true, limit)).Succeeded);
+        await _battery.Backend.SetLimitAsync(Off);
+        await TrayUpdates();
+    }
+
     private async Task ClickMenu(string step, int expected)
     {
+        if (!_item.ShownOn) await ChoseBefore(expected);
         int writes = _battery.Backend.WriteCount;
         Assert.True(_item.IsEnabled, step + ": the item is on before the click");
         // As the app's click handler: what the item showed, then off until the click ended and a read came back.
@@ -127,7 +136,7 @@ public sealed class TrayLimitMenuSequenceTests : IDisposable
     [Fact]
     public async Task A_read_between_the_click_and_its_write_keeps_the_item_off_and_the_next_read_shows_the_write()
     {
-        await TrayUpdates();
+        await ChoseBefore(On);
         Assert.False(_item.ShownOn);
         bool sawOn = _item.ShownOn;
         _item.Clicked();
