@@ -232,7 +232,10 @@
             </Grid.ColumnDefinitions>
             <StackPanel x:Name="FooterLeft" Orientation="Horizontal" Spacing="8">
                 <Button x:Name="SkipButton" x:Uid="WelcomeSkipBtn" Click="OnSkip" />
-                <Button x:Name="RecommendedButton" x:Uid="WelcomeRecommendedBtn" Click="OnRecommended" />
+                <!-- The tooltip host: a disabled button shows no tooltip of its own. -->
+                <Border x:Name="RecommendedButtonHost" Background="Transparent">
+                    <Button x:Name="RecommendedButton" x:Uid="WelcomeRecommendedBtn" Click="OnRecommended" />
+                </Border>
             </StackPanel>
             <StackPanel x:Name="FooterRight" Grid.Column="2" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
                 <Button x:Name="BackButton" x:Uid="WelcomeBackBtn" Click="OnBack" />

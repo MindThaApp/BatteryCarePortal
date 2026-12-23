@@ -53,6 +53,8 @@ public sealed partial class TrayFlyoutPanel : UserControl
     private TrayTileLayout _layout = TrayTileLayout.Default();
     private readonly VisualFirstRunner _runner = new();
     private bool _shown;
+    // The tiles were filled since the panel was opened.
+    private bool _appliedWhileShown;
     private bool _updating;
     private bool _gateAllowed;
     private TrayFlyoutStateModel? _stateModel;
@@ -83,6 +85,7 @@ public sealed partial class TrayFlyoutPanel : UserControl
         set
         {
             _shown = value;
+            if (!value) _appliedWhileShown = false;
             if (value) _timer.Start(); else _timer.Stop();
         }
     }
@@ -427,6 +430,15 @@ public sealed partial class TrayFlyoutPanel : UserControl
             // (the write's end asks for it), as it does the tray menu's item.
             _readSinceWrite = ticket.ReadsLaptop && TrayReadRule.ReadAfterWrite(busy, busyNow, read) && writeEpoch == _writeEpoch;
 
+            // While a change runs the panel keeps what it showed, so it doesn't change its height: only the limit tile's text
+            // says so. The refresh after the change shows the result.
+            if (_appliedWhileShown && view is { Kind: ChargeStatusKind.Writing })
+            {
+                UpdateEnabled();
+                return;
+            }
+            HoldLimitCaption(null);
+
             DeviceText.Text = support is null ? string.Empty : DeviceNameText.Join(support.Device.Manufacturer,
                 support.Device.Family.Length > 0 ? support.Device.Family : support.Device.Model);
             DeviceText.Visibility = DeviceText.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -510,6 +522,7 @@ public sealed partial class TrayFlyoutPanel : UserControl
                     s.CycleCount is int cycles ? string.Format(Strings.Get("TrayHealthCycles"), cycles) : string.Empty, false);
 
             ApplyStateModel(model);
+            _appliedWhileShown = IsShown;
             if (!_readSinceWrite) UpdateEnabled();
             string key =string.Concat(_tiles.Values.Select(t => t.Available ? '1' : '0'));
             if (key != _availKey)
@@ -587,7 +600,8 @@ public sealed partial class TrayFlyoutPanel : UserControl
         _checkAgainButton.Visibility = model.ShowCheckAgain ? Visibility.Visible : Visibility.Collapsed;
         // Without the switch its reason is the tile's own tooltip.
         SetDisabledReason(_tiles[TrayTileLayout.Limit].Host, model.ShowLimitSwitch ? null : model.LimitDisabledReasonKey);
-        ShowLimitReason(model.LimitReasonLineKey(null));
+        HoldLimitCaption(null);
+        ShowLimitReason(model.LimitReasonLineKey, model.LimitDisabledReasonKey);
         ShowTopUpButtons(model, model.CanStartTopUp, model.StartTopUpDisabledReasonKey, model.CanStopTopUp, model.StopTopUpDisabledReasonKey);
         ShowEditButton(model.CanEditWidgets, model.EditWidgetsDisabledReasonKey);
         OpenButton.IsEnabled = model.CanOpenApp;
@@ -604,12 +618,36 @@ public sealed partial class TrayFlyoutPanel : UserControl
         ToolTipService.SetToolTip(control, reasonKey is null ? null : Strings.Get(reasonKey));
     }
 
-    private void ShowLimitReason(string? reasonKey)
+    private void ShowLimitReason(string? lineKey, string? reasonKey)
     {
-        string text = reasonKey is null ? string.Empty : Strings.Get(reasonKey);
-        _limitReasonText.Text = text;
-        _limitReasonText.Visibility = reasonKey is null ? Visibility.Collapsed : Visibility.Visible;
-        AutomationProperties.SetHelpText(_limitSwitch, text);
+        _limitReasonText.Text = lineKey is null ? string.Empty : Strings.Get(lineKey);
+        _limitReasonText.Visibility = lineKey is null ? Visibility.Collapsed : Visibility.Visible;
+        AutomationProperties.SetHelpText(_limitSwitch, reasonKey is null ? string.Empty : Strings.Get(reasonKey));
+    }
+
+    private string? _captionBeforeHold;
+
+    // A short-lived reason takes the place of the limit tile's text, in the space that text has: the panel keeps its height.
+    // Null gives the text its own words and height back.
+    private void HoldLimitCaption(string? key)
+    {
+        TextBlock caption = _tiles[TrayTileLayout.Limit].Caption;
+        if (key is null)
+        {
+            if (_captionBeforeHold is null) return;
+            caption.Text = _captionBeforeHold;
+            _captionBeforeHold = null;
+            caption.ClearValue(HeightProperty);
+            caption.ClearValue(TextBlock.TextTrimmingProperty);
+            return;
+        }
+        if (_captionBeforeHold is null)
+        {
+            _captionBeforeHold = caption.Text;
+            if (caption.ActualHeight > 0) caption.Height = caption.ActualHeight;
+            caption.TextTrimming = TextTrimming.CharacterEllipsis;
+        }
+        caption.Text = Strings.Get(key);
     }
 
     // Buttons get no line under them: the reason is the tooltip of the host around each.
@@ -651,7 +689,11 @@ public sealed partial class TrayFlyoutPanel : UserControl
             if (_stateModel is { } held)
             {
                 string? why = TrayFlyoutStateModel.HeldReasonKey(idle, _readSinceWrite);
-                ShowLimitReason(held.LimitReasonLineKey(why));
+                if (held.ShowLimitSwitch)
+                {
+                    HoldLimitCaption(TrayFlyoutStateModel.HeldTextKey(idle, _readSinceWrite));
+                    AutomationProperties.SetHelpText(_limitSwitch, why is null ? string.Empty : Strings.Get(why));
+                }
                 ShowTopUpButtons(held, false, why, false, why);
                 if (!idle) ShowEditButton(false, why);
             }
@@ -711,7 +753,9 @@ public sealed partial class TrayFlyoutPanel : UserControl
                 optimisticState: true,
                 applyVisual: _ =>
                 {
-                    _failedText.Visibility = Visibility.Collapsed;
+                    // An older failure is gone at once; its space goes when the change has ended.
+                    _failedText.Text = string.Empty;
+                    if (_failedText.ActualHeight > 0) _failedText.Height = _failedText.ActualHeight;
                     _busyRing.IsActive = true;
                     UpdateEnabled();
                 },
@@ -745,6 +789,8 @@ public sealed partial class TrayFlyoutPanel : UserControl
         finally
         {
             _busyRing.IsActive = false;
+            _failedText.ClearValue(HeightProperty);
+            if (_failedText.Text.Length == 0) _failedText.Visibility = Visibility.Collapsed;
             UpdateEnabled();
             AppServices.NotifyChargeChanged();
             Refresh();

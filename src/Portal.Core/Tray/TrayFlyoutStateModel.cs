@@ -93,12 +93,17 @@ public sealed record TrayFlyoutStateModel(
     public static string? HeldReasonKey(bool idle, bool readSinceWrite) =>
         !idle ? "TrayFlyoutDisabledBusy" : !readSinceWrite ? "TrayFlyoutDisabledNotReadYet" : null;
 
+    /// <summary>The short text the limit tile shows in place of its own while <see cref="HeldReasonKey"/> gives a reason.</summary>
+    public static string? HeldTextKey(bool idle, bool readSinceWrite) =>
+        !idle ? "TrayFlyoutStatusBusy" : !readSinceWrite ? "TrayFlyoutStatusReading" : null;
+
     /// <summary>
-    /// The reason written in the limit tile while its switch is shown and off (a disabled switch shows no tooltip);
-    /// null while the switch works or is not shown.
+    /// The lasting reason written under the limit switch while it is shown and off (a disabled switch shows no tooltip).
+    /// Null while the switch works or is not shown, and while a change runs: that passes, and the tile's own text says it
+    /// (<see cref="HeldTextKey"/>), so the panel doesn't change its height.
     /// </summary>
-    public string? LimitReasonLineKey(string? heldReasonKey) =>
-        !ShowLimitSwitch ? null : heldReasonKey ?? (CanToggleLimit ? null : LimitDisabledReasonKey);
+    public string? LimitReasonLineKey =>
+        !ShowLimitSwitch || CanToggleLimit || State == TrayFlyoutState.Busy ? null : LimitDisabledReasonKey;
 
     public static TrayFlyoutStateModel Build(
         BatterySnapshot battery,

@@ -84,25 +84,51 @@ public sealed class DisabledReasonTests
     public void The_tray_names_why_it_holds_the_charge_controls_back(bool idle, bool readSinceWrite, string? key) =>
         Assert.Equal(key, TrayFlyoutStateModel.HeldReasonKey(idle, readSinceWrite));
 
+    [Theory]
+    [InlineData(true, true, null)]
+    [InlineData(false, true, "TrayFlyoutStatusBusy")]
+    [InlineData(false, false, "TrayFlyoutStatusBusy")]
+    [InlineData(true, false, "TrayFlyoutStatusReading")]
+    public void The_limit_tile_says_what_holds_the_controls_back(bool idle, bool readSinceWrite, string? key) =>
+        Assert.Equal(key, TrayFlyoutStateModel.HeldTextKey(idle, readSinceWrite));
+
+    [Fact]
+    public void The_tray_panel_keeps_its_height_while_a_change_runs()
+    {
+        TrayFlyoutStateModel busy = Tray(limit: 80, gateAllowed: true, busy: true);
+        Assert.False(busy.CanToggleLimit);
+        Assert.Equal("TrayFlyoutDisabledBusy", busy.LimitDisabledReasonKey);
+        Assert.Null(busy.LimitReasonLineKey);
+
+        string panel = App("TrayFlyoutPanel.xaml.cs").ReplaceLineEndings("\n");
+        // The tiles, the header and the grid stay as they are until the change has ended.
+        int keeps = panel.IndexOf("if (_appliedWhileShown && view is { Kind: ChargeStatusKind.Writing })", StringComparison.Ordinal);
+        Assert.InRange(keeps, 0, panel.IndexOf("HeaderText.Text = model.State", StringComparison.Ordinal));
+        // The text that stands in for the tile's own gets that one's height.
+        Assert.Contains("if (caption.ActualHeight > 0) caption.Height = caption.ActualHeight;", panel, StringComparison.Ordinal);
+        string held = panel[panel.IndexOf("if (!idle || !_readSinceWrite)", StringComparison.Ordinal)..];
+        held = held[..held.IndexOf("return;", StringComparison.Ordinal)];
+        Assert.DoesNotContain("ShowLimitReason(", held, StringComparison.Ordinal);
+        Assert.Contains("HoldLimitCaption(", held, StringComparison.Ordinal);
+    }
+
     [Fact]
     public void The_tray_writes_a_reason_only_for_a_switch_that_is_shown_and_off()
     {
         TrayFlyoutStateModel on = Tray(limit: 80, gateAllowed: true);
-        Assert.Null(on.LimitReasonLineKey(null));
-        Assert.Equal("TrayFlyoutDisabledBusy", on.LimitReasonLineKey("TrayFlyoutDisabledBusy"));
+        Assert.Null(on.LimitReasonLineKey);
 
         TrayFlyoutStateModel gated = Tray(limit: 80, gateAllowed: false);
-        Assert.Equal("TrayFlyoutDisabledWriteGated", gated.LimitReasonLineKey(null));
+        Assert.Equal("TrayFlyoutDisabledWriteGated", gated.LimitReasonLineKey);
 
         TrayFlyoutStateModel unreadable = Tray(limit: null, gateAllowed: true);
         Assert.False(unreadable.ShowLimitSwitch);
-        Assert.Null(unreadable.LimitReasonLineKey(null));
-        Assert.Null(unreadable.LimitReasonLineKey("TrayFlyoutDisabledBusy"));
+        Assert.Null(unreadable.LimitReasonLineKey);
     }
 
-    private static TrayFlyoutStateModel Tray(int? limit, bool gateAllowed) => TrayFlyoutStateModel.Build(
+    private static TrayFlyoutStateModel Tray(int? limit, bool gateAllowed, bool busy = false) => TrayFlyoutStateModel.Build(
         new BatterySnapshot { Present = true }, new DeviceSupport { State = DeviceSupportState.Supported }, hasChargeControl: true,
-        currentLimit: limit, gateAllowed: gateAllowed, canStartTopUp: false, canStopTopUp: false, heatSwitchOffered: false);
+        currentLimit: limit, gateAllowed: gateAllowed, canStartTopUp: false, canStopTopUp: false, heatSwitchOffered: false, isBusy: busy);
 
     /// <summary>
     /// Every tooltip set from code is listed here. A control that can be disabled may join only when its reason is also
@@ -129,6 +155,14 @@ public sealed class DisabledReasonTests
         string source = App(file);
         Assert.Equal(targets.Split(' ', StringSplitOptions.RemoveEmptyEntries),
             Regex.Matches(source, @"ToolTipService\.SetToolTip\((\w+),").Select(m => m.Groups[1].Value));
+    }
+
+    [Fact]
+    public void The_welcomes_recommended_button_says_why_it_is_off_on_the_step_it_is_shown_on()
+    {
+        Assert.Matches(@"<Border x:Name=""RecommendedButtonHost"" Background=""Transparent"">\s*<Button x:Name=""RecommendedButton""", App("WelcomePanel.xaml"));
+        Assert.Contains("HostedButton.Apply(RecommendedButtonHost, RecommendedButton, state.ShowRecommendedButton, state.RecommendedButtonEnabled,",
+            App("WelcomePanel.xaml.cs"), StringComparison.Ordinal);
     }
 
     [Fact]
