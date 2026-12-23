@@ -222,6 +222,9 @@ public static class AtomicJsonFile
     private const string VersionField = "Version";
     private static readonly JsonSerializerOptions Options = new() { WriteIndented = true };
 
+    // Bytes that are not text throw. Otherwise they are replaced on reading, and a broken name passes for an unknown field.
+    private static readonly System.Text.UTF8Encoding StrictUtf8 = new(encoderShouldEmitUTF8Identifier: false, throwOnInvalidBytes: true);
+
     public enum ReadStatus
     {
         Missing,
@@ -258,9 +261,10 @@ public static class AtomicJsonFile
     {
         root = null;
         string text;
-        try { text = File.ReadAllText(path); }
+        try { text = File.ReadAllText(path, StrictUtf8); }
         catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException) { return ReadStatus.Missing; }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return ReadStatus.Locked; }
+        catch (System.Text.DecoderFallbackException) { return ReadStatus.Damaged; }
 
         try
         {

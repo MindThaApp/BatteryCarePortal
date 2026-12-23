@@ -76,6 +76,55 @@ public sealed class CrashStoredChoiceTests : IDisposable
 
         Assert.Equal(StoredCrashChoice.Off, _store.ReadCrashChoice());
         Assert.False(_store.Load().NotifyPlugIn);
+        AssertOffAtTheNextStart();
+    }
+
+    [Fact]
+    public void Another_change_beside_a_copy_stores_crash_reports_as_off()
+    {
+        File.WriteAllText(_store.Path + ".corrupt-20260101T000000Z", "{");
+
+        _store.Update(s => s.NotifyPlugIn = false);
+
+        AssertOffAtTheNextStart();
+    }
+
+    // "@" stands for the broken text: in a name or in a value, of the crash report choice or of another setting.
+    [Theory]
+    [InlineData("""{"SendCrashReports@":false}""")]
+    [InlineData("""{"SendCrashReports":"@"}""")]
+    [InlineData("""{"TrayTiles@":"","SendCrashReports":true}""")]
+    [InlineData("""{"TrayTiles":"@","SendCrashReports":true}""")]
+    [InlineData("""{"Unknown":"@","SendCrashReports":true}""")]
+    [InlineData("""{"HeatProtection":{"@":1},"SendCrashReports":true}""")]
+    public void Broken_text_counts_as_damaged(string template)
+    {
+        foreach (byte[] broken in new[] { new byte[] { 0xFF }, """\uD800"""u8.ToArray() })
+        {
+            string[] parts = template.Split('@');
+            byte[] content = [.. System.Text.Encoding.UTF8.GetBytes(parts[0]), .. broken, .. System.Text.Encoding.UTF8.GetBytes(parts[1])];
+            File.WriteAllBytes(_store.Path, content);
+            var start = new BatterySettingsStore(_folder, sleep: _ => { });
+
+            Assert.False(start.LoadLastGood().SendCrashReports);
+            Assert.False(start.Load().SendCrashReports);
+            Assert.Equal(StoredCrashChoice.Unreadable, start.ReadCrashChoice());
+
+            start.Update(s => s.NotifyPlugIn = false);
+
+            // The broken file is kept as it was, beside the new one.
+            Assert.Contains(Directory.GetFiles(_folder, "*.corrupt-*"), copy => File.ReadAllBytes(copy).AsSpan().SequenceEqual(content));
+            AssertOffAtTheNextStart();
+        }
+    }
+
+    // What a later run reads, and so what Settings shows: off, as a stored choice.
+    private void AssertOffAtTheNextStart()
+    {
+        var next = new BatterySettingsStore(_folder);
+        Assert.False(next.LoadLastGood().SendCrashReports);
+        Assert.False(next.Load().SendCrashReports);
+        Assert.Equal(StoredCrashChoice.Off, next.ReadCrashChoice());
     }
 
     [Fact]
