@@ -222,9 +222,6 @@ public static class AtomicJsonFile
     private const string VersionField = "Version";
     private static readonly JsonSerializerOptions Options = new() { WriteIndented = true };
 
-    // Bytes that are not text throw. Otherwise they are replaced on reading, and a broken name passes for an unknown field.
-    private static readonly System.Text.UTF8Encoding StrictUtf8 = new(encoderShouldEmitUTF8Identifier: false, throwOnInvalidBytes: true);
-
     public enum ReadStatus
     {
         Missing,
@@ -261,10 +258,9 @@ public static class AtomicJsonFile
     {
         root = null;
         string text;
-        try { text = File.ReadAllText(path, StrictUtf8); }
+        try { text = File.ReadAllText(path); }
         catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException) { return ReadStatus.Missing; }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return ReadStatus.Locked; }
-        catch (System.Text.DecoderFallbackException) { return ReadStatus.Damaged; }
 
         try
         {
@@ -582,7 +578,15 @@ public enum StoredCrashChoice
     Unreadable,
 }
 
-/// <summary>Loads and saves <see cref="BatterySettings"/> in the app's own settings file.</summary>
+/// <summary>One look at the settings file for the crash report choice.</summary>
+/// <param name="File">How the file could be read; for an unreadable choice, what to tell the user.</param>
+public readonly record struct CrashChoiceRead(StoredCrashChoice Choice, AtomicJsonFile.ReadStatus File);
+
+/// <summary>
+/// Loads and saves <see cref="BatterySettings"/> in the app's own settings file. The crash report choice is read more
+/// strictly than the rest: in a file whose bytes are not text everywhere it counts as unreadable, so off, because the
+/// broken place may be the choice itself. Every other setting keeps the value it has in such a file.
+/// </summary>
 public sealed class BatterySettingsStore
 {
     public const string FileName = "battery-settings.json";
@@ -614,30 +618,65 @@ public sealed class BatterySettingsStore
     {
         lock (_gate)
         {
-            AtomicJsonFile.ReadStatus status = Read(out BatterySettings? settings);
+            AtomicJsonFile.ReadStatus status = Read(out BatterySettings? settings, out _);
             return settings ?? Defaults(status);
         }
     }
 
     /// <summary>Never throws. Tells a choice that was never made from one that cannot be read.</summary>
-    public StoredCrashChoice ReadCrashChoice()
+    public StoredCrashChoice ReadCrashChoice() => ReadCrash().Choice;
+
+    /// <summary>As <see cref="ReadCrashChoice"/>, with how the file could be read. Never throws and never waits.</summary>
+    public CrashChoiceRead ReadCrash()
     {
         lock (_gate)
         {
-            AtomicJsonFile.ReadStatus status = AtomicJsonFile.TryRead<BatterySettings>(Path, out _, out JsonObject? root);
-            if (status == AtomicJsonFile.ReadStatus.Missing)
-                return HasCopyBeside() ? StoredCrashChoice.Unreadable : StoredCrashChoice.NeverChosen;
-            bool readable = status == AtomicJsonFile.ReadStatus.Ok
-                || (status == AtomicJsonFile.ReadStatus.Newer && AtomicJsonFile.TryConvert<BatterySettings>(root) is not null);
-            if (!readable || root is null) return StoredCrashChoice.Unreadable;
-            if (!root.TryGetPropertyValue(nameof(BatterySettings.SendCrashReports), out JsonNode? value)) return StoredCrashChoice.NeverChosen;
-            return value?.GetValueKind() switch
-            {
-                System.Text.Json.JsonValueKind.True => StoredCrashChoice.On,
-                System.Text.Json.JsonValueKind.False => StoredCrashChoice.Off,
-                _ => StoredCrashChoice.Unreadable,
-            };
+            Read(out _, out CrashChoiceRead crash);
+            return crash;
         }
+    }
+
+    private CrashChoiceRead CrashChoiceIn(AtomicJsonFile.ReadStatus status, BatterySettings? settings, JsonObject? root)
+    {
+        if (status == AtomicJsonFile.ReadStatus.Missing)
+            return new(HasCopyBeside() ? StoredCrashChoice.Unreadable : StoredCrashChoice.NeverChosen, status);
+        if (settings is null || root is null) return new(StoredCrashChoice.Unreadable, status);
+
+        byte[] raw;
+        try { raw = File.ReadAllBytes(Path); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return new(StoredCrashChoice.Unreadable, AtomicJsonFile.ReadStatus.Locked); }
+        if (!IsText(raw)) return new(StoredCrashChoice.Unreadable, status);
+
+        if (!root.TryGetPropertyValue(nameof(BatterySettings.SendCrashReports), out JsonNode? value)) return new(StoredCrashChoice.NeverChosen, status);
+        return new(value?.GetValueKind() switch
+        {
+            System.Text.Json.JsonValueKind.True => StoredCrashChoice.On,
+            System.Text.Json.JsonValueKind.False => StoredCrashChoice.Off,
+            _ => StoredCrashChoice.Unreadable,
+        }, status);
+    }
+
+    /// <summary>
+    /// False when a byte is not part of any text. The byte order marks are those <see cref="File.ReadAllText(string)"/> goes
+    /// by; it puts a replacement character in place of such a byte, so a broken name passes for an unknown field.
+    /// </summary>
+    private static bool IsText(byte[] raw)
+    {
+        (System.Text.Encoding Encoding, int Mark) found = raw switch
+        {
+            [0xFF, 0xFE, 0x00, 0x00, ..] => (new System.Text.UTF32Encoding(bigEndian: false, byteOrderMark: true, throwOnInvalidCharacters: true), 4),
+            [0x00, 0x00, 0xFE, 0xFF, ..] => (new System.Text.UTF32Encoding(bigEndian: true, byteOrderMark: true, throwOnInvalidCharacters: true), 4),
+            [0xFF, 0xFE, ..] => (new System.Text.UnicodeEncoding(bigEndian: false, byteOrderMark: true, throwOnInvalidBytes: true), 2),
+            [0xFE, 0xFF, ..] => (new System.Text.UnicodeEncoding(bigEndian: true, byteOrderMark: true, throwOnInvalidBytes: true), 2),
+            [0xEF, 0xBB, 0xBF, ..] => (new System.Text.UTF8Encoding(encoderShouldEmitUTF8Identifier: true, throwOnInvalidBytes: true), 3),
+            _ => (new System.Text.UTF8Encoding(encoderShouldEmitUTF8Identifier: false, throwOnInvalidBytes: true), 0),
+        };
+        try
+        {
+            _ = found.Encoding.GetCharCount(raw, found.Mark, raw.Length - found.Mark);
+            return true;
+        }
+        catch (System.Text.DecoderFallbackException) { return false; }
     }
 
     // A damaged or backup copy beside a missing file shows that there was a file before. A folder that cannot be listed
@@ -668,7 +707,7 @@ public sealed class BatterySettingsStore
     {
         lock (_gate)
         {
-            return Read(out BatterySettings? settings) switch
+            return Read(out BatterySettings? settings, out _) switch
             {
                 AtomicJsonFile.ReadStatus.Ok => settings!,
                 AtomicJsonFile.ReadStatus.Missing => Defaults(AtomicJsonFile.ReadStatus.Missing),
@@ -696,11 +735,11 @@ public sealed class BatterySettingsStore
     {
         lock (_gate)
         {
-            AtomicJsonFile.ReadStatus status = Read(out BatterySettings? settings);
+            AtomicJsonFile.ReadStatus status = ReadToChange(out BatterySettings? settings);
             if (status is AtomicJsonFile.ReadStatus.Locked or AtomicJsonFile.ReadStatus.Damaged)
             {
                 _sleep(RetryDelay);
-                status = Read(out settings);
+                status = ReadToChange(out settings);
             }
             if (status is AtomicJsonFile.ReadStatus.Locked or AtomicJsonFile.ReadStatus.Newer) throw new StateFileProtectedException(status);
             // Damaged, or missing with a copy beside it: crash reports are stored as off unless this change turns them on.
@@ -717,8 +756,15 @@ public sealed class BatterySettingsStore
         }
     }
 
+    // A lock that came between the two looks at the file says nothing about the choice, so it must not be stored as off.
+    private AtomicJsonFile.ReadStatus ReadToChange(out BatterySettings? settings)
+    {
+        AtomicJsonFile.ReadStatus status = Read(out settings, out CrashChoiceRead crash);
+        return crash.File == AtomicJsonFile.ReadStatus.Locked ? AtomicJsonFile.ReadStatus.Locked : status;
+    }
+
     /// <summary><paramref name="settings"/> is also set for a newer file whose values this version can read. Such a file never opts in to beta writes.</summary>
-    private AtomicJsonFile.ReadStatus Read(out BatterySettings? settings)
+    private AtomicJsonFile.ReadStatus Read(out BatterySettings? settings, out CrashChoiceRead crash)
     {
         AtomicJsonFile.ReadStatus status = AtomicJsonFile.TryRead(Path, out settings, out JsonObject? root);
         if (status == AtomicJsonFile.ReadStatus.Newer && AtomicJsonFile.TryConvert<BatterySettings>(root) is { } newer)
@@ -726,6 +772,8 @@ public sealed class BatterySettingsStore
             newer.TurnOffBetaOptIn();
             settings = newer.Normalize();
         }
+        crash = CrashChoiceIn(status, settings, root);
+        if (settings is not null && crash.Choice == StoredCrashChoice.Unreadable) settings.SendCrashReports = false;
         if (status == AtomicJsonFile.ReadStatus.Ok)
         {
             settings!.Normalize();

@@ -97,12 +97,13 @@ public sealed class CrashStoredChoiceTests : IDisposable
     [InlineData("""{"TrayTiles":"@","SendCrashReports":true}""")]
     [InlineData("""{"Unknown":"@","SendCrashReports":true}""")]
     [InlineData("""{"HeatProtection":{"@":1},"SendCrashReports":true}""")]
-    public void Broken_text_counts_as_damaged(string template)
+    public void Broken_text_makes_the_choice_unreadable_and_a_later_change_stores_off(string template)
     {
         foreach (byte[] broken in new[] { new byte[] { 0xFF }, """\uD800"""u8.ToArray() })
         {
             string[] parts = template.Split('@');
             byte[] content = [.. System.Text.Encoding.UTF8.GetBytes(parts[0]), .. broken, .. System.Text.Encoding.UTF8.GetBytes(parts[1])];
+            foreach (string copy in Directory.GetFiles(_folder, "*.corrupt-*")) File.Delete(copy);
             File.WriteAllBytes(_store.Path, content);
             var start = new BatterySettingsStore(_folder, sleep: _ => { });
 
@@ -112,10 +113,26 @@ public sealed class CrashStoredChoiceTests : IDisposable
 
             start.Update(s => s.NotifyPlugIn = false);
 
-            // The broken file is kept as it was, beside the new one.
-            Assert.Contains(Directory.GetFiles(_folder, "*.corrupt-*"), copy => File.ReadAllBytes(copy).AsSpan().SequenceEqual(content));
+            // A damaged file is kept as it was, beside the new one. A raw byte leaves the rest of the file in use, so nothing is set aside.
+            string[] copies = Directory.GetFiles(_folder, "*.corrupt-*");
+            if (broken.Length == 1) Assert.Empty(copies);
+            else Assert.Equal(content, File.ReadAllBytes(Assert.Single(copies)));
             AssertOffAtTheNextStart();
         }
+    }
+
+    [Fact]
+    public void An_unreadable_choice_comes_with_how_the_file_could_be_read()
+    {
+        Assert.Equal(new CrashChoiceRead(StoredCrashChoice.NeverChosen, AtomicJsonFile.ReadStatus.Missing), _store.ReadCrash());
+        File.WriteAllText(_store.Path, "not json");
+        Assert.Equal(new CrashChoiceRead(StoredCrashChoice.Unreadable, AtomicJsonFile.ReadStatus.Damaged), _store.ReadCrash());
+        File.WriteAllText(_store.Path, """{"Version":2,"SendCrashReports":7}""");
+        Assert.Equal(new CrashChoiceRead(StoredCrashChoice.Unreadable, AtomicJsonFile.ReadStatus.Newer), _store.ReadCrash());
+        File.WriteAllText(_store.Path, """{"SendCrashReports":true}""");
+        using (new FileStream(_store.Path, FileMode.Open, FileAccess.Read, FileShare.None))
+            Assert.Equal(new CrashChoiceRead(StoredCrashChoice.Unreadable, AtomicJsonFile.ReadStatus.Locked), _store.ReadCrash());
+        Assert.Equal(new CrashChoiceRead(StoredCrashChoice.On, AtomicJsonFile.ReadStatus.Ok), _store.ReadCrash());
     }
 
     // What a later run reads, and so what Settings shows: off, as a stored choice.
