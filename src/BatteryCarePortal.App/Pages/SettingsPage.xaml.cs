@@ -108,6 +108,10 @@ public sealed partial class SettingsPage : Page
         try
         {
             BatterySettings settings = AppServices.Settings.Load(out CrashChoiceRead read);
+            AppServices.CrashChoice.Refresh();
+            // The lock ended between the two reads: the stored values can be shown at once.
+            if (read.File == AtomicJsonFile.ReadStatus.Locked && AppServices.CrashChoice.View.Problem != CrashChoiceProblem.Locked)
+                settings = AppServices.Settings.Load(out read);
             _loadError = null;
             _betaOptIn = settings.BetaOtherBrandsOptIn;
             _isDefaultAppearance = settings.Appearance.IsDefault;
@@ -116,7 +120,6 @@ public sealed partial class SettingsPage : Page
             NotifyPlugInSwitch.IsOn = settings.NotifyPlugIn;
             NotifyPlugInSwitch.Header = string.Format(Strings.Get("SettingsNotifyPlugIn"), settings.LowReminderPercent);
             NotifyTopUpSwitch.IsOn = settings.NotifyTopUpFinished;
-            AppServices.CrashChoice.Refresh();
             CrashSwitch.IsOn = AppServices.CrashChoice.IsOn;
             _shownProblem = read.File == AtomicJsonFile.ReadStatus.Locked ? CrashChoiceProblem.Locked : AppServices.CrashChoice.View.Problem;
             ShowAppearance(settings.Appearance);
@@ -243,17 +246,17 @@ public sealed partial class SettingsPage : Page
 
     private void OnAppearanceChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (_updating) return;
+        if (_updating || sender is not ComboBox box) return;
         // Only the box that changed is saved: the others may show defaults.
         SaveAppearance(a =>
         {
-            if (sender == ThemeCombo) a.Theme = (Portal.Core.Theming.ThemeChoice)Choice(ThemeCombo);
-            else if (sender == AccentCombo) a.Accent = (Portal.Core.Theming.AccentChoice)Choice(AccentCombo);
-            else if (sender == MaterialCombo) a.Material = (Portal.Core.Theming.MaterialChoice)Choice(MaterialCombo);
-            else if (sender == CornersCombo) a.Corners = (Portal.Core.Theming.CornerChoice)Choice(CornersCombo);
-            else if (sender == DensityCombo) a.Density = (Portal.Core.Theming.DensityChoice)Choice(DensityCombo);
-            else if (sender == MotionCombo) a.Motion = (Portal.Core.Theming.MotionChoice)Choice(MotionCombo);
-            else if (sender == TextSizeCombo) a.TextSize = (Portal.Core.Theming.TextSizeChoice)Choice(TextSizeCombo);
+            if (box == ThemeCombo) a.Theme = (Portal.Core.Theming.ThemeChoice)Choice(ThemeCombo);
+            else if (box == AccentCombo) a.Accent = (Portal.Core.Theming.AccentChoice)Choice(AccentCombo);
+            else if (box == MaterialCombo) a.Material = (Portal.Core.Theming.MaterialChoice)Choice(MaterialCombo);
+            else if (box == CornersCombo) a.Corners = (Portal.Core.Theming.CornerChoice)Choice(CornersCombo);
+            else if (box == DensityCombo) a.Density = (Portal.Core.Theming.DensityChoice)Choice(DensityCombo);
+            else if (box == MotionCombo) a.Motion = (Portal.Core.Theming.MotionChoice)Choice(MotionCombo);
+            else if (box == TextSizeCombo) a.TextSize = (Portal.Core.Theming.TextSizeChoice)Choice(TextSizeCombo);
         });
     }
 
