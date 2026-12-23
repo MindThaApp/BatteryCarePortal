@@ -265,6 +265,9 @@ public static class WelcomePanelStateModel
     public static bool CanToggleStartupOn(bool isLoading, bool switchIsOn, bool switchIsEnabled, WelcomeStartupState currentState, bool checkRun = false) =>
         !checkRun && !isLoading && switchIsOn && switchIsEnabled && !IsStartupEnabled(currentState);
 
+    public static bool CanToggleStartupOff(bool isLoading, bool switchIsOn, bool switchIsEnabled, WelcomeStartupState currentState, bool checkRun = false) =>
+        !checkRun && !isLoading && !switchIsOn && switchIsEnabled && IsStartupEnabled(currentState);
+
     public static bool IsCompactHero(double effectiveTextFactor, double pagesActualHeight) =>
         effectiveTextFactor > CompactHeroTextFactorThreshold || pagesActualHeight < CompactHeroHeightThreshold;
 

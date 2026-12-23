@@ -37,6 +37,7 @@ public sealed partial class WelcomePanel : UserControl
     private bool _crashChoiceShown;
     private int? _preferredLimit;
     private StartupTaskState? _startupState;
+    private WelcomeReminderChoice? _reminders;
     private readonly ScrollViewer[] _pages;
     private readonly BatteryCarePortal.Controls.BatteryRing _ring;
 
@@ -139,8 +140,8 @@ public sealed partial class WelcomePanel : UserControl
         _loading = true;
         BatterySnapshot snap = AppServices.Battery.Current;
         _ring.Set(snap.Percent, null, snap.IsCharging);
-        BatterySettings settings = AppServices.Settings.Load();
-        NotifySwitch.IsOn = settings.NotifyWhenLimitReached || settings.NotifyPlugIn || settings.NotifyTopUpFinished;
+        _reminders = WelcomeReminderChoice.From(AppServices.Settings.Load());
+        NotifySwitch.IsOn = _reminders.IsOn;
         AppServices.CrashChoice.Refresh();
         ShowCrashChoice();
         await LoadStartupStateAsync();
@@ -206,7 +207,7 @@ public sealed partial class WelcomePanel : UserControl
         if (AppComposition.IsCheckRun) { _startupState = null; return; }
         try { _startupState = (await StartupTask.GetAsync(StartupTaskId)).State; }
         catch (Exception) { _startupState = null; }
-        // Already on: show it as on; the page never turns it off.
+        // Already on: show it as on; only the user's click turns it off.
         StartupSwitch.IsOn = WelcomePanelStateModel.IsStartupEnabled(MapStartupState(_startupState));
     }
 
@@ -558,13 +559,21 @@ public sealed partial class WelcomePanel : UserControl
         if (!_busy) Finished?.Invoke();
     }
 
-    // Only non-firmware recommendations: the three reminders on. Crash reports keep the tick box as the user left it
-    // (on by default), and the charge limit and Start with Windows stay the user's own choice.
+    // Only non-firmware recommendations: the three reminders, on by default and never turned on over the user's choice
+    // (WelcomeReminderChoice). Crash reports keep the tick box as the user left it (on by default), and the charge limit and
+    // Start with Windows stay the user's own choice.
     private void OnRecommended(object sender, RoutedEventArgs e)
     {
         if (_busy) return;
-        NotifySwitch.IsOn = true;
-        SaveNotifications();
+        try { SaveNotifications(); }
+        catch (Exception ex)
+        {
+            // The message is on the last step, beside the switch.
+            _index = PageCount - 1;
+            Show();
+            ShowPrefsResult(InfoBarSeverity.Error, ex.Message);
+            return;
+        }
         Finished?.Invoke();
     }
 
@@ -594,25 +603,28 @@ public sealed partial class WelcomePanel : UserControl
     // On any thread.
     private void OnCrashChoiceChanged() => DispatcherQueue.TryEnqueue(() => { if (_followsCrashChoice) ShowCrashChoice(); });
 
-    // Only an explicit switch on opts in; an already-on task is left alone.
+    // Only the user's own click changes the task; the switch then shows what Windows made of it.
     private async void OnStartupToggled(object sender, RoutedEventArgs e)
     {
-        if (!WelcomePanelStateModel.CanToggleStartupOn(_loading, StartupSwitch.IsOn, StartupSwitch.IsEnabled, MapStartupState(_startupState),
+        bool turnOn = WelcomePanelStateModel.CanToggleStartupOn(_loading, StartupSwitch.IsOn, StartupSwitch.IsEnabled, MapStartupState(_startupState),
+            checkRun: AppComposition.IsCheckRun);
+        if (!turnOn && !WelcomePanelStateModel.CanToggleStartupOff(_loading, StartupSwitch.IsOn, StartupSwitch.IsEnabled, MapStartupState(_startupState),
                 checkRun: AppComposition.IsCheckRun)) return;
         PrefsInfo.IsOpen = false;
         try
         {
             StartupTask task = await StartupTask.GetAsync(StartupTaskId);
-            StartupTaskState state = await task.RequestEnableAsync();
+            if (!turnOn) task.Disable();
+            StartupTaskState state = turnOn ? await task.RequestEnableAsync() : task.State;
             _startupState = state;
-            if (state is StartupTaskState.Enabled or StartupTaskState.EnabledByPolicy) return;
-            SetSwitchQuietly(StartupSwitch, false);
-            ShowPrefsResult(InfoBarSeverity.Warning, Strings.Get("FirstRunStartupBlocked"));
+            bool on = WelcomePanelStateModel.IsStartupEnabled(MapStartupState(state));
+            SetSwitchQuietly(StartupSwitch, on);
+            if (turnOn && !on) ShowPrefsResult(InfoBarSeverity.Warning, Strings.Get("FirstRunStartupBlocked"));
         }
         catch (Exception ex)
         {
-            SetSwitchQuietly(StartupSwitch, false);
-            ShowPrefsResult(InfoBarSeverity.Warning, string.Format(Strings.Get("FirstRunStartupFailed"), ex.Message));
+            SetSwitchQuietly(StartupSwitch, !turnOn);
+            ShowPrefsResult(InfoBarSeverity.Warning, turnOn ? string.Format(Strings.Get("FirstRunStartupFailed"), ex.Message) : ex.Message);
         }
     }
 
@@ -625,6 +637,7 @@ public sealed partial class WelcomePanel : UserControl
     private void OnNotifyToggled(object sender, RoutedEventArgs e)
     {
         if (_loading) return;
+        _reminders?.Switch(NotifySwitch.IsOn);
         try { SaveNotifications(); }
         catch (Exception ex) { ShowPrefsResult(InfoBarSeverity.Error, ex.Message); }
     }
@@ -643,7 +656,8 @@ public sealed partial class WelcomePanel : UserControl
 
     private void SaveNotifications()
     {
-        bool limit = NotifySwitch.IsOn, plugIn = limit, topUp = limit;
+        if (_reminders?.ToSave is not { } wanted) return;
+        (bool limit, bool plugIn, bool topUp) = wanted;
         BatterySettings current = AppServices.Settings.Load();
         if (current.NotifyWhenLimitReached == limit && current.NotifyPlugIn == plugIn && current.NotifyTopUpFinished == topUp) return;
         AppServices.Settings.Update(s =>
