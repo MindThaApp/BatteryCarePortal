@@ -510,7 +510,7 @@
     <value>Caps charging below 100% on supported laptops to reduce battery wear.</value>
   </data>
   <data name="ChargeLimitSlider_Tooltip" xml:space="preserve">
-    <value>Set maximum battery charge limit (20â€“100%)</value>
+    <value>Set maximum battery charge limit (20–100%)</value>
   </data>
   <data name="HealthChart_HelpText" xml:space="preserve">
     <value>Compares current full-charge capacity against factory design capacity.</value>
