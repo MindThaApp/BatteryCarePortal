@@ -34,6 +34,7 @@ public sealed partial class WelcomePanel : UserControl
     private bool _loading = true;
     private bool _settingCrashSwitch = true;
     private bool _followsCrashChoice;
+    private bool _crashChoiceShown;
     private int? _preferredLimit;
     private StartupTaskState? _startupState;
     private readonly ScrollViewer[] _pages;
@@ -542,8 +543,15 @@ public sealed partial class WelcomePanel : UserControl
     {
         if (follow == _followsCrashChoice) return;
         _followsCrashChoice = follow;
-        if (follow) AppServices.CrashChoice.Changed += OnCrashChoiceChanged;
-        else AppServices.CrashChoice.Changed -= OnCrashChoiceChanged;
+        if (!follow)
+        {
+            AppServices.CrashChoice.Changed -= OnCrashChoiceChanged;
+            return;
+        }
+
+        AppServices.CrashChoice.Changed += OnCrashChoiceChanged;
+        // A change made while nothing listened is shown now.
+        if (_crashChoiceShown) ShowCrashChoice();
     }
 
     // On any thread.
@@ -618,6 +626,7 @@ public sealed partial class WelcomePanel : UserControl
     // Shows what applies, and what is true when the choice could not be saved or read.
     private void ShowCrashChoice()
     {
+        _crashChoiceShown = true;
         CrashReportChoice choice = AppServices.CrashChoice;
         CrashChoiceView view = choice.View;
         CrashChoiceNotice? notice = CrashChoiceNotice.For(view);
