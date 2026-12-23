@@ -149,7 +149,7 @@ public sealed class CrashEventDataTests
     {
         var lines = File.ReadAllLines(Path.Combine(RepoRoot(), "src", "BatteryCarePortal.App", "CrashReporting.cs"));
 
-        Assert.Contains(lines, line => line.Trim() == "CrashCallbacks.Register(options, redactor);");
+        Assert.Contains(lines, line => line.Trim() == "CrashCallbacks.Register(options, redactor, gate);");
     }
 
     private static SentryOptions Options(ITransport transport) => new()
