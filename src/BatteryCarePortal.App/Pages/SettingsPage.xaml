@@ -125,7 +125,10 @@
                         </ComboBox>
                     </Grid>
                 </Border>
-                <Button x:Name="ResetAppearanceButton" x:Uid="SettingsAppearanceReset" Click="OnResetAppearance" />
+                <!-- The tooltip host: a disabled button shows no tooltip of its own. -->
+                <Border x:Name="ResetAppearanceButtonHost" Background="Transparent" HorizontalAlignment="Left">
+                    <Button x:Name="ResetAppearanceButton" x:Uid="SettingsAppearanceReset" Click="OnResetAppearance" />
+                </Border>
             </StackPanel>
 
             <Border Padding="20" CornerRadius="{ThemeResource BcpCardRadius}"
@@ -146,6 +149,7 @@
                 <StackPanel Spacing="8">
                     <TextBlock x:Uid="SettingsDeviceSupportTitle" Style="{StaticResource SubtitleTextBlockStyle}" />
                     <ToggleSwitch x:Name="BetaSwitch" x:Uid="SettingsBetaSwitch" Toggled="OnBetaToggled" />
+                    <TextBlock x:Name="BetaReasonText" TextWrapping="Wrap" IsTextSelectionEnabled="True" Visibility="Collapsed" />
                     <TextBlock x:Uid="SettingsBetaWarning" TextWrapping="Wrap" />
                     <TextBlock x:Uid="SettingsBetaReadOnly" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                 </StackPanel>

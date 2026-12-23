@@ -8,6 +8,8 @@ namespace BatteryCarePortal.Pages;
 
 public sealed partial class SettingsPage : Page
 {
+    private readonly string _resetHelp;
+    private readonly string _betaHelp;
     private bool _updating;
     private bool _busy;
     private bool _isDefaultAppearance = true;
@@ -21,6 +23,12 @@ public sealed partial class SettingsPage : Page
     public SettingsPage()
     {
         InitializeComponent();
+        _resetHelp = AutomationProperties.GetHelpText(ResetAppearanceButton);
+        _betaHelp = AutomationProperties.GetHelpText(BetaSwitch);
+        StatusInfo.Closed += (_, e) =>
+        {
+            if (e.Reason == InfoBarCloseReason.CloseButton) ShowBetaReason(statusBarClosed: true);
+        };
         LayoutHelper.AlignToStart(Column);
         Loaded += (_, _) =>
         {
@@ -105,6 +113,7 @@ public sealed partial class SettingsPage : Page
         StatusInfo.Content = null;
         StatusInfo.Message = failed;
         StatusInfo.IsOpen = true;
+        ShowBetaReason(statusBarClosed: true);
     }
 
     private void ShowStoredValue()
@@ -175,7 +184,7 @@ public sealed partial class SettingsPage : Page
         ApplyControlState(DensityCombo, model.CanEditAppearance, model.AppearanceDisabledReasonKey);
         ApplyControlState(MotionCombo, model.CanEditAppearance, model.AppearanceDisabledReasonKey);
         ApplyControlState(TextSizeCombo, model.CanEditAppearance, model.AppearanceDisabledReasonKey);
-        ApplyControlState(ResetAppearanceButton, model.CanResetAppearance, model.ResetAppearanceDisabledReasonKey);
+        ShowResetButton(model);
         ApplyControlState(NotifyLimitSwitch, model.CanEditNotifications, model.NotificationsDisabledReasonKey);
         ApplyControlState(NotifyPlugInSwitch, model.CanEditNotifications, model.NotificationsDisabledReasonKey);
         ApplyControlState(NotifyTopUpSwitch, model.CanEditNotifications, model.NotificationsDisabledReasonKey);
@@ -204,7 +213,7 @@ public sealed partial class SettingsPage : Page
                 : statusText;
         }
         // What is true about crash reports, and the way to save again, stay in view.
-        StatusInfo.IsClosable = !crashNotice;
+        StatusInfo.IsClosable = !crashNotice && !model.StatusBarHoldsTheReason;
 
         if (model.PrimaryAction is SettingsPrimaryAction.RetryCrashSave or SettingsPrimaryAction.KeepCrashOff)
         {
@@ -239,6 +248,26 @@ public sealed partial class SettingsPage : Page
         }
 
         StatusInfo.IsOpen = model.ShowStatusBanner;
+        ShowBetaReason(statusBarClosed: false);
+    }
+
+    private void ShowResetButton(SettingsPageStateModel model)
+    {
+        string tip = Strings.Get(!model.CanResetAppearance && model.ResetAppearanceDisabledReasonKey is { } reason
+            ? reason : "SettingsAppearanceReset.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip");
+        Controls.HostedButton.Apply(ResetAppearanceButtonHost, ResetAppearanceButton, visible: true, model.CanResetAppearance, tip);
+        if (model.CanResetAppearance) AutomationProperties.SetHelpText(ResetAppearanceButton, _resetHelp);
+    }
+
+    // A disabled switch shows no tooltip, so its reason is a line under it; screen readers get it as the help text.
+    private void ShowBetaReason(bool statusBarClosed)
+    {
+        if (_stateModel is not { } model) return;
+        string? line = model.BetaReasonLineKey(statusBarClosed) is { } key ? Strings.Get(key) : null;
+        BetaReasonText.Text = line ?? string.Empty;
+        BetaReasonText.Visibility = line is null ? Visibility.Collapsed : Visibility.Visible;
+        AutomationProperties.SetHelpText(BetaSwitch,
+            !model.CanToggleBeta && model.BetaDisabledReasonKey is { } reason ? Strings.Get(reason) : _betaHelp);
     }
 
     private static void ApplyControlState(Control control, bool isEnabled, string? disabledReasonKey)

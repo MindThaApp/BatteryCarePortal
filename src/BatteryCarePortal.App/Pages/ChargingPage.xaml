@@ -46,7 +46,10 @@
                     <StackPanel x:Name="ValuePanel" Orientation="Horizontal" Spacing="8" Visibility="Collapsed">
                         <Slider x:Name="ValueSlider" x:Uid="ChargeValueSlider" Width="260" StepFrequency="1" TickFrequency="5" TickPlacement="Outside" Visibility="Collapsed" ValueChanged="OnValueSliderChanged" />
                         <ComboBox x:Name="ValueCombo" x:Uid="ChargeValueCombo" MinWidth="120" Visibility="Collapsed" SelectionChanged="OnValueComboChanged" />
-                        <Button x:Name="ApplyValueButton" x:Uid="ChargeApplyValue" Click="OnApplyValue" VerticalAlignment="Center" />
+                        <!-- The tooltip host: a disabled button shows no tooltip of its own. -->
+                        <Border x:Name="ApplyValueButtonHost" Background="Transparent" VerticalAlignment="Center">
+                            <Button x:Name="ApplyValueButton" x:Uid="ChargeApplyValue" Click="OnApplyValue" VerticalAlignment="Center" />
+                        </Border>
                     </StackPanel>
                     <Border x:Name="PendingBadge" Visibility="Collapsed" Padding="8,4" CornerRadius="4" HorizontalAlignment="Left"
                             Background="{ThemeResource SystemFillColorCautionBackgroundBrush}">

@@ -235,7 +235,6 @@ public sealed partial class WelcomePanel : UserControl
         BackButton.Visibility = state.ShowBackButton ? Visibility.Visible : Visibility.Collapsed;
         NextButton.Content = Strings.Get(state.NextButtonResourceKey);
         SkipButton.Visibility = state.ShowSkipButton ? Visibility.Visible : Visibility.Collapsed;
-        RecommendedButton.Visibility = state.ShowRecommendedButton ? Visibility.Visible : Visibility.Collapsed;
 
         WelcomeLimitSectionState limit = state.LimitSection;
         LimitHeading.Text = Strings.Get(limit.HeadingResourceKey);
@@ -446,12 +445,11 @@ public sealed partial class WelcomePanel : UserControl
         BackButton.IsEnabled = state.BackButtonEnabled;
         NextButton.IsEnabled = state.NextButtonEnabled;
         SkipButton.IsEnabled = state.SkipButtonEnabled;
-        RecommendedButton.IsEnabled = state.RecommendedButtonEnabled;
         // Disabled, it says why in its tooltip and help text; enabled, it gets its own text back.
         _recommendedOwnTip ??= (ToolTipService.GetToolTip(RecommendedButton), AutomationProperties.GetHelpText(RecommendedButton));
         ControlHint hint = ControlHints.For(state.RecommendedButtonEnabled,
             state.RecommendedDisabledReasonKey is { } reason ? Strings.Get(reason) : null, _recommendedOwnTip.Value.ToolTip, _recommendedOwnTip.Value.HelpText);
-        ToolTipService.SetToolTip(RecommendedButton, hint.ToolTip);
+        Controls.HostedButton.Apply(RecommendedButtonHost, RecommendedButton, state.ShowRecommendedButton, state.RecommendedButtonEnabled, hint.ToolTip as string ?? string.Empty);
         AutomationProperties.SetHelpText(RecommendedButton, hint.HelpText);
         ActionButton.IsEnabled = state.LimitSection.ActionButtonEnabled;
     }

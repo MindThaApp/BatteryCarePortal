@@ -64,7 +64,10 @@
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
                 <Button x:Name="OpenButton" x:Uid="TrayOpenAppBtn" HorizontalAlignment="Stretch" Click="OnOpen" />
-                <Button x:Name="EditButton" x:Uid="TrayEditWidgetsBtn" Grid.Column="1" HorizontalAlignment="Stretch" Click="OnEditToggle" />
+                <!-- The tooltip host: a disabled button shows no tooltip of its own. -->
+                <Border x:Name="EditButtonHost" Grid.Column="1" Background="Transparent">
+                    <Button x:Name="EditButton" x:Uid="TrayEditWidgetsBtn" HorizontalAlignment="Stretch" Click="OnEditToggle" />
+                </Border>
             </Grid>
         </Grid>
     </Grid>

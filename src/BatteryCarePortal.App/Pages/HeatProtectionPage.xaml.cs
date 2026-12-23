@@ -61,6 +61,9 @@ public sealed partial class HeatProtectionPage : Page
         catch (Exception) { }
     }
 
+    private static string ThresholdTip(string? disabledReasonKey, string uid) =>
+        Strings.Get(disabledReasonKey ?? uid + ".[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip");
+
     private void Show(HeatProtectionPageStateModel state, bool simulated, bool endTopUpWhenHot)
     {
         _pageState = state;
@@ -101,14 +104,13 @@ public sealed partial class HeatProtectionPage : Page
         }
 
         ThresholdValue.Text = BatteryFormat.Temperature(m.ThresholdC);
-        LessButton.IsEnabled = state.CanDecreaseThreshold;
-        ToolTipService.SetToolTip(LessButton, state.DecreaseDisabledReasonKey is not null
-            ? Strings.Get(state.DecreaseDisabledReasonKey)
-            : Strings.Get("HeatLess.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"));
-        MoreButton.IsEnabled = state.CanIncreaseThreshold;
-        ToolTipService.SetToolTip(MoreButton, state.IncreaseDisabledReasonKey is not null
-            ? Strings.Get(state.IncreaseDisabledReasonKey)
-            : Strings.Get("HeatMore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"));
+        Controls.HostedButton.Apply(LessButtonHost, LessButton, visible: true, state.CanDecreaseThreshold,
+            ThresholdTip(state.DecreaseDisabledReasonKey, "HeatLess"));
+        Controls.HostedButton.Apply(MoreButtonHost, MoreButton, visible: true, state.CanIncreaseThreshold,
+            ThresholdTip(state.IncreaseDisabledReasonKey, "HeatMore"));
+        // A button that works keeps its own help text.
+        if (state.CanDecreaseThreshold) AutomationProperties.SetHelpText(LessButton, Strings.Get("HeatLess.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText"));
+        if (state.CanIncreaseThreshold) AutomationProperties.SetHelpText(MoreButton, Strings.Get("HeatMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText"));
 
         Scale.Visibility = state.ShowScale ? Visibility.Visible : Visibility.Collapsed;
         ThresholdRow.Visibility = state.ShowThresholdControls ? Visibility.Visible : Visibility.Collapsed;
