@@ -54,7 +54,7 @@ internal sealed class CrashCallbacks
         CrashReportRedactor r = _redactor;
         evt.ServerName = null;
         CrashEventData.Strip(evt);
-        // An explicit placeholder stops the server inferring a location from the sending connection.
+        // A placeholder address, sent with every report. Its effect on the service is not checked yet.
         evt.User.IpAddress = "0.0.0.0";
         evt.Contexts.Device.Name = null;
         evt.Contexts.Device.Timezone = null;
