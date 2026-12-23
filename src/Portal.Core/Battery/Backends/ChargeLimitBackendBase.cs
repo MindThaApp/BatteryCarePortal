@@ -34,6 +34,9 @@ public abstract class ChargeLimitBackendBase : IChargeLimitBackend
     /// <summary>The driver refused read after read, so this is not a passing failure any more. Ends with the first read that works.</summary>
     public virtual bool ReadRefused => false;
 
+    /// <summary>The last probe found the maker's driver, but it answered with an error: it is there and not usable now, so installing it would not help.</summary>
+    public virtual bool DriverNotAnswering => false;
+
     /// <summary>A new device check replaces <paramref name="previous"/>: takes over what is still true of the same laptop. Reads and writes nothing.</summary>
     public virtual void CarryOver(IChargeLimitBackend? previous) { }
 

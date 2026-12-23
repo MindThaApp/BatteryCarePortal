@@ -202,8 +202,8 @@ public sealed record OverviewPageStateModel(
         {
             return Create(
                 state: OverviewPageState.OneStepMissing,
-                statusKey: "SupportStateOneStepMissing",
-                sentenceKey: "SupportTextOneStepMissing",
+                statusKey: support.DriverNotAnswering ? "SupportStateDriverNotAnswering" : "SupportStateOneStepMissing",
+                sentenceKey: support.DriverNotAnswering ? "SupportTextDriverNotAnswering" : "SupportTextOneStepMissing",
                 showBatteryCard: true,
                 showLimitText: false,
                 primaryAction: OverviewPrimaryAction.CheckAgain,

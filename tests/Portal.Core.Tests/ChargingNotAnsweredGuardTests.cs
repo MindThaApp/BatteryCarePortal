@@ -151,6 +151,31 @@ public sealed class ChargingNotAnsweredGuardTests
         Assert.True(ChargingPageStateModel.ShowsStatusKey(view, busy: false, hasSentence: true));
     }
 
+    /// <summary>A device check that hangs: no "Check again" that would do nothing and no change, but an action that works. A write that hangs keeps its own line.</summary>
+    [Fact]
+    public void A_check_that_does_not_answer_leaves_only_an_action_that_works()
+    {
+        foreach (bool supportChecked in new[] { false, true })
+        foreach (bool controller in new[] { false, true })
+        foreach (bool waiting in new[] { false, true })
+        foreach (DeviceSupportState support in Enum.GetValues<DeviceSupportState>())
+        foreach (IntentFileState intent in Enum.GetValues<IntentFileState>())
+        {
+            var input = new ChargingPageStateInput
+            {
+                SupportChecked = supportChecked, HasController = controller, Support = support, IntentState = intent, LimitNotBack = waiting,
+                LimitIsOn = true, CanStopTopUp = true, CheckNotAnswered = true,
+            };
+            ChargingPageStateView view = ChargingPageStateModel.Resolve(input);
+            Assert.True((ChargingPageState.CheckNotAnswered, "ChargeStatusCheckNotAnswered") == (view.State, view.StatusKey), input.ToString());
+            Assert.Equal((ChargingPrimaryAction.ShowMakerSteps, true, ChargingPrimaryAction.None), (view.PrimaryAction, view.CanPrimaryAction, view.SecondaryAction));
+            Assert.True(ChargingPageStateModel.ShowsStatusKey(view, busy: false, hasSentence: true));
+            Assert.False(ChargingPageStateModel.ShowsNotice(view));
+            AssertNoWrite(view, input.ToString());
+        }
+        AssertNotAnsweredView(ChargingPageStateModel.Resolve(Base with { CheckNotAnswered = true }));
+    }
+
     private static IEnumerable<ChargingPageStateInput> EveryInput(bool notAnswered)
     {
         bool[] tf = [false, true];
@@ -198,6 +223,7 @@ public sealed class ChargingNotAnsweredGuardTests
         // The grid reaches every state of the model (so no state is left out of the rule).
         var reached = EveryInput(notAnswered: false).Select(i => ChargingPageStateModel.Resolve(i).State).ToHashSet();
         reached.UnionWith(EveryInput(notAnswered: true).Select(i => ChargingPageStateModel.Resolve(i).State));
+        reached.Add(ChargingPageStateModel.Resolve(new ChargingPageStateInput { CheckNotAnswered = true }).State);
         foreach (ChargingPageState state in Enum.GetValues<ChargingPageState>())
             Assert.Contains(state, reached);
 

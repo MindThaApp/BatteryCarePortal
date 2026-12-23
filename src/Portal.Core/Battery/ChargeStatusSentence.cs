@@ -6,6 +6,12 @@ public enum ChargeStatusKind
     NoBattery,
     MonitorMode,
     OneStepMissing,
+    /// <summary>As <see cref="OneStepMissing"/>, and the saved limit still has to be put back.</summary>
+    OneStepMissingNotBack,
+    /// <summary>The maker's driver is there but did not answer (<see cref="DeviceSupport.DriverNotAnswering"/>).</summary>
+    DriverNotAnswering,
+    /// <summary>As <see cref="DriverNotAnswering"/>, and the saved limit still has to be put back.</summary>
+    DriverNotAnsweringNotBack,
     NotDetected,
     StateFileUnusable,
     /// <summary>The saved original firmware values are damaged, or gone while the app's own limit is on.</summary>
@@ -30,6 +36,8 @@ public enum ChargeStatusKind
     TopUpUnfinished,
     /// <summary>No controller, and the saved limit still has to be put back (see <see cref="PendingStart"/>).</summary>
     LimitNotBack,
+    /// <summary>No controller, and the saved file is damaged, so nobody knows whether a limit has to be put back.</summary>
+    SavedChoiceUnusable,
     BetaOff,
     NotVerified,
     ChangedElsewhere,
@@ -54,6 +62,8 @@ public sealed record ChargeStatusInput
     public bool BetaOptIn { get; init; }
     /// <summary>The saved limit still has to be put back; used without a controller only.</summary>
     public bool LimitNotBack { get; init; }
+    /// <summary>See <see cref="DeviceSupport.DriverNotAnswering"/>.</summary>
+    public bool DriverNotAnswering { get; init; }
     public bool Busy { get; init; }
     /// <summary>Outcome of the last change the user made on this page, if it matters still.</summary>
     public ChargeActionStatus? LastAction { get; init; }
@@ -121,16 +131,31 @@ public static class ChargeStatusSentence
 
 
     /// <summary>
-    /// Without a controller, while the saved limit still has to be put back: the cause to show, always with a new device check
-    /// as the way out. Null: nothing is waiting, or the support state already names the cause and what fixes it (the driver to
-    /// install, the maker's steps, or beta testing).
+    /// Without a controller, while the saved limit still has to be put back or the saved file cannot be read: the cause to show,
+    /// always with a way out. Null: nothing is waiting, or the support state already names the cause and what fixes it (the
+    /// driver, see <see cref="OneStep"/>, the maker's steps, or beta testing).
     /// </summary>
     public static ChargeStatusKind? NotBack(DeviceSupportState support, bool betaOptIn, bool limitNotBack, IntentFileState intent)
     {
         if (support is DeviceSupportState.OneStepMissing or DeviceSupportState.HelperOnly or DeviceSupportState.NotReported ||
             (support == DeviceSupportState.OnTestList && !betaOptIn)) return null;
-        return intent == IntentFileState.Locked ? ChargeStatusKind.StateFileLocked : limitNotBack ? ChargeStatusKind.LimitNotBack : null;
+        return intent switch
+        {
+            IntentFileState.Locked => ChargeStatusKind.StateFileLocked,
+            IntentFileState.Unusable => ChargeStatusKind.SavedChoiceUnusable,
+            IntentFileState.Newer => ChargeStatusKind.StateFileNewer,
+            _ => limitNotBack ? ChargeStatusKind.LimitNotBack : (ChargeStatusKind?)null,
+        };
     }
+
+    /// <summary>
+    /// For <see cref="DeviceSupportState.OneStepMissing"/>: whether the driver is missing or did not answer, and that a limit is
+    /// still waiting. That is said only when the saved file could be read.
+    /// </summary>
+    public static ChargeStatusKind OneStep(bool driverNotAnswering, bool limitNotBack, IntentFileState intent) =>
+        limitNotBack && intent == IntentFileState.Ok
+            ? driverNotAnswering ? ChargeStatusKind.DriverNotAnsweringNotBack : ChargeStatusKind.OneStepMissingNotBack
+            : driverNotAnswering ? ChargeStatusKind.DriverNotAnswering : ChargeStatusKind.OneStepMissing;
 
     public static ChargeStatusKind Resolve(ChargeStatusInput i)
     {
@@ -139,7 +164,7 @@ public static class ChargeStatusSentence
         {
             case DeviceSupportState.NoBattery: return ChargeStatusKind.NoBattery;
             case DeviceSupportState.MonitorMode: return ChargeStatusKind.MonitorMode;
-            case DeviceSupportState.OneStepMissing: return ChargeStatusKind.OneStepMissing;
+            case DeviceSupportState.OneStepMissing: return OneStep(i.DriverNotAnswering, i.LimitNotBack, i.IntentState);
             case DeviceSupportState.HelperOnly: return ChargeStatusKind.HelperOnly;
             case DeviceSupportState.NotReported: return ChargeStatusKind.NotReported;
         }

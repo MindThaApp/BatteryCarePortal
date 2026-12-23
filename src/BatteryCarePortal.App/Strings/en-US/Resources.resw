@@ -47,6 +47,8 @@
   <data name="SupportTextSupported" xml:space="preserve"><value>Charge limit works on this laptop.</value></data>
   <data name="SupportTextOnTestList" xml:space="preserve"><value>Monitor mode. Your {0} is on our test list. The charge limit stays off until it is confirmed on this model.</value></data>
   <data name="SupportTextMonitorMode" xml:space="preserve"><value>This laptop does not offer a charge limit that the app can use safely. You still get health, power flow, history and an unplug reminder at the level you pick.</value></data>
+  <data name="SupportStateDriverNotAnswering" xml:space="preserve"><value>Driver not answering</value></data>
+  <data name="SupportTextDriverNotAnswering" xml:space="preserve"><value>Your laptop supports a charge limit, but the maker's energy-management driver did not answer. Check again in a moment. If that does not help, restart your laptop.</value></data>
   <data name="SupportTextOneStepMissing" xml:space="preserve"><value>Your laptop supports a charge limit, but the maker&#8217;s energy-management driver is not installed. Install it from the maker&#8217;s support site, then check again.</value></data>
   <data name="SupportTextNoBattery" xml:space="preserve"><value>This PC has no battery. Battery Care is for laptops.</value></data>
   <data name="SupportBrandFallback" xml:space="preserve"><value>laptop</value></data>
@@ -85,6 +87,10 @@
   <data name="ChargeStatusNoBattery" xml:space="preserve"><value>This PC has no battery. Battery Care is for laptops.</value></data>
   <data name="ChargeStatusMonitorMode" xml:space="preserve"><value>Monitor mode. This laptop does not offer a charge limit the app can use safely, so nothing is changed. Health, power flow and history still work.</value></data>
   <data name="ChargeStatusOneStepMissing" xml:space="preserve"><value>Your laptop supports a charge limit, but the maker's energy-management driver is not installed. Install it, then check again.</value></data>
+  <data name="ChargeStatusOneStepMissingNotBack" xml:space="preserve"><value>Your charge limit still has to be put back and may still be off: the maker's energy-management driver is not installed. Install it, then check again.</value></data>
+  <data name="ChargeStatusDriverNotAnswering" xml:space="preserve"><value>Your laptop supports a charge limit, but the maker's energy-management driver did not answer. Check again in a moment. If that does not help, restart your laptop.</value></data>
+  <data name="ChargeStatusDriverNotAnsweringNotBack" xml:space="preserve"><value>Your charge limit still has to be put back and may still be off: the maker's energy-management driver did not answer. Check again in a moment. If that does not help, restart your laptop.</value></data>
+  <data name="ChargeStatusSavedChoiceUnusable" xml:space="preserve"><value>The app's saved charge settings are damaged, so it is not known whether your charge limit still has to be put back, and the app can't change the limit on this laptop right now. Select Check again to try again.</value></data>
   <data name="ChargeStatusStateFileUnusable" xml:space="preserve"><value>The app's saved charge settings are damaged, so it does not change anything. Reset the app state below to start clean. Your laptop's own setting is not touched.</value></data>
   <data name="ChargeStatusOriginalsUnusable" xml:space="preserve"><value>The charge settings your laptop had before this app are missing or damaged in the app's saved file, so the app does not change anything by itself. Open the Charging page to fix it.</value></data>
   <data name="ChargeStatusOriginalsUnusableLimitOn" xml:space="preserve"><value>The charge settings your laptop had before this app are missing or damaged, so the app does not change anything by itself. Select Turn off to set the charge limit to 100 %. Without the saved settings, the exact factory setting can't be restored.</value></data>
@@ -168,6 +174,7 @@
   <data name="TodayChargingStopped" xml:space="preserve"><value>Charging stopped at {0}</value></data>
   <data name="ChargeResultApplied" xml:space="preserve"><value>Done. Your laptop reports the new setting.</value></data>
   <data name="ChargeResultTimedOut" xml:space="preserve"><value>The change did not report back in time. The page shows what your laptop reports now; check it before you try again.</value></data>
+  <data name="ChargeStatusCheckNotAnswered" xml:space="preserve"><value>Your laptop has not answered the app's check for over a minute, so it is not known whether a charge limit is on. The app keeps waiting. If this does not go away, restart your laptop. You can also set the limit in your laptop maker's own app.</value></data>
   <data name="ChargeStatusNotAnswered" xml:space="preserve"><value>Your laptop has not answered the last change for over a minute, so the app does not change anything until it does. The value below is the last reading, not a result.</value></data>
   <data name="ChargeDisabledNotAnswered" xml:space="preserve"><value>Your laptop has not answered the last change yet. Check again to read it; nothing is written until it answers.</value></data>
   <data name="ChargeActionReadAgainTip" xml:space="preserve"><value>Reads your laptop again. Nothing is written.</value></data>

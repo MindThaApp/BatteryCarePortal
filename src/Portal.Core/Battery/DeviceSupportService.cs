@@ -11,7 +11,7 @@ public enum DeviceSupportState
     OnTestList,
     /// <summary>No usable charge-limit interface: monitor features only.</summary>
     MonitorMode,
-    /// <summary>A verified model whose maker's driver or interface was not found: monitor features until fixed.</summary>
+    /// <summary>A verified model whose maker's driver or interface was not found, or did not answer (<see cref="DeviceSupport.DriverNotAnswering"/>): monitor features until fixed.</summary>
     OneStepMissing,
     /// <summary>No battery at all.</summary>
     NoBattery,
@@ -27,6 +27,7 @@ public enum DeviceSupportState
 /// <param name="Probed">The ungated read-only probe: the interface exists, whether or not the model is verified.</param>
 /// <param name="Beta">Detected only because of the user's beta opt-in (not verified).</param>
 /// <param name="Block">The interface exists, but this version cannot change the limit through it, whatever the user turns on.</param>
+/// <param name="DriverNotAnswering">The maker's driver is there, but it answered with an error.</param>
 public sealed record BackendProbe(
     string BackendId,
     string Name,
@@ -36,7 +37,8 @@ public sealed record BackendProbe(
     ChargeLimitCapabilities Capabilities,
     int? CurrentLimit,
     bool Beta = false,
-    LimitChangeBlock Block = LimitChangeBlock.None);
+    LimitChangeBlock Block = LimitChangeBlock.None,
+    bool DriverNotAnswering = false);
 
 public sealed record DeviceSupportInputs(bool BatteryPresent, DeviceIdentity Device, IReadOnlyList<BackendProbe> Backends);
 
@@ -50,6 +52,9 @@ public sealed record DeviceSupport
     public IReadOnlyList<BackendProbe> UnverifiedFinds { get; init; } = Array.Empty<BackendProbe>();
     /// <summary>In the HelperOnly and NotReported states: the backend whose interface exists. It names the laptop maker's steps.</summary>
     public BackendProbe? BlockedBy { get; init; }
+
+    /// <summary>In the OneStepMissing state: the maker's driver is there and did not answer, so there is nothing to install.</summary>
+    public bool DriverNotAnswering { get; init; }
 
     /// <summary>The stored beta opt-in, for display.</summary>
     public bool BetaOptIn { get; init; }
@@ -90,7 +95,8 @@ public static class DeviceSupportService
             };
         }
 
-        if (inputs.Backends.Any(b => b.Verified)) return result with { State = DeviceSupportState.OneStepMissing };
+        if (inputs.Backends.Any(b => b.Verified))
+            return result with { State = DeviceSupportState.OneStepMissing, DriverNotAnswering = inputs.Backends.Any(b => b.Verified && b.DriverNotAnswering) };
 
         List<BackendProbe> finds = inputs.Backends.Where(b => b.Probed).ToList();
         if (finds.Count == 0) return result with { State = DeviceSupportState.MonitorMode };
@@ -112,7 +118,8 @@ public static class DeviceSupportService
                 bool probed = detected || (backend is ChargeLimitBackendBase b ? b.ProbeForDiagnostics() : false);
                 int? limit = detected ? backend.GetState().Limit : null;
                 bool beta = detected && !simulated && !verified;
-                probes.Add(new BackendProbe(backend.Id, backend.Name, verified || simulated, detected, probed, backend.Capabilities, limit, beta, probed && !detected ? BlockOf(backend) : LimitChangeBlock.None));
+                probes.Add(new BackendProbe(backend.Id, backend.Name, verified || simulated, detected, probed, backend.Capabilities, limit, beta, probed && !detected ? BlockOf(backend) : LimitChangeBlock.None,
+                    !probed && backend is ChargeLimitBackendBase { DriverNotAnswering: true }));
             }
             catch (Exception)
             {

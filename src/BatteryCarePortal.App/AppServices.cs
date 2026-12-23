@@ -85,6 +85,7 @@ internal static class AppServices
         Battery.Start();
         try { SystemEvents.PowerModeChanged += OnPowerModeChanged; } catch (Exception) { }
         try { SystemEvents.SessionEnding += OnSessionEnding; } catch (Exception) { }
+        Checks.AnswerChanged += () => ChargeStateChanged?.Invoke();
         _ = Checks.StartAsync();
         _ = CareLoopAsync();
     }
@@ -170,6 +171,9 @@ internal static class AppServices
 
     /// <summary>The re-apply of this start ran, so a device check only reads from now on.</summary>
     public static bool StartReapplied => Checks.Reapply.Done;
+
+    /// <summary>The device check that runs now has not answered in time; until it ends, a new one does nothing.</summary>
+    public static bool CheckNotAnswered => Checks.NotAnswered;
 
     /// <summary>
     /// A new device check. The check only reads. When the start's own re-apply has not run yet (no check found a controller

@@ -68,6 +68,7 @@ public sealed partial class ChargingPage : Page
                     Support = support.State,
                     HasController = AppServices.Charge is not null,
                     BetaOptIn = support.BetaOptIn,
+                    DriverNotAnswering = support.DriverNotAnswering,
                 };
             }
             ShowChange(now);
@@ -109,6 +110,8 @@ public sealed partial class ChargingPage : Page
 
     private async Task RefreshAsync()
     {
+        // Shown before any read: a laptop that does not answer the check may not answer these reads either.
+        if (AppServices.CheckNotAnswered && !_lastInput.CheckNotAnswered) ShowBusyState();
         DeviceSupport? support = AppServices.Support;
         ChargeLimitController? controller = AppServices.Charge;
         if (support is null || controller is null)
@@ -140,6 +143,8 @@ public sealed partial class ChargingPage : Page
             Support = support?.State ?? DeviceSupportState.Supported,
             HasController = false,
             LimitNotBack = pending.Any,
+            DriverNotAnswering = support?.DriverNotAnswering ?? false,
+            CheckNotAnswered = AppServices.CheckNotAnswered,
             IntentState = pending.Saved,
             BetaOptIn = support?.BetaOptIn ?? false,
             Busy = change.Busy,
@@ -173,6 +178,7 @@ public sealed partial class ChargingPage : Page
             LimitIsOn = limitIsOn,
             LimitReportedOff = state.Limit == 100,
             TopUpUnfinished = LimitChangeBlocks.TopUpIsUnfinished(intent, state.Limit),
+            CheckNotAnswered = AppServices.CheckNotAnswered,
             CanStartTopUp = view.CanStartTopUp,
             CanStopTopUp = view.CanStopTopUp,
         };
@@ -234,7 +240,7 @@ public sealed partial class ChargingPage : Page
 
     private void ShowChange(ChargeChangeView change)
     {
-        _lastInput = _lastInput with { Busy = change.Busy, NotAnswered = change.NotAnswered };
+        _lastInput = _lastInput with { Busy = change.Busy, NotAnswered = change.NotAnswered, CheckNotAnswered = AppServices.CheckNotAnswered };
         ApplyStateView(ChargingPageStateModel.Resolve(_lastInput), StatusSentence(change, null));
         PresentChange(change);
     }

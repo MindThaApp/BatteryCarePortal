@@ -156,15 +156,21 @@ public sealed class LenovoConservationBackend : ChargeLimitBackendBase
     /// <summary>Why detection failed, for diagnostics.</summary>
     public string? DetectionDetail { get; private set; }
 
+    private bool _driverNotAnswering;
+
+    public override bool DriverNotAnswering => _driverNotAnswering;
+
     protected override bool DetectCore()
     {
+        _driverNotAnswering = false;
         bool isLenovo = Wmi.Query(@"root\cimv2", "SELECT Manufacturer FROM Win32_ComputerSystem")
             .Any(r => r.AsString("Manufacturer")?.Contains("LENOVO", StringComparison.OrdinalIgnoreCase) == true);
         if (!isLenovo) { DetectionDetail = "Not a Lenovo computer."; return false; }
 
         DeviceIoResult query = _driver.Send(QueryCode);
         if (query.DeviceMissing) { DetectionDetail = "The Lenovo energy-management driver is not installed."; return false; }
-        if (!query.Success && !query.AccessDenied) { DetectionDetail = $"The energy-management driver did not answer (error {query.Win32Error})."; return false; }
+        _driverNotAnswering = !query.Success && !query.AccessDenied;
+        if (_driverNotAnswering) { DetectionDetail = $"The energy-management driver did not answer (error {query.Win32Error})."; return false; }
 
         _detectRefused = query.AccessDenied;
         DetectionDetail = query.AccessDenied ? "Driver present; reading needs administrator rights." : null;

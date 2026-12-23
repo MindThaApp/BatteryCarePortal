@@ -23,6 +23,12 @@ public sealed class DeviceCheckFlow(Func<Task<ChargeLimitController?>> check, Fu
 
     public StartupReapply Reapply { get; } = new();
 
+    /// <summary>The check that runs now has not answered in time. Until it ends no other check can start, so "Check again" does nothing.</summary>
+    public bool NotAnswered { get; private set; }
+
+    /// <summary>Raised when <see cref="NotAnswered"/> changed.</summary>
+    public event Action? AnswerChanged;
+
     /// <summary>Does nothing while another check runs.</summary>
     public async Task CheckAsync()
     {
@@ -31,8 +37,21 @@ public sealed class DeviceCheckFlow(Func<Task<ChargeLimitController?>> check, Fu
         bool startOpen = !Reapply.Done;
         Task work = RunAsync();
         // The laptop, the wait for the write lock or the re-apply itself may hang: that must not stay without a word.
-        if (startOpen && unanswered is not null && await Task.WhenAny(work, unanswered()) != work) TellOnce(ReapplyNotice.NotAnswered, pending());
+        if (unanswered is not null && await Task.WhenAny(work, unanswered()) != work && !work.IsCompleted)
+        {
+            SetNotAnswered(true);
+            if (startOpen) TellOnce(ReapplyNotice.NotAnswered, pending());
+        }
         await work;
+    }
+
+    private void SetNotAnswered(bool value)
+    {
+        if (NotAnswered == value) return;
+        NotAnswered = value;
+        // A page that fails to show it must not end the check.
+        try { AnswerChanged?.Invoke(); }
+        catch (Exception) { }
     }
 
     private async Task RunAsync()
@@ -47,6 +66,7 @@ public sealed class DeviceCheckFlow(Func<Task<ChargeLimitController?>> check, Fu
         finally
         {
             _checking = false;
+            SetNotAnswered(false);
             TellIfNotBack();
         }
     }

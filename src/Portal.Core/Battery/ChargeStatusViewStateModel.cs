@@ -12,6 +12,8 @@ public sealed record ChargeStatusViewInput
     public bool HasController { get; init; }
     /// <summary>See <see cref="ChargeStatusInput.LimitNotBack"/>.</summary>
     public bool LimitNotBack { get; init; }
+    /// <summary>See <see cref="DeviceSupport.DriverNotAnswering"/>.</summary>
+    public bool DriverNotAnswering { get; init; }
     public bool Busy { get; init; }
     public ChargeActionStatus? LastAction { get; init; }
     public bool GateAllowed { get; init; }
@@ -67,6 +69,7 @@ public static class ChargeStatusViewStateModel
                 Support = input.SupportState,
                 BetaOptIn = input.BetaOptIn,
                 LimitNotBack = input.LimitNotBack,
+                DriverNotAnswering = input.DriverNotAnswering,
                 IntentState = input.IntentState,
             });
             return Create(kind, input.SupportCurrentLimit, intent: null, canStartTopUp: false, canStopTopUp: false);

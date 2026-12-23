@@ -271,9 +271,10 @@ public sealed class StartReapplyAfterCheckTests : IDisposable
 
     // ---- the start ended without the re-apply: told once, with the cause, and the page keeps the action that fixes it ----------
 
-    private static ChargingPageStateView Page(DeviceSupportState support, bool betaOptIn = false, bool locked = false) => ChargingPageStateModel.Resolve(new ChargingPageStateInput
+    private static ChargingPageStateView Page(DeviceSupportState support, bool betaOptIn = false, bool locked = false, bool silent = false) => ChargingPageStateModel.Resolve(new ChargingPageStateInput
     {
         Support = support, BetaOptIn = betaOptIn, HasController = false, LimitNotBack = true, IntentState = locked ? IntentFileState.Locked : IntentFileState.Ok,
+        DriverNotAnswering = silent,
     });
 
     [Fact]
@@ -577,6 +578,7 @@ public sealed class StartReapplyAfterCheckTests : IDisposable
     {
         string app = App("AppServices.cs");
         Assert.Contains("new(ReadDeviceAsync, PendingStart, Task.Delay, () => Lifetime.Stopping, ReportReapply, TellStartEnded, () => Task.Delay(ChargeChangeTracker.Timeout))", app, StringComparison.Ordinal);
+        Assert.Contains("Checks.AnswerChanged += () => ChargeStateChanged?.Invoke();", app, StringComparison.Ordinal);
         string tell = AccentThemeResourcesTests.Method(app, "private static void TellStartEnded(");
         Assert.Contains("Reporter.StartEnded(cause, topUp)", tell, StringComparison.Ordinal);
         Assert.Contains("ReapplyNeedsUser?.Invoke(notice)", tell, StringComparison.Ordinal);
@@ -859,6 +861,68 @@ public sealed class StartReapplyAfterCheckTests : IDisposable
         Assert.Contains("still has to be put back", text, StringComparison.Ordinal);
         // In use: what the file says is not known, so nothing is claimed about a limit.
         Assert.DoesNotContain("put back", Resw(Page(DeviceSupportState.OneStepMissing, locked: true).StatusKey), StringComparison.Ordinal);
+    }
+
+    /// <summary>The driver is there and did not answer: nobody is asked to install it, and the waiting limit is named.</summary>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void A_driver_that_does_not_answer_is_the_cause_the_page_names(bool waiting)
+    {
+        ChargingPageStateView page = waiting ? Page(DeviceSupportState.OneStepMissing, silent: true)
+            : ChargingPageStateModel.Resolve(new ChargingPageStateInput { Support = DeviceSupportState.OneStepMissing, DriverNotAnswering = true });
+        string text = Resw(page.StatusKey);
+        Assert.Contains("did not answer", text, StringComparison.Ordinal);
+        Assert.DoesNotContain("nstall", text, StringComparison.Ordinal);
+        Assert.Equal(waiting, text.Contains("still has to be put back", StringComparison.Ordinal));
+        Assert.Equal((ChargingPrimaryAction.CheckAgain, true), (page.PrimaryAction, page.CanPrimaryAction));
+        Assert.Equal(page.StatusKey, ChargeStatusViewStateModel.Evaluate(new ChargeStatusViewInput
+        {
+            SupportState = DeviceSupportState.OneStepMissing, DriverNotAnswering = true, LimitNotBack = waiting,
+        }).ResourceKey);
+    }
+
+    /// <summary>No controller and a saved file that cannot be used: the page names that too, with an action that needs no controller.</summary>
+    [Theory]
+    [InlineData("{ broken", "ChargeStatusSavedChoiceUnusable", ChargingPrimaryAction.CheckAgain)]
+    [InlineData("{ \"Version\": 2 }", "ChargeStatusStateFileNewer", ChargingPrimaryAction.UpdateApp)]
+    public void A_saved_choice_that_cannot_be_used_is_on_the_page_without_a_controller(string content, string key, ChargingPrimaryAction action)
+    {
+        File.WriteAllText(IntentPath, content);
+        PendingStart pending = StartupRecovery.PendingOf(Saved);
+        Assert.Equal((false, true), (pending.Any, pending.NeedsTelling));
+        ChargingPageStateView page = ChargingPageStateModel.Resolve(new ChargingPageStateInput
+        {
+            Support = DeviceSupportState.MonitorMode, LimitNotBack = pending.Any, IntentState = pending.Saved,
+        });
+        Assert.Equal((key, action, true), (page.StatusKey, page.PrimaryAction, page.CanPrimaryAction));
+        Assert.Equal(key, ChargeStatusViewStateModel.Evaluate(new ChargeStatusViewInput
+        {
+            SupportState = DeviceSupportState.MonitorMode, LimitNotBack = pending.Any, IntentState = pending.Saved,
+        }).ResourceKey);
+    }
+
+    /// <summary>Also a check the user asked for after the start was done: the page has to know that it hangs, and when it ends.</summary>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task A_check_that_hangs_is_known_until_it_ends(bool atStart)
+    {
+        var answer = new TaskCompletionSource<ChargeLimitController?>();
+        DeviceCheckFlow flow = Flow(n => n == 1 && !atStart ? Task.FromResult<ChargeLimitController?>(NewController()) : answer.Task,
+            unanswered: () => atStart || _checks > 1 ? Task.CompletedTask : new TaskCompletionSource().Task);
+        var seen = new List<bool>();
+        flow.AnswerChanged += () => seen.Add(flow.NotAnswered);
+        if (!atStart) await flow.StartAsync();
+        Assert.False(flow.NotAnswered);
+        Task running = atStart ? flow.StartAsync() : Press(flow);
+        Assert.True(flow.NotAnswered);
+        answer.SetResult(null);
+        await running;
+        Assert.False(flow.NotAnswered);
+        Assert.Equal([true, false], seen);
+        // Nothing was waiting for the start.
+        Assert.Empty(_notices);
     }
 
     // ---- refused reads ------------------------------------------------------------------------------------------------

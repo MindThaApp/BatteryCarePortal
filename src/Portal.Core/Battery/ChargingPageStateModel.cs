@@ -23,6 +23,8 @@ public enum ChargingPageState
     Busy,
     /// <summary>A write has held the laptop's write lock past the timeout: no "Changing" for ever, no result claimed, no write.</summary>
     NotAnswered,
+    /// <summary>A device check has not answered (<see cref="DeviceCheckFlow.NotAnswered"/>): no other check can start until it ends.</summary>
+    CheckNotAnswered,
     /// <summary>See <see cref="LimitChangeBlock.HelperOnly"/>.</summary>
     HelperOnly,
     /// <summary>See <see cref="LimitChangeBlock.NotReported"/>.</summary>
@@ -66,6 +68,10 @@ public sealed record ChargingPageStateInput
     public bool HasController { get; init; }
     /// <summary>See <see cref="ChargeStatusInput.LimitNotBack"/>.</summary>
     public bool LimitNotBack { get; init; }
+    /// <summary>See <see cref="DeviceSupport.DriverNotAnswering"/>.</summary>
+    public bool DriverNotAnswering { get; init; }
+    /// <summary>See <see cref="DeviceCheckFlow.NotAnswered"/>.</summary>
+    public bool CheckNotAnswered { get; init; }
     public bool BetaOptIn { get; init; }
     public bool Busy { get; init; }
     /// <summary>A write has held the write lock past the timeout (see <see cref="ChargeChangeView.NotAnswered"/>).</summary>
@@ -145,7 +151,13 @@ public static class ChargingPageStateModel
         // A write that has not answered overrides every state that has a controller, also the saved-state guards and a
         // refused gate: its own line, every write off with that reason, and one action that only reads the laptop again.
         // What the state shows (cards, saved-state block) stays, so an unapplied choice is still dropped in a guard.
-        return input.NotAnswered && HasControllerState(input) ? NotAnsweredOver(view) : view;
+        if (input.NotAnswered && HasControllerState(input)) return NotAnsweredOver(view);
+        // A check that hangs overrides the rest: "Check again" would do nothing, and a change would wait for the same laptop.
+        // The maker's steps need neither.
+        return input.CheckNotAnswered
+            ? Blocked(ChargingPageState.CheckNotAnswered, "ChargeStatusCheckNotAnswered",
+                ChargingPrimaryAction.ShowMakerSteps, LimitChangeBlocks.ActionLabelKey, LimitChangeBlocks.ActionTooltipKey) with { SavedStateBlocked = view.SavedStateBlocked }
+            : view;
     }
 
     private static bool HasControllerState(ChargingPageStateInput input) =>
@@ -189,8 +201,16 @@ public static class ChargingPageStateModel
 
         if (!input.HasController && ChargeStatusSentence.NotBack(input.Support, input.BetaOptIn, input.LimitNotBack, input.IntentState) is { } waiting)
         {
-            return Blocked(waiting == ChargeStatusKind.LimitNotBack ? ChargingPageState.LimitNotBack : ChargingPageState.StateFileLocked,
-                ChargeStatusSentence.ResourceKey(waiting), ChargingPrimaryAction.CheckAgain, "ChargeActionCheckAgain", "ChargeActionCheckAgainTip");
+            // The reset needs a controller, so for a damaged file a new check comes first; the update needs none.
+            string key = ChargeStatusSentence.ResourceKey(waiting);
+            if (waiting == ChargeStatusKind.StateFileNewer)
+                return Blocked(ChargingPageState.StateFileNewer, key, ChargingPrimaryAction.UpdateApp, "ChargeActionUpdateApp", "ChargeActionUpdateAppTip");
+            return Blocked(waiting switch
+                {
+                    ChargeStatusKind.LimitNotBack => ChargingPageState.LimitNotBack,
+                    ChargeStatusKind.SavedChoiceUnusable => ChargingPageState.StateFileUnusable,
+                    _ => ChargingPageState.StateFileLocked,
+                }, key, ChargingPrimaryAction.CheckAgain, "ChargeActionCheckAgain", "ChargeActionCheckAgainTip");
         }
 
         switch (input.Support)
@@ -200,7 +220,8 @@ public static class ChargingPageStateModel
             case DeviceSupportState.MonitorMode:
                 return Blocked(ChargingPageState.MonitorMode, ChargeStatusSentence.ResourceKey(ChargeStatusKind.MonitorMode), ChargingPrimaryAction.None);
             case DeviceSupportState.OneStepMissing:
-                return Blocked(ChargingPageState.OneStepMissing, ChargeStatusSentence.ResourceKey(ChargeStatusKind.OneStepMissing),
+                return Blocked(ChargingPageState.OneStepMissing,
+                    ChargeStatusSentence.ResourceKey(ChargeStatusSentence.OneStep(input.DriverNotAnswering, input.LimitNotBack, input.IntentState)),
                     ChargingPrimaryAction.CheckAgain, "ChargeActionCheckAgain", "ChargeActionCheckAgainTip");
             case DeviceSupportState.HelperOnly:
             case DeviceSupportState.NotReported:
@@ -387,7 +408,7 @@ public static class ChargingPageStateModel
     /// saved-state guard shows its cause, except while a write runs: then "Changing".
     /// </summary>
     public static bool ShowsStatusKey(ChargingPageStateView view, bool busy, bool hasSentence) =>
-        view.State is ChargingPageState.NotAnswered or ChargingPageState.LimitUnreadable || !hasSentence || (view.SavedStateBlocked && !busy);
+        view.State is ChargingPageState.NotAnswered or ChargingPageState.CheckNotAnswered or ChargingPageState.LimitUnreadable || !hasSentence || (view.SavedStateBlocked && !busy);
 
     /// <summary>The blocked view for a write-gate refusal: its own status line and the one action that resolves it, or null.</summary>
     private static ChargingPageStateView? RefusalView(ChargingPageStateInput input, bool hold) => input.Refusal switch
@@ -428,7 +449,7 @@ public static class ChargingPageStateModel
 
     /// <summary>The page shows one sentence and what helps, and no card: this version cannot change the limit, or cannot read it now.</summary>
     public static bool IsOneSentence(ChargingPageStateView view) => view.State is ChargingPageState.HelperOnly or ChargingPageState.NotReported
-        or ChargingPageState.ReadRefused or ChargingPageState.TopUpUnfinished or ChargingPageState.LimitUnreadable;
+        or ChargingPageState.ReadRefused or ChargingPageState.TopUpUnfinished or ChargingPageState.LimitUnreadable or ChargingPageState.CheckNotAnswered;
 
     /// <summary>The notice bar may show: its buttons change the limit, so not in a state where no change can work.</summary>
     public static bool ShowsNotice(ChargingPageStateView view) =>
