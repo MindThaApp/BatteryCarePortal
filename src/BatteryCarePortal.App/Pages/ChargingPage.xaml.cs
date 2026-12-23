@@ -750,7 +750,11 @@ public sealed partial class ChargingPage : Page
         control.IsEnabled = enabled;
         (object? ownTip, string? ownHelp) = _ownHints.TryGetValue(control, out var own) ? own : (null, null);
         ControlHint hint = ControlHints.For(enabled, disabledReasonKey is { } key ? Strings.Get(key) : null, ownTip, ownHelp);
-        ToolTipService.SetToolTip(control, hint.ToolTip);
+        // Apply can be off while the status line says nothing about why, so its tooltip sits on the host around it.
+        if (control == ApplyValueButton)
+            Controls.HostedButton.Apply(ApplyValueButtonHost, ApplyValueButton, visible: true, enabled, hint.ToolTip as string ?? string.Empty);
+        else
+            ToolTipService.SetToolTip(control, hint.ToolTip);
         AutomationProperties.SetHelpText(control, hint.HelpText);
     }
 
