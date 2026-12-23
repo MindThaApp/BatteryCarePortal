@@ -31,17 +31,17 @@ public class StartupRecoveryTests : IDisposable
         {
             BackendId = "x", Managed = true, LimitOn = true, Limit = 80, TopUpActive = topUp, NeedsReapply = needsReapply, ReapplyFailed = failed,
         });
-        Assert.Equal(expected, StartupRecovery.ShouldRetryCheck(store));
+        Assert.Equal((expected, false), (StartupRecovery.PendingOf(store).Any, StartupRecovery.PendingOf(store).Locked));
     }
 
     [Fact]
     public void No_retry_without_a_readable_intent()
     {
         var store = new ChargeIntentStore(_folder);
-        Assert.False(StartupRecovery.ShouldRetryCheck(store));
+        Assert.False(StartupRecovery.PendingOf(store).Any);
         Directory.CreateDirectory(_folder);
         File.WriteAllText(store.Path, "nope");
-        Assert.False(StartupRecovery.ShouldRetryCheck(store));
+        Assert.False(StartupRecovery.PendingOf(store).Any);
         Assert.Equal("nope", File.ReadAllText(store.Path));
     }
 

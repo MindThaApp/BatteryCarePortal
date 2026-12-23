@@ -153,7 +153,7 @@ public partial class App : Application
     public async void CheckAgain()
     {
         if (_exiting) return;
-        try { await AppServices.CheckDeviceAsync(userAsked: true); }
+        try { await AppServices.CheckDeviceAsync(); }
         catch (Exception ex) { AppComposition.Log($"tray: check again failed: {StartNotes.Describe(ex)}"); }
     }
 

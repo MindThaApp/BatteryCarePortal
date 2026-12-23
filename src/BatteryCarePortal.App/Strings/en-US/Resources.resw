@@ -79,7 +79,8 @@
   <data name="ChargeStatusBetaOff" xml:space="preserve"><value>This laptop model is not verified yet, and beta testing is off, so the app does not change the charge limit. To help test it, turn on beta testing in Settings.</value></data>
   <data name="ChargeStatusNotVerified" xml:space="preserve"><value>This laptop model is not verified, and the app cannot read its charge limit back, so the charge limit stays read-only even with beta testing on.</value></data>
   <data name="ChargeStatusNotDetected" xml:space="preserve"><value>The charge-limit interface for this laptop was not found, so nothing can be changed.</value></data>
-  <data name="ChargeStatusPpmOwns" xml:space="preserve"><value>Power Plan Manager manages the charge limit on this PC, so this app does not change it. Only one app should control the limit: turn off battery care in Power Plan Manager, or keep using it there.</value></data>
+  <data name="ChargeStatusLimitNotBack" xml:space="preserve"><value>Your charge limit still has to be put back, but the app can't change it on this laptop right now, so it may still be off. Select Check again to try again.</value></data>
+<data name="ChargeStatusPpmOwns" xml:space="preserve"><value>Power Plan Manager manages the charge limit on this PC, so this app does not change it. Only one app should control the limit: turn off battery care in Power Plan Manager, or keep using it there.</value></data>
   <data name="ChargeStatusPpmUnconfirmed" xml:space="preserve"><value>Couldn't confirm Power Plan Manager has charge control off, so this app does not change the limit. Open Power Plan Manager and check that its battery care is turned off, then try again.</value></data>
   <data name="ChargeStatusNoBattery" xml:space="preserve"><value>This PC has no battery. Battery Care is for laptops.</value></data>
   <data name="ChargeStatusMonitorMode" xml:space="preserve"><value>Monitor mode. This laptop does not offer a charge limit the app can use safely, so nothing is changed. Health, power flow and history still work.</value></data>
@@ -114,6 +115,13 @@
   <data name="ChargeStatusReadRefused" xml:space="preserve"><value>This laptop keeps refusing to report its charge limit, so the app can't check or change it. You can set the limit in your laptop maker's own app, or check again.</value></data>
 <data name="ChargeStatusTopUpUnfinished" xml:space="preserve"><value>The app's own top-up is not finished: the charge limit is still off, and this version can't turn it on again on this laptop. Set the limit in your laptop maker's own app (How to set it), or check again.</value></data>
 <data name="WelcomeTopUpUnfinished" xml:space="preserve"><value>The app's own top-up is not finished: the charge limit is still off, and this version can't turn it on again on this laptop. Set the limit in your laptop maker's own app.</value></data>
+<data name="NotifyLimitNotKnownTitle" xml:space="preserve"><value>Charge limit not known</value></data>
+<data name="NotifyReadRefusedText" xml:space="preserve"><value>Your laptop keeps refusing to report its charge limit, so Battery Care can't read it and it is not known whether it is on. Click to open the Charging page, then choose How to set it or Check again.</value></data>
+<data name="NotifyLimitNotReadText" xml:space="preserve"><value>Battery Care couldn't read your laptop's charge limit, so it did not change it, and it is not known whether it is on. Click to open the Charging page.</value></data>
+<data name="NotifyCannotChangeText" xml:space="preserve"><value>Battery Care can't change the charge limit on this laptop right now, so your limit is not back yet and may still be off. Click to open the Charging page to see why.</value></data>
+<data name="NotifySavedChoiceLockedText" xml:space="preserve"><value>Another program is using the app's saved charge settings, so Battery Care can't tell whether your charge limit still has to be put back. Click to open the Charging page.</value></data>
+<data name="NotifyChangeRunningText" xml:space="preserve"><value>Another change of the charge limit has not finished, so your limit is not back yet and may still be off. Click to open the Charging page.</value></data>
+<data name="NotifyNotAnsweredText" xml:space="preserve"><value>Your laptop has not answered Battery Care for over a minute, so your charge limit may still be off. Click to open the Charging page.</value></data>
 <data name="NotifyTopUpUnfinishedTitle" xml:space="preserve"><value>Top-up not finished: charge limit is still off</value></data>
 <data name="NotifyTopUpUnfinishedText" xml:space="preserve"><value>Battery Care can't turn your charge limit on again on this laptop. Click to open the Charging page, then choose How to set it or Check again.</value></data>
 <data name="ChargeStatusNotReported" xml:space="preserve"><value>This laptop never reports its charge limit, so the app can't check a change and doesn't make one. You can set the limit in your laptop maker's own app.</value></data>
@@ -676,7 +684,7 @@
   <data name="ChargeActionOpenPpmTip" xml:space="preserve"><value>Opens Power Plan Manager so you can check or turn off its charge control.</value></data>
   <data name="ChargeActionResetState" xml:space="preserve"><value>Reset app state</value></data>
   <data name="ChargeActionCheckSavedState" xml:space="preserve"><value>Check again</value></data>
-  <data name="ChargeActionCheckSavedStateTip" xml:space="preserve"><value>Reads the app's saved charge settings again. Nothing is changed.</value></data>
+  <data name="ChargeActionCheckSavedStateTip" xml:space="preserve"><value>Reads the app's saved charge settings again.</value></data>
   <data name="ChargeActionUpdateApp" xml:space="preserve"><value>Update app</value></data>
   <data name="ChargeActionUpdateAppTip" xml:space="preserve"><value>Opens the downloads and updates page of the Microsoft Store.</value></data>
   <data name="ChargeDisabledLimitStillOn" xml:space="preserve"><value>Your laptop still reports a charge limit. Turn the limit off in your laptop maker's app first, then reset the app state.</value></data>

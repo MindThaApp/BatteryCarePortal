@@ -172,6 +172,8 @@ public sealed class ChargingNotAnsweredGuardTests
                 SupportChecked = supportChecked,
                 Support = support,
                 HasController = hasController,
+                // Read without a controller only.
+                LimitNotBack = reportedOff,
                 BetaOptIn = beta,
                 Busy = busy,
                 NotAnswered = notAnswered,

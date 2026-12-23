@@ -120,6 +120,23 @@ public sealed class LenovoConservationBackend : ChargeLimitBackendBase
 
     public override bool ReadRefused { get { lock (_refusedGate) return _refusedReads >= RefusedReadsToGiveUp; } }
 
+    /// <summary>This check's own read was refused too.</summary>
+    private bool _detectRefused;
+
+    /// <summary>
+    /// "Check again" while the laptop still refuses to be read: the maker's steps stay until a read works, and do not go away
+    /// for the next three refused reads.
+    /// </summary>
+    public override void CarryOver(IChargeLimitBackend? previous)
+    {
+        if (!_detectRefused || previous is not LenovoConservationBackend { ReadRefused: true }) return;
+        lock (_refusedGate)
+        {
+            _refusedReads = RefusedReadsToGiveUp;
+            _lastRefusedRead = Time.GetUtcNow();
+        }
+    }
+
     private void CountRead(DeviceIoResult query)
     {
         lock (_refusedGate)
@@ -149,6 +166,7 @@ public sealed class LenovoConservationBackend : ChargeLimitBackendBase
         if (query.DeviceMissing) { DetectionDetail = "The Lenovo energy-management driver is not installed."; return false; }
         if (!query.Success && !query.AccessDenied) { DetectionDetail = $"The energy-management driver did not answer (error {query.Win32Error})."; return false; }
 
+        _detectRefused = query.AccessDenied;
         DetectionDetail = query.AccessDenied ? "Driver present; reading needs administrator rights." : null;
         if (query.Success) LastRawValue = $"0x{query.Output:X8}";
         Capabilities = new ChargeLimitCapabilities

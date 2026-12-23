@@ -16,6 +16,9 @@ public sealed class ReapplyReporter
     public ReapplyReport Reapplied(ChargeActionResult result) =>
         !ChargeResultDisplay.Shows(result) ? default : new ReapplyReport(true, _gate.Next(result));
 
+    /// <summary>The start's re-apply could not run at all (<see cref="DeviceCheckFlow"/>).</summary>
+    public ReapplyNotice StartEnded(ReapplyNotice cause, DateTimeOffset? topUp) => _gate.StartEnded(cause, topUp);
+
     /// <summary>Only a limit another tool set is kept for the page; a top-up that could not end is told every time.</summary>
     public ReapplyReport TopUpEnded(TopUpCheckResult ended)
     {
@@ -31,7 +34,7 @@ public static class ChargeResultDisplay
     public static bool Shows(ChargeActionResult result) => !result.WillRetry;
 }
 
-/// <summary>Resource keys for the Windows notification of each <see cref="ReapplyNotice"/>. The texts name the cause and never a button the page may not show.</summary>
+/// <summary>Resource keys for the Windows notification of each <see cref="ReapplyNotice"/>. The texts name the cause, never a button the page may not show, and claim "off" only where the laptop said so.</summary>
 public static class LimitOffNoticeText
 {
     public static string? TitleKey(ReapplyNotice notice) => notice switch
@@ -39,6 +42,7 @@ public static class LimitOffNoticeText
         ReapplyNotice.None => null,
         ReapplyNotice.LimitOff => "NotifyLimitOffTitle",
         ReapplyNotice.TopUpUnfinished => "NotifyTopUpUnfinishedTitle",
+        ReapplyNotice.ReadRefused or ReapplyNotice.LimitNotRead or ReapplyNotice.SavedChoiceLocked or ReapplyNotice.NotAnswered => "NotifyLimitNotKnownTitle",
         _ => "NotifyLimitNotPutBackTitle",
     };
 
@@ -50,6 +54,12 @@ public static class LimitOffNoticeText
         ReapplyNotice.StateFileNewer => "NotifyStateFileNewerText",
         ReapplyNotice.WrittenNotKnown => "NotifyLimitNotKnownText",
         ReapplyNotice.TopUpUnfinished => "NotifyTopUpUnfinishedText",
+        ReapplyNotice.ReadRefused => "NotifyReadRefusedText",
+        ReapplyNotice.LimitNotRead => "NotifyLimitNotReadText",
+        ReapplyNotice.CannotChange => "NotifyCannotChangeText",
+        ReapplyNotice.SavedChoiceLocked => "NotifySavedChoiceLockedText",
+        ReapplyNotice.ChangeRunning => "NotifyChangeRunningText",
+        ReapplyNotice.NotAnswered => "NotifyNotAnsweredText",
         _ => null,
     };
 }

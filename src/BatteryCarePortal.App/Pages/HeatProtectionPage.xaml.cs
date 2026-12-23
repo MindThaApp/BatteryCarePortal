@@ -140,7 +140,7 @@ public sealed partial class HeatProtectionPage : Page
                 try
                 {
                     await Task.Run(() => AppServices.Battery.Refresh());
-                    await AppServices.CheckDeviceAsync(userAsked: true);
+                    await AppServices.CheckDeviceAsync();
                 }
                 catch (Exception) { }
                 Refresh();

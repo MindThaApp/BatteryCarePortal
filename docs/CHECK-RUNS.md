@@ -66,7 +66,16 @@ and offer **How to set it**, which shows text only. `WriteGateContext.HelperCanC
 the helper works; the app never sets it today. A Lenovo laptop keeps its direct way and gets this state only after its
 driver refused a write. One refused read is "can't be read", and nothing is written then either; three in a row, at least
 five seconds apart, count as refused and lead to the same steps. **Check again** then runs a new device check, which only
-reads: a top-up that is still to be ended waits for the next start or wake.
+reads, and the steps stay until a read works.
+
+## When the start can't put the limit back
+
+After a top-up that did not end (quit, crash, or a refused write) the start of the app puts the limit back once, after the
+first device check that finds a way to change it. Without one, or while the saved file is in use or another change runs,
+the check is tried again after 10 s, 30 s, 2 min and 5 min. When that ends without the limit, one notification per top-up
+and run names the cause, and the Charging page keeps the action that helps (**Check again**, **How to set it** or **Open
+Settings**). **Check again** only reads; the start's own re-apply, if it has not run yet, runs once after it. From then on
+**Check again** never leads to a write.
 
 ## Opening the tray flyout
 

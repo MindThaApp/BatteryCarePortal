@@ -87,6 +87,9 @@ public sealed record ChargeActionResult(ChargeActionStatus Status, string Messag
     /// <summary>The user was already told about that top-up (<see cref="ChargeIntent.TopUpNoticeShown"/>).</summary>
     public bool TopUpNoticeShown { get; init; }
 
+    /// <summary>The top-up that still has to be ended after this try: its saved end time, which no other top-up has.</summary>
+    public DateTimeOffset? UnfinishedTopUp { get; init; }
+
     /// <summary>A file was locked when a top-up ended. Nothing changed and <see cref="TopUpMonitor"/> tries again shortly.</summary>
     public bool WillRetry { get; init; }
 }
@@ -650,6 +653,7 @@ public sealed class ChargeLimitController
                 : !WriteMayHaveHappened(result) ? WithProof(intent) with { NeedsReapply = true, UpdatedUtc = time }
                 : WithProof(intent) with { TopUpActive = false, TopUpUntil = null, NeedsReapply = false, ReapplyFailed = true, UpdatedUtc = time };
             Save(next);
+            result = result with { UnfinishedTopUp = next is { TopUpActive: true, NeedsReapply: true } ? next.TopUpUntil : null };
             return result.Refusal == WriteRefusal.HelperOnly && LimitChangeBlocks.TopUpIsUnfinished(intent, ReadLimitOrNull())
                 ? result with { TopUpUnfinished = true, TopUpNoticeShown = intent.TopUpNoticeShown }
                 : result;

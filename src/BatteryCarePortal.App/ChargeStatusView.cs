@@ -50,6 +50,7 @@ internal sealed record ChargeStatusView(ChargeStatusKind Kind, int? Limit)
         }
         else if (controller is null)
         {
+            PendingStart pending = AppServices.PendingStart();
             input = new ChargeStatusViewInput
             {
                 HasSupport = true,
@@ -57,6 +58,8 @@ internal sealed record ChargeStatusView(ChargeStatusKind Kind, int? Limit)
                 BetaOptIn = support.BetaOptIn,
                 SupportCurrentLimit = support.CurrentLimit,
                 HasController = false,
+                LimitNotBack = pending.Any,
+                IntentState = pending.Locked ? IntentFileState.Locked : IntentFileState.Ok,
             };
         }
         else

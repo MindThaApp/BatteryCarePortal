@@ -114,8 +114,8 @@ public sealed partial class ChargingPage : Page
         if (support is null || controller is null)
         {
             await _sequence.RefreshAsync(
-                async () => support is null ? null : (await Task.Run(() => ChargeStatusView.Build(null, false))).Sentence,
-                (sentence, change) => ApplyWithoutController(support, sentence, change));
+                () => Task.Run(() => (Sentence: support is null ? null : ChargeStatusView.Build(null, false).Sentence, Pending: AppServices.PendingStart())),
+                (read, change) => ApplyWithoutController(support, read.Sentence, read.Pending, change));
             return;
         }
 
@@ -132,13 +132,15 @@ public sealed partial class ChargingPage : Page
             });
     }
 
-    private void ApplyWithoutController(DeviceSupport? support, string? sentence, ChargeChangeView change)
+    private void ApplyWithoutController(DeviceSupport? support, string? sentence, PendingStart pending, ChargeChangeView change)
     {
         var input = new ChargingPageStateInput
         {
             SupportChecked = support is not null,
             Support = support?.State ?? DeviceSupportState.Supported,
             HasController = false,
+            LimitNotBack = pending.Any,
+            IntentState = pending.Locked ? IntentFileState.Locked : IntentFileState.Ok,
             BetaOptIn = support?.BetaOptIn ?? false,
             Busy = change.Busy,
             NotAnswered = change.NotAnswered,
@@ -549,7 +551,7 @@ public sealed partial class ChargingPage : Page
                 AppServices.NotifyChargeChanged();
                 break;
             case ChargingPrimaryAction.CheckAgain:
-                await AppServices.CheckDeviceAsync(userAsked: true);
+                await AppServices.CheckDeviceAsync();
                 break;
             case ChargingPrimaryAction.OpenSettings:
                 App.Instance?.OpenPage("Settings");
@@ -568,8 +570,10 @@ public sealed partial class ChargingPage : Page
                 await RunAsync((c, n) => c.TurnOffWithoutOriginalsAsync(change: n));
                 break;
             case ChargingPrimaryAction.ReadSavedStateAgain:
-                // Every page, the flyout and the tray read the files again. Nothing is written.
-                AppServices.NotifyChargeChanged();
+                // Every page, the flyout and the tray read the files again. While the start could not finish because of the
+                // locked file, a new device check does that and lets it finish.
+                if (AppServices.StartReapplied) AppServices.NotifyChargeChanged();
+                else await AppServices.CheckDeviceAsync();
                 break;
             case ChargingPrimaryAction.ReadLimitAgain:
                 // Every surface reads the laptop again. Nothing is written.
@@ -584,11 +588,11 @@ public sealed partial class ChargingPage : Page
         }
     });
 
-    // "Check again" next to the maker's steps: a device check that only reads, also while a top-up is unfinished.
+    // "Check again" next to the maker's steps: a device check, which only reads.
     private async void OnSecondaryAction(object sender, RoutedEventArgs e) => await Guarded(async () =>
     {
         if (_stateView is { SecondaryAction: ChargingPrimaryAction.CheckAgain, CanSecondaryAction: true })
-            await AppServices.CheckDeviceAsync(userAsked: true);
+            await AppServices.CheckDeviceAsync();
     });
 
     /// <summary>For the item count of the contrast check: the page really shows its one sentence and a button that works.</summary>

@@ -10,6 +10,8 @@ public sealed record ChargeStatusViewInput
     public bool BetaOptIn { get; init; }
     public int? SupportCurrentLimit { get; init; }
     public bool HasController { get; init; }
+    /// <summary>See <see cref="ChargeStatusInput.LimitNotBack"/>.</summary>
+    public bool LimitNotBack { get; init; }
     public bool Busy { get; init; }
     public ChargeActionStatus? LastAction { get; init; }
     public bool GateAllowed { get; init; }
@@ -64,6 +66,8 @@ public static class ChargeStatusViewStateModel
             {
                 Support = input.SupportState,
                 BetaOptIn = input.BetaOptIn,
+                LimitNotBack = input.LimitNotBack,
+                IntentState = input.IntentState,
             });
             return Create(kind, input.SupportCurrentLimit, intent: null, canStartTopUp: false, canStopTopUp: false);
         }

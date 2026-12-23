@@ -28,6 +28,8 @@ public enum ChargeStatusKind
     ReadRefused,
     /// <summary>See <see cref="LimitChangeBlock.TopUpUnfinished"/>.</summary>
     TopUpUnfinished,
+    /// <summary>No controller, and the saved limit still has to be put back (see <see cref="PendingStart"/>).</summary>
+    LimitNotBack,
     BetaOff,
     NotVerified,
     ChangedElsewhere,
@@ -50,6 +52,8 @@ public sealed record ChargeStatusInput
     /// <summary>A controller exists, so the write gate has an answer.</summary>
     public bool HasController { get; init; }
     public bool BetaOptIn { get; init; }
+    /// <summary>The saved limit still has to be put back; used without a controller only.</summary>
+    public bool LimitNotBack { get; init; }
     public bool Busy { get; init; }
     /// <summary>Outcome of the last change the user made on this page, if it matters still.</summary>
     public ChargeActionStatus? LastAction { get; init; }
@@ -116,8 +120,21 @@ public static class ChargeStatusSentence
     public static string ResourceKey(ChargeStatusKind kind) => KeyPrefix + kind;
 
 
+    /// <summary>
+    /// Without a controller, while the saved limit still has to be put back: the cause to show, always with a new device check
+    /// as the way out. Null: nothing is waiting, or the support state already names the cause and what fixes it (the driver to
+    /// install, the maker's steps, or beta testing).
+    /// </summary>
+    public static ChargeStatusKind? NotBack(DeviceSupportState support, bool betaOptIn, bool limitNotBack, IntentFileState intent)
+    {
+        if (support is DeviceSupportState.OneStepMissing or DeviceSupportState.HelperOnly or DeviceSupportState.NotReported ||
+            (support == DeviceSupportState.OnTestList && !betaOptIn)) return null;
+        return intent == IntentFileState.Locked ? ChargeStatusKind.StateFileLocked : limitNotBack ? ChargeStatusKind.LimitNotBack : null;
+    }
+
     public static ChargeStatusKind Resolve(ChargeStatusInput i)
     {
+        if (!i.HasController && NotBack(i.Support, i.BetaOptIn, i.LimitNotBack, i.IntentState) is { } waiting) return waiting;
         switch (i.Support)
         {
             case DeviceSupportState.NoBattery: return ChargeStatusKind.NoBattery;

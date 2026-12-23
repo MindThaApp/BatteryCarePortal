@@ -33,6 +33,8 @@ public enum ChargingPageState
     TopUpUnfinished,
     /// <summary>The laptop's limit could not be read just now: neither on nor off is known, and nothing is written then.</summary>
     LimitUnreadable,
+    /// <summary>No way to change the limit was found, and the saved limit still has to be put back.</summary>
+    LimitNotBack,
     Ready,
 }
 
@@ -62,6 +64,8 @@ public sealed record ChargingPageStateInput
     public bool SupportChecked { get; init; } = true;
     public DeviceSupportState Support { get; init; } = DeviceSupportState.Supported;
     public bool HasController { get; init; }
+    /// <summary>See <see cref="ChargeStatusInput.LimitNotBack"/>.</summary>
+    public bool LimitNotBack { get; init; }
     public bool BetaOptIn { get; init; }
     public bool Busy { get; init; }
     /// <summary>A write has held the write lock past the timeout (see <see cref="ChargeChangeView.NotAnswered"/>).</summary>
@@ -181,6 +185,12 @@ public static class ChargingPageStateModel
         if (!input.SupportChecked)
         {
             return Blocked(ChargingPageState.Checking, "SupportCheckingNote", ChargingPrimaryAction.None);
+        }
+
+        if (!input.HasController && ChargeStatusSentence.NotBack(input.Support, input.BetaOptIn, input.LimitNotBack, input.IntentState) is { } waiting)
+        {
+            return Blocked(waiting == ChargeStatusKind.LimitNotBack ? ChargingPageState.LimitNotBack : ChargingPageState.StateFileLocked,
+                ChargeStatusSentence.ResourceKey(waiting), ChargingPrimaryAction.CheckAgain, "ChargeActionCheckAgain", "ChargeActionCheckAgainTip");
         }
 
         switch (input.Support)

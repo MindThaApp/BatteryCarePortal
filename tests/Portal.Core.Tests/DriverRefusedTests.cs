@@ -9,7 +9,7 @@ namespace Portal.Core.Tests;
 
 /// <summary>
 /// A Lenovo laptop whose driver starts to refuse: the app's own top-up that cannot be ended is told once per top-up,
-/// "Check again" only reads, and refused reads in a row lead to the maker's steps. Fake driver only.
+/// "Check again" writes nothing once the start's own re-apply ran, and refused reads in a row lead to the maker's steps. Fake driver only.
 /// </summary>
 public sealed class DriverRefusedTests : IDisposable
 {
@@ -45,7 +45,7 @@ public sealed class DriverRefusedTests : IDisposable
     private async Task<(ReapplyReport Report, ChargeLimitController Controller)> StartApp()
     {
         ChargeLimitController c = NewCheck();
-        ChargeActionResult? result = await new StartupReapply().AfterCheckAsync(c, userAsked: false);
+        ChargeActionResult? result = await new StartupReapply().AfterCheckAsync(c);
         return (new ReapplyReporter().Reapplied(result!), c);
     }
 
@@ -147,17 +147,18 @@ public sealed class DriverRefusedTests : IDisposable
     }
 
     [Fact]
-    public async Task Check_again_never_writes_while_a_top_up_is_pending_and_the_next_start_still_puts_the_limit_back()
+    public async Task Once_the_start_re_applied_check_again_never_writes_while_a_top_up_is_pending_and_the_next_start_puts_the_limit_back()
     {
         await StartTopUpThenRefuse();
-        Assert.Equal(ReapplyNotice.TopUpUnfinished, (await StartApp()).Report.Notice);
+        var startup = new StartupReapply();
+        Assert.True((await startup.AfterCheckAsync(NewCheck()))!.TopUpUnfinished);
+        Assert.True(startup.Done);
 
         // The laptop allows writes from now on; the user presses Check again, and the running app keeps checking.
         _driver.FailWritesWith = null;
         int before = Writes;
-        var startup = new StartupReapply();
         ChargeLimitController c = NewCheck();
-        Assert.Null(await startup.AfterCheckAsync(c, userAsked: true));
+        Assert.Null(await startup.AfterCheckAsync(c));
         var monitor = new TopUpMonitor(c, _time);
         for (int i = 0; i < 5; i++)
         {
@@ -170,7 +171,6 @@ public sealed class DriverRefusedTests : IDisposable
         Assert.Equal(LimitChangeBlock.None, BlockOf(c));
 
         // Its own rule still holds: the next start puts the proven limit back, once.
-        Assert.False(startup.Done);
         (_, c) = await StartApp();
         Assert.Equal((before + 1, false), (Writes, c.LoadIntent()!.TopUpActive));
         Assert.NotEqual(100, c.ReadState().Limit);
@@ -182,10 +182,12 @@ public sealed class DriverRefusedTests : IDisposable
         await StartTopUpThenRefuse();
         _driver.FailWritesWith = null;
         var startup = new StartupReapply();
-        Assert.Null(await startup.AfterCheckAsync(null, userAsked: false));
+        int before = Writes;
+        Assert.Null(await startup.AfterCheckAsync(null));
         Assert.False(startup.Done);
-        Assert.NotNull(await startup.AfterCheckAsync(NewCheck(), userAsked: false));
-        Assert.Null(await startup.AfterCheckAsync(NewCheck(), userAsked: false));
+        Assert.NotNull(await startup.AfterCheckAsync(NewCheck()));
+        Assert.Null(await startup.AfterCheckAsync(NewCheck()));
+        Assert.Equal((before + 1, true), (Writes, startup.Done));
     }
 
     [Fact]
@@ -283,13 +285,21 @@ public sealed class DriverRefusedTests : IDisposable
         Assert.DoesNotMatch("F2|F10|BIOS|Setup|Conservation|Health Manager|Care Function| under |>", text);
     }
 
+    /// <summary>
+    /// Every button that starts a device check (also the beta switch in Settings) only starts that check. The one write that
+    /// can follow it is the start's own re-apply, once per run, by the rule tested in <see cref="StartReapplyAfterCheckTests"/>.
+    /// </summary>
     [Fact]
     public void Every_check_again_button_only_reads()
     {
         string Src(params string[] p) => File.ReadAllText(Path.Combine([Root, "src", "BatteryCarePortal.App", .. p]));
-        foreach (string file in new[] { "ChargingPage", "OverviewPage", "HeatProtectionPage" })
-            Assert.DoesNotContain("CheckDeviceAsync()", Src("Pages", file + ".xaml.cs"), StringComparison.Ordinal);
-        Assert.Contains("CheckDeviceAsync(userAsked: true)", Src("App.xaml.cs"), StringComparison.Ordinal);
+        foreach (string file in new[] { "ChargingPage", "OverviewPage", "HeatProtectionPage", "SettingsPage" })
+        {
+            Assert.Contains("await AppServices.CheckDeviceAsync();", Src("Pages", file + ".xaml.cs"), StringComparison.Ordinal);
+            Assert.DoesNotContain("ReapplyAsync(", Src("Pages", file + ".xaml.cs"), StringComparison.Ordinal);
+        }
+        Assert.Contains("await AppServices.CheckDeviceAsync();", Src("App.xaml.cs"), StringComparison.Ordinal);
+        Assert.Contains("public static Task CheckDeviceAsync() => Checks.CheckAsync();", Src("AppServices.cs"), StringComparison.Ordinal);
         Assert.Contains("App.Instance?.CheckAgain()", Src("TrayFlyoutPanel.xaml.cs"), StringComparison.Ordinal);
         Assert.Contains("Click=\"OnSecondaryAction\"", Src("Pages", "ChargingPage.xaml"), StringComparison.Ordinal);
         // The only unattended re-apply after a device check goes through the tested rule.
