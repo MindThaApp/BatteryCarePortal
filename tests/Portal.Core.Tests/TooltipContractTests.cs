@@ -46,7 +46,9 @@ public sealed class TooltipContractTests
         Assert.Equal(name + "Host", host.Attribute(XNs + "Name")?.Value);
         Assert.Equal("Transparent", host.Attribute("Background")?.Value);
         // Shown, hidden and explained together with its button.
-        Assert.Contains($"HostedButton.Apply({name}Host, {name},", File.ReadAllText(Path.Combine(pages, page + ".xaml.cs")), StringComparison.Ordinal);
+        string code = File.ReadAllText(Path.Combine(pages, page + ".xaml.cs"));
+        Assert.Matches($@"(HostedButton\.Apply|ApplySupportButton)\(\s*{name}Host, {name},", code);
+        Assert.Contains("HostedButton.Apply(", code, StringComparison.Ordinal);
     }
 
     [Fact]

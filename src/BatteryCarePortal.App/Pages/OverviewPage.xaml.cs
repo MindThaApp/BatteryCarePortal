@@ -1,6 +1,5 @@
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Portal.Core.Battery;
 using Windows.ApplicationModel.DataTransfer;
@@ -191,19 +190,19 @@ public sealed partial class OverviewPage : Page
 
         ApplyPrimaryAction(model);
         ApplySupportButton(
-            CheckAgainButton,
+            CheckAgainButtonHost, CheckAgainButton,
             visible: model.PrimaryAction != OverviewPrimaryAction.CheckAgain,
             enabled: model.CanCheckAgain,
             defaultTip: Strings.Get("OverviewActionCheckAgainHelp"),
             disabledReasonKey: model.CheckAgainDisabledReasonKey);
         ApplySupportButton(
-            CopyButton,
+            CopyButtonHost, CopyButton,
             visible: model.PrimaryAction != OverviewPrimaryAction.CopyReport,
             enabled: model.CanCopyReport,
             defaultTip: Strings.Get("OverviewActionCopyReportHelp"),
             disabledReasonKey: model.CopyReportDisabledReasonKey);
         ApplySupportButton(
-            SaveButton,
+            SaveButtonHost, SaveButton,
             visible: true,
             enabled: model.CanSaveReport,
             defaultTip: Strings.Get("OverviewActionSaveReportHelp"),
@@ -218,29 +217,23 @@ public sealed partial class OverviewPage : Page
     {
         if (model.PrimaryAction == OverviewPrimaryAction.None || model.PrimaryActionLabelKey is null)
         {
-            PrimaryActionButton.Visibility = Visibility.Collapsed;
+            Controls.HostedButton.Apply(PrimaryActionButtonHost, PrimaryActionButton, visible: false, enabled: false, string.Empty);
             return;
         }
 
-        PrimaryActionButton.Visibility = Visibility.Visible;
         PrimaryActionButton.Content = Strings.Get(model.PrimaryActionLabelKey);
-        PrimaryActionButton.IsEnabled = model.CanRunPrimaryAction;
         string tip = !model.CanRunPrimaryAction && model.PrimaryActionDisabledReasonKey is string reasonKey
             ? Strings.Get(reasonKey)
             : model.PrimaryActionHelpKey is string helpKey
                 ? Strings.Get(helpKey)
                 : string.Empty;
-        ToolTipService.SetToolTip(PrimaryActionButton, tip.Length > 0 ? tip : null);
-        AutomationProperties.SetHelpText(PrimaryActionButton, tip);
+        Controls.HostedButton.Apply(PrimaryActionButtonHost, PrimaryActionButton, visible: true, model.CanRunPrimaryAction, tip);
     }
 
-    private static void ApplySupportButton(Button button, bool visible, bool enabled, string defaultTip, string? disabledReasonKey)
+    private static void ApplySupportButton(Border host, Button button, bool visible, bool enabled, string defaultTip, string? disabledReasonKey)
     {
-        button.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
-        button.IsEnabled = enabled;
         string tip = !enabled && disabledReasonKey is string reasonKey ? Strings.Get(reasonKey) : defaultTip;
-        ToolTipService.SetToolTip(button, tip.Length > 0 ? tip : null);
-        AutomationProperties.SetHelpText(button, tip);
+        Controls.HostedButton.Apply(host, button, visible, enabled, tip);
     }
 
     private void OnPrimaryAction(object sender, RoutedEventArgs e)

@@ -58,7 +58,7 @@ internal sealed record ChargeStatusView(ChargeStatusKind Kind, int? Limit)
                 BetaOptIn = support.BetaOptIn,
                 SupportCurrentLimit = support.CurrentLimit,
                 HasController = false,
-                LimitNotBack = pending.Any,
+                LimitNotBack = pending.LimitNotBack(ChargeWriteLock.Process.TopUpStarted),
                 DriverCause = support.DriverCause,
                 IntentState = pending.Saved,
             };

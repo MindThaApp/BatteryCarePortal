@@ -75,15 +75,12 @@ public sealed partial class HeatProtectionPage : Page
             string help = state.PrimaryActionHelpKey is not null ? Strings.Get(state.PrimaryActionHelpKey) : label;
             PrimaryActionButton.Content = label;
             if (!state.CanRunPrimaryAction && state.PrimaryActionDisabledReasonKey is string why) help = Strings.Get(why);
-            PrimaryActionButton.IsEnabled = state.CanRunPrimaryAction;
-            ToolTipService.SetToolTip(PrimaryActionButton, help);
             AutomationProperties.SetName(PrimaryActionButton, label);
-            AutomationProperties.SetHelpText(PrimaryActionButton, help);
-            PrimaryActionButton.Visibility = Visibility.Visible;
+            Controls.HostedButton.Apply(PrimaryActionButtonHost, PrimaryActionButton, visible: true, state.CanRunPrimaryAction, help);
         }
         else
         {
-            PrimaryActionButton.Visibility = Visibility.Collapsed;
+            Controls.HostedButton.Apply(PrimaryActionButtonHost, PrimaryActionButton, visible: false, enabled: false, string.Empty);
         }
 
         _updatingSwitch = true;

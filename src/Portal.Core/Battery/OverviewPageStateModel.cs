@@ -75,8 +75,9 @@ public sealed record OverviewPageStateModel(
     {
         (OverviewPpmState ppmState, string ppmStatusKey, bool showPpmOpen, bool showPpmGet) = BuildPpm(ppm);
 
-        // Before every other state: "Check again" would do nothing, and what is shown may be out of date. The maker's steps need neither.
-        if (checkNotAnswered)
+        // Before every other state but "no battery": "Check again" would do nothing, the report reads the laptop and may hang
+        // too, and what is shown may be out of date. The maker's steps need none of these.
+        if (checkNotAnswered && battery.Present)
         {
             return Create(
                 state: OverviewPageState.CheckNotAnswered,
@@ -88,8 +89,8 @@ public sealed record OverviewPageStateModel(
                 primaryActionLabelKey: LimitChangeBlocks.ActionLabelKey,
                 primaryActionHelpKey: LimitChangeBlocks.ActionTooltipKey,
                 canCheckAgain: false,
-                canCopyReport: !isBusy,
-                canSaveReport: !isBusy,
+                canCopyReport: false,
+                canSaveReport: false,
                 disabledReasonKey: "ChargeStatusCheckNotAnswered",
                 ppmState: ppmState,
                 ppmStatusKey: ppmStatusKey,
@@ -108,10 +109,10 @@ public sealed record OverviewPageStateModel(
                 primaryAction: OverviewPrimaryAction.CheckAgain,
                 primaryActionLabelKey: "OverviewActionCheckAgain",
                 primaryActionHelpKey: "OverviewActionCheckAgainHelp",
-                canCheckAgain: !isBusy,
-                canCopyReport: !isBusy,
-                canSaveReport: !isBusy,
-                disabledReasonKey: isBusy ? "OverviewDisabledBusy" : null,
+                canCheckAgain: !isBusy && !checkNotAnswered,
+                canCopyReport: !isBusy && !checkNotAnswered,
+                canSaveReport: !isBusy && !checkNotAnswered,
+                disabledReasonKey: checkNotAnswered ? "ChargeStatusCheckNotAnswered" : isBusy ? "OverviewDisabledBusy" : null,
                 ppmState: ppmState,
                 ppmStatusKey: ppmStatusKey,
                 showPpmOpen: showPpmOpen,

@@ -142,7 +142,7 @@ public sealed partial class ChargingPage : Page
             SupportChecked = support is not null,
             Support = support?.State ?? DeviceSupportState.Supported,
             HasController = false,
-            LimitNotBack = pending.Any,
+            LimitNotBack = pending.LimitNotBack(ChargeWriteLock.Process.TopUpStarted),
             DriverCause = support?.DriverCause ?? OneStepCause.DriverMissing,
             CheckNotAnswered = AppServices.CheckNotAnswered,
             IntentState = pending.Saved,

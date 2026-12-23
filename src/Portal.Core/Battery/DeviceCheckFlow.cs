@@ -126,7 +126,7 @@ public sealed class DeviceCheckFlow(Func<Task<ChargeLimitController?>> check, Fu
     {
         if (_told || !now.NeedsTelling || stopping()) return;
         // The user's own running top-up turned the limit off: that is no limit that is not back.
-        if (now.TopUpRunning && TopUpStartedThisRun()) return;
+        if (now.OwnTopUpRunning(TopUpStartedThisRun())) return;
         _told = true;
         tell(cause, now.TopUp);
     }

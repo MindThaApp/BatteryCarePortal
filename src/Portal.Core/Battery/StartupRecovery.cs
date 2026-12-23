@@ -44,8 +44,15 @@ public readonly record struct PendingStart(bool Any, IntentFileState Saved = Int
 {
     public bool Locked => Saved == IntentFileState.Locked;
 
-    /// <summary>The saved intent has a top-up that is running: no re-apply is waiting for it.</summary>
+    /// <summary>The saved intent has a top-up that is running and not past its end: no re-apply is waiting for it.</summary>
     public bool TopUpRunning { get; init; }
+
+    /// <summary>The user's own top-up of this run is running: it turned the limit off, so nothing has to be put back.</summary>
+    /// <param name="topUpStartedThisRun"><see cref="ChargeWriteLock.TopUpStarted"/>.</param>
+    public bool OwnTopUpRunning(bool topUpStartedThisRun) => TopUpRunning && topUpStartedThisRun;
+
+    /// <summary>What the pages and the tooltip call a limit that is not back. For what is shown only, never for a retry.</summary>
+    public bool LimitNotBack(bool topUpStartedThisRun) => Any && !OwnTopUpRunning(topUpStartedThisRun);
 
     /// <summary>The user is told when the start ends like this. A damaged or newer file is never tried again, but nobody knows what it holds.</summary>
     public bool NeedsTelling => Any || Saved != IntentFileState.Ok;
@@ -153,13 +160,17 @@ public static class StartupRecovery
         new[] { TimeSpan.FromSeconds(10), TimeSpan.FromSeconds(30), TimeSpan.FromMinutes(2), TimeSpan.FromMinutes(5) };
 
     /// <summary>Whether the saved intent still needs the limit put back automatically; a locked file may, so it counts. Read-only.</summary>
-    public static PendingStart PendingOf(ChargeIntentStore intents) => intents.Load(out ChargeIntent? intent) switch
+    /// <param name="time">The clock a running top-up's end is compared with; null: the system's.</param>
+    public static PendingStart PendingOf(ChargeIntentStore intents, TimeProvider? time = null) => intents.Load(out ChargeIntent? intent) switch
     {
         AtomicJsonFile.ReadStatus.Locked => new(Any: true, IntentFileState.Locked),
         AtomicJsonFile.ReadStatus.Damaged => new(Any: false, IntentFileState.Unusable),
         AtomicJsonFile.ReadStatus.Newer => new(Any: false, IntentFileState.Newer),
         AtomicJsonFile.ReadStatus.Ok when intent is { Managed: true, LimitOn: true, ReapplyFailed: false } && (intent.TopUpActive || intent.NeedsReapply) =>
-            new(Any: true, TopUp: intent.TopUpActive ? intent.TopUpUntil : null) { TopUpRunning = intent is { TopUpActive: true, NeedsReapply: false } },
+            new(Any: true, TopUp: intent.TopUpActive ? intent.TopUpUntil : null)
+            {
+                TopUpRunning = intent is { TopUpActive: true, NeedsReapply: false } && intent.TopUpUntil > (time ?? TimeProvider.System).GetUtcNow(),
+            },
         _ => default,
     };
 

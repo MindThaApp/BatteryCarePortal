@@ -49,8 +49,7 @@ public sealed partial class TrayFlyoutPanel : UserControl
     private bool _updating;
     private bool _gateAllowed;
     private TrayFlyoutStateModel? _stateModel;
-    private int _refreshing;
-    private bool _again;
+    private readonly TrayRefreshGate _refreshGate = new();
 
     /// <summary>Raised on the UI thread when the content may have changed size.</summary>
     public event Action? ContentChanged;
@@ -368,16 +367,17 @@ public sealed partial class TrayFlyoutPanel : UserControl
 
     public async void Refresh()
     {
-        // One refresh at a time; a change that lands meanwhile is picked up by the next event.
-        if (Interlocked.Exchange(ref _refreshing, 1) == 1) { _again = true; return; }
+        // No read of the laptop while a check hangs: it may hang too, and this refresh would never end.
+        bool checkHangs = AppServices.CheckNotAnswered;
+        // One read at a time; a change that lands meanwhile is read afterwards. A hanging check shows beside a stuck read.
+        if (_refreshGate.Start(checkHangs) is not { } ticket) return;
+        bool busyChanged = false;
         try
         {
             BatterySnapshot s = AppServices.Battery.Current;
             DeviceSupport? support = AppServices.Support;
             ChargeLimitController? controller = AppServices.Charge;
             bool busy = _runner.IsBusy || controller?.IsBusy == true;
-            // No read of the laptop while a check hangs: it may hang too, and this refresh would never end.
-            bool checkHangs = AppServices.CheckNotAnswered;
             int writeEpoch = _writeEpoch;
             // Taken right before the reads: a write that took or let go of the lock meanwhile is counted at once.
             ChargeReadWindow? read = controller?.BeginRead();
@@ -402,14 +402,16 @@ public sealed partial class TrayFlyoutPanel : UserControl
                         settings?.Enabled == true);
                 });
             }
-            // Refreshes run one at a time and one asked for meanwhile runs afterwards, so the last one applied started
-            // after the change ended. A busy state that changed during the reads also asks for that next refresh.
+            // Reads run one at a time, one asked for meanwhile runs afterwards and an older result never replaces a newer one,
+            // so the last one applied started after the change ended. A busy state that changed during the reads also asks
+            // for that next refresh.
             bool busyNow = _runner.IsBusy || controller?.IsBusy == true;
-            if (busy != busyNow) _again = true;
+            busyChanged = busy != busyNow;
+            if (!_refreshGate.TryApply(ticket, AppServices.CheckNotAnswered)) return;
             // These reads started after the last write let go (nothing busy at their start or end) and no write started or
             // ended meanwhile: the charge controls may follow them again. Any other read turns them off until the next one
             // (the write's end asks for it), as it does the tray menu's item.
-            _readSinceWrite = TrayReadRule.ReadAfterWrite(busy, busyNow, read) && writeEpoch == _writeEpoch;
+            _readSinceWrite = ticket.ReadsLaptop && TrayReadRule.ReadAfterWrite(busy, busyNow, read) && writeEpoch == _writeEpoch;
 
             DeviceText.Text = support is null ? string.Empty : DeviceNameText.Join(support.Device.Manufacturer,
                 support.Device.Family.Length > 0 ? support.Device.Family : support.Device.Model);
@@ -507,9 +509,9 @@ public sealed partial class TrayFlyoutPanel : UserControl
         catch (Exception) { }
         finally
         {
-            Volatile.Write(ref _refreshing, 0);
+            bool again = _refreshGate.End(ticket, AppServices.CheckNotAnswered, busyChanged);
             try { ContentChanged?.Invoke(); } catch (Exception) { }
-            if (_again) { _again = false; Refresh(); }
+            if (again) Refresh();
         }
     }
 
