@@ -192,7 +192,7 @@ public sealed partial class ChargingPage : Page
         _lastInput = stateInput;
         sv = ChargingPageStateModel.Resolve(stateInput);
         ShowState(controller.Capabilities, state);
-        ShowNotice(ChargingPageStateModel.ShowsNotice(sv) ? intent : null, state.Limit);
+        ShowNotice(ChargingPageStateModel.ShowsNotice(sv) ? intent : null, state.Limit, change.Busy);
         ShowTopUp(view);
         ApplyStateView(sv, StatusSentence(change, view.Sentence));
         PresentChange(change);
@@ -445,7 +445,7 @@ public sealed partial class ChargingPage : Page
 
     // A notice shows once per cause: after the user closes it, a refresh or a wake does not bring it back until the
     // cause changes (another failed re-apply, or another change made outside the app).
-    private void ShowNotice(ChargeIntent? intent, int? limit)
+    private void ShowNotice(ChargeIntent? intent, int? limit, bool changing)
     {
         ChargingNoticeKind kind = ChargingNoticeModel.KindOf(intent, limit, AppServices.LastReapply?.Status);
         ChargingNoticeView noticeView = _notices.Update(kind, kind switch
@@ -453,8 +453,8 @@ public sealed partial class ChargingPage : Page
             ChargingNoticeKind.None => null,
             ChargingNoticeKind.ChangedElsewhere => AppServices.LastReapply?.Message,
             _ => $"{intent!.UpdatedUtc:O}",
-        });
-        _noticeKind = kind;
+        }, changing);
+        _noticeKind = noticeView.IsOpen ? kind : ChargingNoticeKind.None;
         switch (noticeView.IsOpen ? kind : ChargingNoticeKind.None)
         {
             case ChargingNoticeKind.OffNotConfirmed:
@@ -621,10 +621,12 @@ public sealed partial class ChargingPage : Page
 
     private async void OnNoticePrimary(object sender, RoutedEventArgs e) => await Guarded(async () =>
     {
-        if (_noticeKind == ChargingNoticeKind.OffNotConfirmed)
+        switch (ChargingNoticeModel.ClickFor(_noticeKind))
         {
-            await RunAsync((c, n) => c.SetLimitAsync(false, change: n));
-            return;
+            case ChargingNoticeClick.Nothing: return;
+            case ChargingNoticeClick.TurnOff:
+                await RunAsync((c, n) => c.SetLimitAsync(false, change: n));
+                return;
         }
         int? fallback = CurrentValue();
         await RunAsync((c, n) =>

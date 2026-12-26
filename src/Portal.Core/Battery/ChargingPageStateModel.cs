@@ -496,6 +496,15 @@ public enum ChargingNoticeKind
     OffNotConfirmed,
 }
 
+/// <summary>What the main button of the notice does with the laptop's limit.</summary>
+public enum ChargingNoticeClick
+{
+    /// <summary>No notice: a click that still arrives does nothing.</summary>
+    Nothing,
+    TurnOn,
+    TurnOff,
+}
+
 /// <summary>Whether the notice bar is open, and whether this is the first time its cause is shown.</summary>
 public readonly record struct ChargingNoticeView(ChargingNoticeKind Kind, bool IsOpen, bool IsNew);
 
@@ -516,13 +525,23 @@ public sealed class ChargingNoticeModel
         return lastReapply == ChargeActionStatus.ChangedElsewhere ? ChargingNoticeKind.ChangedElsewhere : ChargingNoticeKind.None;
     }
 
+    public static ChargingNoticeClick ClickFor(ChargingNoticeKind shown) => shown switch
+    {
+        ChargingNoticeKind.NeedsReapply or ChargingNoticeKind.ReapplyFailed or ChargingNoticeKind.ChangedElsewhere or ChargingNoticeKind.WrittenNotKnown => ChargingNoticeClick.TurnOn,
+        ChargingNoticeKind.OffNotConfirmed => ChargingNoticeClick.TurnOff,
+        _ => ChargingNoticeClick.Nothing,
+    };
+
     private ChargingNoticeKind _kind;
     private string? _cause;
     private bool _dismissed;
 
     /// <param name="cause">What identifies this occurrence (for example the time of the failed re-apply or the message): the same cause is shown once.</param>
-    public ChargingNoticeView Update(ChargingNoticeKind kind, string? cause = null)
+    /// <param name="changing">A change runs: what it asked for is saved already and can't be confirmed yet, which is no news.</param>
+    public ChargingNoticeView Update(ChargingNoticeKind kind, string? cause = null, bool changing = false)
     {
+        if (changing && kind is ChargingNoticeKind.WrittenNotKnown or ChargingNoticeKind.OffNotConfirmed)
+            return new ChargingNoticeView(ChargingNoticeKind.None, false, false);
         bool isNew = kind != _kind || !string.Equals(cause, _cause, StringComparison.Ordinal);
         if (isNew)
         {

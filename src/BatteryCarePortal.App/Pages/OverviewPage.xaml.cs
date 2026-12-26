@@ -25,6 +25,7 @@ public sealed partial class OverviewPage : Page
             AppServices.Battery.SnapshotChanged += OnSnapshotChanged;
             AppServices.SupportChanged += RefreshSupport;
             AppServices.ChargeStateChanged += RefreshStatus;
+            AppServices.ChargeWriteChanged += RefreshStatus;
             // Also raised when a check stops answering and when it ends.
             AppServices.ChargeStateChanged += RefreshSupport;
             AppServices.SupportChanged += RefreshStatus;
@@ -42,6 +43,7 @@ public sealed partial class OverviewPage : Page
             AppServices.Battery.SnapshotChanged -= OnSnapshotChanged;
             AppServices.SupportChanged -= RefreshSupport;
             AppServices.ChargeStateChanged -= RefreshStatus;
+            AppServices.ChargeWriteChanged -= RefreshStatus;
             AppServices.ChargeStateChanged -= RefreshSupport;
             AppServices.SupportChanged -= RefreshStatus;
         };
@@ -84,6 +86,7 @@ public sealed partial class OverviewPage : Page
     }
 
     private int? _limit;
+    private int _statusRead;
     private OverviewPrimaryAction _primaryAction = OverviewPrimaryAction.None;
     private readonly BatteryCarePortal.Controls.BatteryRing Ring = new();
 
@@ -94,7 +97,11 @@ public sealed partial class OverviewPage : Page
         {
             // The status sentence reads the laptop, which may hang like the check; the page's own line names that.
             if (AppServices.CheckNotAnswered) { LimitSentence.Visibility = Visibility.Collapsed; return; }
-            ChargeStatusView view = await Task.Run(() => ChargeStatusView.Build(null, false));
+            int read = ++_statusRead;
+            bool busy = AppServices.Charge?.IsBusy == true;
+            ChargeStatusView view = await Task.Run(() => ChargeStatusView.Build(null, busy));
+            // Another read started meanwhile; it knows what this one can't.
+            if (read != _statusRead) return;
             if (AppServices.CheckNotAnswered) return;
             _limit = view.Limit;
             LimitSentence.Text = AppServices.Support is null ? string.Empty : view.Sentence;

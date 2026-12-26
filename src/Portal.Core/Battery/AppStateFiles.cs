@@ -544,6 +544,12 @@ public sealed record ChargeIntent
     public int? OwnLimit { get; init; }
 
     /// <summary>
+    /// The user asked in this app to turn the limit off, for this record. Null in files of older versions, which did not note
+    /// whether the laptop took it either, and after Keep the laptop's setting.
+    /// </summary>
+    public bool? OffAsked { get; init; }
+
+    /// <summary>
     /// The <see cref="UpdatedUtc"/> of the save that <see cref="WrittenLimit"/> and <see cref="OwnLimit"/> belong to. An older
     /// version of the app does not know these fields: it keeps or drops them but changes <see cref="UpdatedUtc"/>, so after
     /// its save they no longer count and the record is "not known if written" again.
@@ -560,10 +566,10 @@ public sealed record ChargeIntent
 
     /// <summary>
     /// The limit was turned off here, and nothing shows that the laptop took it: the click may have been cut off before its write
-    /// (quit, crash, a read that hung). Older versions did not note it. Never a reason to write.
+    /// (quit, crash, a read that hung). Never said about a file an older version saved. Never a reason to write.
     /// </summary>
     [System.Text.Json.Serialization.JsonIgnore]
-    public bool OffNotConfirmed => Managed && !LimitOn && !IsConfirmed;
+    public bool OffNotConfirmed => Managed && !LimitOn && OffAsked == true && MarkedUtc == UpdatedUtc && !IsConfirmed;
 
     /// <summary>
     /// The app may put this limit back by itself: it is confirmed (<see cref="IsWritten"/>), or a top-up runs, so the limit
@@ -575,7 +581,7 @@ public sealed record ChargeIntent
 
     /// <summary>Without the fields of an earlier save (see <see cref="MarkedUtc"/>), so a later save never makes them count again.</summary>
     public ChargeIntent WithoutStaleMarks() =>
-        MarkedUtc == UpdatedUtc ? this : this with { WrittenLimit = null, OwnLimit = null, TopUpNoticeShown = false, MarkedUtc = null };
+        MarkedUtc == UpdatedUtc ? this : this with { WrittenLimit = null, OwnLimit = null, OffAsked = null, TopUpNoticeShown = false, MarkedUtc = null };
 }
 
 public sealed class ChargeIntentStore

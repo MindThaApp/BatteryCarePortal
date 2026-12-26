@@ -247,6 +247,7 @@ public sealed class ChargeLimitController
             var next = new ChargeIntent
             {
                 BackendId = Backend.Id, Managed = true, LimitOn = target < 100, Limit = target, UpdatedUtc = _time.GetUtcNow(),
+                OffAsked = target < 100 ? null : true,
                 // Turning off keeps the user's own limit, and so does a click that only used it.
                 OwnLimit = chosen && target < 100 && ChargeLimitChoice.Suggestion(Capabilities) is not null ? target : previous?.OwnLimit,
             };

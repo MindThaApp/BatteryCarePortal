@@ -106,10 +106,51 @@ public sealed class OffNotConfirmedTests : IDisposable
     {
         string page = CheckRunSurfaceStateTests.ReadApp("Pages", "ChargingPage.xaml.cs");
         string click = AccentThemeResourcesTests.Method(page, "private async void OnNoticePrimary(");
-        Assert.Contains("_noticeKind == ChargingNoticeKind.OffNotConfirmed", click, StringComparison.Ordinal);
+        Assert.Contains("ChargingNoticeModel.ClickFor(_noticeKind)", click, StringComparison.Ordinal);
         Assert.Single(System.Text.RegularExpressions.Regex.Matches(click, @"SetLimitAsync\(false"));
         Assert.Single(System.Text.RegularExpressions.Regex.Matches(click, @"SetLimitAsync\(true"));
-        Assert.Contains("_noticeKind = kind;", AccentThemeResourcesTests.Method(page, "private void ShowNotice("), StringComparison.Ordinal);
+        Assert.Contains("_noticeKind = noticeView.IsOpen ? kind : ChargingNoticeKind.None;", AccentThemeResourcesTests.Method(page, "private void ShowNotice("), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Each_notice_does_what_its_button_names_and_no_notice_does_nothing()
+    {
+        foreach (ChargingNoticeKind kind in Enum.GetValues<ChargingNoticeKind>())
+            Assert.Equal(kind == ChargingNoticeKind.None ? ChargingNoticeClick.Nothing
+                : kind == ChargingNoticeKind.OffNotConfirmed ? ChargingNoticeClick.TurnOff : ChargingNoticeClick.TurnOn, ChargingNoticeModel.ClickFor(kind));
+    }
+
+    /// <summary>While the change runs nothing is lost yet; when it ends without a confirmation the notice is news.</summary>
+    [Theory]
+    [InlineData(ChargingNoticeKind.OffNotConfirmed)]
+    [InlineData(ChargingNoticeKind.WrittenNotKnown)]
+    public void A_change_that_still_runs_has_no_notice(ChargingNoticeKind kind)
+    {
+        var notices = new ChargingNoticeModel();
+        Assert.False(notices.Update(kind, "a", changing: true).IsOpen);
+        ChargingNoticeView after = notices.Update(kind, "a");
+        Assert.True(after.IsOpen && after.IsNew);
+        notices.Dismissed();
+        Assert.False(notices.Update(kind, "a", changing: true).IsOpen);
+        Assert.False(notices.Update(kind, "a").IsOpen);
+    }
+
+    /// <summary>An older version noted neither who turned the limit off nor whether the laptop took it: nothing is claimed.</summary>
+    [Fact]
+    public async Task A_file_of_an_older_version_never_claims_a_lost_turn_off()
+    {
+        await CutOffClick();
+        var file = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(IntentPath))!.AsObject();
+        file.Remove("OffAsked");
+        File.WriteAllText(IntentPath, file.ToJsonString());
+        Assert.Equal(ChargeStatusKind.On, Status(NewProcess()).Kind);
+
+        // Saved again by an older version, which keeps the field but not the save it belongs to.
+        file["OffAsked"] = true;
+        file["UpdatedUtc"] = "2026-12-27T09:00:00+00:00";
+        File.WriteAllText(IntentPath, file.ToJsonString());
+        Assert.Equal(ChargeStatusKind.On, Status(NewProcess()).Kind);
+        Assert.Equal(ChargingNoticeKind.None, Notice(NewProcess()));
     }
 
     [Fact]
