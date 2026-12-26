@@ -226,7 +226,7 @@ public sealed class ChargingPageRecoveryActionsTests
         Assert.Contains("ControlHints.For(", body, StringComparison.Ordinal);
         Assert.Contains("ToolTipService.SetToolTip(", body, StringComparison.Ordinal);
         Assert.Contains("AutomationProperties.SetHelpText(", body, StringComparison.Ordinal);
-        Assert.DoesNotContain("SetToolTip(control, null)", source, StringComparison.Ordinal);
+        Assert.DoesNotContain("SetToolTip(control, null)", body, StringComparison.Ordinal);
         // The resource tooltips and help texts are read once, before the first refresh replaces anything.
         Assert.Matches(new Regex(@"InitializeComponent\(\);[\s\S]*?RememberHints\(\);"), source);
     }

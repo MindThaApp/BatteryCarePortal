@@ -20,6 +20,14 @@ internal static class HostedButton
         button.Visibility = host.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
     }
 
+    /// <summary>The host around a control takes part in the layout only while the control is shown.</summary>
+    public static void FollowVisibility(Control control)
+    {
+        if (control.Parent is not Border host) return;
+        host.Visibility = control.Visibility;
+        control.RegisterPropertyChangedCallback(UIElement.VisibilityProperty, (_, _) => host.Visibility = control.Visibility);
+    }
+
     private static readonly ConditionalWeakTable<Control, string> OwnHelp = new();
 
     /// <summary>

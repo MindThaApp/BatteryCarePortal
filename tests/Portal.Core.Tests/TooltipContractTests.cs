@@ -31,8 +31,8 @@ public sealed class TooltipContractTests
     /// <summary>A disabled control shows no tooltip of its own, so the host around the button carries the reason.</summary>
     [Theory]
     [InlineData("HeatProtectionPage", "PrimaryActionButton")]
-    [InlineData("HeatProtectionPage", "LessButton")]
-    [InlineData("HeatProtectionPage", "MoreButton")]
+    [InlineData("ChargingPage", "PrimaryActionButton")]
+    [InlineData("PowerFlowPage", "PrimaryActionButton")]
     [InlineData("OverviewPage", "PrimaryActionButton")]
     [InlineData("OverviewPage", "CheckAgainButton")]
     [InlineData("OverviewPage", "CopyButton")]
@@ -56,7 +56,9 @@ public sealed class TooltipContractTests
     /// <summary>Everything else that can be off sits in a card or host with a fill, which shows the reason instead.</summary>
     [Theory]
     [InlineData("Pages/SettingsPage", "ThemeCombo", "ResetAppearanceButton", "NotifyLimitSwitch", "BetaSwitch", "CrashSwitch")]
-    [InlineData("Pages/HeatProtectionPage", "EndTopUpSwitch")]
+    [InlineData("Pages/HeatProtectionPage", "EndTopUpSwitch", "LessButton", "MoreButton")]
+    [InlineData("Pages/ChargingPage", "LimitSwitch", "ValueSlider", "ValueCombo", "ApplyValueButton", "RestoreButton", "ResetStateButton", "NoticePrimaryButton", "NoticeSecondaryButton", "TopUpButton", "StopTopUpButton")]
+    [InlineData("WelcomePanel", "RecommendedButton")]
     [InlineData("Pages/HistoryPage", "RangeButtons")]
     [InlineData("TrayFlyoutPanel", "EditButton")]
     public void A_control_that_is_off_never_carries_its_reason_itself(string file, params string[] names)
@@ -68,7 +70,7 @@ public sealed class TooltipContractTests
         {
             XElement card = doc.Descendants().Single(e => e.Attribute(XNs + "Name")?.Value == name).Ancestors(PresentationNs + "Border").First();
             Assert.NotNull(card.Attribute("Background"));
-            Assert.DoesNotMatch($@"(SetToolTip|SetDisabledReason)\({name},", code);
+            Assert.DoesNotMatch($@"(SetToolTip|SetDisabledReason)\({name}, (?!null)", code);
         }
         Assert.DoesNotMatch(@"SetDisabledReason\(_(limitSwitch|topUpButton|stopTopUpButton),", code);
     }

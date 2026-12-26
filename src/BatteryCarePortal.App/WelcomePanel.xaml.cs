@@ -448,11 +448,13 @@ public sealed partial class WelcomePanel : UserControl
         NextButton.IsEnabled = state.NextButtonEnabled;
         SkipButton.IsEnabled = state.SkipButtonEnabled;
         RecommendedButton.IsEnabled = state.RecommendedButtonEnabled;
-        // Disabled, it says why in its tooltip and help text; enabled, it gets its own text back.
+        // Disabled, its host says why in the tooltip; enabled, it gets its own text back.
         _recommendedOwnTip ??= (ToolTipService.GetToolTip(RecommendedButton), AutomationProperties.GetHelpText(RecommendedButton));
         ControlHint hint = ControlHints.For(state.RecommendedButtonEnabled,
             state.RecommendedDisabledReasonKey is { } reason ? Strings.Get(reason) : null, _recommendedOwnTip.Value.ToolTip, _recommendedOwnTip.Value.HelpText);
-        ToolTipService.SetToolTip(RecommendedButton, hint.ToolTip);
+        ToolTipService.SetToolTip(RecommendedButton, null);
+        ToolTipService.SetToolTip(RecommendedButtonHost, hint.ToolTip);
+        RecommendedButtonHost.Visibility = RecommendedButton.Visibility;
         AutomationProperties.SetHelpText(RecommendedButton, hint.HelpText);
         ActionButton.IsEnabled = state.LimitSection.ActionButtonEnabled;
     }

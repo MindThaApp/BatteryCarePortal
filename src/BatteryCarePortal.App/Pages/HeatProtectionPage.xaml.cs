@@ -90,12 +90,8 @@ public sealed partial class HeatProtectionPage : Page
         Controls.HostedButton.Enable(EndTopUpSwitch, state.CanToggleEndTopUp, state.EndTopUpDisabledReasonKey is { } offKey ? Strings.Get(offKey) : null);
 
         ThresholdValue.Text = BatteryFormat.Temperature(m.ThresholdC);
-        Controls.HostedButton.Apply(LessButtonHost, LessButton, visible: true, state.CanDecreaseThreshold, state.DecreaseDisabledReasonKey is not null
-            ? Strings.Get(state.DecreaseDisabledReasonKey)
-            : Strings.Get("HeatLess.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"));
-        Controls.HostedButton.Apply(MoreButtonHost, MoreButton, visible: true, state.CanIncreaseThreshold, state.IncreaseDisabledReasonKey is not null
-            ? Strings.Get(state.IncreaseDisabledReasonKey)
-            : Strings.Get("HeatMore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"));
+        Controls.HostedButton.Enable(LessButton, state.CanDecreaseThreshold, state.DecreaseDisabledReasonKey is { } lowest ? Strings.Get(lowest) : null);
+        Controls.HostedButton.Enable(MoreButton, state.CanIncreaseThreshold, state.IncreaseDisabledReasonKey is { } highest ? Strings.Get(highest) : null);
 
         Scale.Visibility = state.ShowScale ? Visibility.Visible : Visibility.Collapsed;
         ThresholdRow.Visibility = state.ShowThresholdControls ? Visibility.Visible : Visibility.Collapsed;

@@ -82,9 +82,9 @@
                     <Border x:Name="LimitPanel" Style="{StaticResource WelcomeCardStyle}" Visibility="Collapsed">
                         <StackPanel Spacing="10">
                             <StackPanel Orientation="Horizontal" Spacing="12">
-                                <TextBlock x:Name="LimitValue" FontSize="40" FontWeight="SemiBold" VerticalAlignment="Center"
+                                <TextBlock x:Name="LimitValue" IsTextSelectionEnabled="True" IsTabStop="False" FontSize="40" FontWeight="SemiBold" VerticalAlignment="Center"
                                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
-                                <TextBlock x:Name="LimitValueCaption" TextWrapping="Wrap" MaxWidth="360" VerticalAlignment="Center"
+                                <TextBlock x:Name="LimitValueCaption" IsTextSelectionEnabled="True" TextWrapping="Wrap" MaxWidth="360" VerticalAlignment="Center"
                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                             </StackPanel>
                             <TextBlock x:Name="LimitText" IsTextSelectionEnabled="True" TextWrapping="Wrap" />
@@ -145,15 +145,15 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock x:Name="CrashLine" TextWrapping="Wrap" />
+                                <TextBlock x:Name="CrashLine" IsTextSelectionEnabled="True" TextWrapping="Wrap" />
                                 <HyperlinkButton x:Name="CrashLink" x:Uid="WelcomeCrashLink" Padding="0" HorizontalAlignment="Left">
                                     <FlyoutBase.AttachedFlyout>
                                         <Flyout Placement="Bottom" ShouldConstrainToRootBounds="True">
                                             <StackPanel Spacing="10" Width="340" Padding="4">
                                                 <TextBlock x:Name="CrashFlyoutTitle" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                                                <TextBlock x:Name="CrashSentText" TextWrapping="Wrap" />
-                                                <TextBlock x:Name="CrashNotSentText" TextWrapping="Wrap" />
-                                                <TextBlock x:Name="CrashRetentionText" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                                                <TextBlock x:Name="CrashSentText" IsTextSelectionEnabled="True" TextWrapping="Wrap" />
+                                                <TextBlock x:Name="CrashNotSentText" IsTextSelectionEnabled="True" TextWrapping="Wrap" />
+                                                <TextBlock x:Name="CrashRetentionText" IsTextSelectionEnabled="True" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
                                                 <HyperlinkButton x:Name="CrashPrivacyLink" x:Uid="WelcomeCrashPrivacyLink" Padding="0" HorizontalAlignment="Left" Click="OnCrashWhatsSent" />
                                             </StackPanel>
                                         </Flyout>
@@ -172,9 +172,9 @@
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
                                 <TextBlock x:Name="StartupTitle" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                                <TextBlock x:Name="StartupText" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}"
+                                <TextBlock x:Name="StartupText" IsTextSelectionEnabled="True" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}"
                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                                <TextBlock x:Name="StartupDetail" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}"
+                                <TextBlock x:Name="StartupDetail" IsTextSelectionEnabled="True" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}"
                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                             </StackPanel>
                             <ToggleSwitch x:Name="StartupSwitch" Grid.Column="1" MinWidth="0" OnContent="" OffContent="" Toggled="OnStartupToggled" />
@@ -191,7 +191,7 @@
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
                                 <TextBlock x:Name="NotifyTitle" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
-                                <TextBlock x:Name="NotifyText" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}"
+                                <TextBlock x:Name="NotifyText" IsTextSelectionEnabled="True" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}"
                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                             </StackPanel>
                             <ToggleSwitch x:Name="NotifySwitch" Grid.Column="1" MinWidth="0" OnContent="" OffContent="" Toggled="OnNotifyToggled" />
@@ -231,7 +231,10 @@
             </Grid.ColumnDefinitions>
             <StackPanel x:Name="FooterLeft" Orientation="Horizontal" Spacing="8">
                 <Button x:Name="SkipButton" x:Uid="WelcomeSkipBtn" Click="OnSkip" />
-                <Button x:Name="RecommendedButton" x:Uid="WelcomeRecommendedBtn" Click="OnRecommended" />
+                <!-- The tooltip host: a disabled button shows no tooltip of its own. -->
+                <Border x:Name="RecommendedButtonHost" Background="Transparent">
+                    <Button x:Name="RecommendedButton" x:Uid="WelcomeRecommendedBtn" Click="OnRecommended" />
+                </Border>
             </StackPanel>
             <StackPanel x:Name="FooterRight" Grid.Column="2" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
                 <Button x:Name="BackButton" x:Uid="WelcomeBackBtn" Click="OnBack" />

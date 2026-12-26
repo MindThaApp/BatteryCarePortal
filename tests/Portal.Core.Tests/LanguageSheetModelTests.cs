@@ -132,6 +132,6 @@ public sealed class LanguageSheetModelTests
         var line = code.IndexOf("var line = new TextBlock", StringComparison.Ordinal);
         Assert.Contains("IsTextSelectionEnabled = true", code[line..code.IndexOf(';', line)], StringComparison.Ordinal);
         Assert.Contains("Strings.IsRightToLeft ? FlowDirection.RightToLeft", code, StringComparison.Ordinal);
-        Assert.Contains("ToolTipService.SetToolTip(apply", code, StringComparison.Ordinal);
+        Assert.Contains("HostedButton.Apply(applyHost, apply, state.ApplyVisible, state.ApplyEnabled, tip)", code, StringComparison.Ordinal);
     }
 }

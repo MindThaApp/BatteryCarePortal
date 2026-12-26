@@ -474,7 +474,8 @@ public sealed partial class SettingsPage : Page
         sheetHead.Children.Add(sheetTitle);
         Grid.SetColumn(close, 1);
         sheetHead.Children.Add(close);
-        var sheet = new StackPanel { Spacing = 10, Children = { sheetHead, picker, line, apply } };
+        var applyHost = new Border { Background = new SolidColorBrush(Microsoft.UI.Colors.Transparent), Child = apply, HorizontalAlignment = apply.HorizontalAlignment };
+        var sheet = new StackPanel { Spacing = 10, Children = { sheetHead, picker, line, applyHost } };
 
         var card = new Border
         {
@@ -527,11 +528,8 @@ public sealed partial class SettingsPage : Page
             string flagPath = Path.Combine(AppContext.BaseDirectory, "Assets", "Flags", flagCode + ".png");
             if (File.Exists(flagPath)) flag.Source = new BitmapImage(new Uri(flagPath)) { DecodePixelWidth = 80 };
             line.Text = state.Chosen is { } c ? Strings.Format(state.StatusKey, c.NativeName) : Strings.Get(state.StatusKey);
-            apply.Visibility = state.ApplyVisible ? Visibility.Visible : Visibility.Collapsed;
-            apply.IsEnabled = state.ApplyEnabled;
             string tip = state.ApplyEnabled ? Strings.Get("Language_SwitchBody") : Strings.Get(state.ApplyDisabledReasonKey ?? "Language_SwitchBody");
-            ToolTipService.SetToolTip(apply, tip);
-            AutomationProperties.SetHelpText(apply, tip);
+            Controls.HostedButton.Apply(applyHost, apply, state.ApplyVisible, state.ApplyEnabled, tip);
             picker.Select(state.Chosen?.Tag ?? state.Current.Tag);
             AutomationProperties.SetName(change, Strings.Get("Language_Sheet_Open") + ": " + state.Current.NativeName);
         }

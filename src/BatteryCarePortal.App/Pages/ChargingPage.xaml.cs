@@ -291,14 +291,12 @@ public sealed partial class ChargingPage : Page
             // A disabled action says why in its tooltip; an enabled one says what it does.
             string? tip = !sv.CanPrimaryAction && sv.PrimaryActionDisabledReasonKey is { } reasonKey ? Strings.Get(reasonKey)
                 : sv.PrimaryActionTooltipKey is { } tipKey ? Strings.Get(tipKey) : null;
-            ToolTipService.SetToolTip(PrimaryActionButton, tip);
-            AutomationProperties.SetHelpText(PrimaryActionButton, tip ?? string.Empty);
-            PrimaryActionButton.IsEnabled = sv.CanPrimaryAction && (sv.PrimaryAction != ChargingPrimaryAction.ResetAppState || sv.CanResetState);
-            PrimaryActionButton.Visibility = Visibility.Visible;
+            Controls.HostedButton.Apply(PrimaryActionButtonHost, PrimaryActionButton, visible: true,
+                enabled: sv.CanPrimaryAction && (sv.PrimaryAction != ChargingPrimaryAction.ResetAppState || sv.CanResetState), tip ?? string.Empty);
         }
         else
         {
-            PrimaryActionButton.Visibility = Visibility.Collapsed;
+            Controls.HostedButton.Apply(PrimaryActionButtonHost, PrimaryActionButton, visible: false, enabled: false, string.Empty);
         }
         if (sv.SecondaryAction != ChargingPrimaryAction.None && sv.SecondaryActionLabelKey is { } secondKey)
         {
@@ -758,6 +756,9 @@ public sealed partial class ChargingPage : Page
             object? tip = ToolTipService.GetToolTip(control);
             string? help = AutomationProperties.GetHelpText(control);
             _ownHints[control] = (tip, string.IsNullOrEmpty(help) ? null : help);
+            // From now on the host shows the tooltip, also while the control is off.
+            ToolTipService.SetToolTip(control, null);
+            Controls.HostedButton.FollowVisibility(control);
         }
     }
 
@@ -771,7 +772,7 @@ public sealed partial class ChargingPage : Page
         control.IsEnabled = enabled;
         (object? ownTip, string? ownHelp) = _ownHints.TryGetValue(control, out var own) ? own : (null, null);
         ControlHint hint = ControlHints.For(enabled, disabledReasonKey is { } key ? Strings.Get(key) : null, ownTip, ownHelp);
-        ToolTipService.SetToolTip(control, hint.ToolTip);
+        ToolTipService.SetToolTip(control.Parent as Border ?? (DependencyObject)control, hint.ToolTip);
         AutomationProperties.SetHelpText(control, hint.HelpText);
     }
 

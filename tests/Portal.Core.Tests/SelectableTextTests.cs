@@ -32,6 +32,10 @@ public sealed class SelectableTextTests
         { "src/BatteryCarePortal.App/WelcomePanel.xaml", "UnavailableText" },
         { "src/BatteryCarePortal.App/WelcomePanel.xaml", "PpmText" },
         { "src/BatteryCarePortal.App/WelcomePanel.xaml", "TrayText" },
+        { "src/BatteryCarePortal.App/WelcomePanel.xaml", "StartupDetail" },
+        { "src/BatteryCarePortal.App/WelcomePanel.xaml", "CrashLine" },
+        { "src/BatteryCarePortal.App/WelcomePanel.xaml", "CrashSentText" },
+        { "src/BatteryCarePortal.App/WelcomePanel.xaml", "LimitValue" },
         { "src/BatteryCarePortal.App/Pages/HeatProtectionPage.xaml", "StateStatusText" },
         { "src/BatteryCarePortal.App/Pages/HeatProtectionPage.xaml", "NowText" },
         { "src/BatteryCarePortal.App/Pages/HeatProtectionPage.xaml", "ThresholdValue" },
@@ -79,7 +83,8 @@ public sealed class SelectableTextTests
         {
             Assert.Equal("TextBlock", text.Name.LocalName);
             Assert.Null(text.Attribute("AutomationProperties.HeadingLevel"));
-            Assert.DoesNotContain(text.Ancestors(), a => a.Name.LocalName is "Button" or "ComboBox" or "ListView" or "ToggleSwitch"
+            // A flyout opens apart from the link that carries it.
+            Assert.DoesNotContain(text.Ancestors().TakeWhile(a => a.Name.LocalName != "Flyout"), a => a.Name.LocalName is "Button" or "ComboBox" or "ListView" or "ToggleSwitch"
                 or "ControlTemplate" or "DataTemplate" or "HyperlinkButton" or "ToggleButton");
         }
         // No implicit selectable TextBlock style: it would reach text inside buttons and drop-downs.

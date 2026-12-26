@@ -51,19 +51,16 @@ public sealed partial class PowerFlowPage : Page
 
             if (state.PrimaryAction != PowerFlowPrimaryAction.None && state.PrimaryActionLabelKey is not null)
             {
-                PrimaryActionButton.Visibility = Visibility.Visible;
                 PrimaryActionButton.Content = Strings.Get(state.PrimaryActionLabelKey);
-                PrimaryActionButton.IsEnabled = state.CanRunPrimaryAction;
                 string? tipKey = state.CanRunPrimaryAction
                     ? state.PrimaryActionHelpKey
                     : state.PrimaryActionDisabledReasonKey;
                 string tip = tipKey is not null ? Strings.Get(tipKey) : string.Empty;
-                ToolTipService.SetToolTip(PrimaryActionButton, string.IsNullOrEmpty(tip) ? null : tip);
-                AutomationProperties.SetHelpText(PrimaryActionButton, tip);
+                Controls.HostedButton.Apply(PrimaryActionButtonHost, PrimaryActionButton, visible: true, state.CanRunPrimaryAction, tip);
             }
             else
             {
-                PrimaryActionButton.Visibility = Visibility.Collapsed;
+                Controls.HostedButton.Apply(PrimaryActionButtonHost, PrimaryActionButton, visible: false, enabled: false, string.Empty);
             }
         }
         catch (Exception) { }
