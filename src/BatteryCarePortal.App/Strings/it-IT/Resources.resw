@@ -176,6 +176,8 @@ I nomi possono variare in base al modello.</value></data>
   <data name="TrayChooseLimit" xml:space="preserve"><value>Scegli un limite</value></data>
   <data name="TrayChooseLimitTip" xml:space="preserve"><value>Apri la pagina Ricarica per scegliere un limite di carica</value></data>
   <data name="TrayFlyoutStatusNotChosen" xml:space="preserve"><value>Carica fino al 100%. Non hai ancora scelto un limite.</value></data>
+  <data name="TrayFlyoutStatusReading" xml:space="preserve"><value>Nuova lettura del tuo portatile…</value></data>
+  <data name="TrayFlyoutDisabledNotReadYet" xml:space="preserve"><value>Attendi che l'app abbia riletto il tuo portatile dopo l'ultima modifica.</value></data>
   <data name="TrayFlyoutDisabledChooseLimit" xml:space="preserve"><value>Scegli prima un limite di carica nella pagina Ricarica.</value></data>
   <data name="TrayMenuChooseLimit" xml:space="preserve"><value>Scegli un limite di carica</value></data>
   <data name="TrayMenuLimitTurnsOnAt" xml:space="preserve"><value>Limite di carica (si attiva al {0}%)</value></data>

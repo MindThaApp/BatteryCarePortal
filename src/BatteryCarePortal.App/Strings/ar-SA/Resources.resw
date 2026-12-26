@@ -176,6 +176,8 @@
   <data name="TrayChooseLimit" xml:space="preserve"><value>اختيار حد</value></data>
   <data name="TrayChooseLimitTip" xml:space="preserve"><value>افتح صفحة الشحن لاختيار حد للشحن</value></data>
   <data name="TrayFlyoutStatusNotChosen" xml:space="preserve"><value>يتم الشحن حتى 100%. لم تختر حدًا بعد.</value></data>
+  <data name="TrayFlyoutStatusReading" xml:space="preserve"><value>جارٍ قراءة جهازك المحمول مرة أخرى…</value></data>
+  <data name="TrayFlyoutDisabledNotReadYet" xml:space="preserve"><value>انتظر حتى يقرأ التطبيق جهازك المحمول مرة أخرى بعد التغيير الأخير.</value></data>
   <data name="TrayFlyoutDisabledChooseLimit" xml:space="preserve"><value>اختر حد الشحن في صفحة الشحن أولًا.</value></data>
   <data name="TrayMenuChooseLimit" xml:space="preserve"><value>اختيار حد الشحن</value></data>
   <data name="TrayMenuLimitTurnsOnAt" xml:space="preserve"><value>حد الشحن (يُشغَّل عند {0}%)</value></data>

@@ -176,6 +176,8 @@ Les noms peuvent varier selon les modèles.</value></data>
   <data name="TrayChooseLimit" xml:space="preserve"><value>Choisir une limite</value></data>
   <data name="TrayChooseLimitTip" xml:space="preserve"><value>Ouvrir la page Charge pour choisir une limite de charge</value></data>
   <data name="TrayFlyoutStatusNotChosen" xml:space="preserve"><value>Charge jusqu'à 100 %. Vous n'avez pas encore choisi de limite.</value></data>
+  <data name="TrayFlyoutStatusReading" xml:space="preserve"><value>Nouvelle lecture de votre ordinateur portable…</value></data>
+  <data name="TrayFlyoutDisabledNotReadYet" xml:space="preserve"><value>Attendez que l'application ait relu votre ordinateur portable après la dernière modification.</value></data>
   <data name="TrayFlyoutDisabledChooseLimit" xml:space="preserve"><value>Choisissez d'abord une limite de charge sur la page Charge.</value></data>
   <data name="TrayMenuChooseLimit" xml:space="preserve"><value>Choisir une limite de charge</value></data>
   <data name="TrayMenuLimitTurnsOnAt" xml:space="preserve"><value>Limite de charge (s'active à {0} %)</value></data>

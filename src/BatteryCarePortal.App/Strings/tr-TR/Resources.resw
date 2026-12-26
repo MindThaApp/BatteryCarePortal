@@ -176,6 +176,8 @@ Adlar modele göre değişebilir.</value></data>
   <data name="TrayChooseLimit" xml:space="preserve"><value>Sınır seç</value></data>
   <data name="TrayChooseLimitTip" xml:space="preserve"><value>Bir şarj sınırı seçmek için Şarj sayfasını aç</value></data>
   <data name="TrayFlyoutStatusNotChosen" xml:space="preserve"><value>%100'e kadar şarj olur. Henüz bir sınır seçmedin.</value></data>
+  <data name="TrayFlyoutStatusReading" xml:space="preserve"><value>Dizüstü bilgisayarın yeniden okunuyor…</value></data>
+  <data name="TrayFlyoutDisabledNotReadYet" xml:space="preserve"><value>Son değişiklikten sonra uygulama dizüstü bilgisayarını yeniden okuyana kadar bekle.</value></data>
   <data name="TrayFlyoutDisabledChooseLimit" xml:space="preserve"><value>Önce Şarj sayfasından bir şarj sınırı seç.</value></data>
   <data name="TrayMenuChooseLimit" xml:space="preserve"><value>Bir şarj sınırı seç</value></data>
   <data name="TrayMenuLimitTurnsOnAt" xml:space="preserve"><value>Şarj sınırı (%{0} değerinde açılır)</value></data>

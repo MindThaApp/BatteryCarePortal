@@ -176,6 +176,8 @@
   <data name="TrayChooseLimit" xml:space="preserve"><value>เลือกขีดจำกัด</value></data>
   <data name="TrayChooseLimitTip" xml:space="preserve"><value>เปิดหน้าการชาร์จเพื่อเลือกขีดจำกัดการชาร์จ</value></data>
   <data name="TrayFlyoutStatusNotChosen" xml:space="preserve"><value>ชาร์จถึง 100% คุณยังไม่ได้เลือกขีดจำกัด</value></data>
+  <data name="TrayFlyoutStatusReading" xml:space="preserve"><value>กำลังอ่านข้อมูลแล็ปท็อปของคุณอีกครั้ง…</value></data>
+  <data name="TrayFlyoutDisabledNotReadYet" xml:space="preserve"><value>รอจนกว่าแอปจะอ่านข้อมูลแล็ปท็อปของคุณอีกครั้งหลังการเปลี่ยนแปลงล่าสุด</value></data>
   <data name="TrayFlyoutDisabledChooseLimit" xml:space="preserve"><value>เลือกขีดจำกัดการชาร์จในหน้าการชาร์จก่อน</value></data>
   <data name="TrayMenuChooseLimit" xml:space="preserve"><value>เลือกขีดจำกัดการชาร์จ</value></data>
   <data name="TrayMenuLimitTurnsOnAt" xml:space="preserve"><value>ขีดจำกัดการชาร์จ (เปิดที่ {0}%)</value></data>

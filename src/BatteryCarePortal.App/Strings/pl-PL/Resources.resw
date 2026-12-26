@@ -176,6 +176,8 @@ Nazwy mogą się różnić w zależności od modelu.</value></data>
   <data name="TrayChooseLimit" xml:space="preserve"><value>Wybierz limit</value></data>
   <data name="TrayChooseLimitTip" xml:space="preserve"><value>Otwórz stronę Ładowanie, aby wybrać limit ładowania</value></data>
   <data name="TrayFlyoutStatusNotChosen" xml:space="preserve"><value>Ładuje do 100%. Limit nie został jeszcze wybrany.</value></data>
+  <data name="TrayFlyoutStatusReading" xml:space="preserve"><value>Ponowny odczyt danych z laptopa…</value></data>
+  <data name="TrayFlyoutDisabledNotReadYet" xml:space="preserve"><value>Poczekaj, aż aplikacja ponownie odczyta dane z laptopa po ostatniej zmianie.</value></data>
   <data name="TrayFlyoutDisabledChooseLimit" xml:space="preserve"><value>Najpierw wybierz limit ładowania na stronie Ładowanie.</value></data>
   <data name="TrayMenuChooseLimit" xml:space="preserve"><value>Wybierz limit ładowania</value></data>
   <data name="TrayMenuLimitTurnsOnAt" xml:space="preserve"><value>Limit ładowania (włączy się przy {0}%)</value></data>

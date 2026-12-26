@@ -176,6 +176,8 @@ Die Bezeichnungen können je nach Modell abweichen.</value></data>
   <data name="TrayChooseLimit" xml:space="preserve"><value>Limit wählen</value></data>
   <data name="TrayChooseLimitTip" xml:space="preserve"><value>Die Seite Laden öffnen, um ein Ladelimit zu wählen</value></data>
   <data name="TrayFlyoutStatusNotChosen" xml:space="preserve"><value>Lädt auf 100 %. Du hast noch kein Limit gewählt.</value></data>
+  <data name="TrayFlyoutStatusReading" xml:space="preserve"><value>Dein Laptop wird erneut ausgelesen…</value></data>
+  <data name="TrayFlyoutDisabledNotReadYet" xml:space="preserve"><value>Warte, bis die App deinen Laptop nach der letzten Änderung erneut ausgelesen hat.</value></data>
   <data name="TrayFlyoutDisabledChooseLimit" xml:space="preserve"><value>Wähle zuerst auf der Seite Laden ein Ladelimit.</value></data>
   <data name="TrayMenuChooseLimit" xml:space="preserve"><value>Ladelimit wählen</value></data>
   <data name="TrayMenuLimitTurnsOnAt" xml:space="preserve"><value>Ladelimit (wird bei {0} % eingeschaltet)</value></data>

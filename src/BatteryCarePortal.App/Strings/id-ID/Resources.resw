@@ -176,6 +176,8 @@ Namanya bisa berbeda antarmodel.</value></data>
   <data name="TrayChooseLimit" xml:space="preserve"><value>Pilih batas</value></data>
   <data name="TrayChooseLimitTip" xml:space="preserve"><value>Buka halaman Pengisian daya untuk memilih batas pengisian daya</value></data>
   <data name="TrayFlyoutStatusNotChosen" xml:space="preserve"><value>Mengisi hingga 100%. Kamu belum memilih batas.</value></data>
+  <data name="TrayFlyoutStatusReading" xml:space="preserve"><value>Membaca laptop kamu lagi…</value></data>
+  <data name="TrayFlyoutDisabledNotReadYet" xml:space="preserve"><value>Tunggu sampai aplikasi membaca laptop kamu lagi setelah perubahan terakhir.</value></data>
   <data name="TrayFlyoutDisabledChooseLimit" xml:space="preserve"><value>Pilih batas pengisian daya di halaman Pengisian daya dulu.</value></data>
   <data name="TrayMenuChooseLimit" xml:space="preserve"><value>Pilih batas pengisian daya</value></data>
   <data name="TrayMenuLimitTurnsOnAt" xml:space="preserve"><value>Batas pengisian daya (aktif di {0}%)</value></data>

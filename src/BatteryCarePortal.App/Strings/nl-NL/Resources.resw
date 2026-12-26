@@ -176,6 +176,8 @@ De namen kunnen per model verschillen.</value></data>
   <data name="TrayChooseLimit" xml:space="preserve"><value>Kies een limiet</value></data>
   <data name="TrayChooseLimitTip" xml:space="preserve"><value>Open de pagina Opladen om een oplaadlimiet te kiezen</value></data>
   <data name="TrayFlyoutStatusNotChosen" xml:space="preserve"><value>Laadt op tot 100%. Je hebt nog geen limiet gekozen.</value></data>
+  <data name="TrayFlyoutStatusReading" xml:space="preserve"><value>Je laptop wordt opnieuw uitgelezen…</value></data>
+  <data name="TrayFlyoutDisabledNotReadYet" xml:space="preserve"><value>Wacht tot de app je laptop na de laatste wijziging opnieuw heeft uitgelezen.</value></data>
   <data name="TrayFlyoutDisabledChooseLimit" xml:space="preserve"><value>Kies eerst een oplaadlimiet op de pagina Opladen.</value></data>
   <data name="TrayMenuChooseLimit" xml:space="preserve"><value>Kies een oplaadlimiet</value></data>
   <data name="TrayMenuLimitTurnsOnAt" xml:space="preserve"><value>Oplaadlimiet (gaat aan bij {0}%)</value></data>

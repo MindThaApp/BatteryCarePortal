@@ -176,6 +176,8 @@ Os nomes podem variar conforme o modelo.</value></data>
   <data name="TrayChooseLimit" xml:space="preserve"><value>Escolher um limite</value></data>
   <data name="TrayChooseLimitTip" xml:space="preserve"><value>Abrir a página Carregamento para escolher um limite de carga</value></data>
   <data name="TrayFlyoutStatusNotChosen" xml:space="preserve"><value>Carrega até 100%. Você ainda não escolheu um limite.</value></data>
+  <data name="TrayFlyoutStatusReading" xml:space="preserve"><value>Lendo seu notebook novamente…</value></data>
+  <data name="TrayFlyoutDisabledNotReadYet" xml:space="preserve"><value>Aguarde o aplicativo ler seu notebook novamente após a última alteração.</value></data>
   <data name="TrayFlyoutDisabledChooseLimit" xml:space="preserve"><value>Primeiro escolha um limite de carga na página Carregamento.</value></data>
   <data name="TrayMenuChooseLimit" xml:space="preserve"><value>Escolher um limite de carga</value></data>
   <data name="TrayMenuLimitTurnsOnAt" xml:space="preserve"><value>Limite de carga (liga em {0}%)</value></data>

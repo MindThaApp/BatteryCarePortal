@@ -176,6 +176,8 @@ Tên gọi có thể khác nhau giữa các mẫu máy.</value></data>
   <data name="TrayChooseLimit" xml:space="preserve"><value>Chọn giới hạn</value></data>
   <data name="TrayChooseLimitTip" xml:space="preserve"><value>Mở trang Sạc để chọn giới hạn sạc</value></data>
   <data name="TrayFlyoutStatusNotChosen" xml:space="preserve"><value>Sạc đến 100%. Bạn chưa chọn giới hạn.</value></data>
+  <data name="TrayFlyoutStatusReading" xml:space="preserve"><value>Đang đọc lại máy tính xách tay của bạn…</value></data>
+  <data name="TrayFlyoutDisabledNotReadYet" xml:space="preserve"><value>Chờ ứng dụng đọc lại máy tính xách tay của bạn sau thay đổi gần nhất.</value></data>
   <data name="TrayFlyoutDisabledChooseLimit" xml:space="preserve"><value>Trước tiên hãy chọn giới hạn sạc trên trang Sạc.</value></data>
   <data name="TrayMenuChooseLimit" xml:space="preserve"><value>Chọn giới hạn sạc</value></data>
   <data name="TrayMenuLimitTurnsOnAt" xml:space="preserve"><value>Giới hạn sạc (bật ở mức {0}%)</value></data>

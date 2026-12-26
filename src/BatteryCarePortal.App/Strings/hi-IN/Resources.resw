@@ -176,6 +176,8 @@
   <data name="TrayChooseLimit" xml:space="preserve"><value>सीमा चुनें</value></data>
   <data name="TrayChooseLimitTip" xml:space="preserve"><value>चार्ज सीमा चुनने के लिए चार्जिंग पृष्ठ खोलें</value></data>
   <data name="TrayFlyoutStatusNotChosen" xml:space="preserve"><value>100% तक चार्ज होता है। आपने अभी कोई सीमा नहीं चुनी है।</value></data>
+  <data name="TrayFlyoutStatusReading" xml:space="preserve"><value>आपके लैपटॉप को फिर से पढ़ा जा रहा है…</value></data>
+  <data name="TrayFlyoutDisabledNotReadYet" xml:space="preserve"><value>पिछले बदलाव के बाद ऐप के आपके लैपटॉप को फिर से पढ़ लेने तक रुकें।</value></data>
   <data name="TrayFlyoutDisabledChooseLimit" xml:space="preserve"><value>पहले चार्जिंग पृष्ठ पर चार्ज सीमा चुनें।</value></data>
   <data name="TrayMenuChooseLimit" xml:space="preserve"><value>चार्ज सीमा चुनें</value></data>
   <data name="TrayMenuLimitTurnsOnAt" xml:space="preserve"><value>चार्ज सीमा ({0}% पर चालू होगी)</value></data>

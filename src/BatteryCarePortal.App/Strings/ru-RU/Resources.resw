@@ -176,6 +176,8 @@
   <data name="TrayChooseLimit" xml:space="preserve"><value>Выбрать ограничение</value></data>
   <data name="TrayChooseLimitTip" xml:space="preserve"><value>Открыть страницу «Зарядка», чтобы выбрать ограничение заряда</value></data>
   <data name="TrayFlyoutStatusNotChosen" xml:space="preserve"><value>Заряжается до 100%. Вы ещё не выбрали ограничение.</value></data>
+  <data name="TrayFlyoutStatusReading" xml:space="preserve"><value>Повторное считывание данных ноутбука…</value></data>
+  <data name="TrayFlyoutDisabledNotReadYet" xml:space="preserve"><value>Подождите, пока приложение снова считает данные ноутбука после последнего изменения.</value></data>
   <data name="TrayFlyoutDisabledChooseLimit" xml:space="preserve"><value>Сначала выберите ограничение заряда на странице «Зарядка».</value></data>
   <data name="TrayMenuChooseLimit" xml:space="preserve"><value>Выбрать ограничение заряда</value></data>
   <data name="TrayMenuLimitTurnsOnAt" xml:space="preserve"><value>Ограничение заряда (включится на {0}%)</value></data>

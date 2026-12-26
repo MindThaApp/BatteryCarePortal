@@ -91,6 +91,13 @@ public sealed class PackagingHardeningTests
         Assert.Equal("CoreCompile", (string?)target!.Attribute("BeforeTargets"));
         Assert.Contains("$(_OnDiskTail)", targetsRaw, StringComparison.Ordinal);
         Assert.Contains("PathMap", targetsRaw, StringComparison.Ordinal);
+
+        var spellings = Assert.Single(target.Elements("BcpPathSpellings"));
+        Assert.Equal("@(_BcpGeneratedSource)", (string?)spellings.Attribute("Files"));
+        Assert.Contains(@"$(IntermediateOutputPath)**\*.cs", targetsRaw, StringComparison.Ordinal);
+        Assert.Contains("<PathMap>$(_BcpSpellingsPathMap),$(PathMap)</PathMap>", targetsRaw, StringComparison.Ordinal);
+        Assert.Contains("$(_RepoRootDirKey)=/_/", rawProps, StringComparison.Ordinal);
+        Assert.DoesNotContain("$(_RepoRootDir)=/_/</", rawProps, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -113,6 +120,13 @@ public sealed class PackagingHardeningTests
         Assert.Contains("'$(NoPdb)' == 'true'", (string?)appxStripTarget!.Attribute("Condition") ?? "", StringComparison.Ordinal);
         Assert.True(targets.TryGetValue("_StripReleaseOutputSymbols", out var outStripTarget));
         Assert.Contains("'$(NoPdb)' == 'true'", (string?)outStripTarget!.Attribute("Condition") ?? "", StringComparison.Ordinal);
+        foreach (var check in new[] { "_BcpCheckPublishOutput", "_BcpCheckPackagePayload" })
+        {
+            Assert.True(targets.TryGetValue(check, out var checkTarget), check);
+            Assert.Equal("'$(NoPdb)' == 'true'", (string?)checkTarget!.Attribute("Condition"));
+            var task = Assert.Single(checkTarget.Elements("BcpCheckReleaseFiles"));
+            Assert.Equal("$(USERPROFILE);$(_RepoRootDir)", (string?)task.Attribute("ForbiddenFolders"));
+        }
     }
 
     [Fact]
@@ -192,6 +206,108 @@ public sealed class PackagingHardeningTests
                 problems.Add($"[{label}] {string.Join(" | ", hits.Take(5))}");
         }
         Assert.True(problems.Count == 0, "Release publish leak(s): " + string.Join(" || ", problems));
+    }
+
+    // A project in the temp folder lies under the user profile, wherever this checkout is. The first build leaves
+    // generated files spelled in upper case; the publish that follows is spelled in lower case and does not clean them.
+    [Fact]
+    public void Scratch_Release_publish_of_a_copy_in_the_temp_folder_has_zero_leaks_after_a_respelled_build()
+    {
+        if (!OperatingSystem.IsWindows())
+            return;
+
+        var root = FindRepoRoot();
+        var copy = Path.Combine(Path.GetTempPath(), $"bcp-pack-src-{Guid.NewGuid():N}");
+        try
+        {
+            CopySources(root, copy);
+            var upper = copy.ToUpperInvariant();
+            var (exit, output, error) = RunProcess(
+                "dotnet",
+                [
+                    "msbuild",
+                    Path.Combine(upper, "src", "BatteryCarePortal.App", "BatteryCarePortal.App.csproj"),
+                    "-restore",
+                    "-t:Rebuild",
+                    "-p:Configuration=Release",
+                    "-p:_IsPublishing=true",
+                    "-p:Platform=x64",
+                    "-p:NoPdb=true",
+                    "-p:Deterministic=true",
+                    "-m:1",
+                    "-nr:false",
+                    "-v", "q",
+                    "-nologo",
+                ],
+                upper);
+            Assert.True(exit == 0, $"Release build failed:\n{output}\n{error}");
+
+            var hits = RunScratchReleasePublishLeakScan(copy.ToLowerInvariant(), copy, rebuild: false);
+            Assert.True(hits.Count == 0, "Release publish leak(s): " + string.Join(" | ", hits.Take(5)));
+
+            AssertPublishRefusesAPlantedPath(copy);
+        }
+        finally
+        {
+            TryDeleteDirectory(copy);
+        }
+    }
+
+    // The user folder in a spelling that nothing maps, as the source of a method: it ends up in the debug data only.
+    private static void AssertPublishRefusesAPlantedPath(string copy)
+    {
+        var profile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+        var respelled = string.Concat(profile.Select(c => char.IsUpper(c) ? char.ToLowerInvariant(c) : char.ToUpperInvariant(c)));
+        File.WriteAllText(
+            Path.Combine(copy, "src", "BatteryCarePortal.App", "PlantedPath.cs"),
+            $"internal static class PlantedPath\n{{\n#line 1 \"{respelled}\\planted.cs\"\n    internal static int Answer(int value) => value + 1;\n#line default\n}}\n");
+
+        var output = Path.Combine(copy, "planted-output");
+        var (exit, text, error) = RunProcess(
+            "dotnet",
+            [
+                "publish",
+                Path.Combine(copy, "src", "BatteryCarePortal.App", "BatteryCarePortal.App.csproj"),
+                "-c", "Release",
+                "-p:Platform=x64",
+                "-p:NoPdb=true",
+                "-p:Deterministic=true",
+                "-o", output,
+                "-m:1",
+                "-nr:false",
+                "-v", "q",
+                "-nologo",
+            ],
+            copy);
+
+        const string marker = "Release output check: ";
+        var messages = (text + "\n" + error).Split('\n')
+            .Where(line => line.Contains(marker, StringComparison.Ordinal))
+            .Select(line => line[(line.IndexOf(marker, StringComparison.Ordinal) + marker.Length)..])
+            .ToList();
+        Assert.True(exit != 0, "A publish with the user folder in the debug data must fail.");
+        Assert.Contains(messages, message => message.StartsWith("BatteryCarePortal.App.dll: its debug data holds", StringComparison.Ordinal));
+        // What the check itself says names no folder and no user. (MSBuild adds the project file at the end of the line.)
+        Assert.All(messages, message => Assert.DoesNotContain(Environment.UserName, message.Split(" [")[0], StringComparison.OrdinalIgnoreCase));
+    }
+
+    private static void CopySources(string root, string copy)
+    {
+        Directory.CreateDirectory(copy);
+        foreach (var file in new[] { "Directory.Build.props", "Directory.Build.targets" })
+            File.Copy(Path.Combine(root, file), Path.Combine(copy, file));
+        foreach (var folder in new[] { "build", "src" })
+        {
+            foreach (var file in Directory.EnumerateFiles(Path.Combine(root, folder), "*", SearchOption.AllDirectories))
+            {
+                var relative = Path.GetRelativePath(root, file);
+                if (relative.Split(Path.DirectorySeparatorChar).Any(part => part is "bin" or "obj"))
+                    continue;
+                var target = Path.Combine(copy, relative);
+                Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+                File.Copy(file, target);
+            }
+        }
     }
 
     private static IEnumerable<string> GetPropertyValues(XElement root, string name) =>

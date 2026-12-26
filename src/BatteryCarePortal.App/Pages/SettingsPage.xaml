@@ -154,6 +154,7 @@
                 <StackPanel Spacing="8">
                     <TextBlock x:Uid="SettingsDeviceSupportTitle" Style="{StaticResource SubtitleTextBlockStyle}" />
                     <ToggleSwitch x:Name="BetaSwitch" x:Uid="SettingsBetaSwitch" Toggled="OnBetaToggled" />
+                    <TextBlock x:Name="BetaReasonText" TextWrapping="Wrap" IsTextSelectionEnabled="True" Visibility="Collapsed" />
                     <TextBlock x:Uid="SettingsBetaWarning" IsTextSelectionEnabled="True" TextWrapping="Wrap" />
                     <TextBlock x:Uid="SettingsBetaReadOnly" IsTextSelectionEnabled="True" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                 </StackPanel>

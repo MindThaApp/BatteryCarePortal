@@ -176,6 +176,8 @@ Namnen kan skilja sig mellan modeller.</value></data>
   <data name="TrayChooseLimit" xml:space="preserve"><value>Välj en gräns</value></data>
   <data name="TrayChooseLimitTip" xml:space="preserve"><value>Öppna sidan Laddning för att välja en laddningsgräns</value></data>
   <data name="TrayFlyoutStatusNotChosen" xml:space="preserve"><value>Laddar till 100 %. Du har inte valt någon gräns ännu.</value></data>
+  <data name="TrayFlyoutStatusReading" xml:space="preserve"><value>Läser av din bärbara dator igen…</value></data>
+  <data name="TrayFlyoutDisabledNotReadYet" xml:space="preserve"><value>Vänta tills appen har läst av din bärbara dator igen efter den senaste ändringen.</value></data>
   <data name="TrayFlyoutDisabledChooseLimit" xml:space="preserve"><value>Välj först en laddningsgräns på sidan Laddning.</value></data>
   <data name="TrayMenuChooseLimit" xml:space="preserve"><value>Välj en laddningsgräns</value></data>
   <data name="TrayMenuLimitTurnsOnAt" xml:space="preserve"><value>Laddningsgräns (slås på vid {0} %)</value></data>

@@ -176,6 +176,8 @@
   <data name="TrayChooseLimit" xml:space="preserve"><value>选择上限</value></data>
   <data name="TrayChooseLimitTip" xml:space="preserve"><value>打开“充电”页面选择充电上限</value></data>
   <data name="TrayFlyoutStatusNotChosen" xml:space="preserve"><value>充电至 100%。你尚未选择上限。</value></data>
+  <data name="TrayFlyoutStatusReading" xml:space="preserve"><value>正在重新读取你的笔记本电脑…</value></data>
+  <data name="TrayFlyoutDisabledNotReadYet" xml:space="preserve"><value>请等待应用在上次更改后重新读取你的笔记本电脑。</value></data>
   <data name="TrayFlyoutDisabledChooseLimit" xml:space="preserve"><value>请先在“充电”页面选择充电上限。</value></data>
   <data name="TrayMenuChooseLimit" xml:space="preserve"><value>选择充电上限</value></data>
   <data name="TrayMenuLimitTurnsOnAt" xml:space="preserve"><value>充电上限（开启后为 {0}%）</value></data>
