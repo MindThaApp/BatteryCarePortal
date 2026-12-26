@@ -480,13 +480,13 @@ public partial class App : Application
             }
         }
         catch (Exception) { }
-        _askLanguage = stored?.PendingLanguageRevert is not null;
+        _unconfirmed = stored?.PendingLanguageRevert is not null ? stored : null;
         try { Strings.Apply(stored?.Language); } catch (Exception) { }
         Portal.Core.UI.Localization.Resolver = Strings.TryGet;
     }
 
-    // The language shown is not confirmed yet.
-    private bool _askLanguage;
+    // The settings read at the start, while their language is not confirmed yet.
+    private BatterySettings? _unconfirmed;
 
     // Only while a switch waits for its answer: a file that is damaged by now holds none, and is left as it is. Throws while the
     // settings can't be read or saved.
@@ -516,8 +516,10 @@ public partial class App : Application
     private void ShowKeepLanguagePrompt()
     {
         if (TestMode.Quiet) return;
-        if (!_askLanguage) return;
-        BatterySettings settings = AppServices.Settings.Load();
+        if (_unconfirmed is not { } atStart) return;
+        BatterySettings settings = AppServices.Settings.Load(out CrashChoiceRead read);
+        // In use by another program just now: the question is asked all the same.
+        if (read.File == AtomicJsonFile.ReadStatus.Locked) settings = atStart;
         if (settings.PendingLanguageRevert is null) return;
         // The time to answer starts when the question can be read, however long the start took.
         DateTimeOffset shown = DateTimeOffset.Now;
