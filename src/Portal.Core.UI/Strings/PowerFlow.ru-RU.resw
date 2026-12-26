@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="PowerFlowCharger" xml:space="preserve">
+    <value>Зарядное устройство</value>
+  </data>
+  <data name="PowerFlowSystem" xml:space="preserve">
+    <value>Система</value>
+  </data>
+  <data name="PowerFlowBattery" xml:space="preserve">
+    <value>Батарея</value>
+  </data>
+  <data name="PowerFlowWatts" xml:space="preserve">
+    <value>{0:0.0} Вт</value>
+  </data>
+  <data name="PowerFlowWattsEstimated" xml:space="preserve">
+    <value>≈ {0:0.0} Вт</value>
+  </data>
+  <data name="PowerFlowNoValue" xml:space="preserve">
+    <value>—</value>
+  </data>
+  <data name="PowerFlowAdapterRated" xml:space="preserve">
+    <value>Блок питания {0:0} Вт</value>
+  </data>
+  <data name="PowerFlowLineFormat" xml:space="preserve">
+    <value>{0} → {1}: {2} ({3})</value>
+  </data>
+  <data name="PowerFlowQualityMeasured" xml:space="preserve">
+    <value>измерено</value>
+  </data>
+  <data name="PowerFlowQualityEstimated" xml:space="preserve">
+    <value>оценка</value>
+  </data>
+  <data name="PowerFlowQualityUnavailable" xml:space="preserve">
+    <value>не сообщается этим ПК</value>
+  </data>
+  <data name="PowerFlowLegend" xml:space="preserve">
+    <value>Измеренные значения поступают напрямую от батареи или счётчика энергии ПК. ≈ обозначает оценку, вычисленную по другим показаниям. — означает, что этот ПК не сообщает значение.</value>
+  </data>
+  <data name="PowerWattsWhole" xml:space="preserve">
+    <value>{0:0} Вт</value>
+  </data>
+  <data name="PowerSharePercent" xml:space="preserve">
+    <value>{0:0}%</value>
+  </data>
+  <data name="PowerQualityMeasured" xml:space="preserve">
+    <value>Измерено</value>
+  </data>
+  <data name="PowerQualityEstimated" xml:space="preserve">
+    <value>Оценка</value>
+  </data>
+  <data name="PowerQualityCalibrated" xml:space="preserve">
+    <value>Откалибровано</value>
+  </data>
+  <data name="PowerQualityUnavailable" xml:space="preserve">
+    <value>Недоступно</value>
+  </data>
+  <data name="PowerCategoryTotal" xml:space="preserve">
+    <value>Весь ПК</value>
+  </data>
+  <data name="PowerCategoryCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="PowerCategoryGpu" xml:space="preserve">
+    <value>Графика</value>
+  </data>
+  <data name="PowerCategoryMemory" xml:space="preserve">
+    <value>Память</value>
+  </data>
+  <data name="PowerCategoryStorage" xml:space="preserve">
+    <value>Накопители</value>
+  </data>
+  <data name="PowerCategoryFans" xml:space="preserve">
+    <value>Вентиляторы</value>
+  </data>
+  <data name="PowerCategoryMotherboard" xml:space="preserve">
+    <value>Материнская плата</value>
+  </data>
+  <data name="PowerCategoryPeripherals" xml:space="preserve">
+    <value>Периферия</value>
+  </data>
+  <data name="PowerCategoryPsuLoss" xml:space="preserve">
+    <value>Потери блока питания</value>
+  </data>
+  <data name="PowerCategoryUnaccounted" xml:space="preserve">
+    <value>Неучтённое</value>
+  </data>
+  <data name="PowerRowCollapsed" xml:space="preserve">
+    <value>свёрнуто</value>
+  </data>
+  <data name="PowerRowExpanded" xml:space="preserve">
+    <value>развёрнуто</value>
+  </data>
+  <data name="PowerPartWholePc" xml:space="preserve">
+    <value>Весь ПК</value>
+  </data>
+  <data name="PowerPartCores" xml:space="preserve">
+    <value>Ядра</value>
+  </data>
+  <data name="PowerPartCore" xml:space="preserve">
+    <value>Ядро</value>
+  </data>
+  <data name="PowerPartSoc" xml:space="preserve">
+    <value>SoC</value>
+  </data>
+  <data name="PowerPartMemoryController" xml:space="preserve">
+    <value>Контроллер памяти</value>
+  </data>
+  <data name="PowerPartIntegratedGraphics" xml:space="preserve">
+    <value>Встроенная графика</value>
+  </data>
+  <data name="PowerPartOtherCpu" xml:space="preserve">
+    <value>Прочее CPU</value>
+  </data>
+  <data name="PowerPartOtherGpu" xml:space="preserve">
+    <value>Прочая графика</value>
+  </data>
+  <data name="PowerPartGpuMemory" xml:space="preserve">
+    <value>Видеопамять</value>
+  </data>
+  <data name="PowerPartUsbDevices" xml:space="preserve">
+    <value>Устройства USB</value>
+  </data>
+  <data name="PowerPartChipset" xml:space="preserve">
+    <value>Чипсет и плата</value>
+  </data>
+  <data name="PowerPartWiredNetwork" xml:space="preserve">
+    <value>Проводная сеть</value>
+  </data>
+  <data name="PowerPartWifi" xml:space="preserve">
+    <value>Wi-Fi и Bluetooth</value>
+  </data>
+  <data name="PowerPartAudio" xml:space="preserve">
+    <value>Аудио</value>
+  </data>
+  <data name="PowerFlowLockedComponents" xml:space="preserve">
+    <value>Компоненты</value>
+  </data>
+  <data name="PowerFlowListLocked" xml:space="preserve">
+    <value>Точные значения для каждой части доступны в версии Pro.</value>
+  </data>
+  <data name="PowerFlowListUnlock" xml:space="preserve">
+    <value>Разблокировать с Pro</value>
+  </data>
+  <data name="TipPowerQualityChip" xml:space="preserve">
+    <value>Считано ли общее значение со счётчика или вычислено приложением.</value>
+  </data>
+  <data name="TipPowerQualityMeasured" xml:space="preserve">
+    <value>Считано с датчика или счётчика, поэтому это реальное показание.</value>
+  </data>
+  <data name="TipPowerQualityEstimated" xml:space="preserve">
+    <value>Вычислено приложением по типу компонента и его нагрузке. Не считано с датчика.</value>
+  </data>
+  <data name="TipPowerQualityCalibrated" xml:space="preserve">
+    <value>Оценка, скорректированная по показаниям вашего розеточного ваттметра, поэтому она ближе к реальности.</value>
+  </data>
+  <data name="TipPowerQualityUnavailable" xml:space="preserve">
+    <value>Этот ПК не предоставляет показаний для этой части.</value>
+  </data>
+  <data name="PowerRiverTitle" xml:space="preserve">
+    <value>Куда течёт энергия</value>
+  </data>
+  <data name="PowerRiverHint" xml:space="preserve">
+    <value>Ширина каждого потока пропорциональна передаваемой мощности. Выберите поток, чтобы увидеть, на что он делится, и выберите снова, чтобы закрыть. Более бледный поток с пунктирным краем — это оценка.</value>
+  </data>
+  <data name="PowerRiverSourceWall" xml:space="preserve">
+    <value>Розетка</value>
+  </data>
+  <data name="PowerRiverSourceEstimated" xml:space="preserve">
+    <value>Всего (оценка)</value>
+  </data>
+  <data name="PowerRiverSourceLabel" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="PowerRiverLabel" xml:space="preserve">
+    <value>{0} {1} · {2}</value>
+  </data>
+  <data name="PowerRiverEmpty" xml:space="preserve">
+    <value>Ожидание первых показаний мощности.</value>
+  </data>
+  <data name="PowerRiverListHeader" xml:space="preserve">
+    <value>Показать списком</value>
+  </data>
+  <data name="PowerRiverAutomation" xml:space="preserve">
+    <value>Схема потоков питания</value>
+  </data>
+  <data name="PowerRiverTipOpen" xml:space="preserve">
+    <value>Выберите, чтобы увидеть, на что делится поток.</value>
+  </data>
+  <data name="PowerRiverTipClose" xml:space="preserve">
+    <value>Выберите, чтобы закрыть.</value>
+  </data>
+  <data name="PowerCategoryBattery" xml:space="preserve">
+    <value>Батарея</value>
+  </data>
+  <data name="PowerRiverSourceBattery" xml:space="preserve">
+    <value>Батарея</value>
+  </data>
+  <data name="PowerRiverBatterySourceLabel" xml:space="preserve">
+    <value>Батарея −{0:0} Вт</value>
+  </data>
+  <data name="PowerRiverFold" xml:space="preserve">
+    <value>Свернуть схему</value>
+  </data>
+  <data name="PowerRiverUnfold" xml:space="preserve">
+    <value>Показать схему</value>
+  </data>
+  <data name="TrayPowerFlowOther" xml:space="preserve">
+    <value>Прочее</value>
+  </data>
+  <data name="TrayPowerFlowStream" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="TrayPowerFlowOpen" xml:space="preserve">
+    <value>Открыть страницу питания</value>
+  </data>
+  <data name="PowerFlowMains" xml:space="preserve">
+    <value>Электросеть</value>
+  </data>
+  <data name="PowerFlowIncoming" xml:space="preserve">
+    <value>Входящая</value>
+  </data>
+  <data name="PowerFlowDevicePc" xml:space="preserve">
+    <value>ПК</value>
+  </data>
+  <data name="PowerFlowDeviceLaptop" xml:space="preserve">
+    <value>Ноутбук</value>
+  </data>
+  <data name="PowerFlowPsuLoss" xml:space="preserve">
+    <value>Потери PSU</value>
+  </data>
+  <data name="PowerFlowAdapterLoss" xml:space="preserve">
+    <value>Потери адаптера</value>
+  </data>
+  <data name="PowerFlowCharging" xml:space="preserve">
+    <value>Зарядка</value>
+  </data>
+  <data name="PowerRiverHintColumns" xml:space="preserve">
+    <value>Питание поступает слева и проходит через ваш ПК к его частям справа. Ширина каждой ленты пропорциональна передаваемой мощности. Выберите часть, чтобы увидеть её состав, и выберите снова, чтобы закрыть. Более бледные ленты — это оценки.</value>
+  </data>
+  <data name="PowerFlowChargingEndpoint" xml:space="preserve">
+    <value>Зарядка батареи</value>
+  </data>
+  <data name="PowerRiverTipBattery" xml:space="preserve">
+    <value>Выберите, чтобы увидеть сведения о батарее.</value>
+  </data>
+  <data name="PowerRiverHintContinuous" xml:space="preserve">
+    <value>Питание поступает слева, проходит через ваш ПК и разделяется на части справа. Ширина каждого потока пропорциональна передаваемой мощности. Выберите часть, чтобы увидеть её состав, и выберите снова, чтобы закрыть. Выберите батарею для просмотра её сведений. Более бледные потоки — это оценки.</value>
+  </data>
+</root>

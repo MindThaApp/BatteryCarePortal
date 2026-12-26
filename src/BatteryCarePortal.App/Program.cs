@@ -28,6 +28,7 @@ public static class Program
         if (options.CheckRun && AppComposition.BeginCheckRun(options) is int failed) return failed;
 
         WinRT.ComWrappersSupport.InitializeComWrappers();
+        AppRestart.WaitForPreviousInstance();
         if (RedirectToRunningInstance()) return 0;
 
         if (AppComposition.ComposeProviders() is int refused) return refused;

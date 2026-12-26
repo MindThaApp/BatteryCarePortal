@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="PowerFlowCharger" xml:space="preserve">
+    <value>充電器</value>
+  </data>
+  <data name="PowerFlowSystem" xml:space="preserve">
+    <value>系統</value>
+  </data>
+  <data name="PowerFlowBattery" xml:space="preserve">
+    <value>電池</value>
+  </data>
+  <data name="PowerFlowWatts" xml:space="preserve">
+    <value>{0:0.0} W</value>
+  </data>
+  <data name="PowerFlowWattsEstimated" xml:space="preserve">
+    <value>≈ {0:0.0} W</value>
+  </data>
+  <data name="PowerFlowNoValue" xml:space="preserve">
+    <value>—</value>
+  </data>
+  <data name="PowerFlowAdapterRated" xml:space="preserve">
+    <value>{0:0} W 充電器</value>
+  </data>
+  <data name="PowerFlowLineFormat" xml:space="preserve">
+    <value>{0} → {1}: {2} ({3})</value>
+  </data>
+  <data name="PowerFlowQualityMeasured" xml:space="preserve">
+    <value>實測</value>
+  </data>
+  <data name="PowerFlowQualityEstimated" xml:space="preserve">
+    <value>估算</value>
+  </data>
+  <data name="PowerFlowQualityUnavailable" xml:space="preserve">
+    <value>此電腦未回報</value>
+  </data>
+  <data name="PowerFlowLegend" xml:space="preserve">
+    <value>實測值直接來自電池或電腦的電表。≈ 表示根據其他讀數推算出的估算值。— 表示此電腦不會回報該數值。</value>
+  </data>
+  <data name="PowerWattsWhole" xml:space="preserve">
+    <value>{0:0} W</value>
+  </data>
+  <data name="PowerSharePercent" xml:space="preserve">
+    <value>{0:0}%</value>
+  </data>
+  <data name="PowerQualityMeasured" xml:space="preserve">
+    <value>實測</value>
+  </data>
+  <data name="PowerQualityEstimated" xml:space="preserve">
+    <value>估算</value>
+  </data>
+  <data name="PowerQualityCalibrated" xml:space="preserve">
+    <value>已校準</value>
+  </data>
+  <data name="PowerQualityUnavailable" xml:space="preserve">
+    <value>無法使用</value>
+  </data>
+  <data name="PowerCategoryTotal" xml:space="preserve">
+    <value>整台電腦</value>
+  </data>
+  <data name="PowerCategoryCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="PowerCategoryGpu" xml:space="preserve">
+    <value>顯示卡</value>
+  </data>
+  <data name="PowerCategoryMemory" xml:space="preserve">
+    <value>記憶體</value>
+  </data>
+  <data name="PowerCategoryStorage" xml:space="preserve">
+    <value>儲存空間</value>
+  </data>
+  <data name="PowerCategoryFans" xml:space="preserve">
+    <value>風扇</value>
+  </data>
+  <data name="PowerCategoryMotherboard" xml:space="preserve">
+    <value>主機板</value>
+  </data>
+  <data name="PowerCategoryPeripherals" xml:space="preserve">
+    <value>周邊裝置</value>
+  </data>
+  <data name="PowerCategoryPsuLoss" xml:space="preserve">
+    <value>電源供應器損耗</value>
+  </data>
+  <data name="PowerCategoryUnaccounted" xml:space="preserve">
+    <value>未計入</value>
+  </data>
+  <data name="PowerRowCollapsed" xml:space="preserve">
+    <value>已摺疊</value>
+  </data>
+  <data name="PowerRowExpanded" xml:space="preserve">
+    <value>已展開</value>
+  </data>
+  <data name="PowerPartWholePc" xml:space="preserve">
+    <value>整台電腦</value>
+  </data>
+  <data name="PowerPartCores" xml:space="preserve">
+    <value>核心</value>
+  </data>
+  <data name="PowerPartCore" xml:space="preserve">
+    <value>核心</value>
+  </data>
+  <data name="PowerPartSoc" xml:space="preserve">
+    <value>SoC</value>
+  </data>
+  <data name="PowerPartMemoryController" xml:space="preserve">
+    <value>記憶體控制器</value>
+  </data>
+  <data name="PowerPartIntegratedGraphics" xml:space="preserve">
+    <value>整合式顯示晶片</value>
+  </data>
+  <data name="PowerPartOtherCpu" xml:space="preserve">
+    <value>其他 CPU</value>
+  </data>
+  <data name="PowerPartOtherGpu" xml:space="preserve">
+    <value>其他顯示卡</value>
+  </data>
+  <data name="PowerPartGpuMemory" xml:space="preserve">
+    <value>顯示記憶體</value>
+  </data>
+  <data name="PowerPartUsbDevices" xml:space="preserve">
+    <value>USB 裝置</value>
+  </data>
+  <data name="PowerPartChipset" xml:space="preserve">
+    <value>晶片組與主機板</value>
+  </data>
+  <data name="PowerPartWiredNetwork" xml:space="preserve">
+    <value>有線網路</value>
+  </data>
+  <data name="PowerPartWifi" xml:space="preserve">
+    <value>Wi-Fi 與 Bluetooth</value>
+  </data>
+  <data name="PowerPartAudio" xml:space="preserve">
+    <value>音訊</value>
+  </data>
+  <data name="PowerFlowLockedComponents" xml:space="preserve">
+    <value>元件</value>
+  </data>
+  <data name="PowerFlowListLocked" xml:space="preserve">
+    <value>各零組件的精確數值屬於 Pro 版功能。</value>
+  </data>
+  <data name="PowerFlowListUnlock" xml:space="preserve">
+    <value>使用 Pro 解鎖</value>
+  </data>
+  <data name="TipPowerQualityChip" xml:space="preserve">
+    <value>表示總功耗是由電表讀取或由應用程式推算。</value>
+  </data>
+  <data name="TipPowerQualityMeasured" xml:space="preserve">
+    <value>從感測器或電表讀取的真實數值。</value>
+  </data>
+  <data name="TipPowerQualityEstimated" xml:space="preserve">
+    <value>由應用程式依元件類型與忙碌程度推算，並非讀取自感測器。</value>
+  </data>
+  <data name="TipPowerQualityCalibrated" xml:space="preserve">
+    <value>使用插座功率計讀數校準過的估算值，因此更接近真實情況。</value>
+  </data>
+  <data name="TipPowerQualityUnavailable" xml:space="preserve">
+    <value>這台電腦不提供此元件的讀數。</value>
+  </data>
+  <data name="PowerRiverTitle" xml:space="preserve">
+    <value>電力流向</value>
+  </data>
+  <data name="PowerRiverHint" xml:space="preserve">
+    <value>每條水流的寬度代表其承載的功率。選取水流可查看分支內容，再選取一次即可關閉。帶虛線邊緣的淺色水流代表估算值。</value>
+  </data>
+  <data name="PowerRiverSourceWall" xml:space="preserve">
+    <value>牆上插座</value>
+  </data>
+  <data name="PowerRiverSourceEstimated" xml:space="preserve">
+    <value>總計（估算）</value>
+  </data>
+  <data name="PowerRiverSourceLabel" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="PowerRiverLabel" xml:space="preserve">
+    <value>{0} {1} · {2}</value>
+  </data>
+  <data name="PowerRiverEmpty" xml:space="preserve">
+    <value>正在等待第一批功率讀數。</value>
+  </data>
+  <data name="PowerRiverListHeader" xml:space="preserve">
+    <value>以清單顯示</value>
+  </data>
+  <data name="PowerRiverAutomation" xml:space="preserve">
+    <value>電力流向圖</value>
+  </data>
+  <data name="PowerRiverTipOpen" xml:space="preserve">
+    <value>選取以查看分支內容。</value>
+  </data>
+  <data name="PowerRiverTipClose" xml:space="preserve">
+    <value>選取以關閉。</value>
+  </data>
+  <data name="PowerCategoryBattery" xml:space="preserve">
+    <value>電池</value>
+  </data>
+  <data name="PowerRiverSourceBattery" xml:space="preserve">
+    <value>電池</value>
+  </data>
+  <data name="PowerRiverBatterySourceLabel" xml:space="preserve">
+    <value>電池 −{0:0} W</value>
+  </data>
+  <data name="PowerRiverFold" xml:space="preserve">
+    <value>摺疊圖表</value>
+  </data>
+  <data name="PowerRiverUnfold" xml:space="preserve">
+    <value>顯示圖表</value>
+  </data>
+  <data name="TrayPowerFlowOther" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="TrayPowerFlowStream" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="TrayPowerFlowOpen" xml:space="preserve">
+    <value>開啟電源頁面</value>
+  </data>
+  <data name="PowerFlowMains" xml:space="preserve">
+    <value>市電</value>
+  </data>
+  <data name="PowerFlowIncoming" xml:space="preserve">
+    <value>輸入</value>
+  </data>
+  <data name="PowerFlowDevicePc" xml:space="preserve">
+    <value>電腦</value>
+  </data>
+  <data name="PowerFlowDeviceLaptop" xml:space="preserve">
+    <value>筆記型電腦</value>
+  </data>
+  <data name="PowerFlowPsuLoss" xml:space="preserve">
+    <value>PSU 損耗</value>
+  </data>
+  <data name="PowerFlowAdapterLoss" xml:space="preserve">
+    <value>變壓器損耗</value>
+  </data>
+  <data name="PowerFlowCharging" xml:space="preserve">
+    <value>充電</value>
+  </data>
+  <data name="PowerRiverHintColumns" xml:space="preserve">
+    <value>電力從左側進入，流經你的電腦並送往右側的各個元件。每條色帶的寬度代表其承載的功率。選取元件可查看組成項目，再選取一次即可關閉。淺色色帶代表估算值。</value>
+  </data>
+  <data name="PowerFlowChargingEndpoint" xml:space="preserve">
+    <value>電池充電</value>
+  </data>
+  <data name="PowerRiverTipBattery" xml:space="preserve">
+    <value>選取以查看電池詳細資訊。</value>
+  </data>
+  <data name="PowerRiverHintContinuous" xml:space="preserve">
+    <value>電力從左側進入，穿過你的電腦並分流到右側的各個元件。每條水流的寬度代表其承載的功率。選取元件可查看組成項目，再選取一次即可關閉。選取電池可查看其詳細資訊。淺色水流代表估算值。</value>
+  </data>
+</root>

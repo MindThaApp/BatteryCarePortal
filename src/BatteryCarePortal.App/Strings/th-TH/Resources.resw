@@ -1,0 +1,840 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppName" xml:space="preserve"><value>Battery Care Portal</value></data>
+  <data name="TrayOpen" xml:space="preserve"><value>เปิด Battery Care</value></data>
+  <data name="TrayQuit" xml:space="preserve"><value>ออก</value></data>
+  <data name="NotifyLimitOffTitle" xml:space="preserve"><value>ปิดขีดจำกัดการชาร์จอยู่ — คลิกเพื่อเปิดกลับ</value></data>
+  <data name="NotifyLimitOffText" xml:space="preserve"><value>Battery Care ไม่สามารถเปิดขีดจำกัดการชาร์จกลับเองได้ คลิกเพื่อเปิดหน้าการชาร์จ</value></data>
+  <data name="NotifyLimitNotPutBackTitle" xml:space="preserve"><value>ยังไม่ได้ใส่ขีดจำกัดการชาร์จกลับ</value></data>
+  <data name="NotifyOriginalsUnusableText" xml:space="preserve"><value>Battery Care ไม่สามารถใส่ขีดจำกัดการชาร์จของคุณกลับได้ เพราะการตั้งค่าการชาร์จที่บันทึกไว้ของแอปหายไปหรือเสียหาย คลิกเพื่อเปิดหน้าการชาร์จ</value></data>
+  <data name="NotifyStateFileLockedText" xml:space="preserve"><value>Battery Care ไม่สามารถใส่ขีดจำกัดการชาร์จของคุณกลับได้ เพราะมีโปรแกรมอื่นกำลังใช้การตั้งค่าการชาร์จที่บันทึกไว้ของแอป คลิกเพื่อเปิดหน้าการชาร์จ</value></data>
+  <data name="NotifyStateFileNewerText" xml:space="preserve"><value>Battery Care ไม่สามารถใส่ขีดจำกัดการชาร์จของคุณกลับได้ เพราะการตั้งค่าการชาร์จที่บันทึกไว้ของแอปมาจากแอปเวอร์ชันที่ใหม่กว่า คลิกเพื่อเปิดหน้าการชาร์จ</value></data>
+  <data name="NavOverview.Content" xml:space="preserve"><value>ภาพรวม</value></data>
+  <data name="NavCharging.Content" xml:space="preserve"><value>การชาร์จ</value></data>
+  <data name="NavHeat.Content" xml:space="preserve"><value>การป้องกันความร้อน</value></data>
+  <data name="NavPowerFlow.Content" xml:space="preserve"><value>การไหลของพลังงาน</value></data>
+  <data name="NavHistory.Content" xml:space="preserve"><value>ประวัติ</value></data>
+  <data name="NavSettings.Content" xml:space="preserve"><value>การตั้งค่า</value></data>
+  <data name="TitleOverview.Text" xml:space="preserve"><value>ภาพรวม</value></data>
+  <data name="TitleCharging.Text" xml:space="preserve"><value>การชาร์จ</value></data>
+  <data name="TitleHeatProtection.Text" xml:space="preserve"><value>การป้องกันความร้อน</value></data>
+  <data name="TitlePowerFlow.Text" xml:space="preserve"><value>การไหลของพลังงาน</value></data>
+  <data name="TitleHistory.Text" xml:space="preserve"><value>ประวัติ</value></data>
+  <data name="TitleSettings.Text" xml:space="preserve"><value>การตั้งค่า</value></data>
+  <data name="TrayTipLevel" xml:space="preserve"><value>Battery Care Portal: {0}%</value></data>
+  <data name="TrayTipCharging" xml:space="preserve"><value>Battery Care Portal: {0}% กำลังชาร์จ</value></data>
+  <data name="OverviewSimulated.Text" xml:space="preserve"><value>แบตเตอรี่จำลอง</value></data>
+  <data name="BatteryCharging" xml:space="preserve"><value>กำลังชาร์จ</value></data>
+  <data name="BatteryPluggedIn" xml:space="preserve"><value>เสียบปลั๊กอยู่ ไม่ได้ชาร์จ</value></data>
+  <data name="BatteryOnBattery" xml:space="preserve"><value>ใช้แบตเตอรี่</value></data>
+  <data name="BatteryRateIn" xml:space="preserve"><value>กำลังชาร์จที่ {0}</value></data>
+  <data name="BatteryRateOut" xml:space="preserve"><value>กำลังใช้ {0}</value></data>
+  <data name="SupportCardTitle.Text" xml:space="preserve"><value>การรองรับอุปกรณ์</value></data>
+  <data name="SupportCheckAgain.Content" xml:space="preserve"><value>ตรวจสอบอีกครั้ง</value></data>
+  <data name="SupportCopyReport.Content" xml:space="preserve"><value>คัดลอกรายงานการวินิจฉัย</value></data>
+  <data name="SupportSaveReport.Content" xml:space="preserve"><value>บันทึกรายงานการวินิจฉัย</value></data>
+  <data name="SupportChecking" xml:space="preserve"><value>กำลังตรวจสอบ</value></data>
+  <data name="SupportCheckingNote" xml:space="preserve"><value>กำลังตรวจสอบสิ่งที่แล็ปท็อปของคุณรองรับ ไม่มีการเปลี่ยนแปลงใดๆ</value></data>
+  <data name="SupportStateSupported" xml:space="preserve"><value>รองรับ</value></data>
+  <data name="SupportStateOnTestList" xml:space="preserve"><value>อยู่ในรายการทดสอบ</value></data>
+  <data name="SupportStateMonitorMode" xml:space="preserve"><value>โหมดเฝ้าดู</value></data>
+  <data name="SupportStateOneStepMissing" xml:space="preserve"><value>ขาดอีกหนึ่งขั้นตอน</value></data>
+  <data name="SupportStateNoBattery" xml:space="preserve"><value>ไม่มีแบตเตอรี่</value></data>
+  <data name="SupportTextSupported" xml:space="preserve"><value>ขีดจำกัดการชาร์จใช้งานได้บนแล็ปท็อปเครื่องนี้</value></data>
+  <data name="SupportTextOnTestList" xml:space="preserve"><value>โหมดเฝ้าดู {0} ของคุณอยู่ในรายการทดสอบของเรา ขีดจำกัดการชาร์จจะยังคงปิดอยู่จนกว่าจะยืนยันได้บนรุ่นนี้</value></data>
+  <data name="SupportTextMonitorMode" xml:space="preserve"><value>แล็ปท็อปเครื่องนี้ไม่มีขีดจำกัดการชาร์จที่แอปสามารถใช้งานได้อย่างปลอดภัย คุณยังคงดูสุขภาพแบตเตอรี่ การไหลของพลังงาน ประวัติ และรับการเตือนให้ถอดปลั๊กที่ระดับที่เลือกได้</value></data>
+  <data name="SupportStateDriverNotAnswering" xml:space="preserve"><value>ไดรเวอร์ไม่ตอบสนอง</value></data>
+  <data name="SupportTextDriverNotAnswering" xml:space="preserve"><value>แล็ปท็อปของคุณรองรับขีดจำกัดการชาร์จ แต่ไดรเวอร์การจัดการพลังงานของผู้ผลิตไม่ตอบสนอง โปรดตรวจสอบอีกครั้งในอีกสักครู่ หากยังไม่ได้ผล ให้รีสตาร์ตแล็ปท็อป</value></data>
+  <data name="SupportStateCheckIncomplete" xml:space="preserve"><value>ตรวจสอบไม่เสร็จ</value></data>
+  <data name="SupportTextCheckIncomplete" xml:space="preserve"><value>แล็ปท็อปของคุณรองรับขีดจำกัดการชาร์จ แต่ครั้งนี้แอปตรวจสอบไม่สำเร็จ โปรดตรวจสอบอีกครั้งในอีกสักครู่ หากยังไม่ได้ผล ให้รีสตาร์ตแล็ปท็อป</value></data>
+  <data name="SupportStateCheckNotAnswered" xml:space="preserve"><value>ยังไม่มีการตอบกลับ</value></data>
+  <data name="SupportTextOneStepMissing" xml:space="preserve"><value>แล็ปท็อปของคุณรองรับขีดจำกัดการชาร์จ แต่ยังไม่ได้ติดตั้งไดรเวอร์การจัดการพลังงานของผู้ผลิต โปรดติดตั้งจากเว็บไซต์ฝ่ายสนับสนุนของผู้ผลิต แล้วตรวจสอบอีกครั้ง</value></data>
+  <data name="SupportTextNoBattery" xml:space="preserve"><value>พีซีเครื่องนี้ไม่มีแบตเตอรี่ Battery Care ออกแบบมาสำหรับแล็ปท็อป</value></data>
+  <data name="SupportBrandFallback" xml:space="preserve"><value>แล็ปท็อป</value></data>
+  <data name="SupportLimitValue" xml:space="preserve"><value>ขีดจำกัดการชาร์จปัจจุบัน: {0}%</value></data>
+  <data name="SupportLimitNone" xml:space="preserve"><value>ยังไม่ได้ตั้งค่าขีดจำกัดการชาร์จในขณะนี้</value></data>
+  <data name="SupportReportCopied" xml:space="preserve"><value>คัดลอกรายงานการวินิจฉัยแล้ว เป็นการอ่านอย่างเดียว ไม่มีการเปลี่ยนแปลงใดๆ บนแล็ปท็อปของคุณ</value></data>
+  <data name="SupportReportSaved" xml:space="preserve"><value>บันทึกรายงานการวินิจฉัยไปที่ {0}</value></data>
+  <data name="SupportReportFailed" xml:space="preserve"><value>ไม่สามารถสร้างรายงานได้: {0}</value></data>
+  <data name="SupportTextOnTestListBeta" xml:space="preserve"><value>เปิดการทดสอบเบต้าอยู่ {0} ของคุณยังไม่ได้รับการยืนยัน ดังนั้นให้ถือว่าขีดจำกัดการชาร์จเป็นการทดสอบ: ตรวจสอบว่าการชาร์จหยุดที่ระดับที่คาดไว้ และใช้ «กู้คืนค่าเริ่มต้นของแล็ปท็อป» หากมีสิ่งใดดูผิดปกติ</value></data>
+  <data name="DialogCancel" xml:space="preserve"><value>ยกเลิก</value></data>
+  <data name="ChargeLimitTitle.Text" xml:space="preserve"><value>ขีดจำกัดการชาร์จ</value></data>
+  <data name="ChargeBetaChip.Text" xml:space="preserve"><value>เบต้า</value></data>
+  <data name="ChargeLimitSwitch.Header" xml:space="preserve"><value>จำกัดการชาร์จ</value></data>
+  <data name="ChargeLimitSwitch.OnContent" xml:space="preserve"><value>เปิด</value></data>
+  <data name="ChargeLimitSwitch.OffContent" xml:space="preserve"><value>ปิด</value></data>
+  <data name="ChargeApplyValue.Content" xml:space="preserve"><value>นำไปใช้</value></data>
+  <data name="ChargeCapConservation" xml:space="preserve"><value>โหมดถนอมแบตเตอรี่ของแล็ปท็อปจะรักษาระดับแบตเตอรี่ไว้ใกล้ {0}% โดยเปิดหรือปิดได้เท่านั้น เฟิร์มแวร์เป็นผู้กำหนดระดับ</value></data>
+  <data name="ChargeCapRange" xml:space="preserve"><value>แล็ปท็อปของคุณสามารถหยุดชาร์จได้ที่ทุกระดับตั้งแต่ {0}% ถึง {1}%</value></data>
+  <data name="ChargeCapFixed" xml:space="preserve"><value>แล็ปท็อปของคุณมีขีดจำกัดการชาร์จต่อไปนี้</value></data>
+  <data name="ChargeReadBackOn" xml:space="preserve"><value>แล็ปท็อปของคุณรายงานว่า: หยุดชาร์จที่ {0}%</value></data>
+  <data name="ChargeReadBackConservationOn" xml:space="preserve"><value>แล็ปท็อปของคุณรายงานว่า: โหมดถนอมแบตเตอรี่เปิดอยู่ (รักษาไว้ใกล้ {0}%)</value></data>
+  <data name="ChargeReadBackOff" xml:space="preserve"><value>แล็ปท็อปของคุณรายงานว่า: ไม่มีขีดจำกัดการชาร์จ</value></data>
+  <data name="ChargeReadBackUnknown" xml:space="preserve"><value>แอปไม่สามารถอ่านการตั้งค่าปัจจุบันได้ {0}</value></data>
+  <data name="ChargeRestoreTitle.Text" xml:space="preserve"><value>กู้คืนค่าเริ่มต้นของแล็ปท็อป</value></data>
+  <data name="ChargeRestoreText.Text" xml:space="preserve"><value>คืนค่าการตั้งค่าการชาร์จที่แล็ปท็อปของคุณมีก่อนที่แอปนี้จะเปลี่ยนครั้งแรก แล้วอ่านค่ากลับมาตรวจสอบ ทำขั้นตอนนี้ก่อนถอนการติดตั้งแอป</value></data>
+  <data name="ChargeRestoreButton.Content" xml:space="preserve"><value>กู้คืนค่าเริ่มต้นของแล็ปท็อป</value></data>
+  <data name="ChargeRestoreConfirmTitle" xml:space="preserve"><value>กู้คืนค่าเริ่มต้นของแล็ปท็อปไหม</value></data>
+  <data name="ChargeRestoreConfirmText" xml:space="preserve"><value>การตั้งค่าการชาร์จจะกลับไปเป็นค่าที่แล็ปท็อปของคุณมีก่อนที่แอปนี้จะเปลี่ยนครั้งแรก จากนั้นแอปจะหยุดจัดการขีดจำกัดการชาร์จจนกว่าคุณจะเปิดใหม่อีกครั้ง</value></data>
+  <data name="ChargeRestoreConfirmYes" xml:space="preserve"><value>กู้คืน</value></data>
+  <data name="ChargeStatusBetaOff" xml:space="preserve"><value>แล็ปท็อปรุ่นนี้ยังไม่ได้รับการยืนยัน และปิดการทดสอบเบต้าอยู่ แอปจึงไม่เปลี่ยนขีดจำกัดการชาร์จ หากต้องการช่วยทดสอบ ให้เปิดการทดสอบเบต้าในการตั้งค่า</value></data>
+  <data name="ChargeStatusNotVerified" xml:space="preserve"><value>แล็ปท็อปรุ่นนี้ยังไม่ได้รับการยืนยัน และแอปไม่สามารถอ่านขีดจำกัดการชาร์จกลับมาได้ ขีดจำกัดการชาร์จจึงยังคงอ่านได้อย่างเดียวแม้เปิดการทดสอบเบต้าอยู่</value></data>
+  <data name="ChargeStatusNotDetected" xml:space="preserve"><value>ไม่พบอินเทอร์เฟซขีดจำกัดการชาร์จสำหรับแล็ปท็อปเครื่องนี้ จึงไม่สามารถเปลี่ยนแปลงอะไรได้</value></data>
+  <data name="ChargeStatusLimitNotBack" xml:space="preserve"><value>ยังต้องใส่ขีดจำกัดการชาร์จของคุณกลับ แต่ตอนนี้แอปเปลี่ยนค่าบนแล็ปท็อปเครื่องนี้ไม่ได้ ขีดจำกัดจึงอาจยังปิดอยู่ เลือก «ตรวจสอบอีกครั้ง» เพื่อลองใหม่</value></data>
+<data name="ChargeStatusPpmOwns" xml:space="preserve"><value>Power Plan Manager เป็นผู้จัดการขีดจำกัดการชาร์จบนพีซีเครื่องนี้ แอปนี้จึงไม่เปลี่ยนแปลงค่าดังกล่าว ควรมีเพียงแอปเดียวที่ควบคุมขีดจำกัด: ให้ปิดการดูแลแบตเตอรี่ใน Power Plan Manager หรือใช้งานต่อในแอปนั้น</value></data>
+  <data name="ChargeStatusPpmUnconfirmed" xml:space="preserve"><value>ไม่สามารถยืนยันได้ว่า Power Plan Manager ปิดการควบคุมการชาร์จอยู่ แอปนี้จึงไม่เปลี่ยนขีดจำกัด เปิด Power Plan Manager แล้วตรวจสอบว่าปิดการดูแลแบตเตอรี่อยู่ จากนั้นลองอีกครั้ง</value></data>
+  <data name="ChargeStatusNoBattery" xml:space="preserve"><value>พีซีเครื่องนี้ไม่มีแบตเตอรี่ Battery Care ออกแบบมาสำหรับแล็ปท็อป</value></data>
+  <data name="ChargeStatusMonitorMode" xml:space="preserve"><value>โหมดเฝ้าดู แล็ปท็อปเครื่องนี้ไม่มีขีดจำกัดการชาร์จที่แอปสามารถใช้งานได้อย่างปลอดภัย จึงไม่มีการเปลี่ยนแปลงอะไร สุขภาพ การไหลของพลังงาน และประวัติยังคงทำงานได้</value></data>
+  <data name="ChargeStatusOneStepMissing" xml:space="preserve"><value>แล็ปท็อปของคุณรองรับขีดจำกัดการชาร์จ แต่ยังไม่ได้ติดตั้งไดรเวอร์การจัดการพลังงานของผู้ผลิต โปรดติดตั้ง แล้วตรวจสอบอีกครั้ง</value></data>
+  <data name="ChargeStatusOneStepMissingNotBack" xml:space="preserve"><value>ยังต้องใส่ขีดจำกัดการชาร์จของคุณกลับ และขีดจำกัดอาจยังปิดอยู่: ยังไม่ได้ติดตั้งไดรเวอร์การจัดการพลังงานของผู้ผลิต โปรดติดตั้ง แล้วตรวจสอบอีกครั้ง</value></data>
+  <data name="ChargeStatusDriverNotAnswering" xml:space="preserve"><value>แล็ปท็อปของคุณรองรับขีดจำกัดการชาร์จ แต่ไดรเวอร์การจัดการพลังงานของผู้ผลิตไม่ตอบสนอง โปรดตรวจสอบอีกครั้งในอีกสักครู่ หากยังไม่ได้ผล ให้รีสตาร์ตแล็ปท็อป</value></data>
+  <data name="ChargeStatusDriverNotAnsweringNotBack" xml:space="preserve"><value>ยังต้องใส่ขีดจำกัดการชาร์จของคุณกลับ และขีดจำกัดอาจยังปิดอยู่: ไดรเวอร์การจัดการพลังงานของผู้ผลิตไม่ตอบสนอง โปรดตรวจสอบอีกครั้งในอีกสักครู่ หากยังไม่ได้ผล ให้รีสตาร์ตแล็ปท็อป</value></data>
+  <data name="ChargeStatusCheckIncomplete" xml:space="preserve"><value>แล็ปท็อปของคุณรองรับขีดจำกัดการชาร์จ แต่ครั้งนี้แอปตรวจสอบไม่สำเร็จ โปรดตรวจสอบอีกครั้งในอีกสักครู่ หากยังไม่ได้ผล ให้รีสตาร์ตแล็ปท็อป</value></data>
+  <data name="ChargeStatusCheckIncompleteNotBack" xml:space="preserve"><value>ยังต้องใส่ขีดจำกัดการชาร์จของคุณกลับ และขีดจำกัดอาจยังปิดอยู่: ครั้งนี้แอปตรวจสอบไม่สำเร็จ โปรดตรวจสอบอีกครั้งในอีกสักครู่ หากยังไม่ได้ผล ให้รีสตาร์ตแล็ปท็อป</value></data>
+  <data name="ChargeStatusSavedChoiceUnusable" xml:space="preserve"><value>การตั้งค่าการชาร์จที่บันทึกไว้ของแอปเสียหาย จึงไม่ทราบว่ายังต้องใส่ขีดจำกัดการชาร์จของคุณกลับหรือไม่ และตอนนี้แอปเปลี่ยนขีดจำกัดบนแล็ปท็อปเครื่องนี้ไม่ได้ เลือก «ตรวจสอบอีกครั้ง» เพื่อลองใหม่</value></data>
+  <data name="ChargeStatusStateFileUnusable" xml:space="preserve"><value>การตั้งค่าการชาร์จที่บันทึกไว้ของแอปเสียหาย จึงไม่มีการเปลี่ยนแปลงอะไร รีเซ็ตสถานะแอปด้านล่างเพื่อเริ่มต้นใหม่ การตั้งค่าของแล็ปท็อปเองจะไม่ถูกแตะต้อง</value></data>
+  <data name="ChargeStatusOriginalsUnusable" xml:space="preserve"><value>การตั้งค่าการชาร์จที่แล็ปท็อปของคุณมีก่อนใช้แอปนี้หายไปหรือเสียหายในไฟล์ที่แอปบันทึกไว้ แอปจึงไม่เปลี่ยนแปลงอะไรเอง เปิดหน้าการชาร์จเพื่อแก้ไข</value></data>
+  <data name="ChargeStatusOriginalsUnusableLimitOn" xml:space="preserve"><value>การตั้งค่าการชาร์จที่แล็ปท็อปของคุณมีก่อนใช้แอปนี้หายไปหรือเสียหาย แอปจึงไม่เปลี่ยนแปลงอะไรเอง เลือก «ปิด» เพื่อตั้งขีดจำกัดการชาร์จเป็น 100% หากไม่มีการตั้งค่าที่บันทึกไว้ จะกู้คืนค่าจากโรงงานแบบเดิมทุกประการไม่ได้</value></data>
+  <data name="ChargeStatusOriginalsUnusableLimitOff" xml:space="preserve"><value>การตั้งค่าการชาร์จที่แล็ปท็อปของคุณมีก่อนใช้แอปนี้หายไปหรือเสียหาย แล็ปท็อปของคุณรายงานว่าไม่มีขีดจำกัดการชาร์จ คุณจึงรีเซ็ตสถานะแอปเพื่อเริ่มต้นใหม่ได้</value></data>
+  <data name="ChargeStatusOriginalsUnusableLimitUnknown" xml:space="preserve"><value>การตั้งค่าการชาร์จที่แล็ปท็อปของคุณมีก่อนใช้แอปนี้หายไปหรือเสียหาย และตอนนี้แอปอ่านขีดจำกัดการชาร์จของแล็ปท็อปไม่ได้ จึงไม่เปลี่ยนแปลงอะไร เลือก «ตรวจสอบอีกครั้ง» เพื่ออ่านค่าใหม่</value></data>
+  <data name="ChargeActionTurnOff" xml:space="preserve"><value>ปิด</value></data>
+  <data name="ChargeActionTurnOffTip" xml:space="preserve"><value>ตั้งขีดจำกัดการชาร์จเป็น 100% ตอนนี้ หากไม่มีการตั้งค่าที่บันทึกไว้ จะกู้คืนค่าจากโรงงานของแล็ปท็อปแบบเดิมทุกประการไม่ได้</value></data>
+  <data name="ChargeStatusStateFileLocked" xml:space="preserve"><value>มีโปรแกรมอื่นกำลังใช้การตั้งค่าการชาร์จที่บันทึกไว้ของแอป แอปจึงไม่เปลี่ยนแปลงอะไร โปรดตรวจสอบอีกครั้งในอีกสักครู่</value></data>
+  <data name="ChargeStatusStateFileNewerRestore" xml:space="preserve"><value>การตั้งค่าการชาร์จที่บันทึกไว้ของแอปมาจากแอปเวอร์ชันที่ใหม่กว่า เวอร์ชันนี้จึงไม่เปลี่ยนขีดจำกัดการชาร์จของคุณ อัปเดตแอปเพื่อเปลี่ยนค่า «กู้คืนค่าเริ่มต้นของแล็ปท็อป» ด้านล่างยังคงคืนค่าการตั้งค่าที่แล็ปท็อปมีก่อนใช้แอปนี้ได้</value></data>
+  <data name="ChargeStatusStateFileNewer" xml:space="preserve"><value>การตั้งค่าการชาร์จที่บันทึกไว้ของแอปมาจากแอปเวอร์ชันที่ใหม่กว่า เวอร์ชันนี้จึงไม่เปลี่ยนค่าเหล่านั้น อัปเดตแอปเพื่อเปลี่ยนขีดจำกัดการชาร์จของคุณ</value></data>
+  <data name="ChargeStatusWriting" xml:space="preserve"><value>กำลังเปลี่ยนขีดจำกัดการชาร์จและตรวจสอบว่าแล็ปท็อปของคุณรับค่าหรือไม่</value></data>
+  <data name="ChargeStatusNeedsElevation" xml:space="preserve"><value>การเปลี่ยนแปลงล่าสุดต้องได้รับอนุมัติจากผู้ดูแลระบบ ไม่มีการเปลี่ยนแปลงใดๆ</value></data>
+  <data name="ChargeStatusCancelled" xml:space="preserve"><value>ยกเลิกคำขอสิทธิ์ผู้ดูแลระบบแล้ว ไม่มีการเปลี่ยนแปลงใดๆ</value></data>
+  <data name="ChargeStatusReadBackMismatch" xml:space="preserve"><value>แล็ปท็อปของคุณไม่ได้รายงานการตั้งค่าใหม่หลังการเปลี่ยนแปลง ขีดจำกัดอาจยังไม่ทำงาน แอปไม่ได้ลองซ้ำให้เอง</value></data>
+  <data name="ChargeStatusChangedElsewhere" xml:space="preserve"><value>ขีดจำกัดการชาร์จของแล็ปท็อปถูกเปลี่ยนจากภายนอกแอปนี้ เลือกการตั้งค่าที่ต้องการเก็บไว้</value></data>
+  <data name="ChargeStatusReapplyFailed" xml:space="preserve"><value>แอปพยายามตั้งขีดจำกัดการชาร์จกลับให้แล้ว แต่แล็ปท็อปไม่รับค่า แอปจะไม่ลองซ้ำเองโดยอัตโนมัติ</value></data>
+  <data name="ChargeStatusNeedsReapply" xml:space="preserve"><value>ยังไม่ได้เปิดขีดจำกัดการชาร์จกลับมา ใส่กลับเมื่อคุณพร้อม</value></data>
+  <data name="ChargeStatusTopUp" xml:space="preserve"><value>กำลังชาร์จเต็มถึง 100% ขณะที่แอปทำงานอยู่ ขีดจำกัด {0}% ของคุณจะกลับมาเมื่อแบตเตอรี่เต็มหรือเวลา {1}</value></data>
+  <data name="ChargeStatusUnreadable" xml:space="preserve"><value>แอปไม่สามารถอ่านขีดจำกัดการชาร์จจากแล็ปท็อปของคุณได้ในขณะนี้ จึงบอกไม่ได้ว่าเปิดอยู่หรือไม่</value></data>
+  <data name="ChargeStatusWrittenNotKnown" xml:space="preserve"><value>ไม่ทราบว่าเคยตั้งขีดจำกัดการชาร์จ {0}% ของคุณสำเร็จหรือไม่ และตอนนี้แล็ปท็อปไม่ได้รายงานค่านี้ แอปจะไม่ตั้งค่านี้เอง</value></data>
+  <data name="ChargeNoticeNotKnownTitle" xml:space="preserve"><value>ไม่ทราบว่าตั้งขีดจำกัดการชาร์จของคุณแล้วหรือไม่</value></data>
+  <data name="ChargeNoticeNotKnownText" xml:space="preserve"><value>แล็ปท็อปของคุณไม่เคยยืนยันขีดจำกัดนี้ หรือแอปเวอร์ชันเก่าบันทึกไว้โดยไม่ได้จดเรื่องนี้ หากยังต้องการ ให้เปิดอีกครั้ง</value></data>
+  <data name="ChargeNoticeTurnOnAgain" xml:space="preserve"><value>เปิดอีกครั้ง</value></data>
+  <data name="ChargeNoticeTurnOnAgainTip" xml:space="preserve"><value>ตั้งขีดจำกัดการชาร์จที่บันทึกไว้ตอนนี้</value></data>
+  <data name="ChargeNoticeTurnOnAgainHelp" xml:space="preserve"><value>ตั้งขีดจำกัดการชาร์จของแล็ปท็อปเป็นค่าที่แอปบันทึกไว้</value></data>
+  <data name="ChargeStatusOffNotConfirmed" xml:space="preserve"><value>การเปลี่ยนแปลงล่าสุดของคุณอาจยังไม่ถูกนำไปใช้: คุณปิดขีดจำกัดการชาร์จแล้ว แต่แล็ปท็อปยังรายงานขีดจำกัด {0}% แอปจะไม่เปลี่ยนค่านี้เอง</value></data>
+  <data name="ChargeNoticeOffNotConfirmedTitle" xml:space="preserve"><value>การเปลี่ยนแปลงล่าสุดของคุณอาจยังไม่ถูกนำไปใช้</value></data>
+  <data name="ChargeNoticeOffNotConfirmedText" xml:space="preserve"><value>คุณปิดขีดจำกัดการชาร์จแล้ว แต่แล็ปท็อปยังรายงานว่ามีขีดจำกัด ปิดตอนนี้ หรือเก็บการตั้งค่าของแล็ปท็อปไว้</value></data>
+  <data name="ChargeNoticeTurnOffNow" xml:space="preserve"><value>ปิดตอนนี้</value></data>
+  <data name="ChargeNoticeTurnOffNowTip" xml:space="preserve"><value>ปิดขีดจำกัดการชาร์จตอนนี้</value></data>
+  <data name="ChargeNoticeTurnOffNowHelp" xml:space="preserve"><value>ปิดขีดจำกัดการชาร์จของแล็ปท็อป แบตเตอรี่จึงชาร์จถึง 100%</value></data>
+  <data name="NotifyLimitNotKnownText" xml:space="preserve"><value>ไม่ทราบว่าเคยตั้งขีดจำกัดการชาร์จของคุณสำเร็จหรือไม่ แอปจึงไม่ได้ตั้งค่าเอง คลิกเพื่อเปิดหน้าการชาร์จ</value></data>
+  <data name="ChargeStatusHelperOnly" xml:space="preserve"><value>เวอร์ชันนี้ยังเปลี่ยนขีดจำกัดการชาร์จบนแล็ปท็อปเครื่องนี้ไม่ได้ คุณตั้งค่าได้ในแอปของผู้ผลิตแล็ปท็อป</value></data>
+  <data name="ChargeStatusReadRefused" xml:space="preserve"><value>แล็ปท็อปเครื่องนี้ปฏิเสธที่จะรายงานขีดจำกัดการชาร์จอยู่เรื่อย แอปจึงตรวจสอบหรือเปลี่ยนค่าไม่ได้ คุณตั้งขีดจำกัดได้ในแอปของผู้ผลิตแล็ปท็อป หรือตรวจสอบอีกครั้ง</value></data>
+<data name="ChargeStatusTopUpUnfinished" xml:space="preserve"><value>การชาร์จเต็มของแอปยังไม่เสร็จ: ขีดจำกัดการชาร์จยังปิดอยู่ และเวอร์ชันนี้เปิดกลับบนแล็ปท็อปเครื่องนี้ไม่ได้ ตั้งขีดจำกัดในแอปของผู้ผลิตแล็ปท็อป («วิธีตั้งค่า») หรือตรวจสอบอีกครั้ง</value></data>
+<data name="WelcomeTopUpUnfinished" xml:space="preserve"><value>การชาร์จเต็มของแอปยังไม่เสร็จ: ขีดจำกัดการชาร์จยังปิดอยู่ และเวอร์ชันนี้เปิดกลับบนแล็ปท็อปเครื่องนี้ไม่ได้ ตั้งขีดจำกัดในแอปของผู้ผลิตแล็ปท็อป</value></data>
+<data name="NotifyLimitNotKnownTitle" xml:space="preserve"><value>ไม่ทราบสถานะขีดจำกัดการชาร์จ</value></data>
+<data name="NotifyReadRefusedText" xml:space="preserve"><value>แล็ปท็อปของคุณปฏิเสธที่จะรายงานขีดจำกัดการชาร์จอยู่เรื่อย Battery Care จึงอ่านค่าไม่ได้และไม่ทราบว่าขีดจำกัดเปิดอยู่หรือไม่ คลิกเพื่อเปิดหน้าการชาร์จ แล้วเลือก «วิธีตั้งค่า» หรือ «ตรวจสอบอีกครั้ง»</value></data>
+<data name="NotifyLimitNotReadText" xml:space="preserve"><value>Battery Care อ่านขีดจำกัดการชาร์จของแล็ปท็อปคุณไม่ได้ จึงไม่ได้เปลี่ยนค่า และไม่ทราบว่าขีดจำกัดเปิดอยู่หรือไม่ คลิกเพื่อเปิดหน้าการชาร์จ</value></data>
+<data name="NotifyLimitNotConfirmedTitle" xml:space="preserve"><value>ยังไม่ได้รับการยืนยันขีดจำกัดการชาร์จ</value></data>
+<data name="NotifyLimitNotConfirmedText" xml:space="preserve"><value>Battery Care พยายามใส่ขีดจำกัดการชาร์จของคุณกลับ แต่แล็ปท็อปยังไม่ยืนยัน ขีดจำกัดจึงอาจไม่ได้เปิดอยู่ คลิกเพื่อเปิดหน้าการชาร์จ</value></data>
+<data name="NotifyCannotChangeText" xml:space="preserve"><value>ตอนนี้ Battery Care เปลี่ยนขีดจำกัดการชาร์จบนแล็ปท็อปเครื่องนี้ไม่ได้ ขีดจำกัดของคุณจึงยังไม่กลับมาและอาจยังปิดอยู่ คลิกเพื่อเปิดหน้าการชาร์จและดูสาเหตุ</value></data>
+<data name="NotifySavedChoiceLockedText" xml:space="preserve"><value>มีโปรแกรมอื่นกำลังใช้การตั้งค่าการชาร์จที่บันทึกไว้ของแอป Battery Care จึงบอกไม่ได้ว่ายังต้องใส่ขีดจำกัดการชาร์จของคุณกลับหรือไม่ คลิกเพื่อเปิดหน้าการชาร์จ</value></data>
+<data name="NotifySavedChoiceUnusableText" xml:space="preserve"><value>การตั้งค่าการชาร์จที่บันทึกไว้ของแอปเสียหาย Battery Care จึงบอกไม่ได้ว่ายังต้องใส่ขีดจำกัดการชาร์จของคุณกลับหรือไม่ คลิกเพื่อเปิดหน้าการชาร์จ</value></data>
+<data name="NotifySavedChoiceNewerText" xml:space="preserve"><value>การตั้งค่าการชาร์จที่บันทึกไว้ของแอปมาจากแอปเวอร์ชันที่ใหม่กว่า Battery Care จึงบอกไม่ได้ว่ายังต้องใส่ขีดจำกัดการชาร์จของคุณกลับหรือไม่ คลิกเพื่อเปิดหน้าการชาร์จ</value></data>
+<data name="NotifyChangeRunningText" xml:space="preserve"><value>การเปลี่ยนขีดจำกัดการชาร์จอีกรายการยังไม่เสร็จ ขีดจำกัดของคุณจึงยังไม่กลับมาและอาจยังปิดอยู่ คลิกเพื่อเปิดหน้าการชาร์จ</value></data>
+<data name="NotifyNotAnsweredText" xml:space="preserve"><value>แล็ปท็อปของคุณไม่ตอบ Battery Care มานานกว่าหนึ่งนาที ขีดจำกัดการชาร์จของคุณจึงอาจยังปิดอยู่ คลิกเพื่อเปิดหน้าการชาร์จ</value></data>
+<data name="NotifyTopUpUnfinishedTitle" xml:space="preserve"><value>ชาร์จเต็มยังไม่เสร็จ: ขีดจำกัดการชาร์จยังปิดอยู่</value></data>
+<data name="NotifyTopUpUnfinishedText" xml:space="preserve"><value>Battery Care เปิดขีดจำกัดการชาร์จของคุณกลับบนแล็ปท็อปเครื่องนี้ไม่ได้ คลิกเพื่อเปิดหน้าการชาร์จ แล้วเลือก «วิธีตั้งค่า» หรือ «ตรวจสอบอีกครั้ง»</value></data>
+<data name="ChargeStatusNotReported" xml:space="preserve"><value>แล็ปท็อปเครื่องนี้ไม่เคยรายงานขีดจำกัดการชาร์จ แอปจึงตรวจสอบการเปลี่ยนแปลงไม่ได้และจะไม่เปลี่ยนค่า คุณตั้งขีดจำกัดได้ในแอปของผู้ผลิตแล็ปท็อป</value></data>
+  <data name="ChargeActionMakerSteps" xml:space="preserve"><value>วิธีตั้งค่า</value></data>
+  <data name="ChargeActionMakerStepsTip" xml:space="preserve"><value>แสดงวิธีตั้งขีดจำกัดในแอปของผู้ผลิตแล็ปท็อป ไม่มีการเปลี่ยนแปลงใดๆ</value></data>
+  <data name="TrayMenuMakerSteps" xml:space="preserve"><value>วิธีตั้งขีดจำกัดการชาร์จ</value></data>
+  <data name="MakerStepsTitle" xml:space="preserve"><value>ตั้งขีดจำกัดการชาร์จในแอปของผู้ผลิตแล็ปท็อป</value></data>
+  <data name="MakerStepsClose" xml:space="preserve"><value>ปิด</value></data>
+  <data name="MakerStepsDell" xml:space="preserve"><value>เปิดแอป MyDell หรือ Dell Power Manager ในแล็ปท็อปรุ่นเก่า แล้วมองหาการตั้งค่าแบตเตอรี่หรือการชาร์จ เลือกค่าที่หยุดชาร์จก่อนเต็ม เช่น ที่ 80%
+
+ชื่อเมนูอาจต่างกันไปในแต่ละรุ่น</value></data>
+  <data name="MakerStepsHp" xml:space="preserve"><value>เปิดแอป myHP แล้วมองหาการตั้งค่าแบตเตอรี่หรือการชาร์จ เลือกค่าที่ปกป้องแบตเตอรี่หรือหยุดชาร์จก่อนเต็ม เช่น ที่ 80%
+
+ชื่อเมนูอาจต่างกันไปในแต่ละรุ่น</value></data>
+  <data name="MakerStepsLenovo" xml:space="preserve"><value>เปิดแอป Lenovo Vantage แล้วมองหาการตั้งค่าแบตเตอรี่หรือการชาร์จ เลือกค่าที่หยุดชาร์จก่อนเต็ม
+
+ชื่อเมนูอาจต่างกันไปในแต่ละรุ่น</value></data>
+  <data name="MakerStepsAsus" xml:space="preserve"><value>เปิดแอป MyASUS แล้วมองหาการตั้งค่าแบตเตอรี่หรือการชาร์จ เลือกค่าที่หยุดชาร์จก่อนเต็ม เช่น ที่ 80%
+
+ชื่อเมนูอาจต่างกันไปในแต่ละรุ่น</value></data>
+  <data name="MakerStepsOther" xml:space="preserve"><value>เปิดแอปที่ผู้ผลิตแล็ปท็อปของคุณติดตั้งไว้ แล้วมองหาการตั้งค่าแบตเตอรี่หรือการชาร์จ เลือกค่าที่หยุดชาร์จก่อนเต็ม
+
+ชื่อเมนูอาจต่างกันไปในแต่ละรุ่น</value></data>
+  <data name="SupportStateHelperOnly" xml:space="preserve"><value>ยังเปลี่ยนขีดจำกัดไม่ได้</value></data>
+  <data name="SupportStateNotReported" xml:space="preserve"><value>ไม่มีการรายงานขีดจำกัด</value></data>
+  <data name="FirstRunActionUseMakerApp" xml:space="preserve"><value>เวอร์ชันนี้ยังเปลี่ยนขีดจำกัดการชาร์จบนแล็ปท็อปเครื่องนี้ไม่ได้ คุณตั้งค่าได้ในแอปของผู้ผลิตแล็ปท็อป แอปนี้ยังคงแสดงแบตเตอรี่และส่งการเตือน</value></data>
+  <data name="FirstRunActionLimitNotReported" xml:space="preserve"><value>แล็ปท็อปเครื่องนี้ไม่เคยรายงานขีดจำกัดการชาร์จ แอปจึงไม่เปลี่ยนค่า คุณตั้งค่าได้ในแอปของผู้ผลิตแล็ปท็อป แอปนี้ยังคงแสดงแบตเตอรี่และส่งการเตือน</value></data>
+  <data name="ChargeResultHelperExpired" xml:space="preserve"><value>การอนุมัติของผู้ดูแลระบบหรือการตรวจสอบหลังจากนั้นใช้เวลานานเกินไป จึงไม่มีการเปลี่ยนแปลงใดๆ ลองอีกครั้ง</value></data>
+  <data name="ChargeResultValueNotKnown" xml:space="preserve"><value>แอปไม่ทราบว่าคุณต้องการขีดจำกัดการชาร์จค่าใด จึงไม่มีการเปลี่ยนแปลงใดๆ เลือกค่าในหน้าการชาร์จ</value></data>
+  <data name="TrayReadAgain" xml:space="preserve"><value>ลองอีกครั้ง</value></data>
+  <data name="TrayChooseLimit" xml:space="preserve"><value>เลือกขีดจำกัด</value></data>
+  <data name="TrayChooseLimitTip" xml:space="preserve"><value>เปิดหน้าการชาร์จเพื่อเลือกขีดจำกัดการชาร์จ</value></data>
+  <data name="TrayFlyoutStatusNotChosen" xml:space="preserve"><value>ชาร์จถึง 100% คุณยังไม่ได้เลือกขีดจำกัด</value></data>
+  <data name="TrayFlyoutDisabledChooseLimit" xml:space="preserve"><value>เลือกขีดจำกัดการชาร์จในหน้าการชาร์จก่อน</value></data>
+  <data name="TrayMenuChooseLimit" xml:space="preserve"><value>เลือกขีดจำกัดการชาร์จ</value></data>
+  <data name="TrayMenuLimitTurnsOnAt" xml:space="preserve"><value>ขีดจำกัดการชาร์จ (เปิดที่ {0}%)</value></data>
+  <data name="TrayValueNotKnown" xml:space="preserve"><value>ไม่ทราบ</value></data>
+  <data name="FirstRunLimitTurnOnAt" xml:space="preserve"><value>เปิดที่ {0}%</value></data>
+  <data name="WelcomeLimitUnreadable" xml:space="preserve"><value>ตอนนี้แอปอ่านขีดจำกัดการชาร์จของแล็ปท็อปคุณไม่ได้ จึงไม่เสนอให้เปลี่ยนที่นี่ คุณตั้งค่าภายหลังได้ในหน้าการชาร์จ</value></data>
+  <data name="ChargeStatusOn" xml:space="preserve"><value>ขีดจำกัดการชาร์จเปิดอยู่ แล็ปท็อปของคุณจะหยุดชาร์จใกล้ {0}% และคงระดับนั้นไว้ แม้ปิดแอปนี้ไปแล้ว</value></data>
+  <data name="ChargeStatusOff" xml:space="preserve"><value>ขีดจำกัดการชาร์จปิดอยู่ แล็ปท็อปของคุณจะชาร์จถึง 100%</value></data>
+  <data name="OverviewLimitTick" xml:space="preserve"><value>ขีดจำกัด {0}%</value></data>
+  <data name="OverviewTodayTitle.Text" xml:space="preserve"><value>วันนี้</value></data>
+  <data name="OverviewTodayEmptyTitle" xml:space="preserve"><value>วันนี้ยังเงียบสงบ</value></data>
+  <data name="OverviewTodayEmpty" xml:space="preserve"><value>ช่วงเวลาการชาร์จ การเสียบปลั๊ก และแบตเตอรี่ต่ำจะแสดงที่นี่เมื่อเกิดขึ้น</value></data>
+  <data name="OverviewTodayEmptyAction" xml:space="preserve"><value>ดูประวัติ</value></data>
+  <data name="TodayUnplugged" xml:space="preserve"><value>ถอดปลั๊กเมื่อ {0}</value></data>
+  <data name="TodayPluggedIn" xml:space="preserve"><value>เสียบปลั๊กเมื่อ {0}</value></data>
+  <data name="TodayChargingStarted" xml:space="preserve"><value>เริ่มชาร์จเมื่อ {0}</value></data>
+  <data name="TodayChargingStopped" xml:space="preserve"><value>หยุดชาร์จเมื่อ {0}</value></data>
+  <data name="ChargeResultApplied" xml:space="preserve"><value>เรียบร้อย แล็ปท็อปของคุณรายงานการตั้งค่าใหม่แล้ว</value></data>
+  <data name="ChargeResultTimedOut" xml:space="preserve"><value>การเปลี่ยนแปลงไม่รายงานผลกลับมาทันเวลา หน้านี้แสดงค่าที่แล็ปท็อปรายงานอยู่ตอนนี้ โปรดตรวจดูก่อนลองอีกครั้ง</value></data>
+  <data name="ChargeStatusCheckNotAnswered" xml:space="preserve"><value>แล็ปท็อปของคุณไม่ตอบการตรวจสอบของแอปมานานกว่าหนึ่งนาที จึงไม่ทราบว่าขีดจำกัดการชาร์จเปิดอยู่หรือไม่ แอปยังคงรอต่อไป หากอาการไม่หาย ให้รีสตาร์ตแล็ปท็อป คุณยังตั้งขีดจำกัดในแอปของผู้ผลิตแล็ปท็อปได้ด้วย</value></data>
+  <data name="ChargeStatusNotAnswered" xml:space="preserve"><value>แล็ปท็อปของคุณไม่ตอบการเปลี่ยนแปลงล่าสุดมานานกว่าหนึ่งนาที แอปจึงไม่เปลี่ยนแปลงอะไรจนกว่าจะได้คำตอบ ค่าด้านล่างคือค่าที่อ่านได้ครั้งล่าสุด ไม่ใช่ผลลัพธ์</value></data>
+  <data name="ChargeDisabledNotAnswered" xml:space="preserve"><value>แล็ปท็อปของคุณยังไม่ตอบการเปลี่ยนแปลงล่าสุด ตรวจสอบอีกครั้งเพื่ออ่านค่า จะไม่มีการเขียนค่าใดๆ จนกว่าจะได้คำตอบ</value></data>
+  <data name="ChargeActionReadAgainTip" xml:space="preserve"><value>อ่านค่าจากแล็ปท็อปอีกครั้ง ไม่มีการเขียนค่าใดๆ</value></data>
+  <data name="OverviewMessages.Header" xml:space="preserve"><value>ข้อความล่าสุด</value></data>
+  <data name="ChargeResultSuperseded" xml:space="preserve"><value>มีการเปลี่ยนแปลงที่ใหม่กว่า รายการนี้จึงไม่ถูกเขียน หน้านี้แสดงค่าที่แล็ปท็อปรายงานอยู่ตอนนี้</value></data>
+  <data name="ChargeResultClickExpired" xml:space="preserve"><value>แล็ปท็อปของคุณไม่พร้อมภายใน {0} วินาทีหลังคลิก จึงไม่มีการเปลี่ยนแปลงใดๆ ลองอีกครั้งเมื่อแล็ปท็อปตอบสนองแล้ว</value></data>
+  <data name="ChargeResultNotConfirmed" xml:space="preserve"><value>ทำการเปลี่ยนแปลงและตรวจสอบด้วยสิทธิ์ผู้ดูแลระบบแล้ว แต่แอปไม่สามารถอ่านค่ากลับเองได้</value></data>
+  <data name="ChargeResultNeedsElevation" xml:space="preserve"><value>การเปลี่ยนแปลงนี้ต้องได้รับอนุมัติจากผู้ดูแลระบบ ไม่มีการเปลี่ยนแปลงใดๆ</value></data>
+  <data name="ChargeResultCancelled" xml:space="preserve"><value>ยกเลิกคำขอสิทธิ์ผู้ดูแลระบบแล้ว ไม่มีการเปลี่ยนแปลงใดๆ</value></data>
+  <data name="ChargeResultMismatch" xml:space="preserve"><value>แล็ปท็อปของคุณไม่ได้รายงานการตั้งค่าใหม่หลังการเปลี่ยนแปลง จึงอาจไม่ได้ผล แอปไม่ได้ลองซ้ำ {0}</value></data>
+  <data name="ChargeResultBusy" xml:space="preserve"><value>กำลังมีการเปลี่ยนแปลงอื่นทำงานอยู่</value></data>
+  <data name="ChargeResultNothingToRestore" xml:space="preserve"><value>แอปนี้ไม่ได้เปลี่ยนการตั้งค่าการชาร์จของแล็ปท็อป จึงไม่มีอะไรให้กู้คืน</value></data>
+  <data name="ChargeResultFailed" xml:space="preserve"><value>การเปลี่ยนแปลงไม่สำเร็จ {0}</value></data>
+  <data name="ChargeNoticeReapplyTitle" xml:space="preserve"><value>ขีดจำกัดการชาร์จยังไม่กลับมา</value></data>
+  <data name="ChargeNoticeReapplyText" xml:space="preserve"><value>แอปไม่สามารถเปิดขีดจำกัดการชาร์จกลับเองได้ อาจต้องได้รับอนุมัติจากผู้ดูแลระบบ</value></data>
+  <data name="ChargeNoticeReapplyFailedText" xml:space="preserve"><value>แอปพยายามใส่ขีดจำกัดการชาร์จกลับให้แล้ว แต่แล็ปท็อปไม่รับการเปลี่ยนแปลง แอปจะไม่ลองซ้ำเองโดยอัตโนมัติ</value></data>
+  <data name="ChargeNoticePutBack" xml:space="preserve"><value>ใส่กลับ</value></data>
+  <data name="ChargeResetText.Text" xml:space="preserve"><value>สถานะขีดจำกัดการชาร์จที่บันทึกไว้ของแอปเสียหาย «กู้คืนค่าเริ่มต้นของแล็ปท็อป» ยังใช้งานได้ตามปกติ หากต้องการเริ่มต้นใหม่ ให้รีเซ็ตสถานะของแอป: ไฟล์จะถูกเก็บไว้ในชื่อใหม่ ไม่มีการลบอะไร และการตั้งค่าของแล็ปท็อปจะไม่ถูกเปลี่ยน</value></data>
+  <data name="ChargeActionResetOriginalsTip" xml:space="preserve"><value>ไฟล์ที่เสียหายจะถูกเก็บไว้ในชื่อใหม่ ไม่มีการลบอะไร และการตั้งค่าของแล็ปท็อปจะไม่ถูกเปลี่ยน จากนั้น «กู้คืนค่าเริ่มต้นของแล็ปท็อป» จะคืนค่าที่แล็ปท็อปมีอยู่ในครั้งถัดไปที่คุณเปิดขีดจำกัด</value></data>
+  <data name="ChargeResetButton.Content" xml:space="preserve"><value>รีเซ็ตสถานะแอป</value></data>
+  <data name="ChargeNoticeChangedTitle" xml:space="preserve"><value>ขีดจำกัดการชาร์จถูกเปลี่ยนจากภายนอกแอปนี้</value></data>
+  <data name="ChargeNoticeUseApp" xml:space="preserve"><value>ใช้การตั้งค่าของแอป</value></data>
+  <data name="ChargeNoticeKeepLaptop" xml:space="preserve"><value>เก็บการตั้งค่าของแล็ปท็อป</value></data>
+  <data name="SettingsDeviceSupportTitle.Text" xml:space="preserve"><value>การรองรับอุปกรณ์</value></data>
+  <data name="CrashOffNotSaved" xml:space="preserve"><value>บันทึกตัวเลือกของคุณไม่ได้ รายงานข้อขัดข้องจะปิดอยู่จนกว่าคุณจะปิดแอป</value></data>
+  <data name="CrashChoiceUnreadable" xml:space="preserve"><value>อ่านตัวเลือกรายงานข้อขัดข้องของคุณไม่ได้ จึงไม่ส่งรายงานข้อขัดข้องจนกว่าคุณจะเลือก</value></data>
+  <data name="CrashOffNotSavedNewer" xml:space="preserve"><value>ไฟล์การตั้งค่ามาจากแอปเวอร์ชันที่ใหม่กว่า จึงบันทึกตัวเลือกของคุณไม่ได้ รายงานข้อขัดข้องจะปิดอยู่จนกว่าคุณจะปิดแอป</value></data>
+  <data name="CrashChoiceLocked" xml:space="preserve"><value>ตอนนี้อ่านตัวเลือกรายงานข้อขัดข้องของคุณไม่ได้ เพราะอาจมีโปรแกรมอื่นกำลังใช้ไฟล์การตั้งค่า ระหว่างนี้รายงานข้อขัดข้องจะปิดอยู่</value></data>
+  <data name="CrashChoiceNewer" xml:space="preserve"><value>ไฟล์การตั้งค่ามาจากแอปเวอร์ชันที่ใหม่กว่า จึงอ่านหรือเปลี่ยนตัวเลือกรายงานข้อขัดข้องของคุณที่นี่ไม่ได้ รายงานข้อขัดข้องปิดอยู่ อัปเดตแอปเพื่อเลือก</value></data>
+  <data name="CrashKeepOff" xml:space="preserve"><value>ปิดไว้ต่อไป</value></data>
+  <data name="CrashKeepOffHelp" xml:space="preserve"><value>บันทึกว่าให้ปิดรายงานข้อขัดข้องไว้ต่อไป</value></data>
+  <data name="CrashDisabledLocked" xml:space="preserve"><value>ตอนนี้เปิดไฟล์การตั้งค่าไม่ได้</value></data>
+  <data name="CrashDisabledNewer" xml:space="preserve"><value>ไฟล์การตั้งค่ามาจากแอปเวอร์ชันที่ใหม่กว่า อัปเดตแอปเพื่อเปลี่ยนค่านี้</value></data>
+  <data name="CrashTryAgain" xml:space="preserve"><value>ลองอีกครั้ง</value></data>
+  <data name="CrashTryAgainHelp" xml:space="preserve"><value>บันทึกตัวเลือกของคุณที่จะปิดรายงานข้อขัดข้องไว้</value></data>
+  <data name="SettingsCrashTitle.Text" xml:space="preserve"><value>ความเป็นส่วนตัว</value></data>
+  <data name="SettingsCrashWhatsSent.Content" xml:space="preserve"><value>สิ่งที่ถูกส่ง</value></data>
+  <data name="CrashWhatsSent" xml:space="preserve"><value>สิ่งที่ถูกส่ง</value></data>
+  <data name="SettingsCrashSwitch.Header" xml:space="preserve"><value>ส่งรายงานข้อขัดข้องแบบไม่ระบุตัวตน</value></data>
+  <data name="SettingsCrashSwitch.OnContent" xml:space="preserve"><value>เปิด</value></data>
+  <data name="SettingsCrashSwitch.OffContent" xml:space="preserve"><value>ปิด</value></data>
+  <data name="SettingsCrashNote.Text" xml:space="preserve"><value>เปิดอยู่เป็นค่าเริ่มต้น และคุณปิดได้ทุกเมื่อ รายงานจะเก็บข้อมูลข้อผิดพลาดและตำแหน่งที่เกิดในแอป โดยจะไม่เก็บชื่อไฟล์หรือพาธ ชื่อของคุณ ชื่อพีซี ที่อยู่ IP หมายเลขซีเรียลของแบตเตอรี่ หรือประวัติแบตเตอรี่ รายงานจะถูกเก็บไว้ 90 วัน</value></data>
+  <data name="SettingsBetaSwitch.Header" xml:space="preserve"><value>ช่วยทดสอบขีดจำกัดการชาร์จบนยี่ห้ออื่น (เบต้า)</value></data>
+  <data name="SettingsBetaSwitch.OnContent" xml:space="preserve"><value>เปิด</value></data>
+  <data name="SettingsBetaSwitch.OffContent" xml:space="preserve"><value>ปิด</value></data>
+  <data name="SettingsBetaWarning.Text" xml:space="preserve"><value>การทดสอบเบต้าช่วยให้แอปเปลี่ยนขีดจำกัดการชาร์จบนแล็ปท็อปที่ยังไม่ได้รับการยืนยันได้ โดยใช้การตั้งค่าเฟิร์มแวร์ของผู้ผลิตเอง อ่านค่าทุกการเปลี่ยนแปลงกลับมา และปฏิเสธการเปลี่ยนแปลงที่ไม่สามารถอ่านกลับได้ รหัสผ่านเฟิร์มแวร์จะหยุดการทำงานนี้ หากต้องการยกเลิกให้ใช้ «กู้คืนค่าเริ่มต้นของแล็ปท็อป» หรือตั้งค่าในเฟิร์มแวร์ของแล็ปท็อป</value></data>
+  <data name="SettingsBetaReadOnly.Text" xml:space="preserve"><value>แล็ปท็อป ASUS จะยังคงเป็นแบบอ่านได้อย่างเดียวแม้ในโหมดเบต้า เพราะเฟิร์มแวร์ไม่สามารถรายงานขีดจำกัดปัจจุบันได้</value></data>
+  <data name="SettingsBetaConfirmTitle" xml:space="preserve"><value>เปิดการทดสอบเบต้าไหม</value></data>
+  <data name="SettingsBetaConfirmText" xml:space="preserve"><value>แล็ปท็อปรุ่นของคุณยังไม่ได้รับการยืนยันกับแอปนี้ การเปิดใช้งานจะอนุญาตให้แอปเปลี่ยนการตั้งค่าการชาร์จในเฟิร์มแวร์ที่เคยตรวจสอบบนรุ่นอื่นเท่านั้น แอปจะบันทึกค่าเดิมไว้ก่อน อ่านค่าทุกการเปลี่ยนแปลงกลับมา และไม่ลองซ้ำหากล้มเหลว หากมีอะไรดูผิดปกติ ให้ใช้ «กู้คืนค่าเริ่มต้นของแล็ปท็อป» หรือการตั้งค่าเฟิร์มแวร์ของแล็ปท็อป</value></data>
+  <data name="SettingsBetaConfirmYes" xml:space="preserve"><value>เปิดการทดสอบเบต้า</value></data>
+  <data name="SettingsBetaOffTitle" xml:space="preserve"><value>ปิดการทดสอบเบต้าไหม</value></data>
+  <data name="SettingsBetaOffText" xml:space="preserve"><value>การเปลี่ยนแปลงที่แอปทำไว้ระหว่างการทดสอบเบต้าจะยังคงอยู่บนแล็ปท็อปของคุณ หากต้องการยกเลิก ให้ใช้ «กู้คืนค่าเริ่มต้นของแล็ปท็อป» ในหน้าการชาร์จก่อนปิดการทดสอบเบต้า</value></data>
+  <data name="SettingsBetaOffYes" xml:space="preserve"><value>ปิด</value></data>
+  <data name="SettingsBetaFailed" xml:space="preserve"><value>ไม่สามารถเปลี่ยนการตั้งค่าได้ {0}</value></data>
+  <data name="WindowTitleSimulated" xml:space="preserve"><value>แบตเตอรี่จำลอง</value></data>
+  <data name="FlyoutLimitTitle" xml:space="preserve"><value>ขีดจำกัดการชาร์จ</value></data>
+  <data name="FlyoutLimitOn" xml:space="preserve"><value>รักษาไว้ใกล้ {0}% บนแล็ปท็อปเครื่องนี้</value></data>
+  <data name="FlyoutLimitOff" xml:space="preserve"><value>ชาร์จถึง 100%</value></data>
+  <data name="FlyoutLimitOffTurnsOnAt" xml:space="preserve"><value>ชาร์จถึง 100% เปิดที่ {0}%</value></data>
+  <data name="FlyoutLimitFailed" xml:space="preserve"><value>ไม่ได้เปลี่ยนขีดจำกัด เปิด Battery Care Portal เพื่อดูรายละเอียด</value></data>
+  <data name="FlyoutBusy" xml:space="preserve"><value>กำลังมีการเปลี่ยนแปลงอื่นทำงานอยู่ ลองอีกครั้งในอีกสักครู่</value></data>
+  <data name="FlyoutMayHaveChanged" xml:space="preserve"><value>การเปลี่ยนแปลงยังไม่เสร็จสมบูรณ์ ขีดจำกัดจึงอาจเปลี่ยนไปแล้ว เปิด Battery Care Portal เพื่อตรวจสอบ</value></data>
+  <data name="FlyoutOpen" xml:space="preserve"><value>เปิด Battery Care Portal</value></data>
+  <data name="FlyoutNoBattery" xml:space="preserve"><value>ไม่พบแบตเตอรี่</value></data>
+  <data name="TrayTipSentence" xml:space="preserve"><value>{0}% · {1}</value></data>
+  <data name="ChargeTopUpTitle.Text" xml:space="preserve"><value>ชาร์จเต็มชั่วคราว</value></data>
+  <data name="ChargeTopUpText" xml:space="preserve"><value>ชาร์จถึง 100% หนึ่งครั้ง แล้วกลับไปใช้ขีดจำกัด ขณะที่แอปทำงานอยู่ในถาดระบบ ขีดจำกัดจะกลับมาเมื่อแบตเตอรี่เต็มหรือหลังจาก {0} ชั่วโมง</value></data>
+  <data name="ChargeTopUpRunning" xml:space="preserve"><value>กำลังชาร์จเต็มชั่วคราวอยู่ ขณะที่แอปทำงาน ขีดจำกัดจะกลับมาเมื่อแบตเตอรี่เต็มหรือเวลา {0} ปุ่ม «หยุดชาร์จเต็ม» จะใส่ขีดจำกัดกลับทันที</value></data>
+  <data name="ChargeTopUpButton.Content" xml:space="preserve"><value>ชาร์จเต็มถึง 100%</value></data>
+  <data name="ChargeTopUpStop.Content" xml:space="preserve"><value>หยุดชาร์จเต็ม</value></data>
+  <data name="FlyoutTopUp" xml:space="preserve"><value>ชาร์จเต็มถึง 100%</value></data>
+  <data name="FlyoutStopTopUp" xml:space="preserve"><value>หยุดชาร์จเต็ม</value></data>
+  <data name="ToastLimitReachedTitle" xml:space="preserve"><value>คงระดับไว้ที่ {0}%</value></data>
+  <data name="ToastLimitReachedText" xml:space="preserve"><value>แล็ปท็อปของคุณหยุดชาร์จตามขีดจำกัดแล้ว แบตเตอรี่จะได้พักขณะคุณเสียบปลั๊กอยู่</value></data>
+  <data name="ToastUnplugTitle" xml:space="preserve"><value>แบตเตอรี่อยู่ที่ {0}%</value></data>
+  <data name="ToastUnplugText" xml:space="preserve"><value>คุณถอดปลั๊กได้แล้ว แล็ปท็อปเครื่องนี้ยังคงชาร์จต่อเพราะไม่มีขีดจำกัดการชาร์จที่แอปใช้งานได้</value></data>
+  <data name="ToastPlugInTitle" xml:space="preserve"><value>แบตเตอรี่อยู่ที่ {0}%</value></data>
+  <data name="ToastPlugInText" xml:space="preserve"><value>เสียบปลั๊กเร็วๆ นี้</value></data>
+  <data name="ToastTopUpFullTitle" xml:space="preserve"><value>แบตเตอรี่เต็มแล้ว</value></data>
+  <data name="ToastTopUpFullText" xml:space="preserve"><value>ชาร์จเต็มชั่วคราวเสร็จสิ้น ขีดจำกัด {0}% ของคุณกลับมาทำงานแล้ว</value></data>
+  <data name="ToastTopUpEndedTitle" xml:space="preserve"><value>สิ้นสุดการชาร์จเต็มชั่วคราว</value></data>
+  <data name="ToastTopUpEndedText" xml:space="preserve"><value>หมดเวลาชาร์จเต็มชั่วคราวที่ {1}% ขีดจำกัด {0}% ของคุณกลับมาทำงานแล้ว</value></data>
+  <data name="SettingsNotificationsTitle.Text" xml:space="preserve"><value>การแจ้งเตือน</value></data>
+  <data name="SettingsNotifyLimit.Header" xml:space="preserve"><value>ถึงขีดจำกัดแล้ว</value></data>
+  <data name="SettingsNotifyPlugIn" xml:space="preserve"><value>เสียบปลั๊กเมื่อเหลือ {0}%</value></data>
+  <data name="SettingsNotifyTopUp.Header" xml:space="preserve"><value>ชาร์จเต็มชั่วคราวเสร็จสิ้น</value></data>
+  <data name="SettingsNotificationsNote.Text" xml:space="preserve"><value>การแจ้งเตือนต้องเปิดแอปไว้ในถาดระบบ จะไม่มีเสียง และแต่ละประเภทจะแสดงไม่เกินหนึ่งครั้งทุก 30 นาที บนแล็ปท็อปที่ไม่มีขีดจำกัดการชาร์จที่แอปใช้งานได้ «ถึงขีดจำกัดแล้ว» จะเตือนให้คุณถอดปลั๊กแทน</value></data>
+  <data name="SettingsNotifyFailed" xml:space="preserve"><value>ไม่สามารถบันทึกการตั้งค่าได้ {0}</value></data>
+  <data name="PFStateCharging" xml:space="preserve"><value>กำลังชาร์จ</value></data>
+  <data name="PFStatePluggedIn" xml:space="preserve"><value>เสียบปลั๊กอยู่</value></data>
+  <data name="PFStateOnBattery" xml:space="preserve"><value>ใช้แบตเตอรี่</value></data>
+  <data name="PFStateNoBattery" xml:space="preserve"><value>ไม่มีแบตเตอรี่</value></data>
+  <data name="PFLineCharging" xml:space="preserve"><value>ที่ชาร์จส่งพลังงาน {0} ไปยังแบตเตอรี่</value></data>
+  <data name="PFLinePluggedIn" xml:space="preserve"><value>เสียบที่ชาร์จอยู่ และแบตเตอรี่ไม่ได้รับการชาร์จ</value></data>
+  <data name="PFLineOnBattery" xml:space="preserve"><value>แบตเตอรี่ส่งพลังงาน {0} ไปยังแล็ปท็อป</value></data>
+  <data name="PFLineNoBattery" xml:space="preserve"><value>พีซีเครื่องนี้ไม่มีแบตเตอรี่ จึงไม่มีการไหลของพลังงานให้แสดง</value></data>
+  <data name="PFSystemNotReported" xml:space="preserve"><value>แล็ปท็อปเครื่องนี้ไม่ได้รายงานกำลังไฟที่จ่ายให้ตัวเครื่อง</value></data>
+  <data name="PFBatteryNotReported" xml:space="preserve"><value>แบตเตอรี่ไม่ได้รายงานกำลังไฟของตัวเอง</value></data>
+  <data name="PFTimeLeft" xml:space="preserve"><value>เหลือเวลา {0} บนแบตเตอรี่</value></data>
+  <data name="PFStateSimulated" xml:space="preserve"><value>การไหลของพลังงานจำลอง</value></data>
+  <data name="PFLineSimulated" xml:space="preserve"><value>กำลังแสดงค่าแบตเตอรี่จำลอง ปิดการจำลองในการตั้งค่าเพื่อดูข้อมูลสดจากฮาร์ดแวร์</value></data>
+  <data name="PFStateTelemetryUnavailable" xml:space="preserve"><value>อ่านค่าพลังงานไม่ได้</value></data>
+  <data name="PFLineTelemetryUnavailable" xml:space="preserve"><value>แล็ปท็อปเครื่องนี้รายงานว่ามีแบตเตอรี่ แต่ฮาร์ดแวร์ไม่รายงานทั้งพลังงานแบตเตอรี่และพลังงานระบบ</value></data>
+  <data name="PFActionRefresh" xml:space="preserve"><value>รีเฟรช</value></data>
+  <data name="PFActionRefreshHelp" xml:space="preserve"><value>อ่านข้อมูลแบตเตอรี่และการไหลของพลังงานปัจจุบันอีกครั้ง</value></data>
+  <data name="PFActionOpenCharging" xml:space="preserve"><value>การตั้งค่าการชาร์จ</value></data>
+  <data name="PFActionOpenChargingHelp" xml:space="preserve"><value>เปิดหน้าการชาร์จเพื่อปรับขีดจำกัดการชาร์จ</value></data>
+  <data name="PFActionOpenHistory" xml:space="preserve"><value>ดูประวัติ</value></data>
+  <data name="PFActionOpenHistoryHelp" xml:space="preserve"><value>เปิดหน้าประวัติเพื่อดูการใช้แบตเตอรี่ล่าสุด</value></data>
+  <data name="PFActionOpenSettings" xml:space="preserve"><value>เปิดการตั้งค่า</value></data>
+  <data name="PFActionOpenSettingsHelp" xml:space="preserve"><value>เปิดการตั้งค่าเพื่อจัดการตัวเลือกการจำลองและข้อมูล</value></data>
+  <data name="PFDisabledBusy" xml:space="preserve"><value>รอให้การอ่านค่าปัจจุบันเสร็จสิ้น</value></data>
+  <data name="HeatSwitchHeader" xml:space="preserve"><value>ผ่อนการชาร์จเมื่อแบตเตอรี่ร้อน</value></data>
+  <data name="HeatNow" xml:space="preserve"><value>แบตเตอรี่ตอนนี้ {0} · ทำงานเมื่อสูงกว่า {1} · กลับสู่ปกติที่ {2}</value></data>
+  <data name="HeatNoReading" xml:space="preserve"><value>แล็ปท็อปเครื่องนี้ไม่ได้รายงานอุณหภูมิแบตเตอรี่ จึงไม่สามารถใช้การป้องกันความร้อนที่นี่ได้</value></data>
+  <data name="HeatThresholdTitle" xml:space="preserve"><value>เกณฑ์อุณหภูมิ</value></data>
+  <data name="HeatThresholdRange" xml:space="preserve"><value>30 ถึง 60 °C</value></data>
+  <data name="HeatWhatTitle" xml:space="preserve"><value>สิ่งที่ทำบนแล็ปท็อปเครื่องนี้</value></data>
+  <data name="HeatBehPause" xml:space="preserve"><value>ขณะที่กำลังชาร์จเต็มชั่วคราวและแบตเตอรี่ร้อนเกินเกณฑ์ติดต่อกันสองรอบการตรวจสอบ ระบบจะยุติการชาร์จเต็มชั่วคราวก่อนกำหนด ใส่ขีดจำกัดการชาร์จกลับให้ และแจ้งให้คุณทราบ โดยจะไม่หยุดพักการชาร์จและไม่เปลี่ยนแปลงอย่างอื่น</value></data>
+  <data name="HeatBehTopUp" xml:space="preserve"><value>ขณะที่กำลังชาร์จเต็มชั่วคราวและแบตเตอรี่ร้อนเกินเกณฑ์ติดต่อกันสองรอบการตรวจสอบ ระบบจะยุติการชาร์จเต็มชั่วคราวก่อนกำหนด ใส่ขีดจำกัดการชาร์จกลับให้ และแจ้งให้คุณทราบ แล็ปท็อปเครื่องนี้ไม่สามารถหยุดพักการชาร์จได้ แอปจึงไม่อ้างว่าทำได้ และจะไม่ทำอย่างอื่น</value></data>
+  <data name="HeatBehMonitor" xml:space="preserve"><value>แอปไม่สามารถเปลี่ยนขีดจำกัดการชาร์จบนแล็ปท็อปเครื่องนี้ได้ จึงทำได้เพียงแสดงอุณหภูมิและเตือนคุณเท่านั้น</value></data>
+  <data name="HeatEndTopUpSwitch.Header" xml:space="preserve"><value>ยุติการชาร์จเต็มชั่วคราวก่อนกำหนดเมื่อแบตเตอรี่อุ่น</value></data>
+  <data name="ToastTopUpHotTitle" xml:space="preserve"><value>ยุติการชาร์จเต็มชั่วคราวก่อนกำหนดเนื่องจากแบตเตอรี่อุ่น</value></data>
+  <data name="ToastTopUpHotText" xml:space="preserve"><value>ขีดจำกัด {0}% ของคุณกลับมาทำงานแล้ว</value></data>
+  <data name="HeatNotActive" xml:space="preserve"><value>นี่คือการทำงานอัตโนมัติเพียงอย่างเดียว นอกเหนือจากช่วงชาร์จเต็มชั่วคราว แอปจะแสดงเฉพาะอุณหภูมิและเก็บเกณฑ์ของคุณไว้</value></data>
+  <data name="HeatScaleNow" xml:space="preserve"><value>ตอนนี้ {0}</value></data>
+  <data name="HeatScaleThreshold" xml:space="preserve"><value>เกณฑ์ {0}</value></data>
+  <data name="HeatScaleAria" xml:space="preserve"><value>มาตรวัดอุณหภูมิตั้งแต่ 20 ถึง 60 องศา แบตเตอรี่อยู่ที่ {0} เกณฑ์อยู่ที่ {1}</value></data>
+  <data name="HeatUnknown" xml:space="preserve"><value>ไม่ทราบ</value></data>
+  <data name="HistoryRangeDay" xml:space="preserve"><value>24 ชั่วโมงที่ผ่านมา</value></data>
+  <data name="HistoryRangeWeek" xml:space="preserve"><value>7 วันที่ผ่านมา</value></data>
+  <data name="HistoryRangeMonth" xml:space="preserve"><value>30 วันที่ผ่านมา</value></data>
+  <data name="HistoryLevelTitle" xml:space="preserve"><value>ระดับการชาร์จ</value></data>
+  <data name="HistoryWattsTitle" xml:space="preserve"><value>กำลังไฟแบตเตอรี่</value></data>
+  <data name="HistoryHealthTitle" xml:space="preserve"><value>สุขภาพแบตเตอรี่</value></data>
+  <data name="HistoryShowTable" xml:space="preserve"><value>แสดงเป็นตาราง</value></data>
+  <data name="HistoryShowChart" xml:space="preserve"><value>แสดงเป็นแผนภูมิ</value></data>
+  <data name="HistoryNoData" xml:space="preserve"><value>ยังไม่มีการบันทึกข้อมูลในช่วงเวลานี้ แอปจะบันทึกทุกหนึ่งนาทีขณะที่ทำงานอยู่</value></data>
+  <data name="HistoryNoWatts" xml:space="preserve"><value>แล็ปท็อปเครื่องนี้ไม่ได้รายงานกำลังไฟแบตเตอรี่ จึงไม่มีข้อมูลสำหรับสร้างแผนภูมิ</value></data>
+  <data name="HistoryNoHealth" xml:space="preserve"><value>ยังไม่มีการบันทึกค่าสุขภาพแบตเตอรี่ ระบบจะบันทึกวันละหนึ่งครั้งเมื่อแล็ปท็อปรายงานค่า</value></data>
+  <data name="HistoryStartedNote" xml:space="preserve"><value>ประวัติเริ่มตั้งแต่ {0} ช่วงเวลาก่อนหน้านั้นจะว่าง</value></data>
+  <data name="HistorySimulatedNote" xml:space="preserve"><value>ข้อมูลตัวอย่างสำหรับแบตเตอรี่จำลอง ไม่ได้บันทึกไว้</value></data>
+  <data name="HistoryLevelSummary" xml:space="preserve"><value>ระดับการชาร์จ {0} ล่าสุด {1} ต่ำสุด {2} สูงสุด {3}</value></data>
+  <data name="HistoryWattsSummary" xml:space="preserve"><value>กำลังไฟแบตเตอรี่ {0} ล่าสุด {1} ต่ำสุด {2} สูงสุด {3} มากกว่าศูนย์คือกำลังชาร์จ ต่ำกว่าศูนย์คือกำลังจ่ายไฟให้แล็ปท็อป</value></data>
+  <data name="HistoryHealthSummary" xml:space="preserve"><value>สุขภาพแบตเตอรี่ตั้งแต่ {0}: {1} ตอนนี้ {2} เปลี่ยนแปลง {3} จุด{4}</value></data>
+  <data name="HistoryHealthSingle" xml:space="preserve"><value>สุขภาพแบตเตอรี่: {0} เมื่อ {1} ต้องมีข้อมูลอย่างน้อยสองวันจึงจะเห็นแนวโน้ม</value></data>
+  <data name="HistoryHealthNote" xml:space="preserve"><value>สุขภาพคือค่าประมาณจากตัวแบตเตอรี่เอง: ความจุเมื่อชาร์จเต็มเทียบกับความจุตามออกแบบ แผนภูมิใช้สเกลเต็ม 0 ถึง 100 โดยตั้งใจ เพื่อให้การเสื่อมเล็กน้อยดูเป็นเพียงส่วนเล็กน้อย การขึ้นลงเล็กน้อยถือเป็นเรื่องปกติ</value></data>
+  <data name="HistoryCyclesPart" xml:space="preserve"><value>, {0} รอบ</value></data>
+  <data name="HistoryColTime" xml:space="preserve"><value>เวลา</value></data>
+  <data name="HistoryColDate" xml:space="preserve"><value>วันที่</value></data>
+  <data name="HistoryColAverage" xml:space="preserve"><value>เฉลี่ย</value></data>
+  <data name="HistoryColLowest" xml:space="preserve"><value>ต่ำสุด</value></data>
+  <data name="HistoryColHighest" xml:space="preserve"><value>สูงสุด</value></data>
+  <data name="HistoryColHealth" xml:space="preserve"><value>สุขภาพ</value></data>
+  <data name="HistoryColCycles" xml:space="preserve"><value>รอบ</value></data>
+  <data name="HistoryCharging" xml:space="preserve"><value>กำลังชาร์จ</value></data>
+  <data name="HistoryDischarging" xml:space="preserve"><value>กำลังคายประจุ</value></data>
+  <data name="HistoryTableName" xml:space="preserve"><value>{0} ในรูปแบบตาราง</value></data>
+  <data name="PpmCardTitle.Text" xml:space="preserve"><value>แผนการใช้พลังงาน</value></data>
+  <data name="PpmCardText.Text" xml:space="preserve"><value>Battery Care Portal ดูแลเรื่องการชาร์จ ส่วน Power Plan Manager ดูแลแผนการใช้พลังงานและพัดลม</value></data>
+  <data name="PpmOpen.Content" xml:space="preserve"><value>เปิด Power Plan Manager</value></data>
+  <data name="PpmGet.Content" xml:space="preserve"><value>รับ Power Plan Manager</value></data>
+  <data name="PpmOpenFailed" xml:space="preserve"><value>ไม่สามารถเปิด Power Plan Manager ได้ {0}</value></data>
+  <data name="SettingsWelcomeAgain.Content" xml:space="preserve"><value>แสดงหน้าต้อนรับอีกครั้ง</value></data>
+  <data name="WelcomeHelloTitle" xml:space="preserve"><value>สวัสดี ยินดีต้อนรับสู่ Battery Care Portal</value></data>
+  <data name="WelcomeWhyBody" xml:space="preserve"><value>การรักษาระดับแบตเตอรี่ให้ต่ำกว่า 100% เป็นส่วนใหญ่ของวันช่วยชะลอการเสื่อม เพื่อให้ใช้งานได้นานขึ้น ไม่มีการเปลี่ยนแปลงใดๆ จนกว่าคุณจะเลือก</value></data>
+  <data name="WelcomeLimitTitle" xml:space="preserve"><value>เลือกขีดจำกัดการชาร์จ</value></data>
+  <data name="WelcomeLimitTitleOff" xml:space="preserve"><value>เกี่ยวกับขีดจำกัดการชาร์จ</value></data>
+  <data name="WelcomeLimitBody" xml:space="preserve"><value>80% เป็นตัวเลือกที่ดีสำหรับการใช้งานทุกวัน: แบตเตอรี่ไม่เต็มจนเกินไปแต่ยังมีไฟเหลือเฟือให้ใช้งาน คุณเปลี่ยนได้ทุกเมื่อ และชาร์จเต็ม 100% ได้เมื่อต้องการไฟเพิ่ม</value></data>
+  <data name="WelcomeLimitBodyOff" xml:space="preserve"><value>ขณะนี้ยังไม่มีขีดจำกัดให้เลือกบนแล็ปท็อปเครื่องนี้ แอปยังคงแสดงแบตเตอรี่และส่งการเตือนให้คุณ</value></data>
+  <data name="WelcomeLimitValue" xml:space="preserve"><value>{0}%</value></data>
+  <data name="WelcomeLimitValueCaption" xml:space="preserve"><value>ขีดจำกัดที่แอปนี้จะใช้ จะยังไม่มีการตั้งค่าจนกว่าคุณจะกดปุ่ม</value></data>
+  <data name="WelcomeLimitUnavailableTitle" xml:space="preserve"><value>เหตุใดจึงไม่มีปุ่ม</value></data>
+  <data name="WelcomeTrayTitle" xml:space="preserve"><value>พบเราได้ที่ถาดระบบ</value></data>
+  <data name="WelcomeTrayBody" xml:space="preserve"><value>ไอคอนแบตเตอรี่จะอยู่ข้างนาฬิกา คลิกเพื่อดูอย่างรวดเร็ว หรือคลิกขวาเพื่อเปิดเมนู</value></data>
+  <data name="WelcomeTrayIllustration" xml:space="preserve"><value>ภาพประกอบมุมแถบงานพร้อมไอคอน Battery Care Portal ข้างนาฬิกา</value></data>
+  <data name="WelcomeCrashLine" xml:space="preserve"><value>ส่งรายงานข้อขัดข้องเพื่อช่วยให้แก้ไขปัญหาได้เร็วขึ้น รายงานจะไม่รวมไฟล์หรือชื่อของคุณ</value></data>
+  <data name="WelcomeCrashLinkName" xml:space="preserve"><value>สิ่งที่ถูกส่งในรายงานข้อขัดข้อง</value></data>
+  <data name="WelcomeCrashSent" xml:space="preserve"><value>สิ่งที่ส่ง: รายงานทางเทคนิคของสิ่งที่ผิดพลาด พร้อมเวอร์ชันของแอปและ Windows</value></data>
+  <data name="WelcomeCrashNotSent" xml:space="preserve"><value>สิ่งที่ไม่เคยส่ง: ไฟล์ของคุณ ชื่อไฟล์หรือโฟลเดอร์ ชื่อหรือบัญชีของคุณ หรือที่อยู่ IP ของคุณ</value></data>
+  <data name="WelcomeCrashRetention" xml:space="preserve"><value>รายงานจะถูกเก็บไว้ 90 วัน ปิดได้ด้วยสวิตช์ตอนนี้หรือภายหลังในการตั้งค่า</value></data>
+  <data name="WelcomeCrashPrivacy" xml:space="preserve"><value>อ่านหน้าความเป็นส่วนตัว</value></data>  <data name="WelcomeStartupText" xml:space="preserve"><value>เปิดในถาดระบบเมื่อคุณลงชื่อเข้าใช้ ปิดอยู่จนกว่าคุณจะเปิด</value></data>
+  <data name="WelcomeRemindersTitle" xml:space="preserve"><value>การเตือน</value></data>
+  <data name="WelcomeRemindersText" xml:space="preserve"><value>ถึงขีดจำกัดแล้ว เสียบปลั๊กเมื่อแบตต่ำ ชาร์จเต็มชั่วคราวเสร็จสิ้น เลือกได้ในการตั้งค่า</value></data>
+  <data name="WelcomeFreeLine" xml:space="preserve"><value>ทุกอย่างในแอปใช้งานได้ฟรี</value></data>  <data name="WelcomeMoreBelow" xml:space="preserve"><value>มีเพิ่มเติมด้านล่าง</value></data>
+  <data name="FirstRunSkip" xml:space="preserve"><value>ข้ามไปก่อน</value></data>
+  <data name="FirstRunRecommended" xml:space="preserve"><value>เริ่มด้วยการตั้งค่าที่แนะนำ</value></data>
+  <data name="FirstRunWindowTitle" xml:space="preserve"><value>ยินดีต้อนรับสู่ Battery Care Portal</value></data>
+  <data name="FirstRunPrefsTitle" xml:space="preserve"><value>ทำให้เป็นของคุณ</value></data>
+  <data name="FirstRunTrayText" xml:space="preserve"><value>Battery Care Portal อยู่ในถาดระบบข้างนาฬิกา หากไม่เห็นไอคอนแบตเตอรี่ ให้เปิดลูกศรไอคอนที่ซ่อนอยู่ คลิกเพื่อเปิดหน้าต่างด่วน หรือคลิกขวาเพื่อเปิดเมนู</value></data>
+  <data name="FirstRunFreeText" xml:space="preserve"><value>ทุกอย่างในแอปฟรี ไม่มีอะไรต้องซื้อและไม่มีอะไรต้องปลดล็อก</value></data>
+  <data name="FirstRunBack" xml:space="preserve"><value>ย้อนกลับ</value></data>
+  <data name="FirstRunNext" xml:space="preserve"><value>ถัดไป</value></data>
+  <data name="FirstRunDone" xml:space="preserve"><value>เสร็จแล้ว</value></data>
+  <data name="FirstRunStepOf" xml:space="preserve"><value>ขั้นตอนที่ {0} จาก {1}</value></data>
+  <data name="FirstRunWelcomeTitle" xml:space="preserve"><value>ยินดีต้อนรับสู่ Battery Care Portal</value></data>
+  <data name="FirstRunWelcomeText" xml:space="preserve"><value>แอปนี้ช่วยดูแลสุขภาพแบตเตอรี่ของแล็ปท็อป สามารถคงการชาร์จไว้ที่ระดับต่ำลง เตือนเมื่อควรถอดปลั๊ก และแสดงสถานะแบตเตอรี่ ไม่มีการเปลี่ยนแปลงใดๆ จนกว่าคุณจะเลือก และคุณสามารถข้ามขั้นตอนใดก็ได้</value></data>
+  <data name="FirstRunCheckTitle" xml:space="preserve"><value>แล็ปท็อปของคุณ</value></data>
+  <data name="FirstRunChecking" xml:space="preserve"><value>กำลังตรวจสอบสิ่งที่แล็ปท็อปของคุณรองรับ ไม่มีการเปลี่ยนแปลงใดๆ</value></data>
+  <data name="FirstRunActionOfferChargeLimit" xml:space="preserve"><value>ข่าวดี: ขีดจำกัดการชาร์จใช้งานได้บนแล็ปท็อปเครื่องนี้ ขั้นตอนถัดไปจะให้คุณเปิดใช้งาน</value></data>
+  <data name="FirstRunActionPowerPlanManagerOwnsCharging" xml:space="preserve"><value>ขีดจำกัดการชาร์จใช้งานได้บนแล็ปท็อปเครื่องนี้ แต่ Power Plan Manager กำลังจัดการการชาร์จอยู่แล้ว ควรมีเพียงแอปเดียวที่ตั้งขีดจำกัด แอปนี้จึงปล่อยให้ Power Plan Manager เป็นผู้จัดการ</value></data>
+  <data name="FirstRunActionInstallMakerDriver" xml:space="preserve"><value>ขาดอีกหนึ่งขั้นตอน: ไม่พบซอฟต์แวร์หรือไดรเวอร์แบตเตอรี่ของผู้ผลิต โปรดติดตั้งจากผู้ผลิตแล็ปท็อปหรือ Windows Update แล้วใช้ «ตรวจสอบอีกครั้ง» ในหน้าภาพรวม ระหว่างนั้นแอปจะแสดงแบตเตอรี่และส่งการเตือนให้คุณ</value></data>
+  <data name="FirstRunActionDriverNotAnswering" xml:space="preserve"><value>ไดรเวอร์ของผู้ผลิตไม่ตอบสนอง ใช้ «ตรวจสอบอีกครั้ง» ในหน้าภาพรวมในอีกสักครู่ หากยังไม่ได้ผล ให้รีสตาร์ตแล็ปท็อป ระหว่างนี้แอปจะแสดงแบตเตอรี่และส่งการเตือน</value></data>
+  <data name="FirstRunActionCheckIncomplete" xml:space="preserve"><value>ครั้งนี้แอปตรวจสอบไม่สำเร็จ ใช้ «ตรวจสอบอีกครั้ง» ในหน้าภาพรวมในอีกสักครู่ หากยังไม่ได้ผล ให้รีสตาร์ตแล็ปท็อป ระหว่างนี้แอปจะแสดงแบตเตอรี่และส่งการเตือน</value></data>
+  <data name="FirstRunActionConsiderBetaTesting" xml:space="preserve"><value>แล็ปท็อปของคุณอยู่ในรายการทดสอบของเรา ขีดจำกัดการชาร์จจึงยังคงปิดอยู่ก่อน คุณสามารถช่วยทดสอบได้ในการตั้งค่า ระหว่างนั้นแอปจะแสดงแบตเตอรี่และส่งการเตือนให้คุณ</value></data>
+  <data name="FirstRunActionUseReminders" xml:space="preserve"><value>แล็ปท็อปเครื่องนี้ไม่มีขีดจำกัดการชาร์จที่แอปใช้งานได้ แอปจะแสดงแบตเตอรี่และเตือนให้คุณถอดปลั๊ก</value></data>
+  <data name="FirstRunActionNothingToDo" xml:space="preserve"><value>ไม่พบแบตเตอรี่ จึงไม่มีอะไรให้ดูแลบนอุปกรณ์นี้</value></data>
+  <data name="FirstRunLimitTitle" xml:space="preserve"><value>เปิดขีดจำกัดการชาร์จไหม</value></data>
+  <data name="FirstRunLimitText" xml:space="preserve"><value>แล็ปท็อปจะรักษาขีดจำกัดไว้เองแม้ปิดแอปนี้ คุณชาร์จเต็มถึง 100% ได้ทุกเมื่อ และ «กู้คืนค่าเริ่มต้นของแล็ปท็อป» พร้อมใช้งานเสมอ Windows อาจขออนุญาต</value></data>
+  <data name="FirstRunLimitTurnOn" xml:space="preserve"><value>เปิดขีดจำกัดการชาร์จ</value></data>
+  <data name="FirstRunLimitDone" xml:space="preserve"><value>เปิดขีดจำกัดการชาร์จแล้ว</value></data>
+  <data name="FirstRunLimitNotDone" xml:space="preserve"><value>ไม่ได้เปลี่ยนขีดจำกัด {0} คุณสามารถลองอีกครั้งในหน้าการชาร์จ</value></data>
+  <data name="FirstRunLimitNotDoneNoReason" xml:space="preserve"><value>ไม่ได้เปลี่ยนขีดจำกัด คุณสามารถลองอีกครั้งในหน้าการชาร์จ</value></data>
+  <data name="FirstRunPpmTitle" xml:space="preserve"><value>Power Plan Manager</value></data>
+  <data name="FirstRunPpmText" xml:space="preserve"><value>ติดตั้ง Power Plan Manager อยู่และเปิดการดูแลแบตเตอรี่ไว้ จึงเป็นตัวตั้งขีดจำกัดการชาร์จ Battery Care Portal จะไม่เขียนขีดจำกัดตราบใดที่แอปนั้นยังจัดการอยู่ คุณสามารถปิดได้ใน Power Plan Manager หากต้องการให้แอปนี้ดูแลแทน</value></data>
+  <data name="FirstRunStartupTitle" xml:space="preserve"><value>เริ่มพร้อม Windows ไหม</value></data>
+  <data name="FirstRunStartupText" xml:space="preserve"><value>เริ่มในถาดระบบเมื่อคุณลงชื่อเข้าใช้ เพื่อดูแลการเตือนและขีดจำกัดการชาร์จ ตัวเลือกนี้จะปิดอยู่จนกว่าคุณจะเปิด</value></data>
+  <data name="FirstRunStartupSwitch" xml:space="preserve"><value>เริ่มพร้อม Windows</value></data>
+  <data name="FirstRunStartupCheckRun" xml:space="preserve"><value>นี่เป็นการรันเพื่อตรวจสอบ จึงไม่เปลี่ยน «เริ่มพร้อม Windows» ที่นี่</value></data>
+  <data name="FirstRunStartupBlocked" xml:space="preserve"><value>Windows ปิดตัวเลือกนี้ไว้ในการตั้งค่าการเริ่มต้น จึงไม่สามารถเปิดจากที่นี่ได้</value></data>
+  <data name="FirstRunStartupFailed" xml:space="preserve"><value>ไม่สามารถเปิดการเริ่มพร้อม Windows ได้ {0}</value></data>
+  <data name="FirstRunNotifyTitle" xml:space="preserve"><value>การแจ้งเตือน</value></data>
+  <data name="FirstRunNotifyText" xml:space="preserve"><value>เลือกการเตือนที่คุณต้องการ การแจ้งเตือนจะไม่มีเสียง</value></data>
+  <data name="FirstRunNotifyLimit" xml:space="preserve"><value>ถึงขีดจำกัดแล้ว</value></data>
+  <data name="FirstRunNotifyPlugIn" xml:space="preserve"><value>เสียบปลั๊กเมื่อแบตเตอรี่ต่ำ</value></data>
+  <data name="FirstRunNotifyTopUp" xml:space="preserve"><value>ชาร์จเต็มชั่วคราวเสร็จสิ้น</value></data>
+  <data name="FirstRunCrashTitle" xml:space="preserve"><value>รายงานข้อขัดข้อง</value></data>
+  <data name="FirstRunCrashText" xml:space="preserve"><value>ส่งรายงานข้อขัดข้องแบบไม่ระบุตัวตนเพื่อช่วยให้แก้ไขปัญหาได้เร็วขึ้น ไม่มีการส่งข้อมูลส่วนตัว และคุณปิดได้ทุกเมื่อ</value></data>
+  <data name="FirstRunCrashSwitch" xml:space="preserve"><value>ส่งรายงานข้อขัดข้องแบบไม่ระบุตัวตน</value></data>
+  <data name="FirstRunFinishTitle" xml:space="preserve"><value>พร้อมใช้งานแล้ว</value></data>
+  <data name="FirstRunFinishText" xml:space="preserve"><value>พบแอปได้ในถาดระบบทุกเมื่อ คุณสามารถเปลี่ยนทุกอย่างได้ในการตั้งค่า และ «แสดงหน้าต้อนรับอีกครั้ง» ก็อยู่ที่นั่นเช่นกัน</value></data>
+  <data name="SettingsAboutTitle.Text" xml:space="preserve"><value>เกี่ยวกับ</value></data>
+  <data name="SettingsAboutVersion" xml:space="preserve"><value>เวอร์ชัน {0}</value></data>
+  <data name="SettingsAboutLicence" xml:space="preserve"><value>ฟรี — รวมทุกฟีเจอร์</value></data>
+  <data name="SettingsAboutCopy" xml:space="preserve"><value>คัดลอก</value></data>
+  <data name="SettingsAboutCopyName" xml:space="preserve"><value>คัดลอกเวอร์ชัน</value></data>
+  <data name="SettingsAboutWhatsNew" xml:space="preserve"><value>มีอะไรใหม่</value></data>
+  <data name="SettingsAboutEmail" xml:space="preserve"><value>ส่งอีเมลถึงเรา</value></data>
+  <data name="SettingsAboutFeedback" xml:space="preserve"><value>ส่งความคิดเห็น</value></data>
+  <data name="SettingsAboutPrivacy" xml:space="preserve"><value>นโยบายความเป็นส่วนตัว</value></data>
+  <data name="SettingsAboutDataFolder" xml:space="preserve"><value>เปิดโฟลเดอร์ข้อมูล</value></data>
+  <data name="SettingsAboutFailed" xml:space="preserve"><value>ไม่สามารถเปิดได้ {0}</value></data>
+  <data name="WhatsNewTitle" xml:space="preserve"><value>มีอะไรใหม่</value></data>
+  <data name="WhatsNewHeading" xml:space="preserve"><value>มีอะไรใหม่ใน {0}</value></data>
+  <data name="WhatsNewClose" xml:space="preserve"><value>ปิด</value></data>
+  <data name="WhatsNewShowMe" xml:space="preserve"><value>แสดงให้ดู</value></data>
+  <data name="WhatsNewShowMeNamed" xml:space="preserve"><value>แสดงให้ดู: {0}</value></data>
+  <data name="SettingsAppearanceTitle.Text" xml:space="preserve"><value>รูปลักษณ์</value></data>
+  <data name="AppearanceThemeSystem.Content" xml:space="preserve"><value>ใช้การตั้งค่า Windows</value></data>
+  <data name="AppearanceThemeLight.Content" xml:space="preserve"><value>สว่าง</value></data>
+  <data name="AppearanceThemeDark.Content" xml:space="preserve"><value>มืด</value></data>
+  <data name="AppearanceThemeTitle.Text" xml:space="preserve"><value>ธีม</value></data>
+  <data name="AppearanceThemeDesc.Text" xml:space="preserve"><value>สว่าง มืด หรือตาม Windows</value></data>
+  <data name="AppearanceThemeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ธีม</value></data>
+  <data name="AppearanceAccentWindows.Content" xml:space="preserve"><value>สีเน้นของ Windows</value></data>
+  <data name="AppearanceAccentBlue.Content" xml:space="preserve"><value>น้ำเงิน</value></data>
+  <data name="AppearanceAccentTeal.Content" xml:space="preserve"><value>เขียวอมฟ้า</value></data>
+  <data name="AppearanceAccentGreen.Content" xml:space="preserve"><value>เขียว</value></data>
+  <data name="AppearanceAccentPurple.Content" xml:space="preserve"><value>ม่วง</value></data>
+  <data name="AppearanceAccentOrange.Content" xml:space="preserve"><value>ส้ม</value></data>
+  <data name="AppearanceAccentTitle.Text" xml:space="preserve"><value>สีเน้น</value></data>
+  <data name="AppearanceAccentDesc.Text" xml:space="preserve"><value>ตามสีเน้นของ Windows หรือเลือกสีที่ตั้งไว้</value></data>
+  <data name="AppearanceAccentCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>สีเน้น</value></data>
+  <data name="AppearanceMaterialMica.Content" xml:space="preserve"><value>ไมกา</value></data>
+  <data name="AppearanceMaterialAcrylic.Content" xml:space="preserve"><value>อะคริลิก</value></data>
+  <data name="AppearanceMaterialSolid.Content" xml:space="preserve"><value>ทึบ</value></data>
+  <data name="AppearanceMaterialTitle.Text" xml:space="preserve"><value>วัสดุของหน้าต่าง</value></data>
+  <data name="AppearanceMaterialDesc.Text" xml:space="preserve"><value>สิ่งที่แสดงอยู่ด้านหลังแอป จะใช้แบบทึบเมื่อปิดความโปร่งใส</value></data>
+  <data name="AppearanceMaterialCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>วัสดุของหน้าต่าง</value></data>
+  <data name="AppearanceCornersRounded.Content" xml:space="preserve"><value>โค้งมน</value></data>
+  <data name="AppearanceCornersSquare.Content" xml:space="preserve"><value>เหลี่ยม</value></data>
+  <data name="AppearanceCornersExtraRound.Content" xml:space="preserve"><value>โค้งมนมาก</value></data>
+  <data name="AppearanceCornersTitle.Text" xml:space="preserve"><value>มุม</value></data>
+  <data name="AppearanceCornersDesc.Text" xml:space="preserve"><value>ความโค้งมนของการ์ดและตัวควบคุม</value></data>
+  <data name="AppearanceCornersCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>มุม</value></data>
+  <data name="AppearanceDensityStandard.Content" xml:space="preserve"><value>มาตรฐาน</value></data>
+  <data name="AppearanceDensityCompact.Content" xml:space="preserve"><value>กะทัดรัด</value></data>
+  <data name="AppearanceDensityTitle.Text" xml:space="preserve"><value>ความหนาแน่น</value></data>
+  <data name="AppearanceDensityDesc.Text" xml:space="preserve"><value>แบบกะทัดรัดแสดงข้อมูลบนหน้าจอได้มากขึ้น</value></data>
+  <data name="AppearanceDensityCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ความหนาแน่น</value></data>
+  <data name="AppearanceTextSizeStandard.Content" xml:space="preserve"><value>มาตรฐาน (100%)</value></data>
+  <data name="AppearanceTextSizeLarger.Content" xml:space="preserve"><value>ใหญ่ขึ้น (115%)</value></data>
+  <data name="AppearanceTextSizeLargest.Content" xml:space="preserve"><value>ใหญ่ที่สุด (130%)</value></data>
+  <data name="AppearanceTextSizeTitle.Text" xml:space="preserve"><value>ขนาดข้อความ</value></data>
+  <data name="AppearanceTextSizeDesc.Text" xml:space="preserve"><value>เพิ่มอีกหนึ่งขั้นบนการตั้งค่าขนาดข้อความของ Windows</value></data>
+  <data name="AppearanceTextSizeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ขนาดข้อความ</value></data>
+  <data name="AppearanceMotionFollowWindows.Content" xml:space="preserve"><value>ตาม Windows</value></data>
+  <data name="AppearanceMotionReduced.Content" xml:space="preserve"><value>ลดลง</value></data>
+  <data name="AppearanceMotionOff.Content" xml:space="preserve"><value>ปิด</value></data>
+  <data name="AppearanceMotionTitle.Text" xml:space="preserve"><value>การเคลื่อนไหว</value></data>
+  <data name="AppearanceMotionDesc.Text" xml:space="preserve"><value>ลดลงจะคงไว้เฉพาะการเฟด ส่วนปิดจะปิดแอนิเมชันเสริมทั้งหมด</value></data>
+  <data name="AppearanceMotionCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>การเคลื่อนไหว</value></data>
+  <data name="SettingsAppearanceReset.Content" xml:space="preserve"><value>รีเซ็ตรูปลักษณ์</value></data>
+  <data name="SettingsAppearanceFailed" xml:space="preserve"><value>ไม่สามารถบันทึกรูปลักษณ์ได้: {0}</value></data>
+  <data name="ChargeValueSlider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ขีดจำกัดการชาร์จ</value></data>
+  <data name="ChargeValueCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ขีดจำกัดการชาร์จ</value></data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ลดขีดจำกัดอุณหภูมิ</value></data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ลดขีดจำกัดอุณหภูมิ</value></data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>เพิ่มขีดจำกัดอุณหภูมิ</value></data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เพิ่มขีดจำกัดอุณหภูมิ</value></data>
+  <data name="TrayOpenApp" xml:space="preserve"><value>เปิดแอป</value></data>
+  <data name="TrayExit" xml:space="preserve"><value>ออก</value></data>
+  <data name="TrayEditWidgets" xml:space="preserve"><value>แก้ไขวิดเจ็ต</value></data>
+  <data name="TrayDoneEditing" xml:space="preserve"><value>แก้ไขเสร็จสิ้น</value></data>
+  <data name="TrayTileBattery" xml:space="preserve"><value>แบตเตอรี่</value></data>
+  <data name="TrayTileTopUp" xml:space="preserve"><value>ชาร์จเต็มชั่วคราว</value></data>
+  <data name="TrayTileHeat" xml:space="preserve"><value>การป้องกันความร้อน</value></data>
+  <data name="TrayTileHealth" xml:space="preserve"><value>สุขภาพแบตเตอรี่</value></data>
+  <data name="TrayStateCharging" xml:space="preserve"><value>กำลังชาร์จ</value></data>
+  <data name="TrayStatePlugged" xml:space="preserve"><value>เสียบปลั๊กอยู่</value></data>
+  <data name="TrayStateBattery" xml:space="preserve"><value>ใช้แบตเตอรี่</value></data>
+  <data name="TrayHeaderHolding" xml:space="preserve"><value>คงระดับที่ {0}% · เปิดขีดจำกัดการชาร์จ</value></data>
+  <data name="TrayHeaderCharging" xml:space="preserve"><value>กำลังชาร์จถึง {0}% · เปิดขีดจำกัดการชาร์จ</value></data>
+  <data name="TrayHeaderOn" xml:space="preserve"><value>{0} · เปิดขีดจำกัดการชาร์จ</value></data>
+  <data name="TrayHeaderOff" xml:space="preserve"><value>{0} · ปิดขีดจำกัดการชาร์จ</value></data>
+  <data name="TrayHeaderTopUp" xml:space="preserve"><value>{0} · กำลังชาร์จเต็มชั่วคราว</value></data>
+  <data name="TrayValueOff" xml:space="preserve"><value>ปิด</value></data>
+  <data name="TrayTopUpRunning" xml:space="preserve"><value>กำลังทำงาน</value></data>
+  <data name="TrayTopUpReady" xml:space="preserve"><value>พร้อม</value></data>
+  <data name="TrayHeatOn" xml:space="preserve"><value>เปิดการป้องกัน</value></data>
+  <data name="TrayHeatOff" xml:space="preserve"><value>ปิดการป้องกัน</value></data>
+  <data name="TrayHeatHot" xml:space="preserve"><value>อุ่นเกินไป</value></data>
+  <data name="TrayHealthCycles" xml:space="preserve"><value>{0} รอบการชาร์จ</value></data>
+  <data name="TrayShowTile" xml:space="preserve"><value>แสดง {0}</value></data>
+  <data name="ChargeLimitSlider_HelpText" xml:space="preserve">
+    <value>จำกัดการชาร์จให้ต่ำกว่า 100% บนแล็ปท็อปที่รองรับเพื่อลดการเสื่อมของแบตเตอรี่</value>
+  </data>
+  <data name="ChargeLimitSlider_Tooltip" xml:space="preserve">
+    <value>ตั้งค่าขีดจำกัดการชาร์จแบตเตอรี่สูงสุด (20–100%)</value>
+  </data>
+  <data name="HealthChart_HelpText" xml:space="preserve">
+    <value>เปรียบเทียบความจุเมื่อชาร์จเต็มในปัจจุบันกับความจุตามออกแบบจากโรงงาน</value>
+  </data>
+  <data name="HealthChart_Tooltip" xml:space="preserve">
+    <value>ดูประวัติความจุแบตเตอรี่ตามช่วงเวลา</value>
+  </data>
+  <data name="Settings_DefaultChargeLimit_Description" xml:space="preserve">
+    <value>เปอร์เซ็นต์การชาร์จสูงสุดเป้าหมาย</value>
+  </data>
+  <data name="Settings_DefaultChargeLimit_DisplayName" xml:space="preserve">
+    <value>ขีดจำกัดการชาร์จเริ่มต้น (%)</value>
+  </data>
+  <data name="Settings_EnableChargeLimit_Description" xml:space="preserve">
+    <value>จำกัดระดับการชาร์จแบตเตอรี่สูงสุดบนฮาร์ดแวร์ที่รองรับ</value>
+  </data>
+  <data name="Settings_EnableChargeLimit_DisplayName" xml:space="preserve">
+    <value>เปิดใช้งานขีดจำกัดการชาร์จ</value>
+  </data>
+  <data name="Settings_LowBatteryLevel_Description" xml:space="preserve">
+    <value>เกณฑ์เปอร์เซ็นต์สำหรับการแจ้งเตือนแบตเตอรี่ต่ำ</value>
+  </data>
+  <data name="Settings_LowBatteryLevel_DisplayName" xml:space="preserve">
+    <value>คำเตือนแบตเตอรี่ต่ำ (%)</value>
+  </data>
+  <data name="Error_AccessDenied_Message" xml:space="preserve">
+    <value>คุณไม่มีสิทธิ์เข้าถึงไฟล์หรือโฟลเดอร์นี้</value>
+  </data>
+  <data name="Error_AccessDenied_Recovery" xml:space="preserve">
+    <value>ตรวจสอบสิทธิ์ของโฟลเดอร์หรือลงชื่อเข้าใช้ด้วยบัญชีผู้ดูแลระบบ</value>
+  </data>
+  <data name="Error_AccessDenied_Title" xml:space="preserve">
+    <value>การเข้าถึงถูกปฏิเสธ</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Message" xml:space="preserve">
+    <value>เฟิร์มแวร์ของแล็ปท็อปไม่ได้เปิดให้ซอฟต์แวร์ควบคุมขีดจำกัดการชาร์จ</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Recovery" xml:space="preserve">
+    <value>คุณยังสามารถใช้ Battery Care Portal เพื่อติดตามความจุและการเสื่อมสภาพตามเวลาได้</value>
+  </data>
+  <data name="Error_BcLimitUnsupported_Title" xml:space="preserve">
+    <value>ไม่รองรับขีดจำกัดการชาร์จ</value>
+  </data>
+  <data name="Error_DiskFull_Message" xml:space="preserve">
+    <value>มีพื้นที่ว่างบนไดรฟ์ปลายทางไม่เพียงพอที่จะดำเนินการนี้ให้เสร็จสมบูรณ์</value>
+  </data>
+  <data name="Error_DiskFull_Recovery" xml:space="preserve">
+    <value>เพิ่มพื้นที่ว่างบนดิสก์หรือเลือกไดรฟ์อื่น</value>
+  </data>
+  <data name="Error_DiskFull_Title" xml:space="preserve">
+    <value>พื้นที่ดิสก์ไม่เพียงพอ</value>
+  </data>
+  <data name="Error_FileInUse_Message" xml:space="preserve">
+    <value>ขณะนี้มีแอปอื่นกำลังใช้งานไฟล์นี้อยู่</value>
+  </data>
+  <data name="Error_FileInUse_Recovery" xml:space="preserve">
+    <value>ปิดแอปอื่นแล้วลองอีกครั้ง</value>
+  </data>
+  <data name="Error_FileInUse_Title" xml:space="preserve">
+    <value>ไฟล์กำลังถูกใช้งาน</value>
+  </data>
+  <data name="Error_FileNotFound_Message" xml:space="preserve">
+    <value>ไฟล์นี้ถูกย้ายหรือลบไปแล้วตั้งแต่ที่แสดงในรายการครั้งล่าสุด</value>
+  </data>
+  <data name="Error_FileNotFound_Recovery" xml:space="preserve">
+    <value>เรียกดูไปยังตำแหน่งใหม่หรือตรวจสอบในถังรีไซเคิล</value>
+  </data>
+  <data name="Error_FileNotFound_Title" xml:space="preserve">
+    <value>ไม่พบไฟล์</value>
+  </data>
+  <data name="Error_GpuFallback_Message" xml:space="preserve">
+    <value>ไม่พบ GPU ที่เข้ากันได้ การประมวลผลจึงย้อนกลับไปใช้ CPU ของคุณ</value>
+  </data>
+  <data name="Error_GpuFallback_Recovery" xml:space="preserve">
+    <value>ประสิทธิภาพอาจช้าลง อัปเดตไดรเวอร์ GPU หรือเลือกรุ่นที่เล็กลง</value>
+  </data>
+  <data name="Error_GpuFallback_Title" xml:space="preserve">
+    <value>กำลังทำงานบน CPU</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Message" xml:space="preserve">
+    <value>ไม่สามารถอ่านไฟล์การตั้งค่าของคุณได้ และได้กู้คืนกลับเป็นค่าเริ่มต้นแล้ว</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Recovery" xml:space="preserve">
+    <value>ตรวจสอบค่ากำหนดของคุณในการตั้งค่า</value>
+  </data>
+  <data name="Error_SettingsCorrupted_Title" xml:space="preserve">
+    <value>รีเซ็ตการตั้งค่าแล้ว</value>
+  </data>
+  <data name="Shortcut_RefreshBatteryHealth_Tooltip" xml:space="preserve">
+    <value>รีเฟรชสุขภาพแบตเตอรี่ (F5)</value>
+  </data>
+  <data name="ChargeLimitSlider_AutomationName" xml:space="preserve">
+    <value>แถบเลื่อนขีดจำกัดการชาร์จ</value>
+  </data>
+  <data name="HealthChart_AutomationName" xml:space="preserve">
+    <value>แผนภูมิสุขภาพ</value>
+  </data>
+  <data name="TrayOpenAppBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เปิด Battery Care Portal</value></data>
+  <data name="TrayOpenAppBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดหน้าต่างหลักของแอป</value></data>
+  <data name="TrayEditWidgetsBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>แก้ไขวิดเจ็ตถาดระบบ</value></data>
+  <data name="TrayEditWidgetsBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>สลับวิดเจ็ตถาดระบบเข้าสู่โหมดแก้ไข</value></data>
+  <data name="WelcomeActionBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เปิดขีดจำกัดการชาร์จ</value></data>
+  <data name="WelcomeActionBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดขีดจำกัดการชาร์จที่แนะนำ</value></data>
+  <data name="WelcomeCrashLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ดูสิ่งที่ถูกส่ง</value></data>
+  <data name="WelcomeCrashLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>แสดงข้อมูลที่อยู่ในรายงานข้อขัดข้อง</value></data>
+  <data name="WelcomeCrashPrivacyLink.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>อ่านรายละเอียดความเป็นส่วนตัว</value></data>
+  <data name="WelcomeCrashPrivacyLink.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดรายละเอียดความเป็นส่วนตัวของรายงานข้อขัดข้อง</value></data>
+  <data name="WelcomeSkipBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ข้ามหน้าต้อนรับ</value></data>
+  <data name="WelcomeSkipBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ข้ามการตั้งค่าและใช้ค่าเริ่มต้น</value></data>
+  <data name="WelcomeRecommendedBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ใช้การตั้งค่าที่แนะนำ</value></data>
+  <data name="WelcomeRecommendedBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ใช้การตั้งค่าที่แนะนำและเสร็จสิ้นการตั้งค่า</value></data>
+  <data name="WelcomeBackBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ขั้นตอนต้อนรับก่อนหน้า</value></data>
+  <data name="WelcomeBackBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ย้อนกลับไปยังขั้นตอนก่อนหน้า</value></data>
+  <data name="WelcomeNextBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ขั้นตอนต้อนรับถัดไป</value></data>
+  <data name="WelcomeNextBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ไปยังขั้นตอนถัดไป</value></data>
+  <data name="ChargeNoticePutBackTip" xml:space="preserve">
+    <value>เปิดขีดจำกัดการชาร์จกลับมา</value>
+  </data>
+  <data name="ChargeNoticePutBackHelp" xml:space="preserve">
+    <value>ลองตั้งขีดจำกัดการชาร์จของแล็ปท็อปเป็นค่าของแอปอีกครั้ง</value>
+  </data>
+  <data name="ChargeNoticeUseAppTip" xml:space="preserve">
+    <value>ใช้ขีดจำกัดการชาร์จของแอปอีกครั้ง</value>
+  </data>
+  <data name="ChargeNoticeUseAppHelp" xml:space="preserve">
+    <value>ตั้งขีดจำกัดการชาร์จของแล็ปท็อปกลับเป็นค่าของแอป</value>
+  </data>
+  <data name="ChargeNoticeKeepLaptopTip" xml:space="preserve">
+    <value>เก็บขีดจำกัดที่แล็ปท็อปมีอยู่ตอนนี้</value>
+  </data>
+  <data name="ChargeNoticeKeepLaptopHelp" xml:space="preserve">
+    <value>คงขีดจำกัดการชาร์จที่แล็ปท็อปมีอยู่ตอนนี้ ไม่มีการเขียนค่าใดๆ ลงในแล็ปท็อป</value>
+  </data>
+  <data name="ChargeNoticePrimaryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ยืนยันตัวเลือกนี้</value></data>
+  <data name="ChargeNoticePrimaryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ยืนยันตัวเลือกหลักในประกาศนี้</value></data>
+  <data name="ChargeNoticeSecondaryBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เลือกอีกตัวเลือกหนึ่ง</value></data>
+  <data name="ChargeNoticeSecondaryBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เลือกตัวเลือกสำรองในประกาศนี้</value></data>
+  <data name="ChargeApplyValue.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ใช้ขีดจำกัดการชาร์จที่พิมพ์ไว้</value></data>
+  <data name="ChargeApplyValue.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ใช้ขีดจำกัดการชาร์จที่คุณพิมพ์ไว้</value></data>
+  <data name="ChargeTopUpButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ชาร์จถึง 100% หนึ่งครั้ง</value></data>
+  <data name="ChargeTopUpButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ชาร์จให้เต็มหนึ่งครั้ง แล้วกู้คืนขีดจำกัดกลับมา</value></data>
+  <data name="ChargeTopUpStop.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>หยุดชาร์จเต็มตอนนี้</value></data>
+  <data name="ChargeTopUpStop.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ยุติการชาร์จเต็มชั่วคราวและใส่ขีดจำกัดกลับ</value></data>
+  <data name="ChargeRestoreButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>กู้คืนค่าเริ่มต้นของแล็ปท็อป</value></data>
+  <data name="ChargeRestoreButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>คืนค่าการตั้งค่าการชาร์จเดิมกลับมา</value></data>
+  <data name="ChargeResetButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>รีเซ็ตสถานะแอปที่บันทึกไว้</value></data>
+  <data name="ChargeResetButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปลี่ยนชื่อไฟล์สถานะที่บันทึกไว้ ไม่มีการลบอะไร</value></data>
+  <data name="HeatLess.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ลดขีดจำกัดอุณหภูมิลงหนึ่งขั้น</value></data>
+  <data name="HeatMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เพิ่มขีดจำกัดอุณหภูมิขึ้นหนึ่งขั้น</value></data>
+  <data name="SupportCheckAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ตรวจสอบการรองรับอุปกรณ์อีกครั้ง</value></data>
+  <data name="SupportCheckAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>ตรวจสอบแล็ปท็อปของคุณอีกครั้ง หากยังต้องใส่ขีดจำกัดการชาร์จกลับ แอปจะทำให้ด้วย</value></data>
+  <data name="SupportCopyReport.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>คัดลอกรายงานการวินิจฉัย</value></data>
+  <data name="SupportCopyReport.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>คัดลอกรายงานการวินิจฉัยแบบอ่านอย่างเดียว</value></data>
+  <data name="SupportSaveReport.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>บันทึกรายงานการวินิจฉัย</value></data>
+  <data name="SupportSaveReport.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>บันทึกรายงานการวินิจฉัยลงในไฟล์</value></data>
+  <data name="PpmOpen.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เปิด Power Plan Manager</value></data>
+  <data name="PpmOpen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดแอป Power Plan Manager</value></data>
+  <data name="PpmGet.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>รับ Power Plan Manager</value></data>
+  <data name="PpmGet.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดหน้า Store ของ Power Plan Manager</value></data>
+  <data name="SettingsAppearanceReset.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>รีเซ็ตการตั้งค่ารูปลักษณ์</value></data>
+  <data name="SettingsAppearanceReset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>กู้คืนธีมและสีเริ่มต้น</value></data>
+  <data name="SettingsWelcomeAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>แสดงหน้าต้อนรับอีกครั้ง</value></data>
+  <data name="SettingsWelcomeAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดคำแนะนำต้อนรับอีกครั้ง</value></data>
+  <data name="SettingsCopyVersionBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>คัดลอกรายละเอียดเวอร์ชัน</value></data>
+  <data name="SettingsCopyVersionBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>คัดลอกเวอร์ชันของแอปไปยังคลิปบอร์ด</value></data>
+  <data name="SettingsWhatsNewBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ดูว่ามีอะไรใหม่</value></data>
+  <data name="SettingsWhatsNewBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>แสดงการเปลี่ยนแปลงล่าสุด</value></data>
+  <data name="SettingsFeedbackBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ส่งความคิดเห็นออนไลน์</value></data>
+  <data name="SettingsFeedbackBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดหน้าส่งความคิดเห็น</value></data>
+  <data name="SettingsEmailBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ส่งอีเมลถึงฝ่ายสนับสนุน</value></data>
+  <data name="SettingsEmailBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดอีเมลใหม่ถึงฝ่ายสนับสนุน</value></data>
+  <data name="SettingsPrivacyBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>อ่านนโยบายความเป็นส่วนตัว</value></data>
+  <data name="SettingsPrivacyBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดนโยบายความเป็นส่วนตัว</value></data>
+  <data name="SettingsDataFolderBtn.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>เปิดโฟลเดอร์ข้อมูล</value></data>
+  <data name="SettingsDataFolderBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>เปิดโฟลเดอร์ข้อมูลของแอปใน Explorer</value></data>
+  <data name="SettingsCrashWhatsSent.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ดูสิ่งที่ถูกส่ง</value></data>
+  <data name="SettingsCrashWhatsSent.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve"><value>แสดงข้อมูลที่อยู่ในรายงานข้อขัดข้อง</value></data>
+
+  <data name="WhatsNewCloseTip" xml:space="preserve"><value>ปิดหน้าต่างนี้</value></data>
+  <data name="WhatsNewCloseHelp" xml:space="preserve"><value>ปิดหน้าต่างมีอะไรใหม่</value></data>
+  <data name="OverviewStateBetaActive" xml:space="preserve"><value>ขีดจำกัดการชาร์จเบต้าใช้งานอยู่</value></data>
+  <data name="OverviewActionOpenCharging" xml:space="preserve"><value>เปิดการชาร์จ</value></data>
+  <data name="OverviewActionOpenChargingHelp" xml:space="preserve"><value>เปิดหน้าการชาร์จเพื่อตั้งหรือปรับขีดจำกัดการชาร์จ</value></data>
+  <data name="OverviewActionEnableBeta" xml:space="preserve"><value>เปิดการตั้งค่า</value></data>
+  <data name="OverviewActionEnableBetaHelp" xml:space="preserve"><value>เปิดการตั้งค่า ซึ่งคุณเลือกเข้าร่วมทดสอบเบต้าขีดจำกัดการชาร์จได้</value></data>
+  <data name="OverviewActionCheckAgain" xml:space="preserve"><value>ตรวจสอบอีกครั้ง</value></data>
+  <data name="OverviewActionCheckAgainHelp" xml:space="preserve"><value>ตรวจสอบแล็ปท็อปของคุณอีกครั้ง หากยังต้องใส่ขีดจำกัดการชาร์จกลับ แอปจะทำให้ด้วย</value></data>
+  <data name="OverviewActionCopyReport" xml:space="preserve"><value>คัดลอกรายงานการวินิจฉัย</value></data>
+  <data name="OverviewActionCopyReportHelp" xml:space="preserve"><value>คัดลอกรายงานการวินิจฉัยแบบอ่านอย่างเดียวไปยังคลิปบอร์ด</value></data>
+  <data name="OverviewActionSaveReportHelp" xml:space="preserve"><value>บันทึกรายงานการวินิจฉัยแบบอ่านอย่างเดียวลงในไฟล์ใหม่</value></data>
+  <data name="OverviewDisabledChecking" xml:space="preserve"><value>รอให้การตรวจสอบการรองรับอุปกรณ์เสร็จสิ้น</value></data>
+  <data name="OverviewDisabledBusy" xml:space="preserve"><value>รอให้การดำเนินการปัจจุบันเสร็จสิ้น</value></data>
+  <data name="OverviewPpmChecking" xml:space="preserve"><value>กำลังตรวจสอบว่าติดตั้ง Power Plan Manager หรือไม่…</value></data>
+  <data name="OverviewPpmInstalled" xml:space="preserve"><value>ติดตั้ง Power Plan Manager บนพีซีเครื่องนี้แล้ว</value></data>
+  <data name="OverviewPpmNotInstalled" xml:space="preserve"><value>ยังไม่ได้ติดตั้ง Power Plan Manager</value></data>
+  <data name="WhatsNewShowMeTip" xml:space="preserve"><value>เปิด {0}</value></data>
+  <data name="ChargeActionCheckAgain" xml:space="preserve"><value>ตรวจสอบอีกครั้ง</value></data>
+  <data name="ChargeActionCheckAgainTip" xml:space="preserve"><value>ตรวจสอบแล็ปท็อปของคุณอีกครั้ง หากยังต้องใส่ขีดจำกัดการชาร์จกลับ แอปจะทำให้ด้วย</value></data>
+  <data name="ChargeActionOpenSettings" xml:space="preserve"><value>เปิดการตั้งค่า</value></data>
+  <data name="ChargeActionOpenSettingsTip" xml:space="preserve"><value>เปิดการตั้งค่า ซึ่งคุณเลือกเข้าร่วมทดสอบเบต้าสำหรับแล็ปท็อปเครื่องนี้ได้</value></data>
+  <data name="ChargeActionOpenPpm" xml:space="preserve"><value>เปิด Power Plan Manager</value></data>
+  <data name="ChargeActionOpenPpmTip" xml:space="preserve"><value>เปิด Power Plan Manager เพื่อให้คุณตรวจสอบหรือปิดการควบคุมการชาร์จของมัน</value></data>
+  <data name="ChargeActionResetState" xml:space="preserve"><value>รีเซ็ตสถานะแอป</value></data>
+  <data name="ChargeActionCheckSavedState" xml:space="preserve"><value>ตรวจสอบอีกครั้ง</value></data>
+  <data name="ChargeActionCheckSavedStateTip" xml:space="preserve"><value>อ่านการตั้งค่าการชาร์จที่บันทึกไว้ของแอปอีกครั้ง</value></data>
+  <data name="ChargeActionUpdateApp" xml:space="preserve"><value>อัปเดตแอป</value></data>
+  <data name="ChargeActionUpdateAppTip" xml:space="preserve"><value>เปิดหน้าดาวน์โหลดและอัปเดตของ Microsoft Store</value></data>
+  <data name="ChargeDisabledLimitStillOn" xml:space="preserve"><value>แล็ปท็อปของคุณยังรายงานว่ามีขีดจำกัดการชาร์จ ปิดขีดจำกัดในแอปของผู้ผลิตแล็ปท็อปก่อน แล้วรีเซ็ตสถานะแอป</value></data>
+  <data name="ChargeValueDiscardedSavedState" xml:space="preserve"><value>ล้างตัวเลือกที่ยังไม่ได้นำไปใช้แล้ว เพราะตอนนี้ใช้การตั้งค่าการชาร์จที่บันทึกไว้ของแอปไม่ได้ ไม่มีการเปลี่ยนแปลงใดๆ</value></data>
+  <data name="ChargeActionResetStateTip" xml:space="preserve"><value>เปลี่ยนชื่อไฟล์สถานะที่บันทึกไว้ซึ่งใช้ไม่ได้ ไม่มีการลบอะไร</value></data>
+  <data name="ChargeDisabledBusy" xml:space="preserve"><value>กำลังเปลี่ยนขีดจำกัดการชาร์จอยู่แล้ว</value></data>
+  <data name="ChargeDisabledValueActive" xml:space="preserve"><value>แล็ปท็อปของคุณใช้ค่านี้อยู่แล้ว เลือกค่าอื่นเพื่อนำไปใช้</value></data>
+  <data name="WelcomeRecommendedBlockedTip" xml:space="preserve"><value>ใช้ไม่ได้จนกว่าจะใช้การตั้งค่าการชาร์จที่บันทึกไว้ของแอปได้ เสร็จสิ้นที่นี่แล้วเปิดหน้าการชาร์จเพื่อแก้ไข</value></data>
+  <data name="WelcomeRecommendedBusyTip" xml:space="preserve"><value>รอจนกว่าการเปลี่ยนขีดจำกัดการชาร์จจะเสร็จ</value></data>
+  <data name="WelcomeSavedStateLocked" xml:space="preserve"><value>มีโปรแกรมอื่นกำลังใช้การตั้งค่าการชาร์จที่บันทึกไว้ของแอป แอปจึงไม่เปลี่ยนแปลงอะไร เสร็จสิ้นที่นี่ แล้วเปิดหน้าการชาร์จเพื่ออ่านค่าอีกครั้ง</value></data>
+  <data name="CopyDetails" xml:space="preserve"><value>คัดลอกรายละเอียด</value></data>
+  <data name="CopyDetailsTip" xml:space="preserve"><value>คัดลอกข้อความทั้งหมด รวมถึงรหัสข้อผิดพลาด เพื่อนำไปวางในรายงาน</value></data>
+  <data name="ChargeDisabledChooseFirst" xml:space="preserve"><value>เลือกขีดจำกัดการชาร์จก่อน แอปไม่ทราบว่าคุณต้องการค่าใด</value></data>
+  <data name="ChargeTurnOnAt" xml:space="preserve"><value>เปิดที่ {0}%</value></data>
+  <data name="ChargeTurnOnAtTip" xml:space="preserve"><value>เปิดขีดจำกัดการชาร์จที่ค่านี้</value></data>
+  <data name="ChargeTurnOnAtHelp" xml:space="preserve"><value>เปิดขีดจำกัดการชาร์จที่ค่าบนปุ่ม</value></data>
+  <data name="ChargeSwitchTurnsOnAt" xml:space="preserve"><value>เปิดที่ {0}%</value></data>
+  <data name="ChargeSwitchChooseFirst" xml:space="preserve"><value>เลือกขีดจำกัดก่อน</value></data>
+  <data name="ChargeValueNotApplied" xml:space="preserve"><value>ยังไม่ได้นำไปใช้ แล็ปท็อปของคุณยังใช้ค่าที่แสดงด้านล่าง เลือก «นำไปใช้» เพื่อใช้ค่านี้</value></data>
+  <data name="ChargeValueNotAppliedFailed" xml:space="preserve"><value>ไม่ได้นำไปใช้ การลองครั้งล่าสุดไม่ได้เปลี่ยนขีดจำกัด สาเหตุแสดงอยู่ด้านบนของหน้า</value></data>
+  <data name="ChargeValueDiscardedChanged" xml:space="preserve"><value>ล้างตัวเลือกที่ยังไม่ได้นำไปใช้แล้ว เพราะตัวเลือกขีดจำกัดการชาร์จบนแล็ปท็อปเครื่องนี้เปลี่ยนไป</value></data>
+  <data name="ChargeValueDiscardedLost" xml:space="preserve"><value>ล้างตัวเลือกที่ยังไม่ได้นำไปใช้แล้ว เพราะการควบคุมการชาร์จใช้ไม่ได้อีกต่อไป</value></data>
+
+  <data name="HeatStateNoBattery" xml:space="preserve"><value>ไม่พบแบตเตอรี่ในอุปกรณ์นี้ จึงใช้การป้องกันความร้อนไม่ได้</value></data>
+  <data name="HeatStateNoSensor" xml:space="preserve"><value>แล็ปท็อปเครื่องนี้ไม่รายงานอุณหภูมิแบตเตอรี่ จึงใช้การป้องกันความร้อนที่นี่ไม่ได้</value></data>
+  <data name="HeatStateCheckingSupport" xml:space="preserve"><value>กำลังตรวจสอบว่าแล็ปท็อปเครื่องนี้รองรับการควบคุมขีดจำกัดการชาร์จสำหรับการป้องกันความร้อนหรือไม่…</value></data>
+  <data name="HeatStateMonitorOnly" xml:space="preserve"><value>แล็ปท็อปเครื่องนี้ไม่รองรับการเปลี่ยนขีดจำกัดการชาร์จ การป้องกันความร้อนจึงทำได้เพียงแสดงอุณหภูมิและเตือนคุณ</value></data>
+  <data name="HeatStateHotActive" xml:space="preserve"><value>แบตเตอรี่ร้อนเกินเกณฑ์ที่คุณตั้งไว้ การชาร์จเต็มที่กำลังทำงานจะจบก่อนกำหนดจนกว่าจะเย็นลง</value></data>
+  <data name="HeatStateHotSwitchOff" xml:space="preserve"><value>แบตเตอรี่ร้อนเกินเกณฑ์ที่คุณตั้งไว้ แต่การจบการชาร์จเต็มก่อนกำหนดปิดอยู่</value></data>
+  <data name="HeatStateReadyOn" xml:space="preserve"><value>การป้องกันความร้อนพร้อมแล้วและกำลังเฝ้าดูอุณหภูมิแบตเตอรี่</value></data>
+  <data name="HeatStateReadyOff" xml:space="preserve"><value>อ่านอุณหภูมิแบตเตอรี่ได้ แต่การจบการชาร์จเต็มก่อนกำหนดปิดอยู่</value></data>
+  <data name="HeatActionCheckAgain" xml:space="preserve"><value>ตรวจสอบอีกครั้ง</value></data>
+  <data name="HeatActionCheckAgainHelp" xml:space="preserve"><value>อ่านเซ็นเซอร์แบตเตอรี่และการรองรับอุปกรณ์อีกครั้ง</value></data>
+  <data name="HeatActionOpenCharging" xml:space="preserve"><value>เปิดการชาร์จ</value></data>
+  <data name="HeatActionOpenChargingHelp" xml:space="preserve"><value>เปิดหน้าการชาร์จเพื่อดูการรองรับอุปกรณ์</value></data>
+  <data name="HeatActionEnableEndTopUp" xml:space="preserve"><value>เปิดการป้องกัน</value></data>
+  <data name="HeatActionEnableEndTopUpHelp" xml:space="preserve"><value>เปิดใช้การจบการชาร์จเต็มก่อนกำหนดเมื่อแบตเตอรี่อุ่น</value></data>
+  <data name="HeatDisabledNoBattery" xml:space="preserve"><value>ใช้ไม่ได้เพราะไม่พบแบตเตอรี่</value></data>
+  <data name="HeatDisabledNoSensor" xml:space="preserve"><value>ใช้ไม่ได้เพราะแล็ปท็อปเครื่องนี้ไม่รายงานอุณหภูมิแบตเตอรี่</value></data>
+  <data name="HeatDisabledCheckingSupport" xml:space="preserve"><value>กำลังรอให้การตรวจสอบการรองรับอุปกรณ์เสร็จสิ้น</value></data>
+  <data name="HeatDisabledMonitorOnly" xml:space="preserve"><value>ใช้ไม่ได้เพราะแล็ปท็อปเครื่องนี้ไม่รองรับการเปลี่ยนขีดจำกัดการชาร์จ</value></data>
+  <data name="HeatThresholdAtMin" xml:space="preserve"><value>อยู่ที่เกณฑ์ต่ำสุดแล้ว (30 °C)</value></data>
+  <data name="HeatThresholdAtMax" xml:space="preserve"><value>อยู่ที่เกณฑ์สูงสุดแล้ว (60 °C)</value></data>
+
+  <data name="HistoryStateLoading" xml:space="preserve"><value>กำลังอ่านประวัติแบตเตอรี่ที่บันทึกไว้…</value></data>
+  <data name="HistoryStateReadError" xml:space="preserve"><value>อ่านประวัติแบตเตอรี่ที่บันทึกไว้ไม่ได้</value></data>
+  <data name="HistoryStateSimulated" xml:space="preserve"><value>กำลังแสดงประวัติแบตเตอรี่จำลองเพื่อดูตัวอย่าง</value></data>
+  <data name="HistoryStateNoData" xml:space="preserve"><value>ยังไม่มีการบันทึกประวัติแบตเตอรี่ในช่วงเวลานี้</value></data>
+  <data name="HistoryStateHealthOnly" xml:space="preserve"><value>ไม่มีตัวอย่างการชาร์จล่าสุดในช่วงนี้ กำลังแสดงจุดสุขภาพแบตเตอรี่ที่บันทึกไว้</value></data>
+  <data name="HistoryStatePartialWindow" xml:space="preserve"><value>เริ่มบันทึกเมื่อ {0}</value></data>
+  <data name="HistoryStateReady" xml:space="preserve"><value>กำลังแสดงประวัติแบตเตอรี่ที่บันทึกไว้</value></data>
+  <data name="HistoryActionRefresh" xml:space="preserve"><value>รีเฟรช</value></data>
+  <data name="HistoryActionRefreshHelp" xml:space="preserve"><value>อ่านประวัติแบตเตอรี่ที่บันทึกไว้อีกครั้ง</value></data>
+  <data name="HistoryActionRetry" xml:space="preserve"><value>ลองอีกครั้ง</value></data>
+  <data name="HistoryActionRetryHelp" xml:space="preserve"><value>ลองอ่านประวัติแบตเตอรี่ที่บันทึกไว้อีกครั้ง</value></data>
+  <data name="HistoryDisabledLoading" xml:space="preserve"><value>รอจนกว่าประวัติจะโหลดเสร็จ</value></data>
+  <data name="HistoryDisabledReadError" xml:space="preserve"><value>ลองโหลดประวัติอีกครั้งก่อนเปลี่ยนช่วงเวลา</value></data>
+  <data name="HistoryDisabledSingleRange" xml:space="preserve"><value>มีช่วงเวลาให้เลือกเพียงช่วงเดียว</value></data>
+  <data name="SettingsStateLoadFailed" xml:space="preserve"><value>โหลดการตั้งค่าที่บันทึกไว้ไม่ได้: {0}</value></data>
+  <data name="SettingsStateCheckingDevice" xml:space="preserve"><value>กำลังตรวจสอบการรองรับอุปกรณ์ การตั้งค่าจะหยุดชั่วคราวจนกว่าจะเสร็จ</value></data>
+  <data name="SettingsStateSaveFailed" xml:space="preserve"><value>บันทึกการเปลี่ยนแปลงของคุณไม่ได้: {0}</value></data>
+  <data name="SettingsStateBetaActiveWithChanges" xml:space="preserve"><value>การรองรับยี่ห้อแบบทดลองใช้งานอยู่และมีการเปลี่ยนแปลงอุปกรณ์ที่บันทึกไว้ หากปิด จะกู้คืนค่าเดิม</value></data>
+  <data name="SettingsStateBetaActive" xml:space="preserve"><value>เปิดใช้การรองรับยี่ห้อแบบทดลองแล้ว</value></data>
+  <data name="SettingsStateCustomized" xml:space="preserve"><value>กำลังใช้การตั้งค่ารูปลักษณ์แบบกำหนดเอง</value></data>
+  <data name="SettingsStateReady" xml:space="preserve"><value>การตั้งค่าจะถูกบันทึกอัตโนมัติ</value></data>
+  <data name="SettingsActionReload" xml:space="preserve"><value>โหลดการตั้งค่าใหม่</value></data>
+  <data name="SettingsActionReloadHelp" xml:space="preserve"><value>โหลดการตั้งค่าที่เก็บไว้จากดิสก์ใหม่</value></data>
+  <data name="SettingsActionResetAppearance" xml:space="preserve"><value>รีเซ็ตรูปลักษณ์</value></data>
+  <data name="SettingsActionResetAppearanceHelp" xml:space="preserve"><value>กู้คืนธีม สีเน้น และการจัดวางเริ่มต้น</value></data>
+  <data name="SettingsDisabledBusy" xml:space="preserve"><value>รอให้การตรวจสอบอุปกรณ์ปัจจุบันเสร็จสิ้น</value></data>
+  <data name="SettingsDisabledLoadFailed" xml:space="preserve"><value>โหลดการตั้งค่าใหม่ก่อนเปลี่ยนตัวเลือกนี้</value></data>
+  <data name="SettingsDisabledAlreadyDefault" xml:space="preserve"><value>รูปลักษณ์เป็นค่าเริ่มต้นอยู่แล้ว</value></data>
+
+  <data name="TrayFlyoutStatusNoBattery" xml:space="preserve"><value>ไม่พบแบตเตอรี่ในพีซีเครื่องนี้</value></data>
+  <data name="TrayFlyoutStatusChecking" xml:space="preserve"><value>กำลังตรวจสอบแบตเตอรี่และการรองรับขีดจำกัดการชาร์จ…</value></data>
+  <data name="TrayFlyoutStatusEditing" xml:space="preserve"><value>กำลังแก้ไขวิดเจ็ตในถาดระบบ สลับการแสดงหรือจัดลำดับใหม่ด้วย Ctrl+ขึ้น/ลง</value></data>
+  <data name="TrayFlyoutStatusBusy" xml:space="preserve"><value>กำลังเปลี่ยนขีดจำกัดการชาร์จ…</value></data>
+  <data name="TrayFlyoutStatusMonitorOnly" xml:space="preserve"><value>ตรวจดูได้อย่างเดียว อุปกรณ์นี้ไม่มีการควบคุมขีดจำกัดการชาร์จ</value></data>
+  <data name="TrayFlyoutStatusWriteGated" xml:space="preserve"><value>ขณะนี้การเปลี่ยนขีดจำกัดการชาร์จถูกจำกัดไว้ เปิดแอปเพื่อตรวจสอบสิทธิ์</value></data>
+  <data name="TrayFlyoutStatusTopUpRunning" xml:space="preserve"><value>กำลังชาร์จเต็มถึง 100%</value></data>
+  <data name="TrayFlyoutStatusLimitOn" xml:space="preserve"><value>ขีดจำกัดการชาร์จใช้งานอยู่</value></data>
+  <data name="TrayFlyoutStatusLimitOff" xml:space="preserve"><value>ขีดจำกัดการชาร์จปิดอยู่ แบตเตอรี่จะชาร์จถึง 100%</value></data>
+  <data name="TrayFlyoutDisabledNoBattery" xml:space="preserve"><value>ใช้ไม่ได้เพราะไม่พบแบตเตอรี่</value></data>
+  <data name="TrayFlyoutDisabledChecking" xml:space="preserve"><value>รอให้การตรวจสอบการรองรับอุปกรณ์เสร็จสิ้น</value></data>
+  <data name="TrayFlyoutDisabledEditing" xml:space="preserve"><value>แก้ไขวิดเจ็ตให้เสร็จก่อนเปลี่ยนการควบคุมการชาร์จ</value></data>
+  <data name="TrayFlyoutDisabledBusy" xml:space="preserve"><value>มีการเปลี่ยนขีดจำกัดการชาร์จอีกรายการกำลังทำงาน</value></data>
+  <data name="TrayFlyoutDisabledMonitorOnly" xml:space="preserve"><value>อุปกรณ์นี้ไม่มีการควบคุมขีดจำกัดการชาร์จ</value></data>
+  <data name="TrayFlyoutStatusSavedState" xml:space="preserve"><value>ตอนนี้ใช้การตั้งค่าการชาร์จที่บันทึกไว้ของแอปไม่ได้ เปิดแอปเพื่อดูสาเหตุและวิธีแก้ไข</value></data>
+  <data name="TrayFlyoutDisabledSavedState" xml:space="preserve"><value>ตอนนี้ใช้การตั้งค่าการชาร์จที่บันทึกไว้ของแอปไม่ได้ เปิดหน้าการชาร์จเพื่อดูสาเหตุ</value></data>
+  <data name="TrayFlyoutDisabledWriteGated" xml:space="preserve"><value>การเขียนค่าขีดจำกัดการชาร์จถูกจำกัดไว้ เปิดแอปเพื่อตรวจสอบสิทธิ์</value></data>
+  <data name="SettingsLanguageTitle.Text" xml:space="preserve"><value>ภาษา</value></data>
+  <data name="Language_PickerAccessible" xml:space="preserve"><value>ภาษา</value></data>
+  <data name="Language_Sheet_Title" xml:space="preserve"><value>ภาษา</value></data>
+  <data name="Language_Sheet_Open" xml:space="preserve"><value>เปลี่ยนภาษา</value></data>
+  <data name="Language_Sheet_Open_Tip" xml:space="preserve"><value>เลือกภาษาอื่นจากรายการ</value></data>
+  <data name="Language_Sheet_Current" xml:space="preserve"><value>นี่คือภาษาที่ใช้อยู่ เลือกภาษาอื่นเพื่อเปลี่ยน Battery Care Portal จะรีสตาร์ตเพื่อใช้ภาษานั้น</value></data>
+  <data name="Language_Sheet_Choice" xml:space="preserve"><value>Battery Care Portal จะรีสตาร์ตเพื่อเปลี่ยนเป็น {0} คุณย้อนกลับได้ภายใน 30 วินาที</value></data>
+  <data name="Language_Sheet_Blocked" xml:space="preserve"><value>เปลี่ยนภาษาไม่ได้ขณะที่ไฟล์การตั้งค่ามาจาก Battery Care Portal เวอร์ชันใหม่กว่า</value></data>
+  <data name="Language_ApplyButton" xml:space="preserve"><value>นำไปใช้</value></data>
+  <data name="Language_SwitchBody" xml:space="preserve"><value>Battery Care Portal จะเริ่มต้นใหม่ ระบบจะถามว่าคุณต้องการใช้ภาษาใหม่ต่อหรือไม่ หากไม่ตอบใน 30 วินาที ระบบจะเปลี่ยนกลับให้เอง</value></data>
+  <data name="Language_Keep_Title" xml:space="preserve"><value>ใช้ภาษานี้ต่อไหม</value></data>
+  <data name="Language_Keep_Body" xml:space="preserve"><value>ตอนนี้ Battery Care Portal แสดงเป็น{0}</value></data>
+  <data name="Language_Keep_Countdown" xml:space="preserve"><value>จะเปลี่ยนกลับใน {0} วินาที</value></data>
+  <data name="Language_Keep_Button" xml:space="preserve"><value>ใช้ต่อ</value></data>
+  <data name="Language_GoBack_Button" xml:space="preserve"><value>เปลี่ยนกลับ</value></data>
+  <data name="Language_Close" xml:space="preserve"><value>ปิด</value></data>
+  <data name="Language_Close_Tip" xml:space="preserve"><value>ปิดแผงนี้</value></data>
+</root>

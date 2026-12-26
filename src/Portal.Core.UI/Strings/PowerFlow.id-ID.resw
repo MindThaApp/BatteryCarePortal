@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="PowerFlowCharger" xml:space="preserve">
+    <value>Pengisi daya</value>
+  </data>
+  <data name="PowerFlowSystem" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
+  <data name="PowerFlowBattery" xml:space="preserve">
+    <value>Baterai</value>
+  </data>
+  <data name="PowerFlowWatts" xml:space="preserve">
+    <value>{0:0.0} W</value>
+  </data>
+  <data name="PowerFlowWattsEstimated" xml:space="preserve">
+    <value>≈ {0:0.0} W</value>
+  </data>
+  <data name="PowerFlowNoValue" xml:space="preserve">
+    <value>—</value>
+  </data>
+  <data name="PowerFlowAdapterRated" xml:space="preserve">
+    <value>Pengisi daya {0:0} W</value>
+  </data>
+  <data name="PowerFlowLineFormat" xml:space="preserve">
+    <value>{0} → {1}: {2} ({3})</value>
+  </data>
+  <data name="PowerFlowQualityMeasured" xml:space="preserve">
+    <value>terukur</value>
+  </data>
+  <data name="PowerFlowQualityEstimated" xml:space="preserve">
+    <value>perkiraan</value>
+  </data>
+  <data name="PowerFlowQualityUnavailable" xml:space="preserve">
+    <value>tidak dilaporkan oleh PC ini</value>
+  </data>
+  <data name="PowerFlowLegend" xml:space="preserve">
+    <value>Nilai terukur berasal langsung dari baterai atau pengukur energi PC. ≈ menandai perkiraan yang dihitung dari pembacaan lain. — berarti PC ini tidak melaporkan nilai tersebut.</value>
+  </data>
+  <data name="PowerWattsWhole" xml:space="preserve">
+    <value>{0:0} W</value>
+  </data>
+  <data name="PowerSharePercent" xml:space="preserve">
+    <value>{0:0}%</value>
+  </data>
+  <data name="PowerQualityMeasured" xml:space="preserve">
+    <value>Terukur</value>
+  </data>
+  <data name="PowerQualityEstimated" xml:space="preserve">
+    <value>Perkiraan</value>
+  </data>
+  <data name="PowerQualityCalibrated" xml:space="preserve">
+    <value>Terkalibrasi</value>
+  </data>
+  <data name="PowerQualityUnavailable" xml:space="preserve">
+    <value>Tidak tersedia</value>
+  </data>
+  <data name="PowerCategoryTotal" xml:space="preserve">
+    <value>Seluruh PC</value>
+  </data>
+  <data name="PowerCategoryCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="PowerCategoryGpu" xml:space="preserve">
+    <value>Grafis</value>
+  </data>
+  <data name="PowerCategoryMemory" xml:space="preserve">
+    <value>Memori</value>
+  </data>
+  <data name="PowerCategoryStorage" xml:space="preserve">
+    <value>Penyimpanan</value>
+  </data>
+  <data name="PowerCategoryFans" xml:space="preserve">
+    <value>Kipas</value>
+  </data>
+  <data name="PowerCategoryMotherboard" xml:space="preserve">
+    <value>Papan induk</value>
+  </data>
+  <data name="PowerCategoryPeripherals" xml:space="preserve">
+    <value>Periferal</value>
+  </data>
+  <data name="PowerCategoryPsuLoss" xml:space="preserve">
+    <value>Rugi catu daya</value>
+  </data>
+  <data name="PowerCategoryUnaccounted" xml:space="preserve">
+    <value>Tidak terhitung</value>
+  </data>
+  <data name="PowerRowCollapsed" xml:space="preserve">
+    <value>diciutkan</value>
+  </data>
+  <data name="PowerRowExpanded" xml:space="preserve">
+    <value>diperluas</value>
+  </data>
+  <data name="PowerPartWholePc" xml:space="preserve">
+    <value>Seluruh PC</value>
+  </data>
+  <data name="PowerPartCores" xml:space="preserve">
+    <value>Inti</value>
+  </data>
+  <data name="PowerPartCore" xml:space="preserve">
+    <value>Inti</value>
+  </data>
+  <data name="PowerPartSoc" xml:space="preserve">
+    <value>SoC</value>
+  </data>
+  <data name="PowerPartMemoryController" xml:space="preserve">
+    <value>Pengontrol memori</value>
+  </data>
+  <data name="PowerPartIntegratedGraphics" xml:space="preserve">
+    <value>Grafis terintegrasi</value>
+  </data>
+  <data name="PowerPartOtherCpu" xml:space="preserve">
+    <value>CPU lainnya</value>
+  </data>
+  <data name="PowerPartOtherGpu" xml:space="preserve">
+    <value>Grafis lainnya</value>
+  </data>
+  <data name="PowerPartGpuMemory" xml:space="preserve">
+    <value>Memori grafis</value>
+  </data>
+  <data name="PowerPartUsbDevices" xml:space="preserve">
+    <value>Perangkat USB</value>
+  </data>
+  <data name="PowerPartChipset" xml:space="preserve">
+    <value>Chipset dan papan</value>
+  </data>
+  <data name="PowerPartWiredNetwork" xml:space="preserve">
+    <value>Jaringan kabel</value>
+  </data>
+  <data name="PowerPartWifi" xml:space="preserve">
+    <value>Wi-Fi dan Bluetooth</value>
+  </data>
+  <data name="PowerPartAudio" xml:space="preserve">
+    <value>Audio</value>
+  </data>
+  <data name="PowerFlowLockedComponents" xml:space="preserve">
+    <value>Komponen</value>
+  </data>
+  <data name="PowerFlowListLocked" xml:space="preserve">
+    <value>Angka pasti untuk setiap bagian adalah bagian dari Pro.</value>
+  </data>
+  <data name="PowerFlowListUnlock" xml:space="preserve">
+    <value>Buka dengan Pro</value>
+  </data>
+  <data name="TipPowerQualityChip" xml:space="preserve">
+    <value>Apakah total dibaca dari pengukur atau dihitung oleh aplikasi.</value>
+  </data>
+  <data name="TipPowerQualityMeasured" xml:space="preserve">
+    <value>Dibaca dari sensor atau pengukur, jadi ini adalah pembacaan nyata.</value>
+  </data>
+  <data name="TipPowerQualityEstimated" xml:space="preserve">
+    <value>Dihitung oleh aplikasi dari jenis komponen dan seberapa sibuk kerjanya. Tidak dibaca dari sensor.</value>
+  </data>
+  <data name="TipPowerQualityCalibrated" xml:space="preserve">
+    <value>Perkiraan yang dikoreksi menggunakan pembacaan dari pengukur dinding kamu, sehingga seharusnya lebih mendekati nyata.</value>
+  </data>
+  <data name="TipPowerQualityUnavailable" xml:space="preserve">
+    <value>PC ini tidak memberikan pembacaan untuk komponen ini.</value>
+  </data>
+  <data name="PowerRiverTitle" xml:space="preserve">
+    <value>Ke mana daya mengalir</value>
+  </data>
+  <data name="PowerRiverHint" xml:space="preserve">
+    <value>Setiap aliran selebar daya yang dibawanya. Pilih aliran untuk melihat pecahannya, dan pilih lagi untuk menutupnya. Air yang lebih pucat dengan tepi putus-putus adalah perkiraan.</value>
+  </data>
+  <data name="PowerRiverSourceWall" xml:space="preserve">
+    <value>Stopkontak</value>
+  </data>
+  <data name="PowerRiverSourceEstimated" xml:space="preserve">
+    <value>Total (perkiraan)</value>
+  </data>
+  <data name="PowerRiverSourceLabel" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="PowerRiverLabel" xml:space="preserve">
+    <value>{0} {1} · {2}</value>
+  </data>
+  <data name="PowerRiverEmpty" xml:space="preserve">
+    <value>Menunggu pembacaan daya pertama.</value>
+  </data>
+  <data name="PowerRiverListHeader" xml:space="preserve">
+    <value>Tampilkan sebagai daftar</value>
+  </data>
+  <data name="PowerRiverAutomation" xml:space="preserve">
+    <value>Diagram aliran daya</value>
+  </data>
+  <data name="PowerRiverTipOpen" xml:space="preserve">
+    <value>Pilih untuk melihat pecahannya.</value>
+  </data>
+  <data name="PowerRiverTipClose" xml:space="preserve">
+    <value>Pilih untuk menutup.</value>
+  </data>
+  <data name="PowerCategoryBattery" xml:space="preserve">
+    <value>Baterai</value>
+  </data>
+  <data name="PowerRiverSourceBattery" xml:space="preserve">
+    <value>Baterai</value>
+  </data>
+  <data name="PowerRiverBatterySourceLabel" xml:space="preserve">
+    <value>Baterai −{0:0} W</value>
+  </data>
+  <data name="PowerRiverFold" xml:space="preserve">
+    <value>Lipat diagram</value>
+  </data>
+  <data name="PowerRiverUnfold" xml:space="preserve">
+    <value>Tampilkan diagram</value>
+  </data>
+  <data name="TrayPowerFlowOther" xml:space="preserve">
+    <value>Lainnya</value>
+  </data>
+  <data name="TrayPowerFlowStream" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="TrayPowerFlowOpen" xml:space="preserve">
+    <value>Buka halaman Daya</value>
+  </data>
+  <data name="PowerFlowMains" xml:space="preserve">
+    <value>Listrik utama</value>
+  </data>
+  <data name="PowerFlowIncoming" xml:space="preserve">
+    <value>Masuk</value>
+  </data>
+  <data name="PowerFlowDevicePc" xml:space="preserve">
+    <value>PC</value>
+  </data>
+  <data name="PowerFlowDeviceLaptop" xml:space="preserve">
+    <value>Laptop</value>
+  </data>
+  <data name="PowerFlowPsuLoss" xml:space="preserve">
+    <value>Rugi PSU</value>
+  </data>
+  <data name="PowerFlowAdapterLoss" xml:space="preserve">
+    <value>Rugi adaptor</value>
+  </data>
+  <data name="PowerFlowCharging" xml:space="preserve">
+    <value>Mengisi daya</value>
+  </data>
+  <data name="PowerRiverHintColumns" xml:space="preserve">
+    <value>Daya masuk dari kiri dan mengalir melalui PC kamu ke komponennya di kanan. Setiap pita selebar daya yang dibawanya. Pilih komponen untuk melihat penyusunnya, dan pilih lagi untuk menutupnya. Pita yang lebih pucat adalah perkiraan.</value>
+  </data>
+  <data name="PowerFlowChargingEndpoint" xml:space="preserve">
+    <value>Pengisian baterai</value>
+  </data>
+  <data name="PowerRiverTipBattery" xml:space="preserve">
+    <value>Pilih untuk melihat detail baterai.</value>
+  </data>
+  <data name="PowerRiverHintContinuous" xml:space="preserve">
+    <value>Daya masuk dari kiri, mengalir melalui PC kamu dan terpecah menjadi komponennya di kanan. Setiap aliran selebar daya yang dibawanya. Pilih komponen untuk melihat penyusunnya, dan pilih lagi untuk menutupnya. Pilih baterai untuk melihat detailnya. Aliran yang lebih pucat adalah perkiraan.</value>
+  </data>
+</root>

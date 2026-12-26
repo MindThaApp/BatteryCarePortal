@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="PowerFlowCharger" xml:space="preserve">
+    <value>충전기</value>
+  </data>
+  <data name="PowerFlowSystem" xml:space="preserve">
+    <value>시스템</value>
+  </data>
+  <data name="PowerFlowBattery" xml:space="preserve">
+    <value>배터리</value>
+  </data>
+  <data name="PowerFlowWatts" xml:space="preserve">
+    <value>{0:0.0} W</value>
+  </data>
+  <data name="PowerFlowWattsEstimated" xml:space="preserve">
+    <value>≈ {0:0.0} W</value>
+  </data>
+  <data name="PowerFlowNoValue" xml:space="preserve">
+    <value>—</value>
+  </data>
+  <data name="PowerFlowAdapterRated" xml:space="preserve">
+    <value>{0:0} W 충전기</value>
+  </data>
+  <data name="PowerFlowLineFormat" xml:space="preserve">
+    <value>{0} → {1}: {2} ({3})</value>
+  </data>
+  <data name="PowerFlowQualityMeasured" xml:space="preserve">
+    <value>실측</value>
+  </data>
+  <data name="PowerFlowQualityEstimated" xml:space="preserve">
+    <value>추정</value>
+  </data>
+  <data name="PowerFlowQualityUnavailable" xml:space="preserve">
+    <value>이 PC에서 보고 안 함</value>
+  </data>
+  <data name="PowerFlowLegend" xml:space="preserve">
+    <value>실측값은 배터리 또는 PC의 전력계에서 직접 가져옵니다. ≈는 다른 측정값으로 계산한 추정치입니다. —는 이 PC가 값을 보고하지 않음을 뜻합니다.</value>
+  </data>
+  <data name="PowerWattsWhole" xml:space="preserve">
+    <value>{0:0} W</value>
+  </data>
+  <data name="PowerSharePercent" xml:space="preserve">
+    <value>{0:0}%</value>
+  </data>
+  <data name="PowerQualityMeasured" xml:space="preserve">
+    <value>실측</value>
+  </data>
+  <data name="PowerQualityEstimated" xml:space="preserve">
+    <value>추정</value>
+  </data>
+  <data name="PowerQualityCalibrated" xml:space="preserve">
+    <value>보정됨</value>
+  </data>
+  <data name="PowerQualityUnavailable" xml:space="preserve">
+    <value>사용 불가</value>
+  </data>
+  <data name="PowerCategoryTotal" xml:space="preserve">
+    <value>PC 전체</value>
+  </data>
+  <data name="PowerCategoryCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="PowerCategoryGpu" xml:space="preserve">
+    <value>그래픽</value>
+  </data>
+  <data name="PowerCategoryMemory" xml:space="preserve">
+    <value>메모리</value>
+  </data>
+  <data name="PowerCategoryStorage" xml:space="preserve">
+    <value>저장 장치</value>
+  </data>
+  <data name="PowerCategoryFans" xml:space="preserve">
+    <value>팬</value>
+  </data>
+  <data name="PowerCategoryMotherboard" xml:space="preserve">
+    <value>마더보드</value>
+  </data>
+  <data name="PowerCategoryPeripherals" xml:space="preserve">
+    <value>주변 기기</value>
+  </data>
+  <data name="PowerCategoryPsuLoss" xml:space="preserve">
+    <value>전원 공급 장치 손실</value>
+  </data>
+  <data name="PowerCategoryUnaccounted" xml:space="preserve">
+    <value>미집계</value>
+  </data>
+  <data name="PowerRowCollapsed" xml:space="preserve">
+    <value>접힘</value>
+  </data>
+  <data name="PowerRowExpanded" xml:space="preserve">
+    <value>펼침</value>
+  </data>
+  <data name="PowerPartWholePc" xml:space="preserve">
+    <value>PC 전체</value>
+  </data>
+  <data name="PowerPartCores" xml:space="preserve">
+    <value>코어</value>
+  </data>
+  <data name="PowerPartCore" xml:space="preserve">
+    <value>코어</value>
+  </data>
+  <data name="PowerPartSoc" xml:space="preserve">
+    <value>SoC</value>
+  </data>
+  <data name="PowerPartMemoryController" xml:space="preserve">
+    <value>메모리 컨트롤러</value>
+  </data>
+  <data name="PowerPartIntegratedGraphics" xml:space="preserve">
+    <value>내장 그래픽</value>
+  </data>
+  <data name="PowerPartOtherCpu" xml:space="preserve">
+    <value>기타 CPU</value>
+  </data>
+  <data name="PowerPartOtherGpu" xml:space="preserve">
+    <value>기타 그래픽</value>
+  </data>
+  <data name="PowerPartGpuMemory" xml:space="preserve">
+    <value>그래픽 메모리</value>
+  </data>
+  <data name="PowerPartUsbDevices" xml:space="preserve">
+    <value>USB 장치</value>
+  </data>
+  <data name="PowerPartChipset" xml:space="preserve">
+    <value>칩셋 및 보드</value>
+  </data>
+  <data name="PowerPartWiredNetwork" xml:space="preserve">
+    <value>유선 네트워크</value>
+  </data>
+  <data name="PowerPartWifi" xml:space="preserve">
+    <value>Wi-Fi 및 Bluetooth</value>
+  </data>
+  <data name="PowerPartAudio" xml:space="preserve">
+    <value>오디오</value>
+  </data>
+  <data name="PowerFlowLockedComponents" xml:space="preserve">
+    <value>구성 요소</value>
+  </data>
+  <data name="PowerFlowListLocked" xml:space="preserve">
+    <value>각 부품의 정확한 수치는 Pro에 포함됩니다.</value>
+  </data>
+  <data name="PowerFlowListUnlock" xml:space="preserve">
+    <value>Pro로 잠금 해제</value>
+  </data>
+  <data name="TipPowerQualityChip" xml:space="preserve">
+    <value>합계가 계측기에서 읽은 값인지 앱이 계산한 값인지 나타냅니다.</value>
+  </data>
+  <data name="TipPowerQualityMeasured" xml:space="preserve">
+    <value>센서나 계측기에서 읽은 실제 측정값입니다.</value>
+  </data>
+  <data name="TipPowerQualityEstimated" xml:space="preserve">
+    <value>부품 종류와 사용률을 바탕으로 앱이 계산한 값이며 센서에서 읽은 값이 아닙니다.</value>
+  </data>
+  <data name="TipPowerQualityCalibrated" xml:space="preserve">
+    <value>콘센트 전력계 측정값으로 보정한 추정치이므로 실제에 더 가깝습니다.</value>
+  </data>
+  <data name="TipPowerQualityUnavailable" xml:space="preserve">
+    <value>이 PC는 이 부품의 측정값을 제공하지 않습니다.</value>
+  </data>
+  <data name="PowerRiverTitle" xml:space="preserve">
+    <value>전력이 흐르는 곳</value>
+  </data>
+  <data name="PowerRiverHint" xml:space="preserve">
+    <value>각 흐름의 너비는 전달되는 전력량과 같습니다. 흐름을 선택하면 세부 갈래를 볼 수 있고, 다시 선택하면 닫힙니다. 점선 테두리가 있는 연한 흐름은 추정치입니다.</value>
+  </data>
+  <data name="PowerRiverSourceWall" xml:space="preserve">
+    <value>전원 콘센트</value>
+  </data>
+  <data name="PowerRiverSourceEstimated" xml:space="preserve">
+    <value>합계(추정)</value>
+  </data>
+  <data name="PowerRiverSourceLabel" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="PowerRiverLabel" xml:space="preserve">
+    <value>{0} {1} · {2}</value>
+  </data>
+  <data name="PowerRiverEmpty" xml:space="preserve">
+    <value>첫 번째 전력 측정값을 기다리는 중입니다.</value>
+  </data>
+  <data name="PowerRiverListHeader" xml:space="preserve">
+    <value>목록으로 보기</value>
+  </data>
+  <data name="PowerRiverAutomation" xml:space="preserve">
+    <value>전력 흐름 다이어그램</value>
+  </data>
+  <data name="PowerRiverTipOpen" xml:space="preserve">
+    <value>세부 갈래를 보려면 선택하세요.</value>
+  </data>
+  <data name="PowerRiverTipClose" xml:space="preserve">
+    <value>닫으려면 선택하세요.</value>
+  </data>
+  <data name="PowerCategoryBattery" xml:space="preserve">
+    <value>배터리</value>
+  </data>
+  <data name="PowerRiverSourceBattery" xml:space="preserve">
+    <value>배터리</value>
+  </data>
+  <data name="PowerRiverBatterySourceLabel" xml:space="preserve">
+    <value>배터리 −{0:0} W</value>
+  </data>
+  <data name="PowerRiverFold" xml:space="preserve">
+    <value>다이어그램 접기</value>
+  </data>
+  <data name="PowerRiverUnfold" xml:space="preserve">
+    <value>다이어그램 보기</value>
+  </data>
+  <data name="TrayPowerFlowOther" xml:space="preserve">
+    <value>기타</value>
+  </data>
+  <data name="TrayPowerFlowStream" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="TrayPowerFlowOpen" xml:space="preserve">
+    <value>전원 페이지 열기</value>
+  </data>
+  <data name="PowerFlowMains" xml:space="preserve">
+    <value>상용 전원</value>
+  </data>
+  <data name="PowerFlowIncoming" xml:space="preserve">
+    <value>입력</value>
+  </data>
+  <data name="PowerFlowDevicePc" xml:space="preserve">
+    <value>PC</value>
+  </data>
+  <data name="PowerFlowDeviceLaptop" xml:space="preserve">
+    <value>노트북</value>
+  </data>
+  <data name="PowerFlowPsuLoss" xml:space="preserve">
+    <value>PSU 손실</value>
+  </data>
+  <data name="PowerFlowAdapterLoss" xml:space="preserve">
+    <value>어댑터 손실</value>
+  </data>
+  <data name="PowerFlowCharging" xml:space="preserve">
+    <value>충전</value>
+  </data>
+  <data name="PowerRiverHintColumns" xml:space="preserve">
+    <value>전력은 왼쪽에서 들어와 PC를 거쳐 오른쪽의 각 부품으로 흐릅니다. 각 리본의 너비는 전달되는 전력량과 같습니다. 부품을 선택하면 구성을 볼 수 있고, 다시 선택하면 닫힙니다. 연한 리본은 추정치입니다.</value>
+  </data>
+  <data name="PowerFlowChargingEndpoint" xml:space="preserve">
+    <value>배터리 충전</value>
+  </data>
+  <data name="PowerRiverTipBattery" xml:space="preserve">
+    <value>배터리 세부 정보를 보려면 선택하세요.</value>
+  </data>
+  <data name="PowerRiverHintContinuous" xml:space="preserve">
+    <value>전력은 왼쪽에서 들어와 PC를 통과해 오른쪽의 부품들로 나뉩니다. 각 흐름의 너비는 전달되는 전력량과 같습니다. 부품을 선택하면 구성을 볼 수 있고, 다시 선택하면 닫힙니다. 배터리를 선택하면 세부 정보를 볼 수 있습니다. 연한 흐름은 추정치입니다.</value>
+  </data>
+</root>

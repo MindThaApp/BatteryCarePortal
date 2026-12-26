@@ -3,8 +3,9 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <ScrollViewer>
-        <StackPanel x:Name="Column" Padding="32,24" Spacing="16" MaxWidth="720">
+    <Grid>
+        <ScrollViewer>
+            <StackPanel x:Name="Column" Padding="32,24" Spacing="16" MaxWidth="720">
             <TextBlock x:Uid="TitleSettings" Style="{StaticResource TitleTextBlockStyle}" />
 
             <InfoBar x:Name="StatusInfo" IsOpen="False" IsClosable="True" />
@@ -128,6 +129,10 @@
                 <Button x:Name="ResetAppearanceButton" x:Uid="SettingsAppearanceReset" Click="OnResetAppearance" />
             </StackPanel>
 
+            <StackPanel x:Name="LanguageSection" Spacing="8">
+                <TextBlock x:Uid="SettingsLanguageTitle" Style="{StaticResource SubtitleTextBlockStyle}" />
+            </StackPanel>
+
             <Border Padding="20" CornerRadius="{ThemeResource BcpCardRadius}"
                     Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
@@ -183,5 +188,7 @@
                 </StackPanel>
             </Border>
         </StackPanel>
-    </ScrollViewer>
+        </ScrollViewer>
+        <Grid x:Name="SheetHost" Visibility="Collapsed" />
+    </Grid>
 </Page>

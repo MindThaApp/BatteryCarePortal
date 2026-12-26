@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="PowerFlowCharger" xml:space="preserve">
+    <value>充电器</value>
+  </data>
+  <data name="PowerFlowSystem" xml:space="preserve">
+    <value>系统</value>
+  </data>
+  <data name="PowerFlowBattery" xml:space="preserve">
+    <value>电池</value>
+  </data>
+  <data name="PowerFlowWatts" xml:space="preserve">
+    <value>{0:0.0} W</value>
+  </data>
+  <data name="PowerFlowWattsEstimated" xml:space="preserve">
+    <value>≈ {0:0.0} W</value>
+  </data>
+  <data name="PowerFlowNoValue" xml:space="preserve">
+    <value>—</value>
+  </data>
+  <data name="PowerFlowAdapterRated" xml:space="preserve">
+    <value>{0:0} W 充电器</value>
+  </data>
+  <data name="PowerFlowLineFormat" xml:space="preserve">
+    <value>{0} → {1}: {2} ({3})</value>
+  </data>
+  <data name="PowerFlowQualityMeasured" xml:space="preserve">
+    <value>实测</value>
+  </data>
+  <data name="PowerFlowQualityEstimated" xml:space="preserve">
+    <value>估算</value>
+  </data>
+  <data name="PowerFlowQualityUnavailable" xml:space="preserve">
+    <value>此电脑未报告</value>
+  </data>
+  <data name="PowerFlowLegend" xml:space="preserve">
+    <value>实测值直接来自电池或电脑的能量计。≈ 表示根据其他读数推算出的估算值。— 表示此电脑不报告该值。</value>
+  </data>
+  <data name="PowerWattsWhole" xml:space="preserve">
+    <value>{0:0} W</value>
+  </data>
+  <data name="PowerSharePercent" xml:space="preserve">
+    <value>{0:0}%</value>
+  </data>
+  <data name="PowerQualityMeasured" xml:space="preserve">
+    <value>实测</value>
+  </data>
+  <data name="PowerQualityEstimated" xml:space="preserve">
+    <value>估算</value>
+  </data>
+  <data name="PowerQualityCalibrated" xml:space="preserve">
+    <value>已校准</value>
+  </data>
+  <data name="PowerQualityUnavailable" xml:space="preserve">
+    <value>不可用</value>
+  </data>
+  <data name="PowerCategoryTotal" xml:space="preserve">
+    <value>整台电脑</value>
+  </data>
+  <data name="PowerCategoryCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="PowerCategoryGpu" xml:space="preserve">
+    <value>显卡</value>
+  </data>
+  <data name="PowerCategoryMemory" xml:space="preserve">
+    <value>内存</value>
+  </data>
+  <data name="PowerCategoryStorage" xml:space="preserve">
+    <value>存储</value>
+  </data>
+  <data name="PowerCategoryFans" xml:space="preserve">
+    <value>风扇</value>
+  </data>
+  <data name="PowerCategoryMotherboard" xml:space="preserve">
+    <value>主板</value>
+  </data>
+  <data name="PowerCategoryPeripherals" xml:space="preserve">
+    <value>外设</value>
+  </data>
+  <data name="PowerCategoryPsuLoss" xml:space="preserve">
+    <value>电源损耗</value>
+  </data>
+  <data name="PowerCategoryUnaccounted" xml:space="preserve">
+    <value>未计入</value>
+  </data>
+  <data name="PowerRowCollapsed" xml:space="preserve">
+    <value>已折叠</value>
+  </data>
+  <data name="PowerRowExpanded" xml:space="preserve">
+    <value>已展开</value>
+  </data>
+  <data name="PowerPartWholePc" xml:space="preserve">
+    <value>整台电脑</value>
+  </data>
+  <data name="PowerPartCores" xml:space="preserve">
+    <value>核心</value>
+  </data>
+  <data name="PowerPartCore" xml:space="preserve">
+    <value>核心</value>
+  </data>
+  <data name="PowerPartSoc" xml:space="preserve">
+    <value>SoC</value>
+  </data>
+  <data name="PowerPartMemoryController" xml:space="preserve">
+    <value>内存控制器</value>
+  </data>
+  <data name="PowerPartIntegratedGraphics" xml:space="preserve">
+    <value>集成显卡</value>
+  </data>
+  <data name="PowerPartOtherCpu" xml:space="preserve">
+    <value>其他 CPU</value>
+  </data>
+  <data name="PowerPartOtherGpu" xml:space="preserve">
+    <value>其他显卡</value>
+  </data>
+  <data name="PowerPartGpuMemory" xml:space="preserve">
+    <value>显存</value>
+  </data>
+  <data name="PowerPartUsbDevices" xml:space="preserve">
+    <value>USB 设备</value>
+  </data>
+  <data name="PowerPartChipset" xml:space="preserve">
+    <value>芯片组与主板</value>
+  </data>
+  <data name="PowerPartWiredNetwork" xml:space="preserve">
+    <value>有线网络</value>
+  </data>
+  <data name="PowerPartWifi" xml:space="preserve">
+    <value>Wi-Fi 与 Bluetooth</value>
+  </data>
+  <data name="PowerPartAudio" xml:space="preserve">
+    <value>音频</value>
+  </data>
+  <data name="PowerFlowLockedComponents" xml:space="preserve">
+    <value>组件</value>
+  </data>
+  <data name="PowerFlowListLocked" xml:space="preserve">
+    <value>各部件的精确数值属于 Pro 版功能。</value>
+  </data>
+  <data name="PowerFlowListUnlock" xml:space="preserve">
+    <value>使用 Pro 解锁</value>
+  </data>
+  <data name="TipPowerQualityChip" xml:space="preserve">
+    <value>表示总功耗是由电表读取还是由应用估算。</value>
+  </data>
+  <data name="TipPowerQualityMeasured" xml:space="preserve">
+    <value>从传感器或电表直接读取的真实数据。</value>
+  </data>
+  <data name="TipPowerQualityEstimated" xml:space="preserve">
+    <value>由应用根据部件类型和繁忙程度推算，并非来自传感器读数。</value>
+  </data>
+  <data name="TipPowerQualityCalibrated" xml:space="preserve">
+    <value>使用插座功率计读数校准过的估算值，因此更接近真实情况。</value>
+  </data>
+  <data name="TipPowerQualityUnavailable" xml:space="preserve">
+    <value>此电脑不提供该部件的读数。</value>
+  </data>
+  <data name="PowerRiverTitle" xml:space="preserve">
+    <value>功耗流向</value>
+  </data>
+  <data name="PowerRiverHint" xml:space="preserve">
+    <value>每条水流的宽度代表其承载的功率。选择一条水流可查看它的分支去向，再次选择即可关闭。带虚线边缘的浅色水流表示估算值。</value>
+  </data>
+  <data name="PowerRiverSourceWall" xml:space="preserve">
+    <value>电源插座</value>
+  </data>
+  <data name="PowerRiverSourceEstimated" xml:space="preserve">
+    <value>总计（估算）</value>
+  </data>
+  <data name="PowerRiverSourceLabel" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="PowerRiverLabel" xml:space="preserve">
+    <value>{0} {1} · {2}</value>
+  </data>
+  <data name="PowerRiverEmpty" xml:space="preserve">
+    <value>正在等待首批功耗读数。</value>
+  </data>
+  <data name="PowerRiverListHeader" xml:space="preserve">
+    <value>以列表显示</value>
+  </data>
+  <data name="PowerRiverAutomation" xml:space="preserve">
+    <value>功耗流向图</value>
+  </data>
+  <data name="PowerRiverTipOpen" xml:space="preserve">
+    <value>选择以查看分支去向。</value>
+  </data>
+  <data name="PowerRiverTipClose" xml:space="preserve">
+    <value>选择以关闭。</value>
+  </data>
+  <data name="PowerCategoryBattery" xml:space="preserve">
+    <value>电池</value>
+  </data>
+  <data name="PowerRiverSourceBattery" xml:space="preserve">
+    <value>电池</value>
+  </data>
+  <data name="PowerRiverBatterySourceLabel" xml:space="preserve">
+    <value>电池 −{0:0} W</value>
+  </data>
+  <data name="PowerRiverFold" xml:space="preserve">
+    <value>折叠图表</value>
+  </data>
+  <data name="PowerRiverUnfold" xml:space="preserve">
+    <value>显示图表</value>
+  </data>
+  <data name="TrayPowerFlowOther" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="TrayPowerFlowStream" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="TrayPowerFlowOpen" xml:space="preserve">
+    <value>打开电源页面</value>
+  </data>
+  <data name="PowerFlowMains" xml:space="preserve">
+    <value>市电</value>
+  </data>
+  <data name="PowerFlowIncoming" xml:space="preserve">
+    <value>输入</value>
+  </data>
+  <data name="PowerFlowDevicePc" xml:space="preserve">
+    <value>电脑</value>
+  </data>
+  <data name="PowerFlowDeviceLaptop" xml:space="preserve">
+    <value>笔记本电脑</value>
+  </data>
+  <data name="PowerFlowPsuLoss" xml:space="preserve">
+    <value>PSU 损耗</value>
+  </data>
+  <data name="PowerFlowAdapterLoss" xml:space="preserve">
+    <value>适配器损耗</value>
+  </data>
+  <data name="PowerFlowCharging" xml:space="preserve">
+    <value>充电</value>
+  </data>
+  <data name="PowerRiverHintColumns" xml:space="preserve">
+    <value>电力从左侧进入，流经你的电脑并到达右侧的各个部件。每条色带的宽度代表其承载的功率。选择一个部件可查看其组成，再次选择即可关闭。浅色色带为估算值。</value>
+  </data>
+  <data name="PowerFlowChargingEndpoint" xml:space="preserve">
+    <value>电池充电</value>
+  </data>
+  <data name="PowerRiverTipBattery" xml:space="preserve">
+    <value>选择以查看电池详情。</value>
+  </data>
+  <data name="PowerRiverHintContinuous" xml:space="preserve">
+    <value>电力从左侧进入，流经你的电脑并分支到右侧的各个部件。每条水流的宽度代表其承载的功率。选择一个部件可查看其组成，再次选择即可关闭。选择电池可查看其详情。浅色水流为估算值。</value>
+  </data>
+</root>

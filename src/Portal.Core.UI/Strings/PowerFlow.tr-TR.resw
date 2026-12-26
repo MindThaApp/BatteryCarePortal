@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="PowerFlowCharger" xml:space="preserve">
+    <value>Şarj cihazı</value>
+  </data>
+  <data name="PowerFlowSystem" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
+  <data name="PowerFlowBattery" xml:space="preserve">
+    <value>Pil</value>
+  </data>
+  <data name="PowerFlowWatts" xml:space="preserve">
+    <value>{0:0.0} W</value>
+  </data>
+  <data name="PowerFlowWattsEstimated" xml:space="preserve">
+    <value>≈ {0:0.0} W</value>
+  </data>
+  <data name="PowerFlowNoValue" xml:space="preserve">
+    <value>—</value>
+  </data>
+  <data name="PowerFlowAdapterRated" xml:space="preserve">
+    <value>{0:0} W şarj cihazı</value>
+  </data>
+  <data name="PowerFlowLineFormat" xml:space="preserve">
+    <value>{0} → {1}: {2} ({3})</value>
+  </data>
+  <data name="PowerFlowQualityMeasured" xml:space="preserve">
+    <value>ölçülen</value>
+  </data>
+  <data name="PowerFlowQualityEstimated" xml:space="preserve">
+    <value>tahmini</value>
+  </data>
+  <data name="PowerFlowQualityUnavailable" xml:space="preserve">
+    <value>bu bilgisayar tarafından bildirilmiyor</value>
+  </data>
+  <data name="PowerFlowLegend" xml:space="preserve">
+    <value>Ölçülen değerler doğrudan pilden veya bilgisayarın enerji sayacından gelir. ≈ diğer okumalardan hesaplanan bir tahmini gösterir. — bu bilgisayarın değeri bildirmediği anlamına gelir.</value>
+  </data>
+  <data name="PowerWattsWhole" xml:space="preserve">
+    <value>{0:0} W</value>
+  </data>
+  <data name="PowerSharePercent" xml:space="preserve">
+    <value>%{0:0}</value>
+  </data>
+  <data name="PowerQualityMeasured" xml:space="preserve">
+    <value>Ölçülen</value>
+  </data>
+  <data name="PowerQualityEstimated" xml:space="preserve">
+    <value>Tahmini</value>
+  </data>
+  <data name="PowerQualityCalibrated" xml:space="preserve">
+    <value>Kalibre edilmiş</value>
+  </data>
+  <data name="PowerQualityUnavailable" xml:space="preserve">
+    <value>Kullanılamıyor</value>
+  </data>
+  <data name="PowerCategoryTotal" xml:space="preserve">
+    <value>Tüm bilgisayar</value>
+  </data>
+  <data name="PowerCategoryCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="PowerCategoryGpu" xml:space="preserve">
+    <value>Grafik</value>
+  </data>
+  <data name="PowerCategoryMemory" xml:space="preserve">
+    <value>Bellek</value>
+  </data>
+  <data name="PowerCategoryStorage" xml:space="preserve">
+    <value>Depolama</value>
+  </data>
+  <data name="PowerCategoryFans" xml:space="preserve">
+    <value>Fanlar</value>
+  </data>
+  <data name="PowerCategoryMotherboard" xml:space="preserve">
+    <value>Anakart</value>
+  </data>
+  <data name="PowerCategoryPeripherals" xml:space="preserve">
+    <value>Çevre birimleri</value>
+  </data>
+  <data name="PowerCategoryPsuLoss" xml:space="preserve">
+    <value>Güç kaynağı kaybı</value>
+  </data>
+  <data name="PowerCategoryUnaccounted" xml:space="preserve">
+    <value>Açıklanamayan</value>
+  </data>
+  <data name="PowerRowCollapsed" xml:space="preserve">
+    <value>daraltıldı</value>
+  </data>
+  <data name="PowerRowExpanded" xml:space="preserve">
+    <value>genişletildi</value>
+  </data>
+  <data name="PowerPartWholePc" xml:space="preserve">
+    <value>Tüm bilgisayar</value>
+  </data>
+  <data name="PowerPartCores" xml:space="preserve">
+    <value>Çekirdekler</value>
+  </data>
+  <data name="PowerPartCore" xml:space="preserve">
+    <value>Çekirdek</value>
+  </data>
+  <data name="PowerPartSoc" xml:space="preserve">
+    <value>SoC</value>
+  </data>
+  <data name="PowerPartMemoryController" xml:space="preserve">
+    <value>Bellek denetleyicisi</value>
+  </data>
+  <data name="PowerPartIntegratedGraphics" xml:space="preserve">
+    <value>Tümleşik grafik</value>
+  </data>
+  <data name="PowerPartOtherCpu" xml:space="preserve">
+    <value>Diğer CPU</value>
+  </data>
+  <data name="PowerPartOtherGpu" xml:space="preserve">
+    <value>Diğer grafik</value>
+  </data>
+  <data name="PowerPartGpuMemory" xml:space="preserve">
+    <value>Grafik belleği</value>
+  </data>
+  <data name="PowerPartUsbDevices" xml:space="preserve">
+    <value>USB cihazları</value>
+  </data>
+  <data name="PowerPartChipset" xml:space="preserve">
+    <value>Yonga seti ve kart</value>
+  </data>
+  <data name="PowerPartWiredNetwork" xml:space="preserve">
+    <value>Kablolu ağ</value>
+  </data>
+  <data name="PowerPartWifi" xml:space="preserve">
+    <value>Wi-Fi ve Bluetooth</value>
+  </data>
+  <data name="PowerPartAudio" xml:space="preserve">
+    <value>Ses</value>
+  </data>
+  <data name="PowerFlowLockedComponents" xml:space="preserve">
+    <value>Bileşenler</value>
+  </data>
+  <data name="PowerFlowListLocked" xml:space="preserve">
+    <value>Her parça için kesin sayılar Pro sürümünün bir parçasıdır.</value>
+  </data>
+  <data name="PowerFlowListUnlock" xml:space="preserve">
+    <value>Pro ile kilidi aç</value>
+  </data>
+  <data name="TipPowerQualityChip" xml:space="preserve">
+    <value>Toplamın bir sayaçtan mı okunduğu yoksa uygulama tarafından mı hesaplandığı.</value>
+  </data>
+  <data name="TipPowerQualityMeasured" xml:space="preserve">
+    <value>Bir sensörden veya sayaçtan okundu, yani gerçek bir ölçümdür.</value>
+  </data>
+  <data name="TipPowerQualityEstimated" xml:space="preserve">
+    <value>Uygulama tarafından parça türüne ve ne kadar yoğun çalıştığına göre hesaplandı. Bir sensörden okunmadı.</value>
+  </data>
+  <data name="TipPowerQualityCalibrated" xml:space="preserve">
+    <value>Priz sayacından alınan okumalarla düzeltilmiş bir tahmin, bu yüzden gerçeğe daha yakın olmalıdır.</value>
+  </data>
+  <data name="TipPowerQualityUnavailable" xml:space="preserve">
+    <value>Bu bilgisayar bu parça için bir okuma vermiyor.</value>
+  </data>
+  <data name="PowerRiverTitle" xml:space="preserve">
+    <value>Güç nereye akıyor</value>
+  </data>
+  <data name="PowerRiverHint" xml:space="preserve">
+    <value>Her akış taşıdığı güç kadar geniştir. Neye ayrıldığını görmek için bir akışı seç ve kapatmak için tekrar seç. Kesik kenarlı daha soluk su tahmindir.</value>
+  </data>
+  <data name="PowerRiverSourceWall" xml:space="preserve">
+    <value>Priz</value>
+  </data>
+  <data name="PowerRiverSourceEstimated" xml:space="preserve">
+    <value>Toplam (tahmini)</value>
+  </data>
+  <data name="PowerRiverSourceLabel" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="PowerRiverLabel" xml:space="preserve">
+    <value>{0} {1} · {2}</value>
+  </data>
+  <data name="PowerRiverEmpty" xml:space="preserve">
+    <value>İlk güç okumaları bekleniyor.</value>
+  </data>
+  <data name="PowerRiverListHeader" xml:space="preserve">
+    <value>Liste olarak göster</value>
+  </data>
+  <data name="PowerRiverAutomation" xml:space="preserve">
+    <value>Güç akışı diyagramı</value>
+  </data>
+  <data name="PowerRiverTipOpen" xml:space="preserve">
+    <value>Neye ayrıldığını görmek için seç.</value>
+  </data>
+  <data name="PowerRiverTipClose" xml:space="preserve">
+    <value>Kapatmak için seç.</value>
+  </data>
+  <data name="PowerCategoryBattery" xml:space="preserve">
+    <value>Pil</value>
+  </data>
+  <data name="PowerRiverSourceBattery" xml:space="preserve">
+    <value>Pil</value>
+  </data>
+  <data name="PowerRiverBatterySourceLabel" xml:space="preserve">
+    <value>Pil −{0:0} W</value>
+  </data>
+  <data name="PowerRiverFold" xml:space="preserve">
+    <value>Diyagramı katla</value>
+  </data>
+  <data name="PowerRiverUnfold" xml:space="preserve">
+    <value>Diyagramı göster</value>
+  </data>
+  <data name="TrayPowerFlowOther" xml:space="preserve">
+    <value>Diğer</value>
+  </data>
+  <data name="TrayPowerFlowStream" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="TrayPowerFlowOpen" xml:space="preserve">
+    <value>Güç sayfasını aç</value>
+  </data>
+  <data name="PowerFlowMains" xml:space="preserve">
+    <value>Şebeke</value>
+  </data>
+  <data name="PowerFlowIncoming" xml:space="preserve">
+    <value>Gelen</value>
+  </data>
+  <data name="PowerFlowDevicePc" xml:space="preserve">
+    <value>PC</value>
+  </data>
+  <data name="PowerFlowDeviceLaptop" xml:space="preserve">
+    <value>Dizüstü</value>
+  </data>
+  <data name="PowerFlowPsuLoss" xml:space="preserve">
+    <value>PSU kaybı</value>
+  </data>
+  <data name="PowerFlowAdapterLoss" xml:space="preserve">
+    <value>Adaptör kaybı</value>
+  </data>
+  <data name="PowerFlowCharging" xml:space="preserve">
+    <value>Şarj oluyor</value>
+  </data>
+  <data name="PowerRiverHintColumns" xml:space="preserve">
+    <value>Güç soldan girer ve bilgisayarının içinden sağdaki parçalarına akar. Her şerit taşıdığı güç kadar geniştir. Neyden oluştuğunu görmek için bir parçayı seç ve kapatmak için tekrar seç. Daha soluk şeritler tahminlerdir.</value>
+  </data>
+  <data name="PowerFlowChargingEndpoint" xml:space="preserve">
+    <value>Pil şarj oluyor</value>
+  </data>
+  <data name="PowerRiverTipBattery" xml:space="preserve">
+    <value>Pil ayrıntılarını görmek için seç.</value>
+  </data>
+  <data name="PowerRiverHintContinuous" xml:space="preserve">
+    <value>Güç soldan girer, bilgisayarının içinden geçer ve sağda parçalarına ayrılır. Her akış taşıdığı güç kadar geniştir. Neyden oluştuğunu görmek için bir parçayı seç ve kapatmak için tekrar seç. Ayrıntılarını görmek için pili seç. Daha soluk akışlar tahminlerdir.</value>
+  </data>
+</root>

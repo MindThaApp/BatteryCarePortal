@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="PowerFlowCharger" xml:space="preserve">
+    <value>充電器</value>
+  </data>
+  <data name="PowerFlowSystem" xml:space="preserve">
+    <value>システム</value>
+  </data>
+  <data name="PowerFlowBattery" xml:space="preserve">
+    <value>バッテリー</value>
+  </data>
+  <data name="PowerFlowWatts" xml:space="preserve">
+    <value>{0:0.0} W</value>
+  </data>
+  <data name="PowerFlowWattsEstimated" xml:space="preserve">
+    <value>≈ {0:0.0} W</value>
+  </data>
+  <data name="PowerFlowNoValue" xml:space="preserve">
+    <value>—</value>
+  </data>
+  <data name="PowerFlowAdapterRated" xml:space="preserve">
+    <value>{0:0} W 充電器</value>
+  </data>
+  <data name="PowerFlowLineFormat" xml:space="preserve">
+    <value>{0} → {1}: {2} ({3})</value>
+  </data>
+  <data name="PowerFlowQualityMeasured" xml:space="preserve">
+    <value>実測値</value>
+  </data>
+  <data name="PowerFlowQualityEstimated" xml:space="preserve">
+    <value>推定値</value>
+  </data>
+  <data name="PowerFlowQualityUnavailable" xml:space="preserve">
+    <value>この PC から報告なし</value>
+  </data>
+  <data name="PowerFlowLegend" xml:space="preserve">
+    <value>実測値はバッテリーまたは PC の電力計から直接取得した値です。≈ は他の読み取り値から算出した推定値を示します。— はこの PC が値を報告しないことを意味します。</value>
+  </data>
+  <data name="PowerWattsWhole" xml:space="preserve">
+    <value>{0:0} W</value>
+  </data>
+  <data name="PowerSharePercent" xml:space="preserve">
+    <value>{0:0}%</value>
+  </data>
+  <data name="PowerQualityMeasured" xml:space="preserve">
+    <value>実測</value>
+  </data>
+  <data name="PowerQualityEstimated" xml:space="preserve">
+    <value>推定</value>
+  </data>
+  <data name="PowerQualityCalibrated" xml:space="preserve">
+    <value>校正済み</value>
+  </data>
+  <data name="PowerQualityUnavailable" xml:space="preserve">
+    <value>利用不可</value>
+  </data>
+  <data name="PowerCategoryTotal" xml:space="preserve">
+    <value>PC 全体</value>
+  </data>
+  <data name="PowerCategoryCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="PowerCategoryGpu" xml:space="preserve">
+    <value>グラフィックス</value>
+  </data>
+  <data name="PowerCategoryMemory" xml:space="preserve">
+    <value>メモリ</value>
+  </data>
+  <data name="PowerCategoryStorage" xml:space="preserve">
+    <value>ストレージ</value>
+  </data>
+  <data name="PowerCategoryFans" xml:space="preserve">
+    <value>ファン</value>
+  </data>
+  <data name="PowerCategoryMotherboard" xml:space="preserve">
+    <value>マザーボード</value>
+  </data>
+  <data name="PowerCategoryPeripherals" xml:space="preserve">
+    <value>周辺機器</value>
+  </data>
+  <data name="PowerCategoryPsuLoss" xml:space="preserve">
+    <value>電源ユニット損失</value>
+  </data>
+  <data name="PowerCategoryUnaccounted" xml:space="preserve">
+    <value>未計測</value>
+  </data>
+  <data name="PowerRowCollapsed" xml:space="preserve">
+    <value>折りたたみ</value>
+  </data>
+  <data name="PowerRowExpanded" xml:space="preserve">
+    <value>展開</value>
+  </data>
+  <data name="PowerPartWholePc" xml:space="preserve">
+    <value>PC 全体</value>
+  </data>
+  <data name="PowerPartCores" xml:space="preserve">
+    <value>コア</value>
+  </data>
+  <data name="PowerPartCore" xml:space="preserve">
+    <value>コア</value>
+  </data>
+  <data name="PowerPartSoc" xml:space="preserve">
+    <value>SoC</value>
+  </data>
+  <data name="PowerPartMemoryController" xml:space="preserve">
+    <value>メモリコントローラー</value>
+  </data>
+  <data name="PowerPartIntegratedGraphics" xml:space="preserve">
+    <value>統合グラフィックス</value>
+  </data>
+  <data name="PowerPartOtherCpu" xml:space="preserve">
+    <value>その他の CPU</value>
+  </data>
+  <data name="PowerPartOtherGpu" xml:space="preserve">
+    <value>その他のグラフィックス</value>
+  </data>
+  <data name="PowerPartGpuMemory" xml:space="preserve">
+    <value>グラフィックスメモリ</value>
+  </data>
+  <data name="PowerPartUsbDevices" xml:space="preserve">
+    <value>USB デバイス</value>
+  </data>
+  <data name="PowerPartChipset" xml:space="preserve">
+    <value>チップセットと基板</value>
+  </data>
+  <data name="PowerPartWiredNetwork" xml:space="preserve">
+    <value>有線ネットワーク</value>
+  </data>
+  <data name="PowerPartWifi" xml:space="preserve">
+    <value>Wi-Fi と Bluetooth</value>
+  </data>
+  <data name="PowerPartAudio" xml:space="preserve">
+    <value>オーディオ</value>
+  </data>
+  <data name="PowerFlowLockedComponents" xml:space="preserve">
+    <value>コンポーネント</value>
+  </data>
+  <data name="PowerFlowListLocked" xml:space="preserve">
+    <value>各パーツの正確な数値は Pro 版に含まれます。</value>
+  </data>
+  <data name="PowerFlowListUnlock" xml:space="preserve">
+    <value>Pro でロック解除</value>
+  </data>
+  <data name="TipPowerQualityChip" xml:space="preserve">
+    <value>合計値がメーターからの読み取り値か、アプリによる算出値かを示します。</value>
+  </data>
+  <data name="TipPowerQualityMeasured" xml:space="preserve">
+    <value>センサーまたはメーターから読み取った実測値です。</value>
+  </data>
+  <data name="TipPowerQualityEstimated" xml:space="preserve">
+    <value>パーツの種類と稼働状況からアプリが算出した値であり、センサーからの読み取りではありません。</value>
+  </data>
+  <data name="TipPowerQualityCalibrated" xml:space="preserve">
+    <value>ワットメーターの読み取り値で補正した推定値のため、より実測に近い値です。</value>
+  </data>
+  <data name="TipPowerQualityUnavailable" xml:space="preserve">
+    <value>この PC はこのパーツの読み取り値を提供していません。</value>
+  </data>
+  <data name="PowerRiverTitle" xml:space="preserve">
+    <value>電力の流れ</value>
+  </data>
+  <data name="PowerRiverHint" xml:space="preserve">
+    <value>各ストリームの幅は流れる電力を表します。ストリームを選ぶと内訳を表示し、もう一度選ぶと閉じます。破線の付いた淡い色の流れは推定値です。</value>
+  </data>
+  <data name="PowerRiverSourceWall" xml:space="preserve">
+    <value>コンセント</value>
+  </data>
+  <data name="PowerRiverSourceEstimated" xml:space="preserve">
+    <value>合計 (推定)</value>
+  </data>
+  <data name="PowerRiverSourceLabel" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="PowerRiverLabel" xml:space="preserve">
+    <value>{0} {1} · {2}</value>
+  </data>
+  <data name="PowerRiverEmpty" xml:space="preserve">
+    <value>最初の電力読み取り値を待っています。</value>
+  </data>
+  <data name="PowerRiverListHeader" xml:space="preserve">
+    <value>一覧で表示</value>
+  </data>
+  <data name="PowerRiverAutomation" xml:space="preserve">
+    <value>電力フロー図</value>
+  </data>
+  <data name="PowerRiverTipOpen" xml:space="preserve">
+    <value>選択して内訳を表示します。</value>
+  </data>
+  <data name="PowerRiverTipClose" xml:space="preserve">
+    <value>選択して閉じます。</value>
+  </data>
+  <data name="PowerCategoryBattery" xml:space="preserve">
+    <value>バッテリー</value>
+  </data>
+  <data name="PowerRiverSourceBattery" xml:space="preserve">
+    <value>バッテリー</value>
+  </data>
+  <data name="PowerRiverBatterySourceLabel" xml:space="preserve">
+    <value>バッテリー −{0:0} W</value>
+  </data>
+  <data name="PowerRiverFold" xml:space="preserve">
+    <value>図を折りたたむ</value>
+  </data>
+  <data name="PowerRiverUnfold" xml:space="preserve">
+    <value>図を表示</value>
+  </data>
+  <data name="TrayPowerFlowOther" xml:space="preserve">
+    <value>その他</value>
+  </data>
+  <data name="TrayPowerFlowStream" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="TrayPowerFlowOpen" xml:space="preserve">
+    <value>電源ページを開く</value>
+  </data>
+  <data name="PowerFlowMains" xml:space="preserve">
+    <value>商用電源</value>
+  </data>
+  <data name="PowerFlowIncoming" xml:space="preserve">
+    <value>入力</value>
+  </data>
+  <data name="PowerFlowDevicePc" xml:space="preserve">
+    <value>PC</value>
+  </data>
+  <data name="PowerFlowDeviceLaptop" xml:space="preserve">
+    <value>ノート PC</value>
+  </data>
+  <data name="PowerFlowPsuLoss" xml:space="preserve">
+    <value>PSU 損失</value>
+  </data>
+  <data name="PowerFlowAdapterLoss" xml:space="preserve">
+    <value>アダプター損失</value>
+  </data>
+  <data name="PowerFlowCharging" xml:space="preserve">
+    <value>充電</value>
+  </data>
+  <data name="PowerRiverHintColumns" xml:space="preserve">
+    <value>電力は左から入り、PC を通って右側の各パーツへ流れます。各リボンの幅は流れる電力を表します。パーツを選ぶと内訳を表示し、もう一度選ぶと閉じます。淡い色のリボンは推定値です。</value>
+  </data>
+  <data name="PowerFlowChargingEndpoint" xml:space="preserve">
+    <value>バッテリー充電</value>
+  </data>
+  <data name="PowerRiverTipBattery" xml:space="preserve">
+    <value>選択してバッテリーの詳細を表示します。</value>
+  </data>
+  <data name="PowerRiverHintContinuous" xml:space="preserve">
+    <value>電力は左から入り、PC を通って右側の各パーツへ分岐します。各ストリームの幅は流れる電力を表します。パーツを選ぶと内訳を表示し、もう一度選ぶと閉じます。バッテリーを選ぶと詳細を表示します。淡い色のストリームは推定値です。</value>
+  </data>
+</root>

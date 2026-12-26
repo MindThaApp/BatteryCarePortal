@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="PowerFlowCharger" xml:space="preserve">
+    <value>Laddare</value>
+  </data>
+  <data name="PowerFlowSystem" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="PowerFlowBattery" xml:space="preserve">
+    <value>Batteri</value>
+  </data>
+  <data name="PowerFlowWatts" xml:space="preserve">
+    <value>{0:0.0} W</value>
+  </data>
+  <data name="PowerFlowWattsEstimated" xml:space="preserve">
+    <value>≈ {0:0.0} W</value>
+  </data>
+  <data name="PowerFlowNoValue" xml:space="preserve">
+    <value>—</value>
+  </data>
+  <data name="PowerFlowAdapterRated" xml:space="preserve">
+    <value>{0:0} W laddare</value>
+  </data>
+  <data name="PowerFlowLineFormat" xml:space="preserve">
+    <value>{0} → {1}: {2} ({3})</value>
+  </data>
+  <data name="PowerFlowQualityMeasured" xml:space="preserve">
+    <value>uppmätt</value>
+  </data>
+  <data name="PowerFlowQualityEstimated" xml:space="preserve">
+    <value>uppskattad</value>
+  </data>
+  <data name="PowerFlowQualityUnavailable" xml:space="preserve">
+    <value>rapporteras inte av den här datorn</value>
+  </data>
+  <data name="PowerFlowLegend" xml:space="preserve">
+    <value>Uppmätta värden kommer direkt från batteriet eller datorns energimätare. ≈ markerar en uppskattning som räknats fram från andra avläsningar. — betyder att den här datorn inte rapporterar värdet.</value>
+  </data>
+  <data name="PowerWattsWhole" xml:space="preserve">
+    <value>{0:0} W</value>
+  </data>
+  <data name="PowerSharePercent" xml:space="preserve">
+    <value>{0:0} %</value>
+  </data>
+  <data name="PowerQualityMeasured" xml:space="preserve">
+    <value>Uppmätt</value>
+  </data>
+  <data name="PowerQualityEstimated" xml:space="preserve">
+    <value>Uppskattad</value>
+  </data>
+  <data name="PowerQualityCalibrated" xml:space="preserve">
+    <value>Kalibrerad</value>
+  </data>
+  <data name="PowerQualityUnavailable" xml:space="preserve">
+    <value>Ej tillgänglig</value>
+  </data>
+  <data name="PowerCategoryTotal" xml:space="preserve">
+    <value>Hela datorn</value>
+  </data>
+  <data name="PowerCategoryCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="PowerCategoryGpu" xml:space="preserve">
+    <value>Grafik</value>
+  </data>
+  <data name="PowerCategoryMemory" xml:space="preserve">
+    <value>Minne</value>
+  </data>
+  <data name="PowerCategoryStorage" xml:space="preserve">
+    <value>Lagring</value>
+  </data>
+  <data name="PowerCategoryFans" xml:space="preserve">
+    <value>Fläktar</value>
+  </data>
+  <data name="PowerCategoryMotherboard" xml:space="preserve">
+    <value>Moderkort</value>
+  </data>
+  <data name="PowerCategoryPeripherals" xml:space="preserve">
+    <value>Kringutrustning</value>
+  </data>
+  <data name="PowerCategoryPsuLoss" xml:space="preserve">
+    <value>Förlust i nätaggregat</value>
+  </data>
+  <data name="PowerCategoryUnaccounted" xml:space="preserve">
+    <value>Oförklarad</value>
+  </data>
+  <data name="PowerRowCollapsed" xml:space="preserve">
+    <value>ihopfälld</value>
+  </data>
+  <data name="PowerRowExpanded" xml:space="preserve">
+    <value>utökad</value>
+  </data>
+  <data name="PowerPartWholePc" xml:space="preserve">
+    <value>Hela datorn</value>
+  </data>
+  <data name="PowerPartCores" xml:space="preserve">
+    <value>Kärnor</value>
+  </data>
+  <data name="PowerPartCore" xml:space="preserve">
+    <value>Kärna</value>
+  </data>
+  <data name="PowerPartSoc" xml:space="preserve">
+    <value>SoC</value>
+  </data>
+  <data name="PowerPartMemoryController" xml:space="preserve">
+    <value>Minnesstyrenhet</value>
+  </data>
+  <data name="PowerPartIntegratedGraphics" xml:space="preserve">
+    <value>Integrerad grafik</value>
+  </data>
+  <data name="PowerPartOtherCpu" xml:space="preserve">
+    <value>Övrig CPU</value>
+  </data>
+  <data name="PowerPartOtherGpu" xml:space="preserve">
+    <value>Övrig grafik</value>
+  </data>
+  <data name="PowerPartGpuMemory" xml:space="preserve">
+    <value>Grafikminne</value>
+  </data>
+  <data name="PowerPartUsbDevices" xml:space="preserve">
+    <value>USB-enheter</value>
+  </data>
+  <data name="PowerPartChipset" xml:space="preserve">
+    <value>Kretsuppsättning och moderkort</value>
+  </data>
+  <data name="PowerPartWiredNetwork" xml:space="preserve">
+    <value>Trådbundet nätverk</value>
+  </data>
+  <data name="PowerPartWifi" xml:space="preserve">
+    <value>Wi-Fi och Bluetooth</value>
+  </data>
+  <data name="PowerPartAudio" xml:space="preserve">
+    <value>Ljud</value>
+  </data>
+  <data name="PowerFlowLockedComponents" xml:space="preserve">
+    <value>Komponenter</value>
+  </data>
+  <data name="PowerFlowListLocked" xml:space="preserve">
+    <value>De exakta siffrorna för varje del ingår i Pro.</value>
+  </data>
+  <data name="PowerFlowListUnlock" xml:space="preserve">
+    <value>Lås upp med Pro</value>
+  </data>
+  <data name="TipPowerQualityChip" xml:space="preserve">
+    <value>Om totalen läses från en mätare eller räknas ut av appen.</value>
+  </data>
+  <data name="TipPowerQualityMeasured" xml:space="preserve">
+    <value>Avläst från en sensor eller mätare, så det är en verklig mätning.</value>
+  </data>
+  <data name="TipPowerQualityEstimated" xml:space="preserve">
+    <value>Uträknad av appen utifrån typ av komponent och hur belastad den är. Inte avläst från en sensor.</value>
+  </data>
+  <data name="TipPowerQualityCalibrated" xml:space="preserve">
+    <value>En uppskattning som korrigerats med avläsningar från din väggmätare, så den bör ligga närmare verkligheten.</value>
+  </data>
+  <data name="TipPowerQualityUnavailable" xml:space="preserve">
+    <value>Den här datorn ger ingen avläsning för den här delen.</value>
+  </data>
+  <data name="PowerRiverTitle" xml:space="preserve">
+    <value>Vart energin flödar</value>
+  </data>
+  <data name="PowerRiverHint" xml:space="preserve">
+    <value>Varje ström är lika bred som effekten den bär. Välj en ström för att se vad den delas upp i, och välj den igen för att stänga den. Blekare vatten med streckad kant är en uppskattning.</value>
+  </data>
+  <data name="PowerRiverSourceWall" xml:space="preserve">
+    <value>Vägguttag</value>
+  </data>
+  <data name="PowerRiverSourceEstimated" xml:space="preserve">
+    <value>Totalt (uppskattat)</value>
+  </data>
+  <data name="PowerRiverSourceLabel" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="PowerRiverLabel" xml:space="preserve">
+    <value>{0} {1} · {2}</value>
+  </data>
+  <data name="PowerRiverEmpty" xml:space="preserve">
+    <value>Väntar på de första effektavläsningarna.</value>
+  </data>
+  <data name="PowerRiverListHeader" xml:space="preserve">
+    <value>Visa som lista</value>
+  </data>
+  <data name="PowerRiverAutomation" xml:space="preserve">
+    <value>Diagram över energiflöde</value>
+  </data>
+  <data name="PowerRiverTipOpen" xml:space="preserve">
+    <value>Välj för att se vad den delas upp i.</value>
+  </data>
+  <data name="PowerRiverTipClose" xml:space="preserve">
+    <value>Välj för att stänga.</value>
+  </data>
+  <data name="PowerCategoryBattery" xml:space="preserve">
+    <value>Batteri</value>
+  </data>
+  <data name="PowerRiverSourceBattery" xml:space="preserve">
+    <value>Batteri</value>
+  </data>
+  <data name="PowerRiverBatterySourceLabel" xml:space="preserve">
+    <value>Batteri −{0:0} W</value>
+  </data>
+  <data name="PowerRiverFold" xml:space="preserve">
+    <value>Fäll ihop diagrammet</value>
+  </data>
+  <data name="PowerRiverUnfold" xml:space="preserve">
+    <value>Visa diagrammet</value>
+  </data>
+  <data name="TrayPowerFlowOther" xml:space="preserve">
+    <value>Övrigt</value>
+  </data>
+  <data name="TrayPowerFlowStream" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="TrayPowerFlowOpen" xml:space="preserve">
+    <value>Öppna sidan Energi</value>
+  </data>
+  <data name="PowerFlowMains" xml:space="preserve">
+    <value>Elnät</value>
+  </data>
+  <data name="PowerFlowIncoming" xml:space="preserve">
+    <value>Inkommande</value>
+  </data>
+  <data name="PowerFlowDevicePc" xml:space="preserve">
+    <value>Dator</value>
+  </data>
+  <data name="PowerFlowDeviceLaptop" xml:space="preserve">
+    <value>Bärbar dator</value>
+  </data>
+  <data name="PowerFlowPsuLoss" xml:space="preserve">
+    <value>PSU-förlust</value>
+  </data>
+  <data name="PowerFlowAdapterLoss" xml:space="preserve">
+    <value>Adapterförlust</value>
+  </data>
+  <data name="PowerFlowCharging" xml:space="preserve">
+    <value>Laddar</value>
+  </data>
+  <data name="PowerRiverHintColumns" xml:space="preserve">
+    <value>Energi kommer in till vänster och flödar genom din dator till dess delar till höger. Varje band är lika brett som effekten det bär. Välj en del för att se vad den består av, och välj den igen för att stänga den. Blekare band är uppskattningar.</value>
+  </data>
+  <data name="PowerFlowChargingEndpoint" xml:space="preserve">
+    <value>Batteriladdning</value>
+  </data>
+  <data name="PowerRiverTipBattery" xml:space="preserve">
+    <value>Välj för att se batteridetaljerna.</value>
+  </data>
+  <data name="PowerRiverHintContinuous" xml:space="preserve">
+    <value>Energi kommer in till vänster, går genom din dator och delas upp i sina delar till höger. Varje ström är lika bred som effekten den bär. Välj en del för att se vad den består av, och välj den igen för att stänga den. Välj batteriet för att se dess detaljer. Blekare strömmar är uppskattningar.</value>
+  </data>
+</root>

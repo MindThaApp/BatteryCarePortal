@@ -65,6 +65,7 @@ internal static class AppAppearance
 
     private static void ApplyExtra(Window window, FrameworkElement root, AppearanceSettings settings, bool highContrast)
     {
+        root.FlowDirection = Strings.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
         root.RequestedTheme = ThemeOf(settings.Theme);
         ApplyMaterial(window, settings.Material, highContrast);
         ApplyTitleBar(window, IsDarkFor(root, settings.Theme), highContrast);
@@ -85,6 +86,7 @@ internal static class AppAppearance
         _root = root;
         ThemeBrushes.Accent = () => _current.Accent;
         ThemeBrushes.AppIsDark = IsDark;
+        root.FlowDirection = Strings.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
         HookTextSize(root);
         root.ActualThemeChanged += (_, _) => OnThemeChanged(window, root);
         if (!_contrastHooked)

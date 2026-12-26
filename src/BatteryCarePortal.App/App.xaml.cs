@@ -9,6 +9,7 @@ using Microsoft.Windows.AppLifecycle;
 using Portal.Core.Battery;
 using Portal.Core.Services;
 using Portal.Core.Theming;
+using Portal.Core.Localization;
 
 namespace BatteryCarePortal;
 
@@ -26,6 +27,7 @@ public partial class App : Application
     private MenuFlyoutItem? _limitItemSteps;
     private MenuFlyoutItem? _limitItemCheckAgain;
     private int? _limitItemTurnsOnAt;
+    private LanguageKeepWindow? _keepWindow;
     private bool _exiting;
     private bool _limitOffNoticeShown;
 
@@ -62,6 +64,7 @@ public partial class App : Application
         catch (Exception) { }
         // The accent dictionary exists before the first window; later accent changes only recolour its brushes.
         try { if (stored is not null) AppAppearance.PrepareAccent(stored.Appearance.Accent); } catch (Exception) { }
+        ApplyLanguage(stored);
         AppComposition.Log("creating the main window");
         _mainWindow = new MainWindow();
         AppComposition.Log("creating the tray flyout");
@@ -97,6 +100,7 @@ public partial class App : Application
         AppActivationArguments activation = AppInstance.GetCurrent().GetActivatedEventArgs();
         if (AppToasts.PageFromActivation(activation) is { } page) ShowPage(page);
         else if (activation.Kind != ExtendedActivationKind.StartupTask) ShowMainWindow();
+        ShowKeepLanguagePrompt();
     }
 
     /// <summary>--exit-after=N (check runs): quits through the normal exit path, the documented way to end a check run besides its PID.</summary>
@@ -460,6 +464,83 @@ public partial class App : Application
         CrashReporting.Shutdown();
     }
 
+    // Before any window: a language nobody confirmed in time goes back first. Settings that can't be read or saved now keep
+    // their file as it is; the way back is then taken again at the next start.
+    private static void ApplyLanguage(BatterySettings? stored)
+    {
+        try
+        {
+            if (stored is not null && LanguageRevert.Evaluate(stored, DateTimeOffset.Now).Action == RevertAction.RevertNow)
+            {
+                LanguageRevert.Revert(stored);
+                AppServices.Settings.Update(s =>
+                {
+                    if (LanguageRevert.Evaluate(s, DateTimeOffset.Now).Action == RevertAction.RevertNow) LanguageRevert.Revert(s);
+                });
+            }
+        }
+        catch (Exception) { }
+        try { Strings.Apply(stored?.Language); } catch (Exception) { }
+        Portal.Core.UI.Localization.Resolver = Strings.TryGet;
+    }
+
+    /// <summary>Throws, with nothing changed, when the settings can't be saved.</summary>
+    public void ChangeLanguage(string tag)
+    {
+        string newName = SupportedLanguages.All.FirstOrDefault(l => l.Tag == tag)?.NativeName ?? tag;
+        var oldText = new LanguagePromptText
+        {
+            Title = Strings.Get("Language_Keep_Title"),
+            Body = Strings.Format("Language_Keep_Body", newName),
+            Countdown = Strings.Get("Language_Keep_Countdown"),
+            Keep = Strings.Get("Language_Keep_Button"),
+            GoBack = Strings.Get("Language_GoBack_Button"),
+        };
+        AppServices.Settings.Update(s => LanguageRevert.Begin(s, tag, DateTimeOffset.Now, oldText));
+        RestartForLanguage();
+    }
+
+    private void ShowKeepLanguagePrompt()
+    {
+        if (TestMode.Quiet) return;
+        BatterySettings settings = AppServices.Settings.Load();
+        RevertDecision decision = LanguageRevert.Evaluate(settings, DateTimeOffset.Now);
+        if (decision.Action != RevertAction.AskToKeep) return;
+        _keepWindow = new LanguageKeepWindow(settings,
+            keep: () =>
+            {
+                _keepWindow?.Quit();
+                _keepWindow = null;
+                _ = KeepLanguageAsync();
+            },
+            goBack: () =>
+            {
+                // Not saved: the next start goes back by itself once the time is over, and asks again before that.
+                try { AppServices.Settings.Update(LanguageRevert.Revert); } catch (Exception) { }
+                RestartForLanguage();
+            });
+        _keepWindow.ShowPrompt(decision.Remaining);
+    }
+
+    // Tried again while another program holds the settings file, or the language kept here would go back at the next start.
+    private async Task KeepLanguageAsync()
+    {
+        while (!_exiting)
+        {
+            try { AppServices.Settings.Update(LanguageRevert.Confirm); return; }
+            catch (Exception) { }
+            await Task.Delay(TimeSpan.FromSeconds(5));
+        }
+    }
+
+    private void RestartForLanguage()
+    {
+        _keepWindow?.Quit();
+        _keepWindow = null;
+        AppRestart.Launch(AppRestart.LanguageSwitchedArg);
+        ExitApplication();
+    }
+
     public void ExitApplication()
     {
         if (_exiting) return;
@@ -468,6 +549,7 @@ public partial class App : Application
         _readAgainSchedule.Close();
         _readAgain?.Stop();
         OnAppExiting();
+        _keepWindow?.Quit();
         _trayIcon?.Dispose();
         _trayGlyph?.Dispose();
         _flyout?.Close();

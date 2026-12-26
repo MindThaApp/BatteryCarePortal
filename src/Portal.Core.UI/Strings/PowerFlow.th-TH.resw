@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="PowerFlowCharger" xml:space="preserve">
+    <value>ที่ชาร์จ</value>
+  </data>
+  <data name="PowerFlowSystem" xml:space="preserve">
+    <value>ระบบ</value>
+  </data>
+  <data name="PowerFlowBattery" xml:space="preserve">
+    <value>แบตเตอรี่</value>
+  </data>
+  <data name="PowerFlowWatts" xml:space="preserve">
+    <value>{0:0.0} W</value>
+  </data>
+  <data name="PowerFlowWattsEstimated" xml:space="preserve">
+    <value>≈ {0:0.0} W</value>
+  </data>
+  <data name="PowerFlowNoValue" xml:space="preserve">
+    <value>—</value>
+  </data>
+  <data name="PowerFlowAdapterRated" xml:space="preserve">
+    <value>ที่ชาร์จ {0:0} W</value>
+  </data>
+  <data name="PowerFlowLineFormat" xml:space="preserve">
+    <value>{0} → {1}: {2} ({3})</value>
+  </data>
+  <data name="PowerFlowQualityMeasured" xml:space="preserve">
+    <value>วัดได้จริง</value>
+  </data>
+  <data name="PowerFlowQualityEstimated" xml:space="preserve">
+    <value>ประมาณการ</value>
+  </data>
+  <data name="PowerFlowQualityUnavailable" xml:space="preserve">
+    <value>พีซีเครื่องนี้ไม่ได้รายงาน</value>
+  </data>
+  <data name="PowerFlowLegend" xml:space="preserve">
+    <value>ค่าที่วัดได้จริงมาจากแบตเตอรี่หรือมิเตอร์พลังงานของพีซีโดยตรง ≈ หมายถึงค่าประมาณที่คำนวณจากค่าอ่านอื่น — หมายถึงพีซีเครื่องนี้ไม่ได้รายงานค่าดังกล่าว</value>
+  </data>
+  <data name="PowerWattsWhole" xml:space="preserve">
+    <value>{0:0} W</value>
+  </data>
+  <data name="PowerSharePercent" xml:space="preserve">
+    <value>{0:0}%</value>
+  </data>
+  <data name="PowerQualityMeasured" xml:space="preserve">
+    <value>วัดได้จริง</value>
+  </data>
+  <data name="PowerQualityEstimated" xml:space="preserve">
+    <value>ประมาณการ</value>
+  </data>
+  <data name="PowerQualityCalibrated" xml:space="preserve">
+    <value>ปรับเทียบแล้ว</value>
+  </data>
+  <data name="PowerQualityUnavailable" xml:space="preserve">
+    <value>ไม่พร้อมใช้งาน</value>
+  </data>
+  <data name="PowerCategoryTotal" xml:space="preserve">
+    <value>พีซีทั้งเครื่อง</value>
+  </data>
+  <data name="PowerCategoryCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="PowerCategoryGpu" xml:space="preserve">
+    <value>กราฟิก</value>
+  </data>
+  <data name="PowerCategoryMemory" xml:space="preserve">
+    <value>หน่วยความจำ</value>
+  </data>
+  <data name="PowerCategoryStorage" xml:space="preserve">
+    <value>ที่เก็บข้อมูล</value>
+  </data>
+  <data name="PowerCategoryFans" xml:space="preserve">
+    <value>พัดลม</value>
+  </data>
+  <data name="PowerCategoryMotherboard" xml:space="preserve">
+    <value>เมนบอร์ด</value>
+  </data>
+  <data name="PowerCategoryPeripherals" xml:space="preserve">
+    <value>อุปกรณ์ต่อพ่วง</value>
+  </data>
+  <data name="PowerCategoryPsuLoss" xml:space="preserve">
+    <value>การสูญเสียของแหล่งจ่ายไฟ</value>
+  </data>
+  <data name="PowerCategoryUnaccounted" xml:space="preserve">
+    <value>ส่วนที่ไม่ทราบแหล่ง</value>
+  </data>
+  <data name="PowerRowCollapsed" xml:space="preserve">
+    <value>ยุบอยู่</value>
+  </data>
+  <data name="PowerRowExpanded" xml:space="preserve">
+    <value>ขยายอยู่</value>
+  </data>
+  <data name="PowerPartWholePc" xml:space="preserve">
+    <value>พีซีทั้งเครื่อง</value>
+  </data>
+  <data name="PowerPartCores" xml:space="preserve">
+    <value>คอร์</value>
+  </data>
+  <data name="PowerPartCore" xml:space="preserve">
+    <value>คอร์</value>
+  </data>
+  <data name="PowerPartSoc" xml:space="preserve">
+    <value>SoC</value>
+  </data>
+  <data name="PowerPartMemoryController" xml:space="preserve">
+    <value>ตัวควบคุมหน่วยความจำ</value>
+  </data>
+  <data name="PowerPartIntegratedGraphics" xml:space="preserve">
+    <value>กราฟิกในตัว</value>
+  </data>
+  <data name="PowerPartOtherCpu" xml:space="preserve">
+    <value>CPU อื่นๆ</value>
+  </data>
+  <data name="PowerPartOtherGpu" xml:space="preserve">
+    <value>กราฟิกอื่นๆ</value>
+  </data>
+  <data name="PowerPartGpuMemory" xml:space="preserve">
+    <value>หน่วยความจำกราฟิก</value>
+  </data>
+  <data name="PowerPartUsbDevices" xml:space="preserve">
+    <value>อุปกรณ์ USB</value>
+  </data>
+  <data name="PowerPartChipset" xml:space="preserve">
+    <value>ชิปเซ็ตและบอร์ด</value>
+  </data>
+  <data name="PowerPartWiredNetwork" xml:space="preserve">
+    <value>เครือข่ายแบบใช้สาย</value>
+  </data>
+  <data name="PowerPartWifi" xml:space="preserve">
+    <value>Wi-Fi และ Bluetooth</value>
+  </data>
+  <data name="PowerPartAudio" xml:space="preserve">
+    <value>เสียง</value>
+  </data>
+  <data name="PowerFlowLockedComponents" xml:space="preserve">
+    <value>ส่วนประกอบ</value>
+  </data>
+  <data name="PowerFlowListLocked" xml:space="preserve">
+    <value>ตัวเลขที่แม่นยำสำหรับแต่ละส่วนอยู่ในรุ่น Pro</value>
+  </data>
+  <data name="PowerFlowListUnlock" xml:space="preserve">
+    <value>ปลดล็อกด้วย Pro</value>
+  </data>
+  <data name="TipPowerQualityChip" xml:space="preserve">
+    <value>ระบุว่าผลรวมอ่านจากมิเตอร์หรือคำนวณโดยแอป</value>
+  </data>
+  <data name="TipPowerQualityMeasured" xml:space="preserve">
+    <value>อ่านจากเซ็นเซอร์หรือมิเตอร์ จึงเป็นค่าจริง</value>
+  </data>
+  <data name="TipPowerQualityEstimated" xml:space="preserve">
+    <value>คำนวณโดยแอปจากประเภทของชิ้นส่วนและระดับการใช้งาน ไม่ได้อ่านจากเซ็นเซอร์</value>
+  </data>
+  <data name="TipPowerQualityCalibrated" xml:space="preserve">
+    <value>ค่าประมาณที่ปรับแก้โดยใช้ค่าที่อ่านจากมิเตอร์ที่ปลั๊กผนังของคุณ จึงควรใกล้เคียงความจริงมากขึ้น</value>
+  </data>
+  <data name="TipPowerQualityUnavailable" xml:space="preserve">
+    <value>พีซีเครื่องนี้ไม่ได้ส่งค่าอ่านสำหรับชิ้นส่วนนี้</value>
+  </data>
+  <data name="PowerRiverTitle" xml:space="preserve">
+    <value>พลังงานไหลไปที่ใด</value>
+  </data>
+  <data name="PowerRiverHint" xml:space="preserve">
+    <value>แต่ละสายน้ำมีความกว้างตามกำลังไฟที่ส่งผ่าน เลือกสายน้ำเพื่อดูว่าแยกออกเป็นส่วนใด และเลือกอีกครั้งเพื่อปิด สายน้ำสีจางที่มีขอบเส้นประคือค่าประมาณ</value>
+  </data>
+  <data name="PowerRiverSourceWall" xml:space="preserve">
+    <value>ปลั๊กผนัง</value>
+  </data>
+  <data name="PowerRiverSourceEstimated" xml:space="preserve">
+    <value>ทั้งหมด (ประมาณการ)</value>
+  </data>
+  <data name="PowerRiverSourceLabel" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="PowerRiverLabel" xml:space="preserve">
+    <value>{0} {1} · {2}</value>
+  </data>
+  <data name="PowerRiverEmpty" xml:space="preserve">
+    <value>กำลังรอค่าการอ่านพลังงานชุดแรก</value>
+  </data>
+  <data name="PowerRiverListHeader" xml:space="preserve">
+    <value>แสดงเป็นรายการ</value>
+  </data>
+  <data name="PowerRiverAutomation" xml:space="preserve">
+    <value>แผนภาพการไหลของพลังงาน</value>
+  </data>
+  <data name="PowerRiverTipOpen" xml:space="preserve">
+    <value>เลือกเพื่อดูว่าแยกออกเป็นส่วนใด</value>
+  </data>
+  <data name="PowerRiverTipClose" xml:space="preserve">
+    <value>เลือกเพื่อปิด</value>
+  </data>
+  <data name="PowerCategoryBattery" xml:space="preserve">
+    <value>แบตเตอรี่</value>
+  </data>
+  <data name="PowerRiverSourceBattery" xml:space="preserve">
+    <value>แบตเตอรี่</value>
+  </data>
+  <data name="PowerRiverBatterySourceLabel" xml:space="preserve">
+    <value>แบตเตอรี่ −{0:0} W</value>
+  </data>
+  <data name="PowerRiverFold" xml:space="preserve">
+    <value>พับแผนภาพ</value>
+  </data>
+  <data name="PowerRiverUnfold" xml:space="preserve">
+    <value>แสดงแผนภาพ</value>
+  </data>
+  <data name="TrayPowerFlowOther" xml:space="preserve">
+    <value>อื่นๆ</value>
+  </data>
+  <data name="TrayPowerFlowStream" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="TrayPowerFlowOpen" xml:space="preserve">
+    <value>เปิดหน้าพลังงาน</value>
+  </data>
+  <data name="PowerFlowMains" xml:space="preserve">
+    <value>ไฟบ้าน</value>
+  </data>
+  <data name="PowerFlowIncoming" xml:space="preserve">
+    <value>ไฟเข้า</value>
+  </data>
+  <data name="PowerFlowDevicePc" xml:space="preserve">
+    <value>พีซี</value>
+  </data>
+  <data name="PowerFlowDeviceLaptop" xml:space="preserve">
+    <value>แล็ปท็อป</value>
+  </data>
+  <data name="PowerFlowPsuLoss" xml:space="preserve">
+    <value>การสูญเสีย PSU</value>
+  </data>
+  <data name="PowerFlowAdapterLoss" xml:space="preserve">
+    <value>การสูญเสียอะแดปเตอร์</value>
+  </data>
+  <data name="PowerFlowCharging" xml:space="preserve">
+    <value>กำลังชาร์จ</value>
+  </data>
+  <data name="PowerRiverHintColumns" xml:space="preserve">
+    <value>พลังงานเข้าทางด้านซ้ายและไหลผ่านพีซีของคุณไปยังชิ้นส่วนต่างๆ ทางด้านขวา แต่ละแถบมีความกว้างตามกำลังไฟที่ส่งผ่าน เลือกชิ้นส่วนเพื่อดูว่าประกอบด้วยอะไรบ้าง และเลือกอีกครั้งเพื่อปิด แถบสีจางคือค่าประมาณ</value>
+  </data>
+  <data name="PowerFlowChargingEndpoint" xml:space="preserve">
+    <value>การชาร์จแบตเตอรี่</value>
+  </data>
+  <data name="PowerRiverTipBattery" xml:space="preserve">
+    <value>เลือกเพื่อดูรายละเอียดแบตเตอรี่</value>
+  </data>
+  <data name="PowerRiverHintContinuous" xml:space="preserve">
+    <value>พลังงานเข้าทางด้านซ้าย ไหลผ่านพีซีของคุณ และแยกไปยังชิ้นส่วนต่างๆ ทางด้านขวา แต่ละสายน้ำมีความกว้างตามกำลังไฟที่ส่งผ่าน เลือกชิ้นส่วนเพื่อดูว่าประกอบด้วยอะไรบ้าง และเลือกอีกครั้งเพื่อปิด เลือกแบตเตอรี่เพื่อดูรายละเอียด สายน้ำสีจางคือค่าประมาณ</value>
+  </data>
+</root>
