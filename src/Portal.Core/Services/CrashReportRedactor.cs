@@ -189,11 +189,11 @@ public sealed partial class CrashReportRedactor
     private static partial Regex AccountSid();
 
     // A file on a server ("file://nas/...", "//nas/..."): its names can hold spaces, so the rest of the line goes. One on a drive is a path.
-    [GeneratedRegex(@"(?:(?<![\w+.-])file://(?!/*[A-Za-z]:|/*%USERPROFILE%|/*<)|(?<![\w:/\\])//(?=[\p{L}\p{N}]))[^\r\n'""<>|]+", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    [GeneratedRegex(@"(?:(?<![\w+.-])file://(?!/*[A-Za-z]:|/*%USERPROFILE%|/*<)|(?<![\w+.-])(?:smb|s?ftps?|nfs|afp|davs?)://|(?<![\w:/\\>%])//(?=[\p{L}\p{N}]))(?:[^\r\n'""<>|]|(?<=\w)'(?=\w))+", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex FileUrl();
 
     // Any address with a scheme, except the app's own parts and pages.
-    [GeneratedRegex(@"(?<![\w+.-])(?!(?:ms-[a-z-]+|pack|file)://)[A-Za-z][A-Za-z0-9+.-]*://[^\s'""<>)\]]+", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    [GeneratedRegex(@"(?<![\w+.-])(?!(?:ms-[a-z-]+|pack|file)://)[A-Za-z][A-Za-z0-9+.-]+://[^\s'""<>)\]]+", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex Url();
 
     // "No such host is known. (homeassistant:8123)"
@@ -473,30 +473,13 @@ public sealed partial class CrashReportRedactor
     [GeneratedRegex(@"\.(?:docx?|xlsx?|xlsm|pptx?|pdf|txt|rtf|csv|tsv|json|xml|md|odt|ods|odp|png|jpe?g|gif|bmp|webp|svg|heic|tiff?|ico|mp3|wav|flac|m4a|ogg|mp4|mkv|avi|mov|wmv|zip|rar|7z|tar|gz|log|ini|cfg|conf|yaml|yml|db|sqlite|bak|tmp|exe|dll|msi|bat|cmd|ps1|lnk|url|pow|cs|xaml|vb|fs|js|ts|py|java|kt|h|hpp|c|cpp|resw|resx|config|sln|csproj|props|targets|dmp|etl|msix|appx|pdb)(?=$|[\s,;)\]]|\.(?:\s|$))", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex KnownEndingInText();
 
-    // "... too loud. Then ...": a small word of three letters or more, a full stop and a capital. "Eva B. Jones" is no end.
-    private static bool EndsSentence(string text, int from, int at)
-    {
-        if (at - from < 5 || at >= text.Length || text[at - 1] != ' ' || text[at - 2] is not ('.' or '!') || !char.IsUpper(text[at]))
-        {
-            return false;
-        }
-
-        var p = at - 2;
-        while (p > from && char.IsLower(text[p - 1]))
-        {
-            p--;
-        }
-
-        return at - 2 - p >= 3 && (p == 0 || char.IsWhiteSpace(text[p - 1]));
-    }
-
     // The start of the words a name without a clear start can hold: back to a character no name holds.
     private static int NameStart(string text, int from, int end)
     {
         var start = end;
         // No name is longer than this.
         from = Math.Max(from, end - 300);
-        while (start > from && !EndsSentence(text, from, start))
+        while (start > from)
         {
             // The user's own name can be a part of it: "Eva and <user> list.pdf".
             var known = text.AsSpan(from, start - from);
@@ -613,12 +596,15 @@ public sealed partial class CrashReportRedactor
     // Files every copy of the app has.
     private static readonly HashSet<string> OwnFiles = new(StringComparer.OrdinalIgnoreCase) { "settings.json", "appsettings.json" };
 
-    // "Could not save settings.json", but not "Eva settings.json": the word before starts small, or there is none.
+    // "Could not save settings.json", but not "Eva settings.json": only behind a word that asks for a file, or alone.
     private static bool StandsAlone(ReadOnlySpan<char> before)
     {
         before = before.TrimEnd();
-        return before.IsEmpty || char.IsLower(before[(before.LastIndexOfAny(' ', '\t') + 1)..][0]);
+        return before.IsEmpty || FileWords.Contains(before[(before.LastIndexOfAny(' ', '\t') + 1)..].ToString());
     }
+
+    private static readonly HashSet<string> FileWords = new(StringComparer.OrdinalIgnoreCase)
+        { "save", "read", "load", "open", "write", "find", "parse", "replace", "delete", "move", "copy", "file", "of", "in", "from", "to" };
 
     private static readonly string[] CodeRoots = ["System.", "Microsoft.", "Windows.", "WinRT.", "Sentry.", "Newtonsoft."];
 
@@ -683,7 +669,7 @@ public sealed partial class CrashReportRedactor
     private static partial Regex DocumentEnding();
 
     // The short form Windows gives a long name: "ANNASM~1".
-    [GeneratedRegex(@"(?<![\w\\/~])[\w$]{1,8}~[0-9](?![\w~])", RegexOptions.CultureInvariant)]
+    [GeneratedRegex(@"(?<![\w\\/~])[\w$]{1,8}~[0-9]{1,6}(?![\w~])", RegexOptions.CultureInvariant)]
     private static partial Regex ShortName();
 
     private string RedactOne(string root, RootKind kind, List<(string Separator, string Name)> segments, string original)
@@ -718,10 +704,12 @@ public sealed partial class CrashReportRedactor
         return builder.ToString();
     }
 
+    private static readonly string[] KeptSpacedFolders =
+        ["Common Files", "Microsoft Office", "NVIDIA Corporation", "Windows NT", "Windows Defender", "Internet Explorer", "Windows Kits", "Reference Assemblies"];
+
     private bool IsKept(string path) => _keptRoots.Any(root => path.Equals(root, StringComparison.OrdinalIgnoreCase));
 
-    // The length of a path in a kept folder that starts here (0 = none). It ends at its first known ending, or at a space before a word
-    // that starts like running text ("C:\Windows\Temp to ..."); the last name ends at its first space. What follows is text like any other.
+    // The length of a path in a kept folder that starts here (0 = none). It ends at the first space, comma or semicolon. What follows is text like any other.
     private int KeptLength(string text, int i)
     {
         if (i > 0 && (char.IsLetterOrDigit(text[i - 1]) || text[i - 1] is '%' or '_'))
@@ -745,27 +733,16 @@ public sealed partial class CrashReportRedactor
                 }
 
                 var name = p;
-                var space = -1;
-                var running = false;
-                while (p < text.Length && !IsSeparator(text[p]) && !IsTerminator(text[p]))
+                while (p < text.Length && !IsSeparator(text[p]) && !IsTerminator(text[p]) && !char.IsWhiteSpace(text[p]) && text[p] is not (',' or ';'))
                 {
-                    if (char.IsWhiteSpace(text[p]))
-                    {
-                        if (space < 0)
-                        {
-                            space = p;
-                        }
-
-                        running |= p + 1 >= text.Length || !(char.IsUpper(text[p + 1]) || char.IsAsciiDigit(text[p + 1]) || text[p + 1] == '(');
-                    }
-
                     p++;
                 }
 
-                if (space >= 0 && (running || p >= text.Length || !IsSeparator(text[p]) || KnownEndingInText().IsMatch(text.AsSpan(name, space - name))))
+                // Only these folders have a space in their name; elsewhere a space ends the path.
+                if (p < text.Length && text[p] == ' ' && KeptSpacedFolders.FirstOrDefault(f => string.Compare(text, name, f, 0, f.Length, StringComparison.OrdinalIgnoreCase) == 0
+                        && name + f.Length < text.Length && IsSeparator(text[name + f.Length])) is { } folder)
                 {
-                    p = space;
-                    break;
+                    p = name + folder.Length;
                 }
             }
 

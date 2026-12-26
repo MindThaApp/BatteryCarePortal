@@ -73,13 +73,20 @@ public class CrashReportPrivacyTests
     [InlineData(@"C:\Program Files\App\..\..\Users\bob\x.pdf", @"C:\Program Files\<folder>\<folder>\<folder>\Users\<folder>\<file>.pdf")]
     [InlineData(@"D:\Tools\App\x.dll and Eva Berg.pdf", @"<app>\x.dll <file>.pdf")]
     [InlineData(@"D:\Tools\App\..\Eva\x.pdf", @"<app>\<folder>\<folder>\<file>.pdf")]
-    [InlineData(@"C:\Program Files\Common Files\Some Vendor\x.dll missing", @"C:\Program Files\Common Files\Some Vendor\x.dll missing")]
+    [InlineData(@"C:\Program Files\Common Files\Vendor\x.dll missing", @"C:\Program Files\Common Files\Vendor\x.dll missing")]
+    [InlineData(@"C:\Windows\System32\drivers\pawnio.sys Eva Berg\tax.pdf", @"C:\Windows\System32\drivers\pawnio.sys <folder>\<file>.pdf")]
+    [InlineData(@"C:\Windows\Temp, Eva Berg\tax.pdf", @"C:\Windows\Temp, <folder>\<file>.pdf")]
+    [InlineData(@"C:\Windows\System32\svchost CONTOSO\bob", @"C:\Windows\System32\svchost <folder>\<name>")]
     public void A_kept_folder_does_not_keep_what_follows_it(string text, string expected) => Check(text, expected);
 
     [Theory]
     [InlineData("see file://nas01/family/Bob Jones/x", "see <url>")]
     [InlineData("see //nas01/family/Bob Jones/x", "see <url>")]
-    [InlineData("smb://nas01/x failed", "<url> failed")]
+    [InlineData("smb://nas01/family/Bob Jones/x", "<url>")]
+    [InlineData("file://nas01/family/Bob's notes/Eva Berg", "<url>")]
+    [InlineData("D://Eva Berg/tax", "D://<folder>/<name>")]
+    [InlineData("open ANNASM~12 now", "open <name> now")]
+    [InlineData("D:/Tools/App//runtimes/x.dll missing", "<app>//runtimes/x.dll missing")]
     [InlineData("rtsp://admin:pw@cam/x failed", "<url> failed")]
     [InlineData("No such host is known. (homeassistant:8123)", "No such host is known. (<host>:8123)")]
     [InlineData("No such host is known. (mqtt.bobjones.nl:8883)", "No such host is known. (<host>:8883)")]
@@ -92,10 +99,12 @@ public class CrashReportPrivacyTests
     public void Servers_and_other_spellings_go(string text, string expected) => Check(text, expected);
 
     [Theory]
-    [InlineData("When I load my fans it is too loud. Then I open gaming.pow and nothing happens", "When I load my fans it is too loud. <file>.pow and nothing happens")]
+    [InlineData("When I load my fans it is too loud. Then I open gaming.pow and nothing happens", "<file>.pow and nothing happens")]
+    [InlineData("Could not open Eva Berg tax return. Final.pdf", "<file>.pdf")]
+    [InlineData("see: eva settings.json", "see: <file>.json")]
     [InlineData("see: Eva B. Jones.pdf", "see: <file>.pdf")]
     [InlineData("see: Eva settings.json", "see: <file>.json")]
-    public void A_sentence_before_a_file_name_stays(string text, string expected) => Check(text, expected);
+    public void Where_a_file_name_starts_is_never_guessed(string text, string expected) => Check(text, expected);
 
     [Fact]
     public void Digits_of_another_script_are_no_error() => Check("\u0661.\u0662.\u0663.\u0664", "\u0661.\u0662.\u0663.\u0664");
