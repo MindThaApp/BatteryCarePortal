@@ -57,9 +57,48 @@ public class CrashReportPrivacyTests
     [InlineData("Windows 10.0.26100.1, app 0.4.0.0")]
     [InlineData(@"HKLM\SYSTEM\CurrentControlSet\Control\Power not found")]
     [InlineData(@"root\WMI BatteryStatus")]
+    [InlineData(@"HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion not found")]
+    [InlineData("Could not save settings.json (0x80070020)")]
+    [InlineData("Unable to load DLL 'LibreHardwareMonitor.dll' or one of its parts")]
+    [InlineData("LibreHardwareMonitorLib, Version=10.0.0.0, Culture=neutral")]
     [InlineData(@"C:\Windows\System32\config.xml")]
     [InlineData("at BatteryCarePortal.App.OnLaunched() in /_/src/BatteryCarePortal.App/App.xaml.cs:line 67")]
     public void What_helps_and_names_nobody_stays(string text) => Check(text, text);
+
+    [Theory]
+    [InlineData(@"Could not copy C:\Windows\Temp\a.tmp to \\nas01\Bob Jones\tax.pdf", @"Could not copy C:\Windows\Temp\a.tmp to \\<server>\<share>\<file>.pdf")]
+    [InlineData(@"C:\Program Files\App\x.exe run by CONTOSO\bob", @"C:\Program Files\App\x.exe <folder>\<name>")]
+    [InlineData(@"C:\Windows\Media\x and Eva Berg.pdf", @"C:\Windows\Media\x <file>.pdf")]
+    [InlineData(@"C:\Windows\Temp to Bob Jones\x.pdf", @"C:\Windows\Temp <folder>\<file>.pdf")]
+    [InlineData(@"C:\Program Files\App\..\..\Users\bob\x.pdf", @"C:\Program Files\<folder>\<folder>\<folder>\Users\<folder>\<file>.pdf")]
+    [InlineData(@"D:\Tools\App\x.dll and Eva Berg.pdf", @"<app>\x.dll <file>.pdf")]
+    [InlineData(@"D:\Tools\App\..\Eva\x.pdf", @"<app>\<folder>\<folder>\<file>.pdf")]
+    [InlineData(@"C:\Program Files\Common Files\Some Vendor\x.dll missing", @"C:\Program Files\Common Files\Some Vendor\x.dll missing")]
+    public void A_kept_folder_does_not_keep_what_follows_it(string text, string expected) => Check(text, expected);
+
+    [Theory]
+    [InlineData("see file://nas01/family/Bob Jones/x", "see <url>")]
+    [InlineData("see //nas01/family/Bob Jones/x", "see <url>")]
+    [InlineData("smb://nas01/x failed", "<url> failed")]
+    [InlineData("rtsp://admin:pw@cam/x failed", "<url> failed")]
+    [InlineData("No such host is known. (homeassistant:8123)", "No such host is known. (<host>:8123)")]
+    [InlineData("No such host is known. (mqtt.bobjones.nl:8883)", "No such host is known. (<host>:8883)")]
+    [InlineData("No answer from 2001:db8::1.", "No answer from <ip>.")]
+    [InlineData("[::ffff:192.168.1.5]:443", "[<ip>]:443")]
+    [InlineData("Logon bob@contoso denied", "Logon <email> denied")]
+    [InlineData("Mail иван@пример.рф now", "Mail <email> now")]
+    [InlineData("open ANNASM~1 now", "open <name> now")]
+    [InlineData("see: Bob Jones.dat", "see: <file>.dat")]
+    public void Servers_and_other_spellings_go(string text, string expected) => Check(text, expected);
+
+    [Theory]
+    [InlineData("When I load my fans it is too loud. Then I open gaming.pow and nothing happens", "When I load my fans it is too loud. <file>.pow and nothing happens")]
+    [InlineData("see: Eva B. Jones.pdf", "see: <file>.pdf")]
+    [InlineData("see: Eva settings.json", "see: <file>.json")]
+    public void A_sentence_before_a_file_name_stays(string text, string expected) => Check(text, expected);
+
+    [Fact]
+    public void Digits_of_another_script_are_no_error() => Check("\u0661.\u0662.\u0663.\u0664", "\u0661.\u0662.\u0663.\u0664");
 
     [Fact]
     public void The_profile_folders_name_goes_also_where_the_account_has_another_one()

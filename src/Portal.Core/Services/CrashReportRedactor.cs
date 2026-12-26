@@ -162,12 +162,15 @@ public sealed partial class CrashReportRedactor
     {
         if (string.IsNullOrEmpty(text)) return text;
         string result = AccountSid().Replace(text, SidToken);
+        result = FileUrl().Replace(result, UrlToken);
         result = Url().Replace(result, UrlToken);
         result = Email().Replace(result, EmailToken);
         result = Bearer().Replace(result, "Bearer " + SecretToken);
         result = Jwt().Replace(result, SecretToken);
         result = SecretValue().Replace(result, m => m.Groups["key"].Value + m.Groups["sep"].Value + m.Groups["q"].Value + SecretToken);
+        result = HostAndPort().Replace(result, HostToken);
         result = Mac().Replace(result, MacToken);
+        result = MappedIpv4().Replace(result, IpToken);
         result = Ipv6().Replace(result, m => m.Value.Contains("::", StringComparison.Ordinal) || m.Value.Count(static c => c == ':') >= 5 ? IpToken : m.Value);
         result = Ipv4().Replace(result, m =>
         {
@@ -185,10 +188,22 @@ public sealed partial class CrashReportRedactor
     [GeneratedRegex(@"\bS-1-\d+(?:-\d+){3,}", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex AccountSid();
 
-    [GeneratedRegex(@"\b(?:https?|wss?|ftp|mqtts?)://[^\s'""<>)\]]+", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    // A file on a server ("file://nas/...", "//nas/..."): its names can hold spaces, so the rest of the line goes. One on a drive is a path.
+    [GeneratedRegex(@"(?:(?<![\w+.-])file://(?!/*[A-Za-z]:|/*%USERPROFILE%|/*<)|(?<![\w:/\\])//(?=[\p{L}\p{N}]))[^\r\n'""<>|]+", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex FileUrl();
+
+    // Any address with a scheme, except the app's own parts and pages.
+    [GeneratedRegex(@"(?<![\w+.-])(?!(?:ms-[a-z-]+|pack|file)://)[A-Za-z][A-Za-z0-9+.-]*://[^\s'""<>)\]]+", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex Url();
 
-    [GeneratedRegex(@"[A-Za-z0-9._%+-]+@(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}\b", RegexOptions.CultureInvariant)]
+    // "No such host is known. (homeassistant:8123)"
+    [GeneratedRegex(@"(?<=\()(?=[^():]*\p{L})[\w.-]+(?=:[0-9]{1,5}\))", RegexOptions.CultureInvariant)]
+    private static partial Regex HostAndPort();
+
+    [GeneratedRegex(@"(?<![\w:.])(?:[0-9A-Fa-f]{0,4}:){2,7}(?:[0-9]{1,3}\.){3}[0-9]{1,3}(?![\w:]|\.\w)", RegexOptions.CultureInvariant)]
+    private static partial Regex MappedIpv4();
+
+    [GeneratedRegex(@"[\w.%+-]+@(?:[\w-]+\.)*[\w-]{2,}", RegexOptions.CultureInvariant)]
     private static partial Regex Email();
 
     [GeneratedRegex(@"\bBearer\s+(?!<secret>)[A-Za-z0-9._~+/=-]+", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
@@ -203,10 +218,10 @@ public sealed partial class CrashReportRedactor
     [GeneratedRegex(@"\b[0-9A-Fa-f]{2}([:-])(?:[0-9A-Fa-f]{2}\1){4}[0-9A-Fa-f]{2}\b", RegexOptions.CultureInvariant)]
     private static partial Regex Mac();
 
-    [GeneratedRegex(@"(?<![\w:.])(?:[0-9A-Fa-f]{0,4}:){2,7}[0-9A-Fa-f]{0,4}(?:%\w+)?(?![\w:.])", RegexOptions.CultureInvariant)]
+    [GeneratedRegex(@"(?<![\w:.])(?:[0-9A-Fa-f]{0,4}:){2,7}[0-9A-Fa-f]{0,4}(?:%\w+)?(?![\w:]|\.\w)", RegexOptions.CultureInvariant)]
     private static partial Regex Ipv6();
 
-    [GeneratedRegex(@"(?<![\w.])(?<first>25[0-5]|2[0-4]\d|1?\d?\d)(?:\.(?:25[0-5]|2[0-4]\d|1?\d?\d)){3}(?![\w.]*\d)", RegexOptions.CultureInvariant)]
+    [GeneratedRegex(@"(?<![\w.]|[Vv]ersion[= ])(?<first>25[0-5]|2[0-4][0-9]|1?[0-9]?[0-9])(?:\.(?:25[0-5]|2[0-4][0-9]|1?[0-9]?[0-9])){3}(?![\w.]*[0-9])", RegexOptions.CultureInvariant)]
     private static partial Regex Ipv4();
 
     [GeneratedRegex(@"\b[A-Za-z0-9](?:[A-Za-z0-9-]{0,62})(?:\.[A-Za-z0-9-]+)*\.(?:local|lan|home|internal|localdomain|home\.arpa|fritz\.box|duckdns\.org|nabu\.casa|ui\.nabu\.casa)\b", RegexOptions.CultureInvariant)]
@@ -300,6 +315,12 @@ public sealed partial class CrashReportRedactor
         var i = 0;
         while (i < text.Length)
         {
+            if (KeptLength(text, i) is > 0 and var kept)
+            {
+                i += kept;
+                continue;
+            }
+
             if (TryRoot(text, i, out var rootLength, out var kind))
             {
                 var end = ScanPath(text, i + rootLength, out var segments);
@@ -441,22 +462,41 @@ public sealed partial class CrashReportRedactor
         QuotedFileName().Replace(text, static m =>
         {
             var name = m.Groups["name"].Value;
-            return name.IndexOfAny(['\\', '/', '<', '>']) >= 0 || IsProgramPart(name, m.Groups["ext"].Value)
+            return name.IndexOfAny(['\\', '/', '<', '>']) >= 0 || IsProgramPart(name, m.Groups["ext"].Value) || OwnFiles.Contains(name + "." + m.Groups["ext"].Value)
                 ? m.Value
                 : m.Groups["q"].Value + FileToken + "." + m.Groups["ext"].Value + m.Groups["q"].Value;
         });
 
-    [GeneratedRegex(@"(?<![\p{L}\p{N}])(?<q>['""])(?<name>[^\r\n]+?)\.(?<ext>(?:docx?|xlsx?|xlsm|pptx?|pdf|txt|rtf|csv|tsv|json|xml|md|odt|ods|odp|png|jpe?g|gif|bmp|webp|svg|heic|tiff?|ico|mp3|wav|flac|m4a|ogg|mp4|mkv|avi|mov|wmv|zip|rar|7z|tar|gz|log|ini|cfg|conf|yaml|yml|db|sqlite|bak|tmp|exe|dll|msi|bat|cmd|ps1|lnk|url|pow)(?![\p{L}\p{N}]))\k<q>(?![\p{L}\p{N}])", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    [GeneratedRegex(@"(?<![\p{L}\p{N}])(?<q>['""])(?<name>[^\r\n]+?)\.(?<ext>(?:docx?|xlsx?|xlsm|pptx?|pdf|txt|rtf|csv|tsv|json|xml|md|odt|ods|odp|png|jpe?g|gif|bmp|webp|svg|heic|tiff?|ico|mp3|wav|flac|m4a|ogg|mp4|mkv|avi|mov|wmv|zip|rar|7z|tar|gz|log|ini|cfg|conf|yaml|yml|db|sqlite|bak|tmp|dat|exe|msi|bat|cmd|ps1|lnk|url|pow)(?![\p{L}\p{N}]))\k<q>(?![\p{L}\p{N}])", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex QuotedFileName();
 
     [GeneratedRegex(@"\.(?:docx?|xlsx?|xlsm|pptx?|pdf|txt|rtf|csv|tsv|json|xml|md|odt|ods|odp|png|jpe?g|gif|bmp|webp|svg|heic|tiff?|ico|mp3|wav|flac|m4a|ogg|mp4|mkv|avi|mov|wmv|zip|rar|7z|tar|gz|log|ini|cfg|conf|yaml|yml|db|sqlite|bak|tmp|exe|dll|msi|bat|cmd|ps1|lnk|url|pow|cs|xaml|vb|fs|js|ts|py|java|kt|h|hpp|c|cpp|resw|resx|config|sln|csproj|props|targets|dmp|etl|msix|appx|pdb)(?=$|[\s,;)\]]|\.(?:\s|$))", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex KnownEndingInText();
 
+    // "... too loud. Then ...": a small word of three letters or more, a full stop and a capital. "Eva B. Jones" is no end.
+    private static bool EndsSentence(string text, int from, int at)
+    {
+        if (at - from < 5 || at >= text.Length || text[at - 1] != ' ' || text[at - 2] is not ('.' or '!') || !char.IsUpper(text[at]))
+        {
+            return false;
+        }
+
+        var p = at - 2;
+        while (p > from && char.IsLower(text[p - 1]))
+        {
+            p--;
+        }
+
+        return at - 2 - p >= 3 && (p == 0 || char.IsWhiteSpace(text[p - 1]));
+    }
+
     // The start of the words a name without a clear start can hold: back to a character no name holds.
     private static int NameStart(string text, int from, int end)
     {
         var start = end;
-        while (start > from)
+        // No name is longer than this.
+        from = Math.Max(from, end - 300);
+        while (start > from && !EndsSentence(text, from, start))
         {
             // The user's own name can be a part of it: "Eva and <user> list.pdf".
             var known = text.AsSpan(from, start - from);
@@ -495,9 +535,10 @@ public sealed partial class CrashReportRedactor
         while (i < text.Length)
         {
             // Done by RedactPaths before.
-            if (TryRoot(text, i, out var rootLength, out _))
+            var kept = KeptLength(text, i);
+            if (TryRoot(text, i, out var rootLength, out _) || kept > 0)
             {
-                i = Math.Max(ScanPath(text, i + rootLength, out _), i + 1);
+                i = kept > 0 ? i + kept : Math.Max(ScanPath(text, i + rootLength, out _), i + 1);
                 builder.Append(text, copied, i - copied);
                 copied = i;
                 continue;
@@ -522,13 +563,19 @@ public sealed partial class CrashReportRedactor
             }
 
             var inApp = text.AsSpan(0, i).EndsWith(AppToken, StringComparison.Ordinal);
+            var whole = next;
             if (inApp || SystemRoot().IsMatch(text.AsSpan(wordStart, i - wordStart)))
             {
-                while (next < text.Length && !char.IsWhiteSpace(text[next]) && !IsTerminator(text[next]))
+                while (whole < text.Length && ((!char.IsWhiteSpace(text[whole]) && !IsTerminator(text[whole])) || (!inApp && text.AsSpan(whole).StartsWith(@" NT\"))))
                 {
-                    next++;
+                    whole++;
                 }
+            }
 
+            // "<app>\..\.." is somewhere else.
+            if (whole > next && !text.AsSpan(i, whole - i).Contains("..", StringComparison.Ordinal))
+            {
+                next = whole;
                 builder.Append(text, copied, next - copied);
                 copied = i = next;
                 continue;
@@ -563,6 +610,16 @@ public sealed partial class CrashReportRedactor
         return builder.Append(text, copied, text.Length - copied).ToString();
     }
 
+    // Files every copy of the app has.
+    private static readonly HashSet<string> OwnFiles = new(StringComparer.OrdinalIgnoreCase) { "settings.json", "appsettings.json" };
+
+    // "Could not save settings.json", but not "Eva settings.json": the word before starts small, or there is none.
+    private static bool StandsAlone(ReadOnlySpan<char> before)
+    {
+        before = before.TrimEnd();
+        return before.IsEmpty || char.IsLower(before[(before.LastIndexOfAny(' ', '\t') + 1)..][0]);
+    }
+
     private static readonly string[] CodeRoots = ["System.", "Microsoft.", "Windows.", "WinRT.", "Sentry.", "Newtonsoft."];
 
     // "Newtonsoft.Json" is a part of the program, not a file.
@@ -583,15 +640,32 @@ public sealed partial class CrashReportRedactor
         foreach (Match m in DocumentEnding().Matches(text))
         {
             var start = NameStart(text, copied, m.Index);
+            // Behind a backslash it is part of a path that stays as it is, up to the first space.
+            var slash = text.LastIndexOf('\\', m.Index, m.Index - start + 1);
+            if (slash >= start)
+            {
+                while (slash < m.Index && !char.IsWhiteSpace(text[slash]))
+                {
+                    slash++;
+                }
+
+                start = slash;
+                while (start < m.Index && char.IsWhiteSpace(text[start]))
+                {
+                    start++;
+                }
+            }
+
             var name = text.AsSpan(start, m.Index - start);
-            // Behind a backslash it is part of a path that stays as it is; "/_/" starts a path of the build.
-            if (name.IsEmpty || name.Contains('\\') || name.Contains("/_/", StringComparison.Ordinal))
+            // "/_/" starts a path of the build.
+            if (name.IsEmpty || name.Contains("/_/", StringComparison.Ordinal))
             {
                 continue;
             }
 
-            var word = name[(name.LastIndexOfAny(' ', '\t') + 1)..].TrimStart("([{").ToString();
-            if (IsProgramPart(word, m.Value[1..]))
+            var wordStart = name.LastIndexOfAny(' ', '\t') + 1;
+            var word = name[wordStart..].TrimStart("([{").ToString();
+            if (IsProgramPart(word, m.Value[1..]) || (OwnFiles.Contains(word + m.Value) && StandsAlone(name[..wordStart])))
             {
                 continue;
             }
@@ -601,11 +675,16 @@ public sealed partial class CrashReportRedactor
             copied = m.Index + m.Length;
         }
 
-        return builder is null ? text : builder.Append(text, copied, text.Length - copied).ToString();
+        text = builder is null ? text : builder.Append(text, copied, text.Length - copied).ToString();
+        return ShortName().Replace(text, NameToken);
     }
 
-    [GeneratedRegex(@"\.(?:docx?|docm|xlsx?|xlsm|pptx?|pdf|txt|rtf|csv|tsv|json|xml|html?|md|odt|ods|odp|png|jpe?g|gif|bmp|webp|svg|heic|tiff?|ico|mp3|wav|flac|m4a|ogg|mp4|mkv|avi|mov|wmv|zip|rar|7z|tar|gz|log|ini|cfg|conf|ya?ml|db|sqlite|bak|tmp|lnk|url|pow|eml|msg|pst|ics|vcf)(?![\p{L}\p{N}_])(?!\.[\p{L}\p{N}])", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    [GeneratedRegex(@"\.(?:docx?|docm|xlsx?|xlsm|pptx?|pdf|txt|rtf|csv|tsv|json|xml|html?|md|odt|ods|odp|png|jpe?g|gif|bmp|webp|svg|heic|tiff?|ico|mp3|wav|flac|m4a|ogg|mp4|mkv|avi|mov|wmv|zip|rar|7z|tar|gz|log|ini|cfg|conf|ya?ml|db|sqlite|bak|tmp|dat|lnk|url|pow|eml|msg|pst|ics|vcf)(?![\p{L}\p{N}_])(?!\.[\p{L}\p{N}])", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex DocumentEnding();
+
+    // The short form Windows gives a long name: "ANNASM~1".
+    [GeneratedRegex(@"(?<![\w\\/~])[\w$]{1,8}~[0-9](?![\w~])", RegexOptions.CultureInvariant)]
+    private static partial Regex ShortName();
 
     private string RedactOne(string root, RootKind kind, List<(string Separator, string Name)> segments, string original)
     {
@@ -639,17 +718,62 @@ public sealed partial class CrashReportRedactor
         return builder.ToString();
     }
 
-    private bool IsKept(string path)
+    private bool IsKept(string path) => _keptRoots.Any(root => path.Equals(root, StringComparison.OrdinalIgnoreCase));
+
+    // The length of a path in a kept folder that starts here (0 = none). It ends at its first known ending, or at a space before a word
+    // that starts like running text ("C:\Windows\Temp to ..."); the last name ends at its first space. What follows is text like any other.
+    private int KeptLength(string text, int i)
     {
-        foreach (var root in _keptRoots)
+        if (i > 0 && (char.IsLetterOrDigit(text[i - 1]) || text[i - 1] is '%' or '_'))
         {
-            if (path.StartsWith(root, StringComparison.OrdinalIgnoreCase) && (path.Length == root.Length || IsSeparator(path[root.Length])))
-            {
-                return true;
-            }
+            return 0;
         }
 
-        return false;
+        foreach (var root in _keptRoots)
+        {
+            var p = i + root.Length;
+            if (p >= text.Length || !IsSeparator(text[p]) || string.Compare(text, i, root, 0, root.Length, StringComparison.OrdinalIgnoreCase) != 0)
+            {
+                continue;
+            }
+
+            while (p < text.Length && IsSeparator(text[p]))
+            {
+                while (p < text.Length && IsSeparator(text[p]))
+                {
+                    p++;
+                }
+
+                var name = p;
+                var space = -1;
+                var running = false;
+                while (p < text.Length && !IsSeparator(text[p]) && !IsTerminator(text[p]))
+                {
+                    if (char.IsWhiteSpace(text[p]))
+                    {
+                        if (space < 0)
+                        {
+                            space = p;
+                        }
+
+                        running |= p + 1 >= text.Length || !(char.IsUpper(text[p + 1]) || char.IsAsciiDigit(text[p + 1]) || text[p + 1] == '(');
+                    }
+
+                    p++;
+                }
+
+                if (space >= 0 && (running || p >= text.Length || !IsSeparator(text[p]) || KnownEndingInText().IsMatch(text.AsSpan(name, space - name))))
+                {
+                    p = space;
+                    break;
+                }
+            }
+
+            // "C:\Program Files\App\..\..\Users\..." is somewhere else.
+            return text.AsSpan(i, p - i).Contains("..", StringComparison.Ordinal) ? 0 : p - i;
+        }
+
+        return 0;
     }
 
     private static bool IsPlaceholder(string name) => name.Length > 2 && name[0] == '<' && name[^1] == '>';
