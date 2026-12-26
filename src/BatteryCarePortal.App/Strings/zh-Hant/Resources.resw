@@ -839,4 +839,9 @@
   <data name="Language_GoBack_Button" xml:space="preserve"><value>還原</value></data>
   <data name="Language_Close" xml:space="preserve"><value>關閉</value></data>
   <data name="Language_Close_Tip" xml:space="preserve"><value>關閉此面板</value></data>
+  <data name="HistoryStatePartUnread" xml:space="preserve"><value>部分已記錄的電池歷史記錄無法讀取，因此此處顯示不完整。</value></data>
+  <data name="HistoryHealthUnreadable" xml:space="preserve"><value>無法讀取已記錄的健康度數值。</value></data>
+  <data name="OverviewPpmUnknown" xml:space="preserve"><value>應用程式無法檢查是否已安裝 Power Plan Manager。</value></data>
+  <data name="OverviewPpmRetryHelp" xml:space="preserve"><value>再次檢查是否已安裝 Power Plan Manager。</value></data>
+  <data name="PageRefreshFailed" xml:space="preserve"><value>無法更新此頁面，因此顯示的內容可能已過時。{0}</value></data>
 </root>

@@ -839,4 +839,9 @@ Namnen kan skilja sig mellan modeller.</value></data>
   <data name="Language_GoBack_Button" xml:space="preserve"><value>Gå tillbaka</value></data>
   <data name="Language_Close" xml:space="preserve"><value>Stäng</value></data>
   <data name="Language_Close_Tip" xml:space="preserve"><value>Stäng den här panelen</value></data>
+  <data name="HistoryStatePartUnread" xml:space="preserve"><value>En del av den registrerade batterihistoriken kunde inte läsas, så den är ofullständig här.</value></data>
+  <data name="HistoryHealthUnreadable" xml:space="preserve"><value>De registrerade hälsovärdena kunde inte läsas.</value></data>
+  <data name="OverviewPpmUnknown" xml:space="preserve"><value>Appen kunde inte kontrollera om Power Plan Manager är installerat.</value></data>
+  <data name="OverviewPpmRetryHelp" xml:space="preserve"><value>Kontrollerar igen om Power Plan Manager är installerat.</value></data>
+  <data name="PageRefreshFailed" xml:space="preserve"><value>Sidan kunde inte uppdateras, så det som visas kan vara inaktuellt. {0}</value></data>
 </root>

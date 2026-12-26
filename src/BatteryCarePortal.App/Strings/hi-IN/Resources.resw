@@ -839,4 +839,9 @@
   <data name="Language_GoBack_Button" xml:space="preserve"><value>वापस जाएँ</value></data>
   <data name="Language_Close" xml:space="preserve"><value>बंद करें</value></data>
   <data name="Language_Close_Tip" xml:space="preserve"><value>इस पैनल को बंद करें</value></data>
+  <data name="HistoryStatePartUnread" xml:space="preserve"><value>रिकॉर्ड किए गए बैटरी इतिहास का कुछ हिस्सा पढ़ा नहीं जा सका, इसलिए यह यहाँ अधूरा है।</value></data>
+  <data name="HistoryHealthUnreadable" xml:space="preserve"><value>रिकॉर्ड किए गए बैटरी स्वास्थ्य मान पढ़े नहीं जा सके।</value></data>
+  <data name="OverviewPpmUnknown" xml:space="preserve"><value>ऐप यह जाँच नहीं सका कि Power Plan Manager इंस्टॉल है या नहीं।</value></data>
+  <data name="OverviewPpmRetryHelp" xml:space="preserve"><value>फिर से जाँचता है कि Power Plan Manager इंस्टॉल है या नहीं।</value></data>
+  <data name="PageRefreshFailed" xml:space="preserve"><value>यह पेज अपडेट नहीं हो सका, इसलिए यहाँ दिख रही जानकारी पुरानी हो सकती है। {0}</value></data>
 </root>

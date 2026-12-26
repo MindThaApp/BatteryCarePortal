@@ -20,6 +20,10 @@ public sealed record BatteryHistoryEntry
 
 public sealed record BatteryHealthPoint(DateOnly Date, double HealthPercent, int? CycleCount);
 
+/// <summary>What a read of the recorded files gave.</summary>
+/// <param name="Unread">A file that is there could not be read (in use, no access, damaged), so <paramref name="Items"/> is not all there is.</param>
+public sealed record HistoryReading<T>(IReadOnlyList<T> Items, bool Unread);
+
 /// <summary>
 /// Records one sample per minute as JSON lines, one file per UTC day under <c>battery-history</c>,
 /// keeps the last 30 days, and keeps one health value per day for the health trend. Never throws.
@@ -102,33 +106,48 @@ public sealed class BatteryHistoryLogger
     }
 
     /// <summary>Samples between two times, oldest first. Corrupt lines are skipped.</summary>
-    public IReadOnlyList<BatteryHistoryEntry> Read(DateTimeOffset from, DateTimeOffset to)
+    public IReadOnlyList<BatteryHistoryEntry> Read(DateTimeOffset from, DateTimeOffset to) => ReadChecked(from, to).Items;
+
+    /// <summary>
+    /// As <see cref="Read"/>, and says when a day could not be read, so nothing recorded and not readable stay apart. A
+    /// single corrupt line is skipped; a file without one good line counts as not read.
+    /// </summary>
+    public HistoryReading<BatteryHistoryEntry> ReadChecked(DateTimeOffset from, DateTimeOffset to)
     {
         var entries = new List<BatteryHistoryEntry>();
+        bool unread = false;
         lock (_gate)
         {
             for (DateOnly day = DateOnly.FromDateTime(from.UtcDateTime); day <= DateOnly.FromDateTime(to.UtcDateTime); day = day.AddDays(1))
             {
                 string file = DayFile(day);
-                if (!File.Exists(file)) continue;
+                bool anyLine = false, anyGood = false;
                 try
                 {
                     foreach (string line in File.ReadLines(file))
                     {
                         if (string.IsNullOrWhiteSpace(line)) continue;
+                        anyLine = true;
                         BatteryHistoryEntry? entry = null;
                         try { entry = JsonSerializer.Deserialize<BatteryHistoryEntry>(line); }
                         catch (JsonException) { }
-                        if (entry is not null && entry.Time >= from && entry.Time <= to) entries.Add(entry);
+                        if (entry is null) continue;
+                        anyGood = true;
+                        if (entry.Time >= from && entry.Time <= to) entries.Add(entry);
                     }
+                    if (anyLine && !anyGood) unread = true;
                 }
-                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+                catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException) { }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { unread = true; }
             }
         }
-        return entries;
+        return new(entries, unread);
     }
 
-    public IReadOnlyList<BatteryHealthPoint> ReadHealthTrend()
+    public IReadOnlyList<BatteryHealthPoint> ReadHealthTrend() => ReadHealthTrendChecked().Items;
+
+    /// <summary>As <see cref="ReadHealthTrend"/>, and says when the file is there but could not be read.</summary>
+    public HistoryReading<BatteryHealthPoint> ReadHealthTrendChecked()
     {
         lock (_gate) { return LoadHealth(); }
     }
@@ -190,16 +209,21 @@ public sealed class BatteryHistoryLogger
         _lastHealthWritten = latest;
     }
 
-    private List<BatteryHealthPoint> LoadHealth()
+    private HistoryReading<BatteryHealthPoint> LoadHealth()
     {
         string path = Path.Combine(_folder, HealthFileName);
         try
         {
-            return File.Exists(path) ? JsonSerializer.Deserialize<List<BatteryHealthPoint>>(File.ReadAllText(path)) ?? new() : new();
+            var points = JsonSerializer.Deserialize<List<BatteryHealthPoint>>(File.ReadAllText(path));
+            return new(points ?? new(), Unread: points is null);
+        }
+        catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
+        {
+            return new(Array.Empty<BatteryHealthPoint>(), Unread: false);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
         {
-            return new();
+            return new(Array.Empty<BatteryHealthPoint>(), Unread: true);
         }
     }
 

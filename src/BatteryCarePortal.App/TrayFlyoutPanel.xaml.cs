@@ -768,7 +768,7 @@ public sealed partial class TrayFlyoutPanel : UserControl
 
             if (outcome.Error is not null)
             {
-                ShowFailure(Strings.Get("FlyoutMayHaveChanged"));
+                ShowFailure(Strings.Get(ChargeResultNotices.For(outcome.Error) == ChargeResultNotice.NotChanged ? "FlyoutLimitFailed" : "FlyoutMayHaveChanged"));
             }
             else if (outcome.Result is { } result)
             {

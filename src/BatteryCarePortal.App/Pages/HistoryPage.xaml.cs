@@ -113,9 +113,11 @@ public sealed partial class HistoryPage : Page
             TimeSpan span = HistoryShaping.Span(range);
             bool fake = BatteryEnvironment.IsFakeBatteryEnabled;
 
-            (IReadOnlyList<BatteryHistoryEntry> entries, IReadOnlyList<BatteryHealthPoint> healthPoints) =
-                await Task.Run(() => (AppServices.History.Read(now - span, now), AppServices.History.ReadHealthTrend()));
+            (HistoryReading<BatteryHistoryEntry> samples, HistoryReading<BatteryHealthPoint> health) =
+                await Task.Run(() => (AppServices.History.ReadChecked(now - span, now), AppServices.History.ReadHealthTrendChecked()));
             if (version != _version) return;
+            IReadOnlyList<BatteryHistoryEntry> entries = samples.Items;
+            IReadOnlyList<BatteryHealthPoint> healthPoints = health.Items;
 
             bool simulatedEntries = HistoryShaping.UseSimulatedEntries(fake, entries.Count);
             bool simulatedHealth = HistoryShaping.UseSimulatedHealth(fake, healthPoints.Count);
@@ -135,22 +137,24 @@ public sealed partial class HistoryPage : Page
                 selectedRange: range,
                 availableRangeCount: _ranges.Count,
                 isLoading: false,
-                readFailed: false,
+                readFailed: samples.Unread && entries.Count == 0 && !healthModel.HasData,
                 isSimulatedEntries: simulatedEntries,
                 isSimulatedHealth: simulatedHealth,
                 levelHasData: levelSeries.HasData,
                 wattsHasData: wattsSeries.HasData,
                 healthHasData: healthModel.HasData,
                 startedInsideWindow: startedInside,
-                firstSampleTime: firstSample);
+                firstSampleTime: firstSample,
+                partUnread: samples.Unread);
 
             ApplyState(state);
-            ShowLevel(levelSeries);
-            ShowWatts(wattsSeries, levelSeries.HasData);
-            ShowHealth(healthModel);
+            ShowLevel(levelSeries, samples.Unread);
+            ShowWatts(wattsSeries, levelSeries.HasData, samples.Unread);
+            ShowHealth(healthModel, health.Unread);
         }
-        catch (Exception)
+        catch (Exception ex)
         {
+            PageErrors.Note("history page: reading", ex);
             if (version != _version) return;
             ApplyState(HistoryPageStateModel.Build(
                 selectedRange: range,
@@ -178,10 +182,10 @@ public sealed partial class HistoryPage : Page
     private static string Range(HistoryBucket b, Func<double?, string> format) =>
         b.Min == b.Max ? "" : $" ({format(b.Min)} – {format(b.Max)})";
 
-    private void ShowLevel(HistorySeries s)
+    private void ShowLevel(HistorySeries s, bool unread)
     {
         string Pct(double? v) => BatteryFormat.Percent(v);
-        if (!s.HasData) { _level.ShowMessage(Strings.Get("HistoryNoData")); return; }
+        if (!s.HasData) { _level.ShowMessage(Strings.Get(HistoryPageStateModel.SamplesEmptyKey(unread))); return; }
         var lines = s.Segments().Select(seg => (IReadOnlyList<PlotPoint>)seg.Buckets
             .Select(b => new PlotPoint(X(s, b), b.Average!.Value, $"{FullTime(b.Start)} · {Pct(b.Average)}{Range(b, Pct)}")).ToList()).ToList();
         var data = new ChartData(lines, HistoryShaping.LevelScale(), new double[] { 0, 50, 100 }, v => v.ToString("0", CultureInfo.CurrentCulture),
@@ -192,11 +196,11 @@ public sealed partial class HistoryPage : Page
             HistoryShaping.TableRows(s).Select(r => new[] { FullTime(r.Start), Pct(r.Average), Pct(r.Min), Pct(r.Max) })), null);
     }
 
-    private void ShowWatts(HistorySeries s, bool levelHasData)
+    private void ShowWatts(HistorySeries s, bool levelHasData, bool unread)
     {
         string W(double? v) => BatteryFormat.Watts(v);
         string Dir(double? v) => v is > 0 ? " " + Strings.Get("HistoryCharging") : v is < 0 ? " " + Strings.Get("HistoryDischarging") : "";
-        if (!s.HasData) { _watts.ShowMessage(Strings.Get(levelHasData ? "HistoryNoWatts" : "HistoryNoData")); return; }
+        if (!s.HasData) { _watts.ShowMessage(Strings.Get(levelHasData ? "HistoryNoWatts" : HistoryPageStateModel.SamplesEmptyKey(unread))); return; }
         HistoryScale scale = HistoryShaping.WattsScale(s.Min, s.Max);
         var lines = s.Segments().Select(seg => (IReadOnlyList<PlotPoint>)seg.Buckets
             .Select(b => new PlotPoint(X(s, b), b.Average!.Value, $"{FullTime(b.Start)} · {W(b.Average)}{Dir(b.Average)}{Range(b, W)}")).ToList()).ToList();
@@ -210,11 +214,11 @@ public sealed partial class HistoryPage : Page
             HistoryShaping.TableRows(s).Select(r => new[] { FullTime(r.Start), W(r.Average), W(r.Min), W(r.Max) })), null);
     }
 
-    private void ShowHealth(HealthTrendModel m)
+    private void ShowHealth(HealthTrendModel m, bool unread)
     {
         string Pct(double? v) => BatteryFormat.Percent(v);
         string Day(DateOnly d) => d.ToString("d", CultureInfo.CurrentCulture);
-        if (!m.HasData) { _health.ShowMessage(Strings.Get("HistoryNoHealth")); return; }
+        if (!m.HasData) { _health.ShowMessage(Strings.Get(HistoryPageStateModel.HealthEmptyKey(unread))); return; }
         string note = Strings.Get("HistoryHealthNote");
         Func<UIElement> table = () => Table(Strings.Get("HistoryHealthTitle"),
             new[] { Strings.Get("HistoryColDate"), Strings.Get("HistoryColHealth"), Strings.Get("HistoryColCycles") },
@@ -264,7 +268,7 @@ public sealed partial class HistoryPage : Page
     private sealed class Card
     {
         private readonly HistoryChartView _chart = new();
-        private readonly TextBlock _message = new() { TextWrapping = TextWrapping.Wrap };
+        private readonly TextBlock _message = new() { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
         private readonly TextBlock _note = new() { TextWrapping = TextWrapping.Wrap, Style = (Style)Application.Current.Resources["CaptionTextBlockStyle"] };
         private readonly ToggleButton _toggle = new();
         private readonly ContentControl _table = new() { HorizontalContentAlignment = HorizontalAlignment.Stretch, Visibility = Visibility.Collapsed };

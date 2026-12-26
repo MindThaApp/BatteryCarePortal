@@ -230,6 +230,7 @@ public sealed class ChargeLimitController
             return new(ChargeActionStatus.Failed, "This laptop does not support a charge limit.") { NotAttempted = true };
         if (!preferredValue && TargetLimit(on, value) is null) return ValueNotKnown();
         if (!_writeLock.TryEnter()) return Busy();
+        bool writeStarted = false;
         try
         {
             if (Stale(change) is { } stale) return stale;
@@ -255,11 +256,13 @@ public sealed class ChargeLimitController
             // Only asked for until the laptop confirms it: a quit, crash or hang from here on never turns it into a write later.
             if (!Save(next)) return StateFileUnavailable();
 
+            writeStarted = true;
             ChargeActionResult result = await WriteLimitAsync(target, allowPrompt: true, change, cancellationToken).ConfigureAwait(false);
             if (!WriteMayHaveHappened(result)) RevertIntent(previous);
             else if (result.Succeeded) MarkWritten(next);
             return result;
         }
+        catch (Exception ex) when (ChargeResultNotices.Mark(ex, writeStarted)) { throw; }
         finally { _writeLock.Exit(); }
     }
 
@@ -315,6 +318,7 @@ public sealed class ChargeLimitController
         if (!TopUpSupported)
             return TopUpRefused("This laptop needs administrator approval to change the limit, so the app could not end a top-up by itself. Nothing was changed.");
         if (!_writeLock.TryEnter()) return Busy();
+        bool writeStarted = false;
         try
         {
             if (Stale(change) is { } stale) return stale;
@@ -345,10 +349,12 @@ public sealed class ChargeLimitController
             if (!Save(next)) return StateFileUnavailable();
 
             // Never with a prompt: a write that needs the administrator helper now (Lenovo access denied) could not be undone unattended either.
+            writeStarted = true;
             ChargeActionResult result = await WriteLimitAsync(100, allowPrompt: false, change, cancellationToken).ConfigureAwait(false);
             if (!WriteMayHaveHappened(result)) RevertIntent(previous);
             return result;
         }
+        catch (Exception ex) when (ChargeResultNotices.Mark(ex, writeStarted)) { throw; }
         finally { _writeLock.Exit(); }
     }
 

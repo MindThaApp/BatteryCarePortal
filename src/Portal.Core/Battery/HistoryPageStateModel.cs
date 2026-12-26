@@ -8,6 +8,7 @@ public enum HistoryPageState
     SimulatedPreview,
     NoData,
     HealthOnly,
+    PartUnread,
     PartialWindow,
     Ready,
 }
@@ -45,6 +46,12 @@ public sealed record HistoryPageStateModel(
     bool CanToggleHealthTable,
     bool ShowWattsNoSensorNote)
 {
+    /// <summary>What the health card says while it has no value to show: none recorded yet, or not readable.</summary>
+    public static string HealthEmptyKey(bool unread) => unread ? "HistoryHealthUnreadable" : "HistoryNoHealth";
+
+    /// <summary>What the level and power cards say without a value: nothing recorded, or not readable.</summary>
+    public static string SamplesEmptyKey(bool unread) => unread ? "HistoryStateReadError" : "HistoryNoData";
+
     public static HistoryPageStateModel Build(
         HistoryRange selectedRange,
         int availableRangeCount,
@@ -56,7 +63,8 @@ public sealed record HistoryPageStateModel(
         bool wattsHasData,
         bool healthHasData,
         bool startedInsideWindow = false,
-        DateTimeOffset? firstSampleTime = null)
+        DateTimeOffset? firstSampleTime = null,
+        bool partUnread = false)
     {
         bool showRangeSelector = availableRangeCount > 1;
         string? singleRangeReason = showRangeSelector ? null : "HistoryDisabledSingleRange";
@@ -96,8 +104,9 @@ public sealed record HistoryPageStateModel(
                 PrimaryActionHelpKey: "HistoryActionRetryHelp",
                 ShowSimulatedBadge: false,
                 ShowRangeSelector: showRangeSelector,
-                CanChangeRange: false,
-                RangeDisabledReasonKey: "HistoryDisabledReadError",
+                // Another range may well be readable; trying again reads the same one.
+                CanChangeRange: showRangeSelector,
+                RangeDisabledReasonKey: singleRangeReason,
                 CanRefresh: true,
                 RefreshDisabledReasonKey: null,
                 ShowCards: false,
@@ -119,6 +128,30 @@ public sealed record HistoryPageStateModel(
                 PrimaryActionLabelKey: null,
                 PrimaryActionHelpKey: null,
                 ShowSimulatedBadge: true,
+                ShowRangeSelector: showRangeSelector,
+                CanChangeRange: showRangeSelector,
+                RangeDisabledReasonKey: singleRangeReason,
+                CanRefresh: true,
+                RefreshDisabledReasonKey: null,
+                ShowCards: true,
+                CanToggleLevelTable: levelHasData,
+                CanToggleWattsTable: wattsHasData,
+                CanToggleHealthTable: healthHasData,
+                ShowWattsNoSensorNote: levelHasData && !wattsHasData);
+        }
+
+        // Before every state that says something about what was recorded: a part of it is not known.
+        if (partUnread)
+        {
+            return new HistoryPageStateModel(
+                State: HistoryPageState.PartUnread,
+                SelectedRange: selectedRange,
+                StatusKey: "HistoryStatePartUnread",
+                FirstSampleTime: firstSampleTime,
+                PrimaryAction: HistoryPrimaryAction.RetryLoad,
+                PrimaryActionLabelKey: "HistoryActionRetry",
+                PrimaryActionHelpKey: "HistoryActionRetryHelp",
+                ShowSimulatedBadge: false,
                 ShowRangeSelector: showRangeSelector,
                 CanChangeRange: showRangeSelector,
                 RangeDisabledReasonKey: singleRangeReason,

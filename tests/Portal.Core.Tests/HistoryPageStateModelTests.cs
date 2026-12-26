@@ -59,8 +59,8 @@ public sealed class HistoryPageStateModelTests
         Assert.Equal("HistoryActionRetry", m.PrimaryActionLabelKey);
         Assert.Equal("HistoryActionRetryHelp", m.PrimaryActionHelpKey);
         Assert.False(m.ShowSimulatedBadge);
-        Assert.False(m.CanChangeRange);
-        Assert.Equal("HistoryDisabledReadError", m.RangeDisabledReasonKey);
+        Assert.True(m.CanChangeRange); // another range may be readable
+        Assert.Null(m.RangeDisabledReasonKey);
         Assert.True(m.CanRefresh);
         Assert.Null(m.RefreshDisabledReasonKey);
         Assert.False(m.ShowCards);
@@ -240,6 +240,7 @@ public sealed class HistoryPageStateModelTests
             HistoryPageStateModel.Build(HistoryRange.Day, 3, isLoading: false, readFailed: false, false, false, false, false, true),
             HistoryPageStateModel.Build(HistoryRange.Day, 3, isLoading: false, readFailed: false, false, false, true, true, true, startedInsideWindow: true, SampleTime),
             HistoryPageStateModel.Build(HistoryRange.Day, 3, isLoading: false, readFailed: false, false, false, true, true, true, startedInsideWindow: false, SampleTime),
+            HistoryPageStateModel.Build(HistoryRange.Day, 3, isLoading: false, readFailed: false, false, false, true, true, true, startedInsideWindow: false, SampleTime, partUnread: true),
         ];
 
         Assert.Equal(Enum.GetValues<HistoryPageState>().Length, models.Length);

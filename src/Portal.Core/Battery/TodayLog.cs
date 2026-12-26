@@ -6,6 +6,18 @@ public enum TodayEventKind { Unplugged, PluggedIn, ChargingStarted, ChargingStop
 /// <param name="Percent">Battery level at that sample, when known.</param>
 public sealed record TodayEvent(DateTimeOffset Time, TodayEventKind Kind, int? Percent);
 
+/// <summary>What the Today card shows.</summary>
+public enum TodayLogState
+{
+    /// <summary>Everything recorded today was read and nothing changed yet.</summary>
+    Quiet,
+    Events,
+    /// <summary>Nothing to list, and a file could not be read.</summary>
+    Unread,
+    /// <summary>The list misses what a file that could not be read holds.</summary>
+    PartUnread,
+}
+
 /// <summary>Turns the day's recorded samples into a short list of changes. Pure; the samples are only read.</summary>
 public static class TodayLog
 {
@@ -28,6 +40,14 @@ public static class TodayLog
         }
         return events;
     }
+
+    public static TodayLogState StateOf(int events, bool unread) => (events > 0, unread) switch
+    {
+        (true, true) => TodayLogState.PartUnread,
+        (true, false) => TodayLogState.Events,
+        (false, true) => TodayLogState.Unread,
+        _ => TodayLogState.Quiet,
+    };
 
     /// <summary>Start of the local day containing <paramref name="now"/>, as an absolute time.</summary>
     public static DateTimeOffset DayStart(DateTimeOffset now, TimeZoneInfo? zone = null)

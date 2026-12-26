@@ -19,6 +19,7 @@ public sealed partial class HeatProtectionPage : Page
     public HeatProtectionPage()
     {
         InitializeComponent();
+        Controls.ErrorCopy.Attach(ErrorInfo);
         LayoutHelper.AlignToStart(Column);
         LayoutHelper.AlignToStart(SimulatedChip);
         SwitchTitle.Text = Strings.Get("HeatSwitchHeader");
@@ -57,8 +58,44 @@ public sealed partial class HeatProtectionPage : Page
             HeatProtectionSettings heat = await Task.Run(() => AppServices.Settings.LoadLastGood().HeatProtection);
             HeatProtectionPageStateModel state = HeatProtectionPageStateModel.Build(battery, heat, caps, supportCheckPending, AppServices.CheckNotAnswered);
             Show(state, battery.IsSimulated, heat.EndTopUpWhenHot);
+            if (_refreshErrorOpen) ClearError();
         }
-        catch (Exception) { }
+        catch (Exception ex)
+        {
+            ShowRefreshError(ex);
+        }
+    }
+
+    // A refresh that works closes only the error of an earlier refresh; a failed save stays until the next change.
+    private bool _refreshErrorOpen;
+
+    private void ShowError(string textKey, Exception ex)
+    {
+        _refreshErrorOpen = false;
+        ErrorInfo.Message = string.Format(Strings.Get(textKey), ex.Message);
+        ErrorInfo.IsOpen = true;
+    }
+
+    private void ShowRefreshError(Exception ex)
+    {
+        PageErrors.Note("heat protection page: refresh", ex);
+        // A failed save the user has not closed yet says more, and a closed bar stays closed while the cause is the same.
+        if (ErrorInfo.IsOpen && !_refreshErrorOpen) return;
+        if (_refreshErrorOpen && ErrorInfo.Message == string.Format(Strings.Get("PageRefreshFailed"), ex.Message)) return;
+        ShowError("PageRefreshFailed", ex);
+        _refreshErrorOpen = true;
+    }
+
+    /// <summary>The page goes back to the saved value, so it says why the change is gone.</summary>
+    private void ShowSaveError(Exception? error)
+    {
+        if (error is not null) ShowError("SettingsStateSaveFailed", error);
+    }
+
+    private void ClearError()
+    {
+        _refreshErrorOpen = false;
+        ErrorInfo.IsOpen = false;
     }
 
     private void Show(HeatProtectionPageStateModel state, bool simulated, bool endTopUpWhenHot)
@@ -119,6 +156,7 @@ public sealed partial class HeatProtectionPage : Page
     private async void OnPrimaryAction(object sender, RoutedEventArgs e)
     {
         if (_pageState is null) return;
+        ClearError();
         switch (_pageState.PrimaryAction)
         {
             case HeatProtectionPrimaryAction.RefreshReading:
@@ -127,7 +165,7 @@ public sealed partial class HeatProtectionPage : Page
                     await Task.Run(() => AppServices.Battery.Refresh());
                     await AppServices.CheckDeviceAsync();
                 }
-                catch (Exception) { }
+                catch (Exception ex) { ShowRefreshError(ex); }
                 Refresh();
                 break;
             case HeatProtectionPrimaryAction.OpenCharging:
@@ -135,7 +173,7 @@ public sealed partial class HeatProtectionPage : Page
                 break;
             case HeatProtectionPrimaryAction.EnableEndTopUp:
                 try { await Task.Run(() => AppServices.Settings.Update(s => s.HeatProtection.EndTopUpWhenHot = true)); }
-                catch (Exception) { }
+                catch (Exception ex) { ShowSaveError(ex); }
                 Refresh();
                 break;
         }
@@ -148,7 +186,8 @@ public sealed partial class HeatProtectionPage : Page
     {
         if (_updatingSwitch) return;
         bool on = EndTopUpSwitch.IsOn;
-        await _runner.ExecuteAsync(
+        ClearError();
+        VisualCommandOutcome<bool, bool> outcome = await _runner.ExecuteAsync(
             previousState: !on,
             optimisticState: on,
             applyVisual: _ => { },
@@ -159,6 +198,7 @@ public sealed partial class HeatProtectionPage : Page
                 EndTopUpSwitch.IsOn = previous;
                 _updatingSwitch = false;
             });
+        ShowSaveError(outcome.Error);
         Refresh();
     }
 
@@ -182,12 +222,14 @@ public sealed partial class HeatProtectionPage : Page
             battery.IsSimulated,
             endTopUp);
 
-        await _runner.ExecuteAsync(
+        ClearError();
+        VisualCommandOutcome<double, bool> outcome = await _runner.ExecuteAsync(
             previousState: previous,
             optimisticState: next,
             applyVisual: ShowThreshold,
             workAsync: () => Task.Run(() => AppServices.Settings.Update(s => s.HeatProtection.MaxTempC = next)),
             rollbackVisual: ShowThreshold);
+        ShowSaveError(outcome.Error);
         Refresh();
     }
 

@@ -839,4 +839,9 @@ De namen kunnen per model verschillen.</value></data>
   <data name="Language_GoBack_Button" xml:space="preserve"><value>Terug</value></data>
   <data name="Language_Close" xml:space="preserve"><value>Sluiten</value></data>
   <data name="Language_Close_Tip" xml:space="preserve"><value>Dit paneel sluiten</value></data>
+  <data name="HistoryStatePartUnread" xml:space="preserve"><value>Een deel van de vastgelegde batterijgeschiedenis kon niet worden gelezen, dus deze is hier onvolledig.</value></data>
+  <data name="HistoryHealthUnreadable" xml:space="preserve"><value>De vastgelegde conditiewaarden konden niet worden gelezen.</value></data>
+  <data name="OverviewPpmUnknown" xml:space="preserve"><value>De app kon niet controleren of Power Plan Manager is geïnstalleerd.</value></data>
+  <data name="OverviewPpmRetryHelp" xml:space="preserve"><value>Controleert opnieuw of Power Plan Manager is geïnstalleerd.</value></data>
+  <data name="PageRefreshFailed" xml:space="preserve"><value>Deze pagina kon niet worden bijgewerkt, dus wat je ziet kan verouderd zijn. {0}</value></data>
 </root>

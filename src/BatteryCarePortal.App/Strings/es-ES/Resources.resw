@@ -839,4 +839,9 @@ Los nombres pueden variar según el modelo.</value></data>
   <data name="Language_GoBack_Button" xml:space="preserve"><value>Volver</value></data>
   <data name="Language_Close" xml:space="preserve"><value>Cerrar</value></data>
   <data name="Language_Close_Tip" xml:space="preserve"><value>Cerrar este panel</value></data>
+  <data name="HistoryStatePartUnread" xml:space="preserve"><value>No se pudo leer una parte del historial de batería registrado, por lo que aquí está incompleto.</value></data>
+  <data name="HistoryHealthUnreadable" xml:space="preserve"><value>No se pudieron leer los valores de estado registrados.</value></data>
+  <data name="OverviewPpmUnknown" xml:space="preserve"><value>La aplicación no pudo comprobar si Power Plan Manager está instalado.</value></data>
+  <data name="OverviewPpmRetryHelp" xml:space="preserve"><value>Vuelve a comprobar si Power Plan Manager está instalado.</value></data>
+  <data name="PageRefreshFailed" xml:space="preserve"><value>No se pudo actualizar esta página, por lo que lo que muestra puede estar desactualizado. {0}</value></data>
 </root>

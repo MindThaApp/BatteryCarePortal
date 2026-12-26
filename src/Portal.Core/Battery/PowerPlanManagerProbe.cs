@@ -81,8 +81,8 @@ public sealed class PowerPlanManagerProbe
         return new PowerPlanManagerStatus(true, SafeRunning(), Combine(seen));
     }
 
-    /// <summary>Read-only: the installed package family folder names. Never throws.</summary>
-    public IReadOnlyList<string> InstalledFamilies()
+    /// <summary>Read-only: the installed package family folder names, or null when they could not be read. Never throws.</summary>
+    public IReadOnlyList<string>? InstalledFamilies()
     {
         try
         {
@@ -91,7 +91,12 @@ public sealed class PowerPlanManagerProbe
                 ? Directory.GetDirectories(packages, PackageNamePrefix + "*").Select(Path.GetFileName).OfType<string>().ToArray()
                 : Array.Empty<string>();
         }
-        catch (Exception) { return Array.Empty<string>(); }
+        catch (Exception ex)
+        {
+            string note = "looking for Power Plan Manager failed: " + Services.StartNotes.Describe(ex);
+            if (!Services.StartNotes.All.Contains(note)) Services.StartNotes.Add(note);
+            return null;
+        }
     }
 
     /// <summary>

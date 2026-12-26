@@ -115,6 +115,23 @@ public enum ChargeResultNotice
 
 public static class ChargeResultNotices
 {
+    private const string NothingWritten = "ChargeNothingWritten";
+
+    /// <summary>
+    /// For an exception filter: marks an error that came before the write was started and never catches it, so a surface can
+    /// tell "not changed" from "may have changed".
+    /// </summary>
+    internal static bool Mark(Exception error, bool writeStarted)
+    {
+        if (writeStarted) error.Data.Remove(NothingWritten);
+        else error.Data[NothingWritten] = true;
+        return false;
+    }
+
+    /// <summary>What to show for a change that ended in an error.</summary>
+    public static ChargeResultNotice For(Exception error) =>
+        error.Data.Contains(NothingWritten) ? ChargeResultNotice.NotChanged : ChargeResultNotice.MayHaveChanged;
+
     public static ChargeResultNotice For(ChargeActionResult result)
     {
         if (result.Succeeded || result.Status == ChargeActionStatus.Cancelled) return ChargeResultNotice.None;

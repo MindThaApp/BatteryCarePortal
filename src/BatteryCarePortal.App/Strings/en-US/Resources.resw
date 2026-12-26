@@ -829,4 +829,9 @@
   <data name="Language_GoBack_Button" xml:space="preserve"><value>Go back</value></data>
   <data name="Language_Close" xml:space="preserve"><value>Close</value></data>
   <data name="Language_Close_Tip" xml:space="preserve"><value>Close this panel</value></data>
+  <data name="HistoryStatePartUnread" xml:space="preserve"><value>Some of the recorded battery history could not be read, so it is incomplete here.</value></data>
+  <data name="HistoryHealthUnreadable" xml:space="preserve"><value>The recorded health values could not be read.</value></data>
+  <data name="OverviewPpmUnknown" xml:space="preserve"><value>The app could not check whether Power Plan Manager is installed.</value></data>
+  <data name="OverviewPpmRetryHelp" xml:space="preserve"><value>Checks again whether Power Plan Manager is installed.</value></data>
+  <data name="PageRefreshFailed" xml:space="preserve"><value>This page could not be updated, so what it shows may be out of date. {0}</value></data>
 </root>

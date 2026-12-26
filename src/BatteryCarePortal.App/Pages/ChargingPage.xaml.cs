@@ -577,7 +577,9 @@ public sealed partial class ChargingPage : Page
             case ChargingPrimaryAction.OpenPowerPlanManager:
                 PowerPlanManagerLaunch ppm = await Task.Run(AppServices.ResolvePowerPlanManager);
                 bool launched = ppm.ProtocolUri is { } protocol && await Windows.System.Launcher.LaunchUriAsync(new Uri(protocol));
-                if (!launched && ppm.AppsFolderTarget is { } target)
+                if (launched) break;
+                if (ppm.AppsFolderTarget is not { } target) ShowStatus(InfoBarSeverity.Warning, PageErrors.WithoutDetail("PpmOpenFailed"));
+                else
                     System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe", "shell:AppsFolder\\" + target) { UseShellExecute = true });
                 break;
             case ChargingPrimaryAction.ResetAppState:
@@ -601,7 +603,8 @@ public sealed partial class ChargingPage : Page
                 await MakerStepsDialog.ShowAsync(XamlRoot);
                 break;
             case ChargingPrimaryAction.UpdateApp:
-                await Windows.System.Launcher.LaunchUriAsync(new Uri("ms-windows-store://downloadsandupdates"));
+                if (!await Windows.System.Launcher.LaunchUriAsync(new Uri("ms-windows-store://downloadsandupdates")))
+                    ShowStatus(InfoBarSeverity.Warning, PageErrors.WithoutDetail("SettingsAboutFailed"));
                 break;
         }
     });

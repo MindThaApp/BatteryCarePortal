@@ -839,4 +839,9 @@
   <data name="Language_GoBack_Button" xml:space="preserve"><value>رجوع</value></data>
   <data name="Language_Close" xml:space="preserve"><value>إغلاق</value></data>
   <data name="Language_Close_Tip" xml:space="preserve"><value>إغلاق هذه اللوحة</value></data>
+  <data name="HistoryStatePartUnread" xml:space="preserve"><value>تعذرت قراءة جزء من سجل البطارية المسجَّل، لذا فهو غير مكتمل هنا.</value></data>
+  <data name="HistoryHealthUnreadable" xml:space="preserve"><value>تعذرت قراءة قيم حالة البطارية المسجَّلة.</value></data>
+  <data name="OverviewPpmUnknown" xml:space="preserve"><value>تعذر على التطبيق التحقق مما إذا كان Power Plan Manager مثبّتًا.</value></data>
+  <data name="OverviewPpmRetryHelp" xml:space="preserve"><value>يتحقق مرة أخرى مما إذا كان Power Plan Manager مثبّتًا.</value></data>
+  <data name="PageRefreshFailed" xml:space="preserve"><value>تعذر تحديث هذه الصفحة، لذا قد يكون ما تعرضه قديمًا. {0}</value></data>
 </root>

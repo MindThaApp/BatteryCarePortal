@@ -81,6 +81,9 @@
                     <TextBlock x:Name="PpmStatusText" IsTextSelectionEnabled="True" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
                     <Button x:Name="PpmOpenButton" x:Uid="PpmOpen" Click="OnPpmOpen" Visibility="Collapsed" />
                     <Button x:Name="PpmGetButton" x:Uid="PpmGet" Click="OnPpmGet" Visibility="Collapsed" />
+                    <Border x:Name="PpmRetryButtonHost" Background="Transparent" Visibility="Collapsed" HorizontalAlignment="Left">
+                        <Button x:Name="PpmRetryButton" Click="OnPpmRetry" />
+                    </Border>
                     <InfoBar x:Name="PpmInfo" IsOpen="False" IsClosable="True" Severity="Warning" />
                 </StackPanel>
             </Border>

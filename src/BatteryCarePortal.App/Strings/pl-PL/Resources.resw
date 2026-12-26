@@ -839,4 +839,9 @@ Nazwy mogą się różnić w zależności od modelu.</value></data>
   <data name="Language_GoBack_Button" xml:space="preserve"><value>Wróć</value></data>
   <data name="Language_Close" xml:space="preserve"><value>Zamknij</value></data>
   <data name="Language_Close_Tip" xml:space="preserve"><value>Zamknij ten panel</value></data>
+  <data name="HistoryStatePartUnread" xml:space="preserve"><value>Nie udało się odczytać części zarejestrowanej historii baterii, więc jest tu niepełna.</value></data>
+  <data name="HistoryHealthUnreadable" xml:space="preserve"><value>Nie udało się odczytać zarejestrowanych wartości kondycji.</value></data>
+  <data name="OverviewPpmUnknown" xml:space="preserve"><value>Aplikacja nie mogła sprawdzić, czy Power Plan Manager jest zainstalowany.</value></data>
+  <data name="OverviewPpmRetryHelp" xml:space="preserve"><value>Sprawdza ponownie, czy Power Plan Manager jest zainstalowany.</value></data>
+  <data name="PageRefreshFailed" xml:space="preserve"><value>Nie udało się zaktualizować tej strony, więc wyświetlane informacje mogą być nieaktualne. {0}</value></data>
 </root>

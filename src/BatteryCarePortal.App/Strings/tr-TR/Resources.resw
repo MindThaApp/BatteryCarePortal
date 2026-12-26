@@ -839,4 +839,9 @@ Adlar modele göre değişebilir.</value></data>
   <data name="Language_GoBack_Button" xml:space="preserve"><value>Geri dön</value></data>
   <data name="Language_Close" xml:space="preserve"><value>Kapat</value></data>
   <data name="Language_Close_Tip" xml:space="preserve"><value>Bu paneli kapat</value></data>
+  <data name="HistoryStatePartUnread" xml:space="preserve"><value>Kaydedilen pil geçmişinin bir kısmı okunamadı, bu yüzden burada eksik.</value></data>
+  <data name="HistoryHealthUnreadable" xml:space="preserve"><value>Kaydedilen sağlık değerleri okunamadı.</value></data>
+  <data name="OverviewPpmUnknown" xml:space="preserve"><value>Uygulama, Power Plan Manager yüklü mü diye denetleyemedi.</value></data>
+  <data name="OverviewPpmRetryHelp" xml:space="preserve"><value>Power Plan Manager yüklü mü diye yeniden denetler.</value></data>
+  <data name="PageRefreshFailed" xml:space="preserve"><value>Bu sayfa güncellenemedi, bu yüzden gösterilenler güncel olmayabilir. {0}</value></data>
 </root>

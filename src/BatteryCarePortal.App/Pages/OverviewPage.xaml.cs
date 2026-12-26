@@ -94,11 +94,12 @@ public sealed partial class OverviewPage : Page
     // Reads firmware state and the intent file off the UI thread; the sentence covers every engine state.
     private async void RefreshStatus()
     {
+        int read = 0;
         try
         {
             // The status sentence reads the laptop, which may hang like the check; the page's own line names that.
             if (AppServices.CheckNotAnswered) { LimitSentence.Visibility = Visibility.Collapsed; return; }
-            int read = ++_statusRead;
+            read = ++_statusRead;
             bool busy = AppServices.Charge?.IsBusy == true;
             ChargeStatusView view = await Task.Run(() => ChargeStatusView.Build(null, busy));
             // Another read started meanwhile; it knows what this one can't.
@@ -110,8 +111,25 @@ public sealed partial class OverviewPage : Page
             BatterySnapshot s = AppServices.Battery.Current;
             Ring.Set(s.Percent, _limit, s.IsCharging);
         }
-        catch (Exception) { }
+        catch (Exception ex)
+        {
+            PageErrors.Note("overview page: reading the charge status", ex);
+            if (read != _statusRead || AppServices.CheckNotAnswered) return;
+            // What was shown before may no longer be true.
+            _limit = null;
+            LimitSentence.Text = string.Format(Strings.Get("ChargeReadBackUnknown"), ex.Message);
+            LimitSentence.Visibility = Visibility.Visible;
+            try
+            {
+                BatterySnapshot s = AppServices.Battery.Current;
+                Ring.Set(s.Percent, null, s.IsCharging);
+            }
+            // Drawing the ring may be what failed; nothing may leave an async void method.
+            catch (Exception again) { PageErrors.Note("overview page: drawing the ring", again); }
+        }
     }
+
+    private TodayLogState? _todayShown;
 
     private async void RefreshToday()
     {
@@ -119,8 +137,8 @@ public sealed partial class OverviewPage : Page
         try
         {
             DateTimeOffset now = DateTimeOffset.Now;
-            IReadOnlyList<TodayEvent> events = await Task.Run(() =>
-                TodayLog.Build(AppServices.History.Read(TodayLog.DayStart(now), now)));
+            HistoryReading<BatteryHistoryEntry> samples = await Task.Run(() => AppServices.History.ReadChecked(TodayLog.DayStart(now), now));
+            IReadOnlyList<TodayEvent> events = TodayLog.Build(samples.Items);
             List<string> lines = events.Select(e =>
             {
                 string pct = e.Percent is int p ? BatteryFormat.Percent(p, format: "0") : BatteryFormat.None;
@@ -129,11 +147,33 @@ public sealed partial class OverviewPage : Page
             // Replacing the source resets the scroll position, so only do it when the list really changed.
             if (TodayList.ItemsSource is not List<string> shown || !shown.SequenceEqual(lines))
                 TodayList.ItemsSource = lines;
-            TodayEmpty.Content ??= BatteryCarePortal.Controls.EmptyState.Create("\uE9D9", Strings.Get("OverviewTodayEmptyTitle"), Strings.Get("OverviewTodayEmpty"), Strings.Get("OverviewTodayEmptyAction"), () => ((App)Application.Current).OpenPage("History"));
-            TodayEmpty.Visibility = events.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+            ShowTodayState(TodayLog.StateOf(events.Count, samples.Unread));
         }
-        catch (Exception) { }
+        catch (Exception ex)
+        {
+            PageErrors.Note("overview page: reading today", ex);
+            TodayList.ItemsSource = null;
+            ShowTodayState(TodayLogState.Unread);
+        }
     }
+
+    // Built again only when the state changed, so its button keeps the focus.
+    private void ShowTodayState(TodayLogState state)
+    {
+        if (_todayShown == state) return;
+        _todayShown = state;
+        TodayEmpty.Content = state switch
+        {
+            TodayLogState.Quiet => BatteryCarePortal.Controls.EmptyState.Create("\uE9D9", Strings.Get("OverviewTodayEmptyTitle"), Strings.Get("OverviewTodayEmpty"), Strings.Get("OverviewTodayEmptyAction"), () => ((App)Application.Current).OpenPage("History")),
+            TodayLogState.Unread => TodayProblem("HistoryStateReadError"),
+            TodayLogState.PartUnread => TodayProblem("HistoryStatePartUnread"),
+            _ => null,
+        };
+        TodayEmpty.Visibility = TodayEmpty.Content is null ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    private StackPanel TodayProblem(string textKey) =>
+        BatteryCarePortal.Controls.EmptyState.Create("\uE7BA", Strings.Get(textKey), string.Empty, Strings.Get("HistoryActionRetry"), RefreshToday);
 
     private DateTime _todayAt = DateTime.MinValue;
 
@@ -219,6 +259,8 @@ public sealed partial class OverviewPage : Page
         PpmStatusText.Text = Strings.Get(model.PpmStatusKey);
         PpmOpenButton.Visibility = model.ShowPpmOpen ? Visibility.Visible : Visibility.Collapsed;
         PpmGetButton.Visibility = model.ShowPpmGet ? Visibility.Visible : Visibility.Collapsed;
+        PpmRetryButton.Content = Strings.Get("HistoryActionRetry");
+        Controls.HostedButton.Apply(PpmRetryButtonHost, PpmRetryButton, model.ShowPpmRetry, enabled: true, Strings.Get("OverviewPpmRetryHelp"));
     }
 
     private void ApplyPrimaryAction(OverviewPageStateModel model)
@@ -280,6 +322,11 @@ public sealed partial class OverviewPage : Page
     {
         SetBusy(true);
         try { await AppServices.CheckDeviceAsync(); }
+        catch (Exception ex)
+        {
+            PageErrors.Note("overview page: check again", ex);
+            ShowInfo(InfoBarSeverity.Error, string.Format(Strings.Get("PageRefreshFailed"), ex.Message));
+        }
         finally { SetBusy(false); }
     }
 
@@ -329,9 +376,21 @@ public sealed partial class OverviewPage : Page
         try
         {
             _ppm = await Task.Run(AppServices.ResolvePowerPlanManager);
-            RefreshSupport();
         }
-        catch (Exception) { }
+        catch (Exception ex)
+        {
+            PageErrors.Note("overview page: looking for Power Plan Manager", ex);
+            _ppm = PowerPlanManagerLink.Resolve(null);
+        }
+        try { RefreshSupport(); }
+        catch (Exception ex) { PageErrors.Note("overview page: support state", ex); }
+    }
+
+    private void OnPpmRetry(object sender, RoutedEventArgs e)
+    {
+        _ppm = null;
+        RefreshSupport();
+        RefreshPowerPlans();
     }
 
     private async void OnPpmOpen(object sender, RoutedEventArgs e)
@@ -341,7 +400,9 @@ public sealed partial class OverviewPage : Page
         {
             if (_ppm is null) return;
             bool launched = _ppm.ProtocolUri is { } protocol && await Windows.System.Launcher.LaunchUriAsync(new Uri(protocol));
-            if (!launched && _ppm.AppsFolderTarget is { } target)
+            if (launched) return;
+            if (_ppm.AppsFolderTarget is not { } target) ShowPpmNotOpened();
+            else
                 System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe", "shell:AppsFolder\\" + target) { UseShellExecute = true });
         }
         catch (Exception ex)
@@ -354,12 +415,21 @@ public sealed partial class OverviewPage : Page
     private async void OnPpmGet(object sender, RoutedEventArgs e)
     {
         PpmInfo.IsOpen = false;
-        try { await Windows.System.Launcher.LaunchUriAsync(new Uri(PowerPlanManagerLink.StoreUri)); }
+        try
+        {
+            if (!await Windows.System.Launcher.LaunchUriAsync(new Uri(PowerPlanManagerLink.StoreUri))) ShowPpmNotOpened();
+        }
         catch (Exception ex)
         {
             PpmInfo.Message = string.Format(Strings.Get("PpmOpenFailed"), ex.Message);
             PpmInfo.IsOpen = true;
         }
+    }
+
+    private void ShowPpmNotOpened()
+    {
+        PpmInfo.Message = PageErrors.WithoutDetail("PpmOpenFailed");
+        PpmInfo.IsOpen = true;
     }
 
     private void SetBusy(bool busy)

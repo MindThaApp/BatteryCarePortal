@@ -839,4 +839,9 @@
   <data name="Language_GoBack_Button" xml:space="preserve"><value>เปลี่ยนกลับ</value></data>
   <data name="Language_Close" xml:space="preserve"><value>ปิด</value></data>
   <data name="Language_Close_Tip" xml:space="preserve"><value>ปิดแผงนี้</value></data>
+  <data name="HistoryStatePartUnread" xml:space="preserve"><value>อ่านประวัติแบตเตอรี่ที่บันทึกไว้บางส่วนไม่ได้ ข้อมูลที่นี่จึงไม่ครบถ้วน</value></data>
+  <data name="HistoryHealthUnreadable" xml:space="preserve"><value>อ่านค่าสุขภาพแบตเตอรี่ที่บันทึกไว้ไม่ได้</value></data>
+  <data name="OverviewPpmUnknown" xml:space="preserve"><value>แอปตรวจสอบไม่ได้ว่าติดตั้ง Power Plan Manager ไว้หรือไม่</value></data>
+  <data name="OverviewPpmRetryHelp" xml:space="preserve"><value>ตรวจสอบอีกครั้งว่าติดตั้ง Power Plan Manager ไว้หรือไม่</value></data>
+  <data name="PageRefreshFailed" xml:space="preserve"><value>อัปเดตหน้านี้ไม่ได้ ข้อมูลที่แสดงจึงอาจไม่เป็นปัจจุบัน {0}</value></data>
 </root>

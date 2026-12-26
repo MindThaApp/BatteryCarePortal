@@ -839,4 +839,9 @@
   <data name="Language_GoBack_Button" xml:space="preserve"><value>戻す</value></data>
   <data name="Language_Close" xml:space="preserve"><value>閉じる</value></data>
   <data name="Language_Close_Tip" xml:space="preserve"><value>このパネルを閉じる</value></data>
+  <data name="HistoryStatePartUnread" xml:space="preserve"><value>記録されたバッテリー履歴の一部を読み込めなかったため、ここの表示は不完全です。</value></data>
+  <data name="HistoryHealthUnreadable" xml:space="preserve"><value>記録されたバッテリーの健康度の値を読み込めませんでした。</value></data>
+  <data name="OverviewPpmUnknown" xml:space="preserve"><value>Power Plan Manager がインストールされているかどうかを確認できませんでした。</value></data>
+  <data name="OverviewPpmRetryHelp" xml:space="preserve"><value>Power Plan Manager がインストールされているかどうかをもう一度確認します。</value></data>
+  <data name="PageRefreshFailed" xml:space="preserve"><value>このページを更新できなかったため、表示内容が古い可能性があります。{0}</value></data>
 </root>

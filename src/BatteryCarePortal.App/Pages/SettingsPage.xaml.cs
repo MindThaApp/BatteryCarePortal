@@ -103,7 +103,10 @@ public sealed partial class SettingsPage : Page
 
     private async Task OpenLinkAsync(string url)
     {
-        try { await Windows.System.Launcher.LaunchUriAsync(new Uri(url)); }
+        try
+        {
+            if (!await Windows.System.Launcher.LaunchUriAsync(new Uri(url))) ShowAboutFailure(PageErrors.WithoutDetail("SettingsAboutFailed"));
+        }
         catch (Exception ex) { ShowAboutFailure(ex); }
     }
 
@@ -117,9 +120,10 @@ public sealed partial class SettingsPage : Page
         catch (Exception ex) { ShowAboutFailure(ex); }
     }
 
-    private void ShowAboutFailure(Exception ex)
+    private void ShowAboutFailure(Exception ex) => ShowAboutFailure(string.Format(Strings.Get("SettingsAboutFailed"), ex.Message));
+
+    private void ShowAboutFailure(string failed)
     {
-        string failed = string.Format(Strings.Get("SettingsAboutFailed"), ex.Message);
         // A crash notice keeps its words and its button; the failure goes under it.
         if (_stateModel is { IsCrashNotice: true } model)
         {
@@ -156,6 +160,7 @@ public sealed partial class SettingsPage : Page
             CrashSwitch.IsOn = AppServices.CrashChoice.IsOn;
             _shownProblem = read.File == AtomicJsonFile.ReadStatus.Locked ? CrashChoiceProblem.Locked : AppServices.CrashChoice.View.Problem;
             _languageSetting = settings.Language;
+            _settingsNewer = read.File == AtomicJsonFile.ReadStatus.Newer;
             _syncLanguage?.Invoke();
             ShowAppearance(settings.Appearance);
         }
@@ -173,10 +178,16 @@ public sealed partial class SettingsPage : Page
 
     private bool _shownCheckNotAnswered;
 
+    /// <summary>The settings file comes from a newer version, which this one never changes.</summary>
+    private bool _settingsNewer;
+
     // On the UI thread. Only a check that stops answering, or ends, changes this page; other charge changes leave it alone.
     private void OnCheckAnswerMayHaveChanged()
     {
-        if (AppServices.CheckNotAnswered != _shownCheckNotAnswered) ApplyStateModel();
+        if (AppServices.CheckNotAnswered == _shownCheckNotAnswered) return;
+        // The laptop answered after all: a change refused for that reason alone can be made again.
+        if (!AppServices.CheckNotAnswered && _saveError == Strings.Get("ChargeStatusCheckNotAnswered")) _saveError = null;
+        ApplyStateModel();
     }
 
     private void ApplyStateModel()
@@ -419,7 +430,12 @@ public sealed partial class SettingsPage : Page
         {
             bool confirmed = await ConfirmAsync(on);
             // A check may have stopped answering while the dialog was open: a saved choice would then get no check.
-            if (!confirmed || AppServices.CheckNotAnswered) return;
+            if (!confirmed) return;
+            if (AppServices.CheckNotAnswered)
+            {
+                _saveError = Strings.Get("ChargeStatusCheckNotAnswered");
+                return;
+            }
             AppServices.SetBetaOptIn(on);
             await AppServices.CheckDeviceAsync();
         }
@@ -460,7 +476,7 @@ public sealed partial class SettingsPage : Page
         string? chosenTag = null;
         string? userTag = Strings.WindowsLanguages().FirstOrDefault();
 
-        LanguageSheetState Evaluate() => LanguageSheetState.Evaluate(new LanguageSheetInput(CurrentLanguage(), chosenTag, userTag, false));
+        LanguageSheetState Evaluate() => LanguageSheetState.Evaluate(new LanguageSheetInput(CurrentLanguage(), chosenTag, userTag, _settingsNewer));
 
         var flag = new Image { Width = 32, Height = 24, Stretch = Stretch.UniformToFill, VerticalAlignment = VerticalAlignment.Center };
         AutomationProperties.SetAccessibilityView(flag, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw);

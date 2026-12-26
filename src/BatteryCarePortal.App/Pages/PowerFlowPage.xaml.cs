@@ -16,6 +16,7 @@ public sealed partial class PowerFlowPage : Page
     public PowerFlowPage()
     {
         InitializeComponent();
+        Controls.ErrorCopy.Attach(ErrorInfo);
         LayoutHelper.AlignToStart(Column);
         LayoutHelper.AlignToStart(SimulatedChip);
         FlowHost.Child = _flow;
@@ -62,8 +63,18 @@ public sealed partial class PowerFlowPage : Page
             {
                 Controls.HostedButton.Apply(PrimaryActionButtonHost, PrimaryActionButton, visible: false, enabled: false, string.Empty);
             }
+            ErrorInfo.IsOpen = false;
+            ErrorInfo.Message = string.Empty;
         }
-        catch (Exception) { }
+        catch (Exception ex)
+        {
+            PageErrors.Note("power flow page: refresh", ex);
+            string message = string.Format(Strings.Get("PageRefreshFailed"), ex.Message);
+            // Every battery update tries again; a bar the user closed stays closed while the cause is the same.
+            if (ErrorInfo.Message == message) return;
+            ErrorInfo.Message = message;
+            ErrorInfo.IsOpen = true;
+        }
     }
 
     private void OnPrimaryActionClick(object sender, RoutedEventArgs e)

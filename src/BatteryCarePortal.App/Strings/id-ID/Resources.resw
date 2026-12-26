@@ -839,4 +839,9 @@ Namanya bisa berbeda antarmodel.</value></data>
   <data name="Language_GoBack_Button" xml:space="preserve"><value>Kembali</value></data>
   <data name="Language_Close" xml:space="preserve"><value>Tutup</value></data>
   <data name="Language_Close_Tip" xml:space="preserve"><value>Tutup panel ini</value></data>
+  <data name="HistoryStatePartUnread" xml:space="preserve"><value>Sebagian riwayat baterai yang tercatat tidak dapat dibaca, sehingga tidak lengkap di sini.</value></data>
+  <data name="HistoryHealthUnreadable" xml:space="preserve"><value>Nilai kesehatan yang tercatat tidak dapat dibaca.</value></data>
+  <data name="OverviewPpmUnknown" xml:space="preserve"><value>Aplikasi tidak dapat memeriksa apakah Power Plan Manager terpasang.</value></data>
+  <data name="OverviewPpmRetryHelp" xml:space="preserve"><value>Memeriksa lagi apakah Power Plan Manager terpasang.</value></data>
+  <data name="PageRefreshFailed" xml:space="preserve"><value>Halaman ini tidak dapat diperbarui, sehingga yang ditampilkan mungkin sudah usang. {0}</value></data>
 </root>

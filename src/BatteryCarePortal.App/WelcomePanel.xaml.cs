@@ -168,7 +168,11 @@ public sealed partial class WelcomePanel : UserControl
                     (int? value, bool unreadable) = WelcomePanelStateModel.LimitToOffer(controller.Capabilities, state, intent);
                     return (value, unreadable, WelcomePanelStateModel.IsSuggestion(controller.Capabilities, state, intent));
                 }
-                catch (Exception) { return (null, true, false); }
+                catch (Exception ex)
+                {
+                    PageErrors.Note("welcome: reading the charge limit", ex);
+                    return (null, true, false);
+                }
             });
         ActionButton.Content = _preferredLimit is int offered ? string.Format(Strings.Get("FirstRunLimitTurnOnAt"), offered) : Strings.Get("FirstRunLimitTurnOn");
 
@@ -207,7 +211,11 @@ public sealed partial class WelcomePanel : UserControl
         // A check run never reaches the real Start with Windows entry, not even to read it.
         if (AppComposition.IsCheckRun) { _startupState = null; return; }
         try { _startupState = (await StartupTask.GetAsync(StartupTaskId)).State; }
-        catch (Exception) { _startupState = null; }
+        catch (Exception ex)
+        {
+            PageErrors.Note("welcome: reading Start with Windows", ex);
+            _startupState = null;
+        }
         // Already on: show it as on; only the user's click turns it off.
         StartupSwitch.IsOn = WelcomePanelStateModel.IsStartupEnabled(MapStartupState(_startupState));
     }
@@ -645,8 +653,12 @@ public sealed partial class WelcomePanel : UserControl
 
     private async void OnCrashWhatsSent(object sender, RoutedEventArgs e)
     {
-        try { await Windows.System.Launcher.LaunchUriAsync(new Uri("https://github.com/MindThaApp/BatteryCarePortal/blob/main/docs/privacy-policy.md#crash-reports-on-by-default")); }
-        catch (Exception) { }
+        try
+        {
+            if (!await Windows.System.Launcher.LaunchUriAsync(new Uri("https://github.com/MindThaApp/BatteryCarePortal/blob/main/docs/privacy-policy.md#crash-reports-on-by-default")))
+                ShowPrefsResult(InfoBarSeverity.Error, PageErrors.WithoutDetail("SettingsAboutFailed"));
+        }
+        catch (Exception ex) { ShowPrefsResult(InfoBarSeverity.Error, string.Format(Strings.Get("SettingsAboutFailed"), ex.Message)); }
     }
 
     private void OnCrashToggled(object sender, RoutedEventArgs e)

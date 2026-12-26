@@ -839,4 +839,9 @@
   <data name="Language_GoBack_Button" xml:space="preserve"><value>Вернуть</value></data>
   <data name="Language_Close" xml:space="preserve"><value>Закрыть</value></data>
   <data name="Language_Close_Tip" xml:space="preserve"><value>Закрыть эту панель</value></data>
+  <data name="HistoryStatePartUnread" xml:space="preserve"><value>Не удалось прочитать часть записанной истории батареи, поэтому здесь она неполная.</value></data>
+  <data name="HistoryHealthUnreadable" xml:space="preserve"><value>Не удалось прочитать записанные значения состояния батареи.</value></data>
+  <data name="OverviewPpmUnknown" xml:space="preserve"><value>Приложению не удалось проверить, установлен ли Power Plan Manager.</value></data>
+  <data name="OverviewPpmRetryHelp" xml:space="preserve"><value>Снова проверяет, установлен ли Power Plan Manager.</value></data>
+  <data name="PageRefreshFailed" xml:space="preserve"><value>Не удалось обновить эту страницу, поэтому данные на ней могут быть устаревшими. {0}</value></data>
 </root>

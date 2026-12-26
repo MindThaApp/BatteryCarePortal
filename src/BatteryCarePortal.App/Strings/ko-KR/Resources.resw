@@ -839,4 +839,9 @@
   <data name="Language_GoBack_Button" xml:space="preserve"><value>되돌리기</value></data>
   <data name="Language_Close" xml:space="preserve"><value>닫기</value></data>
   <data name="Language_Close_Tip" xml:space="preserve"><value>이 패널 닫기</value></data>
+  <data name="HistoryStatePartUnread" xml:space="preserve"><value>기록된 배터리 기록의 일부를 읽지 못해 여기에 표시된 내용이 완전하지 않습니다.</value></data>
+  <data name="HistoryHealthUnreadable" xml:space="preserve"><value>기록된 배터리 상태 값을 읽지 못했습니다.</value></data>
+  <data name="OverviewPpmUnknown" xml:space="preserve"><value>앱에서 Power Plan Manager가 설치되어 있는지 확인하지 못했습니다.</value></data>
+  <data name="OverviewPpmRetryHelp" xml:space="preserve"><value>Power Plan Manager가 설치되어 있는지 다시 확인합니다.</value></data>
+  <data name="PageRefreshFailed" xml:space="preserve"><value>이 페이지를 업데이트하지 못해 표시된 내용이 오래되었을 수 있습니다. {0}</value></data>
 </root>

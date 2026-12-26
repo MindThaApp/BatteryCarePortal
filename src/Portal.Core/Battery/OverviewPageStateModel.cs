@@ -32,6 +32,8 @@ public enum OverviewPrimaryAction
 public enum OverviewPpmState
 {
     Checking,
+    /// <summary>The check failed, so it is not known whether it is installed.</summary>
+    Unknown,
     Installed,
     NotInstalled,
 }
@@ -63,6 +65,9 @@ public sealed record OverviewPageStateModel(
     bool ShowPpmOpen,
     bool ShowPpmGet)
 {
+    /// <summary>"Try again" on the Power Plan Manager card.</summary>
+    public bool ShowPpmRetry => PpmState == OverviewPpmState.Unknown;
+
     /// <summary>The charge status sentence may be shown: it reads the laptop, which a hanging check does not.</summary>
     public bool ShowLimitSentence => State is not (OverviewPageState.CheckingSupport or OverviewPageState.CheckNotAnswered);
 
@@ -276,6 +281,8 @@ public sealed record OverviewPageStateModel(
     {
         if (ppm is null)
             return (OverviewPpmState.Checking, "OverviewPpmChecking", false, false);
+        if (ppm.Unknown)
+            return (OverviewPpmState.Unknown, "OverviewPpmUnknown", false, false);
         if (ppm.AppsFolderTarget is not null)
             return (OverviewPpmState.Installed, "OverviewPpmInstalled", true, false);
         return (OverviewPpmState.NotInstalled, "OverviewPpmNotInstalled", false, true);
