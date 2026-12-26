@@ -28,7 +28,10 @@ public sealed class CrashStoredChoiceTests : IDisposable
     }
 
     [Theory]
-    [InlineData("""{"Limit":80}""", StoredCrashChoice.NeverChosen, true)]
+    [InlineData("{}", StoredCrashChoice.NotStated, false)]
+    [InlineData("""{"Limit":80}""", StoredCrashChoice.NotStated, false)]
+    [InlineData("""{"Version":2}""", StoredCrashChoice.NotStated, false)]
+    [InlineData("""{"Version":2,"SendCrashReports":true}""", StoredCrashChoice.On, true)]
     [InlineData("""{"SendCrashReports":true}""", StoredCrashChoice.On, true)]
     [InlineData("""{"SendCrashReports":false}""", StoredCrashChoice.Off, false)]
     [InlineData("""{"SendCrashReports":"yes"}""", StoredCrashChoice.Unreadable, false)]
@@ -43,6 +46,31 @@ public sealed class CrashStoredChoiceTests : IDisposable
         Assert.Equal(expected, _store.ReadCrashChoice());
         Assert.Equal(sends, _store.Load().SendCrashReports);
         Assert.Equal(sends, _store.LoadLastGood().SendCrashReports);
+    }
+
+    [Fact]
+    public void A_file_that_does_not_say_stays_off_after_another_setting_is_saved()
+    {
+        File.WriteAllText(_store.Path, """{"Later":1}""");
+
+        _store.Update(s => s.NotifyPlugIn = false);
+
+        Assert.Equal(StoredCrashChoice.Off, new BatterySettingsStore(_folder).ReadCrashChoice());
+        Assert.Contains("\"Later\"", File.ReadAllText(_store.Path), StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("{}")]
+    [InlineData("""{"Version":2,"Later":1}""")]
+    public void A_newer_or_empty_file_is_not_changed_by_reading_it(string content)
+    {
+        File.WriteAllText(_store.Path, content);
+
+        _store.Load();
+        _store.LoadLastGood();
+
+        Assert.Equal(content, File.ReadAllText(_store.Path));
+        Assert.Single(Directory.GetFiles(_folder));
     }
 
     [Fact]

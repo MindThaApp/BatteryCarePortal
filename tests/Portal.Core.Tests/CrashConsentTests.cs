@@ -318,7 +318,9 @@ public sealed class CrashConsentTests : IDisposable
 
     [Theory]
     [InlineData("""{"SendCrashReports":true}""", true)]
-    [InlineData("""{"NotifyPlugIn":false}""", true)]
+    [InlineData("{}", false)]
+    [InlineData("""{"NotifyPlugIn":false}""", false)]
+    [InlineData("""{"Version":2,"NotifyPlugIn":false}""", false)]
     [InlineData("""{"SendCrashReports":false}""", false)]
     [InlineData("""{"SendCrashReports":"yes"}""", false)]
     [InlineData("""{"Version":2,"SendCrashReports":7}""", false)]

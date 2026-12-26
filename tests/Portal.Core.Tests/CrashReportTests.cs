@@ -103,7 +103,7 @@ public class CrashReportTests
     public void CrashReportsAreOnByDefault() => Assert.True(new BatterySettings().SendCrashReports);
 
     [Fact]
-    public void FileWithoutAChoiceReadsAsOn() =>
+    public void TheDefaultStaysOnWhenReadWithoutTheStore() =>
         Assert.True(System.Text.Json.JsonSerializer.Deserialize<BatterySettings>("""{"Limit":80}""")!.SendCrashReports);
 
     [Fact]

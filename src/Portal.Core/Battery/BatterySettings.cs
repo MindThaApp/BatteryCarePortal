@@ -56,9 +56,9 @@ public sealed class BatterySettings
     public string WhatsNewSeenVersion { get; set; } = "";
 
     /// <summary>
-    /// "Send anonymous crash reports". On by default: a file without this value (new install, or an earlier build that never
-    /// saved a choice) reads as on. An explicit false (welcome flow or Settings) is saved and stays off. Any other stored value
-    /// reads as off, so a damaged entry never overrides a choice the user may have made.
+    /// "Send anonymous crash reports". On by default on a first start, without a settings file. An explicit false (welcome flow
+    /// or Settings) is saved and stays off. Any other stored value reads as off, and <see cref="BatterySettingsStore"/> does the
+    /// same for a file without the value, so a file that lost a choice never switches them on.
     /// </summary>
     [System.Text.Json.Serialization.JsonConverter(typeof(StrictBoolOffConverter))]
     public bool SendCrashReports { get; set; } = true;

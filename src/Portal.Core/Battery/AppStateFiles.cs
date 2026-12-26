@@ -647,8 +647,11 @@ public sealed class ChargeIntentStore
 /// <summary>What the disk says about the user's crash report choice.</summary>
 public enum StoredCrashChoice
 {
-    /// <summary>Never chosen: no settings file and no copy of one, or a file without the value. Counts as on.</summary>
+    /// <summary>Never chosen: no settings file and no copy of one. Counts as on.</summary>
     NeverChosen,
+
+    /// <summary>There is a settings file, but it does not say: empty, or from a version that stores the choice in another way. Counts as off.</summary>
+    NotStated,
     On,
     Off,
 
@@ -745,7 +748,7 @@ public sealed class BatterySettingsStore
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return new(StoredCrashChoice.Unreadable, AtomicJsonFile.ReadStatus.Locked); }
         if (!IsText(raw)) return new(StoredCrashChoice.Unreadable, status);
 
-        if (!root.TryGetPropertyValue(nameof(BatterySettings.SendCrashReports), out JsonNode? value)) return new(StoredCrashChoice.NeverChosen, status);
+        if (!root.TryGetPropertyValue(nameof(BatterySettings.SendCrashReports), out JsonNode? value)) return new(StoredCrashChoice.NotStated, status);
         return new(value?.GetValueKind() switch
         {
             System.Text.Json.JsonValueKind.True => StoredCrashChoice.On,
@@ -884,7 +887,7 @@ public sealed class BatterySettingsStore
         }
         crash = CrashChoiceIn(status, settings, root);
         if (crash.File != AtomicJsonFile.ReadStatus.Missing) _wasLocked = crash.File == AtomicJsonFile.ReadStatus.Locked;
-        if (settings is not null && crash.Choice == StoredCrashChoice.Unreadable) settings.SendCrashReports = false;
+        if (settings is not null && crash.Choice is StoredCrashChoice.Unreadable or StoredCrashChoice.NotStated) settings.SendCrashReports = false;
         if (status == AtomicJsonFile.ReadStatus.Ok)
         {
             settings!.Normalize();
