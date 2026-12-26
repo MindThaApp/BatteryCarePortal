@@ -1,13 +1,15 @@
 ﻿using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Runtime.InteropServices;
+using Portal.Core.Battery;
+using Portal.Core.Theming;
 
 namespace BatteryCarePortal;
 
 /// <summary>Draws the tray battery glyph at the tray's pixel size: outline, fill to the level, and a tick at the charge limit when one is set.</summary>
 internal static class BatteryTrayIconRenderer
 {
-    public static Icon Render(int levelPercent, int? limitPercent, int size, bool lightTaskbar)
+    public static Icon Render(int levelPercent, int? limitPercent, int size, TrayGlyphColors colors)
     {
         using var bitmap = new Bitmap(size, size, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
         using (Graphics g = Graphics.FromImage(bitmap))
@@ -16,8 +18,8 @@ internal static class BatteryTrayIconRenderer
             g.SmoothingMode = SmoothingMode.AntiAlias;
             g.PixelOffsetMode = PixelOffsetMode.HighQuality;
 
-            Color ink = lightTaskbar ? Color.FromArgb(255, 32, 32, 32) : Color.White;
-            Color fill = Color.FromArgb(255, 46, 184, 120);
+            Color ink = ToDrawing(colors.Outline);
+            Color fill = ToDrawing(colors.Level);
             float stroke = Math.Max(1.4f, size / 12f);
             float margin = stroke / 2f + 0.5f;
             float capWidth = Math.Max(1.5f, size * 0.09f);
@@ -38,7 +40,7 @@ internal static class BatteryTrayIconRenderer
             if (limitPercent is int limit and < 100)
             {
                 float tickX = well.X + well.Width * Math.Clamp(limit, 0, 100) / 100f;
-                using var tickPen = new Pen(Color.FromArgb(255, 255, 176, 0), Math.Max(1f, size / 16f));
+                using var tickPen = new Pen(ToDrawing(colors.Limit), Math.Max(1f, size / 16f));
                 g.DrawLine(tickPen, tickX, body.Y - size * 0.12f, tickX, body.Bottom + size * 0.12f);
             }
         }
@@ -51,6 +53,8 @@ internal static class BatteryTrayIconRenderer
         }
         finally { DestroyIcon(handle); }
     }
+
+    private static Color ToDrawing(Rgb c) => Color.FromArgb(c.R, c.G, c.B);
 
     [DllImport("user32.dll", SetLastError = true)]
     private static extern bool DestroyIcon(IntPtr handle);

@@ -17,6 +17,9 @@ internal static class ThemeResources
     /// <summary>Read from Windows each time, so a switch while the app runs is seen.</summary>
     public static bool IsHighContrast => HighContrastWatcher.Read() ?? false;
 
+    /// <summary>The text colour of the contrast theme that is on, for what is drawn outside XAML.</summary>
+    public static Rgb HighContrastText => ReadHighContrastColors().Foreground.Rgb;
+
     /// <summary>Sets <paramref name="property"/> to the named brush now, and re-applies on Loaded, ActualThemeChanged, and High Contrast switches.</summary>
     public static T Bind<T>(T element, DependencyProperty property, string key) where T : FrameworkElement
     {
