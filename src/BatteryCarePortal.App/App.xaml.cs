@@ -75,9 +75,9 @@ public partial class App : Application
         AppServices.SupportChanged += UpdateTray;
         AppServices.ChargeStateChanged += UpdateTray;
         AppServices.ChargeWriteChanged += UpdateTray;
-        // Only the picture, for a taskbar that turned light or dark: this event comes in bursts and says nothing about the battery.
+        // Only when the taskbar turned light or dark: this event comes in bursts, and a busy Explorer makes each new picture slow.
         DispatcherQueue queue = _mainWindow.DispatcherQueue;
-        try { SystemEventsOffUi.Add(() => Microsoft.Win32.SystemEvents.UserPreferenceChanged += (_, _) => queue.TryEnqueue(() => ShowGlyph(always: true))); } catch (Exception) { }
+        try { SystemEventsOffUi.Add(() => Microsoft.Win32.SystemEvents.UserPreferenceChanged += (_, _) => queue.TryEnqueue(() => ShowGlyph(always: false))); } catch (Exception) { }
         AppServices.ReapplyNeedsUser += ShowLimitOffNotification;
         // Every message goes to the in-app list (Overview); a Windows notification only when registered and not a check run.
         AppServices.ToastDue += toast => { if (!_exiting) AppToasts.Show(toast); };
@@ -299,24 +299,27 @@ public partial class App : Application
     // Level from the battery reader; the tick is the charge limit the menu item's check mark stands for, so both always
     // say the same (none before the tray's first status read; the last known one while a read fails).
     // Drawn every time from UpdateTray (the taskbar's light or dark theme may have changed), otherwise only when the
-    // level or the tick changed.
+    // level, the tick or the taskbar's theme changed.
     private void ShowGlyph(bool always)
     {
         if (_exiting || _trayIcon is null) return;
         BatterySnapshot snapshot = AppServices.Battery.Current;
         int? limit = AppServices.Support is { ChargeLimitAvailable: true } ? _limitItemState.ShownLimit : null;
-        if (!always && snapshot.Percent == _glyphPercent && limit == _glyphLimit) return;
-        Icon glyph = BatteryTrayIconRenderer.Render(snapshot.Percent ?? 0, limit, 32, lightTaskbar: TaskbarIsLight());
+        bool light = TaskbarIsLight();
+        if (!always && snapshot.Percent == _glyphPercent && limit == _glyphLimit && light == _glyphLight) return;
+        Icon glyph = BatteryTrayIconRenderer.Render(snapshot.Percent ?? 0, limit, 32, lightTaskbar: light);
         Icon? old = _trayGlyph;
         _trayGlyph = glyph;
         _glyphPercent = snapshot.Percent;
         _glyphLimit = limit;
+        _glyphLight = light;
         _trayIcon.Icon = glyph;
         old?.Dispose();
     }
 
     private int? _glyphPercent;
     private int? _glyphLimit;
+    private bool? _glyphLight;
 
     private void UpdateTray()
     {
