@@ -87,7 +87,7 @@ public sealed partial class HeatProtectionPage : Page
         EndTopUpSwitch.IsOn = endTopUpWhenHot;
         _updatingSwitch = false;
         EndTopUpSwitch.Visibility = state.ShowEndTopUpSwitch ? Visibility.Visible : Visibility.Collapsed;
-        Controls.HostedButton.Enable(EndTopUpSwitch, state.CanToggleEndTopUp, state.EndTopUpDisabledReasonKey is { } why ? Strings.Get(why) : null);
+        Controls.HostedButton.Enable(EndTopUpSwitch, state.CanToggleEndTopUp, state.EndTopUpDisabledReasonKey is { } offKey ? Strings.Get(offKey) : null);
 
         ThresholdValue.Text = BatteryFormat.Temperature(m.ThresholdC);
         Controls.HostedButton.Apply(LessButtonHost, LessButton, visible: true, state.CanDecreaseThreshold, state.DecreaseDisabledReasonKey is not null
