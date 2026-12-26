@@ -75,7 +75,9 @@ public partial class App : Application
         AppServices.SupportChanged += UpdateTray;
         AppServices.ChargeStateChanged += UpdateTray;
         AppServices.ChargeWriteChanged += UpdateTray;
-        try { Microsoft.Win32.SystemEvents.UserPreferenceChanged += (_, _) => _mainWindow.DispatcherQueue.TryEnqueue(UpdateTray); } catch (Exception) { }
+        // Only the picture, for a taskbar that turned light or dark: this event comes in bursts and says nothing about the battery.
+        DispatcherQueue queue = _mainWindow.DispatcherQueue;
+        try { SystemEventsOffUi.Add(() => Microsoft.Win32.SystemEvents.UserPreferenceChanged += (_, _) => queue.TryEnqueue(() => ShowGlyph(always: true))); } catch (Exception) { }
         AppServices.ReapplyNeedsUser += ShowLimitOffNotification;
         // Every message goes to the in-app list (Overview); a Windows notification only when registered and not a check run.
         AppServices.ToastDue += toast => { if (!_exiting) AppToasts.Show(toast); };
