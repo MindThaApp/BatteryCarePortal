@@ -192,7 +192,7 @@ public sealed partial class ChargingPage : Page
         _lastInput = stateInput;
         sv = ChargingPageStateModel.Resolve(stateInput);
         ShowState(controller.Capabilities, state);
-        ShowNotice(ChargingPageStateModel.ShowsNotice(sv) ? intent : null, state.Limit, change.Busy);
+        ShowNotice(ChargingPageStateModel.ShowsNotice(sv) ? intent : null, state.Limit, change.Busy || change.NotAnswered);
         ShowTopUp(view);
         ApplyStateView(sv, StatusSentence(change, view.Sentence));
         PresentChange(change);

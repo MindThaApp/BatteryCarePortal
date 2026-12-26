@@ -244,10 +244,11 @@ public sealed class ChargeLimitController
             // Checked again before the intent is saved: the reads above may have hung. The backend's own reads follow; see MayStartWrite.
             if (Stale(change) is { } late) return late;
 
+            DateTimeOffset now = _time.GetUtcNow();
             var next = new ChargeIntent
             {
-                BackendId = Backend.Id, Managed = true, LimitOn = target < 100, Limit = target, UpdatedUtc = _time.GetUtcNow(),
-                OffAsked = target < 100 ? null : true,
+                BackendId = Backend.Id, Managed = true, LimitOn = target < 100, Limit = target, UpdatedUtc = now,
+                OffAskedUtc = target < 100 ? null : now,
                 // Turning off keeps the user's own limit, and so does a click that only used it.
                 OwnLimit = chosen && target < 100 && ChargeLimitChoice.Suggestion(Capabilities) is not null ? target : previous?.OwnLimit,
             };

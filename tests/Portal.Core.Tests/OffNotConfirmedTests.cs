@@ -109,6 +109,7 @@ public sealed class OffNotConfirmedTests : IDisposable
         Assert.Contains("ChargingNoticeModel.ClickFor(_noticeKind)", click, StringComparison.Ordinal);
         Assert.Single(System.Text.RegularExpressions.Regex.Matches(click, @"SetLimitAsync\(false"));
         Assert.Single(System.Text.RegularExpressions.Regex.Matches(click, @"SetLimitAsync\(true"));
+        Assert.Contains("state.Limit, change.Busy || change.NotAnswered)", page, StringComparison.Ordinal);
         Assert.Contains("_noticeKind = noticeView.IsOpen ? kind : ChargingNoticeKind.None;", AccentThemeResourcesTests.Method(page, "private void ShowNotice("), StringComparison.Ordinal);
     }
 
@@ -141,13 +142,14 @@ public sealed class OffNotConfirmedTests : IDisposable
     {
         await CutOffClick();
         var file = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(IntentPath))!.AsObject();
-        file.Remove("OffAsked");
+        file.Remove("OffAskedUtc", out var asked);
         File.WriteAllText(IntentPath, file.ToJsonString());
         Assert.Equal(ChargeStatusKind.On, Status(NewProcess()).Kind);
 
-        // Saved again by an older version, which keeps the field but not the save it belongs to.
-        file["OffAsked"] = true;
+        // Saved again by an older version, which keeps the field; the newer ones of them also mark their own save.
+        file["OffAskedUtc"] = asked;
         file["UpdatedUtc"] = "2026-12-27T09:00:00+00:00";
+        file["MarkedUtc"] = "2026-12-27T09:00:00+00:00";
         File.WriteAllText(IntentPath, file.ToJsonString());
         Assert.Equal(ChargeStatusKind.On, Status(NewProcess()).Kind);
         Assert.Equal(ChargingNoticeKind.None, Notice(NewProcess()));

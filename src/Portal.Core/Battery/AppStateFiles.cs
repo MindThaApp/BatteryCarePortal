@@ -544,10 +544,10 @@ public sealed record ChargeIntent
     public int? OwnLimit { get; init; }
 
     /// <summary>
-    /// The user asked in this app to turn the limit off, for this record. Null in files of older versions, which did not note
-    /// whether the laptop took it either, and after Keep the laptop's setting.
+    /// When the user asked in this app to turn the limit off. It counts only for the save of that click, so a later save by any
+    /// version ends it. Null in files of older versions, which did not note whether the laptop took it either.
     /// </summary>
-    public bool? OffAsked { get; init; }
+    public DateTimeOffset? OffAskedUtc { get; init; }
 
     /// <summary>
     /// The <see cref="UpdatedUtc"/> of the save that <see cref="WrittenLimit"/> and <see cref="OwnLimit"/> belong to. An older
@@ -569,7 +569,7 @@ public sealed record ChargeIntent
     /// (quit, crash, a read that hung). Never said about a file an older version saved. Never a reason to write.
     /// </summary>
     [System.Text.Json.Serialization.JsonIgnore]
-    public bool OffNotConfirmed => Managed && !LimitOn && OffAsked == true && MarkedUtc == UpdatedUtc && !IsConfirmed;
+    public bool OffNotConfirmed => Managed && !LimitOn && OffAskedUtc == UpdatedUtc && !IsConfirmed;
 
     /// <summary>
     /// The app may put this limit back by itself: it is confirmed (<see cref="IsWritten"/>), or a top-up runs, so the limit
@@ -581,7 +581,7 @@ public sealed record ChargeIntent
 
     /// <summary>Without the fields of an earlier save (see <see cref="MarkedUtc"/>), so a later save never makes them count again.</summary>
     public ChargeIntent WithoutStaleMarks() =>
-        MarkedUtc == UpdatedUtc ? this : this with { WrittenLimit = null, OwnLimit = null, OffAsked = null, TopUpNoticeShown = false, MarkedUtc = null };
+        MarkedUtc == UpdatedUtc ? this : this with { WrittenLimit = null, OwnLimit = null, OffAskedUtc = null, TopUpNoticeShown = false, MarkedUtc = null };
 }
 
 public sealed class ChargeIntentStore
