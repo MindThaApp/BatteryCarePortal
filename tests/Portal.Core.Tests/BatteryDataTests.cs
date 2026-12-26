@@ -330,14 +330,17 @@ public class HistoryLoggerTests : IDisposable
         IReadOnlyList<BatteryHealthPoint> trend = logger.ReadHealthTrend();
         Assert.Equal(new[] { 90.5, 90.4 }, trend.Select(p => p.HealthPercent));
 
-        // The first day after a long gap prunes nothing (it may be a clock jump); the next day does.
+        // After a long gap nothing goes (it may be a clock jump) until there are 30 newer recorded days.
         time.Advance(TimeSpan.FromDays(40));
         Assert.True(logger.Record(snapshot));
         Assert.Equal(3, Directory.GetFiles(logger.Folder, "*.jsonl").Length);
-        time.Advance(TimeSpan.FromDays(1));
-        Assert.True(logger.Record(snapshot));
-        Assert.Equal(2, Directory.GetFiles(logger.Folder, "*.jsonl").Length);
-        Assert.Equal(4, logger.ReadHealthTrend().Count);
+        Assert.Equal(3, logger.ReadHealthTrend().Count);
+        for (int day = 0; day < BatteryHistoryLogger.DefaultRetentionDays; day++)
+        {
+            time.Advance(TimeSpan.FromDays(1));
+            Assert.True(logger.Record(snapshot));
+        }
+        Assert.Empty(logger.Read(day1.AddHours(-1), day1.AddHours(1)));
     }
 
     [Fact]
@@ -360,6 +363,28 @@ public class HistoryLoggerTests : IDisposable
         time.Advance(TimeSpan.FromDays(-365));
         Assert.True(new BatteryHistoryLogger(_folder, time, retentionDays: 30).Record(snapshot));
         Assert.Equal(12, Directory.GetFiles(logger.Folder, "*.jsonl").Length);
+    }
+
+    [Fact]
+    public void A_clock_ahead_for_several_days_deletes_nothing_and_recording_goes_on_when_it_is_right_again()
+    {
+        var start = new DateTimeOffset(2026, 10, 1, 8, 0, 0, TimeSpan.Zero);
+        var time = new ManualTimeProvider(start);
+        BatterySnapshot snapshot = Snap.At(60, onAc: true);
+        var logger = new BatteryHistoryLogger(_folder, time, retentionDays: 30);
+        for (int day = 0; day < 10; day++)
+        {
+            time.Set(start.AddDays(day));
+            Assert.True(logger.Record(snapshot));
+        }
+        for (int day = 0; day < 3; day++)
+        {
+            time.Set(start.AddYears(5).AddDays(day));
+            Assert.True(logger.Record(snapshot));
+        }
+        time.Set(start.AddDays(10));
+        Assert.True(logger.Record(snapshot));
+        Assert.Equal(11, logger.Read(start, start.AddDays(11)).Count);
     }
 
     [Fact]

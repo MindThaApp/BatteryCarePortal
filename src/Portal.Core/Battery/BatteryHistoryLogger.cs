@@ -59,7 +59,7 @@ public sealed class BatteryHistoryLogger
         DateTimeOffset now = _time.GetUtcNow();
         lock (_gate)
         {
-            if (_lastRecord is DateTimeOffset last && !ShouldRecord(now - last, _lastState, snapshot, _interval)) return false;
+            if (_lastRecord is DateTimeOffset last && now >= last && !ShouldRecord(now - last, _lastState, snapshot, _interval)) return false;
             try
             {
                 Directory.CreateDirectory(_folder);
@@ -204,9 +204,8 @@ public sealed class BatteryHistoryLogger
     }
 
     /// <summary>
-    /// Once per day. Keeps the retention window counted back from today and from the newest earlier day on file, whichever
-    /// keeps more, so a long gap between runs or a clock that jumps forward never deletes anything within retention of
-    /// the newest recorded day.
+    /// Once per day. A day goes only when it is out of the retention window counted from today and there are also that many
+    /// newer recorded days before today, so a long gap between runs or a clock that is ahead for some days deletes nothing.
     /// </summary>
     private void PruneIfNewDay(DateOnly today)
     {
@@ -220,14 +219,10 @@ public sealed class BatteryHistoryLogger
                 files.Add((day, file));
         }
 
+        List<DateOnly> newest = files.Select(f => f.Day).Where(d => d < today).OrderDescending().Take(_retentionDays).ToList();
+        if (newest.Count < _retentionDays) return;
         DateOnly oldestKept = today.AddDays(-(_retentionDays - 1));
-        DateOnly[] earlier = files.Where(f => f.Day < today).Select(f => f.Day).ToArray();
-        if (earlier.Length > 0)
-        {
-            DateOnly newest = earlier.Max();
-            DateOnly fromNewest = newest.AddDays(-(_retentionDays - 1));
-            if (fromNewest < oldestKept) oldestKept = fromNewest;
-        }
+        if (newest[^1] < oldestKept) oldestKept = newest[^1];
 
         foreach ((DateOnly day, string file) in files)
         {
