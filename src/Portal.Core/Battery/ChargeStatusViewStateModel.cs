@@ -90,6 +90,7 @@ public static class ChargeStatusViewStateModel
             // Only a limit that is known to have been written is put back by itself.
             NeedsReapply = input.Intent is { NeedsReapply: true, IsProven: true },
             WrittenNotKnown = managed && !input.Intent!.IsProven && input.FirmwareLimit != input.Intent.Limit,
+            OffNotConfirmed = input.Intent?.OffNotConfirmed ?? false,
             ReapplyFailed = input.Intent?.ReapplyFailed ?? false,
             TopUpActive = input.Intent?.TopUpActive ?? false,
             LastReapply = input.Intent is { Managed: true } ? input.LastReapplyStatus : null,

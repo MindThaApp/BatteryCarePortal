@@ -532,8 +532,8 @@ public sealed record ChargeIntent
     public DateTimeOffset UpdatedUtc { get; init; }
 
     /// <summary>
-    /// The limit the laptop confirmed for this record: saved only after a write that was read back, or after a reading that
-    /// showed it. Null while the limit was only asked for. An unattended re-apply never writes a limit without this proof.
+    /// The limit the laptop confirmed for this record (100: that it is off): saved only after a write that was read back, or
+    /// after a reading that showed it. Null while the change was only asked for. An unattended re-apply never writes a limit without this proof.
     /// </summary>
     public int? WrittenLimit { get; init; }
 
@@ -552,7 +552,18 @@ public sealed record ChargeIntent
 
     /// <summary>The laptop confirmed exactly this limit for exactly this record.</summary>
     [System.Text.Json.Serialization.JsonIgnore]
-    public bool IsWritten => LimitOn && WrittenLimit == Limit && MarkedUtc == UpdatedUtc;
+    public bool IsWritten => LimitOn && IsConfirmed;
+
+    /// <summary>The laptop confirmed what this record says, on or off.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool IsConfirmed => WrittenLimit == Limit && MarkedUtc == UpdatedUtc;
+
+    /// <summary>
+    /// The limit was turned off here, and nothing shows that the laptop took it: the click may have been cut off before its write
+    /// (quit, crash, a read that hung). Older versions did not note it. Never a reason to write.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool OffNotConfirmed => Managed && !LimitOn && !IsConfirmed;
 
     /// <summary>
     /// The app may put this limit back by itself: it is confirmed (<see cref="IsWritten"/>), or a top-up runs, so the limit

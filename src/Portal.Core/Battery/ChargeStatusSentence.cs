@@ -49,6 +49,8 @@ public enum ChargeStatusKind
     NeedsReapply,
     /// <summary>The saved limit was asked for, nothing proves that it was ever written, and the laptop does not report it.</summary>
     WrittenNotKnown,
+    /// <summary>The limit was turned off in this app, nothing shows that the laptop took it, and it still reports a limit.</summary>
+    OffNotConfirmed,
     /// <summary>A top-up is running: the limit is off until the battery is full or the top-up ends.</summary>
     TopUp,
     Unreadable,
@@ -80,6 +82,8 @@ public sealed record ChargeStatusInput
     public bool ReapplyFailed { get; init; }
     /// <summary>Nothing proves that the saved limit was ever written (see <see cref="ChargeIntent.IsProven"/>), and the laptop does not report it.</summary>
     public bool WrittenNotKnown { get; init; }
+    /// <summary>The app was told to turn the limit off and nothing confirmed it (see <see cref="ChargeIntent.OffNotConfirmed"/>).</summary>
+    public bool OffNotConfirmed { get; init; }
     /// <summary>The saved intent has a top-up running.</summary>
     public bool TopUpActive { get; init; }
     public ChargeActionStatus? LastReapply { get; init; }
@@ -212,6 +216,7 @@ public static class ChargeStatusSentence
         }
 
         if (i.ManagedLimitOn && i.WrittenNotKnown && !i.ReapplyFailed) return ChargeStatusKind.WrittenNotKnown;
+        if (i.OffNotConfirmed && i.Limit is < 100) return ChargeStatusKind.OffNotConfirmed;
         if (i.LastReapply == ChargeActionStatus.ChangedElsewhere) return ChargeStatusKind.ChangedElsewhere;
         if (i.ManagedLimitOn && i.ReapplyFailed) return ChargeStatusKind.ReapplyFailed;
         if (i.ManagedLimitOn && i.NeedsReapply) return ChargeStatusKind.NeedsReapply;

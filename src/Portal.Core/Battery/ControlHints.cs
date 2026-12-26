@@ -29,6 +29,9 @@ public static class ChargingNoticeHints
     /// <summary>"Turn on again": the saved limit was asked for, but it is not known whether it was ever set.</summary>
     public static (string ToolTipKey, string HelpKey) TurnOnAgain => ("ChargeNoticeTurnOnAgainTip", "ChargeNoticeTurnOnAgainHelp");
 
+    /// <summary>"Turn off now": the limit was turned off here, and the laptop still reports one.</summary>
+    public static (string ToolTipKey, string HelpKey) TurnOffNow => ("ChargeNoticeTurnOffNowTip", "ChargeNoticeTurnOffNowHelp");
+
     /// <summary>The other button: "Keep the laptop's setting".</summary>
     public static (string ToolTipKey, string HelpKey) Secondary => ("ChargeNoticeKeepLaptopTip", "ChargeNoticeKeepLaptopHelp");
 }

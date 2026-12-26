@@ -492,6 +492,8 @@ public enum ChargingNoticeKind
     ChangedElsewhere,
     /// <summary>The saved limit was asked for, nothing proves that it was ever set, and the laptop does not report it.</summary>
     WrittenNotKnown,
+    /// <summary>The limit was turned off in this app, nothing shows that the laptop took it, and it still reports a limit.</summary>
+    OffNotConfirmed,
 }
 
 /// <summary>Whether the notice bar is open, and whether this is the first time its cause is shown.</summary>
@@ -510,6 +512,7 @@ public sealed class ChargingNoticeModel
             if (!intent.IsProven) return limit == intent.Limit ? ChargingNoticeKind.None : ChargingNoticeKind.WrittenNotKnown;
             if (intent.NeedsReapply) return ChargingNoticeKind.NeedsReapply;
         }
+        if (intent.OffNotConfirmed && limit is < 100) return ChargingNoticeKind.OffNotConfirmed;
         return lastReapply == ChargeActionStatus.ChangedElsewhere ? ChargingNoticeKind.ChangedElsewhere : ChargingNoticeKind.None;
     }
 

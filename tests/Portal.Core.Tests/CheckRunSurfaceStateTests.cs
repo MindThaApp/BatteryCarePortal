@@ -15,7 +15,7 @@ public sealed class CheckRunSurfaceStateTests
 {
     private static string Root => ChargingPageRecoveryActionsTests.RepoRoot();
 
-    private static string ReadApp(params string[] parts) => File.ReadAllText(Path.Combine([Root, "src", "BatteryCarePortal.App", .. parts]));
+    internal static string ReadApp(params string[] parts) => File.ReadAllText(Path.Combine([Root, "src", "BatteryCarePortal.App", .. parts]));
 
     // ---- (b) Start with Windows in a check run --------------------------------------------------------------------
 
@@ -108,6 +108,12 @@ public sealed class CheckRunSurfaceStateTests
 
     [Theory]
     [InlineData("ChargeStatusWrittenNotKnown")]
+    [InlineData("ChargeStatusOffNotConfirmed")]
+    [InlineData("ChargeNoticeOffNotConfirmedTitle")]
+    [InlineData("ChargeNoticeOffNotConfirmedText")]
+    [InlineData("ChargeNoticeTurnOffNow")]
+    [InlineData("ChargeNoticeTurnOffNowTip")]
+    [InlineData("ChargeNoticeTurnOffNowHelp")]
     [InlineData("ChargeNoticeNotKnownTitle")]
     [InlineData("ChargeNoticeNotKnownText")]
     [InlineData("ChargeNoticeTurnOnAgain")]

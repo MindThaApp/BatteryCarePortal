@@ -554,13 +554,13 @@ public sealed class ChargeLimitController
 
     /// <summary>
     /// A later status reading of the laptop (the tray repeats a failed one): when it shows the saved limit that was only asked
-    /// for, that limit is marked written. Saves the mark at most, never writes the laptop and never starts a re-apply.
+    /// for, or that a limit turned off here is off, that is marked as confirmed. Saves the mark at most, never writes the laptop and never starts a re-apply.
     /// </summary>
     /// <param name="saved">The intent loaded with the reading; nothing is saved when the file holds another one by now.</param>
     /// <param name="read">The window taken right before the reading: a write during it makes the reading worthless.</param>
     public bool ConfirmFromReading(ChargeIntent? saved, int? limit, ChargeReadWindow read)
     {
-        if (saved is not { Managed: true, LimitOn: true, IsWritten: false } || limit != saved.Limit || !IsConsistent(saved)) return false;
+        if (saved is not { Managed: true, IsConfirmed: false } || limit != saved.Limit || !IsConsistent(saved)) return false;
         return _intents.TryUpdate(current =>
             current.WithoutStaleMarks() == saved && read.RanWhileNothingWrote() ? Stamped(Confirmed(saved)) : null);
     }
@@ -607,7 +607,7 @@ public sealed class ChargeLimitController
             {
                 BackendId = Backend.Id, Managed = true, LimitOn = limit < 100, Limit = limit, UpdatedUtc = _time.GetUtcNow(),
                 // The laptop reported it just now.
-                WrittenLimit = limit < 100 ? limit : null,
+                WrittenLimit = limit,
                 // Somebody else set this value: it is used while it is on, and the user's own limit stays what it was.
                 OwnLimit = previous?.OwnLimit,
             };
@@ -711,8 +711,7 @@ public sealed class ChargeLimitController
     /// </summary>
     private void MarkWritten(ChargeIntent asked)
     {
-        if (!asked.LimitOn) return;
-        _intents.TryUpdate(current => current.BackendId == asked.BackendId && current.LimitOn && current.Limit == asked.Limit && current.UpdatedUtc == asked.UpdatedUtc
+        _intents.TryUpdate(current => current.BackendId == asked.BackendId && current.LimitOn == asked.LimitOn && current.Limit == asked.Limit && current.UpdatedUtc == asked.UpdatedUtc
             ? Stamped(current with { WrittenLimit = asked.Limit })
             : null);
     }

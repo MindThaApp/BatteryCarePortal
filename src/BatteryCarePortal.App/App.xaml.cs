@@ -370,8 +370,8 @@ public partial class App : Application
             {
                 _readAgainSchedule.ReadWorked();
                 _readAgain?.Stop();
-                // A limit that was only asked for and that the laptop reports now is known to be set. Saves that, writes nothing.
-                if (view.Intent is { LimitOn: true, IsWritten: false } asked)
+                // A change that was only asked for and that the laptop reports now is known to be done. Saves that, writes nothing.
+                if (view.Intent is { Managed: true, IsConfirmed: false } asked && asked.Limit == view.FirmwareLimit)
                     _ = Task.Run(() => { try { controller!.ConfirmFromReading(asked, view.FirmwareLimit, window); } catch (Exception ex) { LogConfirmError(ex); } });
             }
         }

@@ -121,6 +121,12 @@
   <data name="ChargeNoticeTurnOnAgain" xml:space="preserve"><value>Turn on again</value></data>
   <data name="ChargeNoticeTurnOnAgainTip" xml:space="preserve"><value>Set the saved charge limit now</value></data>
   <data name="ChargeNoticeTurnOnAgainHelp" xml:space="preserve"><value>Sets your laptop's charge limit to the limit the app has saved.</value></data>
+  <data name="ChargeStatusOffNotConfirmed" xml:space="preserve"><value>Your last change may not have been applied: you turned the charge limit off, but your laptop still reports a {0}% limit. The app does not change it by itself.</value></data>
+  <data name="ChargeNoticeOffNotConfirmedTitle" xml:space="preserve"><value>Your last change may not have been applied</value></data>
+  <data name="ChargeNoticeOffNotConfirmedText" xml:space="preserve"><value>You turned the charge limit off, but your laptop still reports a limit. Turn it off now, or keep the laptop's setting.</value></data>
+  <data name="ChargeNoticeTurnOffNow" xml:space="preserve"><value>Turn off now</value></data>
+  <data name="ChargeNoticeTurnOffNowTip" xml:space="preserve"><value>Turn the charge limit off now</value></data>
+  <data name="ChargeNoticeTurnOffNowHelp" xml:space="preserve"><value>Turns your laptop's charge limit off, so the battery charges to 100%.</value></data>
   <data name="NotifyLimitNotKnownText" xml:space="preserve"><value>It is not known whether your charge limit was ever set, so the app did not set it by itself. Click to open the Charging page.</value></data>
   <data name="ChargeStatusHelperOnly" xml:space="preserve"><value>This version can't change the charge limit on this laptop yet. You can set it in your laptop maker's own app.</value></data>
   <data name="ChargeStatusReadRefused" xml:space="preserve"><value>This laptop keeps refusing to report its charge limit, so the app can't check or change it. You can set the limit in your laptop maker's own app, or check again.</value></data>

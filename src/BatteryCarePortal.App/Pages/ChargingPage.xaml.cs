@@ -440,6 +440,9 @@ public sealed partial class ChargingPage : Page
         };
     }
 
+    // The cause the notice's buttons act on, as it is shown.
+    private ChargingNoticeKind _noticeKind;
+
     // A notice shows once per cause: after the user closes it, a refresh or a wake does not bring it back until the
     // cause changes (another failed re-apply, or another change made outside the app).
     private void ShowNotice(ChargeIntent? intent, int? limit)
@@ -451,8 +454,18 @@ public sealed partial class ChargingPage : Page
             ChargingNoticeKind.ChangedElsewhere => AppServices.LastReapply?.Message,
             _ => $"{intent!.UpdatedUtc:O}",
         });
+        _noticeKind = kind;
         switch (noticeView.IsOpen ? kind : ChargingNoticeKind.None)
         {
+            case ChargingNoticeKind.OffNotConfirmed:
+                NoticeInfo.Title = Strings.Get("ChargeNoticeOffNotConfirmedTitle");
+                NoticeInfo.Message = Strings.Get("ChargeNoticeOffNotConfirmedText");
+                NoticePrimaryButton.Content = Strings.Get("ChargeNoticeTurnOffNow");
+                NoticeSecondaryButton.Content = Strings.Get("ChargeNoticeKeepLaptop");
+                SetOwnHint(NoticePrimaryButton, ChargingNoticeHints.TurnOffNow);
+                SetOwnHint(NoticeSecondaryButton, ChargingNoticeHints.Secondary);
+                NoticeSecondaryButton.Visibility = Visibility.Visible;
+                break;
             case ChargingNoticeKind.WrittenNotKnown:
                 NoticeInfo.Title = Strings.Get("ChargeNoticeNotKnownTitle");
                 NoticeInfo.Message = Strings.Get("ChargeNoticeNotKnownText");
@@ -608,6 +621,11 @@ public sealed partial class ChargingPage : Page
 
     private async void OnNoticePrimary(object sender, RoutedEventArgs e) => await Guarded(async () =>
     {
+        if (_noticeKind == ChargingNoticeKind.OffNotConfirmed)
+        {
+            await RunAsync((c, n) => c.SetLimitAsync(false, change: n));
+            return;
+        }
         int? fallback = CurrentValue();
         await RunAsync((c, n) =>
         {
