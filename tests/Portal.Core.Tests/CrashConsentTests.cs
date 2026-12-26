@@ -120,6 +120,8 @@ public sealed class CrashConsentTests : IDisposable
 
         CrashReporting.Apply(userOptedIn: false);
         CrashReporting.Apply(userOptedIn: true);
+        // The block cancels a request under way without waiting for it: only then does the network return.
+        Assert.True(_network.Cancelled.Wait(TimeSpan.FromSeconds(5)));
         _network.Release();
         Crash("AfterSwitchOnAgain");
         Thread.Sleep(500);
@@ -422,6 +424,8 @@ public sealed class CrashConsentTests : IDisposable
 
         public ManualResetEventSlim Entered { get; } = new();
 
+        public ManualResetEventSlim Cancelled { get; } = new();
+
         public ConcurrentQueue<string> Sent { get; } = new();
 
         public void Hold() => _open.Reset();
@@ -432,7 +436,15 @@ public sealed class CrashConsentTests : IDisposable
         {
             Entered.Set();
             // Off the caller's thread, so that holding back never blocks it. A cancelled request is not recorded.
-            await Task.Run(() => _open.Wait(TimeSpan.FromSeconds(10), cancellationToken), CancellationToken.None);
+            try
+            {
+                await Task.Run(() => _open.Wait(TimeSpan.FromSeconds(10), cancellationToken), CancellationToken.None);
+            }
+            catch (OperationCanceledException)
+            {
+                Cancelled.Set();
+                throw;
+            }
             Sent.Enqueue(await request.Content!.ReadAsStringAsync(cancellationToken));
             return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("{}") };
         }
