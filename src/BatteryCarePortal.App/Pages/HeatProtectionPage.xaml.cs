@@ -87,26 +87,13 @@ public sealed partial class HeatProtectionPage : Page
         EndTopUpSwitch.IsOn = endTopUpWhenHot;
         _updatingSwitch = false;
         EndTopUpSwitch.Visibility = state.ShowEndTopUpSwitch ? Visibility.Visible : Visibility.Collapsed;
-        EndTopUpSwitch.IsEnabled = state.CanToggleEndTopUp;
-        if (state.EndTopUpDisabledReasonKey is not null)
-        {
-            string reason = Strings.Get(state.EndTopUpDisabledReasonKey);
-            ToolTipService.SetToolTip(EndTopUpSwitch, reason);
-            AutomationProperties.SetHelpText(EndTopUpSwitch, reason);
-        }
-        else
-        {
-            ToolTipService.SetToolTip(EndTopUpSwitch, null);
-            AutomationProperties.SetHelpText(EndTopUpSwitch, string.Empty);
-        }
+        Controls.HostedButton.Enable(EndTopUpSwitch, state.CanToggleEndTopUp, state.EndTopUpDisabledReasonKey is { } why ? Strings.Get(why) : null);
 
         ThresholdValue.Text = BatteryFormat.Temperature(m.ThresholdC);
-        LessButton.IsEnabled = state.CanDecreaseThreshold;
-        ToolTipService.SetToolTip(LessButton, state.DecreaseDisabledReasonKey is not null
+        Controls.HostedButton.Apply(LessButtonHost, LessButton, visible: true, state.CanDecreaseThreshold, state.DecreaseDisabledReasonKey is not null
             ? Strings.Get(state.DecreaseDisabledReasonKey)
             : Strings.Get("HeatLess.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"));
-        MoreButton.IsEnabled = state.CanIncreaseThreshold;
-        ToolTipService.SetToolTip(MoreButton, state.IncreaseDisabledReasonKey is not null
+        Controls.HostedButton.Apply(MoreButtonHost, MoreButton, visible: true, state.CanIncreaseThreshold, state.IncreaseDisabledReasonKey is not null
             ? Strings.Get(state.IncreaseDisabledReasonKey)
             : Strings.Get("HeatMore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip"));
 

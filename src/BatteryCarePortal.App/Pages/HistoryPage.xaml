@@ -13,7 +13,10 @@
                 </Border>
             </StackPanel>
 
-            <RadioButtons x:Name="RangeButtons" MaxColumns="3" SelectionChanged="OnRangeChanged" />
+            <!-- The tooltip host: the disabled choice shows no tooltip of its own. -->
+            <Border x:Name="RangeButtonsHost" Background="Transparent" HorizontalAlignment="Left">
+                <RadioButtons x:Name="RangeButtons" MaxColumns="3" SelectionChanged="OnRangeChanged" />
+            </Border>
             <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
                 <TextBlock x:Name="NoteText" IsTextSelectionEnabled="True" TextWrapping="Wrap" VerticalAlignment="Center" Style="{StaticResource CaptionTextBlockStyle}"
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />

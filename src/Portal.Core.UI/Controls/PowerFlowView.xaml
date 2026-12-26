@@ -47,7 +47,6 @@
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="CornerRadius" Value="8" />
             <Setter Property="Padding" Value="6,1,6,2" />
-            <Setter Property="IsHitTestVisible" Value="False" />
         </Style>
         <Style x:Key="FlowLabelTextStyle" TargetType="TextBlock">
             <Setter Property="FontSize" Value="12" />
@@ -58,7 +57,6 @@
             <Setter Property="FontSize" Value="12" />
             <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
             <Setter Property="TextAlignment" Value="Center" />
-            <Setter Property="IsHitTestVisible" Value="False" />
         </Style>
         </ResourceDictionary>
     </UserControl.Resources>
@@ -92,13 +90,13 @@
         <TextBlock x:Name="BatteryCaption" IsTextSelectionEnabled="True" Style="{StaticResource FlowCaptionStyle}" />
 
         <Border x:Name="AcSystemLabel" Style="{StaticResource FlowLabelStyle}">
-            <TextBlock x:Name="AcSystemLabelText" Style="{StaticResource FlowLabelTextStyle}" />
+            <TextBlock x:Name="AcSystemLabelText" IsTextSelectionEnabled="True" IsTabStop="False" Style="{StaticResource FlowLabelTextStyle}" />
         </Border>
         <Border x:Name="AcBatteryLabel" Style="{StaticResource FlowLabelStyle}">
-            <TextBlock x:Name="AcBatteryLabelText" Style="{StaticResource FlowLabelTextStyle}" />
+            <TextBlock x:Name="AcBatteryLabelText" IsTextSelectionEnabled="True" IsTabStop="False" Style="{StaticResource FlowLabelTextStyle}" />
         </Border>
         <Border x:Name="DcSystemLabel" Style="{StaticResource FlowLabelStyle}">
-            <TextBlock x:Name="DcSystemLabelText" Style="{StaticResource FlowLabelTextStyle}" />
+            <TextBlock x:Name="DcSystemLabelText" IsTextSelectionEnabled="True" IsTabStop="False" Style="{StaticResource FlowLabelTextStyle}" />
         </Border>
     </Canvas>
 </UserControl>

@@ -68,9 +68,8 @@ public sealed partial class HistoryPage : Page
     {
         _primaryAction = state.PrimaryAction;
         SimulatedChip.Visibility = state.ShowSimulatedBadge ? Visibility.Visible : Visibility.Collapsed;
-        RangeButtons.Visibility = state.ShowRangeSelector ? Visibility.Visible : Visibility.Collapsed;
-        RangeButtons.IsEnabled = state.CanChangeRange;
-        ToolTipService.SetToolTip(RangeButtons, state.RangeDisabledReasonKey is string rKey ? Strings.Get(rKey) : null);
+        RangeButtonsHost.Visibility = RangeButtons.Visibility = state.ShowRangeSelector ? Visibility.Visible : Visibility.Collapsed;
+        Controls.HostedButton.Enable(RangeButtons, state.CanChangeRange, state.RangeDisabledReasonKey is string rKey ? Strings.Get(rKey) : null);
 
         Cards.Visibility = state.ShowCards ? Visibility.Visible : Visibility.Collapsed;
 

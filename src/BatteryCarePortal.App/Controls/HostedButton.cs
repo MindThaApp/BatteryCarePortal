@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
@@ -17,5 +18,22 @@ internal static class HostedButton
         ToolTipService.SetToolTip(host, tip.Length > 0 ? tip : null);
         AutomationProperties.SetHelpText(button, tip);
         button.Visibility = host.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private static readonly ConditionalWeakTable<Control, string> OwnHelp = new();
+
+    /// <summary>
+    /// Turns a control on or off; while it is off the card (or host) around it shows the reason as its tooltip. The
+    /// control's own tooltip and help text are back when it is on.
+    /// </summary>
+    public static void Enable(Control control, bool enabled, string? disabledReason)
+    {
+        string? reason = enabled || string.IsNullOrEmpty(disabledReason) ? null : disabledReason;
+        control.IsEnabled = enabled;
+        string own = OwnHelp.GetValue(control, AutomationProperties.GetHelpText);
+        AutomationProperties.SetHelpText(control, reason ?? own);
+        DependencyObject? at = control.Parent;
+        while (at is FrameworkElement above and not Border) at = above.Parent;
+        if (at is Border card) ToolTipService.SetToolTip(card, reason);
     }
 }

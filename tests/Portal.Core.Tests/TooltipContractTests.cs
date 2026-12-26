@@ -31,6 +31,8 @@ public sealed class TooltipContractTests
     /// <summary>A disabled control shows no tooltip of its own, so the host around the button carries the reason.</summary>
     [Theory]
     [InlineData("HeatProtectionPage", "PrimaryActionButton")]
+    [InlineData("HeatProtectionPage", "LessButton")]
+    [InlineData("HeatProtectionPage", "MoreButton")]
     [InlineData("OverviewPage", "PrimaryActionButton")]
     [InlineData("OverviewPage", "CheckAgainButton")]
     [InlineData("OverviewPage", "CopyButton")]
@@ -49,6 +51,26 @@ public sealed class TooltipContractTests
         string code = File.ReadAllText(Path.Combine(pages, page + ".xaml.cs"));
         Assert.Matches($@"(HostedButton\.Apply|ApplySupportButton)\(\s*{name}Host, {name},", code);
         Assert.Contains("HostedButton.Apply(", code, StringComparison.Ordinal);
+    }
+
+    /// <summary>Everything else that can be off sits in a card or host with a fill, which shows the reason instead.</summary>
+    [Theory]
+    [InlineData("Pages/SettingsPage", "ThemeCombo", "ResetAppearanceButton", "NotifyLimitSwitch", "BetaSwitch", "CrashSwitch")]
+    [InlineData("Pages/HeatProtectionPage", "EndTopUpSwitch")]
+    [InlineData("Pages/HistoryPage", "RangeButtons")]
+    [InlineData("TrayFlyoutPanel", "EditButton")]
+    public void A_control_that_is_off_never_carries_its_reason_itself(string file, params string[] names)
+    {
+        string path = Path.Combine([FindRepoRoot(), "src", "BatteryCarePortal.App", .. (file + ".xaml").Split('/')]);
+        var doc = XDocument.Load(path);
+        string code = File.ReadAllText(path + ".cs");
+        foreach (string name in names)
+        {
+            XElement card = doc.Descendants().Single(e => e.Attribute(XNs + "Name")?.Value == name).Ancestors(PresentationNs + "Border").First();
+            Assert.NotNull(card.Attribute("Background"));
+            Assert.DoesNotMatch($@"(SetToolTip|SetDisabledReason)\({name},", code);
+        }
+        Assert.DoesNotMatch(@"SetDisabledReason\(_(limitSwitch|topUpButton|stopTopUpButton),", code);
     }
 
     [Fact]

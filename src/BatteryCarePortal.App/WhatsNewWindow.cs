@@ -44,6 +44,8 @@ internal sealed class WhatsNewWindow : Window
             Text = string.Format(Strings.Get("WhatsNewHeading"), state.DisplayVersion),
             Style = (Style)Application.Current.Resources["TitleTextBlockStyle"],
             TextWrapping = TextWrapping.Wrap,
+            IsTextSelectionEnabled = true,
+            IsTabStop = false,
         });
         var scroll = new ScrollViewer { Content = cards };
         Grid.SetRow(scroll, 1);
@@ -69,8 +71,8 @@ internal sealed class WhatsNewWindow : Window
     private static Border BuildCard(WhatsNewCardState card)
     {
         var body = new StackPanel { Spacing = 4 };
-        body.Children.Add(new TextBlock { Text = card.Title, Style = (Style)Application.Current.Resources["BodyStrongTextBlockStyle"], TextWrapping = TextWrapping.Wrap });
-        body.Children.Add(new TextBlock { Text = card.Text, TextWrapping = TextWrapping.Wrap });
+        body.Children.Add(new TextBlock { Text = card.Title, Style = (Style)Application.Current.Resources["BodyStrongTextBlockStyle"], TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true, IsTabStop = false });
+        body.Children.Add(new TextBlock { Text = card.Text, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true });
         if (card.ShowNavigateLink)
         {
             var show = new HyperlinkButton
@@ -114,15 +116,20 @@ internal sealed class WhatsNewWindow : Window
     /// <summary>Opens the window for this version. False when the release has no highlights file.</summary>
     public static bool TryShow(Window owner, string version)
     {
-        WhatsNewWindowViewState state = WhatsNewWindowStateModel.Evaluate(new WhatsNewWindowInput(
+        WhatsNewWindowViewState state = StateFor(version);
+        if (!state.CanShowWindow) return false;
+        TestMode.Present(new WhatsNewWindow(owner, state));
+        return true;
+    }
+
+    /// <summary>Whether this version has highlights to show.</summary>
+    public static bool HasFor(string version) => StateFor(version).CanShowWindow;
+
+    private static WhatsNewWindowViewState StateFor(string version) => WhatsNewWindowStateModel.Evaluate(new WhatsNewWindowInput(
             Release: Load(version),
             IsManualOpen: true,
             WelcomeThisLaunch: false,
             LastSeenVersion: null,
             CurrentVersion: version,
             CanNavigateToPages: App.Instance is not null));
-        if (!state.CanShowWindow) return false;
-        TestMode.Present(new WhatsNewWindow(owner, state));
-        return true;
-    }
 }

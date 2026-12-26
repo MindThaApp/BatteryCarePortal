@@ -34,6 +34,7 @@ public sealed partial class ChargingPage : Page
         InitializeComponent();
         // An error in the result bar can be copied whole (the bar's own text cannot be selected).
         Controls.ErrorCopy.Attach(StatusInfo);
+        Controls.ErrorCopy.Attach(NoticeInfo);
         RememberHints();
         LayoutHelper.AlignToStart(Column);
         Loaded += (_, _) =>
@@ -541,7 +542,7 @@ public sealed partial class ChargingPage : Page
         {
             XamlRoot = XamlRoot,
             Title = Strings.Get("ChargeRestoreConfirmTitle"),
-            Content = Strings.Get("ChargeRestoreConfirmText"),
+            Content = new TextBlock { Text = Strings.Get("ChargeRestoreConfirmText"), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true },
             PrimaryButtonText = Strings.Get("ChargeRestoreConfirmYes"),
             CloseButtonText = Strings.Get("DialogCancel"),
             DefaultButton = ContentDialogButton.Close,

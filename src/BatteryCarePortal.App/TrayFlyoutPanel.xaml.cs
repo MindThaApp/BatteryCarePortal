@@ -128,6 +128,7 @@ public sealed partial class TrayFlyoutPanel : UserControl
         // A device check that only reads; every surface shows what it found.
         _checkAgainButton.Click += (_, _) => App.Instance?.CheckAgain();
         _failedText.Style = (Style)Resources["TrayTileError"];
+        _failedText.IsTextSelectionEnabled = true;
         _failedText.Visibility = Visibility.Collapsed;
 
         var limitExtra = new StackPanel { Spacing = 6 };
@@ -165,8 +166,9 @@ public sealed partial class TrayFlyoutPanel : UserControl
     {
         var tile = new Tile { Id = id, Wide = wide, Extra = extra, TitleText = Strings.Get(titleKey) };
         tile.Title = new TextBlock { Style = (Style)Resources["TrayTileTitle"], Text = tile.TitleText };
-        tile.Value = new TextBlock { Style = (Style)Resources["TrayTileValue"] };
-        tile.Caption = new TextBlock { Style = (Style)Resources["TrayTileCaption"] };
+        // Not a Tab stop: the tile itself is one, and names both.
+        tile.Value = new TextBlock { Style = (Style)Resources["TrayTileValue"], IsTextSelectionEnabled = true, IsTabStop = false };
+        tile.Caption = new TextBlock { Style = (Style)Resources["TrayTileCaption"], IsTextSelectionEnabled = true, IsTabStop = false };
         tile.ShowSwitch = new ToggleSwitch { OnContent = "", OffContent = "", MinWidth = 0, Visibility = Visibility.Collapsed, VerticalAlignment = VerticalAlignment.Top };
         AutomationProperties.SetName(tile.ShowSwitch, string.Format(Strings.Get("TrayShowTile"), tile.TitleText));
         tile.ShowSwitch.Toggled += (_, _) =>
@@ -567,20 +569,18 @@ public sealed partial class TrayFlyoutPanel : UserControl
     private void ApplyStateModel(TrayFlyoutStateModel model)
     {
         _limitSwitch.IsEnabled = model.CanToggleLimit;
-        SetDisabledReason(_limitSwitch, model.LimitDisabledReasonKey);
         _limitSwitch.Visibility = model.ShowLimitSwitch ? Visibility.Visible : Visibility.Collapsed;
         _readAgainButton.Visibility = model.ShowReadAgain ? Visibility.Visible : Visibility.Collapsed;
         _chooseLimitButton.Visibility = model.ShowChooseLimit ? Visibility.Visible : Visibility.Collapsed;
         _makerStepsButton.Visibility = model.ShowMakerSteps ? Visibility.Visible : Visibility.Collapsed;
         _checkAgainButton.Visibility = model.ShowCheckAgain ? Visibility.Visible : Visibility.Collapsed;
-        // Without the switch its reason is the tile's own tooltip.
-        SetDisabledReason(_tiles[TrayTileLayout.Limit].Host, model.ShowLimitSwitch ? null : model.LimitDisabledReasonKey);
+        // A control that is off shows no tooltip of its own: the reason is the tile's.
+        SetDisabledReason(_tiles[TrayTileLayout.Limit].Host, model.LimitDisabledReasonKey);
         _topUpButton.IsEnabled = model.CanStartTopUp;
-        SetDisabledReason(_topUpButton, model.StartTopUpDisabledReasonKey);
         _stopTopUpButton.IsEnabled = model.CanStopTopUp;
-        SetDisabledReason(_stopTopUpButton, model.StopTopUpDisabledReasonKey);
-        EditButton.IsEnabled = model.CanEditWidgets;
-        SetDisabledReason(EditButton, model.EditWidgetsDisabledReasonKey);
+        SetDisabledReason(_tiles[TrayTileLayout.TopUp].Host, model.ShowStopTopUpButton ? model.StopTopUpDisabledReasonKey
+            : model.ShowTopUpButton ? model.StartTopUpDisabledReasonKey : null);
+        Controls.HostedButton.Enable(EditButton, model.CanEditWidgets, model.EditWidgetsDisabledReasonKey is { } why ? Strings.Get(why) : null);
         OpenButton.IsEnabled = model.CanOpenApp;
     }
 

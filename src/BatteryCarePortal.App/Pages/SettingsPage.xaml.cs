@@ -33,6 +33,7 @@ public sealed partial class SettingsPage : Page
         InitializeComponent();
         LayoutHelper.AlignToStart(Column);
         AddLanguage();
+        Controls.ErrorCopy.Attach(StatusInfo);
         Loaded += (_, _) =>
         {
             AppServices.CrashChoice.Changed -= OnCrashChoiceChanged;
@@ -65,6 +66,7 @@ public sealed partial class SettingsPage : Page
         AboutLicence.Text = Strings.Get("SettingsAboutLicence");
         CopyVersionButton.Content = Strings.Get("SettingsAboutCopy");
         WhatsNewButton.Content = Strings.Get("SettingsAboutWhatsNew");
+        WhatsNewButton.Visibility = WhatsNewWindow.HasFor(version) ? Visibility.Visible : Visibility.Collapsed;
         FeedbackButton.Content = Strings.Get("SettingsAboutFeedback");
         EmailButton.Content = Strings.Get("SettingsAboutEmail");
         PrivacyButton.Content = Strings.Get("SettingsAboutPrivacy");
@@ -262,8 +264,7 @@ public sealed partial class SettingsPage : Page
 
     private static void ApplyControlState(Control control, bool isEnabled, string? disabledReasonKey)
     {
-        control.IsEnabled = isEnabled;
-        ToolTipService.SetToolTip(control, !isEnabled && disabledReasonKey is not null ? Strings.Get(disabledReasonKey) : null);
+        Controls.HostedButton.Enable(control, isEnabled, disabledReasonKey is null ? null : Strings.Get(disabledReasonKey));
     }
 
     private void ShowAppearance(Portal.Core.Theming.AppearanceSettings a)
@@ -414,7 +415,7 @@ public sealed partial class SettingsPage : Page
         {
             XamlRoot = XamlRoot,
             Title = Strings.Get(turningOn ? "SettingsBetaConfirmTitle" : "SettingsBetaOffTitle"),
-            Content = new TextBlock { Text = Strings.Get(turningOn ? "SettingsBetaConfirmText" : "SettingsBetaOffText"), TextWrapping = TextWrapping.Wrap },
+            Content = new TextBlock { Text = Strings.Get(turningOn ? "SettingsBetaConfirmText" : "SettingsBetaOffText"), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true },
             PrimaryButtonText = Strings.Get(turningOn ? "SettingsBetaConfirmYes" : "SettingsBetaOffYes"),
             CloseButtonText = Strings.Get("DialogCancel"),
             DefaultButton = ContentDialogButton.Close,

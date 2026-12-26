@@ -31,10 +31,7 @@ internal static class CrashNotice
     /// <summary>The reason a disabled switch cannot work now, as tooltip and help text; null enables it.</summary>
     public static void EnableSwitch(ToggleSwitch toggle, string? disabledReasonKey)
     {
-        string? reason = disabledReasonKey is null ? null : Strings.Get(disabledReasonKey);
-        toggle.IsEnabled = reason is null;
-        ToolTipService.SetToolTip(toggle, reason);
-        AutomationProperties.SetHelpText(toggle, reason ?? string.Empty);
+        Controls.HostedButton.Enable(toggle, disabledReasonKey is null, disabledReasonKey is null ? null : Strings.Get(disabledReasonKey));
     }
 
     private static TextBlock Line(string text) => new() { Text = text, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };

@@ -44,6 +44,17 @@ public sealed class SelectableTextTests
         { "src/Portal.Core.UI/Controls/PowerFlowView.xaml", "ChargerCaption" },
         { "src/Portal.Core.UI/Controls/PowerFlowView.xaml", "SystemCaption" },
         { "src/Portal.Core.UI/Controls/PowerFlowView.xaml", "BatteryCaption" },
+        { "src/Portal.Core.UI/Controls/PowerFlowView.xaml", "AcSystemLabelText" },
+        { "src/Portal.Core.UI/Controls/PowerFlowView.xaml", "AcBatteryLabelText" },
+        { "src/Portal.Core.UI/Controls/PowerFlowView.xaml", "DcSystemLabelText" },
+        { "src/BatteryCarePortal.App/Pages/ChargingPage.xaml", "CapabilityText" },
+        { "src/BatteryCarePortal.App/Pages/ChargingPage.xaml", "ReadBackText" },
+        { "src/BatteryCarePortal.App/Pages/ChargingPage.xaml", "TopUpText" },
+        { "src/BatteryCarePortal.App/Pages/ChargingPage.xaml", "UnavailableText" },
+        { "src/BatteryCarePortal.App/Pages/SettingsPage.xaml", "AboutLicence" },
+        { "src/BatteryCarePortal.App/Pages/SettingsPage.xaml", "AboutVersion" },
+        { "src/BatteryCarePortal.App/TrayFlyoutPanel.xaml", "HeaderText" },
+        { "src/BatteryCarePortal.App/TrayFlyoutPanel.xaml", "DeviceText" },
     };
 
     [Theory]
@@ -89,6 +100,37 @@ public sealed class SelectableTextTests
     {
         string source = File.ReadAllText(Path.Combine(FindRepoRoot(), file));
         Assert.Matches(new Regex(@"ErrorCopy\.Attach\("), source);
+    }
+
+    /// <summary>Text that the pointer passes through can't be selected, however it is marked.</summary>
+    [Fact]
+    public void No_text_of_the_power_flow_lets_the_pointer_through()
+    {
+        XDocument doc = Load("src/Portal.Core.UI/Controls/PowerFlowView.xaml");
+        foreach (string style in new[] { "FlowLabelStyle", "FlowCaptionStyle" })
+            Assert.DoesNotContain(doc.Descendants().Single(e => (string?)e.Attribute(X + "Key") == style).Elements(), e => (string?)e.Attribute("Property") == "IsHitTestVisible");
+    }
+
+    /// <summary>Every info bar, and every line of a dialog or window that is made in code.</summary>
+    [Fact]
+    public void Every_info_bar_and_every_text_made_in_code_can_be_selected()
+    {
+        string app = Path.Combine(FindRepoRoot(), "src", "BatteryCarePortal.App");
+        foreach (string file in Directory.GetFiles(app, "*.xaml", SearchOption.AllDirectories).Where(f => !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}", StringComparison.Ordinal)))
+        {
+            // The crash notice puts its own selectable lines into the bar.
+            foreach (XElement bar in XDocument.Load(file).Descendants().Where(e => e.Name.LocalName == "InfoBar" && (string?)e.Attribute(X + "Name") != "CrashInfo"))
+                Assert.Contains($"ErrorCopy.Attach({(string?)bar.Attribute(X + "Name")});", File.ReadAllText(file + ".cs"), StringComparison.Ordinal);
+        }
+        string bars = File.ReadAllText(Path.Combine(app, "Controls", "ErrorCopy.cs"));
+        Assert.Contains("text.IsTextSelectionEnabled = true;", bars, StringComparison.Ordinal);
+        // A page's own button (try again) is never replaced by "Copy details".
+        Assert.Contains("if (error && bar.ActionButton is null)", bars, StringComparison.Ordinal);
+        foreach (string file in new[] { "WhatsNewWindow.cs", Path.Combine("Pages", "ChargingPage.xaml.cs"), Path.Combine("Pages", "SettingsPage.xaml.cs"), "MakerStepsDialog.cs" })
+            foreach (Match text in Regex.Matches(File.ReadAllText(Path.Combine(app, file)), @"new TextBlock\s*\{[^{}]*(\{[^{}]*\}[^{}]*)*\}"))
+                // Text inside a button stays plain: selecting would swallow the click.
+                if (!text.Value.Contains("Language_ApplyButton", StringComparison.Ordinal) && !text.Value.Contains("Text = label }", StringComparison.Ordinal))
+                    Assert.Contains("IsTextSelectionEnabled = true", text.Value, StringComparison.Ordinal);
     }
 
     private static XDocument Load(string file) => XDocument.Load(Path.Combine(FindRepoRoot(), file));

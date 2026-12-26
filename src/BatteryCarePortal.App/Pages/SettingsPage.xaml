@@ -126,7 +126,10 @@
                         </ComboBox>
                     </Grid>
                 </Border>
-                <Button x:Name="ResetAppearanceButton" x:Uid="SettingsAppearanceReset" Click="OnResetAppearance" />
+                <!-- The tooltip host: a disabled button shows no tooltip of its own. -->
+                <Border x:Name="ResetAppearanceButtonHost" Background="Transparent" HorizontalAlignment="Left">
+                    <Button x:Name="ResetAppearanceButton" x:Uid="SettingsAppearanceReset" Click="OnResetAppearance" />
+                </Border>
             </StackPanel>
 
             <StackPanel x:Name="LanguageSection" Spacing="8">
@@ -141,7 +144,7 @@
                     <ToggleSwitch x:Name="NotifyLimitSwitch" x:Uid="SettingsNotifyLimit" Toggled="OnNotifyToggled" />
                     <ToggleSwitch x:Name="NotifyPlugInSwitch" Toggled="OnNotifyToggled" />
                     <ToggleSwitch x:Name="NotifyTopUpSwitch" x:Uid="SettingsNotifyTopUp" Toggled="OnNotifyToggled" />
-                    <TextBlock x:Uid="SettingsNotificationsNote" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock x:Uid="SettingsNotificationsNote" IsTextSelectionEnabled="True" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                 </StackPanel>
             </Border>
 
@@ -151,8 +154,8 @@
                 <StackPanel Spacing="8">
                     <TextBlock x:Uid="SettingsDeviceSupportTitle" Style="{StaticResource SubtitleTextBlockStyle}" />
                     <ToggleSwitch x:Name="BetaSwitch" x:Uid="SettingsBetaSwitch" Toggled="OnBetaToggled" />
-                    <TextBlock x:Uid="SettingsBetaWarning" TextWrapping="Wrap" />
-                    <TextBlock x:Uid="SettingsBetaReadOnly" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock x:Uid="SettingsBetaWarning" IsTextSelectionEnabled="True" TextWrapping="Wrap" />
+                    <TextBlock x:Uid="SettingsBetaReadOnly" IsTextSelectionEnabled="True" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                 </StackPanel>
             </Border>
             <Border Padding="20" CornerRadius="{ThemeResource BcpCardRadius}"
@@ -161,7 +164,7 @@
                 <StackPanel Spacing="8">
                     <TextBlock x:Uid="SettingsCrashTitle" Style="{StaticResource SubtitleTextBlockStyle}" />
                     <ToggleSwitch x:Name="CrashSwitch" x:Uid="SettingsCrashSwitch" Toggled="OnCrashToggled" />
-                    <TextBlock x:Uid="SettingsCrashNote" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock x:Uid="SettingsCrashNote" IsTextSelectionEnabled="True" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                     <HyperlinkButton x:Uid="SettingsCrashWhatsSent" Padding="0" HorizontalAlignment="Left" Click="OnPrivacy" />
                 </StackPanel>
             </Border>
@@ -172,12 +175,12 @@
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                 <StackPanel Spacing="8">
                     <TextBlock x:Uid="SettingsAboutTitle" Style="{StaticResource SubtitleTextBlockStyle}" />
-                    <TextBlock x:Name="AboutName" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    <TextBlock x:Name="AboutName" IsTextSelectionEnabled="True" IsTabStop="False" Style="{StaticResource BodyStrongTextBlockStyle}" />
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <TextBlock x:Name="AboutVersion" VerticalAlignment="Center" IsTextSelectionEnabled="True" />
                         <Button x:Name="CopyVersionButton" x:Uid="SettingsCopyVersionBtn" Click="OnCopyVersion" />
                     </StackPanel>
-                    <TextBlock x:Name="AboutLicence" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock x:Name="AboutLicence" IsTextSelectionEnabled="True" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <Button x:Name="WhatsNewButton" x:Uid="SettingsWhatsNewBtn" Click="OnWhatsNew" />
                         <Button x:Name="FeedbackButton" x:Uid="SettingsFeedbackBtn" Click="OnFeedback" />

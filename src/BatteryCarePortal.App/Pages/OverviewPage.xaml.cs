@@ -15,6 +15,7 @@ public sealed partial class OverviewPage : Page
     {
         InitializeComponent();
         // Errors in these bars can be copied whole (the bar's own text cannot be selected).
+        Controls.ErrorCopy.Attach(MessageInfo);
         Controls.ErrorCopy.Attach(ReportInfo);
         Controls.ErrorCopy.Attach(PpmInfo);
         LayoutHelper.AlignToStart(Column);
