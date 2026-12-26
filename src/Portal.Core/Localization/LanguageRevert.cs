@@ -28,8 +28,20 @@ public static class LanguageRevert
 
     public static void Begin(BatterySettings settings, string newTag, DateTimeOffset now, LanguagePromptText? previousText = null)
     {
-        settings.PendingLanguageRevert = settings.Language ?? "";
-        settings.PendingLanguageRevertText = previousText;
+        // Chosen before the last switch was confirmed: the way back still leads to the language the user could read.
+        if (settings.PendingLanguageRevert is { } readable)
+        {
+            if (string.Equals(readable, newTag, StringComparison.OrdinalIgnoreCase))
+            {
+                Revert(settings);
+                return;
+            }
+        }
+        else
+        {
+            settings.PendingLanguageRevert = settings.Language ?? "";
+            settings.PendingLanguageRevertText = previousText;
+        }
         settings.PendingLanguageRevertAt = now;
         settings.Language = newTag;
     }

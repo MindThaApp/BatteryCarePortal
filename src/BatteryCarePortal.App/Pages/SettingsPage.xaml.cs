@@ -32,6 +32,7 @@ public sealed partial class SettingsPage : Page
     {
         InitializeComponent();
         LayoutHelper.AlignToStart(Column);
+        AddLanguage();
         Loaded += (_, _) =>
         {
             AppServices.CrashChoice.Changed -= OnCrashChoiceChanged;

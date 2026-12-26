@@ -209,4 +209,34 @@ public sealed class LanguageTests
         Assert.Null(s.PendingLanguageRevert);
         Assert.Equal(RevertAction.None, LanguageRevert.Evaluate(s, T0).Action);
     }
+
+    /// <summary>A third language chosen before the second was confirmed: "go back" leads to the first, which the user can read.</summary>
+    [Fact]
+    public void A_second_switch_before_the_answer_still_goes_back_to_the_first_language()
+    {
+        var s = new BatterySettings { Language = "nl-NL" };
+        var text = new LanguagePromptText { Title = "Dutch" };
+        LanguageRevert.Begin(s, "ja-JP", T0, text);
+        LanguageRevert.Begin(s, "th-TH", T0.AddSeconds(5), new LanguagePromptText { Title = "Japanese" });
+        Assert.Equal(("th-TH", "nl-NL", T0.AddSeconds(5)), (s.Language, s.PendingLanguageRevert, s.PendingLanguageRevertAt));
+        Assert.Same(text, s.PendingLanguageRevertText);
+
+        LanguageRevert.Begin(s, "nl-NL", T0.AddSeconds(9));
+        Assert.Equal("nl-NL", s.Language);
+        Assert.Null(s.PendingLanguageRevert);
+    }
+
+    [Fact]
+    public void The_settings_page_adds_the_language_choice_and_a_restart_ends_like_any_exit()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (!File.Exists(Path.Combine(dir!.FullName, "BatteryCarePortal.sln"))) dir = dir.Parent;
+        string Read(params string[] at) => File.ReadAllText(Path.Combine([dir.FullName, "src", "BatteryCarePortal.App", .. at]));
+        Assert.Contains("        AddLanguage();", Read("Pages", "SettingsPage.xaml.cs"), StringComparison.Ordinal);
+        string app = Read("App.xaml.cs");
+        string restart = app[app.IndexOf("private void RestartForLanguage()", StringComparison.Ordinal)..];
+        Assert.True(restart.IndexOf("AppServices.OnExit();", StringComparison.Ordinal) is > 0 and int exit
+            && exit < restart.IndexOf("if (!AppComposition.IsCheckRun) AppRestart.Launch(", StringComparison.Ordinal));
+        Assert.DoesNotContain("Settings.Update(LanguageRevert.", app, StringComparison.Ordinal);
+    }
 }

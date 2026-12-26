@@ -8,6 +8,7 @@ using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Portal.Core.Battery;
 using Portal.Core.Localization;
+using Portal.Core.UI;
 using Windows.Graphics;
 
 namespace BatteryCarePortal;

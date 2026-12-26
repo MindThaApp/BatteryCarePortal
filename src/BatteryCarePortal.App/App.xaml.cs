@@ -466,7 +466,7 @@ public partial class App : Application
 
     // Before any window: a language nobody confirmed in time goes back first. Settings that can't be read or saved now keep
     // their file as it is; the way back is then taken again at the next start.
-    private static void ApplyLanguage(BatterySettings? stored)
+    private void ApplyLanguage(BatterySettings? stored)
     {
         try
         {
@@ -480,8 +480,21 @@ public partial class App : Application
             }
         }
         catch (Exception) { }
+        _askLanguage = stored?.PendingLanguageRevert is not null;
         try { Strings.Apply(stored?.Language); } catch (Exception) { }
         Portal.Core.UI.Localization.Resolver = Strings.TryGet;
+    }
+
+    // The language shown is not confirmed yet.
+    private bool _askLanguage;
+
+    // Only while a switch waits for its answer: a file that is damaged by now holds none, and is left as it is. Throws while the
+    // settings can't be read or saved.
+    private static void UpdatePendingLanguage(Action<BatterySettings> change)
+    {
+        BatterySettings stored = AppServices.Settings.Load(out CrashChoiceRead read);
+        if (read.File == AtomicJsonFile.ReadStatus.Locked) throw new IOException("The settings can't be read now.");
+        if (stored.PendingLanguageRevert is not null) AppServices.Settings.Update(change);
     }
 
     /// <summary>Throws, with nothing changed, when the settings can't be saved.</summary>
@@ -503,9 +516,14 @@ public partial class App : Application
     private void ShowKeepLanguagePrompt()
     {
         if (TestMode.Quiet) return;
+        if (!_askLanguage) return;
         BatterySettings settings = AppServices.Settings.Load();
-        RevertDecision decision = LanguageRevert.Evaluate(settings, DateTimeOffset.Now);
-        if (decision.Action != RevertAction.AskToKeep) return;
+        if (settings.PendingLanguageRevert is null) return;
+        // The time to answer starts when the question can be read, however long the start took.
+        DateTimeOffset shown = DateTimeOffset.Now;
+        settings.PendingLanguageRevertAt = shown;
+        try { UpdatePendingLanguage(s => s.PendingLanguageRevertAt = shown); } catch (Exception) { }
+        RevertDecision decision = LanguageRevert.Evaluate(settings, shown);
         _keepWindow = new LanguageKeepWindow(settings,
             keep: () =>
             {
@@ -516,7 +534,7 @@ public partial class App : Application
             goBack: () =>
             {
                 // Not saved: the next start goes back by itself once the time is over, and asks again before that.
-                try { AppServices.Settings.Update(LanguageRevert.Revert); } catch (Exception) { }
+                try { UpdatePendingLanguage(LanguageRevert.Revert); } catch (Exception) { }
                 RestartForLanguage();
             });
         _keepWindow.ShowPrompt(decision.Remaining);
@@ -527,7 +545,7 @@ public partial class App : Application
     {
         while (!_exiting)
         {
-            try { AppServices.Settings.Update(LanguageRevert.Confirm); return; }
+            try { UpdatePendingLanguage(LanguageRevert.Confirm); return; }
             catch (Exception) { }
             await Task.Delay(TimeSpan.FromSeconds(5));
         }
@@ -537,7 +555,10 @@ public partial class App : Application
     {
         _keepWindow?.Quit();
         _keepWindow = null;
-        AppRestart.Launch(AppRestart.LanguageSwitchedArg);
+        // First what every exit does for the charge limit: the restart may end this process at once.
+        AppServices.OnExit();
+        // A check run only ends: the new copy would not have its switches, and would run on the real data.
+        if (!AppComposition.IsCheckRun) AppRestart.Launch(AppRestart.LanguageSwitchedArg);
         ExitApplication();
     }
 
