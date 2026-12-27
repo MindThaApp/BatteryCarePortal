@@ -831,7 +831,7 @@
   <data name="Language_Sheet_Choice" xml:space="preserve"><value>Battery Care Portal перезапустится, чтобы переключиться на {0}. Вернуться можно в течение 30 секунд.</value></data>
   <data name="Language_Sheet_Blocked" xml:space="preserve"><value>Язык нельзя сменить, пока файл настроек создан более новым Battery Care Portal.</value></data>
   <data name="Language_ApplyButton" xml:space="preserve"><value>Применить</value></data>
-  <data name="Language_SwitchBody" xml:space="preserve"><value>Battery Care Portal перезапустится. Тебя спросят, оставить ли новый язык; если не ответишь, через 30 секунд он сам вернётся к прежнему.</value></data>
+  <data name="Language_SwitchBody" xml:space="preserve"><value>Battery Care Portal перезапустится. Вас спросят, оставить ли новый язык; если не ответите, через 30 секунд он сам вернётся к прежнему.</value></data>
   <data name="Language_Keep_Title" xml:space="preserve"><value>Оставить этот язык?</value></data>
   <data name="Language_Keep_Body" xml:space="preserve"><value>Теперь Battery Care Portal на языке: {0}.</value></data>
   <data name="Language_Keep_Countdown" xml:space="preserve"><value>Возврат через {0} с.</value></data>
