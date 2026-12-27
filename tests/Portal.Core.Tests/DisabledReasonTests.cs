@@ -160,12 +160,50 @@ public sealed class DisabledReasonTests
             App("WelcomePanel.xaml.cs"), StringComparison.Ordinal);
     }
 
+    [Theory]
+    [InlineData(0, false, true, true, true, null)]
+    [InlineData(0, true, true, true, false, "WelcomeRecommendedBusyTip")]
+    [InlineData(1, false, false, true, false, "WelcomeRecommendedBlockedTip")]
+    [InlineData(1, true, false, true, false, "WelcomeRecommendedBlockedTip")]
+    [InlineData(2, false, true, false, true, null)]
+    public void Welcome_recommended_button_state_and_disabled_reason_match_step_busy_and_saved_state(
+        int stepIndex, bool isBusy, bool savedStateUsable, bool expectedShow, bool expectedEnabled, string? expectedReason)
+    {
+        FirstRunPlan plan = FirstRunLogic.For(DeviceSupportState.Supported, PowerPlanManagerStatus.None);
+        var state = WelcomePanelStateModel.Evaluate(new WelcomePanelInput(
+            Plan: plan,
+            StepIndex: stepIndex,
+            IsBusy: isBusy,
+            LimitApplied: false,
+            PreferredLimit: 80,
+            StartupState: WelcomeStartupState.Disabled,
+            HasChargeController: true,
+            SavedStateUsable: savedStateUsable));
+
+        Assert.Equal(expectedShow, state.ShowRecommendedButton);
+        Assert.Equal(expectedEnabled, state.RecommendedButtonEnabled);
+        Assert.Equal(expectedReason, state.RecommendedDisabledReasonKey);
+    }
+
     [Fact]
     public void The_settings_reload_button_sits_in_a_tooltip_host()
     {
         string page = App("Pages/SettingsPage.xaml.cs");
         Assert.Contains("HostedButton.Apply(host, actionButton, visible: true, model.CanRunPrimaryAction, tip);", page, StringComparison.Ordinal);
         Assert.Contains("!model.CanRunPrimaryAction && model.PrimaryActionDisabledReasonKey is { } reason", page, StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("Refused.", false, SettingsPrimaryAction.ReloadSettings, true, null)]
+    [InlineData("Refused.", true, SettingsPrimaryAction.ReloadSettings, false, "SettingsDisabledBusy")]
+    [InlineData(null, false, SettingsPrimaryAction.None, false, null)]
+    public void Settings_reload_button_reports_disabled_reason_when_busy_after_load_failure(
+        string? loadError, bool isBusy, SettingsPrimaryAction expectedAction, bool expectedEnabled, string? expectedReason)
+    {
+        SettingsPageStateModel model = Settings(busy: isBusy, loadError: loadError);
+        Assert.Equal(expectedAction, model.PrimaryAction);
+        Assert.Equal(expectedEnabled, model.CanRunPrimaryAction);
+        Assert.Equal(expectedReason, model.PrimaryActionDisabledReasonKey);
     }
 
     [Fact]
