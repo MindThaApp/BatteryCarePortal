@@ -456,6 +456,32 @@ public class HistoryLoggerTests : IDisposable
     }
 
     [Fact]
+    public void Clear_deletes_orphaned_guid_temp_files_and_keeps_unrelated_files()
+    {
+        var logger = new BatteryHistoryLogger(_folder, new ManualTimeProvider(new DateTimeOffset(2026, 10, 1, 8, 0, 0, TimeSpan.Zero)));
+        Directory.CreateDirectory(logger.Folder);
+        string health = Path.Combine(logger.Folder, "health-trend.json");
+        string fixedTmp = Path.Combine(logger.Folder, "health-trend.json.tmp");
+        string guidTmpLower = Path.Combine(logger.Folder, $"health-trend.json.{Guid.NewGuid():N}.tmp");
+        string guidTmpUpper = Path.Combine(logger.Folder, $"health-trend.json.{Guid.NewGuid().ToString("N").ToUpperInvariant()}.tmp");
+        string shortTmp = Path.Combine(logger.Folder, "health-trend.json.1234.tmp");
+        string nonHexTmp = Path.Combine(logger.Folder, "health-trend.json." + new string('z', 32) + ".tmp");
+        string unrelated = Path.Combine(logger.Folder, "notes.txt");
+        foreach (string path in new[] { health, fixedTmp, guidTmpLower, guidTmpUpper, shortTmp, nonHexTmp, unrelated })
+            File.WriteAllText(path, "x");
+
+        logger.Clear();
+
+        Assert.False(File.Exists(health));
+        Assert.False(File.Exists(fixedTmp));
+        Assert.False(File.Exists(guidTmpLower));
+        Assert.False(File.Exists(guidTmpUpper));
+        Assert.True(File.Exists(shortTmp));
+        Assert.True(File.Exists(nonHexTmp));
+        Assert.True(File.Exists(unrelated));
+    }
+
+    [Fact]
     public void Logger_skips_corrupt_lines_and_ignores_missing_battery()
     {
         var now = new DateTimeOffset(2026, 10, 2, 8, 0, 0, TimeSpan.Zero);
