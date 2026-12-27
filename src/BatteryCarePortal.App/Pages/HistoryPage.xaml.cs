@@ -269,7 +269,7 @@ public sealed partial class HistoryPage : Page
     {
         private readonly HistoryChartView _chart = new();
         private readonly TextBlock _message = new() { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
-        private readonly TextBlock _note = new() { TextWrapping = TextWrapping.Wrap, Style = (Style)Application.Current.Resources["CaptionTextBlockStyle"] };
+        private readonly TextBlock _note = new() { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true, Style = (Style)Application.Current.Resources["CaptionTextBlockStyle"] };
         private readonly ToggleButton _toggle = new();
         private readonly ContentControl _table = new() { HorizontalContentAlignment = HorizontalAlignment.Stretch, Visibility = Visibility.Collapsed };
         private Func<UIElement>? _buildTable;

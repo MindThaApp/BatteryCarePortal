@@ -38,7 +38,7 @@ internal sealed class FlowRiver : Grid
     private readonly Grid _surface = new() { HorizontalAlignment = HorizontalAlignment.Left };
     private readonly Canvas _ribbonLayer = new();
     private readonly Canvas _nodeLayer = new();
-    private readonly TextBlock _empty = new() { TextWrapping = TextWrapping.Wrap, Visibility = Visibility.Collapsed, Margin = new Thickness(0, 8, 0, 8) };
+    private readonly TextBlock _empty = new() { TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true, Visibility = Visibility.Collapsed, Margin = new Thickness(0, 8, 0, 8) };
     private readonly HashSet<string> _expanded = [];
     private readonly Dictionary<string, NodeView> _nodes = [];
     private readonly Dictionary<string, RibbonView> _ribbons = [];

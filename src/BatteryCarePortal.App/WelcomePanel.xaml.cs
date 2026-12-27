@@ -48,6 +48,7 @@ public sealed partial class WelcomePanel : UserControl
         InitializeComponent();
         Controls.ErrorCopy.Attach(ResultInfo);
         Controls.ErrorCopy.Attach(PrefsInfo);
+        Controls.ErrorCopy.Attach(CrashInfo);
         Loaded += (_, _) => FollowCrashChoice(true);
         Unloaded += (_, _) => FollowCrashChoice(false);
         _pages = new[] { Page0, Page1, Page2 };

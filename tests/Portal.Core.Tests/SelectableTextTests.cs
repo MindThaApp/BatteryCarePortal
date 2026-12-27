@@ -92,6 +92,15 @@ public sealed class SelectableTextTests
     }
 
     [Theory]
+    [InlineData("src/BatteryCarePortal.App/Pages/HistoryPage.xaml.cs", "_note")]
+    [InlineData("src/Portal.Core.UI/Controls/FlowRiver.cs", "_empty")]
+    public void Code_built_status_and_empty_notes_are_selectable(string file, string field)
+    {
+        string source = File.ReadAllText(Path.Combine(FindRepoRoot(), file));
+        Assert.Matches(new Regex($@"TextBlock\s+{Regex.Escape(field)}\s*=\s*new\([^)]*\)\s*\{{[^}}]*IsTextSelectionEnabled\s*=\s*true"), source);
+    }
+
+    [Theory]
     [InlineData("src/BatteryCarePortal.App/Pages/HistoryPage.xaml.cs")]
     [InlineData("src/BatteryCarePortal.App/Controls/EmptyState.cs")]
     public void Code_built_table_cells_and_empty_states_are_selectable(string file) =>
@@ -123,8 +132,7 @@ public sealed class SelectableTextTests
         string app = Path.Combine(FindRepoRoot(), "src", "BatteryCarePortal.App");
         foreach (string file in Directory.GetFiles(app, "*.xaml", SearchOption.AllDirectories).Where(f => !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}", StringComparison.Ordinal)))
         {
-            // The crash notice puts its own selectable lines into the bar.
-            foreach (XElement bar in XDocument.Load(file).Descendants().Where(e => e.Name.LocalName == "InfoBar" && (string?)e.Attribute(X + "Name") != "CrashInfo"))
+            foreach (XElement bar in XDocument.Load(file).Descendants().Where(e => e.Name.LocalName == "InfoBar"))
                 Assert.Contains($"ErrorCopy.Attach({(string?)bar.Attribute(X + "Name")});", File.ReadAllText(file + ".cs"), StringComparison.Ordinal);
         }
         string bars = File.ReadAllText(Path.Combine(app, "Controls", "ErrorCopy.cs"));
