@@ -546,6 +546,13 @@ public partial class App : Application
                 // Not saved: the next start goes back by itself once the time is over, and asks again before that.
                 try { UpdatePendingLanguage(LanguageRevert.Revert); } catch (Exception) { }
                 RestartForLanguage();
+            },
+            timedOut: () =>
+            {
+                try { UpdatePendingLanguage(LanguageRevert.Revert); } catch (Exception) { }
+                _keepWindow?.Quit();
+                _keepWindow = null;
+                _ = RestartWhenChargingAllowsAsync();
             });
         _keepWindow.ShowPrompt(decision.Remaining);
     }
@@ -559,6 +566,14 @@ public partial class App : Application
             catch (Exception) { }
             await Task.Delay(TimeSpan.FromSeconds(5));
         }
+    }
+
+    // Nobody answered: the language goes back with a restart, but not in the middle of a top-up or a change of the limit.
+    private async Task RestartWhenChargingAllowsAsync()
+    {
+        while (!_exiting && !LanguageRestart.MayRunUnattended(AppServices.Charge?.IsBusy == true, AppServices.PendingStart().TopUpRunning))
+            await Task.Delay(TimeSpan.FromSeconds(5));
+        if (!_exiting) RestartForLanguage();
     }
 
     private void RestartForLanguage()

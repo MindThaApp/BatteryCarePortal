@@ -254,6 +254,19 @@ public sealed class LanguageTests
         Assert.Equal("en-US", reloaded.PendingLanguageRevert);
     }
 
+    [Theory]
+    [InlineData(false, false, true)]
+    [InlineData(true, false, false)]
+    [InlineData(false, true, false)]
+    public void An_unanswered_question_does_not_end_a_top_up_or_a_change_of_the_limit(bool busy, bool topUp, bool expected)
+    {
+        Assert.Equal(expected, LanguageRestart.MayRunUnattended(busy, topUp));
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (!File.Exists(Path.Combine(dir!.FullName, "BatteryCarePortal.sln"))) dir = dir.Parent;
+        string window = File.ReadAllText(Path.Combine(dir.FullName, "src", "BatteryCarePortal.App", "LanguageKeepWindow.cs"));
+        Assert.Contains("else Finish(_timedOut);", window, StringComparison.Ordinal);
+    }
+
     [Fact]
     public void The_app_gives_the_language_restart_its_real_exit_and_offers_the_choice()
     {

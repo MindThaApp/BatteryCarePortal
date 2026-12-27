@@ -23,17 +23,19 @@ internal sealed class LanguageKeepWindow : Window
     private readonly LanguagePromptText? _previous;
     private readonly Action _keep;
     private readonly Action _goBack;
+    private readonly Action _timedOut;
     private readonly TextBlock _newCountdown;
     private readonly TextBlock _oldCountdown;
     private readonly Microsoft.UI.Dispatching.DispatcherQueueTimer _timer;
     private bool _done;
 
-    public LanguageKeepWindow(BatterySettings settings, Action keep, Action goBack)
+    public LanguageKeepWindow(BatterySettings settings, Action keep, Action goBack, Action timedOut)
     {
         _settings = settings;
         _previous = settings.PendingLanguageRevertText;
         _keep = keep;
         _goBack = goBack;
+        _timedOut = timedOut;
         string? newTag = string.IsNullOrEmpty(settings.Language) ? null : settings.Language;
         string newName = SupportedLanguages.All.FirstOrDefault(l => l.Tag == newTag)?.NativeName ?? settings.Language ?? "";
 
@@ -122,7 +124,7 @@ internal sealed class LanguageKeepWindow : Window
     {
         RevertDecision decision = LanguageRevert.Evaluate(_settings, DateTimeOffset.Now);
         if (decision.Action == RevertAction.AskToKeep) UpdateText(decision.Remaining);
-        else Finish(_goBack);
+        else Finish(_timedOut);
     }
 
     private void UpdateText(TimeSpan remaining)

@@ -20,7 +20,7 @@ What it does
 - Tops up to full when you need it, for example before a trip, then puts your limit back.
 - Shows battery health, temperature and power flow in plain words.
 - Keeps a history of charge and health over time, on your PC.
-- Heat protection can lower the charge limit while the laptop is hot.
+- Heat protection can end a top-up early when the battery gets hot.
 - A tray pop-up shows your battery at a glance. Keyboard shortcuts and screen reader labels are included.
 
 What is supported
@@ -57,7 +57,7 @@ Version 0.4.0
 1. (90) Hold the charge near a limit you choose, so the battery is not kept full while plugged in.
 2. (68) Top up to full before a trip, then your limit comes back on its own.
 3. (62) See battery health, temperature and power flow in plain words.
-4. (67) Heat protection can lower the charge limit while the laptop is hot.
+4. (65) Heat protection can end a top-up early when the battery gets hot.
 5. (43) Charge and health history stays on your PC.
 6. (86) Tray pop-up with tiles you choose and reorder, plus a quick menu for the charge limit.
 7. (92) Every change is read back, and nothing is written on an unverified laptop unless you opt in.
@@ -99,7 +99,7 @@ Use the app's fake-battery mode for the data, but the "Simulated" label must not
 1. Overview, charge limit holding at 80%, plugged in. Caption: See your battery and charge limit at a glance.
 2. Charging page, limit slider and rest range. Caption: Choose where the battery rests while plugged in.
 3. Charging page, top-up in progress. Caption: Top up before a trip, then your limit comes back.
-4. Heat protection page, warm laptop with the limit lowered. Caption: Lower the limit automatically when it gets hot.
+4. Heat protection page, warm laptop with a top-up ended. Caption: Ends a top-up early when the battery gets hot.
 5. Power flow page. Caption: See where the power goes, in plain words.
 6. History page, health and charge over weeks. Caption: Watch battery health over time. It stays on your PC.
 7. Tray pop-up with tiles and the Edit mode. Caption: A tray pop-up with the tiles you choose.

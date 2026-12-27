@@ -12,7 +12,7 @@ Use the sidebar to move between pages:
 
 - **Overview** — current battery status and key readings at a glance.
 - **Charging** — charge limit controls and charging settings.
-- **Heat protection** — battery temperature, and the choice to lower the charge limit while the laptop is hot.
+- **Heat protection** — battery temperature, and the choice to end a top-up early when the battery gets hot.
 - **Power flow** — power draw and charging flow details.
 - **History** — recorded battery readings over time. When the window is hidden, the History refresh timer pauses automatically.
 - **Settings** — app preferences, notifications, **Privacy**, and saved state reload.
@@ -29,4 +29,4 @@ Error messages and empty-state messages can be selected and copied directly from
 
 Battery Care Portal stores battery history, settings and its own state files in the app's local folder on your PC. Removing the app removes them.
 
-Crash reports are on by default and can be turned off at any time in the welcome flow or in **Settings > Privacy**. If your settings file is unreadable or does not contain a crash-report choice, crash reports stay off. Reports never include file names or paths, server addresses or host names, your user name, PC name, account name, IP address, battery/device serial numbers, battery history, or file contents. See [privacy-policy.md](privacy-policy.md) for full details.
+Crash reports are on by default and can be turned off at any time in the welcome flow or in **Settings > Privacy**. If your settings file is unreadable or does not contain a crash-report choice, crash reports stay off. Reports never include your own file or folder names; paths of Windows and of installed programs can appear. They also never include server addresses or host names, your user name, PC name, account name, IP address, battery/device serial numbers, battery history, or file contents. See [privacy-policy.md](privacy-policy.md) for full details.

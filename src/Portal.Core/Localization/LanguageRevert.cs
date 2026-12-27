@@ -78,6 +78,12 @@ public static class LanguageRevert
 /// <summary>Ends the app like any normal exit before launching the restarted copy after a language change.</summary>
 public static class LanguageRestart
 {
+    /// <summary>
+    /// A restart nobody asked for just now (the question was not answered) waits while the limit is being changed or a
+    /// top-up runs, because every exit ends a top-up.
+    /// </summary>
+    public static bool MayRunUnattended(bool chargeBusy, bool topUpRunning) => !chargeBusy && !topUpRunning;
+
     public static void Run(Action dismissPrompt, Action onExit, Action launch, bool isCheckRun, Action exitApp)
     {
         dismissPrompt();

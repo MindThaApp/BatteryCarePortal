@@ -22,7 +22,7 @@ What is sent:
 
 What is never sent:
 
-- File names or paths, server addresses or host names, your user name, your PC name, your account name, or your IP address. These are removed on your PC before a report leaves it, and no IP address is stored.
+- Your own file names and folders (paths of Windows and of installed programs can appear), server addresses or host names, your user name, your PC name, your account name, or your IP address. These are removed on your PC before a report leaves it, and no IP address is stored.
 - Battery serial numbers, device serial numbers, battery history, or the contents of your files.
 
 How reports are handled:
