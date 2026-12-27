@@ -25,7 +25,7 @@ What it does
 
 What is supported
 - Verified: Lenovo IdeaPad and Yoga laptops with conservation mode.
-- Beta: Dell, HP, ASUS and some other makes. These stay off until you opt in. The ASUS support can only read the setting, so it cannot confirm that a change worked.
+- Beta: Dell, HP, ASUS and some other makes. These stay off until you opt in. ASUS firmware cannot report the current charge limit, so Battery Care Portal cannot confirm or safely apply charge-limit changes on ASUS laptops; ASUS laptops stay in monitor mode.
 - Any other laptop opens in monitor mode, which still shows health, power flow and history.
 
 Built to be careful
@@ -80,7 +80,7 @@ Utilities & tools
 
 ## System requirements (notes)
 
-- Minimum: Windows 10 version 2004 (build 19041) or Windows 11, x64.
+- Minimum: Windows 10 version 1809 (build 17763) or Windows 11, x64.
 - A laptop with a battery. Desktop PCs are not supported.
 - On Dell and HP laptops (beta), each charge limit change asks for administrator approval. Lenovo IdeaPad and Yoga changes do not.
 
