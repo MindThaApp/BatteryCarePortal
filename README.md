@@ -2,6 +2,8 @@
 
 Charge limit and battery health for Windows laptops.
 
+See the [User guide](docs/USER-GUIDE.md) for everyday use and [Privacy policy](docs/privacy-policy.md) for data handling.
+
 ## Check runs
 
 A check run starts the app with the simulated battery only, in its own data folder, with every window off-screen and

@@ -14,7 +14,7 @@ All of this is kept in the app's own folder on your PC. It never leaves your PC,
 
 ## Crash reports (on by default)
 
-Crash reports are on by default, so problems get found and fixed faster. You can turn them off at any time, in the welcome flow or later in Settings > Privacy. If you turn them off, they stay off and the app never asks again. Nothing is sent while they are off.
+Crash reports are on by default, so problems get found and fixed faster. You can turn them off at any time, in the welcome flow or later in Settings > Privacy. If you turn them off, they stay off and the app never asks again. Nothing is sent while they are off. If your settings file is unreadable or does not contain a crash-report choice, crash reports stay off.
 
 What is sent:
 
@@ -22,7 +22,7 @@ What is sent:
 
 What is never sent:
 
-- File names or paths, your user name, your PC name, your account name, or your IP address. These are removed on your PC before a report leaves it, and no IP address is stored.
+- File names or paths, server addresses or host names, your user name, your PC name, your account name, or your IP address. These are removed on your PC before a report leaves it, and no IP address is stored.
 - Battery serial numbers, device serial numbers, battery history, or the contents of your files.
 
 How reports are handled:
