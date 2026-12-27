@@ -258,21 +258,25 @@ public sealed partial class SettingsPage : Page
         }
         else if (model.PrimaryAction == SettingsPrimaryAction.ReloadSettings && model.PrimaryActionLabelKey is not null)
         {
-            var actionButton = new Button
+            var actionButton = new Button { Content = Strings.Get(model.PrimaryActionLabelKey) };
+            var host = new Border
             {
-                Content = Strings.Get(model.PrimaryActionLabelKey),
-                IsEnabled = model.CanRunPrimaryAction,
+                Background = new SolidColorBrush(Microsoft.UI.Colors.Transparent),
+                HorizontalAlignment = HorizontalAlignment.Left,
+                Margin = new Thickness(0, 0, 0, 12),
+                Child = actionButton,
             };
-            if (model.PrimaryActionHelpKey is not null)
-                AutomationProperties.SetHelpText(actionButton, Strings.Get(model.PrimaryActionHelpKey));
-            if (model.PrimaryActionDisabledReasonKey is not null)
-                ToolTipService.SetToolTip(actionButton, Strings.Get(model.PrimaryActionDisabledReasonKey));
+            string tip = !model.CanRunPrimaryAction && model.PrimaryActionDisabledReasonKey is { } reason
+                ? Strings.Get(reason)
+                : model.PrimaryActionHelpKey is { } help ? Strings.Get(help) : string.Empty;
+            Controls.HostedButton.Apply(host, actionButton, visible: true, model.CanRunPrimaryAction, tip);
             actionButton.Click += (_, _) =>
             {
                 _saveError = null;
                 ShowStoredValue();
             };
-            StatusInfo.ActionButton = actionButton;
+            StatusInfo.ActionButton = null;
+            StatusInfo.Content = host;
         }
         else
         {

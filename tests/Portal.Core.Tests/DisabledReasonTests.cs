@@ -141,8 +141,8 @@ public sealed class DisabledReasonTests
     [InlineData("Pages/HistoryPage.xaml.cs", "PrimaryActionButton")]
     [InlineData("Pages/OverviewPage.xaml.cs", "")]
     [InlineData("Pages/PowerFlowPage.xaml.cs", "")]
-    // actionButton: Reload, off only if a load fails while a beta change runs. b: the small buttons of the language choice, never off.
-    [InlineData("Pages/SettingsPage.xaml.cs", "actionButton b")]
+    // b: the small buttons of the language choice, never off.
+    [InlineData("Pages/SettingsPage.xaml.cs", "b")]
     // The first four are never disabled. control: the limit switch (it has its own line) and the limit tile.
     [InlineData("TrayFlyoutPanel.xaml.cs", "_readAgainButton _chooseLimitButton _makerStepsButton _checkAgainButton control")]
     public void No_new_reason_is_left_in_a_disabled_controls_own_tooltip(string file, string targets)
@@ -158,6 +158,14 @@ public sealed class DisabledReasonTests
         Assert.Matches(@"<Border x:Name=""RecommendedButtonHost"" Background=""Transparent"">\s*<Button x:Name=""RecommendedButton""", App("WelcomePanel.xaml"));
         Assert.Contains("HostedButton.Apply(RecommendedButtonHost, RecommendedButton, state.ShowRecommendedButton, state.RecommendedButtonEnabled,",
             App("WelcomePanel.xaml.cs"), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void The_settings_reload_button_sits_in_a_tooltip_host()
+    {
+        string page = App("Pages/SettingsPage.xaml.cs");
+        Assert.Contains("HostedButton.Apply(host, actionButton, visible: true, model.CanRunPrimaryAction, tip);", page, StringComparison.Ordinal);
+        Assert.Contains("!model.CanRunPrimaryAction && model.PrimaryActionDisabledReasonKey is { } reason", page, StringComparison.Ordinal);
     }
 
     [Fact]
