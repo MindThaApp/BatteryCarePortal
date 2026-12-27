@@ -253,4 +253,17 @@ public sealed class LanguageTests
         Assert.Equal("ja-JP", reloaded.Language);
         Assert.Equal("en-US", reloaded.PendingLanguageRevert);
     }
+
+    [Fact]
+    public void The_app_gives_the_language_restart_its_real_exit_and_offers_the_choice()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (!File.Exists(Path.Combine(dir!.FullName, "BatteryCarePortal.sln"))) dir = dir.Parent;
+        string Read(params string[] at) => File.ReadAllText(Path.Combine([dir.FullName, "src", "BatteryCarePortal.App", .. at]));
+        Assert.Contains("        AddLanguage();", Read("Pages", "SettingsPage.xaml.cs"), StringComparison.Ordinal);
+        string app = Read("App.xaml.cs");
+        foreach (string part in new[] { "onExit: AppServices.OnExit,", "isCheckRun: AppComposition.IsCheckRun,", "exitApp: ExitApplication)" })
+            Assert.Contains(part, app, StringComparison.Ordinal);
+        Assert.DoesNotContain("Settings.Update(LanguageRevert.", app, StringComparison.Ordinal);
+    }
 }

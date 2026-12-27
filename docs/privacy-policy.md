@@ -1,6 +1,6 @@
 # Battery Care Portal privacy policy
 
-Last updated: 2026-11-18
+Last updated: 2026-12-27
 
 Battery Care Portal keeps your data on your PC. It has no account, no ads and no tracking.
 

@@ -12,18 +12,18 @@ Use the sidebar to move between pages:
 
 - **Overview** — current battery status and key readings at a glance.
 - **Charging** — charge limit controls and charging settings.
-- **Heat protection** — temperature and heat-protection information.
+- **Heat protection** — battery temperature, and the choice to lower the charge limit while the laptop is hot.
 - **Power flow** — power draw and charging flow details.
 - **History** — recorded battery readings over time. When the window is hidden, the History refresh timer pauses automatically.
 - **Settings** — app preferences, notifications, **Privacy**, and saved state reload.
 
 ## Reloading state and disabled controls
 
-When a control such as the reload button in **Settings** is unavailable, it shows why it is disabled.
+If the settings file could not be read, **Settings** shows **Reload settings**. A control that cannot be used shows why when you point at it.
 
 ## Accessibility and copying messages
 
-Error messages and empty-state messages can be selected and copied directly from the screen. Animations follow your Windows animation setting and turn off when motion is disabled.
+Error messages and empty-state messages can be selected and copied directly from the screen. Animations follow your Windows animation setting; **Motion** in **Settings** can reduce them or turn them off.
 
 ## Privacy
 

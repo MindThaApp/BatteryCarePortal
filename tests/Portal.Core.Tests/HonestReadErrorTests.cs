@@ -264,4 +264,13 @@ public sealed class HonestReadErrorTests : IDisposable
         Assert.Equal("ChargeStatusCheckNotAnswered", saveErrorBeta.BetaDisabledReasonKey);
         Assert.Equal("check unanswered", saveErrorBeta.ErrorDetail);
     }
+
+    [Fact]
+    public void The_settings_page_passes_on_a_newer_file_and_an_unanswered_check()
+    {
+        string settings = App("Pages", "SettingsPage.xaml.cs");
+        Assert.DoesNotContain("userTag, false)", settings, StringComparison.Ordinal);
+        Assert.Contains("_settingsNewer = read.File == AtomicJsonFile.ReadStatus.Newer;", settings, StringComparison.Ordinal);
+        Assert.Contains("_saveError = Strings.Get(\"ChargeStatusCheckNotAnswered\");", settings, StringComparison.Ordinal);
+    }
 }
