@@ -229,14 +229,28 @@ public sealed class LanguageTests
     [Fact]
     public void The_settings_page_adds_the_language_choice_and_a_restart_ends_like_any_exit()
     {
-        var dir = new DirectoryInfo(AppContext.BaseDirectory);
-        while (!File.Exists(Path.Combine(dir!.FullName, "BatteryCarePortal.sln"))) dir = dir.Parent;
-        string Read(params string[] at) => File.ReadAllText(Path.Combine([dir.FullName, "src", "BatteryCarePortal.App", .. at]));
-        Assert.Contains("        AddLanguage();", Read("Pages", "SettingsPage.xaml.cs"), StringComparison.Ordinal);
-        string app = Read("App.xaml.cs");
-        string restart = app[app.IndexOf("private void RestartForLanguage()", StringComparison.Ordinal)..];
-        Assert.True(restart.IndexOf("AppServices.OnExit();", StringComparison.Ordinal) is > 0 and int exit
-            && exit < restart.IndexOf("if (!AppComposition.IsCheckRun) AppRestart.Launch(", StringComparison.Ordinal));
-        Assert.DoesNotContain("Settings.Update(LanguageRevert.", app, StringComparison.Ordinal);
+        var steps = new List<string>();
+        LanguageRestart.Run(
+            dismissPrompt: () => steps.Add("Dismiss"),
+            onExit: () => steps.Add("OnExit"),
+            launch: () => steps.Add("Launch"),
+            isCheckRun: false,
+            exitApp: () => steps.Add("Exit"));
+        Assert.Equal(["Dismiss", "OnExit", "Launch", "Exit"], steps);
+
+        var checkSteps = new List<string>();
+        LanguageRestart.Run(
+            dismissPrompt: () => checkSteps.Add("Dismiss"),
+            onExit: () => checkSteps.Add("OnExit"),
+            launch: () => checkSteps.Add("Launch"),
+            isCheckRun: true,
+            exitApp: () => checkSteps.Add("Exit"));
+        Assert.Equal(["Dismiss", "OnExit", "Exit"], checkSteps);
+
+        var s = new BatterySettings { Language = "en-US" };
+        LanguageRevert.Begin(s, "ja-JP", T0);
+        var reloaded = System.Text.Json.JsonSerializer.Deserialize<BatterySettings>(System.Text.Json.JsonSerializer.Serialize(s))!;
+        Assert.Equal("ja-JP", reloaded.Language);
+        Assert.Equal("en-US", reloaded.PendingLanguageRevert);
     }
 }

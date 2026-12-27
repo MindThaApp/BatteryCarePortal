@@ -74,3 +74,17 @@ public static class LanguageRevert
         return new(RevertAction.AskToKeep, Window - elapsed);
     }
 }
+
+/// <summary>Ends the app like any normal exit before launching the restarted copy after a language change.</summary>
+public static class LanguageRestart
+{
+    public static void Run(Action dismissPrompt, Action onExit, Action launch, bool isCheckRun, Action exitApp)
+    {
+        dismissPrompt();
+        // First what every exit does for the charge limit: the restart may end this process at once.
+        onExit();
+        // A check run only ends: the new copy would not have its switches, and would run on the real data.
+        if (!isCheckRun) launch();
+        exitApp();
+    }
+}
