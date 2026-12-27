@@ -1,4 +1,5 @@
 using Portal.Core.Battery;
+using Portal.Core.Localization;
 using Xunit;
 
 namespace Portal.Core.Tests;
@@ -232,9 +233,35 @@ public sealed class HonestReadErrorTests : IDisposable
     [Fact]
     public void The_language_sheet_knows_a_newer_settings_file_and_beta_says_why_it_was_not_saved()
     {
-        string settings = App("Pages", "SettingsPage.xaml.cs");
-        Assert.DoesNotContain("userTag, false)", settings, StringComparison.Ordinal);
-        Assert.Contains("_settingsNewer = read.File == AtomicJsonFile.ReadStatus.Newer;", settings, StringComparison.Ordinal);
-        Assert.Contains("_saveError = Strings.Get(\"ChargeStatusCheckNotAnswered\");", settings, StringComparison.Ordinal);
+        var store = new BatterySettingsStore(_folder);
+        string newerJson = $"{{\"Version\":{AtomicJsonFile.SupportedVersion + 1},\"Language\":\"en-US\"}}";
+        File.WriteAllText(store.Path, newerJson);
+        byte[] before = File.ReadAllBytes(store.Path);
+
+        _ = store.Load(out CrashChoiceRead read);
+        Assert.Equal(AtomicJsonFile.ReadStatus.Newer, read.File);
+
+        LanguageSheetState sheet = LanguageSheetState.Evaluate(new LanguageSheetInput("en-US", "fr-FR", "en-US", read.File == AtomicJsonFile.ReadStatus.Newer));
+        Assert.Equal(LanguageSheetKind.Blocked, sheet.Kind);
+        Assert.False(sheet.ApplyEnabled);
+        Assert.Equal("Language_Sheet_Blocked", sheet.StatusKey);
+
+        StateFileProtectedException ex = Assert.Throws<StateFileProtectedException>(() => store.Update(s => s.Language = "fr-FR"));
+        Assert.Equal(AtomicJsonFile.ReadStatus.Newer, ex.Status);
+        Assert.Equal(before, File.ReadAllBytes(store.Path));
+
+        SettingsPageStateModel blockedBeta = SettingsPageStateModel.Build(
+            LimitChangeBlock.None, isBusy: false, isDefaultAppearance: true, betaOptIn: false, betaActive: false,
+            hasSavedOriginals: false, loadError: null, saveError: null, checkNotAnswered: true);
+        Assert.False(blockedBeta.CanToggleBeta);
+        Assert.Equal("ChargeStatusCheckNotAnswered", blockedBeta.BetaDisabledReasonKey);
+        Assert.Equal("ChargeStatusCheckNotAnswered", blockedBeta.StatusKey);
+
+        SettingsPageStateModel saveErrorBeta = SettingsPageStateModel.Build(
+            LimitChangeBlock.None, isBusy: false, isDefaultAppearance: true, betaOptIn: false, betaActive: false,
+            hasSavedOriginals: false, loadError: null, saveError: "check unanswered", checkNotAnswered: true);
+        Assert.False(saveErrorBeta.CanToggleBeta);
+        Assert.Equal("ChargeStatusCheckNotAnswered", saveErrorBeta.BetaDisabledReasonKey);
+        Assert.Equal("check unanswered", saveErrorBeta.ErrorDetail);
     }
 }

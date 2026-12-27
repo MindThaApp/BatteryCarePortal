@@ -563,13 +563,12 @@ public partial class App : Application
 
     private void RestartForLanguage()
     {
-        _keepWindow?.Quit();
-        _keepWindow = null;
-        // First what every exit does for the charge limit: the restart may end this process at once.
-        AppServices.OnExit();
-        // A check run only ends: the new copy would not have its switches, and would run on the real data.
-        if (!AppComposition.IsCheckRun) AppRestart.Launch(AppRestart.LanguageSwitchedArg);
-        ExitApplication();
+        LanguageRestart.Run(
+            dismissPrompt: () => { _keepWindow?.Quit(); _keepWindow = null; },
+            onExit: AppServices.OnExit,
+            launch: () => AppRestart.Launch(AppRestart.LanguageSwitchedArg),
+            isCheckRun: AppComposition.IsCheckRun,
+            exitApp: ExitApplication);
     }
 
     public void ExitApplication()
