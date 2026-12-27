@@ -167,6 +167,10 @@ public sealed class BatteryHistoryLogger
                         string path = Path.Combine(_folder, name);
                         if (File.Exists(path)) File.Delete(path);
                     }
+                    foreach (string file in Directory.EnumerateFiles(_folder, HealthFileName + ".*.tmp"))
+                    {
+                        if (IsGuidTempFile(Path.GetFileName(file))) File.Delete(file);
+                    }
                     if (!Directory.EnumerateFileSystemEntries(_folder).Any()) Directory.Delete(_folder);
                 }
             }
@@ -258,6 +262,22 @@ public sealed class BatteryHistoryLogger
             if (day >= oldestKept) continue;
             try { File.Delete(file); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
         }
+    }
+
+    private static bool IsGuidTempFile(string fileName)
+    {
+        const string prefix = HealthFileName + ".";
+        const string suffix = ".tmp";
+        if (!fileName.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) ||
+            !fileName.EndsWith(suffix, StringComparison.OrdinalIgnoreCase))
+            return false;
+        int middleLength = fileName.Length - prefix.Length - suffix.Length;
+        if (middleLength != 32) return false;
+        for (int i = prefix.Length; i < prefix.Length + 32; i++)
+        {
+            if (!Uri.IsHexDigit(fileName[i])) return false;
+        }
+        return true;
     }
 
     private string DayFile(DateOnly day) =>
