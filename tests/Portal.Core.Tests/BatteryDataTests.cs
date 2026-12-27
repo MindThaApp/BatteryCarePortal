@@ -443,6 +443,19 @@ public class HistoryLoggerTests : IDisposable
     }
 
     [Fact]
+    public void A_leftover_of_a_cut_off_health_save_goes_with_the_next_save()
+    {
+        var logger = new BatteryHistoryLogger(_folder, new ManualTimeProvider(new DateTimeOffset(2026, 10, 1, 8, 0, 0, TimeSpan.Zero)));
+        Directory.CreateDirectory(logger.Folder);
+        File.WriteAllText(Path.Combine(logger.Folder, "health-trend.json.tmp"), "[{");
+
+        Assert.True(logger.Record(Snap.At(60, onAc: true) with { HealthPercent = 92 }));
+
+        Assert.Single(logger.ReadHealthTrend());
+        Assert.Empty(Directory.GetFiles(logger.Folder, "*.tmp"));
+    }
+
+    [Fact]
     public void Logger_skips_corrupt_lines_and_ignores_missing_battery()
     {
         var now = new DateTimeOffset(2026, 10, 2, 8, 0, 0, TimeSpan.Zero);
