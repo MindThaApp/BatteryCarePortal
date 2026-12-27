@@ -9,6 +9,7 @@ using Portal.Core.Power.Dashboard;
 
 using Windows.Foundation;
 using Windows.UI;
+using Windows.UI.ViewManagement;
 using Path = Microsoft.UI.Xaml.Shapes.Path;
 
 namespace Portal.Core.UI.Controls;
@@ -24,6 +25,7 @@ namespace Portal.Core.UI.Controls;
 /// </summary>
 internal sealed class FlowRiver : Grid
 {
+    private static readonly UISettings SharedUiSettings = new();
     private static readonly TimeSpan TweenTime = TimeSpan.FromMilliseconds(380);
     private const double LabelAlong = 0.66;
 
@@ -54,7 +56,8 @@ internal sealed class FlowRiver : Grid
     private FlowLayoutResult _layout = FlowLayoutResult.Empty;
     private DispatcherQueueTimer? _tween;
     private DateTime _tweenStart;
-    private bool _animations = true, _active = true, _hostVisible = true, _inView = true, _running;
+    private bool _callerAnimations = true, _systemAnimations = ReadSystemAnimations(), _active = true, _hostVisible = true, _inView = true, _running;
+    private bool _animations => _callerAnimations && _systemAnimations;
     private XamlRoot? _hookedRoot;
     private string _paletteKey = string.Empty;
 
@@ -81,8 +84,20 @@ internal sealed class FlowRiver : Grid
         SizeChanged += (_, e) => { if (Math.Abs(e.NewSize.Width - e.PreviousSize.Width) > 0.5) Relayout(animate: false); };
         ActualThemeChanged += (_, _) => { _paletteKey = string.Empty; Relayout(animate: false); };
         EffectiveViewportChanged += OnViewportChanged;
-        Loaded += (_, _) => { HookRoot(); UpdateRunning(); };
-        Unloaded += (_, _) => { UnhookRoot(); _tween?.Stop(); UpdateRunning(); };
+        Loaded += (_, _) =>
+        {
+            HookRoot();
+            _systemAnimations = ReadSystemAnimations();
+            try { SharedUiSettings.AnimationsEnabledChanged += OnAnimationsEnabledChanged; } catch (Exception) { }
+            UpdateRunning();
+        };
+        Unloaded += (_, _) =>
+        {
+            try { SharedUiSettings.AnimationsEnabledChanged -= OnAnimationsEnabledChanged; } catch (Exception) { }
+            UnhookRoot();
+            _tween?.Stop();
+            UpdateRunning();
+        };
     }
 
     /// <summary>The small version for the tray tile: one-line labels and only the main parts unless <see cref="Expandable"/>.</summary>
@@ -106,10 +121,26 @@ internal sealed class FlowRiver : Grid
         get => _animations;
         set
         {
-            if (_animations == value) return;
-            _animations = value;
+            if (_callerAnimations == value) return;
+            _callerAnimations = value;
+            if (!_animations) _tween?.Stop();
             UpdateRunning();
         }
+    }
+
+    private void OnAnimationsEnabledChanged(UISettings sender, UISettingsAnimationsEnabledChangedEventArgs args) =>
+        DispatcherQueue.TryEnqueueGuarded(() =>
+        {
+            _systemAnimations = ReadSystemAnimations();
+            if (!_animations) _tween?.Stop();
+            UpdateRunning();
+        });
+
+    private static bool ReadSystemAnimations()
+    {
+        if (UiSafeMode.Enabled || UiMotion.Mode == UiMotionMode.Off) return false;
+        try { return SharedUiSettings.AnimationsEnabled; }
+        catch { return true; }
     }
 
     /// <summary>The streams drawn now, in list order (a part before its own parts).</summary>

@@ -35,11 +35,14 @@ public sealed partial class WelcomePanel : UserControl
     private bool _settingCrashSwitch = true;
     private bool _followsCrashChoice;
     private bool _crashChoiceShown;
+    private bool _windowsAnimations = ReadWindowsAnimations();
     private int? _preferredLimit;
     private StartupTaskState? _startupState;
     private WelcomeReminderChoice? _reminders;
     private readonly ScrollViewer[] _pages;
     private readonly BatteryCarePortal.Controls.BatteryRing _ring;
+
+    private static readonly Windows.UI.ViewManagement.UISettings SharedUiSettings = new();
 
     public event Action? Finished;
 
@@ -49,8 +52,17 @@ public sealed partial class WelcomePanel : UserControl
         Controls.ErrorCopy.Attach(ResultInfo);
         Controls.ErrorCopy.Attach(PrefsInfo);
         Controls.ErrorCopy.Attach(CrashInfo);
-        Loaded += (_, _) => FollowCrashChoice(true);
-        Unloaded += (_, _) => FollowCrashChoice(false);
+        Loaded += (_, _) =>
+        {
+            FollowCrashChoice(true);
+            _windowsAnimations = ReadWindowsAnimations();
+            try { SharedUiSettings.AnimationsEnabledChanged += OnAnimationsEnabledChanged; } catch (Exception) { }
+        };
+        Unloaded += (_, _) =>
+        {
+            FollowCrashChoice(false);
+            try { SharedUiSettings.AnimationsEnabledChanged -= OnAnimationsEnabledChanged; } catch (Exception) { }
+        };
         _pages = new[] { Page0, Page1, Page2 };
         foreach (ScrollViewer page in _pages) ElementCompositionPreview.SetIsTranslationEnabled(page, true);
         try
@@ -278,14 +290,37 @@ public sealed partial class WelcomePanel : UserControl
 
     private enum PageMotion { None, FadeQuick, Fade, SlideAndFade }
 
-    // Motion Off (or a safe start) is instant; Windows animations off is a very short fade; Reduced is fade only.
-    private static PageMotion CurrentMotion()
+    // Motion Off, a safe start, or Windows animations off is instant; Reduced is fade only.
+    private PageMotion CurrentMotion()
     {
         if (UiSafeMode.Enabled || UiMotion.Mode == UiMotionMode.Off) return PageMotion.None;
-        bool windowsAnimations = true;
-        try { windowsAnimations = new Windows.UI.ViewManagement.UISettings().AnimationsEnabled; } catch (Exception) { }
-        if (!windowsAnimations) return PageMotion.FadeQuick;
+        bool windowsAnimations = _windowsAnimations;
+        if (!windowsAnimations) return PageMotion.None;
         return UiMotion.Mode == UiMotionMode.Reduced ? PageMotion.Fade : PageMotion.SlideAndFade;
+    }
+
+    private static bool ReadWindowsAnimations()
+    {
+        try { return SharedUiSettings.AnimationsEnabled; }
+        catch (Exception) { return true; }
+    }
+
+    private void OnAnimationsEnabledChanged(Windows.UI.ViewManagement.UISettings sender, Windows.UI.ViewManagement.UISettingsAnimationsEnabledChangedEventArgs args)
+    {
+        try
+        {
+            DispatcherQueue.TryEnqueue(() =>
+            {
+                _windowsAnimations = ReadWindowsAnimations();
+                if (_windowsAnimations) return;
+                for (int i = 0; i < _pages.Length; i++)
+                {
+                    if (i != _visiblePage) _pages[i].Visibility = Visibility.Collapsed;
+                    ResetVisual(_pages[i]);
+                }
+            });
+        }
+        catch (Exception) { }
     }
 
     private static void ResetVisual(UIElement page)

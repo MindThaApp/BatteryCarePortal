@@ -22,6 +22,8 @@ public sealed partial class HistoryPage : Page
     private HistoryRange _range = HistoryRange.Day;
     private HistoryPrimaryAction _primaryAction = HistoryPrimaryAction.None;
     private bool _building;
+    private bool _hostVisible = true;
+    private XamlRoot? _hookedRoot;
     private int _version;
 
     public HistoryPage()
@@ -40,8 +42,45 @@ public sealed partial class HistoryPage : Page
         Cards.Children.Add(_watts.Root);
         Cards.Children.Add(_health.Root);
         _timer.Tick += (_, _) => _ = RefreshAsync();
-        Loaded += (_, _) => { _timer.Start(); _ = RefreshAsync(); };
-        Unloaded += (_, _) => _timer.Stop();
+        Loaded += (_, _) =>
+        {
+            HookRoot();
+            if (_hostVisible) _timer.Start();
+            _ = RefreshAsync();
+        };
+        Unloaded += (_, _) =>
+        {
+            UnhookRoot();
+            _timer.Stop();
+        };
+    }
+
+    private void HookRoot()
+    {
+        if (XamlRoot is not { } root || ReferenceEquals(root, _hookedRoot)) return;
+        UnhookRoot();
+        _hookedRoot = root;
+        root.Changed += OnRootChanged;
+        _hostVisible = root.IsHostVisible;
+    }
+
+    private void UnhookRoot()
+    {
+        if (_hookedRoot is not null) _hookedRoot.Changed -= OnRootChanged;
+        _hookedRoot = null;
+    }
+
+    private void OnRootChanged(XamlRoot sender, XamlRootChangedEventArgs args)
+    {
+        if (_hostVisible == sender.IsHostVisible) return;
+        _hostVisible = sender.IsHostVisible;
+        if (!_hostVisible)
+        {
+            _timer.Stop();
+            return;
+        }
+        _timer.Start();
+        _ = RefreshAsync();
     }
 
     private static string RangeKey(HistoryRange r) => r switch
