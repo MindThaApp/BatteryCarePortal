@@ -14,6 +14,9 @@ public static class WelcomeCapture
     public const string FlagFile = "welcome-capture.flag";
     public const string JsonFile = "welcome-capture.json";
 
+    /// <summary>Larger capture option files are ignored and fall back to defaults.</summary>
+    public const int MaxJsonBytes = 16 * 1024;
+
     public static WelcomeCaptureOptions? Read(string stateFolder, bool fakeMode)
     {
         if (!fakeMode || string.IsNullOrEmpty(stateFolder)) return null;
@@ -21,7 +24,9 @@ public static class WelcomeCapture
         {
             if (!File.Exists(Path.Combine(stateFolder, FlagFile))) return null;
             string path = Path.Combine(stateFolder, JsonFile);
-            return Parse(File.Exists(path) ? File.ReadAllText(path) : null);
+            var info = new FileInfo(path);
+            if (!info.Exists || info.Length > MaxJsonBytes) return Parse(null);
+            return Parse(File.ReadAllText(path));
         }
         catch (Exception)
         {
@@ -35,7 +40,7 @@ public static class WelcomeCapture
         int step = 1;
         string? theme = null;
         double scale = 1.0;
-        if (!string.IsNullOrWhiteSpace(json))
+        if (!string.IsNullOrWhiteSpace(json) && json.Length <= MaxJsonBytes)
         {
             try
             {

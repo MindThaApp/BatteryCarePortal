@@ -25,17 +25,31 @@ public sealed class TrayTileLayout
     /// <summary>Unknown and repeated ids are dropped; tiles missing from the text are appended visible.</summary>
     public static TrayTileLayout Parse(string? text)
     {
-        var items = new List<(string, bool)>();
-        foreach (string raw in (text ?? string.Empty).Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        var items = new List<(string, bool)>(DefaultOrder.Length);
+        ReadOnlySpan<char> remaining = text.AsSpan();
+        while (!remaining.IsEmpty && items.Count < DefaultOrder.Length)
         {
-            bool visible = !raw.StartsWith('-');
-            string id = raw.TrimStart('-');
-            if (Array.IndexOf(DefaultOrder, id) < 0 || items.Exists(i => i.Item1 == id)) continue;
-            items.Add((id, visible));
+            int comma = remaining.IndexOf(',');
+            ReadOnlySpan<char> raw = (comma >= 0 ? remaining[..comma] : remaining).Trim();
+            remaining = comma >= 0 ? remaining[(comma + 1)..] : ReadOnlySpan<char>.Empty;
+            if (raw.IsEmpty) continue;
+            bool visible = raw[0] != '-';
+            ReadOnlySpan<char> idSpan = raw.TrimStart('-');
+            if (idSpan.IsEmpty) continue;
+            string? known = FindKnownId(idSpan);
+            if (known is null || items.Exists(i => i.Item1 == known)) continue;
+            items.Add((known, visible));
         }
         foreach (string id in DefaultOrder)
             if (!items.Exists(i => i.Item1 == id)) items.Add((id, true));
         return new TrayTileLayout(items);
+    }
+
+    private static string? FindKnownId(ReadOnlySpan<char> candidate)
+    {
+        foreach (string id in DefaultOrder)
+            if (candidate.Equals(id.AsSpan(), StringComparison.Ordinal)) return id;
+        return null;
     }
 
     public string Serialize() => string.Join(',', _items.Select(i => (i.Visible ? "" : "-") + i.Id));

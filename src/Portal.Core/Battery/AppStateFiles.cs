@@ -264,12 +264,21 @@ public static class AtomicJsonFile
         catch (Exception ex) when (ex is JsonException or NotSupportedException or InvalidOperationException or ArgumentException) { return null; }
     }
 
+    /// <summary>Larger state files are treated as damaged rather than loaded into memory.</summary>
+    public const long MaxStateFileBytes = 4 * 1024 * 1024;
+
     /// <param name="root">Null when the file is missing, locked or not a JSON object; set, with a bad version field, for some damaged files.</param>
     internal static ReadStatus TryReadObject(string path, out JsonObject? root)
     {
         root = null;
         string text;
-        try { text = File.ReadAllText(path); }
+        try
+        {
+            var info = new FileInfo(path);
+            if (!info.Exists) return ReadStatus.Missing;
+            if (info.Length > MaxStateFileBytes) return ReadStatus.Damaged;
+            text = File.ReadAllText(path);
+        }
         catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException) { return ReadStatus.Missing; }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return ReadStatus.Locked; }
 
@@ -283,12 +292,12 @@ public static class AtomicJsonFile
             {
                 if (parsed[VersionField] is not JsonValue version || version.GetValueKind() != JsonValueKind.Number) return ReadStatus.Damaged;
                 double number = version.GetValue<double>();
-                if (number < 1) return ReadStatus.Damaged;
+                if (!double.IsFinite(number) || number < 1) return ReadStatus.Damaged;
                 if (number > SupportedVersion) return ReadStatus.Newer;
             }
             return ReadStatus.Ok;
         }
-        catch (Exception ex) when (ex is JsonException or ArgumentException or InvalidOperationException or FormatException)
+        catch (Exception ex) when (ex is JsonException or ArgumentException or InvalidOperationException or FormatException or OverflowException)
         {
             root = null;
             return ReadStatus.Damaged;

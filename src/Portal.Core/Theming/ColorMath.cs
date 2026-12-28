@@ -15,9 +15,15 @@ public readonly record struct Rgb(byte R, byte G, byte B)
     {
         color = default;
         if (string.IsNullOrWhiteSpace(text)) return false;
-        string hex = text.Trim().TrimStart('#');
+        ReadOnlySpan<char> hex = text.AsSpan().Trim();
+        if (hex.Length > 0 && hex[0] == '#') hex = hex[1..];
         if (hex.Length == 8) hex = hex[2..];
-        if (hex.Length != 6 || !int.TryParse(hex, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out int value)) return false;
+        if (hex.Length != 6) return false;
+        foreach (char ch in hex)
+        {
+            if (!char.IsAsciiHexDigit(ch)) return false;
+        }
+        if (!int.TryParse(hex, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out int value)) return false;
         color = new Rgb((byte)(value >> 16), (byte)(value >> 8), (byte)value);
         return true;
     }

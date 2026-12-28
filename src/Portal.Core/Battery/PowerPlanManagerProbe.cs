@@ -120,6 +120,9 @@ public sealed class PowerPlanManagerProbe
         return PowerPlanManagerChargeControl.Absent;
     }
 
+    /// <summary>Larger backup files are treated as unreadable rather than loaded into memory.</summary>
+    public const long MaxBackupBytes = 1024 * 1024;
+
     /// <summary>Reads one mirror. A locked or half-written file is read once more after a short pause.</summary>
     public static PowerPlanManagerChargeControl ReadChargeControl(string path)
     {
@@ -127,7 +130,9 @@ public sealed class PowerPlanManagerProbe
         {
             try
             {
-                if (!File.Exists(path)) return PowerPlanManagerChargeControl.Absent;
+                var info = new FileInfo(path);
+                if (!info.Exists) return PowerPlanManagerChargeControl.Absent;
+                if (info.Length > MaxBackupBytes) return PowerPlanManagerChargeControl.Unreadable;
                 return Parse(File.ReadAllText(path));
             }
             catch (Exception ex) when (ex is IOException or JsonException && attempt == 0)

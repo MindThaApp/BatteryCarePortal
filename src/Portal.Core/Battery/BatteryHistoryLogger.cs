@@ -33,6 +33,10 @@ public sealed class BatteryHistoryLogger
     public static readonly TimeSpan DefaultInterval = TimeSpan.FromSeconds(60);
     public const int DefaultRetentionDays = 30;
     public const int MaxHealthPoints = 1100;
+    /// <summary>Larger health trend files are treated as unreadable rather than loaded into memory.</summary>
+    public const long MaxHealthFileBytes = 2 * 1024 * 1024;
+    private static readonly long MinUnixSeconds = DateTimeOffset.MinValue.ToUnixTimeSeconds();
+    private static readonly long MaxUnixSeconds = DateTimeOffset.MaxValue.ToUnixTimeSeconds();
     private const string HealthFileName = "health-trend.json";
 
     private readonly string _folder;
@@ -131,7 +135,7 @@ public sealed class BatteryHistoryLogger
                         BatteryHistoryEntry? entry = null;
                         try { entry = JsonSerializer.Deserialize<BatteryHistoryEntry>(line); }
                         catch (JsonException) { }
-                        if (entry is null) continue;
+                        if (entry is null || entry.UnixSeconds < MinUnixSeconds || entry.UnixSeconds > MaxUnixSeconds) continue;
                         anyGood = true;
                         if (entry.Time >= from && entry.Time <= to) entries.Add(entry);
                     }
@@ -139,6 +143,7 @@ public sealed class BatteryHistoryLogger
                 }
                 catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException) { }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { unread = true; }
+                if (day == DateOnly.MaxValue) break;
             }
         }
         return new(entries, unread);
@@ -196,7 +201,9 @@ public sealed class BatteryHistoryLogger
         List<BatteryHealthPoint>? loaded;
         try
         {
-            loaded = File.Exists(path) ? JsonSerializer.Deserialize<List<BatteryHealthPoint>>(File.ReadAllText(path)) : new();
+            var info = new FileInfo(path);
+            if (info.Exists && info.Length > MaxHealthFileBytes) return;
+            loaded = info.Exists ? JsonSerializer.Deserialize<List<BatteryHealthPoint>>(File.ReadAllText(path)) : new();
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -215,7 +222,7 @@ public sealed class BatteryHistoryLogger
             loaded = new();
         }
 
-        List<BatteryHealthPoint> points = loaded.Where(p => p.Date != day).ToList();
+        List<BatteryHealthPoint> points = loaded.Where(p => p is not null && p.Date != day).ToList();
         points.Add(latest);
         points = points.OrderBy(p => p.Date).TakeLast(MaxHealthPoints).ToList();
         string temp = path + ".tmp";
@@ -234,6 +241,9 @@ public sealed class BatteryHistoryLogger
         string path = Path.Combine(_folder, HealthFileName);
         try
         {
+            var info = new FileInfo(path);
+            if (!info.Exists) return new(Array.Empty<BatteryHealthPoint>(), Unread: false);
+            if (info.Length > MaxHealthFileBytes) return new(Array.Empty<BatteryHealthPoint>(), Unread: true);
             var points = JsonSerializer.Deserialize<List<BatteryHealthPoint>>(File.ReadAllText(path));
             if (points is null || points.Any(p => p is null))
                 return new(Array.Empty<BatteryHealthPoint>(), Unread: true);
