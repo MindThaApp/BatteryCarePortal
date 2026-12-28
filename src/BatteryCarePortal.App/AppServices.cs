@@ -103,7 +103,8 @@ internal static class AppServices
         while (!Lifetime.Stopping && await timer.WaitForNextTickAsync())
         {
             if (Lifetime.Stopping) return;
-            try { await CareTickAsync(); } catch (Exception) { }
+            try { await CareTickAsync(); }
+            catch (Exception ex) { AppComposition.Log($"care loop tick failed: {StartNotes.Describe(ex)}"); }
         }
     }
 
@@ -228,7 +229,11 @@ internal static class AppServices
     private static void OnSnapshotForHistory(object? sender, BatterySnapshot snapshot)
     {
         if (Lifetime.Stopping) return;
-        _ = Task.Run(() => { try { History.Record(snapshot); } catch (Exception) { } });
+        _ = Task.Run(() =>
+        {
+            try { History.Record(snapshot); }
+            catch (Exception ex) { AppComposition.Log($"history record failed: {StartNotes.Describe(ex)}"); }
+        });
     }
 
     /// <summary>Tells the open pages and the flyout that the charge state changed (call on the UI thread).</summary>

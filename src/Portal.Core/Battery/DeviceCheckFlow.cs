@@ -98,7 +98,7 @@ public sealed class DeviceCheckFlow(Func<Task<ChargeLimitController?>> check, Fu
     private async Task<bool> TryAsync()
     {
         try { await CheckAsync(); }
-        catch (Exception) { }
+        catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"BatteryCarePortal: device check attempt failed: {ex.Message}"); }
         return Reapply.Done;
     }
 

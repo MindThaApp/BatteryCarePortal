@@ -104,12 +104,20 @@ public sealed class DelegatePowerModelSettingsStore(Func<PowerModelSettings> loa
     public PowerModelSettings Load()
     {
         try { return (load() ?? new()).Normalize(); }
-        catch (Exception) { return new PowerModelSettings().Normalize(); }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"BatteryCarePortal: power model settings load failed: {ex.Message}");
+            return new PowerModelSettings().Normalize();
+        }
     }
 
     public void Save(PowerModelSettings settings)
     {
         try { save(settings.Clone().Normalize()); }
-        catch (Exception) { }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"BatteryCarePortal: power model settings save failed: {ex.Message}");
+            throw;
+        }
     }
 }

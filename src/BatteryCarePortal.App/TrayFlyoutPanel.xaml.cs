@@ -272,7 +272,7 @@ public sealed partial class TrayFlyoutPanel : UserControl
         _ = Task.Run(() =>
         {
             try { AppServices.Settings.Update(s => s.TrayTiles = text); }
-            catch (Exception) { }
+            catch (Exception ex) { AppComposition.Log($"flyout: tile layout save failed: {StartNotes.Describe(ex)}"); }
         });
     }
 
@@ -533,7 +533,7 @@ public sealed partial class TrayFlyoutPanel : UserControl
                 RebuildGrid();
             }
         }
-        catch (Exception) { }
+        catch (Exception ex) { AppComposition.Log($"flyout: refresh failed: {StartNotes.Describe(ex)}"); }
         finally
         {
             bool again = _refreshGate.End(ticket, AppServices.CheckNotAnswered, busyChanged);
