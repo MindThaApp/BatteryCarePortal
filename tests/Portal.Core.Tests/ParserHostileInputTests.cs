@@ -142,6 +142,7 @@ public sealed class ParserHostileInputTests : IDisposable
         Assert.False(Rgb.TryParse("", out _));
         Assert.False(Rgb.TryParse(new string('#', 100_000), out _));
         Assert.False(Rgb.TryParse("#12345\0", out _));
+        Assert.False(Rgb.TryParse("# 12345", out _));
         Assert.False(Rgb.TryParse("-11223", out _));
         Assert.False(Rgb.TryParse("GGGGGG", out _));
 
@@ -237,5 +238,54 @@ public sealed class ParserHostileInputTests : IDisposable
         string nullAndControl = "err\0\u0007 at " + @"C:\Users\sample\notes.txt";
         string redacted = redactor.Redact(nullAndControl);
         Assert.DoesNotContain("sample", redacted, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public void EnergyMeterReader_RejectsNullClampsLengthAndRoundsOddNameSizes()
+    {
+        var flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static;
+        var parseV1 = typeof(EnergyMeterReader).GetMethod("ParseV1Name", flags)!;
+        var parseV2 = typeof(EnergyMeterReader).GetMethod("ParseV2Channels", flags)!;
+
+        Assert.Equal("Meter", (string)parseV1.Invoke(null, [null!, 100])!);
+        Assert.Empty((string[])parseV2.Invoke(null, [null!, 100])!);
+
+        // length > data.Length must clamp safely instead of throwing ArgumentOutOfRangeException.
+        var v1Data = new byte[75];
+        BitConverter.GetBytes((ushort)3).CopyTo(v1Data, 70);
+        v1Data[72] = (byte)'A';
+        v1Data[73] = 0;
+        v1Data[74] = 0xFF;
+        Assert.Equal("A", (string)parseV1.Invoke(null, [v1Data, 500])!);
+
+        var v2Data = new byte[77];
+        BitConverter.GetBytes((ushort)1).CopyTo(v2Data, 66);
+        BitConverter.GetBytes((ushort)3).CopyTo(v2Data, 72);
+        v2Data[74] = (byte)'B';
+        v2Data[75] = 0;
+        v2Data[76] = 0xFF;
+        Assert.Equal(["B"], (string[])parseV2.Invoke(null, [v2Data, 500])!);
+    }
+
+    [Fact]
+    public void BatteryHistoryLogger_RecordLeavesOversizedHealthFileUntouchedAndReadStopsAtMaxDate()
+    {
+        var now = new DateTimeOffset(2026, 5, 1, 12, 0, 0, TimeSpan.Zero);
+        var logger = new BatteryHistoryLogger(_root, new ManualTimeProvider(now));
+        Directory.CreateDirectory(logger.Folder);
+
+        string healthFile = Path.Combine(logger.Folder, "health-trend.json");
+        using (var stream = new FileStream(healthFile, FileMode.Create, FileAccess.Write))
+        {
+            stream.SetLength(BatteryHistoryLogger.MaxHealthFileBytes + 1);
+        }
+        long sizeBefore = new FileInfo(healthFile).Length;
+
+        logger.Record(Snap.At(60, onAc: true) with { HealthPercent = 90.0 });
+        Assert.Equal(sizeBefore, new FileInfo(healthFile).Length);
+
+        // DateOnly.MaxValue must terminate without throwing ArgumentOutOfRangeException on AddDays(1).
+        HistoryReading<BatteryHistoryEntry> maxRange = logger.ReadChecked(DateTimeOffset.MaxValue.AddDays(-1), DateTimeOffset.MaxValue);
+        Assert.Empty(maxRange.Items);
     }
 }
