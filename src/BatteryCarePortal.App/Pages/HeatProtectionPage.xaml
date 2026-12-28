@@ -21,7 +21,7 @@
                         <TextBlock x:Name="SwitchTitle" Style="{StaticResource SubtitleTextBlockStyle}" />
                         <Border x:Name="SimulatedChip" Visibility="Collapsed" Padding="8,2" CornerRadius="4" VerticalAlignment="Center"
                                 Background="{ThemeResource SystemFillColorCautionBackgroundBrush}">
-                            <TextBlock x:Uid="OverviewSimulated" Style="{StaticResource CaptionTextBlockStyle}" />
+                            <TextBlock x:Uid="OverviewSimulated" IsTextSelectionEnabled="True" Style="{StaticResource CaptionTextBlockStyle}" />
                         </Border>
                     </StackPanel>
                     <TextBlock x:Name="StateStatusText" IsTextSelectionEnabled="True" TextWrapping="Wrap"
