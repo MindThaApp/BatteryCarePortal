@@ -225,15 +225,24 @@ public sealed class BatteryHistoryLogger
         List<BatteryHealthPoint> points = loaded.Where(p => p is not null && p.Date != day).ToList();
         points.Add(latest);
         points = points.OrderBy(p => p.Date).TakeLast(MaxHealthPoints).ToList();
-        string temp = path + ".tmp";
-        using (var stream = new FileStream(temp, FileMode.Create, FileAccess.Write, FileShare.None))
+        string temp = $"{path}.{Guid.NewGuid():N}.tmp";
+        try
         {
-            JsonSerializer.Serialize(stream, points);
-            // On the disk before it takes the old file's place, so a power cut leaves one of the two whole.
-            stream.Flush(flushToDisk: true);
+            using (var stream = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+            {
+                JsonSerializer.Serialize(stream, points);
+                // On the disk before it takes the old file's place, so a power cut leaves one of the two whole.
+                stream.Flush(flushToDisk: true);
+            }
+            File.Move(temp, path, overwrite: true);
+            _lastHealthWritten = latest;
         }
-        File.Move(temp, path, overwrite: true);
-        _lastHealthWritten = latest;
+        catch
+        {
+            try { if (File.Exists(temp)) File.Delete(temp); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+            throw;
+        }
     }
 
     private HistoryReading<BatteryHealthPoint> LoadHealth()
