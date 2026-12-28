@@ -185,9 +185,11 @@ public sealed class EnergyMeterReader
     // EMI_METADATA_V1: unit(4) OEM[16 wchar] model[16 wchar] revision(2) nameSize(2) name[]
     internal static string ParseV1Name(byte[] data, int length)
     {
+        if (data is null) return "Meter";
+        length = Math.Min(length, data.Length);
         if (length < 72) return "Meter";
         int nameSize = BitConverter.ToUInt16(data, 70);
-        nameSize = Math.Clamp(nameSize, 0, length - 72);
+        nameSize = Math.Clamp(nameSize, 0, length - 72) & ~1;
         string name = System.Text.Encoding.Unicode.GetString(data, 72, nameSize).TrimEnd('\0').Trim();
         return name.Length == 0 ? "Meter" : name;
     }
@@ -195,6 +197,8 @@ public sealed class EnergyMeterReader
     // EMI_METADATA_V2: OEM[16 wchar] model[16 wchar] revision(2) channelCount(2) then EMI_CHANNEL_V2 { unit(4) nameSize(2) name[] }
     internal static string[] ParseV2Channels(byte[] data, int length)
     {
+        if (data is null) return Array.Empty<string>();
+        length = Math.Min(length, data.Length);
         if (length < 68) return Array.Empty<string>();
         int count = BitConverter.ToUInt16(data, 66);
         var names = new List<string>();
@@ -203,7 +207,7 @@ public sealed class EnergyMeterReader
         {
             int nameSize = BitConverter.ToUInt16(data, offset + 4);
             if (offset + 6 + nameSize > length) break;
-            names.Add(System.Text.Encoding.Unicode.GetString(data, offset + 6, nameSize).TrimEnd('\0').Trim());
+            names.Add(System.Text.Encoding.Unicode.GetString(data, offset + 6, nameSize & ~1).TrimEnd('\0').Trim());
             offset += 6 + nameSize;
         }
         return names.ToArray();

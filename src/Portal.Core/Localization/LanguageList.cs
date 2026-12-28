@@ -18,6 +18,7 @@ public static class LanguageList
     {
         if (string.IsNullOrWhiteSpace(tag)) return null;
         tag = tag.Trim();
+        if (tag.Length > 128) return null;
         var exact = supported.FirstOrDefault(l => string.Equals(l.Tag, tag, StringComparison.OrdinalIgnoreCase));
         if (exact is not null) return exact;
         var parts = tag.Split('-', '_');

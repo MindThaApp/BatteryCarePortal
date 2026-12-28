@@ -254,7 +254,7 @@ public sealed partial class CrashReportRedactor
         var names = words.Select(static w => w?.Trim() ?? string.Empty).Where(static w => w.Length >= 2 && !SharedProfiles.Contains(w))
             .Distinct(StringComparer.OrdinalIgnoreCase).OrderByDescending(static w => w.Length).Select(Regex.Escape).ToList();
         // A whole word only, and never inside our own placeholders (<user>, %USERPROFILE%).
-        return names.Count == 0 ? null : new Regex(@"(?<![\w<%])(?:" + string.Join('|', names) + @")(?![\w>%])", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        return names.Count == 0 ? null : new Regex(@"(?<![\w<%])(?:" + string.Join('|', names) + @")(?![\w>%])", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, TimeSpan.FromSeconds(2));
     }
 
     private string ReplacePrefixes(string text)

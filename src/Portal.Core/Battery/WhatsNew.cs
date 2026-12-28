@@ -12,10 +12,13 @@ public static class WhatsNewLogic
 {
     public const int MaxCards = 4;
 
+    /// <summary>Larger release files are rejected before parsing.</summary>
+    public const int MaxJsonLength = 256 * 1024;
+
     /// <summary>Null when the text is not a usable release file (no version or no cards).</summary>
     public static WhatsNewRelease? Parse(string? json)
     {
-        if (string.IsNullOrWhiteSpace(json)) return null;
+        if (string.IsNullOrWhiteSpace(json) || json.Length > MaxJsonLength) return null;
         try
         {
             using JsonDocument doc = JsonDocument.Parse(json);

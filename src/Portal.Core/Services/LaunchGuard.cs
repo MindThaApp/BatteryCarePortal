@@ -59,8 +59,9 @@ public static class LaunchGuard
 
     /// <summary>True when the command line comes from a link (protocol activation), whose text anyone can choose.</summary>
     public static bool IsLinkActivation(IEnumerable<string> args) => args.Any(a =>
-        a.StartsWith(ProtocolActivationMarker, StringComparison.OrdinalIgnoreCase) ||
-        a.TrimStart('"').StartsWith(LinkScheme, StringComparison.OrdinalIgnoreCase));
+        a is not null && (
+            a.StartsWith(ProtocolActivationMarker, StringComparison.OrdinalIgnoreCase) ||
+            a.TrimStart('"').StartsWith(LinkScheme, StringComparison.OrdinalIgnoreCase)));
 
     public static LaunchOptions Parse(IEnumerable<string> args, Func<string, string?> environment)
     {
@@ -75,7 +76,7 @@ public static class LaunchGuard
         // A link never starts a check run or sets a data root: its switches are ignored, whatever the link text holds.
         foreach (string a in IsLinkActivation(all) ? Array.Empty<string>() : all)
         {
-            if (!IsTestSwitch(a)) continue;
+            if (a is null || !IsTestSwitch(a)) continue;
             switches.Add(a);
             if (a.StartsWith("--data-root=", StringComparison.OrdinalIgnoreCase)) dataRoot = a["--data-root=".Length..].Trim().Trim('"');
             else if (a.Equals("--offscreen", StringComparison.OrdinalIgnoreCase)) offScreen = true;
@@ -87,7 +88,8 @@ public static class LaunchGuard
                 windowsTheme = theme is "light" or "dark" ? theme : null;
             }
             else if (a.StartsWith("--exit-after=", StringComparison.OrdinalIgnoreCase) &&
-                     double.TryParse(a["--exit-after=".Length..], NumberStyles.Float, CultureInfo.InvariantCulture, out double s) && s > 0)
+                     double.TryParse(a["--exit-after=".Length..], NumberStyles.Float, CultureInfo.InvariantCulture, out double s) &&
+                     double.IsFinite(s) && s > 0)
                 exitAfter = s;
         }
 

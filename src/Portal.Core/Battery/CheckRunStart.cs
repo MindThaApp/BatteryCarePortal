@@ -72,6 +72,7 @@ public sealed record CheckRunStart
     /// <summary>Strict: version 1, known fields of the right type only, a limit the simulated laptop offers (50 to 100).</summary>
     public static CheckRunStart Parse(string json)
     {
+        if (string.IsNullOrWhiteSpace(json) || json.Length > MaxBytes) return Default;
         try
         {
             StartFile? file = JsonSerializer.Deserialize<StartFile>(json, Options);
