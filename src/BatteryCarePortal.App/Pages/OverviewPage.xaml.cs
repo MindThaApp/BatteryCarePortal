@@ -115,9 +115,9 @@ public sealed partial class OverviewPage : Page
         {
             PageErrors.Note("overview page: reading the charge status", ex);
             if (read != _statusRead || AppServices.CheckNotAnswered) return;
-            // What was shown before may no longer be true.
+            // What was shown before may no longer be true; keep the sentence plain and let PageErrors hold the detail.
             _limit = null;
-            LimitSentence.Text = string.Format(Strings.Get("ChargeReadBackUnknown"), ex.Message);
+            LimitSentence.Text = PageErrors.WithoutDetail("ChargeReadBackUnknown");
             LimitSentence.Visibility = Visibility.Visible;
             try
             {
