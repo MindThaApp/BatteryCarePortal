@@ -1,6 +1,8 @@
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO.Pipes;
+using System.Security.AccessControl;
+using System.Security.Principal;
 using System.Text;
 using Portal.Core.Battery;
 
@@ -56,8 +58,7 @@ public sealed class ElevationService
         NamedPipeServerStream server;
         try
         {
-            server = new NamedPipeServerStream(pipeName, PipeDirection.In, 1, PipeTransmissionMode.Byte,
-                PipeOptions.Asynchronous | PipeOptions.FirstPipeInstance);
+            server = CreateResultPipe(pipeName);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -132,6 +133,52 @@ public sealed class ElevationService
             // does not rule a write out keeps "may have changed", whatever the answer says.
             WritesAttempted = reported.WritesAttempted || !(noWriteStarted || exitCode >= BatteryWritePlanScript.ExitStepFailed),
         };
+    }
+
+    /// <summary>
+    /// Creates the single-instance result pipe with an explicit ACL: allows the current user (same-user UAC),
+    /// Administrators and SYSTEM (over-the-shoulder UAC with another admin account), and explicitly denies NETWORK
+    /// so remote SMB clients cannot open the pipe.
+    /// </summary>
+    private static NamedPipeServerStream CreateResultPipe(string pipeName) =>
+        NamedPipeServerStreamAcl.Create(
+            pipeName,
+            PipeDirection.In,
+            maxNumberOfServerInstances: 1,
+            PipeTransmissionMode.Byte,
+            PipeOptions.Asynchronous | PipeOptions.FirstPipeInstance,
+            inBufferSize: 0,
+            outBufferSize: 0,
+            CreateResultPipeSecurity());
+
+    /// <summary>Builds the protected DACL for the elevated helper's result pipe.</summary>
+    public static PipeSecurity CreateResultPipeSecurity()
+    {
+        var security = new PipeSecurity();
+        security.SetAccessRuleProtection(isProtected: true, preserveInheritance: false);
+        security.AddAccessRule(new PipeAccessRule(
+            new SecurityIdentifier(WellKnownSidType.NetworkSid, null),
+            PipeAccessRights.FullControl,
+            AccessControlType.Deny));
+        using (WindowsIdentity identity = WindowsIdentity.GetCurrent())
+        {
+            if (identity.User is { } currentUser)
+            {
+                security.AddAccessRule(new PipeAccessRule(
+                    currentUser,
+                    PipeAccessRights.FullControl,
+                    AccessControlType.Allow));
+            }
+        }
+        security.AddAccessRule(new PipeAccessRule(
+            new SecurityIdentifier(WellKnownSidType.BuiltinAdministratorsSid, null),
+            PipeAccessRights.FullControl,
+            AccessControlType.Allow));
+        security.AddAccessRule(new PipeAccessRule(
+            new SecurityIdentifier(WellKnownSidType.LocalSystemSid, null),
+            PipeAccessRights.FullControl,
+            AccessControlType.Allow));
+        return security;
     }
 
     private static async Task<string?> ReadResultAsync(NamedPipeServerStream server, CancellationToken cancellationToken)
