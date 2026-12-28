@@ -138,8 +138,74 @@ public sealed class BatterySettings
         return this;
     }
 
-    public BatterySettings Clone() =>
-        System.Text.Json.JsonSerializer.Deserialize<BatterySettings>(System.Text.Json.JsonSerializer.Serialize(this))!;
+    public BatterySettings Clone() => new()
+    {
+        Version = Version,
+        Enabled = Enabled,
+        Limit = Limit,
+        SailingRange = SailingRange,
+        TopUpUntil = TopUpUntil,
+        HeatProtection = HeatProtection is null ? null! : new HeatProtectionSettings
+        {
+            Enabled = HeatProtection.Enabled,
+            MaxTempC = HeatProtection.MaxTempC,
+            EndTopUpWhenHot = HeatProtection.EndTopUpWhenHot,
+        },
+        RemindersEnabled = RemindersEnabled,
+        LowReminderPercent = LowReminderPercent,
+        NotifyWhenLimitReached = NotifyWhenLimitReached,
+        NotifyPlugIn = NotifyPlugIn,
+        NotifyTopUpFinished = NotifyTopUpFinished,
+        FirstRunCompletedUtc = FirstRunCompletedUtc,
+        WhatsNewSeenVersion = WhatsNewSeenVersion,
+        SendCrashReports = SendCrashReports,
+        Calibration = Calibration is null ? null! : new CalibrationProgress
+        {
+            Step = Calibration.Step,
+            StartedUtc = Calibration.StartedUtc,
+            LastCompletedUtc = Calibration.LastCompletedUtc,
+        },
+        Appearance = Appearance is null ? null! : new Portal.Core.Theming.AppearanceSettings
+        {
+            Theme = Appearance.Theme,
+            Accent = Appearance.Accent,
+            Material = Appearance.Material,
+            Corners = Appearance.Corners,
+            Density = Appearance.Density,
+            Motion = Appearance.Motion,
+            TextSize = Appearance.TextSize,
+        },
+        ScheduledTopUp = ScheduledTopUp is null ? null! : new ScheduledTopUpSettings
+        {
+            Enabled = ScheduledTopUp.Enabled,
+            Days = ScheduledTopUp.Days is null ? null! : new List<DayOfWeek>(ScheduledTopUp.Days),
+            ReadyBy = ScheduledTopUp.ReadyBy,
+            LeadHours = ScheduledTopUp.LeadHours,
+            LastTriggeredUtc = ScheduledTopUp.LastTriggeredUtc,
+        },
+        TrayTiles = TrayTiles,
+        Language = Language,
+        PendingLanguageRevert = PendingLanguageRevert,
+        PendingLanguageRevertAt = PendingLanguageRevertAt,
+        PendingLanguageRevertText = PendingLanguageRevertText is null ? null : new Portal.Core.Localization.LanguagePromptText
+        {
+            Title = PendingLanguageRevertText.Title,
+            Body = PendingLanguageRevertText.Body,
+            Countdown = PendingLanguageRevertText.Countdown,
+            Keep = PendingLanguageRevertText.Keep,
+            GoBack = PendingLanguageRevertText.GoBack,
+        },
+        CalibrationReminderDays = CalibrationReminderDays,
+        LastCalibrationReminderUtc = LastCalibrationReminderUtc,
+        BetaOtherBrandsOptIn = BetaOtherBrandsOptIn,
+        BetaOptInConfirmedUtc = BetaOptInConfirmedUtc,
+        OriginalHardwareState = OriginalHardwareState is null ? null : new BackendOriginalState
+        {
+            BackendId = OriginalHardwareState.BackendId,
+            CapturedUtc = OriginalHardwareState.CapturedUtc,
+            Values = OriginalHardwareState.Values is null ? null! : new Dictionary<string, string>(OriginalHardwareState.Values, StringComparer.Ordinal),
+        },
+    };
 }
 
 /// <summary>A boolean that reads true or false as written and anything else as false.</summary>

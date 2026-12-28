@@ -66,23 +66,34 @@ public sealed class PowerHistoryBuffer
     public PowerSeries Get(TimeSpan range, int maxPoints, DateTimeOffset now)
     {
         maxPoints = Math.Max(2, maxPoints);
-        List<PowerSample> source;
+        DateTimeOffset from = now - range;
+        var inRange = new List<PowerSample>();
         lock (_gate)
         {
             // Short ranges read the per-second values; longer ones the 30 second averages (plus the bucket still filling).
-            if (range <= FineSpan) source = [.. _fine];
-            else
+            List<PowerSample> source = range <= FineSpan ? _fine : _coarse;
+            for (int i = 0; i < source.Count; i++)
             {
-                source = [.. _coarse];
-                if (_bucketCount > 0 && _fine.Count > 0)
-                    source.Add(new PowerSample(_fine[^1].At, _bucketSum / _bucketCount));
+                PowerSample sample = source[i];
+                if (sample.At >= from && sample.At <= now) inRange.Add(sample);
+            }
+            if (range > FineSpan && _bucketCount > 0 && _fine.Count > 0)
+            {
+                DateTimeOffset lastAt = _fine[^1].At;
+                if (lastAt >= from && lastAt <= now)
+                    inRange.Add(new PowerSample(lastAt, _bucketSum / _bucketCount));
             }
         }
-        DateTimeOffset from = now - range;
-        List<PowerSample> inRange = source.Where(s => s.At >= from && s.At <= now).ToList();
         if (inRange.Count == 0) return PowerSeries.Empty;
-        double min = inRange.Min(s => s.Watts), max = inRange.Max(s => s.Watts), avg = inRange.Average(s => s.Watts);
-        return new PowerSeries(Downsample(inRange, from, range, maxPoints), min, max, avg);
+        double min = inRange[0].Watts, max = inRange[0].Watts, sum = inRange[0].Watts;
+        for (int i = 1; i < inRange.Count; i++)
+        {
+            double w = inRange[i].Watts;
+            if (w < min) min = w;
+            if (w > max) max = w;
+            sum += w;
+        }
+        return new PowerSeries(Downsample(inRange, from, range, maxPoints), min, max, sum / inRange.Count);
     }
 
     /// <summary>Averages the samples into equal time bins; empty bins are skipped so gaps stay gaps.</summary>

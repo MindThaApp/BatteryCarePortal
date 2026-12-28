@@ -39,11 +39,20 @@ public static class VerifiedModels
         {
             if (!rule.BackendId.Equals(backendId, StringComparison.Ordinal)) continue;
             if (!device.Manufacturer.Contains(rule.Manufacturer, StringComparison.OrdinalIgnoreCase)) continue;
-            foreach (string candidate in new[] { device.Family, device.ProductVersion, device.Model })
-            {
-                string name = StripBrand(candidate);
-                if (rule.ModelPrefixes.Any(p => name.StartsWith(p, StringComparison.OrdinalIgnoreCase))) return true;
-            }
+            if (MatchesAnyPrefix(rule.ModelPrefixes, device.Family) ||
+                MatchesAnyPrefix(rule.ModelPrefixes, device.ProductVersion) ||
+                MatchesAnyPrefix(rule.ModelPrefixes, device.Model))
+                return true;
+        }
+        return false;
+    }
+
+    private static bool MatchesAnyPrefix(IReadOnlyList<string> prefixes, string candidate)
+    {
+        string name = StripBrand(candidate);
+        for (int i = 0; i < prefixes.Count; i++)
+        {
+            if (name.StartsWith(prefixes[i], StringComparison.OrdinalIgnoreCase)) return true;
         }
         return false;
     }
