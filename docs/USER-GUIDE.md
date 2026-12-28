@@ -4,7 +4,7 @@ Battery Care Portal helps you look after your Windows laptop battery. All readin
 
 ## First start
 
-The first time you open Battery Care Portal, a short welcome flow introduces the app and includes the **Send crash reports** switch (see [Privacy](#privacy) below). You can change it at any time in **Settings > Privacy**.
+The first time you open Battery Care Portal, a short welcome flow introduces the app and includes the **Send anonymous crash reports** switch (see [Privacy](#privacy) below). You can change it at any time in **Settings > Privacy**.
 
 ## Pages
 
