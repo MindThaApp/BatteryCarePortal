@@ -173,6 +173,16 @@ public sealed class ThemeBrushAuditTests
         Assert.Contains("HighContrastWatcher.FollowWhileLoaded(this, () => { if (IsShown) Refresh(); });", tray, StringComparison.Ordinal);
     }
 
+    [Fact]
+    public void Text_backplate_is_off_for_the_whole_app()
+    {
+        string source = ReadAppFile("App.xaml.cs");
+        int init = source.IndexOf("InitializeComponent();", StringComparison.Ordinal);
+        int adjust = source.IndexOf("HighContrastAdjustment = ApplicationHighContrastAdjustment.None;", StringComparison.Ordinal);
+        Assert.True(init >= 0);
+        Assert.True(adjust > init);
+    }
+
     private static string ReadAppFile(params string[] relativeParts)
     {
         string root = FindRepoRoot();
