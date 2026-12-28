@@ -27,7 +27,7 @@
                         <TextBlock x:Name="RateText" IsTextSelectionEnabled="True" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         <Border x:Name="SimulatedChip" Padding="8,2" CornerRadius="4" Visibility="Collapsed"
                                 Background="{ThemeResource SystemFillColorCautionBackgroundBrush}">
-                            <TextBlock x:Name="SimulatedText" x:Uid="OverviewSimulated" Style="{StaticResource CaptionTextBlockStyle}" />
+                            <TextBlock x:Name="SimulatedText" x:Uid="OverviewSimulated" IsTextSelectionEnabled="True" Style="{StaticResource CaptionTextBlockStyle}" />
                         </Border>
                         <TextBlock x:Name="LimitSentence" IsTextSelectionEnabled="True" TextWrapping="Wrap" Margin="0,8,0,0" />
                     </StackPanel>

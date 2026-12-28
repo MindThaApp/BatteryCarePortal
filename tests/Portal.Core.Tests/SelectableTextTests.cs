@@ -59,6 +59,7 @@ public sealed class SelectableTextTests
         { "src/BatteryCarePortal.App/Pages/SettingsPage.xaml", "AboutVersion" },
         { "src/BatteryCarePortal.App/TrayFlyoutPanel.xaml", "HeaderText" },
         { "src/BatteryCarePortal.App/TrayFlyoutPanel.xaml", "DeviceText" },
+        { "src/BatteryCarePortal.App/Pages/OverviewPage.xaml", "SimulatedText" },
     };
 
     [Theory]
@@ -67,6 +68,24 @@ public sealed class SelectableTextTests
     {
         XElement text = Load(file).Descendants().Single(e => e.Name.LocalName == "TextBlock" && (string?)e.Attribute(X + "Name") == name);
         Assert.Equal("True", (string?)text.Attribute("IsTextSelectionEnabled"));
+    }
+
+    [Fact]
+    public void Status_chips_and_badges_are_selectable()
+    {
+        string app = Path.Combine(FindRepoRoot(), "src", "BatteryCarePortal.App");
+        int checkedCount = 0;
+        foreach (string file in Directory.GetFiles(app, "*.xaml", SearchOption.AllDirectories)
+            .Where(f => !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}", StringComparison.Ordinal)))
+        {
+            foreach (XElement text in XDocument.Load(file).Descendants()
+                .Where(e => e.Name.LocalName == "TextBlock" && (string?)e.Attribute(X + "Uid") is "OverviewSimulated" or "ChargeBetaChip"))
+            {
+                checkedCount++;
+                Assert.Equal("True", (string?)text.Attribute("IsTextSelectionEnabled"));
+            }
+        }
+        Assert.True(checkedCount >= 6);
     }
 
     [Theory]
