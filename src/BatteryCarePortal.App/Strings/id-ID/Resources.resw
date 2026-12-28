@@ -386,7 +386,7 @@ Namanya bisa berbeda antarmodel.</value></data>
   <data name="FirstRunSkip" xml:space="preserve"><value>Lewati dulu</value></data>
   <data name="FirstRunRecommended" xml:space="preserve"><value>Mulai dengan pengaturan yang disarankan</value></data>
   <data name="FirstRunWindowTitle" xml:space="preserve"><value>Selamat datang di Battery Care Portal</value></data>
-  <data name="FirstRunPrefsTitle" xml:space="preserve"><value>Jadikan milik Anda</value></data>
+  <data name="FirstRunPrefsTitle" xml:space="preserve"><value>Jadikan milikmu</value></data>
   <data name="FirstRunTrayText" xml:space="preserve"><value>Battery Care Portal berada di baki sistem, di sebelah jam. Jika kamu tidak melihat ikon baterainya, buka panah ikon tersembunyi. Klik untuk jendela cepat, atau klik kanan untuk menu.</value></data>
   <data name="FirstRunFreeText" xml:space="preserve"><value>Semua di aplikasi ini gratis. Tidak ada yang harus dibeli dan tidak ada yang harus dibuka kuncinya.</value></data>
   <data name="FirstRunBack" xml:space="preserve"><value>Kembali</value></data>
