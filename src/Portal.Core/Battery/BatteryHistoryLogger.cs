@@ -174,7 +174,10 @@ public sealed class BatteryHistoryLogger
                     if (!Directory.EnumerateFileSystemEntries(_folder).Any()) Directory.Delete(_folder);
                 }
             }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                System.Diagnostics.Debug.WriteLine($"BatteryCarePortal: history clear failed: {ex.Message}");
+            }
             _lastRecord = null;
             _lastState = null;
             _lastHealthWritten = null;
@@ -195,12 +198,20 @@ public sealed class BatteryHistoryLogger
         {
             loaded = File.Exists(path) ? JsonSerializer.Deserialize<List<BatteryHealthPoint>>(File.ReadAllText(path)) : new();
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return; }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            System.Diagnostics.Debug.WriteLine($"BatteryCarePortal: health trend read failed: {ex.Message}");
+            return;
+        }
         catch (JsonException) { loaded = null; }
         if (loaded is null)
         {
             try { AtomicJsonFile.RenameAside(path, _time.GetUtcNow()); }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return; }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                System.Diagnostics.Debug.WriteLine($"BatteryCarePortal: damaged health trend rename failed: {ex.Message}");
+                return;
+            }
             loaded = new();
         }
 

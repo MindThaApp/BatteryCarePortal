@@ -247,7 +247,7 @@ public partial class App : Application
     {
         ShowLimitItem(_limitItemState.Clicked());
         try { if (_flyout is not null) await _flyout.ToggleLimit(sawOn, turnsOnAt); }
-        catch (Exception) { }
+        catch (Exception ex) { AppComposition.Log($"tray: limit toggle failed: {StartNotes.Describe(ex)}"); }
         finally
         {
             _limitItemState.ClickEnded();
@@ -532,7 +532,8 @@ public partial class App : Application
         // The time to answer starts when the question can be read, however long the start took.
         DateTimeOffset shown = DateTimeOffset.Now;
         settings.PendingLanguageRevertAt = shown;
-        try { UpdatePendingLanguage(s => s.PendingLanguageRevertAt = shown); } catch (Exception) { }
+        try { UpdatePendingLanguage(s => s.PendingLanguageRevertAt = shown); }
+        catch (Exception ex) { AppComposition.Log($"language prompt timestamp save failed: {StartNotes.Describe(ex)}"); }
         RevertDecision decision = LanguageRevert.Evaluate(settings, shown);
         _keepWindow = new LanguageKeepWindow(settings,
             keep: () =>
@@ -544,12 +545,14 @@ public partial class App : Application
             goBack: () =>
             {
                 // Not saved: the next start goes back by itself once the time is over, and asks again before that.
-                try { UpdatePendingLanguage(LanguageRevert.Revert); } catch (Exception) { }
+                try { UpdatePendingLanguage(LanguageRevert.Revert); }
+                catch (Exception ex) { AppComposition.Log($"language revert save failed: {StartNotes.Describe(ex)}"); }
                 RestartForLanguage();
             },
             timedOut: () =>
             {
-                try { UpdatePendingLanguage(LanguageRevert.Revert); } catch (Exception) { }
+                try { UpdatePendingLanguage(LanguageRevert.Revert); }
+                catch (Exception ex) { AppComposition.Log($"language timeout revert save failed: {StartNotes.Describe(ex)}"); }
                 _keepWindow?.Quit();
                 _keepWindow = null;
                 _ = RestartWhenChargingAllowsAsync();
@@ -560,10 +563,19 @@ public partial class App : Application
     // Tried again while another program holds the settings file, or the language kept here would go back at the next start.
     private async Task KeepLanguageAsync()
     {
+        string? lastError = null;
         while (!_exiting)
         {
             try { UpdatePendingLanguage(LanguageRevert.Confirm); return; }
-            catch (Exception) { }
+            catch (Exception ex)
+            {
+                string described = StartNotes.Describe(ex);
+                if (described != lastError)
+                {
+                    lastError = described;
+                    AppComposition.Log($"language confirm save failed: {described}");
+                }
+            }
             await Task.Delay(TimeSpan.FromSeconds(5));
         }
     }
