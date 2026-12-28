@@ -84,7 +84,7 @@ public sealed class PowerModelSettingsStoreTests
     }
 
     [Fact]
-    public void DelegateStore_SavePassesNormalizedCloneAndSwallowsExceptions()
+    public void DelegateStore_SavePassesNormalizedCloneAndPropagatesExceptions()
     {
         PowerModelSettings? saved = null;
         var store = new DelegatePowerModelSettingsStore(
@@ -110,7 +110,7 @@ public sealed class PowerModelSettingsStoreTests
             () => new PowerModelSettings(),
             _ => throw new IOException("disk full"));
 
-        Exception? ex = Record.Exception(() => throwingStore.Save(new PowerModelSettings()));
-        Assert.Null(ex);
+        IOException ex = Assert.Throws<IOException>(() => throwingStore.Save(new PowerModelSettings()));
+        Assert.Equal("disk full", ex.Message);
     }
 }
