@@ -11,8 +11,10 @@ internal static class EmptyState
     public static StackPanel Create(string glyph, string title, string body, string? actionLabel = null, Action? action = null)
     {
         var panel = new StackPanel { Spacing = 8, HorizontalAlignment = HorizontalAlignment.Center, Padding = new Thickness(0, 12, 0, 12) };
+        var icon = new FontIcon { Glyph = glyph, FontSize = 48, HorizontalAlignment = HorizontalAlignment.Center };
+        AutomationProperties.SetAccessibilityView(icon, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw);
         panel.Children.Add(ThemeResources.Bind(
-            new FontIcon { Glyph = glyph, FontSize = 48, HorizontalAlignment = HorizontalAlignment.Center },
+            icon,
             IconElement.ForegroundProperty,
             "TextFillColorSecondaryBrush"));
         panel.Children.Add(new TextBlock { Text = title, IsTextSelectionEnabled = true, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center, TextWrapping = TextWrapping.Wrap });

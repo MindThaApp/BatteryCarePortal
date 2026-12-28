@@ -32,6 +32,7 @@ public sealed partial class HistoryPage : Page
         LayoutHelper.AlignToStart(Column);
         LayoutHelper.AlignToStart(SimulatedChip);
 
+        AutomationProperties.SetName(RangeButtons, Strings.Get("TitleHistory"));
         _building = true;
         foreach (HistoryRange r in _ranges) RangeButtons.Items.Add(Strings.Get(RangeKey(r)));
         RangeButtons.SelectedIndex = 0;

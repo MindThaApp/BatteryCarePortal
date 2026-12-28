@@ -76,13 +76,13 @@
         <Path x:Name="DcSystemMissing" Style="{StaticResource FlowRibbonMissingStyle}" />
 
         <Border x:Name="ChargerTile" Style="{StaticResource FlowTileStyle}">
-            <FontIcon x:Name="ChargerIcon" Glyph="&#xE83E;" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+            <FontIcon x:Name="ChargerIcon" Glyph="&#xE83E;" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" AutomationProperties.AccessibilityView="Raw" />
         </Border>
         <Border x:Name="SystemTile" Style="{StaticResource FlowTileStyle}">
-            <FontIcon x:Name="SystemIcon" Glyph="&#xE7F8;" Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+            <FontIcon x:Name="SystemIcon" Glyph="&#xE7F8;" Foreground="{ThemeResource TextFillColorPrimaryBrush}" AutomationProperties.AccessibilityView="Raw" />
         </Border>
         <Border x:Name="BatteryTile" Style="{StaticResource FlowTileStyle}">
-            <FontIcon x:Name="BatteryIcon" Glyph="&#xE83F;" Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+            <FontIcon x:Name="BatteryIcon" Glyph="&#xE83F;" Foreground="{ThemeResource TextFillColorPrimaryBrush}" AutomationProperties.AccessibilityView="Raw" />
         </Border>
 
         <TextBlock x:Name="ChargerCaption" IsTextSelectionEnabled="True" Style="{StaticResource FlowCaptionStyle}" />

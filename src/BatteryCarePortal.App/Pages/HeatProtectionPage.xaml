@@ -34,14 +34,14 @@
                     <Canvas x:Name="Scale" Height="86" />
                     <StackPanel x:Name="ThresholdRow" Orientation="Horizontal" Spacing="12">
                         <StackPanel VerticalAlignment="Center">
-                            <TextBlock x:Name="ThresholdTitle" />
-                            <TextBlock x:Name="ThresholdRange" Style="{StaticResource CaptionTextBlockStyle}"
+                            <TextBlock x:Name="ThresholdTitle" TextWrapping="Wrap" />
+                            <TextBlock x:Name="ThresholdRange" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         </StackPanel>
                         <Border x:Name="LessButtonHost" Background="Transparent" VerticalAlignment="Center">
                             <Button x:Name="LessButton" x:Uid="HeatLess" Content="−" Click="OnLess" MinWidth="40" />
                         </Border>
-                        <TextBlock x:Name="ThresholdValue" IsTextSelectionEnabled="True" VerticalAlignment="Center" MinWidth="56" TextAlignment="Center" />
+                        <TextBlock x:Name="ThresholdValue" IsTextSelectionEnabled="True" TextWrapping="Wrap" VerticalAlignment="Center" MinWidth="56" TextAlignment="Center" />
                         <Border x:Name="MoreButtonHost" Background="Transparent" VerticalAlignment="Center">
                             <Button x:Name="MoreButton" x:Uid="HeatMore" Content="+" Click="OnMore" MinWidth="40" />
                         </Border>
