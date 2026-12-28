@@ -814,11 +814,19 @@ public sealed class BatterySettingsStore
             {
                 AtomicJsonFile.ReadStatus.Ok => settings!,
                 AtomicJsonFile.ReadStatus.Missing => Defaults(AtomicJsonFile.ReadStatus.Missing, crash),
-                _ => settings ?? _lastGood?.Clone().Normalize() ?? Quiet(),
+                _ => settings ?? FallbackLastGood(crash),
             };
         }
         Tell(crash);
         return loaded;
+    }
+
+    private BatterySettings FallbackLastGood(CrashChoiceRead crash)
+    {
+        if (_lastGood is null) return Quiet();
+        BatterySettings copy = _lastGood.Clone().Normalize();
+        if (crash.Choice is StoredCrashChoice.Unreadable or StoredCrashChoice.NotStated) copy.SendCrashReports = false;
+        return copy;
     }
 
     /// <summary>Throws when the file cannot be written, also because the existing one is locked, damaged or newer.</summary>

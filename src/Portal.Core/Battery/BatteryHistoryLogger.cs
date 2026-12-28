@@ -197,7 +197,7 @@ public sealed class BatteryHistoryLogger
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return; }
         catch (JsonException) { loaded = null; }
-        if (loaded is null)
+        if (loaded is null || loaded.Any(p => p is null))
         {
             try { AtomicJsonFile.RenameAside(path, _time.GetUtcNow()); }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return; }
@@ -224,7 +224,9 @@ public sealed class BatteryHistoryLogger
         try
         {
             var points = JsonSerializer.Deserialize<List<BatteryHealthPoint>>(File.ReadAllText(path));
-            return new(points ?? new(), Unread: points is null);
+            if (points is null || points.Any(p => p is null))
+                return new(Array.Empty<BatteryHealthPoint>(), Unread: true);
+            return new(points, Unread: false);
         }
         catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
         {
