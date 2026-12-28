@@ -55,6 +55,8 @@ public static class BatteryMath
         return s.Length <= 4 ? s : new string('•', Math.Min(4, s.Length - 4)) + s[^4..];
     }
 
+    private static readonly string[] ManufactureDateFormats = ["yyyyMMdd", "yyyy-MM-dd", "yyyy/MM/dd"];
+
     /// <summary>
     /// Parses the manufacture date strings drivers use: "20210315", "2021-03-15" or the WMI date-time form
     /// "20210315000000.000000+000". Anything else, or an implausible year, gives null.
@@ -63,11 +65,20 @@ public static class BatteryMath
     {
         if (string.IsNullOrWhiteSpace(text)) return null;
         string t = text.Trim();
-        string[] formats = { "yyyyMMdd", "yyyy-MM-dd", "yyyy/MM/dd" };
-        string head = t.Length >= 8 && t.Take(8).All(char.IsDigit) ? t[..8] : t;
-        if (DateOnly.TryParseExact(head, formats, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateOnly date))
+        string head = StartsWithEightDigits(t) ? t[..8] : t;
+        if (DateOnly.TryParseExact(head, ManufactureDateFormats, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateOnly date))
             return IsPlausible(date) ? date : null;
         return null;
+    }
+
+    private static bool StartsWithEightDigits(string text)
+    {
+        if (text.Length < 8) return false;
+        for (int i = 0; i < 8; i++)
+        {
+            if (!char.IsDigit(text[i])) return false;
+        }
+        return true;
     }
 
     public static DateOnly? FromDayMonthYear(int day, int month, int year)
