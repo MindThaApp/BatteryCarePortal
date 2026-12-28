@@ -76,7 +76,7 @@ public sealed class PowerModelSettings
         PsuLevel = PsuLevel,
         HighLineMains = HighLineMains,
         AutoCalibrate = AutoCalibrate,
-        Calibration = Calibration.Clone(),
+        Calibration = (Calibration ?? new()).Clone(),
         RiverCollapsed = RiverCollapsed,
     };
 }
