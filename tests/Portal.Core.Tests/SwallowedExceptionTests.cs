@@ -47,6 +47,18 @@ public sealed class SwallowedExceptionTests
         AssertDoesNotContain(
             Path.Combine(root, "src", "Portal.Core", "Battery", "DeviceCheckFlow.cs"),
             "catch (Exception) { }\n        return Reapply.Done;");
+
+        string app = File.ReadAllText(Path.Combine(root, "src", "BatteryCarePortal.App", "App.xaml.cs"));
+        Assert.Contains("tray: limit toggle failed:", app);
+        Assert.Contains("language prompt timestamp save failed:", app);
+        Assert.Contains("language revert save failed:", app);
+        Assert.Contains("language timeout revert save failed:", app);
+        Assert.Contains("language confirm save failed:", app);
+
+        string history = File.ReadAllText(Path.Combine(root, "src", "Portal.Core", "Battery", "BatteryHistoryLogger.cs"));
+        Assert.Contains("history clear failed:", history);
+        Assert.Contains("health trend read failed:", history);
+        Assert.Contains("damaged health trend rename failed:", history);
     }
 
     private static void AssertDoesNotContain(string path, string forbidden)
