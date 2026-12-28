@@ -240,4 +240,17 @@ public sealed class PrerequisiteStatesTests
         Assert.True(canTurnOff.CanToggleBeta);
         Assert.Null(canTurnOff.BetaDisabledReasonKey);
     }
+
+    [Fact]
+    public void Overview_ChargeReadBackErrorUsesPlainMessageWithoutExceptionText()
+    {
+        string dir = AppContext.BaseDirectory;
+        while (!File.Exists(Path.Combine(dir, "BatteryCarePortal.sln")))
+        {
+            dir = Directory.GetParent(dir)?.FullName ?? throw new DirectoryNotFoundException("Repository root not found.");
+        }
+        string source = File.ReadAllText(Path.Combine(dir, "src", "BatteryCarePortal.App", "Pages", "OverviewPage.xaml.cs"));
+        Assert.Contains("PageErrors.WithoutDetail(\"ChargeReadBackUnknown\")", source, StringComparison.Ordinal);
+        Assert.DoesNotContain("string.Format(Strings.Get(\"ChargeReadBackUnknown\"), ex.Message)", source, StringComparison.Ordinal);
+    }
 }
