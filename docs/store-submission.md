@@ -13,7 +13,7 @@ Package: builds\0.4.0\BatteryCarePortal_0.4.0.0.msixupload (x64 + ARM64 bundle, 
 
 - en-US: docs/store-listing.md (description, short description, features, search terms, what's new).
 - en-GB: use the same text. It already uses British spelling where it matters (colour), so no separate copy is needed.
-- The app UI is English only (Strings\en-US), so the listing is English only for this first submission. Translations of the listing should follow the app's own localisation.
+- The app UI includes 20 locales in src/BatteryCarePortal.App/Strings/ (ar-SA, de-DE, en-US, es-ES, fr-FR, hi-IN, id-ID, it-IT, ja-JP, ko-KR, nl-NL, pl-PL, pt-BR, ru-RU, sv-SE, th-TH, tr-TR, vi-VN, zh-Hans, zh-Hant). This Store listing copy currently covers en-US and en-GB; translations of the listing should follow the app's locales.
 
 ## Pricing and availability
 

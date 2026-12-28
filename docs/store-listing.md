@@ -81,7 +81,7 @@ Utilities & tools
 
 ## System requirements (notes)
 
-- Minimum: Windows 10 version 2004 (build 19041) or Windows 11, x64.
+- Minimum: Windows 10 version 1809 (build 17763) or Windows 11, x64.
 - A laptop with a battery. Desktop PCs are not supported.
 - On Dell and HP laptops (beta), each charge limit change asks for administrator approval. Lenovo IdeaPad and Yoga changes do not.
 
