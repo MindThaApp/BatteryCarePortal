@@ -844,4 +844,5 @@ Namanya bisa berbeda antarmodel.</value></data>
   <data name="OverviewPpmUnknown" xml:space="preserve"><value>Aplikasi tidak dapat memeriksa apakah Power Plan Manager terpasang.</value></data>
   <data name="OverviewPpmRetryHelp" xml:space="preserve"><value>Memeriksa lagi apakah Power Plan Manager terpasang.</value></data>
   <data name="PageRefreshFailed" xml:space="preserve"><value>Halaman ini tidak dapat diperbarui, sehingga yang ditampilkan mungkin sudah usang. {0}</value></data>
+  <data name="Language_RestartFailed" xml:space="preserve"><value>Bahasa tersimpan, tetapi Battery Care Portal tidak dapat memulai ulang secara otomatis. Tutup lalu buka kembali aplikasi untuk menerapkannya.</value></data>
 </root>

@@ -208,7 +208,7 @@ public sealed partial class SettingsPage : Page
             betaActive: betaActive,
             hasSavedOriginals: hasSavedOriginals,
             loadError: _loadError,
-            saveError: _saveError,
+            saveError: _saveError ?? (App.Instance?.LanguageRestartFailed == true ? Strings.Get("Language_RestartFailed") : null),
             checkNotAnswered: _shownCheckNotAnswered,
             crash: CrashChoiceNotice.For(AppServices.CrashChoice.View));
         _stateModel = model;
@@ -592,7 +592,15 @@ public sealed partial class SettingsPage : Page
         apply.Click += (_, _) =>
         {
             if (Evaluate() is not { ApplyEnabled: true, Chosen: { } language }) return;
-            try { App.Instance?.ChangeLanguage(language.Tag); }
+            try
+            {
+                if (App.Instance is { } app && !app.ChangeLanguage(language.Tag))
+                {
+                    _saveError = Strings.Get("Language_RestartFailed");
+                    CloseSheet();
+                    ApplyStateModel();
+                }
+            }
             catch (Exception ex)
             {
                 // Nothing was saved, and the app did not restart.

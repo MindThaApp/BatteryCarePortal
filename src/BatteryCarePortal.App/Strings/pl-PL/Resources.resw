@@ -844,4 +844,5 @@ Nazwy mogą się różnić w zależności od modelu.</value></data>
   <data name="OverviewPpmUnknown" xml:space="preserve"><value>Aplikacja nie mogła sprawdzić, czy Power Plan Manager jest zainstalowany.</value></data>
   <data name="OverviewPpmRetryHelp" xml:space="preserve"><value>Sprawdza ponownie, czy Power Plan Manager jest zainstalowany.</value></data>
   <data name="PageRefreshFailed" xml:space="preserve"><value>Nie udało się zaktualizować tej strony, więc wyświetlane informacje mogą być nieaktualne. {0}</value></data>
+  <data name="Language_RestartFailed" xml:space="preserve"><value>Zapisano język, ale nie udało się automatycznie uruchomić ponownie aplikacji Battery Care Portal. Zamknij i otwórz ją ponownie, aby zastosować zmianę.</value></data>
 </root>

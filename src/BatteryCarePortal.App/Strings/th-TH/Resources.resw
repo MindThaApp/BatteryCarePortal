@@ -844,4 +844,5 @@
   <data name="OverviewPpmUnknown" xml:space="preserve"><value>แอปตรวจสอบไม่ได้ว่าติดตั้ง Power Plan Manager ไว้หรือไม่</value></data>
   <data name="OverviewPpmRetryHelp" xml:space="preserve"><value>ตรวจสอบอีกครั้งว่าติดตั้ง Power Plan Manager ไว้หรือไม่</value></data>
   <data name="PageRefreshFailed" xml:space="preserve"><value>อัปเดตหน้านี้ไม่ได้ ข้อมูลที่แสดงจึงอาจไม่เป็นปัจจุบัน {0}</value></data>
+  <data name="Language_RestartFailed" xml:space="preserve"><value>บันทึกภาษาแล้ว แต่ Battery Care Portal ไม่สามารถเริ่มการทำงานใหม่โดยอัตโนมัติได้ โปรดปิดแล้วเปิดแอปอีกครั้งเพื่อใช้งาน</value></data>
 </root>

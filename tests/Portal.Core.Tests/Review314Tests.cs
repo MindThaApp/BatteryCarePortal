@@ -1,3 +1,4 @@
+using System.Xml.Linq;
 using Portal.Core.Localization;
 using Xunit;
 
@@ -21,7 +22,7 @@ public sealed class Review314Tests
         File.ReadAllText(Path.Combine([FindRepoRoot(), "src", "BatteryCarePortal.App", .. parts]));
 
     [Fact]
-    public void LanguageRestart_Run_returns_bool_and_stays_open_when_launch_fails()
+    public void LanguageRestart_Run_returns_bool_and_stays_open_without_onExit_when_launch_fails()
     {
         var steps = new List<string>();
         bool restarted = LanguageRestart.Run(
@@ -32,16 +33,41 @@ public sealed class Review314Tests
             exitApp: () => steps.Add("Exit"));
 
         Assert.False(restarted);
-        Assert.Equal(["Dismiss", "OnExit", "Launch"], steps);
+        Assert.Equal(["Dismiss", "Launch"], steps);
+    }
+
+    [Fact]
+    public void Language_restart_failure_is_surfaced_to_user_and_localized_in_all_20_languages()
+    {
+        string app = ReadAppFile("App.xaml.cs");
+        string settings = ReadAppFile("Pages", "SettingsPage.xaml.cs");
+        string heat = ReadAppFile("Pages", "HeatProtectionPage.xaml.cs");
+
+        Assert.Contains("public bool ChangeLanguage(", app, StringComparison.Ordinal);
+        Assert.Contains("LanguageRestartFailed", app, StringComparison.Ordinal);
+        Assert.Contains("Language_RestartFailed", settings, StringComparison.Ordinal);
+        Assert.DoesNotContain("ShowError(string textKey, Exception ex)", heat, StringComparison.Ordinal);
+
+        string stringsDir = Path.Combine(FindRepoRoot(), "src", "BatteryCarePortal.App", "Strings");
+        var reswFiles = Directory.GetFiles(stringsDir, "Resources.resw", SearchOption.AllDirectories);
+        Assert.Equal(20, reswFiles.Length);
+        foreach (string path in reswFiles)
+        {
+            var doc = XDocument.Load(path);
+            bool hasKey = doc.Descendants("data")
+                .Any(e => e.Attribute("name")?.Value == "Language_RestartFailed"
+                          && !string.IsNullOrWhiteSpace(e.Element("value")?.Value));
+            Assert.True(hasKey, $"Missing 'Language_RestartFailed' in {path}");
+        }
     }
 
     [Fact]
     public void SettingsPage_closes_language_sheet_before_showing_save_error()
     {
         string text = ReadAppFile("Pages", "SettingsPage.xaml.cs");
-        int catchIndex = text.IndexOf("App.Instance?.ChangeLanguage(language.Tag)", StringComparison.Ordinal);
+        int catchIndex = text.IndexOf("ChangeLanguage(language.Tag)", StringComparison.Ordinal);
         Assert.True(catchIndex >= 0);
-        string snippet = text.Substring(catchIndex, Math.Min(450, text.Length - catchIndex));
+        string snippet = text.Substring(catchIndex, Math.Min(650, text.Length - catchIndex));
         int closeIndex = snippet.IndexOf("CloseSheet()", StringComparison.Ordinal);
         int applyIndex = snippet.IndexOf("ApplyStateModel()", StringComparison.Ordinal);
         Assert.True(closeIndex >= 0, "Expected CloseSheet() in language apply catch block.");

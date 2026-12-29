@@ -236,7 +236,7 @@ public sealed class LanguageTests
             launch: () => { steps.Add("Launch"); return true; },
             isCheckRun: false,
             exitApp: () => steps.Add("Exit")));
-        Assert.Equal(["Dismiss", "OnExit", "Launch", "Exit"], steps);
+        Assert.Equal(["Dismiss", "Launch", "OnExit", "Exit"], steps);
 
         var checkSteps = new List<string>();
         Assert.True(LanguageRestart.Run(

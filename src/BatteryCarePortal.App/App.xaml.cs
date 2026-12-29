@@ -505,8 +505,10 @@ public partial class App : Application
         if (stored.PendingLanguageRevert is not null) AppServices.Settings.Update(change);
     }
 
-    /// <summary>Throws, with nothing changed, when the settings can't be saved.</summary>
-    public void ChangeLanguage(string tag)
+    public bool LanguageRestartFailed { get; private set; }
+
+    /// <summary>Throws, with nothing changed, when the settings can't be saved. Returns false if relaunch failed.</summary>
+    public bool ChangeLanguage(string tag)
     {
         string newName = SupportedLanguages.All.FirstOrDefault(l => l.Tag == tag)?.NativeName ?? tag;
         var oldText = new LanguagePromptText
@@ -518,7 +520,7 @@ public partial class App : Application
             GoBack = Strings.Get("Language_GoBack_Button"),
         };
         AppServices.Settings.Update(s => LanguageRevert.Begin(s, tag, DateTimeOffset.Now, oldText));
-        RestartForLanguage();
+        return RestartForLanguage();
     }
 
     private void ShowKeepLanguagePrompt()
@@ -547,7 +549,7 @@ public partial class App : Application
                 // Not saved: the next start goes back by itself once the time is over, and asks again before that.
                 try { UpdatePendingLanguage(LanguageRevert.Revert); }
                 catch (Exception ex) { AppComposition.Log($"language revert save failed: {StartNotes.Describe(ex)}"); }
-                RestartForLanguage();
+                if (!RestartForLanguage()) _mainWindow?.ShowPage("settings");
             },
             timedOut: () =>
             {
@@ -597,7 +599,10 @@ public partial class App : Application
             isCheckRun: AppComposition.IsCheckRun,
             exitApp: ExitApplication);
         if (!restarted)
+        {
+            LanguageRestartFailed = true;
             AppComposition.Log("language restart launch failed; staying open");
+        }
         return restarted;
     }
 

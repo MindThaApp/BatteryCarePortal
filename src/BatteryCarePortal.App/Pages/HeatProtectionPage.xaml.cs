@@ -69,7 +69,7 @@ public sealed partial class HeatProtectionPage : Page
     // A refresh that works closes only the error of an earlier refresh; a failed save stays until the next change.
     private bool _refreshErrorOpen;
 
-    private void ShowError(string textKey, Exception ex)
+    private void ShowError(string textKey)
     {
         _refreshErrorOpen = false;
         ErrorInfo.Message = PageErrors.WithoutDetail(textKey);
@@ -82,7 +82,7 @@ public sealed partial class HeatProtectionPage : Page
         // A failed save the user has not closed yet says more, and a closed bar stays closed while the cause is the same.
         if (ErrorInfo.IsOpen && !_refreshErrorOpen) return;
         if (_refreshErrorOpen && ErrorInfo.Message == PageErrors.WithoutDetail("PageRefreshFailed")) return;
-        ShowError("PageRefreshFailed", ex);
+        ShowError("PageRefreshFailed");
         _refreshErrorOpen = true;
     }
 
@@ -92,7 +92,7 @@ public sealed partial class HeatProtectionPage : Page
         if (error is not null)
         {
             PageErrors.Note("heat protection page: save", error);
-            ShowError("SettingsStateSaveFailed", error);
+            ShowError("SettingsStateSaveFailed");
         }
     }
 

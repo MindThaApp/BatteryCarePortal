@@ -844,4 +844,5 @@
   <data name="OverviewPpmUnknown" xml:space="preserve"><value>应用无法检查是否已安装 Power Plan Manager。</value></data>
   <data name="OverviewPpmRetryHelp" xml:space="preserve"><value>再次检查是否已安装 Power Plan Manager。</value></data>
   <data name="PageRefreshFailed" xml:space="preserve"><value>无法更新此页面，因此显示的内容可能已过时。{0}</value></data>
+  <data name="Language_RestartFailed" xml:space="preserve"><value>语言已保存，但 Battery Care Portal 无法自动重启。请关闭并重新打开应用以生效。</value></data>
 </root>

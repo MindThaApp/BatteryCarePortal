@@ -844,4 +844,5 @@
   <data name="OverviewPpmUnknown" xml:space="preserve"><value>تعذر على التطبيق التحقق مما إذا كان Power Plan Manager مثبّتًا.</value></data>
   <data name="OverviewPpmRetryHelp" xml:space="preserve"><value>يتحقق مرة أخرى مما إذا كان Power Plan Manager مثبّتًا.</value></data>
   <data name="PageRefreshFailed" xml:space="preserve"><value>تعذر تحديث هذه الصفحة، لذا قد يكون ما تعرضه قديمًا. {0}</value></data>
+  <data name="Language_RestartFailed" xml:space="preserve"><value>تم حفظ اللغة، لكن تعذر على Battery Care Portal إعادة التشغيل تلقائيًا. أغلق التطبيق وأعد فتحه لتطبيقها.</value></data>
 </root>

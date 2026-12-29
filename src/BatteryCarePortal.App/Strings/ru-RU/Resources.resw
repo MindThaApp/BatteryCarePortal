@@ -844,4 +844,5 @@
   <data name="OverviewPpmUnknown" xml:space="preserve"><value>Приложению не удалось проверить, установлен ли Power Plan Manager.</value></data>
   <data name="OverviewPpmRetryHelp" xml:space="preserve"><value>Снова проверяет, установлен ли Power Plan Manager.</value></data>
   <data name="PageRefreshFailed" xml:space="preserve"><value>Не удалось обновить эту страницу, поэтому данные на ней могут быть устаревшими. {0}</value></data>
+  <data name="Language_RestartFailed" xml:space="preserve"><value>Язык сохранён, но Battery Care Portal не смог перезапуститься автоматически. Закройте и снова откройте приложение, чтобы применить его.</value></data>
 </root>

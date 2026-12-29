@@ -844,4 +844,5 @@ Adlar modele göre değişebilir.</value></data>
   <data name="OverviewPpmUnknown" xml:space="preserve"><value>Uygulama, Power Plan Manager yüklü mü diye denetleyemedi.</value></data>
   <data name="OverviewPpmRetryHelp" xml:space="preserve"><value>Power Plan Manager yüklü mü diye yeniden denetler.</value></data>
   <data name="PageRefreshFailed" xml:space="preserve"><value>Bu sayfa güncellenemedi, bu yüzden gösterilenler güncel olmayabilir. {0}</value></data>
+  <data name="Language_RestartFailed" xml:space="preserve"><value>Dil kaydedildi ancak Battery Care Portal otomatik olarak yeniden başlatılamadı. Uygulamak için uygulamayı kapatıp yeniden açın.</value></data>
 </root>

@@ -844,4 +844,5 @@ Tên gọi có thể khác nhau giữa các mẫu máy.</value></data>
   <data name="OverviewPpmUnknown" xml:space="preserve"><value>Ứng dụng không thể kiểm tra xem Power Plan Manager đã được cài đặt hay chưa.</value></data>
   <data name="OverviewPpmRetryHelp" xml:space="preserve"><value>Kiểm tra lại xem Power Plan Manager đã được cài đặt hay chưa.</value></data>
   <data name="PageRefreshFailed" xml:space="preserve"><value>Không thể cập nhật trang này, nên nội dung hiển thị có thể đã cũ. {0}</value></data>
+  <data name="Language_RestartFailed" xml:space="preserve"><value>Đã lưu ngôn ngữ, nhưng Battery Care Portal không thể tự khởi động lại. Hãy đóng và mở lại ứng dụng để áp dụng.</value></data>
 </root>
