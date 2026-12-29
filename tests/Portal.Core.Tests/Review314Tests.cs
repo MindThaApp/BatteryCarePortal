@@ -65,9 +65,11 @@ public sealed class Review314Tests
     public void SettingsPage_closes_language_sheet_before_showing_save_error()
     {
         string text = ReadAppFile("Pages", "SettingsPage.xaml.cs");
-        int catchIndex = text.IndexOf("ChangeLanguage(language.Tag)", StringComparison.Ordinal);
-        Assert.True(catchIndex >= 0);
-        string snippet = text.Substring(catchIndex, Math.Min(650, text.Length - catchIndex));
+        int langIndex = text.IndexOf("ChangeLanguage(language.Tag)", StringComparison.Ordinal);
+        Assert.True(langIndex >= 0);
+        int catchIndex = text.IndexOf("catch", langIndex, StringComparison.Ordinal);
+        Assert.True(catchIndex > langIndex, "Expected catch block after ChangeLanguage.");
+        string snippet = text.Substring(catchIndex, Math.Min(350, text.Length - catchIndex));
         int closeIndex = snippet.IndexOf("CloseSheet()", StringComparison.Ordinal);
         int applyIndex = snippet.IndexOf("ApplyStateModel()", StringComparison.Ordinal);
         Assert.True(closeIndex >= 0, "Expected CloseSheet() in language apply catch block.");
