@@ -84,13 +84,14 @@ public static class LanguageRestart
     /// </summary>
     public static bool MayRunUnattended(bool chargeBusy, bool topUpRunning) => !chargeBusy && !topUpRunning;
 
-    public static void Run(Action dismissPrompt, Action onExit, Action launch, bool isCheckRun, Action exitApp)
+    public static bool Run(Action dismissPrompt, Action onExit, Func<bool> launch, bool isCheckRun, Action exitApp)
     {
         dismissPrompt();
         // First what every exit does for the charge limit: the restart may end this process at once.
         onExit();
         // A check run only ends: the new copy would not have its switches, and would run on the real data.
-        if (!isCheckRun) launch();
+        if (!isCheckRun && !launch()) return false;
         exitApp();
+        return true;
     }
 }

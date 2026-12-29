@@ -120,7 +120,11 @@ public sealed partial class SettingsPage : Page
         catch (Exception ex) { ShowAboutFailure(ex); }
     }
 
-    private void ShowAboutFailure(Exception ex) => ShowAboutFailure(string.Format(Strings.Get("SettingsAboutFailed"), ex.Message));
+    private void ShowAboutFailure(Exception ex)
+    {
+        PageErrors.Note("settings page: about", ex);
+        ShowAboutFailure(PageErrors.WithoutDetail("SettingsAboutFailed"));
+    }
 
     private void ShowAboutFailure(string failed)
     {
@@ -592,7 +596,9 @@ public sealed partial class SettingsPage : Page
             catch (Exception ex)
             {
                 // Nothing was saved, and the app did not restart.
-                _saveError = ex.Message;
+                PageErrors.Note("settings page: language save", ex);
+                _saveError = PageErrors.WithoutDetail("SettingsStateSaveFailed");
+                CloseSheet();
                 ApplyStateModel();
             }
         };

@@ -325,7 +325,7 @@ public sealed partial class OverviewPage : Page
         catch (Exception ex)
         {
             PageErrors.Note("overview page: check again", ex);
-            ShowInfo(InfoBarSeverity.Error, string.Format(Strings.Get("PageRefreshFailed"), ex.Message));
+            ShowInfo(InfoBarSeverity.Error, PageErrors.WithoutDetail("PageRefreshFailed"));
         }
         finally { SetBusy(false); }
     }

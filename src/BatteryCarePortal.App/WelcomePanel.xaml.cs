@@ -614,9 +614,10 @@ public sealed partial class WelcomePanel : UserControl
         catch (Exception ex)
         {
             // The message is on the last step, beside the switch.
+            PageErrors.Note("welcome: saving preferences", ex);
             _index = PageCount - 1;
             Show();
-            ShowPrefsResult(InfoBarSeverity.Error, ex.Message);
+            ShowPrefsResult(InfoBarSeverity.Error, PageErrors.WithoutDetail("SettingsStateSaveFailed"));
             return;
         }
         Finished?.Invoke();
@@ -684,7 +685,11 @@ public sealed partial class WelcomePanel : UserControl
         if (_loading) return;
         _reminders?.Switch(NotifySwitch.IsOn);
         try { SaveNotifications(); }
-        catch (Exception ex) { ShowPrefsResult(InfoBarSeverity.Error, ex.Message); }
+        catch (Exception ex)
+        {
+            PageErrors.Note("welcome: saving notifications", ex);
+            ShowPrefsResult(InfoBarSeverity.Error, PageErrors.WithoutDetail("SettingsStateSaveFailed"));
+        }
     }
 
     private async void OnCrashWhatsSent(object sender, RoutedEventArgs e)
@@ -694,7 +699,11 @@ public sealed partial class WelcomePanel : UserControl
             if (!await Windows.System.Launcher.LaunchUriAsync(new Uri("https://github.com/MindThaApp/BatteryCarePortal/blob/main/docs/privacy-policy.md#crash-reports-on-by-default")))
                 ShowPrefsResult(InfoBarSeverity.Error, PageErrors.WithoutDetail("SettingsAboutFailed"));
         }
-        catch (Exception ex) { ShowPrefsResult(InfoBarSeverity.Error, string.Format(Strings.Get("SettingsAboutFailed"), ex.Message)); }
+        catch (Exception ex)
+        {
+            PageErrors.Note("welcome: opening privacy link", ex);
+            ShowPrefsResult(InfoBarSeverity.Error, PageErrors.WithoutDetail("SettingsAboutFailed"));
+        }
     }
 
     private void OnCrashToggled(object sender, RoutedEventArgs e)

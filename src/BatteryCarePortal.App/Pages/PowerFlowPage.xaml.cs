@@ -69,7 +69,7 @@ public sealed partial class PowerFlowPage : Page
         catch (Exception ex)
         {
             PageErrors.Note("power flow page: refresh", ex);
-            string message = string.Format(Strings.Get("PageRefreshFailed"), ex.Message);
+            string message = PageErrors.WithoutDetail("PageRefreshFailed");
             // Every battery update tries again; a bar the user closed stays closed while the cause is the same.
             if (ErrorInfo.Message == message) return;
             ErrorInfo.Message = message;

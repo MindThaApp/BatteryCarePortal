@@ -588,14 +588,17 @@ public partial class App : Application
         if (!_exiting) RestartForLanguage();
     }
 
-    private void RestartForLanguage()
+    private bool RestartForLanguage()
     {
-        LanguageRestart.Run(
+        bool restarted = LanguageRestart.Run(
             dismissPrompt: () => { _keepWindow?.Quit(); _keepWindow = null; },
             onExit: AppServices.OnExit,
             launch: () => AppRestart.Launch(AppRestart.LanguageSwitchedArg),
             isCheckRun: AppComposition.IsCheckRun,
             exitApp: ExitApplication);
+        if (!restarted)
+            AppComposition.Log("language restart launch failed; staying open");
+        return restarted;
     }
 
     public void ExitApplication()

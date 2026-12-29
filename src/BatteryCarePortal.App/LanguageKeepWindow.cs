@@ -80,12 +80,10 @@ internal sealed class LanguageKeepWindow : Window
         Content = panel;
         AppAppearance.AttachExtra(this, panel);
 
-        var enter = new KeyboardAccelerator { Key = Windows.System.VirtualKey.Enter };
-        enter.Invoked += (_, e) => { e.Handled = true; Finish(_keep); };
         var escape = new KeyboardAccelerator { Key = Windows.System.VirtualKey.Escape };
         escape.Invoked += (_, e) => { e.Handled = true; Finish(_goBack); };
-        panel.KeyboardAccelerators.Add(enter);
         panel.KeyboardAccelerators.Add(escape);
+        panel.Loaded += (_, _) => keepButton.Focus(FocusState.Programmatic);
 
         AppWindow.Resize(new SizeInt32(520, 470));
         if (AppWindow.Presenter is OverlappedPresenter p)

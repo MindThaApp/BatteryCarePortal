@@ -230,21 +230,21 @@ public sealed class LanguageTests
     public void The_settings_page_adds_the_language_choice_and_a_restart_ends_like_any_exit()
     {
         var steps = new List<string>();
-        LanguageRestart.Run(
+        Assert.True(LanguageRestart.Run(
             dismissPrompt: () => steps.Add("Dismiss"),
             onExit: () => steps.Add("OnExit"),
-            launch: () => steps.Add("Launch"),
+            launch: () => { steps.Add("Launch"); return true; },
             isCheckRun: false,
-            exitApp: () => steps.Add("Exit"));
+            exitApp: () => steps.Add("Exit")));
         Assert.Equal(["Dismiss", "OnExit", "Launch", "Exit"], steps);
 
         var checkSteps = new List<string>();
-        LanguageRestart.Run(
+        Assert.True(LanguageRestart.Run(
             dismissPrompt: () => checkSteps.Add("Dismiss"),
             onExit: () => checkSteps.Add("OnExit"),
-            launch: () => checkSteps.Add("Launch"),
+            launch: () => { checkSteps.Add("Launch"); return true; },
             isCheckRun: true,
-            exitApp: () => checkSteps.Add("Exit"));
+            exitApp: () => checkSteps.Add("Exit")));
         Assert.Equal(["Dismiss", "OnExit", "Exit"], checkSteps);
 
         var s = new BatterySettings { Language = "en-US" };

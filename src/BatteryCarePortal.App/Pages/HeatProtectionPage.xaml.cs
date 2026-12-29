@@ -72,7 +72,7 @@ public sealed partial class HeatProtectionPage : Page
     private void ShowError(string textKey, Exception ex)
     {
         _refreshErrorOpen = false;
-        ErrorInfo.Message = string.Format(Strings.Get(textKey), ex.Message);
+        ErrorInfo.Message = PageErrors.WithoutDetail(textKey);
         ErrorInfo.IsOpen = true;
     }
 
@@ -81,7 +81,7 @@ public sealed partial class HeatProtectionPage : Page
         PageErrors.Note("heat protection page: refresh", ex);
         // A failed save the user has not closed yet says more, and a closed bar stays closed while the cause is the same.
         if (ErrorInfo.IsOpen && !_refreshErrorOpen) return;
-        if (_refreshErrorOpen && ErrorInfo.Message == string.Format(Strings.Get("PageRefreshFailed"), ex.Message)) return;
+        if (_refreshErrorOpen && ErrorInfo.Message == PageErrors.WithoutDetail("PageRefreshFailed")) return;
         ShowError("PageRefreshFailed", ex);
         _refreshErrorOpen = true;
     }
@@ -89,7 +89,11 @@ public sealed partial class HeatProtectionPage : Page
     /// <summary>The page goes back to the saved value, so it says why the change is gone.</summary>
     private void ShowSaveError(Exception? error)
     {
-        if (error is not null) ShowError("SettingsStateSaveFailed", error);
+        if (error is not null)
+        {
+            PageErrors.Note("heat protection page: save", error);
+            ShowError("SettingsStateSaveFailed", error);
+        }
     }
 
     private void ClearError()
