@@ -176,9 +176,9 @@
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                 <StackPanel Spacing="8">
                     <TextBlock x:Uid="SettingsAboutTitle" Style="{StaticResource SubtitleTextBlockStyle}" />
-                    <TextBlock x:Name="AboutName" IsTextSelectionEnabled="True" IsTabStop="False" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    <TextBlock x:Name="AboutName" IsTextSelectionEnabled="True" IsTabStop="False" TextWrapping="Wrap" Style="{StaticResource BodyStrongTextBlockStyle}" />
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <TextBlock x:Name="AboutVersion" VerticalAlignment="Center" IsTextSelectionEnabled="True" />
+                        <TextBlock x:Name="AboutVersion" VerticalAlignment="Center" IsTextSelectionEnabled="True" TextWrapping="Wrap" />
                         <Button x:Name="CopyVersionButton" x:Uid="SettingsCopyVersionBtn" Click="OnCopyVersion" />
                     </StackPanel>
                     <TextBlock x:Name="AboutLicence" IsTextSelectionEnabled="True" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />

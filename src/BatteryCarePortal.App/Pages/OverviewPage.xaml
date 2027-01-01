@@ -22,9 +22,9 @@
                 <StackPanel Orientation="Horizontal" Spacing="24">
                     <Border x:Name="RingHost" VerticalAlignment="Center" />
                     <StackPanel Spacing="4" VerticalAlignment="Center" MaxWidth="440">
-                        <TextBlock x:Name="LevelText" IsTextSelectionEnabled="True" Style="{StaticResource TitleLargeTextBlockStyle}" />
-                        <TextBlock x:Name="StatusText" IsTextSelectionEnabled="True" />
-                        <TextBlock x:Name="RateText" IsTextSelectionEnabled="True" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock x:Name="LevelText" IsTextSelectionEnabled="True" TextWrapping="Wrap" Style="{StaticResource TitleLargeTextBlockStyle}" />
+                        <TextBlock x:Name="StatusText" IsTextSelectionEnabled="True" TextWrapping="Wrap" />
+                        <TextBlock x:Name="RateText" IsTextSelectionEnabled="True" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         <Border x:Name="SimulatedChip" Padding="8,2" CornerRadius="4" Visibility="Collapsed"
                                 Background="{ThemeResource SystemFillColorCautionBackgroundBrush}">
                             <TextBlock x:Name="SimulatedText" x:Uid="OverviewSimulated" IsTextSelectionEnabled="True" Style="{StaticResource CaptionTextBlockStyle}" />
@@ -49,10 +49,10 @@
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                 <StackPanel Spacing="8">
                     <TextBlock x:Uid="SupportCardTitle" Style="{StaticResource SubtitleTextBlockStyle}" />
-                    <TextBlock x:Name="DeviceText" IsTextSelectionEnabled="True" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                    <TextBlock x:Name="StateText" IsTextSelectionEnabled="True" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    <TextBlock x:Name="DeviceText" IsTextSelectionEnabled="True" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock x:Name="StateText" IsTextSelectionEnabled="True" TextWrapping="Wrap" Style="{StaticResource BodyStrongTextBlockStyle}" />
                     <TextBlock x:Name="SentenceText" IsTextSelectionEnabled="True" TextWrapping="Wrap" />
-                    <TextBlock x:Name="LimitText" IsTextSelectionEnabled="True" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Visibility="Collapsed" />
+                    <TextBlock x:Name="LimitText" IsTextSelectionEnabled="True" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Visibility="Collapsed" />
                     <!-- Wraps to a second line when the labels are long (narrow window, longer languages): no button is cut off. -->
                     <controls:WrapRow x:Name="ReportButtons" Spacing="8" Margin="0,8,0,0">
                         <!-- The tooltip hosts: a disabled button shows no tooltip of its own. -->

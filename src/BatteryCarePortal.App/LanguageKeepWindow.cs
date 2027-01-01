@@ -105,9 +105,9 @@ internal sealed class LanguageKeepWindow : Window
     {
         var secondary = (Style)Application.Current.Resources["SecondaryTextStyle"];
         var text = new StackPanel { Spacing = 2, HorizontalAlignment = HorizontalAlignment.Center };
-        text.Children.Add(new TextBlock { Text = Strings.Get(key), FontSize = 18, HorizontalAlignment = HorizontalAlignment.Center });
+        text.Children.Add(new TextBlock { Text = Strings.Get(key), FontSize = 18, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center });
         if (!string.IsNullOrEmpty(old) && old != Strings.Get(key))
-            text.Children.Add(new TextBlock { Text = old, FontSize = 12, HorizontalAlignment = HorizontalAlignment.Center, Style = secondary });
+            text.Children.Add(new TextBlock { Text = old, FontSize = 12, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center, Style = secondary });
         return new Button { Content = text, HorizontalAlignment = HorizontalAlignment.Stretch, MinHeight = 64 };
     }
 
