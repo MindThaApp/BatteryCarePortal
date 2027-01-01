@@ -106,15 +106,16 @@ internal static class CrashReporting
 
     private static string AppVersion()
     {
-        try
+        if (System.OperatingSystem.IsWindows())
         {
-            Windows.ApplicationModel.PackageVersion v = Windows.ApplicationModel.Package.Current.Id.Version;
-            return $"{v.Major}.{v.Minor}.{v.Build}.{v.Revision}";
+            try
+            {
+                Windows.ApplicationModel.PackageVersion v = Windows.ApplicationModel.Package.Current.Id.Version;
+                return $"{v.Major}.{v.Minor}.{v.Build}.{v.Revision}";
+            }
+            catch (Exception) { }
         }
-        catch (Exception)
-        {
-            return System.Diagnostics.FileVersionInfo.GetVersionInfo(Environment.ProcessPath ?? string.Empty).FileVersion ?? "unknown";
-        }
+        return System.Diagnostics.FileVersionInfo.GetVersionInfo(Environment.ProcessPath ?? string.Empty).FileVersion ?? "unknown";
     }
 
     public static void CaptureCrash(Exception? exception, string source, bool handled)
