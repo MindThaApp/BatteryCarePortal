@@ -235,6 +235,13 @@ public sealed class BatteryHistoryLogger
                 stream.Flush(flushToDisk: true);
             }
             File.Move(temp, path, overwrite: true);
+            // Clean up any leftover from older fixed-name writes beside this logger's own health file.
+            string legacyTemp = path + ".tmp";
+            if (File.Exists(legacyTemp))
+            {
+                try { File.Delete(legacyTemp); }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+            }
             _lastHealthWritten = latest;
         }
         catch
