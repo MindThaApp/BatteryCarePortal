@@ -625,11 +625,11 @@ public sealed partial class SettingsPage : Page
         {
             Padding = new Thickness(16, 12, 16, 12),
             CornerRadius = (CornerRadius)Application.Current.Resources["BcpCardRadius"],
-            Background = (Brush)Application.Current.Resources["CardBackgroundFillColorDefaultBrush"],
-            BorderBrush = (Brush)Application.Current.Resources["CardStrokeColorDefaultBrush"],
             BorderThickness = new Thickness(1),
             Child = cardGrid,
         };
+        Controls.ThemeResources.Bind(border, Border.BackgroundProperty, "CardBackgroundFillColorDefaultBrush");
+        Controls.ThemeResources.Bind(border, Border.BorderBrushProperty, "CardStrokeColorDefaultBrush");
         LanguageSection.Children.Add(border);
         Render();
     }
