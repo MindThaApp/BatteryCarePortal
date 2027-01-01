@@ -133,7 +133,7 @@
             </StackPanel>
 
             <StackPanel x:Name="LanguageSection" Spacing="8">
-                <TextBlock x:Uid="SettingsLanguageTitle" Style="{StaticResource SubtitleTextBlockStyle}" />
+                <TextBlock x:Uid="SettingsLanguageTitle" IsTextSelectionEnabled="True" Style="{StaticResource SubtitleTextBlockStyle}" />
             </StackPanel>
 
             <Border Padding="20" CornerRadius="{ThemeResource BcpCardRadius}"

@@ -35,8 +35,8 @@
                     <Canvas x:Name="Scale" Height="86" />
                     <StackPanel x:Name="ThresholdRow" Orientation="Horizontal" Spacing="12">
                         <StackPanel VerticalAlignment="Center">
-                            <TextBlock x:Name="ThresholdTitle" TextWrapping="Wrap" />
-                            <TextBlock x:Name="ThresholdRange" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}"
+                            <TextBlock x:Name="ThresholdTitle" IsTextSelectionEnabled="True" TextWrapping="Wrap" />
+                            <TextBlock x:Name="ThresholdRange" IsTextSelectionEnabled="True" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         </StackPanel>
                         <Border x:Name="LessButtonHost" Background="Transparent" VerticalAlignment="Center">
