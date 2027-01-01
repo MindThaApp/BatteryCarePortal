@@ -41,6 +41,9 @@ public partial class App : Application
         if (ContrastCheckMode.ImitatedWindowsTheme(AppComposition.Options) is { } windows)
             RequestedTheme = windows == "dark" ? ApplicationTheme.Dark : ApplicationTheme.Light;
         InitializeComponent();
+        // High Contrast fills and labels are paired system colours here, so the text backplate (a box behind every label) is not needed.
+        // Set in code after InitializeComponent: the App.xaml attribute alone failed in PC Power and Stream.
+        HighContrastAdjustment = ApplicationHighContrastAdjustment.None;
         // A check run writes the failure into its own log, so a start that ends at once can be read without a debugger.
         UnhandledException += (_, e) => AppComposition.Log($"unhandled: {e.Exception?.GetType().FullName} 0x{e.Exception?.HResult:X8} {e.Message} | {e.Exception?.StackTrace?.ReplaceLineEndings(" / ")}");
         UnhandledException += (_, e) => CrashReporting.CaptureCrash(e.Exception, "Application.UnhandledException", handled: false);
