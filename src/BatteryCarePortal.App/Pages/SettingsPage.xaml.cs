@@ -552,6 +552,7 @@ public sealed partial class SettingsPage : Page
         {
             if (SheetHost.Visibility == Visibility.Collapsed) return;
             SheetHost.Visibility = Visibility.Collapsed;
+            ContentScroll.IsEnabled = true;
             chosenTag = null;
             Render();
             change.Focus(FocusState.Programmatic);
@@ -561,6 +562,7 @@ public sealed partial class SettingsPage : Page
         {
             chosenTag = null;
             Render();
+            ContentScroll.IsEnabled = false;
             SheetHost.Visibility = Visibility.Visible;
             picker.Focus(FocusState.Programmatic);
         }

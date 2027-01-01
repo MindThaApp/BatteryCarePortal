@@ -134,4 +134,34 @@ public sealed class LanguageSheetModelTests
         Assert.Contains("Strings.IsRightToLeft ? FlowDirection.RightToLeft", code, StringComparison.Ordinal);
         Assert.Contains("HostedButton.Apply(applyHost, apply, state.ApplyVisible, state.ApplyEnabled, tip)", code, StringComparison.Ordinal);
     }
+
+    [Fact]
+    public void TheSettingsPage_TrapsTabFocusInTheLanguageSheet_AndDisablesContentBehindIt()
+    {
+        var presentationNs = (XNamespace)"http://schemas.microsoft.com/winfx/2006/xaml/presentation";
+        var xNs = (XNamespace)"http://schemas.microsoft.com/winfx/2006/xaml";
+        var doc = XDocument.Load(AppFile("Pages", "SettingsPage.xaml"));
+
+        var sheetHost = doc.Descendants(presentationNs + "Grid")
+            .Single(g => g.Attribute(xNs + "Name")?.Value == "SheetHost");
+        Assert.Equal("Cycle", sheetHost.Attribute("TabFocusNavigation")?.Value);
+
+        var scroll = doc.Descendants(presentationNs + "ScrollViewer")
+            .Single(s => s.Attribute(xNs + "Name")?.Value == "ContentScroll");
+        Assert.NotNull(scroll);
+
+        var code = File.ReadAllText(AppFile("Pages", "SettingsPage.xaml.cs"));
+        var openIdx = code.IndexOf("void OpenSheet()", StringComparison.Ordinal);
+        var closeIdx = code.IndexOf("void CloseSheet()", StringComparison.Ordinal);
+        Assert.True(openIdx >= 0 && closeIdx >= 0);
+
+        var openBody = code[openIdx..code.IndexOf('}', openIdx)];
+        Assert.Contains("ContentScroll.IsEnabled = false;", openBody, StringComparison.Ordinal);
+
+        var closeBody = code[closeIdx..code.IndexOf('}', closeIdx)];
+        var restoreIdx = closeBody.IndexOf("ContentScroll.IsEnabled = true;", StringComparison.Ordinal);
+        var focusIdx = closeBody.IndexOf("change.Focus(FocusState.Programmatic);", StringComparison.Ordinal);
+        Assert.True(restoreIdx >= 0, "CloseSheet must re-enable ContentScroll.");
+        Assert.True(focusIdx > restoreIdx, "ContentScroll must be re-enabled before restoring focus to change.");
+    }
 }

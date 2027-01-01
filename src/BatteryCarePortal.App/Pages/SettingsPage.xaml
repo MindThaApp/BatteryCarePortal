@@ -4,7 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Grid>
-        <ScrollViewer>
+        <ScrollViewer x:Name="ContentScroll">
             <StackPanel x:Name="Column" Padding="32,24" Spacing="16" MaxWidth="720">
             <TextBlock x:Uid="TitleSettings" Style="{StaticResource TitleTextBlockStyle}" />
 
@@ -193,6 +193,6 @@
             </Border>
         </StackPanel>
         </ScrollViewer>
-        <Grid x:Name="SheetHost" Visibility="Collapsed" />
+        <Grid x:Name="SheetHost" Visibility="Collapsed" TabFocusNavigation="Cycle" />
     </Grid>
 </Page>
