@@ -629,7 +629,7 @@ public sealed partial class TrayFlyoutPanel : UserControl
     private string? _captionBeforeHold;
 
     // A short-lived reason takes the place of the limit tile's text, in the space that text has: the panel keeps its height.
-    // Null gives the text its own words and height back.
+    // A tooltip keeps the full text readable when trimmed. Null gives the text its own words and height back.
     private void HoldLimitCaption(string? key)
     {
         TextBlock caption = _tiles[TrayTileLayout.Limit].Caption;
@@ -640,6 +640,7 @@ public sealed partial class TrayFlyoutPanel : UserControl
             _captionBeforeHold = null;
             caption.ClearValue(HeightProperty);
             caption.ClearValue(TextBlock.TextTrimmingProperty);
+            ToolTipService.SetToolTip(caption, null);
             return;
         }
         if (_captionBeforeHold is null)
@@ -648,7 +649,9 @@ public sealed partial class TrayFlyoutPanel : UserControl
             if (caption.ActualHeight > 0) caption.Height = caption.ActualHeight;
             caption.TextTrimming = TextTrimming.CharacterEllipsis;
         }
-        caption.Text = Strings.Get(key);
+        string held = Strings.Get(key);
+        caption.Text = held;
+        ToolTipService.SetToolTip(caption, held);
     }
 
     // Buttons get no line under them: the reason is the tooltip of the host around each.
