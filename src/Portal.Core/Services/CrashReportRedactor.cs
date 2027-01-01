@@ -166,6 +166,7 @@ public sealed partial class CrashReportRedactor
         result = Url().Replace(result, UrlToken);
         result = Email().Replace(result, EmailToken);
         result = Bearer().Replace(result, "Bearer " + SecretToken);
+        result = BasicAuthHeader().Replace(result, m => m.Groups["key"].Value + m.Groups["sep"].Value + m.Groups["q"].Value + "Basic " + SecretToken);
         result = Jwt().Replace(result, SecretToken);
         result = SecretValue().Replace(result, m => m.Groups["key"].Value + m.Groups["sep"].Value + m.Groups["q"].Value + SecretToken);
         result = HostAndPort().Replace(result, HostToken);
@@ -208,6 +209,9 @@ public sealed partial class CrashReportRedactor
 
     [GeneratedRegex(@"\bBearer\s+(?!<secret>)[A-Za-z0-9._~+/=-]+", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex Bearer();
+
+    [GeneratedRegex(@"(?<key>\b(?:authorization|proxy-authorization)\b)(?<sep>""?\s*[:=]\s*)(?<q>""?)basic\s+(?!<secret>)[^\s""',;&<>}\]]+", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex BasicAuthHeader();
 
     [GeneratedRegex(@"\beyJ[A-Za-z0-9_-]{5,}\.[A-Za-z0-9_-]{5,}\.[A-Za-z0-9_-]+", RegexOptions.CultureInvariant)]
     private static partial Regex Jwt();

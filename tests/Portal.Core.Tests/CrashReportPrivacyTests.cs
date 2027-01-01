@@ -131,6 +131,18 @@ public class CrashReportPrivacyTests
         Assert.DoesNotContain("Anna", result);
     }
 
+    [Theory]
+    [InlineData("Authorization: Basic\nsecret1", "secret1")]
+    [InlineData("Authorization: Bearer\nsecret2", "secret2")]
+    [InlineData("x-api-key:\nAuthorization: Bearer\nsecret3", "secret3")]
+    [InlineData("x-api-key:\nAuthorization: Basic\nsecret4", "secret4")]
+    public void Split_multiline_auth_headers_are_redacted(string input, string secret)
+    {
+        string result = Redactor.Redact(input)!;
+        Assert.DoesNotContain(secret, result, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal("Basic data partition", Redactor.Redact("Basic data partition"));
+    }
+
     private static void Check(string text, string expected)
     {
         string once = Redactor.Redact(text)!;
