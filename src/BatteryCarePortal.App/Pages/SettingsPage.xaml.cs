@@ -170,7 +170,8 @@ public sealed partial class SettingsPage : Page
         }
         catch (Exception ex)
         {
-            _loadError = ex.Message;
+            PageErrors.Note("settings page: load", ex);
+            _loadError = PageErrors.Describe(ex);
         }
         finally
         {
@@ -362,7 +363,8 @@ public sealed partial class SettingsPage : Page
         }
         catch (Exception ex)
         {
-            _saveError = ex.Message;
+            PageErrors.Note("settings page: save appearance", ex);
+            _saveError = PageErrors.Describe(ex);
             ShowStoredValue();
         }
     }
@@ -387,7 +389,8 @@ public sealed partial class SettingsPage : Page
         }
         catch (Exception ex)
         {
-            _saveError = ex.Message;
+            PageErrors.Note("settings page: save notification", ex);
+            _saveError = PageErrors.Describe(ex);
             ShowStoredValue();
         }
     }
@@ -449,7 +452,8 @@ public sealed partial class SettingsPage : Page
         }
         catch (Exception ex)
         {
-            _saveError = ex.Message;
+            PageErrors.Note("settings page: beta toggle", ex);
+            _saveError = PageErrors.Describe(ex);
         }
         finally
         {

@@ -236,7 +236,7 @@ public sealed class LanguageTests
             launch: () => { steps.Add("Launch"); return true; },
             isCheckRun: false,
             exitApp: () => steps.Add("Exit")));
-        Assert.Equal(["Dismiss", "Launch", "OnExit", "Exit"], steps);
+        Assert.Equal(["Dismiss", "OnExit", "Launch", "Exit"], steps);
 
         var checkSteps = new List<string>();
         Assert.True(LanguageRestart.Run(
@@ -275,7 +275,7 @@ public sealed class LanguageTests
         string Read(params string[] at) => File.ReadAllText(Path.Combine([dir.FullName, "src", "BatteryCarePortal.App", .. at]));
         Assert.Contains("        AddLanguage();", Read("Pages", "SettingsPage.xaml.cs"), StringComparison.Ordinal);
         string app = Read("App.xaml.cs");
-        foreach (string part in new[] { "onExit: AppServices.OnExit,", "isCheckRun: AppComposition.IsCheckRun,", "exitApp: ExitApplication)" })
+        foreach (string part in new[] { "onExit: AppServices.OnExit,", "isCheckRun: AppComposition.IsCheckRun,", "exitApp: ExitApplication" })
             Assert.Contains(part, app, StringComparison.Ordinal);
         Assert.DoesNotContain("Settings.Update(LanguageRevert.", app, StringComparison.Ordinal);
     }

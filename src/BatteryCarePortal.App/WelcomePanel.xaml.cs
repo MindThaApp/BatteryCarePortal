@@ -248,7 +248,11 @@ public sealed partial class WelcomePanel : UserControl
     private async void OnMakerSteps(object sender, RoutedEventArgs e)
     {
         try { await MakerStepsDialog.ShowAsync(XamlRoot); }
-        catch (Exception ex) { ShowResult(InfoBarSeverity.Error, ex.Message); }
+        catch (Exception ex)
+        {
+            PageErrors.Note("welcome: action", ex);
+            ShowResult(InfoBarSeverity.Error, PageErrors.Describe(ex));
+        }
     }
 
     private void Show()
@@ -563,7 +567,7 @@ public sealed partial class WelcomePanel : UserControl
         }
         catch (Exception ex)
         {
-            ShowResult(InfoBarSeverity.Error, string.Format(Strings.Get("FirstRunLimitNotDone"), ex.Message));
+            ShowResult(InfoBarSeverity.Error, PageErrors.Format("FirstRunLimitNotDone", ex));
         }
         finally
         {
@@ -670,7 +674,7 @@ public sealed partial class WelcomePanel : UserControl
         catch (Exception ex)
         {
             SetSwitchQuietly(StartupSwitch, !turnOn);
-            ShowPrefsResult(InfoBarSeverity.Warning, turnOn ? string.Format(Strings.Get("FirstRunStartupFailed"), ex.Message) : ex.Message);
+            ShowPrefsResult(InfoBarSeverity.Warning, turnOn ? PageErrors.Format("FirstRunStartupFailed", ex) : PageErrors.Describe(ex));
         }
     }
 

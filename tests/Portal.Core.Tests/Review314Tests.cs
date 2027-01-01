@@ -22,18 +22,31 @@ public sealed class Review314Tests
         File.ReadAllText(Path.Combine([FindRepoRoot(), "src", "BatteryCarePortal.App", .. parts]));
 
     [Fact]
-    public void LanguageRestart_Run_returns_bool_and_stays_open_without_onExit_when_launch_fails()
+    public void LanguageRestart_Run_runs_onExit_before_launch_and_recovers_on_failure()
     {
-        var steps = new List<string>();
+        var failedSteps = new List<string>();
         bool restarted = LanguageRestart.Run(
-            dismissPrompt: () => steps.Add("Dismiss"),
-            onExit: () => steps.Add("OnExit"),
-            launch: () => { steps.Add("Launch"); return false; },
+            dismissPrompt: () => failedSteps.Add("Dismiss"),
+            onExit: () => failedSteps.Add("OnExit"),
+            launch: () => { failedSteps.Add("Launch"); return false; },
             isCheckRun: false,
-            exitApp: () => steps.Add("Exit"));
+            exitApp: () => failedSteps.Add("Exit"),
+            onLaunchFailed: () => failedSteps.Add("OnLaunchFailed"));
 
         Assert.False(restarted);
-        Assert.Equal(["Dismiss", "Launch"], steps);
+        Assert.Equal(["Dismiss", "OnExit", "Launch", "OnLaunchFailed"], failedSteps);
+
+        var okSteps = new List<string>();
+        bool ok = LanguageRestart.Run(
+            dismissPrompt: () => okSteps.Add("Dismiss"),
+            onExit: () => okSteps.Add("OnExit"),
+            launch: () => { okSteps.Add("Launch"); return true; },
+            isCheckRun: false,
+            exitApp: () => okSteps.Add("Exit"),
+            onLaunchFailed: () => okSteps.Add("OnLaunchFailed"));
+
+        Assert.True(ok);
+        Assert.Equal(["Dismiss", "OnExit", "Launch", "Exit"], okSteps);
     }
 
     [Fact]

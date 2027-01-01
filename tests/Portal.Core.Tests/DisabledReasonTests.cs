@@ -143,8 +143,8 @@ public sealed class DisabledReasonTests
     [InlineData("Pages/PowerFlowPage.xaml.cs", "")]
     // b: the small buttons of the language choice, never off.
     [InlineData("Pages/SettingsPage.xaml.cs", "b")]
-    // The first four are never disabled. control: the limit switch (it has its own line) and the limit tile.
-    [InlineData("TrayFlyoutPanel.xaml.cs", "_readAgainButton _chooseLimitButton _makerStepsButton _checkAgainButton control")]
+    // The first four are never disabled. control: the limit switch (it has its own line) and the limit tile. caption: trimmed limit tile text.
+    [InlineData("TrayFlyoutPanel.xaml.cs", "_readAgainButton _chooseLimitButton _makerStepsButton _checkAgainButton control caption caption")]
     public void No_new_reason_is_left_in_a_disabled_controls_own_tooltip(string file, string targets)
     {
         string source = App(file);

@@ -600,7 +600,8 @@ public partial class App : Application
             onExit: AppServices.OnExit,
             launch: () => AppRestart.Launch(AppRestart.LanguageSwitchedArg),
             isCheckRun: AppComposition.IsCheckRun,
-            exitApp: ExitApplication);
+            exitApp: ExitApplication,
+            onLaunchFailed: AppServices.ResumeAfterCancelledExit);
         if (!restarted)
         {
             LanguageRestartFailed = true;

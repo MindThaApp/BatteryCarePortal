@@ -26,5 +26,12 @@ public sealed class AppLifetime
     /// </summary>
     public bool BeginSessionEnd() => !_stopping && Interlocked.CompareExchange(ref _sessionEndRunning, 1, 0) == 0;
 
+    /// <summary>Undoes <see cref="BeginQuit"/> when a restart fails and the app stays open.</summary>
+    public void CancelQuit()
+    {
+        _stopping = false;
+        Volatile.Write(ref _quitReapplyDone, 0);
+    }
+
     public void EndSessionEnd() => Volatile.Write(ref _sessionEndRunning, 0);
 }

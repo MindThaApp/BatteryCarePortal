@@ -89,8 +89,7 @@ internal static class AppServices
         ChargeWriteLock.Process.HeldChanged += _ => _dispatcher?.TryEnqueue(() => ChargeWriteChanged?.Invoke());
         Battery.SnapshotChanged += OnSnapshotForHistory;
         Battery.Start();
-        try { SystemEvents.PowerModeChanged += OnPowerModeChanged; } catch (Exception) { }
-        try { SystemEvents.SessionEnding += OnSessionEnding; } catch (Exception) { }
+        SubscribeSystemEvents();
         Checks.AnswerChanged += () => ChargeStateChanged?.Invoke();
         _ = Checks.StartAsync();
         _ = CareLoopAsync();
@@ -296,6 +295,19 @@ internal static class AppServices
         try { SystemEvents.SessionEnding -= OnSessionEnding; } catch (Exception) { }
         if (!first) return;
         try { Charge?.ReapplyOnExit(ChargeLimitController.DefaultExitBudget); } catch (Exception) { }
+    }
+
+    private static void SubscribeSystemEvents()
+    {
+        try { SystemEvents.PowerModeChanged -= OnPowerModeChanged; SystemEvents.PowerModeChanged += OnPowerModeChanged; } catch (Exception) { }
+        try { SystemEvents.SessionEnding -= OnSessionEnding; SystemEvents.SessionEnding += OnSessionEnding; } catch (Exception) { }
+    }
+
+    /// <summary>Restores what <see cref="OnExit"/> stopped when a language restart fails to launch.</summary>
+    public static void ResumeAfterCancelledExit()
+    {
+        Lifetime.CancelQuit();
+        SubscribeSystemEvents();
     }
 
     // Sign-out or shutdown: bounded, in-process only (no administrator helper), never prompts. The user can still cancel

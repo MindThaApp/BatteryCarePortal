@@ -84,13 +84,17 @@ public static class LanguageRestart
     /// </summary>
     public static bool MayRunUnattended(bool chargeBusy, bool topUpRunning) => !chargeBusy && !topUpRunning;
 
-    public static bool Run(Action dismissPrompt, Action onExit, Func<bool> launch, bool isCheckRun, Action exitApp)
+    public static bool Run(Action dismissPrompt, Action onExit, Func<bool> launch, bool isCheckRun, Action exitApp, Action? onLaunchFailed = null)
     {
         dismissPrompt();
-        // A check run only ends: the new copy would not have its switches, and would run on the real data.
-        // Only tear down once the replacement is launched (or on a check run), so a failed relaunch leaves the app healthy.
-        if (!isCheckRun && !launch()) return false;
+        // First what every exit does for the charge limit: the restart may end this process at once.
         onExit();
+        // A check run only ends: the new copy would not have its switches, and would run on the real data.
+        if (!isCheckRun && !launch())
+        {
+            onLaunchFailed?.Invoke();
+            return false;
+        }
         exitApp();
         return true;
     }
