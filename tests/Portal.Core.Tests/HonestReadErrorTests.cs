@@ -219,6 +219,8 @@ public sealed class HonestReadErrorTests : IDisposable
         Assert.Equal(2, System.Text.RegularExpressions.Regex.Matches(heat, @"ShowSaveError\(outcome\.Error\)").Count);
         Assert.Contains("ErrorCopy.Attach(ErrorInfo)", heat, StringComparison.Ordinal);
         Assert.Contains("ErrorCopy.Attach(ErrorInfo)", App("Pages", "PowerFlowPage.xaml.cs"), StringComparison.Ordinal);
+        Assert.Matches(@"<InfoBar\s+[^>]*x:Name=""ErrorInfo""[^>]*AutomationProperties\.LiveSetting=""Assertive""", App("Pages", "HeatProtectionPage.xaml"));
+        Assert.Matches(@"<InfoBar\s+[^>]*x:Name=""ErrorInfo""[^>]*AutomationProperties\.LiveSetting=""Assertive""", App("Pages", "PowerFlowPage.xaml"));
     }
 
     /// <summary>Windows answers false, without an error, when it can't open an address.</summary>

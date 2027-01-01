@@ -11,7 +11,8 @@
     <ScrollViewer>
         <StackPanel x:Name="Column" Padding="32,24" Spacing="16" MaxWidth="720">
             <TextBlock x:Uid="TitleHeatProtection" Style="{StaticResource TitleTextBlockStyle}" />
-            <InfoBar x:Name="ErrorInfo" IsOpen="False" IsClosable="True" Severity="Error" />
+            <InfoBar x:Name="ErrorInfo" IsOpen="False" IsClosable="True" Severity="Error"
+                     AutomationProperties.LiveSetting="Assertive" />
 
             <Border x:Name="ReadingCard" Padding="20" CornerRadius="{ThemeResource BcpCardRadius}"
                     Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
